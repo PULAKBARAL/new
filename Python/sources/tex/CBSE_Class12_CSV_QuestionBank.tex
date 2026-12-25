@@ -1,0 +1,2061 @@
+\documentclass[11pt,a4paper,oneside]{report}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[scaled=0.90]{helvet}
+\usepackage{courier}
+\usepackage{microtype}
+\usepackage[a4paper,top=2.3cm,bottom=2.3cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{listings}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+
+\tcbuselibrary{skins,breakable}
+
+\definecolor{cbseblue}{RGB}{20,70,130}
+\definecolor{cbsegrey}{RGB}{95,95,95}
+\definecolor{ansgreen}{RGB}{10,100,60}
+\definecolor{amber}{RGB}{198,124,10}
+\definecolor{codebg}{RGB}{246,246,240}
+\definecolor{outbg}{RGB}{237,242,247}
+\definecolor{filebg}{RGB}{252,247,232}
+\definecolor{kwcol}{RGB}{150,20,110}
+\definecolor{strcol}{RGB}{160,60,20}
+\definecolor{comcol}{RGB}{100,110,100}
+\definecolor{rulecol}{RGB}{200,205,212}
+\definecolor{bad}{RGB}{170,35,35}
+
+\titleformat{\chapter}[display]
+  {\normalfont\Large\bfseries\color{cbseblue}}
+  {\filright\normalsize\MakeUppercase{\chaptertitlename}\ \thechapter}
+  {6pt}{\Huge\filright}
+\titlespacing*{\chapter}{0pt}{-16pt}{20pt}
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{cbseblue}}{\thesection}{0.7em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small\textcolor{cbsegrey}{CBSE Class XII CS (083) $\cdot$ CSV Files}}
+\fancyhead[R]{\small\textcolor{cbsegrey}{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+
+\lstdefinestyle{py}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{kwcol}\bfseries,
+  stringstyle=\color{strcol},
+  commentstyle=\color{comcol}\itshape,
+  showstringspaces=false,
+  columns=fullflexible, keepspaces=true, breaklines=true,
+  frame=leftline, framerule=1.1pt, rulecolor=\color{rulecol},
+  framexleftmargin=4pt, xleftmargin=10pt,
+  backgroundcolor=\color{codebg}, aboveskip=6pt, belowskip=6pt
+}
+\lstdefinestyle{out}{
+  basicstyle=\ttfamily\small, columns=fullflexible, keepspaces=true,
+  breaklines=true,
+  frame=leftline, framerule=1.1pt, rulecolor=\color{amber!55},
+  framexleftmargin=4pt, xleftmargin=10pt,
+  backgroundcolor=\color{outbg}, aboveskip=6pt, belowskip=6pt
+}
+\lstdefinestyle{filesty}{
+  basicstyle=\ttfamily\small, columns=fullflexible, keepspaces=true,
+  breaklines=true,
+  frame=leftline, framerule=1.1pt, rulecolor=\color{cbseblue!45},
+  framexleftmargin=4pt, xleftmargin=10pt,
+  backgroundcolor=\color{filebg}, aboveskip=6pt, belowskip=6pt
+}
+\lstnewenvironment{code}{\lstset{style=py}}{}
+\lstnewenvironment{pyout}{\lstset{style=out}}{}
+\lstnewenvironment{filebox}{\lstset{style=filesty}}{}
+\newcommand{\py}[1]{\texttt{#1}}
+
+\newcounter{qnum}
+\newenvironment{question}[1][]
+  {\needspace{4\baselineskip}\refstepcounter{qnum}%
+   \par\medskip\noindent
+   \textbf{\textcolor{cbseblue}{Q\,\arabic{qnum}}}%
+   \ifx\relax#1\relax\else{\ \small\textcolor{cbsegrey}{[#1]}}\fi
+   \hspace{0.6em}\ignorespaces}
+  {\par}
+\newenvironment{answer}
+  {\par\smallskip\noindent
+   \textbf{\textcolor{ansgreen}{Ans.}}\hspace{0.6em}\ignorespaces}
+  {\par\smallskip
+   \noindent\textcolor{rulecol}{\rule{\linewidth}{0.4pt}}\par\smallskip}
+
+\newtcolorbox{scopebox}[1]{
+  enhanced, breakable, colback=cbseblue!4, colframe=cbseblue!55,
+  boxrule=0.6pt, arc=2pt, left=8pt,right=8pt,top=6pt,bottom=6pt,
+  fonttitle=\bfseries\small\color{cbseblue}, title={#1},
+  coltitle=cbseblue, colbacktitle=cbseblue!12}
+\newtcolorbox{keybox}[1][]{
+  enhanced, breakable, colback=amber!8, colframe=amber!65,
+  boxrule=0.7pt, arc=2pt, left=7pt,right=7pt,top=5pt,bottom=5pt, #1}
+\newtcolorbox{pitfall}[1]{
+  enhanced, breakable, colback=bad!6, colframe=bad!60,
+  boxrule=0.7pt, arc=2pt, left=7pt,right=7pt,top=5pt,bottom=5pt,
+  fonttitle=\bfseries\small, coltitle=white, colbacktitle=bad!70, title={#1}}
+
+\setlist[enumerate]{itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[itemize]{itemsep=1pt,topsep=3pt,parsep=0pt,leftmargin=1.4em}
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{0}
+
+%=====================================================================
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{2.0cm}
+{\Large\bfseries\color{cbsegrey} CENTRAL BOARD OF SECONDARY EDUCATION\par}
+\vspace{3mm}
+{\large\color{cbsegrey} Computer Science (083) $\cdot$ Class XII\par}
+\vspace{13mm}
+{\color{cbseblue}\rule{\linewidth}{1.6pt}}
+\vspace{6mm}
+
+{\Huge\bfseries\color{cbseblue} FILE HANDLING\par}
+\vspace{4mm}
+{\LARGE\bfseries CSV Files\par}
+\vspace{6mm}
+{\color{amber}\rule{\linewidth}{1.6pt}}
+
+\vspace{12mm}
+{\LARGE\bfseries Board-Pattern Question Bank\par}
+\vspace{3mm}
+{\Large with Complete Answers\par}
+\vspace{5mm}
+{\large\itshape Every question type set in the board examination\par}
+
+\vspace{12mm}
+\begin{minipage}{0.86\linewidth}
+\centering\small
+Objective $\cdot$ Assertion--Reason $\cdot$ Very short answer $\cdot$
+Distinguish-between $\cdot$ Predict the output $\cdot$ Find the error
+$\cdot$ 2- and 3-mark programs $\cdot$ 4- and 5-mark case studies\\[3mm]
+Restricted to \textbf{CSV files} only --- \py{csv.reader()} and
+\py{csv.writer()}. Text files and binary files are covered separately.\\[3mm]
+Every program in this book has been executed on CPython~3 against the
+sample files given overleaf, and every output shown is the actual output
+produced.
+\end{minipage}
+
+\vfill
+{\small\color{cbsegrey} A Revision Resource for Students and Teachers\par}
+\vspace{2mm}
+{\small\color{cbsegrey}\today\par}
+\end{titlepage}
+
+%---------------------------------------------------------------------
+\section{Syllabus Scope and How to Use This Book}
+\markboth{Syllabus Scope}{}
+
+\begin{scopebox}{Prescribed curriculum --- Unit II: Computational Thinking and Programming--2}
+\textbf{CSV file:} import the \py{csv} module; functions ---
+\py{open()} and \py{close()}; read from and write into a CSV file using
+\py{csv.reader()} and \py{csv.writer()}.
+\end{scopebox}
+
+\subsection*{The two sample files used throughout}
+Unless a question says otherwise, every program refers to one of the files
+below. Create them once and keep them beside your programs.
+
+\textbf{\py{STUDENT.CSV}} --- a header row and 5 records:
+\begin{filebox}
+RollNo,Name,Marks
+1,Aarav,78
+2,Diya,92
+3,Kabir,65
+4,Meera,88
+5,Rohit,45
+\end{filebox}
+
+\textbf{\py{EMP.CSV}} --- a header row and 4 records:
+\begin{filebox}
+EmpID,Name,Dept,Salary
+E101,Rahul,Sales,45000
+E102,Sneha,IT,72000
+E103,Amit,Sales,51000
+E104,Priya,HR,38000
+\end{filebox}
+
+\subsection*{Composition of this book}
+\begin{center}
+\small
+\begin{tabular}{@{}clcc@{}}
+\toprule
+\textbf{Section} & \textbf{Question type} & \textbf{Marks each} &
+\textbf{Count}\\
+\midrule
+A & Multiple choice / fill in the blank & 1    & 14\\
+B & Assertion--Reason                   & 1    & 5\\
+C & Very short answer                   & 1--2 & 10\\
+D & Distinguish between                 & 2    & 6\\
+E & Predict the output                  & 2--3 & 7\\
+F & Find and correct the errors         & 2--3 & 5\\
+G & Short programs                      & 2--3 & 14\\
+H & Long answer and case-based          & 4--5 & 7\\
+\midrule
+  & \textbf{Total}                      &      & \textbf{68}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{The three facts that decide most CSV marks}
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{\py{csv.reader()} always gives you strings.} A row comes
+        back as a \emph{list of strings}, so \py{row[2]} is \py{'78'}, not
+        \py{78}. Any arithmetic needs \py{int()} or \py{float()} first.
+  \item \textbf{Always open with \py{newline=''}} when writing. Leaving it
+        out inserts a blank line between every record on Windows.
+  \item \textbf{Skip the header} with \py{next(reader)} before processing
+        records --- otherwise \py{int(row[2])} meets the word \py{'Marks'}
+        and raises a \py{ValueError}.
+\end{enumerate}
+
+\subsection*{The template that answers most 3-mark questions}
+\begin{code}
+import csv
+
+def SEARCH():
+    f = open("FILE.CSV", "r", newline="")
+    r = csv.reader(f)
+    next(r)                          # skip the header row
+    count = 0
+    for row in r:
+        if <condition on row>:       # remember int() for numbers
+            print(row)
+            count += 1
+    if count == 0:
+        print("No records found")
+    f.close()
+\end{code}
+
+\newpage
+\chapter{Section A --- Multiple Choice Questions}
+
+\begin{question}[1]
+Which module must be imported to work with CSV files in Python?
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{pickle} \item \py{csv} \item \py{os} \item \py{math}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+\textbf{(b) \py{csv}}. \py{pickle} is for binary files; the \py{csv} module
+supplies \py{reader()} and \py{writer()}.
+\end{answer}
+
+\begin{question}[1]
+What does CSV stand for?
+\begin{enumerate}[label=(\alph*)]
+  \item Comma Separated Values \item Character Separated Values
+  \item Column Separated Values \item Comma Signed Values
+\end{enumerate}
+\end{question}
+\begin{answer}
+\textbf{(a) Comma Separated Values}.
+\end{answer}
+
+\begin{question}[1]
+\py{csv.reader()} returns each row as a:
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item string \item list \item tuple \item dictionary
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+\textbf{(b) list} --- a list of strings, one per field.
+\end{answer}
+
+\begin{question}[1]
+Which method writes a \textbf{single} row to a CSV file?
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{write()} \item \py{writerow()}
+  \item \py{writerows()} \item \py{writeline()}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+\textbf{(b) \py{writerow()}}. \py{writerows()} writes many rows at once;
+\py{write()} belongs to ordinary text files and \py{writeline()} does not
+exist.
+\end{answer}
+
+\begin{question}[1]
+Why is a CSV file opened with \py{newline=''} while writing?
+\begin{enumerate}[label=(\alph*)]
+  \item To make the file smaller
+  \item To avoid extra blank lines between records
+  \item To allow reading and writing together
+  \item It is compulsory in every mode
+\end{enumerate}
+\end{question}
+\begin{answer}
+\textbf{(b) To avoid extra blank lines between records.} The reason is
+explained in full in Section C.
+\end{answer}
+
+\begin{question}[1]
+The default delimiter used by the \py{csv} module is:
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item semicolon \item tab \item comma \item pipe
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+\textbf{(c) comma}. Another character may be requested with the
+\py{delimiter} argument --- for example \py{delimiter='|'} for a pipe.
+\end{answer}
+
+\begin{question}[1]
+A CSV file is a type of:
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item binary file \item text file
+  \item executable file \item compressed file
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+\textbf{(b) text file}. A CSV file can be opened and read in any editor;
+the \py{csv} module simply adds convenient splitting and joining of fields.
+\end{answer}
+
+\begin{question}[1]
+Which statement correctly creates a reader object?
+\begin{enumerate}[label=(\alph*)]
+  \item \py{r = csv.reader("FILE.CSV")}
+  \item \py{r = csv.reader(f)} where \py{f} is an open file object
+  \item \py{r = reader.csv(f)}
+  \item \py{r = csv.read(f)}
+\end{enumerate}
+\end{question}
+\begin{answer}
+\textbf{(b)}. \py{csv.reader()} takes a \emph{file object}, not a file
+name. The file must be opened first with \py{open()}.
+\end{answer}
+
+\begin{question}[1]
+To add records to an existing CSV file without erasing it, the file must be
+opened in mode:
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{'w'} \item \py{'r'} \item \py{'a'} \item \py{'w+'}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+\textbf{(c) \py{'a'}}. Mode \py{'w'} and \py{'w+'} both truncate the file
+the moment it is opened.
+\end{answer}
+
+\begin{question}[1]
+\py{next(reader)} is generally used to:
+\begin{enumerate}[label=(\alph*)]
+  \item move to the last row \item skip the header row
+  \item close the file \item count the rows
+\end{enumerate}
+\end{question}
+\begin{answer}
+\textbf{(b) skip the header row}. It reads and discards one row, advancing
+the reader to the first data record.
+\end{answer}
+
+\begin{question}[1]
+If \py{row = ['2','Diya','92']}, what is the type and value of \py{row[2]}?
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item int, 92 \item str, \py{'92'}
+  \item float, 92.0 \item list, \py{['92']}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+\textbf{(b) str, \py{'92'}}. This is the single most important fact about
+\py{csv.reader()} --- everything comes back as a string.
+\end{answer}
+
+\begin{question}[1]
+Which of these will raise an error?
+\begin{enumerate}[label=(\alph*)]
+  \item \py{int(row[2]) + 10} \item \py{row[2] + '10'}
+  \item \py{row[2] + 10} \item \py{float(row[2]) * 2}
+\end{enumerate}
+\end{question}
+\begin{answer}
+\textbf{(c) \py{row[2] + 10}} raises a \py{TypeError} --- only a string
+may be concatenated to a string. Option (b) is
+legal but performs \emph{concatenation}, giving \py{'9210'} --- a logical
+error rather than a crash.
+\end{answer}
+
+\begin{question}[1]
+The \py{csv} module writes rows ending with the line terminator
+\rule{2cm}{0.4pt} by default.
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{\textbackslash n} \item \py{\textbackslash r\textbackslash n}
+  \item \py{\textbackslash r} \item nothing
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+\textbf{(b) \py{\textbackslash r\textbackslash n}}. This is exactly why
+\py{newline=''} matters --- see Section C.
+\end{answer}
+
+\begin{question}[1]
+Which statement writes several rows at once from a list of lists \py{L}?
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{w.writerow(L)} \item \py{w.writerows(L)}
+  \item \py{w.write(L)} \item \py{w.writeall(L)}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+\textbf{(b) \py{w.writerows(L)}}. Passing a list of lists to
+\py{writerow()} instead produces one strange row in which each list is
+written as text --- see Section E.
+\end{answer}
+
+\newpage
+\chapter{Section B --- Assertion and Reason}
+
+\noindent
+In each question two statements are given --- Assertion (A) and Reason (R).
+Choose the correct option:
+\begin{enumerate}[label=(\alph*)]
+  \item Both A and R are true, and R is the correct explanation of A.
+  \item Both A and R are true, but R is not the correct explanation of A.
+  \item A is true but R is false.
+  \item A is false but R is true.
+\end{enumerate}
+
+\begin{question}[1]
+\textbf{(A):} While writing to a CSV file the file should be opened with
+\py{newline=''}.\\
+\textbf{(R):} The \py{csv} module already writes \py{\textbackslash
+r\textbackslash n} at the end of every row.
+\end{question}
+\begin{answer}
+\textbf{(a)} --- both true and R explains A. Without \py{newline=''},
+Windows text mode translates the \py{\textbackslash n} again, producing
+\py{\textbackslash r\textbackslash r\textbackslash n} and a blank line
+between records.
+\end{answer}
+
+\begin{question}[1]
+\textbf{(A):} \py{int()} must be applied before doing arithmetic on a field
+read from a CSV file.\\
+\textbf{(R):} \py{csv.reader()} returns every field as a string.
+\end{question}
+\begin{answer}
+\textbf{(a)} --- both true and R is the correct explanation of A.
+\end{answer}
+
+\begin{question}[1]
+\textbf{(A):} A CSV file can be opened and read in Notepad.\\
+\textbf{(R):} A CSV file is stored in binary form.
+\end{question}
+\begin{answer}
+\textbf{(c)} --- A is true but R is false. A CSV file is a \emph{text} file,
+which is precisely why an editor can display it.
+\end{answer}
+
+\begin{question}[1]
+\textbf{(A):} \py{csv.writer()} can be given a file name directly.\\
+\textbf{(R):} \py{open()} returns a file object that the \py{csv} functions
+operate on.
+\end{question}
+\begin{answer}
+\textbf{(d)} --- A is false but R is true. Both \py{csv.reader()} and
+\py{csv.writer()} require a \emph{file object}; passing a file name raises
+an error.
+\end{answer}
+
+\begin{question}[1]
+\textbf{(A):} Opening an existing CSV file in \py{'w'} mode destroys its
+contents.\\
+\textbf{(R):} Mode \py{'w'} truncates the file at the moment \py{open()} is
+executed.
+\end{question}
+\begin{answer}
+\textbf{(a)} --- both true and R explains A. The data is lost at
+\emph{open} time, before any \py{writerow()} is reached.
+\end{answer}
+\newpage
+\chapter{Section C --- Very Short Answer}
+
+\begin{question}[2]
+What is a CSV file? State two advantages of using one.
+\end{question}
+\begin{answer}
+A CSV (Comma Separated Values) file is a plain \textbf{text} file that
+stores tabular data. Each line is one record, and the fields of a record are
+separated by commas.
+
+\textbf{Advantages:}
+\begin{enumerate}[label=(\arabic*)]
+  \item It is simple and human-readable, and can be opened in any text
+        editor or spreadsheet program.
+  \item It is a universal exchange format --- almost every spreadsheet,
+        database and programming language can import and export it.
+\end{enumerate}
+\end{answer}
+
+\begin{question}[2]
+Why must a CSV file be opened with \py{newline=''} while writing? Explain
+what happens if it is omitted.
+\end{question}
+\begin{answer}
+The \py{csv} module ends every row it writes with
+\py{\textbackslash r\textbackslash n}. If the file is opened \emph{without}
+\py{newline=''}, Windows text mode then translates that
+\py{\textbackslash n} into \py{\textbackslash r\textbackslash n} as well,
+so the file actually receives
+\py{\textbackslash r\textbackslash r\textbackslash n}.
+
+The result is a \textbf{blank line between every pair of records}, and a
+reader then returns an empty list \py{[]} for each of those blank lines:
+\begin{pyout}
+rows read from such a file:
+   ['A', '1']
+   []
+   ['B', '2']
+   []
+\end{pyout}
+Opening with \py{newline=''} switches the translation off and the file is
+written correctly.
+
+\textbf{Note:} on Linux and macOS there is no such translation, so the fault
+does not appear there --- but the habit must still be formed, because board
+answers and real deployments assume Windows.
+\end{answer}
+
+\begin{question}[1]
+Write the statement to import the module required for CSV handling.
+\end{question}
+\begin{answer}
+\py{import csv}
+\end{answer}
+
+\begin{question}[2]
+Write the statements to open \py{STUDENT.CSV} for reading and create a
+reader object.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+f = open("STUDENT.CSV", "r", newline="")
+r = csv.reader(f)
+\end{code}
+The file object \py{f} comes first; \py{csv.reader()} is then wrapped around
+it. Remember \py{f.close()} at the end, or use a \py{with} block.
+\end{answer}
+
+\begin{question}[1]
+What does \py{next(r)} do when \py{r} is a reader object?
+\end{question}
+\begin{answer}
+It reads and returns the \textbf{next single row}, advancing the reader by
+one. Its usual purpose is to skip the header row before processing records.
+\end{answer}
+
+\begin{question}[2]
+What is a delimiter? How do you read a CSV file in which fields are
+separated by a pipe character?
+\end{question}
+\begin{answer}
+A delimiter is the character that separates one field from the next. The
+default is the comma.
+
+\begin{code}
+r = csv.reader(f, delimiter="|")
+\end{code}
+If the delimiter is not stated, the whole line is treated as one field:
+\begin{pyout}
+with delimiter="|" :  ['X', '10']
+with the default   :  ['X|10']
+\end{pyout}
+\end{answer}
+
+\begin{question}[1]
+Which mode is used to add records to an existing CSV file without erasing
+it?
+\end{question}
+\begin{answer}
+Mode \py{'a'} (append). \py{'w'} would destroy the existing contents.
+\end{answer}
+
+\begin{question}[2]
+Why is it necessary to close a CSV file after writing?
+\end{question}
+\begin{answer}
+Data written to a file is first held in a memory buffer. \py{close()}
+\textbf{flushes} that buffer to the disk, so without it the last records may
+never actually be saved. Closing also releases the operating-system
+resources and the lock on the file. Using a \py{with} block closes the file
+automatically, even if an error occurs.
+\end{answer}
+
+\begin{question}[2]
+A CSV file has a header row. Why must it be skipped before processing, and
+what error occurs if it is not?
+\end{question}
+\begin{answer}
+The header row contains field \emph{names}, not data. For
+\py{STUDENT.CSV} it is the list of the three column titles. If it is
+processed
+like a record, \py{int(row[2])} attempts \py{int('Marks')} and raises
+\py{ValueError: invalid literal for int() with base 10: 'Marks'}.
+
+It is skipped with \py{next(r)} immediately after creating the reader.
+\end{answer}
+
+\begin{question}[2]
+Write a statement to write the single record
+\py{['6','Sneha','81']} into an already-open writer object \py{w}, and a
+statement to write a list \py{L} of several such records.
+\end{question}
+\begin{answer}
+\begin{code}
+w.writerow(['6', 'Sneha', '81'])    # one record
+w.writerows(L)                      # many records at once
+\end{code}
+\end{answer}
+
+\newpage
+\chapter{Section D --- Distinguish Between}
+
+\begin{question}[2]
+Differentiate between a text file and a CSV file.
+\end{question}
+\begin{answer}
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.18\linewidth}p{0.36\linewidth}p{0.36\linewidth}@{}}
+\toprule
+\textbf{Basis} & \textbf{Text file} & \textbf{CSV file}\\
+\midrule
+Structure & Free-form lines of text, no fixed fields &
+Tabular: every line is a record divided into fields\\
+Separator & None required & A delimiter, normally a comma\\
+Reading & \py{read()}, \py{readline()} &
+\py{csv.reader()}, which splits each line into a list\\
+Extension & \py{.txt} & \py{.csv}\\
+\bottomrule
+\end{tabular}
+\end{center}
+A CSV file \emph{is} a text file --- one that follows an agreed layout.
+\end{answer}
+
+\begin{question}[2]
+Differentiate between \py{writerow()} and \py{writerows()}.
+\end{question}
+\begin{answer}
+\py{writerow(seq)} writes \textbf{one} record; \py{seq} is a list of field
+values.
+
+\py{writerows(list\_of\_seq)} writes \textbf{many} records in a single call;
+its argument is a list of lists.
+
+\begin{code}
+w.writerow(["a","b"])                  # -> a,b
+w.writerows([["c","d"], ["e","f"]])    # -> c,d  then  e,f
+\end{code}
+\begin{pyout}
+a,b
+c,d
+e,f
+\end{pyout}
+\end{answer}
+
+\begin{question}[2]
+Differentiate between \py{csv.reader()} and \py{csv.writer()}.
+\end{question}
+\begin{answer}
+\py{csv.reader(f)} returns a \textbf{reader object} that can be iterated to
+obtain each row as a list of strings. The file must be open in a reading
+mode (\py{'r'}).
+
+\py{csv.writer(f)} returns a \textbf{writer object} with the methods
+\py{writerow()} and \py{writerows()}. The file must be open in a writing
+mode (\py{'w'} or \py{'a'}), and should carry \py{newline=''}.
+\end{answer}
+
+\begin{question}[2]
+Differentiate between opening a CSV file in \py{'w'} mode and in \py{'a'}
+mode.
+\end{question}
+\begin{answer}
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.24\linewidth}p{0.34\linewidth}p{0.34\linewidth}@{}}
+\toprule
+\textbf{Basis} & \py{'w'} & \py{'a'}\\
+\midrule
+Existing contents & Erased at \py{open()} & Preserved\\
+Writing position & Start of the empty file & End of the existing data\\
+Typical use & Creating a fresh file, or rewriting after an update &
+Adding new records to a register\\
+\bottomrule
+\end{tabular}
+\end{center}
+A frequent mistake is using \py{'w'} to add a record and destroying the
+whole file.
+\end{answer}
+
+\begin{question}[2]
+Differentiate between a CSV file and a binary file.
+\end{question}
+\begin{answer}
+A \textbf{CSV file} stores data as readable characters, can be examined in
+any editor, is portable between programs, but is larger and slower for
+numeric data and stores everything as text.
+
+A \textbf{binary file} stores data as raw bytes exactly as held in memory.
+It is compact and fast, and preserves the original data types through
+\py{pickle} --- but it is unreadable in an editor and tied to the program
+that wrote it.
+\end{answer}
+
+\begin{question}[2]
+Differentiate between \py{next(r)} and a \py{for} loop over \py{r}.
+\end{question}
+\begin{answer}
+\py{next(r)} fetches \textbf{exactly one} row and advances the reader by one
+position. It raises \py{StopIteration} if there are no rows left.
+
+A \py{for} loop iterates over \textbf{all remaining} rows, from the current
+position to the end of the file.
+
+They are usually combined: \py{next(r)} to discard the header, then a
+\py{for} loop for the records.
+\end{answer}
+
+\newpage
+\chapter{Section E --- Predict the Output}
+
+\noindent
+All questions in this section use the sample files printed at the front.
+
+\begin{question}[2]
+Predict the output:
+\begin{code}
+import csv
+f = open("STUDENT.CSV", "r")
+r = csv.reader(f)
+for row in r:
+    print(row)
+f.close()
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+['RollNo', 'Name', 'Marks']
+['1', 'Aarav', '78']
+['2', 'Diya', '92']
+['3', 'Kabir', '65']
+['4', 'Meera', '88']
+['5', 'Rohit', '45']
+\end{pyout}
+Note that the header is printed too --- \py{next(r)} was not used --- and
+that \textbf{every field is a string}, shown by the quotes.
+\end{answer}
+
+\begin{question}[3]
+Predict the output:
+\begin{code}
+import csv
+with open("STUDENT.CSV") as f:
+    r = csv.reader(f)
+    next(r)
+    row = next(r)
+    print(row, type(row))
+    print(row[2], type(row[2]))
+    print(int(row[2]) + 10)
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+['1', 'Aarav', '78'] <class 'list'>
+78 <class 'str'>
+88
+\end{pyout}
+The first \py{next(r)} discards the header, so the second returns the first
+record. Note the contrast in line 2: \py{print} displays \py{78} without
+quotes, but the type is \py{str}. Only after \py{int()} can arithmetic be
+done.
+\end{answer}
+
+\begin{question}[2]
+Predict the output:
+\begin{code}
+import csv
+with open("STUDENT.CSV") as f:
+    rows = list(csv.reader(f))
+print(len(rows))
+print(len(rows) - 1)
+print(len(rows[0]))
+print(rows[2][1])
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+6
+5
+3
+Diya
+\end{pyout}
+\py{len(rows)} counts \textbf{all} lines including the header, so the number
+of \emph{records} is one less. \py{len(rows[0])} is the number of columns.
+\py{rows[2]} is the second record (index 0 is the header), and \py{[1]}
+selects the Name field.
+\end{answer}
+
+\begin{question}[3]
+Predict the output:
+\begin{code}
+import csv
+with open("EMP.CSV") as f:
+    r = csv.reader(f)
+    next(r)
+    c = 0
+    t = 0
+    for row in r:
+        if int(row[3]) > 50000:
+            c += 1
+            t += int(row[3])
+print(c, t)
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+2 123000
+\end{pyout}
+Only Sneha (72000) and Amit (51000) exceed 50000. Rahul earns 45000 and
+Priya 38000, so both are skipped. $72000 + 51000 = 123000$.
+\end{answer}
+
+\begin{question}[3]
+Predict the exact contents of \py{W2.CSV}:
+\begin{code}
+import csv
+with open("W2.CSV", "w", newline="") as f:
+    csv.writer(f).writerow([["p","q"], ["r","s"]])
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+"['p', 'q']","['r', 's']"
+\end{pyout}
+\textbf{Explanation.} \py{writerow()} expects a list of \emph{field values}
+and was given a list of \emph{lists}. It therefore treats each inner list as
+a single field and converts it to its string form, quoting it because it
+contains commas. The intended statement was \py{writerows()}, which would
+have produced two clean rows \py{p,q} and \py{r,s}.
+\end{answer}
+
+\begin{question}[2]
+Predict the output:
+\begin{code}
+import csv
+with open("PIPE.CSV", "w", newline="") as f:
+    csv.writer(f, delimiter="|").writerows([["X","10"], ["Y","20"]])
+
+with open("PIPE.CSV") as f:
+    for row in csv.reader(f):
+        print(row)
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+['X|10']
+['Y|20']
+\end{pyout}
+The file was \emph{written} with a pipe delimiter but \emph{read} with the
+default comma. Since no comma appears anywhere, each line is returned as a
+single field. Reading with \py{csv.reader(f, delimiter="|")} would correctly
+give \py{['X','10']} and \py{['Y','20']}.
+\end{answer}
+
+\begin{question}[2]
+Predict the output:
+\begin{code}
+import csv
+with open("STUDENT.CSV") as f:
+    r = csv.reader(f)
+    next(r)
+    for row in r:
+        if row[2] > "70":
+            print(row[1], end=" ")
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+Aarav Diya Meera 
+\end{pyout}
+\textbf{Careful --- this works by accident.} The comparison
+\py{row[2] > "70"} compares \emph{strings}, character by character, not
+numbers. It happens to give the right answer for these two-digit marks, but
+it would fail badly elsewhere: the string \py{"100"} is \emph{less than}
+\py{"70"}, because \py{'1'} comes before \py{'7'}. Always convert with
+\py{int()} before comparing.
+\end{answer}
+
+\newpage
+\chapter{Section F --- Find and Correct the Errors}
+
+\begin{question}[2]
+The following code should print the total of all marks but raises an error.
+Identify it and correct the code.
+\begin{code}
+import csv
+with open("STUDENT.CSV") as f:
+    r = csv.reader(f)
+    next(r)
+    tot = 0
+    for row in r:
+        tot = tot + row[2]
+print(tot)
+\end{code}
+\end{question}
+\begin{answer}
+\textbf{Error:} \py{TypeError: unsupported operand type(s) for +: 'int' and
+'str'} --- a runtime error. \py{row[2]} is the \emph{string} \py{'78'}, and
+an integer cannot be added to a string.
+
+\textbf{Correction:}
+\begin{code}
+        tot = tot + int(row[2])
+\end{code}
+The corrected program prints \py{368}.
+\end{answer}
+
+\begin{question}[2]
+Identify and correct the errors:
+\begin{code}
+import csv
+f = open("STUDENT.CSV","r")
+r = csv.reader("STUDENT.CSV")
+for row in r
+    print(row)
+f.Close()
+\end{code}
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+f = open("STUDENT.CSV", "r")
+r = csv.reader(f)         # pass the FILE OBJECT, not the file name
+for row in r:             # colon added
+    print(row)
+f.close()                 # method names are case sensitive
+\end{code}
+\textbf{Errors:} (1) \py{csv.reader()} was given a file \emph{name} instead
+of the open file object; (2) the colon after the \py{for} header was
+missing --- a syntax error; (3) \py{f.Close()} raises an
+\py{AttributeError}, since the method is \py{close()}.
+\end{answer}
+
+\begin{question}[3]
+This code should add one record to an existing file, but the file ends up
+containing only that record. Find the error and correct it.
+\begin{code}
+import csv
+with open("EMP.CSV", "w", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["E105","Nikhil","IT","60000"])
+\end{code}
+\end{question}
+\begin{answer}
+\textbf{Error type: logical error.} Mode \py{'w'} \textbf{truncates} the
+file the moment \py{open()} executes --- every existing record is destroyed
+before the new one is written.
+
+\textbf{Correction:} use append mode.
+\begin{code}
+import csv
+with open("EMP.CSV", "a", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["E105","Nikhil","IT","60000"])
+\end{code}
+\end{answer}
+
+\begin{question}[2]
+Identify the error:
+\begin{code}
+import csv
+f = open("STUDENT.CSV")
+r = csv.reader(f)
+f.close()
+for row in r:
+    print(row)
+\end{code}
+\end{question}
+\begin{answer}
+\textbf{Error:} \py{ValueError: I/O operation on closed file.}
+
+A reader object does not hold a copy of the data --- it reads from the file
+\emph{as the loop runs}. Closing the file before iterating leaves nothing to
+read from. The \py{f.close()} must come \textbf{after} the loop, or a
+\py{with} block should be used so that closing happens automatically at the
+right moment.
+\end{answer}
+
+\begin{question}[3]
+The following program should print the name of every student scoring more
+than 75, but it crashes on the very first row. Explain and correct it.
+\begin{code}
+import csv
+with open("STUDENT.CSV") as f:
+    r = csv.reader(f)
+    for row in r:
+        if int(row[2]) > 75:
+            print(row[1])
+\end{code}
+\end{question}
+\begin{answer}
+\textbf{Error:} \py{ValueError: invalid literal for int() with base 10:
+'Marks'}.
+
+The \textbf{header row} was not skipped, so the first row handed to the
+loop holds the column titles, and \py{int('Marks')} fails immediately.
+
+\textbf{Correction} --- add one line:
+\begin{code}
+import csv
+with open("STUDENT.CSV") as f:
+    r = csv.reader(f)
+    next(r)                    # skip the header row
+    for row in r:
+        if int(row[2]) > 75:
+            print(row[1])
+\end{code}
+\begin{pyout}
+Aarav
+Diya
+Meera
+\end{pyout}
+\end{answer}
+\newpage
+\chapter{Section G --- Short Programs}
+
+\noindent
+These are the 2- and 3-mark functions the board sets. Learn the shape ---
+open, reader, skip header, loop, test, act, close --- and the condition can
+be anything.
+
+\begin{question}[2]
+Write a program to create \py{ITEM.CSV} containing a header row and two
+records.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+data = [["Code", "Item", "Qty"],
+        ["P1", "Pen",  "100"],
+        ["P2", "Book", "50"]]
+
+with open("ITEM.CSV", "w", newline="") as f:
+    w = csv.writer(f)
+    w.writerows(data)
+print("File created")
+\end{code}
+\begin{pyout}
+Code,Item,Qty
+P1,Pen,100
+P2,Book,50
+\end{pyout}
+\end{answer}
+
+\begin{question}[2]
+Write a function to display all the records of \py{STUDENT.CSV}.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+def ShowAll():
+    f = open("STUDENT.CSV", "r", newline="")
+    r = csv.reader(f)
+    for row in r:
+        print(row)
+    f.close()
+\end{code}
+\begin{pyout}
+['RollNo', 'Name', 'Marks']
+['1', 'Aarav', '78']
+['2', 'Diya', '92']
+['3', 'Kabir', '65']
+['4', 'Meera', '88']
+['5', 'Rohit', '45']
+\end{pyout}
+\end{answer}
+
+\begin{question}[3]
+Write a function \py{CountRec()} to count and display the number of records
+in \py{STUDENT.CSV}, excluding the header.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+def CountRec():
+    f = open("STUDENT.CSV", "r", newline="")
+    r = csv.reader(f)
+    next(r)                       # skip the header
+    count = 0
+    for row in r:
+        count += 1
+    f.close()
+    print("Number of records =", count)
+\end{code}
+\begin{pyout}
+Number of records = 5
+\end{pyout}
+\textbf{Note.} A one-line alternative is
+\py{count = len(list(csv.reader(f))) - 1}, where the $-1$ removes the
+header.
+\end{answer}
+
+\begin{question}[3]
+Write a function to display the details of all students who scored more than
+75 marks, and count them.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+def HighScorers():
+    f = open("STUDENT.CSV", "r", newline="")
+    r = csv.reader(f)
+    next(r)
+    n = 0
+    for row in r:
+        if int(row[2]) > 75:      # int() is essential
+            print(row[1], row[2])
+            n += 1
+    if n == 0:
+        print("No such record")
+    f.close()
+    print("Count =", n)
+\end{code}
+\begin{pyout}
+Aarav 78
+Diya 92
+Meera 88
+Count = 3
+\end{pyout}
+\end{answer}
+
+\begin{question}[3]
+Write a function to compute and display the total and the average marks of
+all students.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+def Average():
+    f = open("STUDENT.CSV", "r", newline="")
+    r = csv.reader(f)
+    next(r)
+    total = 0
+    count = 0
+    for row in r:
+        total += int(row[2])
+        count += 1
+    f.close()
+    if count == 0:
+        print("No records")
+    else:
+        print("Total   =", total)
+        print("Average =", round(total / count, 2))
+\end{code}
+\begin{pyout}
+Total   = 368
+Average = 73.6
+\end{pyout}
+\end{answer}
+
+\begin{question}[3]
+Write a function to display the name and marks of the student who scored the
+highest.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+def Topper():
+    f = open("STUDENT.CSV", "r", newline="")
+    r = csv.reader(f)
+    next(r)
+    top = None
+    for row in r:
+        if top is None or int(row[2]) > int(top[2]):
+            top = row
+    f.close()
+    if top is None:
+        print("No records")
+    else:
+        print("Topper:", top[1], top[2])
+\end{code}
+\begin{pyout}
+Topper: Diya 92
+\end{pyout}
+\textbf{Note.} \py{top = None} before the loop handles the empty-file case
+and removes the need to read the first record separately.
+\end{answer}
+
+\begin{question}[3]
+Write a function \py{Search(roll)} to display the record of a given roll
+number, or a suitable message if it is absent.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+def Search(roll):
+    f = open("STUDENT.CSV", "r", newline="")
+    r = csv.reader(f)
+    next(r)
+    found = False
+    for row in r:
+        if row[0] == str(roll):    # both sides must be strings
+            print(row)
+            found = True
+            break
+    f.close()
+    if not found:
+        print("Record not found")
+\end{code}
+\begin{pyout}
+>>> Search(3)
+['3', 'Kabir', '65']
+>>> Search(9)
+Record not found
+\end{pyout}
+\textbf{Note.} \py{row[0]} is a string, so compare it with \py{str(roll)} ---
+or convert the other way with \py{int(row[0]) == roll}. Comparing a string
+with an integer is always \py{False} and the search silently fails.
+\end{answer}
+
+\begin{question}[3]
+Write a function to add a new student record to \py{STUDENT.CSV} without
+disturbing the existing records.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+def AddRecord(roll, name, marks):
+    f = open("STUDENT.CSV", "a", newline="")   # 'a' preserves the file
+    w = csv.writer(f)
+    w.writerow([roll, name, marks])
+    f.close()
+    print("Record added")
+\end{code}
+\begin{pyout}
+>>> AddRecord(6, "Sneha", 81)
+Record added
+\end{pyout}
+\textbf{Note.} Mode \py{'a'} is essential. With \py{'w'} the whole file would
+be erased before the new record was written.
+\end{answer}
+
+\begin{question}[3]
+Write a function to display all employees of the Sales department from
+\py{EMP.CSV}.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+def SalesStaff():
+    f = open("EMP.CSV", "r", newline="")
+    r = csv.reader(f)
+    next(r)
+    for row in r:
+        if row[2] == "Sales":
+            print(row[0], row[1], row[3])
+    f.close()
+\end{code}
+\begin{pyout}
+E101 Rahul 45000
+E103 Amit 51000
+\end{pyout}
+\textbf{Note.} The department is text, so no \py{int()} is needed here ---
+but the comparison is case sensitive. Use \py{row[2].upper() == "SALES"} if
+the data may be inconsistent.
+\end{answer}
+
+\begin{question}[3]
+Write a function to display the employees earning the highest and the lowest
+salary.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+def HighLow():
+    f = open("EMP.CSV", "r", newline="")
+    r = csv.reader(f)
+    next(r)
+    hi = lo = None
+    for row in r:
+        s = int(row[3])
+        if hi is None or s > int(hi[3]):
+            hi = row
+        if lo is None or s < int(lo[3]):
+            lo = row
+    f.close()
+    print("Highest:", hi[1], hi[3])
+    print("Lowest :", lo[1], lo[3])
+\end{code}
+\begin{pyout}
+Highest: Sneha 72000
+Lowest : Priya 38000
+\end{pyout}
+\end{answer}
+
+\begin{question}[3]
+Write a function to copy all records of employees earning more than 50000
+from \py{EMP.CSV} into a new file \py{HIGH.CSV}, keeping the header.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+def CopyHigh():
+    f = open("EMP.CSV", "r", newline="")
+    g = open("HIGH.CSV", "w", newline="")
+    r = csv.reader(f)
+    w = csv.writer(g)
+
+    header = next(r)
+    w.writerow(header)            # carry the header across
+    n = 0
+    for row in r:
+        if int(row[3]) > 50000:
+            w.writerow(row)
+            n += 1
+    f.close()
+    g.close()
+    print(n, "records copied")
+\end{code}
+\begin{pyout}
+2 records copied
+
+HIGH.CSV now contains:
+EmpID,Name,Dept,Salary
+E102,Sneha,IT,72000
+E103,Amit,Sales,51000
+\end{pyout}
+\textbf{Note.} \textbf{Both} files must be closed. The source is opened in
+\py{'r'} and the destination in \py{'w'}; using \py{'a'} for the destination
+would keep appending on every run.
+\end{answer}
+
+\begin{question}[3]
+Write a function to count how many employees work in each of the departments
+Sales, IT and HR.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+def DeptCount():
+    f = open("EMP.CSV", "r", newline="")
+    r = csv.reader(f)
+    next(r)
+    d = {}
+    for row in r:
+        dept = row[2]
+        d[dept] = d.get(dept, 0) + 1
+    f.close()
+    for k in d:
+        print(k, ":", d[k])
+\end{code}
+\begin{pyout}
+Sales : 2
+IT : 1
+HR : 1
+\end{pyout}
+\textbf{Note.} \py{d.get(dept, 0) + 1} is the standard frequency idiom --- it
+supplies 0 the first time a department is seen, so no \py{KeyError} can
+occur.
+\end{answer}
+
+\begin{question}[3]
+Write a function to read a CSV file whose fields are separated by a pipe
+\py{|} instead of a comma.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+def ReadPipe():
+    f = open("PIPE.CSV", "r", newline="")
+    r = csv.reader(f, delimiter="|")     # state the delimiter
+    for row in r:
+        print(row)
+    f.close()
+\end{code}
+\begin{pyout}
+['X', '10']
+['Y', '20']
+\end{pyout}
+Without \py{delimiter="|"} each whole line would be returned as one field:
+\py{['X|10']}.
+\end{answer}
+
+\begin{question}[3]
+Write a function to display the records of \py{STUDENT.CSV} in a neat
+tabular form with headings.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+def Table():
+    f = open("STUDENT.CSV", "r", newline="")
+    r = csv.reader(f)
+    head = next(r)
+    print("%-8s %-12s %-6s" % (head[0], head[1], head[2]))
+    print("-" * 28)
+    for row in r:
+        print("%-8s %-12s %-6s" % (row[0], row[1], row[2]))
+    f.close()
+\end{code}
+\begin{pyout}
+RollNo   Name         Marks 
+----------------------------
+1        Aarav        78    
+2        Diya         92    
+3        Kabir        65    
+4        Meera        88    
+5        Rohit        45    
+\end{pyout}
+\textbf{Note.} \py{next(r)} returns the header, which is then reused as the
+column headings instead of being discarded.
+\end{answer}
+
+\newpage
+\chapter{Section H --- Long Answer and Case-Based}
+
+\begin{question}[5]
+Write a menu-driven program offering the options:
+(1) add a record, (2) display all records, (3) search by roll number,
+(4) display the class average.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+def AddRec():
+    roll  = input("Roll number: ")
+    name  = input("Name: ")
+    marks = input("Marks: ")
+    f = open("STUDENT.CSV", "a", newline="")
+    csv.writer(f).writerow([roll, name, marks])
+    f.close()
+    print("Record added")
+
+def ShowAll():
+    f = open("STUDENT.CSV", "r", newline="")
+    for row in csv.reader(f):
+        print(row)
+    f.close()
+
+def Search():
+    key = input("Roll number to search: ")
+    f = open("STUDENT.CSV", "r", newline="")
+    r = csv.reader(f)
+    next(r)
+    found = False
+    for row in r:
+        if row[0] == key:
+            print("Found:", row)
+            found = True
+            break
+    f.close()
+    if not found:
+        print("Record not found")
+
+def Average():
+    f = open("STUDENT.CSV", "r", newline="")
+    r = csv.reader(f)
+    next(r)
+    total = count = 0
+    for row in r:
+        total += int(row[2])
+        count += 1
+    f.close()
+    if count > 0:
+        print("Average =", round(total / count, 2))
+    else:
+        print("No records")
+
+# ---------------- main menu ----------------
+print("1. Add   2. Display   3. Search   4. Average")
+ch = int(input("Enter your choice (1-4): "))
+if   ch == 1: AddRec()
+elif ch == 2: ShowAll()
+elif ch == 3: Search()
+elif ch == 4: Average()
+else:         print("Invalid choice")
+\end{code}
+\textbf{Design point.} Each operation opens and closes the file itself, so
+the functions are independent and can be called in any order. The
+\py{else} branch is what makes the menu robust against an invalid entry.
+\end{answer}
+
+\begin{question}[5]
+Write a program to increase the marks of the student with roll number 5 by
+5, and save the change back to \py{STUDENT.CSV}.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+def UpdateMarks(roll, extra):
+    # STEP 1: read the whole file into memory, then close it
+    f = open("STUDENT.CSV", "r", newline="")
+    rows = list(csv.reader(f))
+    f.close()
+
+    # STEP 2: modify in memory
+    found = False
+    for i in range(1, len(rows)):          # skip index 0, the header
+        if rows[i][0] == str(roll):
+            rows[i][2] = str(int(rows[i][2]) + extra)
+            found = True
+
+    # STEP 3: reopen in 'w' and write everything back
+    f = open("STUDENT.CSV", "w", newline="")
+    csv.writer(f).writerows(rows)
+    f.close()
+    print("Updated" if found else "Roll number not found")
+\end{code}
+\begin{pyout}
+>>> UpdateMarks(5, 5)
+Updated
+
+RollNo,Name,Marks
+1,Aarav,78
+2,Diya,92
+3,Kabir,65
+4,Meera,88
+5,Rohit,50
+\end{pyout}
+\begin{pitfall}{The essential ordering}
+A CSV file cannot be edited in place. The whole content must be read into
+memory and the file \textbf{closed} \emph{before} it is reopened in
+\py{'w'} mode --- because that \py{open()} erases it. Reversing these two
+steps destroys the data irrecoverably.
+\end{pitfall}
+\end{answer}
+
+\begin{question}[5]
+\textbf{Case study.} A school stores results in \py{STUDENT.CSV} as
+\py{RollNo, Name, Marks}. Write functions to
+(a) display all students who have failed (marks below 50),
+(b) count students in each grade band (A: 80 and above, B: 60--79,
+C: below 60), and
+(c) write the failing students into \py{FAIL.CSV}.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+def Failures():                                   # (a)
+    f = open("STUDENT.CSV", "r", newline="")
+    r = csv.reader(f)
+    next(r)
+    n = 0
+    for row in r:
+        if int(row[2]) < 50:
+            print(row[0], row[1], row[2])
+            n += 1
+    f.close()
+    if n == 0:
+        print("No student has failed")
+
+def GradeBands():                                 # (b)
+    f = open("STUDENT.CSV", "r", newline="")
+    r = csv.reader(f)
+    next(r)
+    a = b = c = 0
+    for row in r:
+        m = int(row[2])
+        if m >= 80:   a += 1
+        elif m >= 60: b += 1
+        else:         c += 1
+    f.close()
+    print("Grade A :", a)
+    print("Grade B :", b)
+    print("Grade C :", c)
+
+def WriteFail():                                  # (c)
+    f = open("STUDENT.CSV", "r", newline="")
+    g = open("FAIL.CSV", "w", newline="")
+    r = csv.reader(f)
+    w = csv.writer(g)
+    w.writerow(next(r))            # copy the header
+    for row in r:
+        if int(row[2]) < 50:
+            w.writerow(row)
+    f.close()
+    g.close()
+    print("FAIL.CSV created")
+\end{code}
+\begin{pyout}
+>>> Failures()
+5 Rohit 45
+
+>>> GradeBands()
+Grade A : 2
+Grade B : 2
+Grade C : 1
+
+>>> WriteFail()
+FAIL.CSV created
+\end{pyout}
+\textbf{Note.} In \py{GradeBands} the bands are tested in \emph{descending}
+order with an \py{if-elif-else} ladder, so each condition needs only a lower
+bound.
+\end{answer}
+
+\begin{question}[4]
+Write a program to merge two CSV files with the same structure into a third
+file, keeping only one header.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+def Merge(f1, f2, out):
+    o = open(out, "w", newline="")
+    w = csv.writer(o)
+
+    a = open(f1, "r", newline="")
+    ra = csv.reader(a)
+    w.writerow(next(ra))           # header from the FIRST file only
+    for row in ra:
+        w.writerow(row)
+    a.close()
+
+    b = open(f2, "r", newline="")
+    rb = csv.reader(b)
+    next(rb)                       # DISCARD the second header
+    for row in rb:
+        w.writerow(row)
+    b.close()
+
+    o.close()
+    print("Merged into", out)
+\end{code}
+\textbf{The point of the question} is the single \py{next(rb)} with no
+\py{writerow} beside it --- the second file's header must be read past and
+thrown away, or it would appear as a data record in the middle of the merged
+file.
+\end{answer}
+
+\begin{question}[4]
+Explain, with an example, why a CSV file cannot be modified in place, and
+describe the standard technique for updating one.
+\end{question}
+\begin{answer}
+\textbf{Why in-place editing fails.} The records of a CSV file sit one after
+another with no gaps. Replacing \py{45} by \py{50} is harmless because both
+are two characters, but replacing \py{45} by \py{100} needs one extra
+character --- and there is no room for it. It would overwrite the start of
+the next record. There is no operation that inserts or deletes bytes in the
+middle of a file.
+
+\textbf{The standard three-step technique:}
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Read} the whole file into a list of lists, and
+        \textbf{close} it.
+  \item \textbf{Modify} that list in memory.
+  \item \textbf{Reopen} in \py{'w'} mode, which truncates the file, and
+        \textbf{write} everything back with \py{writerows()}.
+\end{enumerate}
+A safer variant used in practice writes to a temporary file and renames it
+afterwards, so that a crash midway does not destroy the original.
+\end{answer}
+
+\begin{question}[4]
+\textbf{Case study.} A shop keeps \py{SALES.CSV} with fields
+\py{BillNo, Customer, Amount}. Write functions to (a) display the total
+sales, and (b) display the bill numbers of all bills above 2000.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+def TotalSales():
+    f = open("SALES.CSV", "r", newline="")
+    r = csv.reader(f)
+    next(r)
+    total = 0
+    for row in r:
+        total += float(row[2])       # float: amounts may have paise
+    f.close()
+    print("Total sales =", total)
+
+def BigBills():
+    f = open("SALES.CSV", "r", newline="")
+    r = csv.reader(f)
+    next(r)
+    found = False
+    for row in r:
+        if float(row[2]) > 2000:
+            print("Bill No:", row[0], "Customer:", row[1])
+            found = True
+    f.close()
+    if not found:
+        print("No bill above 2000")
+\end{code}
+\textbf{Note.} \py{float()} rather than \py{int()} is used because money
+may carry decimals; \py{int("1500.50")} would raise a \py{ValueError}.
+\end{answer}
+
+\begin{question}[5]
+Compare text files, CSV files and binary files, and state when each should
+be used.
+\end{question}
+\begin{answer}
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.16\linewidth}p{0.25\linewidth}p{0.25\linewidth}p{0.25\linewidth}@{}}
+\toprule
+\textbf{Basis} & \textbf{Text file} & \textbf{CSV file} & \textbf{Binary file}\\
+\midrule
+Stored as & Characters & Characters, comma separated & Raw bytes\\
+Readable & Yes & Yes & No\\
+Structure & Free-form & Tabular (records and fields) & Any Python object\\
+Module & None needed & \py{csv} & \py{pickle}\\
+Data types & All text & All text & Preserved exactly\\
+Size / speed & Moderate & Moderate & Compact and fast\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{When to use which:}
+\begin{itemize}
+  \item \textbf{Text file} --- notes, logs, reports; anything without a
+        fixed record structure.
+  \item \textbf{CSV file} --- tabular data that must be exchanged with
+        spreadsheets or other programs.
+  \item \textbf{Binary file} --- storing Python objects such as lists and
+        dictionaries with their types intact, where speed and size matter
+        and the file is read only by your own program.
+\end{itemize}
+\end{answer}
+
+\newpage
+
+%=====================================================================
+\chapter{Board Paper Pattern --- CBSE Sample Paper 2026--27}
+\begin{scopebox}{How to use this section}
+These questions are \textbf{new}, written in the same format, marks and difficulty as the questions of the official \textbf{CBSE Sample Question Paper 2026--27} (Computer Science, 083) that test this chapter. None is copied from that paper. Every output shown was produced by running the code. After practising them, attempt the official paper and check it against CBSE's marking scheme:\\
+\url{https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/ComputerScience-SQP.pdf}\\ (marking scheme on the same site, cbseacademic.nic.in).
+\end{scopebox}
+\begin{center}\small\begin{tabular}{@{}clp{0.7\linewidth}@{}}\toprule
+\textbf{SQP Q} & \textbf{Marks} & \textbf{What that question asks for}\\\midrule
+33 & 4 & One function appends rows entered by the user, another reads them and computes a total\\
+\bottomrule\end{tabular}\end{center}
+\begin{question}[4]
+\textit{\small (Pattern of SQP Q33)}\par\noindent
+A CSV file \py{stock.csv} stores records [ItemCode, Name, Quantity], without a heading row.
+\begin{enumerate}[label=(\Roman*)]
+\item Write a function \py{AddItem()} that reads item details from the user and appends them to the file.
+\item Write a function \py{TotalQty()} that reads the file and returns the total quantity of all items.
+\end{enumerate}
+\end{question}
+\begin{answer}\sloppy
+\begin{code}
+import csv
+
+def AddItem():
+    f = open('stock.csv', 'a', newline='')
+    w = csv.writer(f)
+    n = int(input('How many items? '))
+    for i in range(n):
+        code = input('Item code: ')
+        name = input('Name: ')
+        qty = int(input('Quantity: '))
+        w.writerow([code, name, qty])
+    f.close()
+
+def TotalQty():
+    f = open('stock.csv', 'r', newline='')
+    total = 0
+    for row in csv.reader(f):
+        total += int(row[2])
+    f.close()
+    return total
+\end{code}
+Test: the file first held one row, \py{E05,Eraser,60}. Two items were added, then the total and the file were printed:
+\begin{pyout}
+How many items? 2
+Item code: P01
+Name: Pen
+Quantity: 120
+Item code: N02
+Name: Notebook
+Quantity: 45
+Total quantity: 225
+E05,Eraser,60
+P01,Pen,120
+N02,Notebook,45
+\end{pyout}
+\py{newline=\textquotesingle{}\textquotesingle{}} stops \py{csv.writer} from leaving blank rows on Windows.
+\end{answer}
+
+\begin{question}[4]
+\textit{\small (Pattern of SQP Q33)}\par\noindent
+Write two functions for a CSV file \py{marks.csv} with a heading row Roll, Name, Marks:
+\begin{enumerate}[label=(\Roman*)]
+\item \py{SaveMarks()}: write the heading row, then rows entered by the user.
+\item \py{Average()}: read the file and return the average marks.
+\end{enumerate}
+\end{question}
+\begin{answer}\sloppy
+\begin{code}
+import csv
+
+def SaveMarks():
+    f = open('marks.csv', 'w', newline='')
+    w = csv.writer(f)
+    w.writerow(['Roll', 'Name', 'Marks'])
+    n = int(input('How many students? '))
+    for i in range(n):
+        roll = int(input('Roll: '))
+        name = input('Name: ')
+        marks = int(input('Marks: '))
+        w.writerow([roll, name, marks])
+    f.close()
+
+def Average():
+    f = open('marks.csv', 'r', newline='')
+    r = csv.reader(f)
+    next(r)                      # skip the heading row
+    total = count = 0
+    for row in r:
+        total += int(row[2])
+        count += 1
+    f.close()
+    return total / count
+
+SaveMarks()
+print('Average marks:', Average())
+\end{code}
+Sample run:
+\begin{pyout}
+How many students? 3
+Roll: 1
+Name: Aarav
+Marks: 92
+Roll: 2
+Name: Diya
+Marks: 78
+Roll: 3
+Name: Kabir
+Marks: 65
+Average marks: 78.33333333333333
+\end{pyout}
+\py{next(r)} skips the heading row, so \py{int(\textquotesingle{}Marks\textquotesingle{})} is never attempted.
+\end{answer}
+
+\needspace{8\baselineskip}
+\begin{question}[4]
+\textit{\small (Pattern of SQP Q33)}\par\noindent
+\noindent A courier company stores its parcels in a CSV file \py{Parcel.csv}. Each record contains ParcelID, City, Weight and Charge. The file has no heading row. Write the following user-defined functions in Python:\par
+\noindent (I) \py{AddParcel()}: input the details of one parcel and append the record to the file.\par
+\noindent (II) \py{TotalCharge()}: read the file, and calculate and display the total charge of the parcels whose weight is more than 5.\par
+\end{question}
+\begin{answer}\sloppy
+\noindent (I)\par
+\begin{code}
+import csv
+
+def AddParcel():
+    pid = input("Parcel ID: ")
+    city = input("City: ")
+    weight = float(input("Weight: "))
+    charge = int(input("Charge: "))
+    f = open("Parcel.csv", "a", newline="")
+    w = csv.writer(f)
+    w.writerow([pid, city, weight, charge])
+    f.close()
+\end{code}
+\noindent {\small\textbf{Marks:} Input ½. Opening in append mode ½. Writer object ½. \py{writerow()} ½.}\par
+\noindent (II)\par
+\begin{code}
+def TotalCharge():
+    total = 0
+    f = open("Parcel.csv", "r", newline="")
+    r = csv.reader(f)
+    for row in r:
+        if float(row[2]) > 5:
+            total = total + int(row[3])
+    f.close()
+    print("Total charge:", total)
+
+TotalCharge()
+\end{code}
+\noindent If the file contains the following records\par
+\begin{filebox}
+P1,Pune,7.5,300
+P2,Delhi,5.0,220
+P3,Kochi,12.0,450
+\end{filebox}
+\noindent the output is:\par
+\begin{pyout}
+Total charge: 750
+\end{pyout}
+\noindent Each value read from a CSV file is a string, so \py{float()} and \py{int()} are needed.\par
+\noindent {\small\textbf{Marks:} Opening and reader object ½. Loop and condition with conversion 1. Total and display ½.}\par
+\end{answer}
+
+\needspace{8\baselineskip}
+\begin{question}[1]
+\noindent \py{L} is the list \py{[[\textquotedbl{}Asha\textquotedbl{}, 82], [\textquotedbl{}Ravi\textquotedbl{}, 75]]} and \py{w} is a writer object. Which statement writes the two records as two separate rows?\par
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{w.writerow(L)}
+  \item \py{w.writerows(L)}
+  \item \py{w.write(L)}
+  \item \py{w.writelines(L)}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}\sloppy
+\noindent (b) \py{w.writerows(L)}\par
+\noindent \py{writerows()} writes each inner list as one row. \py{writerow(L)} would write a single row with two values.\par
+\end{answer}
+
+
+\newpage
+\chapter{Appendix --- Quick Revision Reference}
+
+\section{A.1 \ The two skeletons}
+\begin{code}
+# ---------- READING ----------
+import csv
+f = open("FILE.CSV", "r", newline="")
+r = csv.reader(f)
+next(r)                          # skip the header
+for row in r:
+    if <condition>:              # int(row[i]) for numbers
+        print(row)
+f.close()
+
+# ---------- WRITING ----------
+import csv
+f = open("FILE.CSV", "w", newline="")    # 'a' to append
+w = csv.writer(f)
+w.writerow(["h1", "h2"])                 # one row
+w.writerows(list_of_rows)                # many rows
+f.close()
+\end{code}
+
+\section{A.2 \ Functions at a glance}
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.30\linewidth}p{0.20\linewidth}p{0.42\linewidth}@{}}
+\toprule
+\textbf{Call} & \textbf{Returns} & \textbf{Action}\\
+\midrule
+\py{csv.reader(f)}      & reader object & Iterate it to get rows as lists\\
+\py{csv.writer(f)}      & writer object & Provides \py{writerow},
+\py{writerows}\\
+\py{next(r)}            & one row (list) & Reads a single row; used to skip
+the header\\
+\py{w.writerow(seq)}    & \py{None}     & Writes one record\\
+\py{w.writerows(list)}  & \py{None}     & Writes many records\\
+\py{list(csv.reader(f))}& list of lists & The whole file at once\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{A.3 \ Mode reminder}
+\begin{center}
+\small
+\begin{tabular}{@{}cllc@{}}
+\toprule
+\textbf{Mode} & \textbf{Purpose} & \textbf{Existing data} &
+\textbf{If file absent}\\
+\midrule
+\py{'r'} & Read           & Preserved & \py{FileNotFoundError}\\
+\py{'w'} & Write fresh    & \textbf{Erased} & Created\\
+\py{'a'} & Append records & Preserved & Created\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{A.4 \ Twelve mistakes that cost marks}
+\begin{enumerate}[label=\arabic*.]
+  \item Forgetting \py{import csv}.
+  \item Passing a file \emph{name} to \py{csv.reader()} instead of the file
+        \emph{object}.
+  \item Omitting \py{newline=''} while writing, producing blank lines
+        between records on Windows.
+  \item Forgetting \py{int()} or \py{float()} before arithmetic --- every
+        field read is a \textbf{string}.
+  \item Forgetting \py{next(r)}, so the header is processed as a record
+        and \py{int()} on a column title raises a \py{ValueError}.
+  \item Comparing a string field with a number, e.g.\ \py{row[0] == 3}
+        instead of \py{row[0] == '3'} --- always \py{False}, silently.
+  \item Comparing marks as strings (\py{row[2] > "70"}); \py{"100"} is less
+        than \py{"70"}.
+  \item Using \py{'w'} to add a record and destroying the whole file.
+  \item Using \py{writerow()} where \py{writerows()} was needed, or the
+        reverse.
+  \item Closing the file before iterating the reader --- \py{ValueError:
+        I/O operation on closed file}.
+  \item Forgetting to close the \emph{second} file in a copy or merge
+        program.
+  \item Trying to edit a CSV file in place instead of the
+        read--close--modify--rewrite pattern.
+\end{enumerate}
+
+\section{A.5 \ A note on \texttt{DictReader} and \texttt{DictWriter}}
+The \py{csv} module also offers \py{csv.DictReader()}, which returns each
+row as a \emph{dictionary} keyed by the header names:
+\begin{code}
+with open("STUDENT.CSV") as f:
+    for d in csv.DictReader(f):
+        print(d["Name"], d["Marks"])
+\end{code}
+\begin{pyout}
+Aarav 78
+\end{pyout}
+This is convenient, but the prescribed syllabus names only
+\py{csv.reader()} and \py{csv.writer()}. \textbf{Use the prescribed
+functions in the examination}; treat \py{DictReader} as general knowledge.
+
+\end{document}

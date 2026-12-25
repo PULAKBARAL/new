@@ -1,0 +1,982 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>try{document.documentElement.dataset.theme=localStorage.getItem('sh-theme')==='dark'?'dark':'light'}catch(e){}</script><meta name="description" content="Database Concepts and SQL for CBSE Class 12 Computer Science (083): notes, 159 questions with answers, board-pattern practice and a self-test."><title>Database Concepts and SQL | Python Study Hub</title><link rel="canonical" href="https://pulakbaral.github.io/home/Python/chapter-sql.html"><meta property="og:type" content="website"><meta property="og:title" content="Database Concepts and SQL"><meta property="og:description" content="Database Concepts and SQL for CBSE Class 12 Computer Science (083): notes, 159 questions with answers, board-pattern practice and a self-test."><meta property="og:url" content="https://pulakbaral.github.io/home/Python/chapter-sql.html"><meta property="og:image" content="https://pulakbaral.github.io/home/Python/assets/icon-512.png"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#116657"><link rel="stylesheet" href="assets/chapters.css?v=1650bcd5"><link rel="stylesheet" href="assets/theory.css?v=1650bcd5"><script src="assets/theory.js?v=1650bcd5" defer></script><script src="assets/chapters.js?v=1650bcd5" defer></script><script src="assets/shell.js?v=1650bcd5" defer></script></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><div class="topline"><a class="brand" href="python.html">Pulak’s Study Hub <span>Computer Science</span></a><nav class="mainnav" aria-label="Main"><a href="python.html">Chapters</a><a href="mock-test.html">Mock papers</a><a href="python-lab.html">Run code</a><a href="my-revision.html">My revision</a></nav><details class="menu"><summary>Menu</summary><div class="menu-panel"><p class="menu-top"><a href="python.html">Home</a> <a href="../index.html">All subjects</a> <button type="button" id="theme-toggle">Dark screen</button></p><h2>Practise and revise</h2><div class="menu-links"><a href="mock-test.html">Mock papers</a><a href="my-revision.html">My revision</a><a href="python-lab.html">Python Lab</a><a href="sql-lab.html">SQL Lab</a><a href="quick-reference.html">Quick reference</a><a href="practical.html">Practical and viva</a><a href="syllabus.html">Syllabus checklist</a></div><h2>Class 12 chapters</h2><div class="menu-links"><a href="chapter-functions.html">Functions</a><a href="chapter-exceptions.html">Exception Handling</a><a href="chapter-text-files.html">Text Files</a><a href="chapter-binary-files.html">Binary Files</a><a href="chapter-csv.html">CSV Files</a><a href="chapter-stack.html">Stack</a><a href="chapter-networks.html">Computer Networks</a><a href="chapter-sql.html" aria-current="page">Database Concepts and SQL</a><a href="chapter-python-mysql.html">Python–MySQL</a><a href="chapter-board-pattern.html">Board Paper Pattern</a></div><h2>Class 11 chapters</h2><div class="menu-links"><a href="chapter-computer-system.html">Computer System</a><a href="chapter-number-system-encoding-schemes-and-boolean-logic.html">Number System, Encoding Schemes and Boolean Logic</a><a href="chapter-introduction-to-problem-solving.html">Introduction to Problem Solving</a><a href="chapter-getting-started-with-python.html">Getting Started with Python</a><a href="chapter-flow-of-control.html">Flow of Control</a><a href="chapter-strings.html">Strings</a><a href="chapter-lists.html">Lists</a><a href="chapter-tuples.html">Tuples</a><a href="chapter-dictionaries.html">Dictionaries</a><a href="chapter-introduction-to-python-modules.html">Introduction to Python Modules</a><a href="chapter-societal-impact.html">Societal Impact</a><a href="chapter-board-pattern.html">Board Paper Pattern</a></div></div></details></div></header><main class="wrap" id="main"><p class="crumb"><a href="python.html">Home</a> / <a href="python.html#class12">Class 12</a> / Database Concepts and SQL</p><h1 class="chapter-title">Database Concepts and SQL</h1><p class="meta">Unit 3: Database (unit total: 20 marks)</p><p class="meta"><span id="chapter-progress">159 questions</span> · <a href="downloads/CBSE_Class12_Database_SQL.pdf">Question book 1 (PDF)</a> · <a href="downloads/CBSE_Class12_SQL_Exercise_Bank.pdf">Question book 2 (PDF)</a></p><nav class="tabs" role="tablist" aria-label="Study steps"><button type="button" role="tab" data-tab="learn" id="tab-learn" aria-controls="learn" aria-selected="true">Learn</button><button type="button" role="tab" data-tab="practise" id="tab-practise" aria-controls="practise" aria-selected="false">Practise</button><button type="button" role="tab" data-tab="board" id="tab-board" aria-controls="board" aria-selected="false">Exam style</button><button type="button" role="tab" data-tab="test" id="tab-test" aria-controls="test" aria-selected="false">Test</button></nav><section class="panel" role="tabpanel" aria-labelledby="tab-learn" id="learn" data-panel="learn"><p class="easy-way">Do you want an easier start? Read the <a href="#learn-short">short lesson in simple English</a> first.</p><article class="old-theory theory-side"><nav class="theory-nav" aria-label="Lesson sections"><a href="#learn-sql-sec1">1. Understanding DB Systems</a><a href="#learn-sql-sec2">2. Anatomy of a Database</a><a href="#learn-sql-sec3">3. Introduction to SQL</a><a href="#learn-sql-sec4">4. Data Definition Language</a><a href="#learn-sql-sec5">5. Data Manipulation Language</a><a href="#learn-sql-sec6">6. The SELECT Statement</a><a href="#learn-sql-sec7">7. Summarizing &amp; Grouping</a><a href="#learn-sql-sec8">8. Joining Tables</a><a href="#learn-sql-sec-tcl">9. TCL — Transactions</a><a href="#learn-sql-practice">10. Practice Database</a><a href="#learn-short">Short lesson</a></nav><div class="theory-body">
+<section class="theory-section theory-sql" id="learn-sql-sec1" tabindex="-1"><div class="content-block">
+                    <h2>Part I: The Foundations of Relational Databases</h2>
+                    <h3 class="!text-xl !text-white">Section 1: Understanding Database Systems</h3>
+                    <p>The ability to store, manage, and retrieve data efficiently and reliably is a cornerstone of modern computing. This section explores the evolution from simple file-based storage to sophisticated Database Management Systems (DBMS), laying the groundwork for understanding the relational model that forms the core of the CBSE Class 12 syllabus.</p>
+                    
+                    <h4>1.1 From File Systems to Databases: The 'Why'</h4>
+                    <p>Before the advent of databases, data was commonly stored in individual files managed directly by the operating system. This approach, known as the file processing system, was plagued by several critical limitations:</p>
+                    <ul class="list-disc list-inside ml-4 space-y-2 mt-4">
+                        <li><strong>Data Redundancy:</strong> The unnecessary duplication of data. For instance, the 'Accounts' department and the 'Registrar's' office might both store a student's name and address in separate files.</li>
+                        <li><strong>Data Inconsistency:</strong> A direct consequence of data redundancy. If a student's address changes, it might be updated in one file but not another, creating conflicting information.</li>
+                        <li><strong>Complex Data Access:</strong> Retrieving data required writing a custom program for every new type of query, which was inflexible and slow.</li>
+                        <li><strong>Lack of Security:</strong> File systems typically offer password protection at the file level but lack granular control for complex applications.</li>
+                        <li><strong>No Concurrent Access Control:</strong> When multiple users access and modify data simultaneously, a file system offers no mechanism to prevent conflicts, leading to data corruption.</li>
+                    </ul>
+
+                    <h4>1.2 Introduction to Database Management Systems (DBMS)</h4>
+                    <p>A Database Management System (DBMS) is the software solution designed to overcome the limitations of file systems. It is a software package that allows users to create, define, maintain, and control access to a database. The DBMS acts as an intermediary between the users and the physical database. By centralizing data storage and management, a DBMS provides numerous advantages:</p>
+                    <ul class="list-disc list-inside ml-4 space-y-2 mt-4">
+                        <li><strong>Minimizing Data Redundancy:</strong> By storing data in a central repository, a DBMS can largely eliminate the need for duplicate data files.</li>
+                        <li><strong>Ensuring Data Consistency and Integrity:</strong> Since data is stored centrally, any update is immediately reflected for all users. A DBMS also enforces data integrity rules.</li>
+                        <li><strong>Improving Data Security and Sharing:</strong> A DBMS provides sophisticated security and authorization mechanisms.</li>
+                        <li><strong>Providing Data Independence:</strong> The DBMS hides the complex physical storage details from the users.</li>
+                    </ul>
+                    <p class="mt-4">Examples of popular DBMS software include MySQL, Oracle, PostgreSQL, Microsoft SQL Server, and MongoDB.</p>
+
+                    <h4>1.3 The Relational Model (RDBMS): A Structured Approach</h4>
+                    <p>An RDBMS is a DBMS based on the relational model, proposed by E. F. Codd in 1970. The fundamental principle is that all data is stored in two-dimensional tables, formally known as <strong>relations</strong>. An RDBMS not only stores data but also manages the relationships between data points stored across different tables.</p>
+                    
+                    <h5>Table 1: DBMS vs. RDBMS - A Comparative Overview</h5>
+                    <div class="overflow-x-auto"><table>
+                        <thead>
+                            <tr><th>Feature</th><th>General DBMS</th><th>Relational DBMS (RDBMS)</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Data Storage</td><td>Data is often stored in a navigational (hierarchical) or file format.</td><td>Data is exclusively stored in a tabular format (tables, i.e., relations).</td></tr>
+                            <tr><td>User Access</td><td>Often supports only a single user.</td><td>Inherently designed to support multiple concurrent users.</td></tr>
+                            <tr><td>Data Relationship</td><td>Relationships are not explicitly defined or maintained.</td><td>Explicitly maintains relationships using primary and foreign keys.</td></tr>
+                            <tr><td>Data Redundancy</td><td>Common and difficult to control.</td><td>Controls and minimizes redundancy through Normalization.</td></tr>
+                            <tr><td>Normalization</td><td>Not supported.</td><td>Supported.</td></tr>
+                            <tr><td>ACID Model</td><td>Does not necessarily adhere to ACID properties.</td><td>Adheres to ACID (Atomicity, Consistency, Isolation, Durability) properties.</td></tr>
+                        </tbody>
+                    </table></div>
+                </div></section>
+<section class="theory-section theory-sql" id="learn-sql-sec2" tabindex="-1"><div class="content-block">
+                    <h2>Section 2: Anatomy of a Relational Database</h2>
+                    <p>To work with a relational database, one must first master its vocabulary. The relational model is built upon a set of formal terms that describe the structure and properties of its components.</p>
+                    
+                    <h3>2.1 Core Terminology: The Building Blocks</h3>
+                    <ul class="list-disc list-inside ml-4 space-y-2">
+                        <li><strong>Relation:</strong> The formal, mathematical term for a <strong>table</strong>.</li>
+                        <li><strong>Tuple:</strong> The formal term for a <strong>row</strong> or a <strong>record</strong> in a relation.</li>
+                        <li><strong>Attribute:</strong> The formal term for a <strong>column</strong> or a <strong>field</strong> in a relation.</li>
+                        <li><strong>Domain:</strong> The set or pool of all permissible, atomic values for a given attribute.</li>
+                    </ul>
+
+                    <h3>2.2 Structural Properties: Measuring a Relation</h3>
+                    <ul class="list-disc list-inside ml-4 space-y-2">
+                        <li><strong>Degree:</strong> The total number of <strong>attributes (columns)</strong> it contains. The SQL command <code>DESCRIBE table_name;</code> shows the structure.</li>
+                        <li><strong>Cardinality:</strong> The total number of <strong>tuples (rows)</strong> it contains. The SQL query <code>SELECT COUNT(*) FROM table_name;</code> calculates cardinality.</li>
+                    </ul>
+
+                    <h3>2.3 The Role of Keys: Ensuring Integrity and Relationships</h3>
+                    <p>Keys are one or more attributes that serve to uniquely identify each tuple and establish links between relations.</p>
+                    <ul class="list-disc list-inside ml-4 space-y-2">
+                        <li><strong>Candidate Key:</strong> Any attribute or combination of attributes that can uniquely identify each tuple in a relation.</li>
+                        <li><strong>Primary Key:</strong> One candidate key selected to be the primary means of identifying tuples. It must be unique and cannot contain NULL values.</li>
+                        <li><strong>Alternate Key:</strong> Any remaining candidate keys after a primary key has been chosen.</li>
+                        <li><strong>Foreign Key:</strong> An attribute in one table whose values are required to match the values of the Primary Key in another table, creating a link and enforcing Referential Integrity.</li>
+                    </ul>
+
+                    <h4>Table 2: Summary of Relational Keys and Their Properties</h4>
+                    <div class="overflow-x-auto"><table>
+                        <thead>
+                            <tr><th>Key Type</th><th>Purpose</th><th>Can be NULL?</th><th>Uniqueness</th><th>How many per table?</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Primary Key</td><td>The main unique identifier for each row.</td><td>No</td><td>Must be unique</td><td>Exactly one</td></tr>
+                            <tr><td>Candidate Key</td><td>Any potential primary key.</td><td>No</td><td>Must be unique</td><td>One or more</td></tr>
+                            <tr><td>Alternate Key</td><td>A candidate key not chosen as primary.</td><td>No</td><td>Must be unique</td><td>Zero or more</td></tr>
+                            <tr><td>Foreign Key</td><td>Links to a primary key in another table.</td><td>Yes</td><td>Does not need to be unique</td><td>Zero or more</td></tr>
+                        </tbody>
+                    </table></div>
+                </div></section>
+<section class="theory-section theory-sql" id="learn-sql-sec3" tabindex="-1"><div class="content-block">
+                    <h2>Part II: Mastering Structured Query Language (SQL)</h2>
+                    <h3 class="!text-xl !text-white">Section 3: Introduction to SQL</h3>
+                    <p>Structured Query Language (SQL) is the universal standard language for communicating with and managing data held in a relational database management system.</p>
+                    <h4>3.1 The Language of Databases</h4>
+                    <p>SQL is composed of several sub-languages:</p>
+                    <ul class="list-disc list-inside ml-4 space-y-2">
+                        <li><strong>DDL (Data Definition Language):</strong> Defines and manages the structure of the database (<code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>).</li>
+                        <li><strong>DML (Data Manipulation Language):</strong> Manages the actual data within tables (<code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>).</li>
+                        <li><strong>DCL (Data Control Language):</strong> Manages user permissions (<code>GRANT</code>, <code>REVOKE</code>).</li>
+                        <li><strong>TCL (Transaction Control Language):</strong> Manages transactions (<code>COMMIT</code>, <code>ROLLBACK</code>).</li>
+                    </ul>
+                    <h4>3.2 Essential SQL Data Types</h4>
+                    <ul class="list-disc list-inside ml-4 space-y-2">
+                        <li><strong>CHAR(n):</strong> Stores a <strong>fixed-length</strong> character string. Padded with spaces if shorter than n.</li>
+                        <li><strong>VARCHAR(n):</strong> Stores a <strong>variable-length</strong> character string with a maximum length of n. More space-efficient.</li>
+                        <li><strong>INT or INTEGER:</strong> Stores whole numbers.</li>
+                        <li><strong>FLOAT or DECIMAL(p, s):</strong> Stores numbers with decimal points.</li>
+                        <li><strong>DATE:</strong> Stores date values, typically in 'YYYY-MM-DD' format.</li>
+                    </ul>
+                </div></section>
+<section class="theory-section theory-sql" id="learn-sql-sec4" tabindex="-1"><div class="content-block">
+                    <h2>Section 4: Data Definition Language (DDL)</h2>
+                    <p>DDL commands are the architect's tools for building and modifying the database structure. These commands are auto-committed.</p>
+                    <h3>4.1 CREATE Command</h3>
+                    <p>Used to build new database objects.</p>
+                    <pre><code>-- Create a new database
+CREATE DATABASE School;
+
+-- Create a new table
+CREATE TABLE Student (
+    RollNo INT PRIMARY KEY,
+    Name VARCHAR(50) NOT NULL,
+    City VARCHAR(30),
+    DOB DATE
+);</code></pre>
+                    <h3>4.2 ALTER Command</h3>
+                    <p>Used to modify the structure of an existing table.</p>
+                    <pre class="no-run"><code>-- Add a new column
+ALTER TABLE Student ADD Grade CHAR(1);
+
+-- Modify a column's data type
+ALTER TABLE Student MODIFY COLUMN City VARCHAR(50);
+
+-- Drop a column
+ALTER TABLE Student DROP COLUMN Grade;</code></pre>
+                    <h3>4.3 DROP Command</h3>
+                    <p>Used to permanently delete database objects. Use with caution.</p>
+                    <pre class="no-run"><code>-- Drop a table
+DROP TABLE Student;
+
+-- Drop a database
+DROP DATABASE School;</code></pre>
+                    <h3>4.4 SQL Constraints</h3>
+                    <p>Rules enforced on data columns to ensure accuracy and integrity.</p>
+                    <ul class="list-disc list-inside ml-4 space-y-2">
+                        <li><strong>NOT NULL:</strong> Ensures a column cannot have a NULL value.</li>
+                        <li><strong>UNIQUE:</strong> Ensures all values in a column are different.</li>
+                        <li><strong>PRIMARY KEY:</strong> A combination of NOT NULL and UNIQUE.</li>
+                        <li><strong>FOREIGN KEY:</strong> Enforces referential integrity by linking to another table's primary key.</li>
+                        <li><strong>CHECK:</strong> Ensures values satisfy a specific condition (e.g., <code>Age INT CHECK (Age >= 18)</code>).</li>
+                        <li><strong>DEFAULT:</strong> Provides a default value for a column when none is specified.</li>
+                    </ul>
+                </div></section>
+<section class="theory-section theory-sql" id="learn-sql-sec5" tabindex="-1"><div class="content-block">
+                    <h2>Section 5: Data Manipulation Language (DML)</h2>
+                    <p>DML commands are used to populate, modify, and remove the data within the tables.</p>
+                    <h3>5.1 INSERT INTO Command</h3>
+                    <p>Adds new rows into a table.</p>
+                    <pre class="no-run"><code>-- Recommended syntax (specifying columns)
+INSERT INTO Student (RollNo, Name, City)
+VALUES (101, 'Arun Sharma', 'Delhi');
+
+-- Relies on column order (requires all values)
+INSERT INTO Student 
+VALUES (102, 'Bhavna Singh', 'Mumbai', '2005-08-15');</code></pre>
+                    <h3>5.2 UPDATE Command</h3>
+                    <p>Modifies existing records. The <code>WHERE</code> clause is critical to target the correct rows.</p>
+                    <pre class="no-run"><code>-- Correct usage with WHERE
+UPDATE Student
+SET City = 'Chennai'
+WHERE RollNo = 101;
+
+-- DANGEROUS: This updates ALL rows
+-- UPDATE Student SET City = 'Chennai';</code></pre>
+                    <h3>5.3 DELETE Command</h3>
+                    <p>Removes records. The <code>WHERE</code> clause is critical.</p>
+                    <pre class="no-run"><code>-- Correct usage with WHERE
+DELETE FROM Student
+WHERE RollNo = 102;
+
+-- DANGEROUS: This deletes ALL records
+-- DELETE FROM Student;</code></pre>
+                </div></section>
+<section class="theory-section theory-sql" id="learn-sql-sec6" tabindex="-1"><div class="content-block">
+                    <h2>Section 6: The Art of the Query: The SELECT Statement</h2>
+                    <p>The <code>SELECT</code> statement is arguably the most frequently used and powerful SQL command. It is used to retrieve or "query" data from one or more database tables.</p>
+                    <h3>6.1 Basic Retrieval</h3>
+                    <pre class="no-run"><code>-- Select specific columns
+SELECT Name, City FROM Student;
+
+-- Select all columns
+SELECT * FROM Student;</code></pre>
+
+                    <h3>6.1a DISTINCT — Remove Duplicate Rows <span style="background:#7f1d1d;color:#fca5a5;font-size:0.65rem;padding:2px 6px;border-radius:9999px;font-weight:700;margin-left:6px;">Board</span></h3>
+                    <p><code>DISTINCT</code> removes duplicate values from the result set. It is placed immediately after <code>SELECT</code>.</p>
+                    <pre><code>-- Without DISTINCT: shows all city values including duplicates
+SELECT City FROM Employee;
+
+-- With DISTINCT: shows each unique city only once
+SELECT DISTINCT City FROM Employee;
+
+-- DISTINCT with multiple columns: treats combination as unique
+SELECT DISTINCT Dept, City FROM Employee;</code></pre>
+                    <div class="overflow-x-auto"><table>
+                        <thead><tr><th>Without DISTINCT</th><th>With DISTINCT</th></tr></thead>
+                        <tbody>
+                            <tr><td>Delhi<br>Mumbai<br>Delhi<br>Chennai<br>Mumbai</td><td>Delhi<br>Mumbai<br>Chennai</td></tr>
+                        </tbody>
+                    </table></div>
+
+                    <h3>6.2 Filtering with WHERE and Special Operators</h3>
+                    <p>The <code>WHERE</code> clause filters rows before any grouping or aggregation. The table below shows all operators — CBSE tests all of them:</p>
+
+                    <h4>6.2a Comparison Operators</h4>
+                    <pre><code>-- Basic comparisons
+SELECT * FROM Employee WHERE Salary > 30000;
+SELECT * FROM Employee WHERE Dept = 'HR';
+SELECT * FROM Employee WHERE Salary != 25000;   -- or &lt;&gt;</code></pre>
+
+                    <h4>6.2b BETWEEN ... AND ... <span style="background:#7f1d1d;color:#fca5a5;font-size:0.65rem;padding:2px 6px;border-radius:9999px;font-weight:700;margin-left:6px;">Board</span></h4>
+                    <p>Selects rows where a column value falls within an <strong>inclusive</strong> range. Equivalent to <code>val &gt;= low AND val &lt;= high</code>.</p>
+                    <pre><code>-- Salary between 30000 and 50000 (inclusive)
+SELECT Name, Salary FROM Employee
+WHERE Salary BETWEEN 30000 AND 50000;
+
+-- NOT BETWEEN
+SELECT Name FROM Employee
+WHERE Salary NOT BETWEEN 30000 AND 50000;
+
+-- Works with dates
+SELECT * FROM Employee
+WHERE DOJ BETWEEN '2020-01-01' AND '2023-12-31';</code></pre>
+
+                    <h4>6.2c IN Operator <span style="background:#7f1d1d;color:#fca5a5;font-size:0.65rem;padding:2px 6px;border-radius:9999px;font-weight:700;margin-left:6px;">Board</span></h4>
+                    <p><code>IN</code> lets you specify a list of possible values for a column. Shorter than writing multiple <code>OR</code> conditions.</p>
+                    <pre><code>-- Using IN (shorter than writing OR)
+SELECT Name, City FROM Employee
+WHERE City IN ('Delhi', 'Mumbai', 'Chennai');
+
+-- Equivalent using OR
+SELECT Name, City FROM Employee
+WHERE City = 'Delhi' OR City = 'Mumbai' OR City = 'Chennai';
+
+-- NOT IN
+SELECT Name FROM Employee
+WHERE Dept NOT IN ('HR', 'Admin');</code></pre>
+
+                    <h4>6.2d LIKE Operator — Pattern Matching <span style="background:#7f1d1d;color:#fca5a5;font-size:0.65rem;padding:2px 6px;border-radius:9999px;font-weight:700;margin-left:6px;">Board</span></h4>
+                    <p><code>LIKE</code> is used for pattern-based string matching. Two wildcards are used:</p>
+                    <div class="overflow-x-auto"><table>
+                        <thead><tr><th>Wildcard</th><th>Meaning</th><th>Example Pattern</th><th>Matches</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>%</code></td><td>Matches zero or more characters</td><td><code>'A%'</code></td><td>Any name starting with A</td></tr>
+                            <tr><td><code>_</code> (underscore)</td><td>Matches exactly one character</td><td><code>'_ita'</code></td><td>Anita, Rita, but not Sunita</td></tr>
+                        </tbody>
+                    </table></div>
+                    <pre class="no-run"><code>-- Names starting with 'A'
+SELECT Name FROM Employee WHERE Name LIKE 'A%';
+
+-- Names ending with 'a'
+SELECT Name FROM Employee WHERE Name LIKE '%a';
+
+-- Names containing 'ar' anywhere
+SELECT Name FROM Employee WHERE Name LIKE '%ar%';
+
+-- Names with exactly 4 characters
+SELECT Name FROM Employee WHERE Name LIKE '____';
+
+-- Names where 2nd character is 'i'
+SELECT Name FROM Employee WHERE Name LIKE '_i%';
+
+-- NOT LIKE
+SELECT Name FROM Employee WHERE Name NOT LIKE 'A%';</code></pre>
+
+                    <h4>6.2e IS NULL / IS NOT NULL <span style="background:#7f1d1d;color:#fca5a5;font-size:0.65rem;padding:2px 6px;border-radius:9999px;font-weight:700;margin-left:6px;">Board</span></h4>
+                    <p><code>NULL</code> means "unknown" or "no value". You <strong>cannot</strong> use <code>= NULL</code> — you must use <code>IS NULL</code> or <code>IS NOT NULL</code>.</p>
+                    <pre><code>-- Find employees with no phone number recorded
+SELECT Name FROM Employee WHERE Phone IS NULL;
+
+-- Find employees who have a phone number
+SELECT Name, Phone FROM Employee WHERE Phone IS NOT NULL;
+
+-- WRONG (will always return empty result)
+-- SELECT * FROM Employee WHERE Phone = NULL;  ← Never write this</code></pre>
+                    <div style="background:rgba(127,29,29,0.25);border-left:4px solid #ef4444;padding:0.75rem 1rem;margin:0.5rem 0;border-radius:0.25rem;">
+                        <strong style="color:#fca5a5;">Common Exam Error:</strong> <code>WHERE column = NULL</code> is <strong>always wrong</strong> in SQL. NULL is not equal to anything, not even itself. Always use <code>IS NULL</code> or <code>IS NOT NULL</code>.
+                    </div>
+                    <h3>6.3 Sorting Results with ORDER BY</h3>
+                    <p>Sorts the result set. <code>ASC</code> (ascending) is default, <code>DESC</code> for descending.</p>
+                    <pre class="no-run"><code>-- Sort by name in descending order
+SELECT Name, Marks FROM Student ORDER BY Marks DESC;
+
+-- Sort by City, then by Grade
+SELECT Name, City, Grade FROM Student ORDER BY City ASC, Grade DESC;</code></pre>
+                    <h3>6.4 Single-Row Functions</h3>
+                    <h4>Table 3: Essential SQL Single-Row Functions</h4>
+                    <div class="overflow-x-auto"><table class="cards">
+                        <thead>
+                            <tr><th>Category</th><th>Function</th><th>Description</th><th>Example Usage</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td data-label="Category">Text</td><td data-label="Function">UPPER(str)</td><td data-label="Description">Converts a string to uppercase.</td><td data-label="Example Usage"><code>SELECT UPPER(Name) FROM Student;</code></td></tr>
+                            <tr><td data-label="Category">Text</td><td data-label="Function">LOWER(str)</td><td data-label="Description">Converts a string to lowercase.</td><td data-label="Example Usage"><code>SELECT * FROM Student WHERE LOWER(City) = 'delhi';</code></td></tr>
+                            <tr><td data-label="Category">Text</td><td data-label="Function">SUBSTR(str, start, len)</td><td data-label="Description">Extracts a substring.</td><td data-label="Example Usage"><code>SELECT SUBSTR(Name, 1, 3) FROM Student;</code></td></tr>
+                            <tr><td data-label="Category">Text</td><td data-label="Function">LENGTH(str)</td><td data-label="Description">Returns the number of characters.</td><td data-label="Example Usage"><code>SELECT Name FROM Student WHERE LENGTH(Name) > 15;</code></td></tr>
+                            <tr><td data-label="Category">Text</td><td data-label="Function">INSTR(str, substr)</td><td data-label="Description">Returns the starting position of substr.</td><td data-label="Example Usage"><code>SELECT INSTR('DATABASE', 'BASE');</code> (Returns 5)</td></tr>
+                            <tr><td data-label="Category">Numeric</td><td data-label="Function">ROUND(num, places)</td><td data-label="Description">Rounds a number.</td><td data-label="Example Usage"><code>SELECT ROUND(85.768, 2);</code> (Returns 85.77)</td></tr>
+                            <tr><td data-label="Category">Numeric</td><td data-label="Function">MOD(n, m)</td><td data-label="Description">Returns the remainder.</td><td data-label="Example Usage"><code>SELECT MOD(10, 3);</code> (Returns 1)</td></tr>
+                            <tr><td data-label="Category">Numeric</td><td data-label="Function">POWER(n, m)</td><td data-label="Description">Returns n raised to the power of m.</td><td data-label="Example Usage"><code>SELECT POWER(3, 2);</code> (Returns 9)</td></tr>
+                            <tr><td data-label="Category">Date</td><td data-label="Function">NOW() or SYSDATE()</td><td data-label="Description">Returns the current date and time.</td><td data-label="Example Usage"><code>SELECT NOW();</code></td></tr>
+                            <tr><td data-label="Category">Date</td><td data-label="Function">MONTH(date)</td><td data-label="Description">Extracts the month number.</td><td data-label="Example Usage"><code>SELECT MONTH('2025-08-15');</code> (Returns 8)</td></tr>
+                            <tr><td data-label="Category">Date</td><td data-label="Function">YEAR(date)</td><td data-label="Description">Extracts the year.</td><td data-label="Example Usage"><code>SELECT YEAR('2025-08-15');</code> (Returns 2025)</td></tr>
+                            <tr><td data-label="Category">Date</td><td data-label="Function">DAYNAME(date)</td><td data-label="Description">Returns the name of the weekday.</td><td data-label="Example Usage"><code>SELECT DAYNAME('2025-12-25');</code> (Returns 'Thursday')</td></tr>
+                        </tbody>
+                    </table></div>
+                </div></section>
+<section class="theory-section theory-sql" id="learn-sql-sec7" tabindex="-1"><div class="content-block">
+                    <h2>Section 7: Summarizing and Grouping Data</h2>
+                    <p>Aggregate functions perform a calculation across a set of rows to return a single, summary value. These are essential for data analysis and reporting.</p>
+                    <h3>7.1 Aggregate Functions</h3>
+                    <ul class="list-disc list-inside ml-4 space-y-2">
+                        <li><strong>COUNT():</strong> Counts rows. <code>COUNT(*)</code> counts all rows, <code>COUNT(column)</code> counts non-NULL values, <code>COUNT(DISTINCT column)</code> counts unique non-NULL values.</li>
+                        <li><strong>SUM():</strong> Calculates the total sum of a numeric column.</li>
+                        <li><strong>AVG():</strong> Calculates the average of a numeric column.</li>
+                        <li><strong>MAX():</strong> Returns the highest value from a column.</li>
+                        <li><strong>MIN():</strong> Returns the lowest value from a column.</li>
+                    </ul>
+                    <h3>7.2 Organizing Data with GROUP BY</h3>
+                    <p>The <code>GROUP BY</code> clause is used in conjunction with aggregate functions to group rows that have the same values in one or more columns into summary rows. It collapses multiple records into one, allowing aggregate functions to operate on each distinct group.</p>
+                    <pre class="no-run"><code>-- Count the number of students in each city
+SELECT City, COUNT(*)
+FROM Student
+GROUP BY City;</code></pre>
+                    <h3>7.3 Filtering Groups with HAVING</h3>
+                    <p>The <code>HAVING</code> clause is used to filter groups created by <code>GROUP BY</code> based on the result of an aggregate function. <code>WHERE</code> filters rows before grouping; <code>HAVING</code> filters groups after grouping.</p>
+                    <pre class="no-run"><code>-- List only those cities with more than 10 students
+SELECT City, COUNT(*)
+FROM Student
+GROUP BY City
+HAVING COUNT(*) > 10;</code></pre>
+                    <h4>Table 4: Differentiating WHERE and HAVING Clauses</h4>
+                    <div class="overflow-x-auto"><table>
+                        <thead>
+                            <tr><th>Basis of Difference</th><th>WHERE Clause</th><th>HAVING Clause</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Purpose</td><td>Filters individual rows before any grouping occurs.</td><td>Filters entire groups of rows after they have been created by GROUP BY.</td></tr>
+                            <tr><td>Placement</td><td>Appears before the <code>GROUP BY</code> clause.</td><td>Must appear after the <code>GROUP BY</code> clause.</td></tr>
+                            <tr><td>Use with Aggregates</td><td>Cannot be used with aggregate functions.</td><td>Is specifically designed to be used with aggregate functions.</td></tr>
+                        </tbody>
+                    </table></div>
+                </div></section>
+<section class="theory-section theory-sql" id="learn-sql-sec8" tabindex="-1"><div class="content-block">
+                    <h2>Section 8: Joining Tables</h2>
+                    <p>A truly relational database stores data across multiple, normalized tables. Joins are the mechanism used to combine rows from two or more of these tables into a single result set based on a related column, allowing for powerful and complex queries.</p>
+                    <h3>8.1 Introduction to Joins</h3>
+                    <p>The purpose of a join is to retrieve data from multiple tables as if it were a single, unified table. The relationship between the tables is typically established through a primary key-foreign key link. The CBSE syllabus focuses on two types of joins: Equi Join and Natural Join.</p>
+                    <h3>8.2 Equi Join</h3>
+                    <p>An Equi Join is any join that uses an equality operator (=) in the join condition. It combines rows that have matching values in the specified columns. The most common way to write an equi join is using the <code>INNER JOIN... ON</code> syntax.</p>
+                    <pre class="no-run"><code>-- To get the name of each student and the course they are enrolled in.
+SELECT Student.Name, Course.CourseName
+FROM Student
+INNER JOIN Course ON Student.RollNo = Course.RollNo;</code></pre>
+                    <h3>8.3 Natural Join</h3>
+                    <p>A Natural Join is a specific type of equi join that automatically joins tables based on all columns that have the same name. It does not require an <code>ON</code> clause, and the joining columns appear only once in the result.</p>
+                    <pre class="no-run"><code>-- If the common column is named RollNo in both tables.
+SELECT Name, CourseName
+FROM Student
+NATURAL JOIN Course;</code></pre>
+                    <p><strong>Note:</strong> While syntactically simpler, <code>NATURAL JOIN</code> can be risky if tables have identically named columns that don't represent the same logical data. <code>INNER JOIN...ON</code> is generally safer and more explicit.</p>
+
+                    <h3>8.4 Cartesian Product (Cross Join)</h3>
+                    <p>A Cartesian product results when two tables are joined with <strong>no join condition</strong>. Every row from the first table is combined with every row from the second table. If Table A has <em>m</em> rows and Table B has <em>n</em> rows, the result has <em>m × n</em> rows.</p>
+                    <pre class="no-run"><code>-- Cartesian product: no WHERE/ON condition
+SELECT Student.Name, Course.CourseName
+FROM Student, Course;
+-- If Student has 5 rows and Course has 3 rows → 15 rows in output</code></pre>
+                    <div style="background:rgba(127,29,29,0.25);border-left:4px solid #ef4444;padding:0.75rem 1rem;margin:0.5rem 0;border-radius:0.25rem;">
+                        <strong style="color:#fca5a5;">CBSE Exam Note:</strong> A Cartesian product is usually the <em>result of a forgotten join condition</em>. It is correct only when you actually need all combinations (rare). Always check that your query has a proper WHERE or ON clause when joining tables.
+                    </div>
+                </div></section>
+<section class="theory-section theory-sql" id="learn-sql-sec-tcl" tabindex="-1"><div class="content-block">
+                    <h2>Section 9: Transaction Control Language (TCL) <span style="background:#7f1d1d;color:#fca5a5;font-size:0.7rem;padding:2px 8px;border-radius:9999px;font-weight:700;margin-left:8px;">CBSE Class 12</span></h2>
+                    <p>TCL commands manage <strong>transactions</strong> in SQL. A transaction is a sequence of SQL operations treated as a single logical unit of work — either all operations succeed, or none of them take effect.</p>
+
+                    <h3>9.1 What is a Transaction?</h3>
+                    <p>A transaction must satisfy four properties (ACID):</p>
+                    <div class="overflow-x-auto"><table>
+                        <thead><tr><th>Property</th><th>Meaning</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Atomicity</strong></td><td>All operations succeed or all fail — no partial execution</td></tr>
+                            <tr><td><strong>Consistency</strong></td><td>DB moves from one valid state to another</td></tr>
+                            <tr><td><strong>Isolation</strong></td><td>Concurrent transactions don't interfere</td></tr>
+                            <tr><td><strong>Durability</strong></td><td>Committed changes are permanent (survive crashes)</td></tr>
+                        </tbody>
+                    </table></div>
+
+                    <h3>9.2 TCL Commands</h3>
+                    <div class="overflow-x-auto"><table>
+                        <thead><tr><th>Command</th><th>Description</th><th>When to use</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>COMMIT</code></td><td>Permanently saves all changes made since the last COMMIT or ROLLBACK</td><td>After successful DML operations you want to keep</td></tr>
+                            <tr><td><code>ROLLBACK</code></td><td>Undoes all changes since the last COMMIT (restores previous state)</td><td>When an error occurs and you want to discard changes</td></tr>
+                            <tr><td><code>SAVEPOINT name</code></td><td>Creates a named checkpoint within a transaction</td><td>To rollback to a specific point (not the full transaction)</td></tr>
+                            <tr><td><code>ROLLBACK TO name</code></td><td>Reverts to a specific SAVEPOINT (partial rollback)</td><td>To undo only part of a transaction</td></tr>
+                        </tbody>
+                    </table></div>
+                    <pre class="no-run"><code>-- Example: Bank transfer transaction
+-- Transfer ₹5000 from Account A to Account B
+
+START TRANSACTION;
+
+UPDATE Account SET Balance = Balance - 5000 WHERE AccNo = 'A';
+SAVEPOINT after_debit;
+
+UPDATE Account SET Balance = Balance + 5000 WHERE AccNo = 'B';
+
+-- If everything is fine:
+COMMIT;   -- Both updates are permanently saved
+
+-- If an error occurs after the debit:
+-- ROLLBACK TO after_debit;  -- Undoes only the credit operation
+-- Or to undo everything:
+-- ROLLBACK;   -- Undoes both operations</code></pre>
+
+                    <h3>9.3 DDL vs DML — Auto-commit vs Manual Commit</h3>
+                    <div class="overflow-x-auto"><table>
+                        <thead><tr><th>Command Type</th><th>Examples</th><th>Commit behaviour</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>DDL</strong></td><td>CREATE, ALTER, DROP</td><td style="color:#86efac;font-weight:600;">Auto-committed — cannot be rolled back</td></tr>
+                            <tr><td><strong>DML</strong></td><td>INSERT, UPDATE, DELETE</td><td style="color:#fde68a;font-weight:600;">Require explicit COMMIT to save; can be rolled back before commit</td></tr>
+                        </tbody>
+                    </table></div>
+
+                    <h3>9.4 Key Points for CBSE Exams</h3>
+                    <ul class="list-disc list-inside ml-4 space-y-2">
+                        <li><code>COMMIT</code> makes changes permanent; they cannot be undone by <code>ROLLBACK</code> afterwards.</li>
+                        <li><code>ROLLBACK</code> can only undo changes that have not yet been committed.</li>
+                        <li><code>SAVEPOINT</code> allows partial rollbacks within a transaction.</li>
+                        <li>DDL commands (CREATE, DROP, ALTER) are automatically committed — <code>ROLLBACK</code> cannot undo them.</li>
+                        <li>If a session ends abnormally (crash), uncommitted DML is automatically rolled back.</li>
+                    </ul>
+                </div></section>
+<section class="theory-section theory-sql" id="learn-sql-practice" tabindex="-1"><div class="content-block">
+                    <h2>Section 9: Practice Database Schema</h2>
+                    <p>This section provides a sample company database schema to be used for practice queries. Understanding the relationships between these tables is key to writing effective joins.</p>
+                    
+                    <div class="flex items-center space-x-4 my-4 p-3 bg-gray-800 rounded-lg">
+                        <h4 class="text-lg">Legend:</h4>
+                        <span class="px-3 py-1 text-sm font-semibold rounded-md pk-key">Primary Key</span>
+                        <span class="px-3 py-1 text-sm font-semibold rounded-md fk-key">Foreign Key</span>
+                        <span class="px-3 py-1 text-sm font-semibold rounded-md attr-key">Attribute</span>
+                    </div>
+
+                    <h4>Employee Table</h4>
+                    <div class="overflow-x-auto">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th class="pk-key">emp_id</th>
+                                <th class="attr-key">first_name</th>
+                                <th class="attr-key">last_name</th>
+                                <th class="attr-key">birth_date</th>
+                                <th class="attr-key">sex</th>
+                                <th class="attr-key">salary</th>
+                                <th class="fk-key">super_id</th>
+                                <th class="fk-key">branch_id</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>100</td><td>David</td><td>Wallace</td><td>1967-11-17</td><td>M</td><td>250,000</td><td>NULL</td><td>1</td></tr>
+                            <tr><td>101</td><td>Jan</td><td>Levinson</td><td>1961-05-11</td><td>F</td><td>110,000</td><td>100</td><td>1</td></tr>
+                            <tr><td>102</td><td>Michael</td><td>Scott</td><td>1964-03-15</td><td>M</td><td>75,000</td><td>100</td><td>2</td></tr>
+                            <tr><td>103</td><td>Angela</td><td>Martin</td><td>1971-06-25</td><td>F</td><td>63,000</td><td>102</td><td>2</td></tr>
+                            <tr><td>104</td><td>Kelly</td><td>Kapoor</td><td>1980-02-05</td><td>F</td><td>55,000</td><td>102</td><td>2</td></tr>
+                            <tr><td>105</td><td>Stanley</td><td>Hudson</td><td>1958-02-19</td><td>M</td><td>69,000</td><td>102</td><td>2</td></tr>
+                            <tr><td>106</td><td>Josh</td><td>Porter</td><td>1969-09-05</td><td>M</td><td>78,000</td><td>100</td><td>3</td></tr>
+                            <tr><td>107</td><td>Andy</td><td>Bernard</td><td>1973-07-22</td><td>M</td><td>65,000</td><td>106</td><td>3</td></tr>
+                            <tr><td>108</td><td>Jim</td><td>Halpert</td><td>1978-10-01</td><td>M</td><td>71,000</td><td>106</td><td>3</td></tr>
+                        </tbody>
+                    </table>
+                    </div>
+
+                    <div>
+                        <h4>Branch Table</h4>
+                        <div class="overflow-x-auto"><table>
+                            <thead>
+                                <tr><th class="pk-key">branch_id</th><th class="attr-key">branch_name</th><th class="fk-key">mgr_id</th><th class="attr-key">mgr_start_date</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1</td><td>Corporate</td><td>100</td><td>2006-02-09</td></tr>
+                                <tr><td>2</td><td>Scranton</td><td>102</td><td>1992-04-06</td></tr>
+                                <tr><td>3</td><td>Stamford</td><td>106</td><td>1998-02-13</td></tr>
+                            </tbody>
+                        </table></div>
+                    </div>
+                    <div>
+                        <h4>Client Table</h4>
+                        <div class="overflow-x-auto"><table>
+                            <thead>
+                                <tr><th class="pk-key">client_id</th><th class="attr-key">client_name</th><th class="fk-key">branch_id</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>400</td><td>Dunmore Highschool</td><td>2</td></tr>
+                                <tr><td>401</td><td>Lackawana Country</td><td>2</td></tr>
+                                <tr><td>402</td><td>FedEx</td><td>3</td></tr>
+                                <tr><td>403</td><td>John Daly Law, LLC</td><td>3</td></tr>
+                                <tr><td>404</td><td>Scranton Whitepages</td><td>2</td></tr>
+                                <tr><td>405</td><td>Times Newspaper</td><td>3</td></tr>
+                                <tr><td>406</td><td>FedEx</td><td>2</td></tr>
+                            </tbody>
+                        </table></div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-8 mt-8">
+                        <div>
+                            <h4>Works_With Table</h4>
+                            <div class="overflow-x-auto"><table>
+                                <thead>
+                                    <tr><th class="pk-key">emp_id</th><th class="pk-key">client_id</th><th class="attr-key">total_sales</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>105</td><td>400</td><td>55,000</td></tr>
+                                    <tr><td>102</td><td>401</td><td>267,000</td></tr>
+                                    <tr><td>108</td><td>402</td><td>22,500</td></tr>
+                                    <tr><td>107</td><td>403</td><td>5,000</td></tr>
+                                    <tr><td>108</td><td>403</td><td>12,000</td></tr>
+                                    <tr><td>105</td><td>404</td><td>33,000</td></tr>
+                                    <tr><td>107</td><td>405</td><td>26,000</td></tr>
+                                    <tr><td>102</td><td>406</td><td>15,000</td></tr>
+                                    <tr><td>105</td><td>406</td><td>130,000</td></tr>
+                                </tbody>
+                            </table></div>
+                        </div>
+                        <div>
+                            <h4>Branch_Supplier Table</h4>
+                            <div class="overflow-x-auto"><table>
+                                <thead>
+                                    <tr><th class="pk-key">branch_id</th><th class="pk-key">supplier_name</th><th class="attr-key">supply_type</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>2</td><td>Hammer Mill</td><td>Paper</td></tr>
+                                    <tr><td>2</td><td>Uni-ball</td><td>Writing Utensils</td></tr>
+                                    <tr><td>3</td><td>Patriot Paper</td><td>Paper</td></tr>
+                                    <tr><td>2</td><td>J.T. Forms & Labels</td><td>Custom Forms</td></tr>
+                                    <tr><td>3</td><td>Uni-ball</td><td>Writing Utensils</td></tr>
+                                    <tr><td>3</td><td>Hammer Mill</td><td>Paper</td></tr>
+                                    <tr><td>3</td><td>Stamford Lables</td><td>Custom Forms</td></tr>
+                                </tbody>
+                            </table></div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 space-y-4">
+                        <h3>Company Database Code</h3>
+                        <h4>Table Creation and Foreign Key Setup</h4>
+<pre class="no-run"><code>CREATE TABLE employee (
+  emp_id INT PRIMARY KEY,
+  first_name VARCHAR(40),
+  last_name VARCHAR(40),
+  birth_date DATE,
+  sex VARCHAR(1),
+  salary INT,
+  super_id INT,
+  branch_id INT
+);
+
+CREATE TABLE branch (
+  branch_id INT PRIMARY KEY,
+  branch_name VARCHAR(40),
+  mgr_id INT,
+  mgr_start_date DATE,
+  FOREIGN KEY(mgr_id) REFERENCES employee(emp_id) ON DELETE SET NULL
+);
+
+ALTER TABLE employee
+ADD FOREIGN KEY(branch_id)
+REFERENCES branch(branch_id)
+ON DELETE SET NULL;
+
+ALTER TABLE employee
+ADD FOREIGN KEY(super_id)
+REFERENCES employee(emp_id)
+ON DELETE SET NULL;
+
+CREATE TABLE client (
+  client_id INT PRIMARY KEY,
+  client_name VARCHAR(40),
+  branch_id INT,
+  FOREIGN KEY(branch_id) REFERENCES branch(branch_id) ON DELETE SET NULL
+);
+
+CREATE TABLE works_with (
+  emp_id INT,
+  client_id INT,
+  total_sales INT,
+  PRIMARY KEY(emp_id, client_id),
+  FOREIGN KEY(emp_id) REFERENCES employee(emp_id) ON DELETE CASCADE,
+  FOREIGN KEY(client_id) REFERENCES client(client_id) ON DELETE CASCADE
+);
+
+CREATE TABLE branch_supplier (
+  branch_id INT,
+  supplier_name VARCHAR(40),
+  supply_type VARCHAR(40),
+  PRIMARY KEY(branch_id, supplier_name),
+  FOREIGN KEY(branch_id) REFERENCES branch(branch_id) ON DELETE CASCADE
+);</code></pre>
+
+                        <h4>Data Insertion</h4>
+<pre><code>
+-- Corporate Branch
+INSERT INTO employee VALUES(100, 'David', 'Wallace', '1967-11-17', 'M', 250000, NULL, NULL);
+INSERT INTO branch VALUES(1, 'Corporate', 100, '2006-02-09');
+UPDATE employee SET branch_id = 1 WHERE emp_id = 100;
+INSERT INTO employee VALUES(101, 'Jan', 'Levinson', '1961-05-11', 'F', 110000, 100, 1);
+
+-- Scranton Branch
+INSERT INTO employee VALUES(102, 'Michael', 'Scott', '1964-03-15', 'M', 75000, 100, NULL);
+INSERT INTO branch VALUES(2, 'Scranton', 102, '1992-04-06');
+UPDATE employee SET branch_id = 2 WHERE emp_id = 102;
+INSERT INTO employee VALUES(103, 'Angela', 'Martin', '1971-06-25', 'F', 63000, 102, 2);
+INSERT INTO employee VALUES(104, 'Kelly', 'Kapoor', '1980-02-05', 'F', 55000, 102, 2);
+INSERT INTO employee VALUES(105, 'Stanley', 'Hudson', '1958-02-19', 'M', 69000, 102, 2);
+
+-- Stamford Branch
+INSERT INTO employee VALUES(106, 'Josh', 'Porter', '1969-09-05', 'M', 78000, 100, NULL);
+INSERT INTO branch VALUES(3, 'Stamford', 106, '1998-02-13');
+UPDATE employee SET branch_id = 3 WHERE emp_id = 106;
+INSERT INTO employee VALUES(107, 'Andy', 'Bernard', '1973-07-22', 'M', 65000, 106, 3);
+INSERT INTO employee VALUES(108, 'Jim', 'Halpert', '1978-10-01', 'M', 71000, 106, 3);
+
+-- BRANCH SUPPLIER
+INSERT INTO branch_supplier VALUES(2, 'Hammer Mill', 'Paper');
+INSERT INTO branch_supplier VALUES(2, 'Uni-ball', 'Writing Utensils');
+INSERT INTO branch_supplier VALUES(3, 'Patriot Paper', 'Paper');
+INSERT INTO branch_supplier VALUES(2, 'J.T. Forms & Labels', 'Custom Forms');
+INSERT INTO branch_supplier VALUES(3, 'Uni-ball', 'Writing Utensils');
+INSERT INTO branch_supplier VALUES(3, 'Hammer Mill', 'Paper');
+INSERT INTO branch_supplier VALUES(3, 'Stamford Lables', 'Custom Forms');
+
+-- CLIENT
+INSERT INTO client VALUES(400, 'Dunmore Highschool', 2);
+INSERT INTO client VALUES(401, 'Lackawana Country', 2);
+INSERT INTO client VALUES(402, 'FedEx', 3);
+INSERT INTO client VALUES(403, 'John Daly Law, LLC', 3);
+INSERT INTO client VALUES(404, 'Scranton Whitepages', 2);
+INSERT INTO client VALUES(405, 'Times Newspaper', 3);
+INSERT INTO client VALUES(406, 'FedEx', 2);
+
+-- WORKS_WITH
+INSERT INTO works_with VALUES(105, 400, 55000);
+INSERT INTO works_with VALUES(102, 401, 267000);
+INSERT INTO works_with VALUES(108, 402, 22500);
+INSERT INTO works_with VALUES(107, 403, 5000);
+INSERT INTO works_with VALUES(108, 403, 12000);
+INSERT INTO works_with VALUES(105, 404, 33000);
+INSERT INTO works_with VALUES(107, 405, 26000);
+INSERT INTO works_with VALUES(102, 406, 15000);
+INSERT INTO works_with VALUES(105, 406, 130000);
+</code></pre>
+                        
+                        <h3>Working with Queries</h3>
+                        <h4>Basic SELECT Queries</h4>
+<pre><code>-- Find all employees ordered by salary
+SELECT * FROM employee ORDER BY salary DESC;
+
+-- Find the first 5 employees
+SELECT * FROM employee LIMIT 5;
+
+-- Find first_name and last_name, aliased as forename and surname
+SELECT first_name AS forename, last_name AS surname FROM employee;
+
+-- Find all distinct genders
+SELECT DISTINCT sex FROM employee;
+</code></pre>
+
+                        <h4>Aggregate Functions</h4>
+<pre><code>-- Find the number of female employees born after 1970
+SELECT COUNT(emp_id) FROM employee WHERE sex = 'F' AND birth_date >= '1971-01-01';
+
+-- Find the average salary of all male employees
+SELECT AVG(salary) FROM employee WHERE sex = 'M';
+
+-- Find out how many males and females there are
+SELECT sex, COUNT(sex) FROM employee GROUP BY sex;
+
+-- Find the total sales for each salesman
+SELECT emp_id, SUM(total_sales) FROM works_with GROUP BY emp_id;
+</code></pre>
+
+                        <h4>Wildcards, UNION, and Joins</h4>
+<pre><code>-- Find any client whose name ends in 'LLC'
+SELECT * FROM client WHERE client_name LIKE '%LLC';
+
+-- Find a list of all employee and branch names
+SELECT first_name FROM employee
+UNION
+SELECT branch_name FROM branch;
+
+-- Find all branches and the names of their managers (INNER JOIN)
+SELECT e.emp_id, e.first_name, b.branch_name 
+FROM employee e
+JOIN branch b ON e.emp_id = b.mgr_id;
+
+-- List ALL employees and the branch they manage (LEFT JOIN)
+-- Employees who are not managers still appear, with NULL as branch_name
+SELECT e.emp_id, e.first_name, b.branch_name 
+FROM employee e
+LEFT JOIN branch b ON e.emp_id = b.mgr_id;
+</code></pre>
+
+                        <h4>Nested Queries</h4>
+<pre><code>-- Find names of all employees who have sold over 30,000 to a single client
+SELECT e.first_name, e.last_name
+FROM employee e
+WHERE e.emp_id IN (
+    SELECT w.emp_id
+    FROM works_with w
+    WHERE w.total_sales > 30000
+);
+</code></pre>
+
+                        <h3>ON DELETE Rules</h3>
+                        <p>We have used ‘on delete’ and ON DELETE CASCADE</p>
+                        <ul class="list-disc list-inside ml-4 space-y-2 mt-4">
+                            <li><strong>ON DELETE SET NULL:</strong> If we delete any employee record from employee table then it sets its record with NULL in branch table.
+                            <br><strong>Exp –</strong> Suppose if we delete emp_id = 102 from employee table, this 102 id is also present in branch table as a mgr_id. This mgr_id will set to NULL. And in employee table super_id which were 102 are now set to NULL.
+<pre class="no-run"><code>CREATE TABLE branch (
+  branch_id INT PRIMARY KEY,
+  branch_name VARCHAR(40),
+  mgr_id INT,
+  mgr_start_date DATE,
+  FOREIGN KEY(mgr_id) REFERENCES employee(emp_id) ON DELETE SET NULL
+);
+delete from employee where emp_id = 102;
+select * from employee;
+select * from branch;</code></pre>
+                            </li>
+                            <li><strong>ON DELETE CASCADE:</strong> When we delete branch_id from branch table it will delete all the rows whose branch_id is 2 in branch_supplier table.
+<pre class="no-run"><code>CREATE TABLE branch_supplier (
+  branch_id INT,
+  supplier_name VARCHAR(40),
+  supply_type VARCHAR(40),
+  PRIMARY KEY(branch_id, supplier_name),
+  FOREIGN KEY(branch_id) REFERENCES branch(branch_id) ON DELETE CASCADE
+);
+delete from branch where branch_id = 2;</code></pre>
+                            <strong>Note –</strong> ON DELETE CASCADE is used here because in branch_supplier table branch_id is foreign key as well as part of primary composite key also. That’s why we have use ON DELETE CASCADE. If we delete branch_id = 2 in branch table then it will delete branch_id in branch_supplier also.
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-8 space-y-6">
+                        <h3>Practice Questions</h3>
+                        
+                        <h4>Easy Questions (1-20)</h4>
+                        <ol class="list-decimal list-inside space-y-4">
+                            <li>Find all information about all employees. <div class="answer"><pre><code>SELECT * FROM Employee;</code></pre></div></li>
+                            <li>Find the first name, last name, and salary of all employees, ordered by salary from highest to lowest. <div class="answer"><pre><code>SELECT first_name, last_name, salary FROM Employee ORDER BY salary DESC;</code></pre></div></li>
+                            <li>Find the total number of employees. <div class="answer"><pre><code>SELECT COUNT(emp_id) FROM Employee;</code></pre></div></li>
+                            <li>Find all unique branch IDs from the Client table. <div class="answer"><pre><code>SELECT DISTINCT branch_id FROM Client;</code></pre></div></li>
+                            <li>Find the name and birth date of the oldest employee. <div class="answer"><pre><code>SELECT first_name, last_name, birth_date FROM Employee ORDER BY birth_date ASC LIMIT 1;</code></pre></div></li>
+                            <li>Find the average salary of all employees. <div class="answer"><pre><code>SELECT AVG(salary) FROM Employee;</code></pre></div></li>
+                            <li>Find the total sales recorded. <div class="answer"><pre><code>SELECT SUM(total_sales) FROM Works_With;</code></pre></div></li>
+                            <li>Find all employees who are female and earn more than $60,000. <div class="answer"><pre><code>SELECT first_name, last_name, salary FROM Employee WHERE sex = 'F' AND salary > 60000;</code></pre></div></li>
+                            <li>How many clients are there? <div class="answer"><pre><code>SELECT COUNT(*) FROM Client;</code></pre></div></li>
+                            <li>Find all suppliers who provide 'Paper'. <div class="answer"><pre><code>SELECT supplier_name FROM Branch_Supplier WHERE supply_type = 'Paper';</code></pre></div></li>
+                            <li>Find all employees with the last name 'Martin' or 'Halpert'. <div class="answer"><pre><code>SELECT * FROM Employee WHERE last_name IN ('Martin', 'Halpert');</code></pre></div></li>
+                            <li>Find the single largest sale amount. <div class="answer"><pre><code>SELECT MAX(total_sales) FROM Works_With;</code></pre></div></li>
+                            <li>How many distinct supervisor IDs (super_id) are there in the Employee table? <div class="answer"><pre><code>SELECT COUNT(DISTINCT super_id) FROM Employee;</code></pre></div></li>
+                            <li>Find all branch names ordered alphabetically. <div class="answer"><pre><code>SELECT branch_name FROM Branch ORDER BY branch_name;</code></pre></div></li>
+                            <li>Find all employees born in the 1960s (1960 to 1969). <div class="answer"><pre><code>SELECT * FROM Employee WHERE birth_date BETWEEN '1960-01-01' AND '1969-12-31';</code></pre></div></li>
+                            <li>Find the number of sales transactions recorded. <div class="answer"><pre><code>SELECT COUNT(*) FROM Works_With;</code></pre></div></li>
+                            <li>Find all employees whose first name starts with 'A'. <div class="answer"><pre><code>SELECT * FROM Employee WHERE first_name LIKE 'A%';</code></pre></div></li>
+                            <li>Find all information from the Branch table for the 'Stamford' branch. <div class="answer"><pre><code>SELECT * FROM Branch WHERE branch_name = 'Stamford';</code></pre></div></li>
+                            <li>What is the salary of 'Josh Porter'? <div class="answer"><pre><code>SELECT salary FROM Employee WHERE first_name = 'Josh' AND last_name = 'Porter';</code></pre></div></li>
+                            <li>Find the number of suppliers for branch ID 2. <div class="answer"><pre><code>SELECT COUNT(supplier_name) FROM Branch_Supplier WHERE branch_id = 2;</code></pre></div></li>
+                        </ol>
+
+                        <h4 class="pt-6">Medium Questions (21-40)</h4>
+                        <ol class="list-decimal list-inside space-y-4" start="21">
+                            <li>Find the names of all employees who work at the 'Scranton' branch. <div class="answer"><pre><code>SELECT first_name, last_name FROM Employee WHERE branch_id = (SELECT branch_id FROM Branch WHERE branch_name = 'Scranton');</code></pre></div></li>
+                            <li>Find the names of all clients served by the 'Stamford' branch. <div class="answer"><pre><code>SELECT client_name FROM Client WHERE branch_id = (SELECT branch_id FROM Branch WHERE branch_name = 'Stamford');</code></pre></div></li>
+                            <li>Find the first and last names of all branch managers. <div class="answer"><pre><code>SELECT first_name, last_name FROM Employee WHERE emp_id IN (SELECT mgr_id FROM Branch);</code></pre></div></li>
+                            <li>Find all employees who have made a sale. <div class="answer"><pre><code>SELECT first_name, last_name FROM Employee WHERE emp_id IN (SELECT emp_id FROM Works_With);</code></pre></div></li>
+                            <li>Find the names of clients who have worked with 'Michael Scott'. <div class="answer"><pre><code>SELECT client_name FROM Client WHERE client_id IN (SELECT client_id FROM Works_With WHERE emp_id = (SELECT emp_id FROM Employee WHERE first_name = 'Michael' AND last_name = 'Scott'));</code></pre></div></li>
+                            <li>Find the total number of sales made by employees from the 'Scranton' branch. <div class="answer"><pre><code>SELECT COUNT(*) FROM Works_With WHERE emp_id IN (SELECT emp_id FROM Employee WHERE branch_id = (SELECT branch_id FROM Branch WHERE branch_name = 'Scranton'));</code></pre></div></li>
+                            <li>Find employees whose salary is above the company's average salary. <div class="answer"><pre><code>SELECT first_name, last_name, salary FROM Employee WHERE salary > (SELECT AVG(salary) FROM Employee);</code></pre></div></li>
+                            <li>Find all sales that are greater than the average of all sales. <div class="answer"><pre><code>SELECT * FROM Works_With WHERE total_sales > (SELECT AVG(total_sales) FROM Works_With);</code></pre></div></li>
+                            <li>Find the names of employees supervised by 'David Wallace'. <div class="answer"><pre><code>SELECT first_name, last_name FROM Employee WHERE super_id = (SELECT emp_id FROM Employee WHERE first_name = 'David' AND last_name = 'Wallace');</code></pre></div></li>
+                            <li>Find the total sales for each employee by emp_id. <div class="answer"><pre><code>SELECT emp_id, SUM(total_sales) FROM Works_With GROUP BY emp_id;</code></pre></div></li>
+                            <li>Find the number of employees in each branch. Show branch_id and the count. <div class="answer"><pre><code>SELECT branch_id, COUNT(emp_id) FROM Employee GROUP BY branch_id;</code></pre></div></li>
+                            <li>Find any employee who has not made a sale. <div class="answer"><pre><code>SELECT first_name, last_name FROM Employee WHERE emp_id NOT IN (SELECT DISTINCT emp_id FROM Works_With);</code></pre></div></li>
+                            <li>Find the branch_id that has more than 2 employees. <div class="answer"><pre><code>SELECT branch_id FROM Employee GROUP BY branch_id HAVING COUNT(emp_id) > 2;</code></pre></div></li>
+                            <li>Find all suppliers that supply to the 'Scranton' branch. <div class="answer"><pre><code>SELECT supplier_name FROM Branch_Supplier WHERE branch_id = (SELECT branch_id FROM Branch WHERE branch_name = 'Scranton');</code></pre></div></li>
+                            <li>Find the total sales for each client by client_id. Order by total sales descending. <div class="answer"><pre><code>SELECT client_id, SUM(total_sales) AS client_total FROM Works_With GROUP BY client_id ORDER BY client_total DESC;</code></pre></div></li>
+                            <li>Find the name of the employee who made the single largest sale. <div class="answer"><pre class="no-run"><code>SELECT first_name, last_name FROM Employee WHERE emp_id = (SELECT emp_id FROM Works_With ORDER BY total_sales DESC LIMIT 1);</code></pre></div></li>
+                            <li>Find all clients who are not located in the same branch as 'Times Newspaper'. <div class="answer"><pre><code>SELECT client_name FROM Client WHERE branch_id != (SELECT branch_id FROM Client WHERE client_name = 'Times Newspaper');</code></pre></div></li>
+                            <li>Find the number of clients for each branch. Show branch_id and the count. <div class="answer"><pre><code>SELECT branch_id, COUNT(client_id) FROM Client GROUP BY branch_id;</code></pre></div></li>
+                            <li>Find all employees who are not managers. <div class="answer"><pre><code>SELECT first_name, last_name FROM Employee WHERE emp_id NOT IN (SELECT mgr_id FROM Branch WHERE mgr_id IS NOT NULL);</code></pre></div></li>
+                            <li>Find the client_id who has spent the most money in total. <div class="answer"><pre class="no-run"><code>SELECT client_id FROM Works_With GROUP BY client_id ORDER BY SUM(total_sales) DESC LIMIT 1;</code></pre></div></li>
+                        </ol>
+
+                        <h4 class="pt-6">Hard Questions (41-60)</h4>
+                        <ol class="list-decimal list-inside space-y-4" start="41">
+                            <li>Find the name of the manager of the branch that has the most clients. <div class="answer"><pre class="no-run"><code>SELECT first_name, last_name FROM Employee WHERE emp_id = (SELECT mgr_id FROM Branch WHERE branch_id = (SELECT branch_id FROM Client GROUP BY branch_id ORDER BY COUNT(client_id) DESC LIMIT 1));</code></pre></div></li>
+                            <li>Find the names of employees whose salary is greater than their direct supervisor's salary. <div class="answer"><pre><code>SELECT E1.first_name, E1.last_name FROM Employee E1 WHERE E1.salary > (SELECT E2.salary FROM Employee E2 WHERE E2.emp_id = E1.super_id);</code></pre></div></li>
+                            <li>List employees who work in a branch that has a supplier named 'Hammer Mill'. <div class="answer"><pre><code>SELECT first_name, last_name FROM Employee WHERE branch_id IN (SELECT branch_id FROM Branch_Supplier WHERE supplier_name = 'Hammer Mill');</code></pre></div></li>
+                            <li>Find the client who has the highest total sales from the branch managed by 'Michael Scott'. <div class="answer"><pre class="no-run"><code>SELECT client_name FROM Client WHERE client_id = (SELECT client_id FROM Works_With WHERE emp_id IN (SELECT emp_id FROM Employee WHERE branch_id = (SELECT branch_id FROM Branch WHERE mgr_id = (SELECT emp_id FROM Employee WHERE first_name = 'Michael' AND last_name = 'Scott'))) GROUP BY client_id ORDER BY SUM(total_sales) DESC LIMIT 1);</code></pre></div></li>
+                            <li>Find the employee who has the highest total sales and also manages a branch. <div class="answer"><pre class="no-run"><code>SELECT first_name, last_name FROM Employee WHERE emp_id = (SELECT emp_id FROM Works_With WHERE emp_id IN (SELECT mgr_id FROM Branch) GROUP BY emp_id ORDER BY SUM(total_sales) DESC LIMIT 1);</code></pre></div></li>
+                            <li>For each employee, show their name and the total sales of their entire branch. <div class="answer"><pre><code>SELECT e.first_name, e.last_name, (SELECT SUM(w.total_sales) FROM Works_With w WHERE w.emp_id IN (SELECT e2.emp_id FROM Employee e2 WHERE e2.branch_id = e.branch_id)) AS branch_total_sales FROM Employee e;</code></pre></div></li>
+                            <li>Find employees whose salary is greater than the average salary of their respective branch. (Correlated Subquery) <div class="answer"><pre><code>SELECT first_name, last_name, salary FROM Employee e1 WHERE salary > (SELECT AVG(salary) FROM Employee e2 WHERE e2.branch_id = e1.branch_id);</code></pre></div></li>
+                            <li>Find the branch name with the highest average salary. <div class="answer"><pre class="no-run"><code>SELECT branch_name FROM Branch WHERE branch_id = (SELECT branch_id FROM Employee GROUP BY branch_id ORDER BY AVG(salary) DESC LIMIT 1);</code></pre></div></li>
+                            <li>List clients who are served by an employee who is supervised by 'Michael Scott'. <div class="answer"><pre><code>SELECT client_name FROM Client WHERE client_id IN (SELECT client_id FROM Works_With WHERE emp_id IN (SELECT emp_id FROM Employee WHERE super_id = (SELECT emp_id FROM Employee WHERE first_name = 'Michael' AND last_name = 'Scott')));</code></pre></div></li>
+                            <li>Find any branch that has no clients. <div class="answer"><pre><code>SELECT branch_name FROM Branch b WHERE NOT EXISTS (SELECT 1 FROM Client c WHERE c.branch_id = b.branch_id);</code></pre></div></li>
+                            <li>Find the name of the employee who made the second-highest total sale (sum of all their sales). <div class="answer"><pre class="no-run"><code>SELECT e.first_name, e.last_name FROM Employee e WHERE e.emp_id = (SELECT emp_id FROM Works_With GROUP BY emp_id ORDER BY SUM(total_sales) DESC LIMIT 1 OFFSET 1);</code></pre></div></li>
+                            <li>List all suppliers who supply to more than one branch. <div class="answer"><pre><code>SELECT supplier_name FROM Branch_Supplier GROUP BY supplier_name HAVING COUNT(DISTINCT branch_id) > 1;</code></pre></div></li>
+                            <li>Show employee names and classify them as 'Manager' or 'Staff'. <div class="answer"><pre><code>SELECT first_name, last_name, CASE WHEN emp_id IN (SELECT mgr_id FROM Branch WHERE mgr_id IS NOT NULL) THEN 'Manager' ELSE 'Staff' END AS role FROM Employee;</code></pre></div></li>
+                            <li>Find the name of the branch whose manager started most recently. <div class="answer"><pre><code>SELECT branch_name FROM Branch WHERE mgr_start_date = (SELECT MAX(mgr_start_date) FROM Branch);</code></pre></div></li>
+                            <li>List employees who work at a branch located in 'Corporate' headquarters. <div class="answer"><pre><code>SELECT first_name, last_name FROM Employee WHERE branch_id = (SELECT branch_id FROM Branch WHERE branch_name = 'Corporate');</code></pre></div></li>
+                            <li>Find the total sales for each sex ('M', 'F'). <div class="answer"><pre><code>SELECT e.sex, (SELECT SUM(w.total_sales) FROM Works_With w WHERE w.emp_id IN (SELECT e2.emp_id FROM Employee e2 WHERE e2.sex = e.sex)) as total_sales FROM Employee e GROUP BY e.sex;</code></pre></div></li>
+                            <li>Find the name of the oldest employee in the 'Scranton' branch. <div class="answer"><pre><code>SELECT first_name, last_name FROM Employee WHERE birth_date = (SELECT MIN(birth_date) FROM Employee WHERE branch_id = (SELECT branch_id FROM Branch WHERE branch_name = 'Scranton')) AND branch_id = (SELECT branch_id FROM Branch WHERE branch_name = 'Scranton');</code></pre></div></li>
+                            <li>Find the client who made the smallest single purchase. <div class="answer"><pre><code>SELECT client_name FROM Client WHERE client_id = (SELECT client_id FROM Works_With ORDER BY total_sales ASC LIMIT 1);</code></pre></div></li>
+                            <li>List every client and the name of their branch's manager. <div class="answer"><pre><code>SELECT c.client_name, (SELECT e.first_name FROM Employee e WHERE e.emp_id = (SELECT b.mgr_id FROM Branch b WHERE b.branch_id = c.branch_id)) AS manager_name FROM Client c;</code></pre></div></li>
+                            <li>Find all employees who work in the same branch as 'Angela Martin'. (Do not include Angela herself). <div class="answer"><pre><code>SELECT first_name, last_name FROM Employee WHERE branch_id = (SELECT branch_id FROM Employee WHERE first_name = 'Angela' AND last_name = 'Martin') AND emp_id != (SELECT emp_id FROM Employee WHERE first_name = 'Angela' AND last_name = 'Martin');</code></pre></div></li>
+                        </ol>
+                    </div>
+                </div></section>
+<section class="theory-section short-lesson" id="learn-short" tabindex="-1"><h2>Short lesson: Database Concepts and SQL</h2><p class="meta">In simple English. It also has: SHOW DATABASES, USE, SHOW TABLES, and adding or removing a primary key.</p><article class="learn-guide"><p>Three teachers keep three copies of a club register. If one teacher corrects a mistake, the other two copies stay wrong. With a <strong>database</strong>, all teachers use the same records. The database can check each entry with rules. The teachers can also ask it many different questions about the same data.</p><nav aria-label="In this lesson" class="learn-index"><strong>In this lesson</strong><ol><li><a href="#learn-read-a-relational-table">Read a relational table</a></li><li><a href="#learn-define-the-structure-in-mysql">Define the structure in MySQL</a></li><li><a href="#learn-select-columns-and-filter-rows">Select columns and filter rows</a></li><li><a href="#learn-aggregate-and-group">Aggregate and group</a></li><li><a href="#learn-combine-two-tables">Combine two tables</a></li><li><a href="#learn-modify-data-and-structure">Modify data and structure</a></li><li><a href="#learn-quick-revision">Quick revision</a></li></ol></nav>
+<h2 id="learn-read-a-relational-table" tabindex="-1">Read a relational table</h2>
+<p>A database is a collection of related data that is kept in good order. A <strong>database management system (DBMS)</strong> is the software for a database. With it we define, store and read the data. It also controls who can use the data. MySQL is a <strong>relational DBMS</strong>: it keeps the data in tables that are related to each other. We keep the clubs in one table and the pupils in another table. So the same data is not written many times. There are also fewer mistakes when we change something.</p>
+<p>This lesson uses the small table <strong>Pupil</strong>. The names and marks are only examples. <strong>NULL</strong> means that there is no value. Here it means that the score is not recorded.</p>
+<table>
+<thead><tr><th scope="col">Roll</th><th scope="col">Name</th><th scope="col">ClubID</th><th scope="col">Score</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Asha</td><td>10</td><td>80</td></tr>
+<tr><td>2</td><td>Aman</td><td>10</td><td>90</td></tr>
+<tr><td>3</td><td>Ira</td><td>20</td><td>70</td></tr>
+<tr><td>4</td><td>Dev</td><td>20</td><td>NULL</td></tr>
+<tr><td>5</td><td>Nila</td><td>30</td><td>60</td></tr>
+</tbody>
+</table>
+<p>A <strong>relation</strong> is a table. A <strong>tuple</strong> is a row. An <strong>attribute</strong> is a column with a name. The <strong>domain</strong> of an attribute is the set of allowed values, such as whole numbers from 0 to 100. The <strong>degree</strong> is the number of attributes. Pupil has degree 4. The <strong>cardinality</strong> is the number of rows. Pupil has cardinality 5. The row of Dev also counts, even though the score is missing.</p>
+<h3>Identify records and relationships</h3>
+<p>A <strong>candidate key</strong> is an attribute, or a group of attributes, that is different for each tuple. It has no attribute that is not needed. Suppose each pupil has a roll number and an admission number. Both are always there, and no two pupils have the same one. Then both are candidate keys. We choose one of them as the <strong>primary key</strong>. The others are <strong>alternate keys</strong>. A key of more than one attribute is called a <strong>composite key</strong>.</p>
+<p>A <strong>foreign key</strong> is an attribute that refers to a key in another table. Sometimes it refers to a key in the same table. Here Pupil.ClubID refers to Club.ClubID. Many pupils can be in the same club, so a ClubID can come many times in Pupil. Name is not a good key. In these five rows all names are different, but later a second Asha can come.</p>
+<table>
+<thead><tr><th scope="col">ClubID</th><th scope="col">ClubName</th></tr></thead>
+<tbody>
+<tr><td>10</td><td>Art</td></tr>
+<tr><td>20</td><td>Music</td></tr>
+<tr><td>30</td><td>Chess</td></tr>
+</tbody>
+</table>
+<h2 id="learn-define-the-structure-in-mysql" tabindex="-1">Define the structure in MySQL</h2>
+<p>We work with a database in <strong>Structured Query Language (SQL)</strong>. In SQL we say what data or what change we want. <strong>DDL</strong> (Data Definition Language) makes and changes the structure. Its commands are CREATE, ALTER and DROP. <strong>DML</strong> (Data Manipulation Language) changes the rows. Its commands are INSERT, UPDATE and DELETE. SELECT reads data. Many books count SELECT as a DML command too. Use a new database for this practice. Run the CREATE commands only once.</p>
+<table>
+<thead><tr><th scope="col">Type or constraint</th><th scope="col">What it is for</th></tr></thead>
+<tbody>
+<tr><td><code>INT</code> and <code>FLOAT</code></td><td>INT is for whole numbers. FLOAT is for numbers with a decimal part. FLOAT values are approximate (not always exact).</td></tr>
+<tr><td><code>CHAR(n)</code> and <code>VARCHAR(n)</code></td><td>CHAR is for text with a fixed length, such as a code of two letters. VARCHAR is for text of different lengths, up to n characters.</td></tr>
+<tr><td><code>DATE</code></td><td>A date. We usually write it as <code>'2026-08-15'</code>: year, month, day.</td></tr>
+<tr><td><code>NOT NULL</code></td><td>There must be a value. An empty string is also a value.</td></tr>
+<tr><td><code>UNIQUE</code></td><td>The same value cannot come twice. But MySQL allows many NULLs in a UNIQUE column, if the column can be NULL.</td></tr>
+<tr><td><code>PRIMARY KEY</code></td><td>Each row has a different value, and NULL is not allowed. A table can have only one primary key. This key can have more than one column.</td></tr>
+</tbody>
+</table>
+<p>A <strong>constraint</strong> is a rule for the values in a column. The last three rows of the table are constraints.</p>
+<p><strong>For understanding only:</strong> The program below also has the line <code>FOREIGN KEY … REFERENCES</code>. With this line MySQL checks each ClubID in Pupil that is not NULL. It must exist in <code>Club</code>. The idea of a foreign key is in the syllabus. But for <code>CREATE TABLE</code> learn the three constraints in the table above. You can practise without the FOREIGN KEY line. Then also remove the comma after <code>Score INT</code>.</p>
+<pre class="no-run"><code class="language-sql">SHOW DATABASES;
+CREATE DATABASE SchoolDemo;
+USE SchoolDemo;
+CREATE TABLE Club (
+    ClubID INT PRIMARY KEY,
+    ClubName VARCHAR(25) NOT NULL UNIQUE
+);
+CREATE TABLE Pupil (
+    Roll INT PRIMARY KEY,
+    Name VARCHAR(30) NOT NULL,
+    ClubID INT,
+    Score INT,
+    FOREIGN KEY (ClubID) REFERENCES Club(ClubID)
+);
+SHOW TABLES;
+DESCRIBE Pupil;</code></pre>
+<p><code>SHOW DATABASES</code> lists the databases. <code>USE</code> chooses the database that you want to work with. <code>SHOW TABLES</code> lists its tables. <code>DESCRIBE</code> shows the columns of a table. Check the names and the types there before you write a query. A <strong>query</strong> is a question to the database.</p>
+<p>Now we add the rows. Put in the clubs first, because each pupil row refers to a club.</p>
+<pre class="no-run"><code class="language-sql">INSERT INTO Club VALUES (10,'Art'), (20,'Music'), (30,'Chess');
+INSERT INTO Pupil (Roll, Name, ClubID, Score) VALUES
+    (1,'Asha',10,80), (2,'Aman',10,90),
+    (3,'Ira',20,70), (4,'Dev',20,NULL), (5,'Nila',30,60);</code></pre>
+<h2 id="learn-select-columns-and-filter-rows" tabindex="-1">Select columns and filter rows</h2>
+<p>After SELECT we write the columns that we want. This choice of columns is called <strong>projection</strong>. We can also write a calculation there. After WHERE we write a <strong>condition</strong>. It chooses the rows. <code>AS</code> gives a column another name in the result. This is called an alias. The column in the table keeps its old name. <code>DISTINCT</code> shows equal rows of the result only once. <code>ORDER BY</code> puts the result in order.</p>
+<p>The teacher wants pupils of Art or Music with a score of 75 or more. The highest score must come first. Both conditions must be true, so we use AND. The column Remaining shows how many marks are needed to reach 100.</p>
+<pre class="no-run"><code class="language-sql">SELECT Name, Score, 100 - Score AS Remaining
+FROM Pupil
+WHERE ClubID IN (10, 20) AND Score &gt;= 75
+ORDER BY Score DESC, Name ASC;</code></pre>
+<table>
+<thead><tr><th scope="col">Name</th><th scope="col">Score</th><th scope="col">Remaining</th></tr></thead>
+<tbody>
+<tr><td>Aman</td><td>90</td><td>10</td></tr>
+<tr><td>Asha</td><td>80</td><td>20</td></tr>
+</tbody>
+</table>
+<p>DESC means from high to low. ASC means from low to high. Nila is not in club 10 or 20. The score of Ira is below 75. The score of Dev is not known, so the comparison is not true for this row. The calculation does not change the rows in the table.</p>
+<table>
+<thead><tr><th scope="col">Condition or clause</th><th scope="col">Result for these rows</th></tr></thead>
+<tbody>
+<tr><td><code>Score BETWEEN 70 AND 80</code></td><td>Ira and Asha. The limits 70 and 80 are included.</td></tr>
+<tr><td><code>Name LIKE 'A%'</code></td><td>Names that begin with A. % stands for zero or more characters.</td></tr>
+<tr><td><code>Name LIKE '_e%'</code></td><td>Names with e as the second character. _ stands for exactly one character.</td></tr>
+<tr><td><code>Score IS NULL</code> or <code>Score IS NOT NULL</code></td><td>IS NULL gives Dev. IS NOT NULL gives the other four pupils.</td></tr>
+<tr><td><code>SELECT DISTINCT ClubID FROM Pupil</code></td><td>Three different club IDs. Without ORDER BY their order is not fixed.</td></tr>
+</tbody>
+</table>
+<p>Use <code>=</code> for equal and <code>&lt;&gt;</code> for not equal. You can calculate with <code>+</code>, <code>-</code>, <code>*</code> and <code>/</code>. Use <code>AND</code>, <code>OR</code> and <code>NOT</code> to combine conditions. If you use OR together with AND, put the OR part in parentheses. Then the meaning is clear. NULL is a value that is missing or not known. <code>Score = NULL</code> never finds these rows. Write <code>Score IS NULL</code>.</p>
+<h2 id="learn-aggregate-and-group" tabindex="-1">Aggregate and group</h2>
+<p>An <strong>aggregate function</strong> makes one value from many rows. <code>COUNT(*)</code> counts all rows. <code>COUNT(Score)</code> counts only the rows that have a score. <code>SUM</code> (total), <code>AVG</code> (average), <code>MAX</code> and <code>MIN</code> do not use NULL values. In our table the total of the scores is 300. There are 4 scores, so the average is 300 ÷ 4 = 75. The lowest mark is 60 and the highest is 90.</p>
+<ol class="concept-path"><li>FROM and joins</li><li>WHERE filters rows</li><li>GROUP BY</li><li>HAVING filters groups</li><li>SELECT results</li><li>ORDER BY</li></ol>
+<p>Think about a query in this order. But when you write the query, SELECT comes first. <code>GROUP BY</code> puts rows with the same value into one group. <code>HAVING</code> is a condition for groups. We want only the clubs with two or more members. So we make one group for each ClubID and test the number of its rows.</p>
+<pre class="no-run"><code class="language-sql">SELECT ClubID, COUNT(*) AS Members,
+       COUNT(Score) AS Recorded, AVG(Score) AS MeanScore
+FROM Pupil
+GROUP BY ClubID
+HAVING COUNT(*) &gt;= 2
+ORDER BY ClubID;</code></pre>
+<table>
+<thead><tr><th scope="col">ClubID</th><th scope="col">Members</th><th scope="col">Recorded</th><th scope="col">MeanScore</th></tr></thead>
+<tbody>
+<tr><td>10</td><td>2</td><td>2</td><td>85.0000</td></tr>
+<tr><td>20</td><td>2</td><td>1</td><td>70.0000</td></tr>
+</tbody>
+</table>
+<p>Score is an integer column. For such a column MySQL normally shows <code>AVG(Score)</code> with four decimal places. If you write this output in an answer, write the zeros too.</p>
+<p>Club 30 has only one member, so it is not in the result. Music (club 20) has two members, but only one of them has a score. With <code>WHERE Score IS NOT NULL</code> the row of Dev is removed before the groups are made. Then Music has only one member and is not shown. After SELECT write only the grouped columns or aggregate functions. For any other column it is not clear which row of the group is meant.</p>
+<h2 id="learn-combine-two-tables" tabindex="-1">Combine two tables</h2>
+<p>A <strong>Cartesian product</strong> joins every row of one table with every row of the other table. 5 pupils and 3 clubs give 15 pairs. An <strong>equi-join</strong> keeps only the pairs in which the chosen columns are equal. Here each pupil belongs to exactly one club.</p>
+<pre class="no-run"><code class="language-sql">SELECT Pupil.Name, Club.ClubName
+FROM Pupil, Club
+WHERE Pupil.ClubID = Club.ClubID
+ORDER BY Pupil.Roll;</code></pre>
+<p>The result has five pairs: Asha–Art, Aman–Art, Ira–Music, Dev–Music and Nila–Chess. ClubID is in both tables. So write the name of the table before it: <code>Pupil.ClubID</code>. Then it is clear which column you mean.</p>
+<p>A <strong>natural join</strong> uses all columns that have the same name in both tables. Their values must be equal. <code>SELECT *</code> shows each of these columns only once. Here only ClubID is in both tables. So <code>SELECT Name, ClubName FROM Pupil NATURAL JOIN Club</code> gives the same five pairs. Their order is not fixed. Take care if both tables later get a column City. Then the cities must also be equal, and the result can change.</p>
+<h2 id="learn-modify-data-and-structure" tabindex="-1">Modify data and structure</h2>
+<p>Before you change rows, run a SELECT with the same WHERE. It shows which rows will change. Here we write a score for Dev. Only one row changes, because Roll is a key. The results above were made before this change.</p>
+<pre class="no-run"><code class="language-sql">SELECT * FROM Pupil WHERE Roll = 4;
+UPDATE Pupil SET Score = 76 WHERE Roll = 4;
+SELECT Score FROM Pupil WHERE Roll = 4;</code></pre>
+<p>The last query now gives 76. <code>DELETE FROM Pupil WHERE Roll = 4</code> would remove this row. Without WHERE, UPDATE or DELETE can change all rows. If you delete all rows, the empty table is still there.</p>
+<table class="cards">
+<thead><tr><th scope="col">Change of the structure</th><th scope="col">Example and condition</th></tr></thead>
+<tbody>
+<tr><td data-label="Change of the structure">Add an attribute</td><td data-label="Example and condition"><code>ALTER TABLE Pupil ADD City VARCHAR(30)</code></td></tr>
+<tr><td data-label="Change of the structure">Change its type</td><td data-label="Example and condition"><code>ALTER TABLE Pupil MODIFY City VARCHAR(50)</code></td></tr>
+<tr><td data-label="Change of the structure">Remove an attribute</td><td data-label="Example and condition"><code>ALTER TABLE Pupil DROP COLUMN City</code></td></tr>
+<tr><td data-label="Change of the structure">Remove a primary key</td><td data-label="Example and condition"><code>ALTER TABLE Pupil DROP PRIMARY KEY</code>. This works only if no other constraint needs the key.</td></tr>
+<tr><td data-label="Change of the structure">Define a primary key</td><td data-label="Example and condition"><code>ALTER TABLE Pupil ADD PRIMARY KEY (Roll)</code>. The table must not have a primary key. All values must be different and not NULL.</td></tr>
+<tr><td data-label="Change of the structure">Remove a structure</td><td data-label="Example and condition"><code>DROP TABLE Pupil</code> removes the table and its data. <code>DROP DATABASE SchoolDemo</code> removes the whole database.</td></tr>
+</tbody>
+</table>
+<aside class="learn-pitfall"><strong>Common mistake</strong><p>Do not forget the condition of a join. Without it you get too many rows, and totals become too big. To check your answer, count the rows after the join and after WHERE. Do this before you calculate the groups. COUNT of a column can be smaller than COUNT of all rows, because it does not count NULL.</p></aside>
+<h2 id="learn-quick-revision" tabindex="-1">Quick revision</h2>
+<ul class="learn-summary"><li>First read the names of the columns, the keys, the degree and the cardinality.</li><li>Decide what the task wants: to change the structure, to change rows or to read data.</li><li>WHERE is for rows. HAVING is for groups.</li><li>Check four things: NULLs, rows that match more than once, the columns after SELECT and the order.</li></ul>
+<p class="meta"><a href="https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Computer_Science_SecP2_2026-27.pdf">CBSE Computer Science (083) syllabus, 2026–27</a></p></article></section>
+</div></article><p class="after-lesson"><a class="action primary" href="#practise">Now practise: 159 questions &rarr;</a></p><div class="learn-references"><h2>More on this chapter</h2><p>Older pages, with some more questions:</p><ul><li><a href="python_SQL.html">DBMS &amp; SQL (notes)</a></li><li><a href="SQL_questions.html">SQL — Question Bank</a></li></ul><details><summary>Short notes for revision</summary><h3>Read tables and keys</h3><p>A row is a record and a column is an attribute. A primary key uniquely identifies a row and cannot be NULL. A foreign key refers to a key in a related table.</p><h3>Build a SELECT query</h3><p>Choose the columns, use WHERE to filter rows, GROUP BY to form groups and HAVING to filter groups. Use ORDER BY for a required result order. DISTINCT removes repeated result rows.</p><h3>NULL, aggregates and joins</h3><p>Use IS NULL, not = NULL. COUNT(*) counts rows; COUNT(column) excludes NULL values. A join needs the intended matching condition; a Cartesian product combines every row from each table.</p><h3>Common mistakes</h3><p>Quote string and date literals. Check whether the question asks for row filtering or group filtering. DELETE removes rows; DROP TABLE removes the table itself.</p><h3>Small example</h3><pre class="no-run"><code class="language-sql">SELECT Name, Marks FROM STUDENT
+WHERE Marks &gt;= 90 ORDER BY RollNo;</code></pre><p>Output</p><pre class="no-run">Using the STUDENT reference table: Aarav, 92</pre></details></div></section><section class="panel" role="tabpanel" aria-labelledby="tab-practise" id="practise" data-panel="practise" hidden><div id="linked" class="linked" hidden></div><div id="choose"><h2>Practise</h2><div class="filters"><label>Type of question<select id="type-filter"><option value="">All types (159)</option><option value="mcq">Multiple choice (35)</option><option value="assertion-reason">Assertion and reason (15)</option><option value="very-short,short-answer">Short answer (30)</option><option value="distinguish">Difference between (8)</option><option value="predict-output">Find the output (26)</option><option value="error-correction">Find the errors (17)</option><option value="program">Write the query (22)</option><option value="case-study">Long answer (6)</option></select></label><label>Marks<select id="marks-filter"><option value="">Any marks</option><option value="1">1 mark (83)</option><option value="2">2 marks (58)</option><option value="3">3 marks (4)</option><option value="4">4 marks (12)</option><option value="5">5 marks (2)</option></select></label></div><details class="more-filters"><summary>More ways to choose</summary><div class="filters"><label class="check"><input type="checkbox" id="pending-filter">Only questions I have not tried</label><label class="check"><input type="checkbox" id="review-filter">Only questions I got wrong</label></div><label class="searchbox">Find a word in this chapter<input type="search" id="question-search" placeholder="For example: return"></label></details><details class="tables-note"><summary>See the tables used in these questions</summary><h3>Sample tables used throughout</h3>
+<strong>Table: STUDENT</strong><br><div class="table-scroll"><table><tbody><tr><td><strong>RollNo</strong></td><td><strong>Name</strong></td><td><strong>Class</strong></td><td><strong>Stream</strong></td><td><strong>Marks</strong></td><td><strong>City</strong></td></tr><tr><td>1</td><td>Aarav</td><td>12A</td><td>Science</td><td>92</td><td>Kolkata</td></tr><tr><td>2</td><td>Diya</td><td>12B</td><td>Commerce</td><td>78</td><td>Howrah</td></tr><tr><td>3</td><td>Kabir</td><td>12A</td><td>Science</td><td>65</td><td>Kolkata</td></tr><tr><td>4</td><td>Meera</td><td>12C</td><td>Humanities</td><td>88</td><td>Durgapur</td></tr><tr><td>5</td><td>Rohan</td><td>12B</td><td>Commerce</td><td>NULL</td><td>Howrah</td></tr><tr><td>6</td><td>Sneha</td><td>12A</td><td>Science</td><td>74</td><td>Siliguri</td></tr><tr><td>7</td><td>Arjun</td><td>12C</td><td>Humanities</td><td>59</td><td>Kolkata</td></tr><tr><td>8</td><td>Ananya</td><td>12B</td><td>Commerce</td><td>81</td><td>Durgapur</td></tr></tbody></table></div>
+
+<strong>Table: EMPLOYEE</strong><br><div class="table-scroll"><table><tbody><tr><td><strong>EmpNo</strong></td><td><strong>EName</strong></td><td><strong>Gender</strong></td><td><strong>DeptNo</strong></td><td><strong>Salary</strong></td><td><strong>Comm</strong></td></tr><tr><td>101</td><td>Ravi Sharma</td><td>M</td><td>10</td><td>52000</td><td>NULL</td></tr><tr><td>102</td><td>Priya Das</td><td>F</td><td>20</td><td>61000</td><td>5000</td></tr><tr><td>103</td><td>Amit Roy</td><td>M</td><td>10</td><td>45000</td><td>NULL</td></tr><tr><td>104</td><td>Neha Gupta</td><td>F</td><td>30</td><td>70000</td><td>8000</td></tr><tr><td>105</td><td>Sourav Pal</td><td>M</td><td>20</td><td>38000</td><td>2000</td></tr><tr><td>106</td><td>Ritu Sen</td><td>F</td><td>40</td><td>47000</td><td>NULL</td></tr></tbody></table></div>
+
+<strong>Table: DEPT</strong><br><div class="table-scroll"><table><tbody><tr><td><strong>DeptNo</strong></td><td><strong>DName</strong></td><td><strong>Location</strong></td></tr><tr><td>10</td><td>Sales</td><td>Kolkata</td></tr><tr><td>20</td><td>Accounts</td><td>Delhi</td></tr><tr><td>30</td><td>HR</td><td>Mumbai</td></tr></tbody></table></div>
+
+<strong>Table: ITEM</strong>  <strong>Table: SUPPLIER</strong><br><div class="table-scroll"><table><tbody><tr><td><strong>ICode</strong></td><td><strong>IName</strong></td><td><strong>Price</strong></td><td><strong>Qty</strong></td><td><strong>SCode</strong></td></tr><tr><td>I01</td><td>Pen</td><td>15</td><td>120</td><td>S01</td></tr><tr><td>I02</td><td>Notebook</td><td>60</td><td>80</td><td>S02</td></tr><tr><td>I03</td><td>Eraser</td><td>5</td><td>200</td><td>S01</td></tr><tr><td>I04</td><td>Marker</td><td>35</td><td>NULL</td><td>S03</td></tr><tr><td>I05</td><td>Stapler</td><td>140</td><td>25</td><td>S02</td></tr></tbody></table></div>
+<div class="table-scroll"><table><tbody><tr><td><strong>SCode</strong></td><td><strong>SName</strong></td><td><strong>City</strong></td></tr><tr><td>S01</td><td>Classmate</td><td>Kolkata</td></tr><tr><td>S02</td><td>Navneet</td><td>Mumbai</td></tr><tr><td>S03</td><td>Camlin</td><td>Pune</td></tr></tbody></table></div>
+
+</details><p class="count-line"><span id="question-count" role="status"></span> <button type="button" id="reset-filters" class="link" hidden>Clear the filter</button></p></div><div id="questions"></div><button type="button" id="load-more" hidden>Show 20 more</button><details><summary>275 more questions on the older pages</summary><ul class="legacy-list"><li><a href="SQL_questions.html#q-sqlq-139">The number of attributes (columns) in a relation is called its: (a) cardinality (b) degree (c) domain (d) tuple</a></li><li><a href="SQL_questions.html#q-sqlq-140">The set of all values that an attribute is allowed to take is called its: (a) domain (b) range (c) key (d) relation</a></li><li><a href="SQL_questions.html#q-sqlq-141">Which statement about a primary key is TRUE? (a) It can contain duplicate values (b) It can contain NULL if the other values are unique (c) Its values must be unique and cannot be </a></li><li><a href="SQL_questions.html#q-sqlq-142">Candidate keys that are NOT chosen as the primary key are called: (a) foreign keys (b) alternate keys (c) composite keys (d) secondary tables</a></li><li><a href="SQL_questions.html#q-sqlq-143">In the STUDENT table, the column HouseID is a: (a) primary key of STUDENT (b) foreign key referring to HOUSE (c) alternate key of STUDENT (d) candidate key of STUDENT</a></li><li><a href="SQL_questions.html#q-sqlq-150">What is the degree and cardinality of the Cartesian product STUDENT × HOUSE? (a) Degree 9, Cardinality 15 (b) Degree 18, Cardinality 8 (c) Degree 9, Cardinality 8 (d) Degree 18, Ca</a></li><li><a href="SQL_questions.html#q-sqlq-151">A row of a relation is called a ______.</a></li><li><a href="SQL_questions.html#q-sqlq-152">The number of rows in a relation is called its ______.</a></li><li><a href="SQL_questions.html#q-sqlq-153">All the attributes (or attribute combinations) that can uniquely identify a tuple are called ______ keys.</a></li><li><a href="SQL_questions.html#q-sqlq-154">A ______ key is an attribute of one table that refers to the primary key of another table.</a></li><li><a href="SQL_questions.html#q-sqlq-158">Storing the same data in more than one place is called data ______, and it can lead to data ______.</a></li><li><a href="SQL_questions.html#q-sqlq-159">A relation can have more than one candidate key.</a></li><li><a href="SQL_questions.html#q-sqlq-160">A primary key column may contain NULL as long as all the other values are unique.</a></li><li><a href="SQL_questions.html#q-sqlq-161">In STUDENT, the Phone column can be used as a candidate key.</a></li><li><a href="SQL_questions.html#q-sqlq-162">A foreign key column can contain duplicate values.</a></li><li><a href="SQL_questions.html#q-sqlq-166">In a relation, the order of the rows is not significant.</a></li><li><a href="SQL_questions.html#q-sqlq-167">Assertion: Phone cannot be chosen as the primary key of STUDENT. Reason: A primary key cannot contain NULL values.</a></li><li><a href="SQL_questions.html#q-sqlq-168">Assertion: A foreign key column may contain duplicate values. Reason: Many rows of the referencing table can refer to the same row of the referenced table.</a></li><li><a href="SQL_questions.html#q-sqlq-170">Assertion: Inserting a new row into a table increases its degree by 1. Reason: The degree of a relation is the number of attributes in it.</a></li><li><a href="SQL_questions.html#q-sqlq-172">Give any two advantages of a DBMS over a file system.</a></li><li><a href="SQL_questions.html#q-sqlq-173">Consider the table VEHICLE(RegNo, EngineNo, ChassisNo, Owner, Colour), where every vehicle has a unique registration number, engine number and chassis number. Identify the candidat</a></li><li><a href="SQL_questions.html#q-sqlq-176">Differentiate between a primary key and a foreign key, using the STUDENT and HOUSE tables.</a></li><li><a href="SQL_questions.html#q-sqlq-177">Find the degree and cardinality of STUDENT after these commands are run one after another: ALTER TABLE STUDENT ADD Email VARCHAR(30); INSERT INTO STUDENT VALUES (1006, &#x27;Ishaan&#x27;, 12</a></li><li><a href="SQL_questions.html#q-sqlq-144">Which of the following is a DDL command? (a) INSERT (b) UPDATE (c) ALTER (d) DELETE</a></li><li><a href="SQL_questions.html#q-sqlq-145">Which command removes a table&#x27;s structure along with all its rows? (a) DELETE FROM T; (b) DROP TABLE T; (c) ALTER TABLE T DROP; (d) REMOVE TABLE T;</a></li><li><a href="SQL_questions.html#q-sqlq-146">Which data type always occupies its full declared length, padding shorter values with spaces? (a) VARCHAR(n) (b) CHAR(n) (c) INT (d) DATE</a></li><li><a href="SQL_questions.html#q-sqlq-147">Which statement correctly adds a new column Email to STUDENT? (a) ALTER TABLE STUDENT ADD Email VARCHAR(30); (b) UPDATE STUDENT ADD Email VARCHAR(30); (c) INSERT INTO STUDENT COLUM</a></li><li><a href="SQL_questions.html#q-sqlq-148">Which command displays the structure (column names, data types, keys) of a table? (a) SHOW TABLE STUDENT; (b) DESCRIBE STUDENT; (c) DISPLAY STUDENT; (d) SELECT STRUCTURE FROM STUDE</a></li><li><a href="SQL_questions.html#q-sqlq-149">Which constraint makes sure that a column cannot be left empty? (a) UNIQUE (b) DEFAULT (c) NOT NULL (d) CHECK</a></li><li><a href="SQL_questions.html#q-sqlq-155">______ commands create or change the structure of tables, while ______ commands add, change or remove the data in them.</a></li><li><a href="SQL_questions.html#q-sqlq-156">The ______ command selects the database to work with, e.g. ______ SCHOOL;</a></li><li><a href="SQL_questions.html#q-sqlq-157">To remove the primary key of STUDENT, we write: ALTER TABLE STUDENT ______;</a></li><li><a href="SQL_questions.html#q-sqlq-39">Data manipulation language (DML) commands are used to define a database, including creating, altering, and dropping tables and establishing constraints.</a></li><li><a href="SQL_questions.html#q-sqlq-163">DELETE FROM STUDENT; removes the STUDENT table from the database.</a></li><li><a href="SQL_questions.html#q-sqlq-164">ALTER TABLE is a DML command.</a></li><li><a href="SQL_questions.html#q-sqlq-165">An UPDATE statement without a WHERE clause changes every row of the table.</a></li><li><a href="SQL_questions.html#q-sqlq-169">Assertion: DROP TABLE STUDENT; and DELETE FROM STUDENT; have the same effect. Reason: DELETE removes the rows but keeps the table structure, whereas DROP removes the table itself.</a></li><li><a href="SQL_questions.html#q-sqlq-171">Assertion: CHAR is a better data type than VARCHAR for storing names. Reason: CHAR(n) always occupies n characters of space, even for shorter values.</a></li><li><a href="SQL_questions.html#q-sqlq-174">Differentiate between DDL and DML commands with two examples of each.</a></li><li><a href="SQL_questions.html#q-sqlq-175">Differentiate between CHAR(n) and VARCHAR(n).</a></li><li><a href="SQL_questions.html#q-sqlq-178">Create a database SCHOOL and open it for use.</a></li><li><a href="SQL_questions.html#q-sqlq-179">Create the table HOUSE: HouseID (2 characters, primary key), HName (up to 15 characters, must not be empty), Incharge (up to 20 characters).</a></li><li><a href="SQL_questions.html#q-sqlq-180">Create the table STUDENT with AdmNo as primary key, Name that cannot be empty, Phone that must not repeat, and HouseID as a foreign key referring to HOUSE.</a></li><li><a href="SQL_questions.html#q-sqlq-181">Insert the record of a new student: AdmNo 1006, Ishaan, Class 11, Section B, no phone number, house H3.</a></li><li><a href="SQL_questions.html#q-sqlq-182">Insert a student with only AdmNo 1007, Name Neha and Class 12 (other columns unknown).</a></li><li><a href="SQL_questions.html#q-sqlq-183">Change the section of the student with admission number 1002 to &#x27;A&#x27;.</a></li><li><a href="SQL_questions.html#q-sqlq-184">Move all Class 12 students of section B to house H2.</a></li><li><a href="SQL_questions.html#q-sqlq-185">Delete the records of Class 11 students who have no phone number.</a></li><li><a href="SQL_questions.html#q-sqlq-186">Add a column DOB of type DATE to STUDENT.</a></li><li><a href="SQL_questions.html#q-sqlq-187">Increase the size of the Name column of STUDENT to 40 characters.</a></li><li><a href="SQL_questions.html#q-sqlq-188">Remove the column Phone from STUDENT.</a></li><li><a href="SQL_questions.html#q-sqlq-189">Remove the primary key of STUDENT, and then make AdmNo the primary key again.</a></li><li><a href="SQL_questions.html#q-sqlq-190">Display the names of all tables in the current database, and then the structure of STUDENT.</a></li><li><a href="SQL_questions.html#q-sqlq-191">Remove all the rows of a table RESULT_2023 but keep its structure; then write the command to remove the table completely.</a></li><li><a href="SQL_questions.html#q-sqlq-113">Which SQL clause removes duplicate rows from query results? (a) UNIQUE (b) DISTINCT (c) DIFFERENT (d) GROUP BY</a></li><li><a href="SQL_questions.html#q-sqlq-114">Which query selects employees with salary between ₹30,000 and ₹50,000 (inclusive)? (a) WHERE Salary &gt; 30000 AND Salary &lt; 50000 (b) WHERE Salary BETWEEN 30000 TO 50000 (c) WHERE Sal</a></li><li><a href="SQL_questions.html#q-sqlq-115">Which query finds employees in Delhi, Mumbai, or Chennai? (a) WHERE City = &#x27;Delhi&#x27; OR &#x27;Mumbai&#x27; OR &#x27;Chennai&#x27; (b) WHERE City IN {&#x27;Delhi&#x27;,&#x27;Mumbai&#x27;,&#x27;Chennai&#x27;} (c) WHERE City IN (&#x27;Delhi</a></li><li><a href="SQL_questions.html#q-sqlq-116">Which query finds employees whose name starts with &#x27;A&#x27;? (a) WHERE EName = &#x27;A%&#x27; (b) WHERE EName LIKE &#x27;A%&#x27; (c) WHERE EName STARTS WITH &#x27;A&#x27; (d) WHERE EName LIKE &#x27;%A&#x27;</a></li><li><a href="SQL_questions.html#q-sqlq-117">Which query finds employees who have no phone number? (a) WHERE Phone = NULL (b) WHERE Phone = &#x27;&#x27; (c) WHERE Phone IS NULL (d) WHERE Phone == NULL</a></li><li><a href="SQL_questions.html#q-sqlq-119">Which LIKE pattern matches names with exactly 5 characters? (a) LIKE &#x27;%%%%%&#x27; (b) LIKE &#x27;_____&#x27; (5 underscores) (c) LIKE &#x27;?????&#x27; (d) LIKE &#x27;*5&#x27;</a></li><li><a href="SQL_questions.html#q-sqlq-129">WHERE Phone = NULL correctly finds rows where Phone is null.</a></li><li><a href="SQL_questions.html#q-sqlq-130">BETWEEN 30000 AND 50000 includes both 30000 and 50000.</a></li><li><a href="SQL_questions.html#q-sqlq-133">The LIKE pattern &#x27;%ar%&#x27; matches &quot;Bharat&quot;, &quot;Arjun&quot;, and &quot;Saarav&quot;.</a></li><li><a href="SQL_questions.html#q-sqlq-134">Q1. SELECT DISTINCT City FROM STUDENT;</a></li><li><a href="SQL_questions.html#q-sqlq-137">Q4. SELECT Name FROM STUDENT WHERE Name LIKE &#x27;A%&#x27; OR Name LIKE &#x27;%a&#x27;;</a></li><li><a href="Python_Revision.html#q-rev-106">Write SQL to select all employees with salary between 30000 and 50000.</a></li><li><a href="Python_Revision.html#q-rev-107">Write SQL to find employees whose name starts with &#x27;A&#x27;.</a></li><li><a href="python_SQL.html#q-sql-1">Find all information about all employees.</a></li><li><a href="python_SQL.html#q-sql-4">Find all unique branch IDs from the Client table.</a></li><li><a href="python_SQL.html#q-sql-8">Find all employees who are female and earn more than $60,000.</a></li><li><a href="python_SQL.html#q-sql-10">Find all suppliers who provide &#x27;Paper&#x27;.</a></li><li><a href="python_SQL.html#q-sql-11">Find all employees with the last name &#x27;Martin&#x27; or &#x27;Halpert&#x27;.</a></li><li><a href="python_SQL.html#q-sql-15">Find all employees born in the 1960s (1960 to 1969).</a></li><li><a href="python_SQL.html#q-sql-17">Find all employees whose first name starts with &#x27;A&#x27;.</a></li><li><a href="python_SQL.html#q-sql-18">Find all information from the Branch table for the &#x27;Stamford&#x27; branch.</a></li><li><a href="python_SQL.html#q-sql-19">What is the salary of &#x27;Josh Porter&#x27;?</a></li><li><a href="SQL_questions.html#q-sqlq-95">What SQL statement do we use to print out the record of all students whose last name starts with &#x27;L&#x27;? (a) SELECT * FROM EXAM_RESULTS WHERE LNAME LIKE &#x27;L%&#x27;; (b) SELECT * FROM EXAM_R</a></li><li><a href="SQL_questions.html#q-sqlq-121">Display distinct departments from EMPLOYEE.</a></li><li><a href="SQL_questions.html#q-sqlq-122">Display names and salary of employees earning between ₹35,000 and ₹60,000.</a></li><li><a href="SQL_questions.html#q-sqlq-123">Display employees from IT or Sales department.</a></li><li><a href="SQL_questions.html#q-sqlq-124">Find employees whose name contains the letter &#x27;a&#x27; (anywhere).</a></li><li><a href="SQL_questions.html#q-sqlq-125">Find employees whose name has exactly 5 characters.</a></li><li><a href="SQL_questions.html#q-sqlq-126">Find employees who have no phone number registered.</a></li><li><a href="SQL_questions.html#q-sqlq-135">Q2. SELECT Name, Marks FROM STUDENT WHERE Marks BETWEEN 80 AND 92 ORDER BY Marks DESC;</a></li><li><a href="python_SQL.html#q-sql-2">Find the first name, last name, and salary of all employees, ordered by salary from highest to lowest.</a></li><li><a href="python_SQL.html#q-sql-5">Find the name and birth date of the oldest employee.</a></li><li><a href="python_SQL.html#q-sql-14">Find all branch names ordered alphabetically.</a></li><li><a href="SQL_questions.html#q-sqlq-127">Find employees from Delhi whose salary is above ₹40,000, ordered by salary descending.</a></li><li><a href="SQL_questions.html#q-sqlq-3">Aggregate functions can be used in the select list or the ___ clause of a select statement. They cannot be used in a ___ clause. Where, having Having, where Group by, having Group </a></li><li><a href="SQL_questions.html#q-sqlq-5">Which clause is used with &quot;aggregate functions&quot;? GROUP BY SELECT WHERE Both (a) and (c)</a></li><li><a href="SQL_questions.html#q-sqlq-9">Which SQL function is used to count the number of rows in a SQL query? COUNT() NUMBER() SUM() COUNT(*)</a></li><li><a href="SQL_questions.html#q-sqlq-10">Which of the following is not an aggregate function? Avg Sum With Min</a></li><li><a href="SQL_questions.html#q-sqlq-11">All aggregate functions except ___ ignore null values in their input collection. Count(attribute) Count(*) Avg Sum</a></li><li><a href="SQL_questions.html#q-sqlq-12">Which of the following is a SQL aggregate function? LEFT AVG JOIN LEN</a></li><li><a href="SQL_questions.html#q-sqlq-14">The functions which work with individual rows&#x27; data are called ___ function. Single row Multiple rows Aggregate None of these</a></li><li><a href="SQL_questions.html#q-sqlq-15">Function count() is a/an ___ function. Single row Multiple rows Aggregate None of these</a></li><li><a href="SQL_questions.html#q-sqlq-16">The sum(), if used in a condition, is used with ___ clause. Group by With Where Having</a></li><li><a href="SQL_questions.html#q-sqlq-17">Which clause cannot be used with &quot;aggregate functions&quot;? GROUP BY SELECT WHERE Both (a) and (c)</a></li><li><a href="SQL_questions.html#q-sqlq-28">The SQL built-in function SUM() totals values in numeric columns.</a></li><li><a href="SQL_questions.html#q-sqlq-29">The SQL built-in function AVG() computes the average of values in numeric columns.</a></li><li><a href="SQL_questions.html#q-sqlq-30">The SQL built-in function MAX() obtains the largest value in a numeric column.</a></li><li><a href="SQL_questions.html#q-sqlq-31">The SQL built-in function MIN() obtains the smallest value in a numeric column.</a></li><li><a href="SQL_questions.html#q-sqlq-32">The SQL built-in function COUNT() computes the number of rows in a table.</a></li><li><a href="SQL_questions.html#q-sqlq-43">COUNT(field_name) tallies only those rows that contain a value; it ignores all null values.</a></li><li><a href="SQL_questions.html#q-sqlq-44">SUM, AVG, MIN, and MAX can only be used with numeric columns.</a></li><li><a href="SQL_questions.html#q-sqlq-60">The SQL SELECT provides clauses for sorting data and for summarizing results. Write the names of clauses for these.</a></li><li><a href="SQL_questions.html#q-sqlq-62">What are different types of SQL functions?</a></li><li><a href="SQL_questions.html#q-sqlq-84">What are aggregate functions? What is their use? Give some examples.</a></li><li><a href="python_SQL.html#q-sql-3">Find the total number of employees.</a></li><li><a href="python_SQL.html#q-sql-6">Find the average salary of all employees.</a></li><li><a href="python_SQL.html#q-sql-7">Find the total sales recorded.</a></li><li><a href="python_SQL.html#q-sql-9">How many clients are there?</a></li><li><a href="python_SQL.html#q-sql-12">Find the single largest sale amount.</a></li><li><a href="python_SQL.html#q-sql-13">How many distinct supervisor IDs (super_id) are there in the Employee table?</a></li><li><a href="python_SQL.html#q-sql-16">Find the number of sales transactions recorded.</a></li><li><a href="python_SQL.html#q-sql-20">Find the number of suppliers for branch ID 2.</a></li><li><a href="SQL_questions.html#q-sqlq-65">Write a query to display the Sum, Average, Highest and Lowest salary of the employees.</a></li><li><a href="SQL_questions.html#q-sqlq-88">Which SQL statement allows you to find the highest price from the table BOOK_INFORMATION? (a) SELECT BOOK_ID, BOOK_TITLE, MAX(PRICE) FROM BOOK_INFORMATION; (b) SELECT MAX(PRICE) FR</a></li><li><a href="SQL_questions.html#q-sqlq-91">Which SQL statement lets you find the total number of stores in the SALES table? (a) SELECT COUNT(STORE_ID) FROM SALES; (b) SELECT COUNT(DISTINCT STORE_ID) FROM SALES; (c) SELECT D</a></li><li><a href="SQL_questions.html#q-sqlq-97">Given the following table: Table: CLUB COACH-ID COACHNAME AGE SPORTS DATOFAPP PAY SEX 1 KUKREJA 35 KARATE 27/03/1996 1000 M 2 RAVINA 34 KARATE 20/01/1998 1200 F 3 KARAN 34 SQUASH 1</a></li><li><a href="SQL_questions.html#q-sqlq-104">Find out number of employees having “Manager&quot; as Job.</a></li><li><a href="SQL_questions.html#q-sqlq-2">The HAVING clause does which of the following? Acts EXACTLY like a WHERE clause. Acts like a WHERE clause but is used for columns rather than groups. Acts like a WHERE clause but i</a></li><li><a href="SQL_questions.html#q-sqlq-4">SQL applies conditions on the groups through ___ clause after groups have been formed. Group by With Where Having</a></li><li><a href="SQL_questions.html#q-sqlq-6">What is the meaning of &quot;HAVING&quot; clause in SELECT query? To filter out the summary groups To filter out the column groups To filter out the row and column values None of the mention</a></li><li><a href="SQL_questions.html#q-sqlq-7">Where and Having clauses can be used interchangeably in SELECT queries? True False</a></li><li><a href="SQL_questions.html#q-sqlq-13">Which of the following group functions ignore NULL values? MAX COUNT SUM All of the above</a></li><li><a href="SQL_questions.html#q-sqlq-18">What is the meaning of &quot;WHERE&quot; clause in a GROUP BY query? To filter out the summary groups To filter out the column groups before creating groups To filter out the row and column </a></li><li><a href="SQL_questions.html#q-sqlq-23">To specify condition with a GROUP BY clause, HAVING clause is used.</a></li><li><a href="SQL_questions.html#q-sqlq-24">Only aggregate functions are used with GROUP BY.</a></li><li><a href="SQL_questions.html#q-sqlq-33">The SELECT clause GROUP BY is used to collect those rows that have the same value in a specified column.</a></li><li><a href="SQL_questions.html#q-sqlq-34">To compare an aggregate value in a condition, HAVING clause is used.</a></li><li><a href="SQL_questions.html#q-sqlq-35">To create a summary of records based on the common value in a field in different rows of the table GROUP BY clause is used.</a></li><li><a href="SQL_questions.html#q-sqlq-38">The HAVING clause acts like a WHERE clause, but it identifies groups that meet a criterion, rather than rows.</a></li><li><a href="SQL_questions.html#q-sqlq-40">The SQL keyword GROUP BY instructs the DBMS to group together those rows that have the same value in a column.</a></li><li><a href="SQL_questions.html#q-sqlq-45">The SQL keyword GROUP BY instructs the DBMS to group together those rows that have the same value in a column.</a></li><li><a href="SQL_questions.html#q-sqlq-46">The HAVING and WHERE clauses are interchangeable.</a></li><li><a href="SQL_questions.html#q-sqlq-47">The HAVING clauses can take any valid SQL function in its condition.</a></li><li><a href="SQL_questions.html#q-sqlq-48">HAVING clause can only be used if the SELECT query has GROUP BY clause.</a></li><li><a href="SQL_questions.html#q-sqlq-49">With GROUP BY, the select-list of the SELECT statement can only take the group-field and/or aggregate function.</a></li><li><a href="SQL_questions.html#q-sqlq-53">Assertion: SQL SELECT&#x27;S GROUP BY clause is used to divide the result in groups. Reason: The GROUP BY clause combines all those records that have identical values in a particular fi</a></li><li><a href="SQL_questions.html#q-sqlq-54">Assertion: A GROUP BY query can also include functions. Reason: ALL SQL functions can be used in a GROUP BY query.</a></li><li><a href="Python_Revision.html#q-rev-108">What is the difference between WHERE and HAVING?</a></li><li><a href="SQL_questions.html#q-sqlq-61">You want to group the result set based on some column&#x27;s value. Also, you want that the grouped result should appear in a sorted order. In which order will you write the two clauses</a></li><li><a href="SQL_questions.html#q-sqlq-63">What is the significance of GROUP BY clause in a SQL query?</a></li><li><a href="SQL_questions.html#q-sqlq-64">What is the difference between a WHERE clause and a HAVING clause of SQL SELECT statement?</a></li><li><a href="SQL_questions.html#q-sqlq-82">What is the difference between HAVING and WHERE clause?</a></li><li><a href="SQL_questions.html#q-sqlq-83">What is the use of GROUP BY clause?</a></li><li><a href="SQL_questions.html#q-sqlq-85">What type of functions can you use with GROUP BY and HAVING clauses?</a></li><li><a href="SQL_questions.html#q-sqlq-100">With reference to following relations PERSONAL and JOB answer the questions that follow: Table: Personal Empno Name Dobirth Native-place Hobby 123 Amit 23-Jan-1965 Delhi Music 127 </a></li><li><a href="SQL_questions.html#q-sqlq-96">What is the result of the following SQL statement? SELECT MAX(EXAM_SCORE) FROM EXAM_RESULTS GROUP BY EXAM_ID HAVING EXAM_ID = 1; (a) 90 (b) 85 (c) 100 (d) 95</a></li><li><a href="SQL_questions.html#q-sqlq-136">Q3. SELECT Class, COUNT(*) AS Total, AVG(Marks) AS Average FROM STUDENT GROUP BY Class HAVING COUNT(*) &gt;= 3;</a></li><li><a href="SQL_questions.html#q-sqlq-138">Q5. SELECT City, MAX(Marks) AS Highest, MIN(Marks) AS Lowest FROM STUDENT GROUP BY City ORDER BY Highest DESC;</a></li><li><a href="python_SQL.html#q-sql-30">Find the total sales for each employee by emp_id.</a></li><li><a href="python_SQL.html#q-sql-31">Find the number of employees in each branch. Show branch_id and the count.</a></li><li><a href="python_SQL.html#q-sql-33">Find the branch_id that has more than 2 employees.</a></li><li><a href="python_SQL.html#q-sql-35">Find the total sales for each client by client_id. Order by total sales descending.</a></li><li><a href="python_SQL.html#q-sql-38">Find the number of clients for each branch. Show branch_id and the count.</a></li><li><a href="python_SQL.html#q-sql-40">Find the client_id who has spent the most money in total.</a></li><li><a href="python_SQL.html#q-sql-52">List all suppliers who supply to more than one branch.</a></li><li><a href="SQL_questions.html#q-sqlq-66">Write a query to display the Sum, Average, Highest and Lowest salary of the employees grouped by department number.</a></li><li><a href="SQL_questions.html#q-sqlq-67">Write a query to display the Sum, Average, Highest and Lowest salary of the employees grouped by department number and sub-grouped by job.</a></li><li><a href="SQL_questions.html#q-sqlq-68">Write a query to display the difference of highest and lowest salary of each department having maximum salary &gt; 4000.</a></li><li><a href="SQL_questions.html#q-sqlq-69">A user wants to display maximum salary departmentwise and wrote SELECT Deptcode, Max(Salary) FROM Employee; but it failed. Rewrite the query correctly.</a></li><li><a href="SQL_questions.html#q-sqlq-70">A user wants to display highest aggregate marks in each Stream and wrote SELECT Stream, MAX(Agg) FROM Employee; but it failed. Rewrite the query correctly.</a></li><li><a href="SQL_questions.html#q-sqlq-71">Write a query that counts the number of salespeople registering orders for each day. (A salesperson should be counted only once per day).</a></li><li><a href="SQL_questions.html#q-sqlq-72">Write a query on the customers table that will find the highest rating in each city.</a></li><li><a href="SQL_questions.html#q-sqlq-89">Which SQL statement lets you find the sales amount for each store? (a) SELECT STORE_ID, SUM(SALES_AMOUNT) FROM SALES; (b) SELECT STORE_ID, SUM(SALES_AMOUNT) FROM SALES ORDER BY STO</a></li><li><a href="SQL_questions.html#q-sqlq-90">Which SQL statement lets you list all stores whose total sales amount is over 5000? (a) SELECT STORE_ID, SUM(SALES_AMOUNT) FROM SALES GROUP BY STORE_ID HAVING SUM(SALES_AMOUNT) &gt; 5</a></li><li><a href="SQL_questions.html#q-sqlq-92">Which SQL statement allows you to find the total sales amount for Store ID 25 and the total sales amount for Store ID 45? (a) SELECT STORE_ID, SUM(SALES_AMOUNT) FROM SALES WHERE ST</a></li><li><a href="SQL_questions.html#q-sqlq-93">What SQL statement do we use to find the average exam score for EXAM_ID = 1? (a) SELECT AVG(EXAM_SCORE) FROM EXAM_RESULTS; (b) SELECT AVG(EXAM_SCORE) FROM EXAM_RESULTS GROUP BY EXA</a></li><li><a href="SQL_questions.html#q-sqlq-94">Which SQL statement do we use to find out how many students took each exam? (a) SELECT COUNT(DISTINCT STU_ID) FROM EXAM_RESULTS GROUP BY EXAM_ID; (b) SELECT EXAM_ID, MAX(STU_ID) FR</a></li><li><a href="SQL_questions.html#q-sqlq-102">Show the average salary for all departments with more than 3 people for a job.</a></li><li><a href="SQL_questions.html#q-sqlq-103">Display only the jobs with maximum salary greater than or equal to 3000.</a></li><li><a href="SQL_questions.html#q-sqlq-105">List the count of employees grouped by deptno. (table EMPL)</a></li><li><a href="SQL_questions.html#q-sqlq-106">List the sum of employees&#x27; salaries grouped by department. (table EMPL)</a></li><li><a href="SQL_questions.html#q-sqlq-107">List the maximum salary of employee grouped by their department number.</a></li><li><a href="SQL_questions.html#q-sqlq-108">Consider the tables Customers, Parts and Orders given in solved problems. Answer Questions 21 to 23 based on these: List the total of customers&#x27; orders grouped by customer (id).</a></li><li><a href="SQL_questions.html#q-sqlq-1">A ___ is a query that retrieves rows from more than one table or view. Start End Join All of these</a></li><li><a href="SQL_questions.html#q-sqlq-8">The operation whose result contains all pairs of tuples from the two relations, regardless of whether their attribute values match. Join Cartesian product Intersection Set differen</a></li><li><a href="SQL_questions.html#q-sqlq-19">The following SQL is which type of join: SELECT CUSTOMER.CUST_ID, ORDER.CUST_ID, NAME, ORDER_ID FROM CUSTOMER, ORDER WHERE CUSTOMER.CUST_ID=ORDER.CUST_ID ? Equi-join Natural join O</a></li><li><a href="SQL_questions.html#q-sqlq-20">The following SQL is which type of join: SELECT CUSTOMER.CUST_ID, ORDER.CUST_ID, NAME, ORDER_ID FROM CUSTOMER, ORDER ? Equi-join Natural join Outer join Cartesian product</a></li><li><a href="SQL_questions.html#q-sqlq-21">Which product is returned in a join query have no join condition? Equijoins Cartesian product Both (a) and (b) None of the mentioned</a></li><li><a href="SQL_questions.html#q-sqlq-22">Which is a join condition contains an equality operator? Equijoins Cartesian product Both (a) and (b) None of the mentioned</a></li><li><a href="SQL_questions.html#q-sqlq-25">A join is a means for combining fields from two tables by using values common to each.</a></li><li><a href="SQL_questions.html#q-sqlq-26">The equi join uses equality (=) operator in the join condition.</a></li><li><a href="SQL_questions.html#q-sqlq-27">Natural join joins two tables on the basis of a common field.</a></li><li><a href="SQL_questions.html#q-sqlq-36">To get data from two or more tables having some common fields, join query is created.</a></li><li><a href="SQL_questions.html#q-sqlq-37">In equi join, the join condition joins the two table using equality (=) operator.</a></li><li><a href="SQL_questions.html#q-sqlq-41">Equi join can use any operator for joining two tables.</a></li><li><a href="SQL_questions.html#q-sqlq-42">Missing join condition in join query produces cartesian product.</a></li><li><a href="SQL_questions.html#q-sqlq-50">A join query without the join condition produces a cartesian product.</a></li><li><a href="SQL_questions.html#q-sqlq-51">You can specify any type of condition, using any comparison operator in an equi-join.</a></li><li><a href="SQL_questions.html#q-sqlq-52">Join can only be created from two tables.</a></li><li><a href="SQL_questions.html#q-sqlq-55">Assertion: SQL SELECT query can also fetch rows from multiple tables. Reason: A join is a query that combines rows from two or more tables.</a></li><li><a href="SQL_questions.html#q-sqlq-56">Assertion: Generally, a join query combines rows from multiple tables having some common column(s) and a joining condition, but not always. Reason: A Cartesian product is an unrest</a></li><li><a href="SQL_questions.html#q-sqlq-57">Assertion: The join, in which columns are compared for equality, is called Equi-join. Reason: The join queries only produce combined rows from tables having some common column, whe</a></li><li><a href="SQL_questions.html#q-sqlq-58">Assertion: In the result produced by a join query, there may be multiple identical columns in the final result, but not always. Reason: The join in which only one of the identical </a></li><li><a href="SQL_questions.html#q-sqlq-59">Assertion: In order to carry out the join operation, there should be a governing condition. Reason: A join condition may be based on equality, less than, greater than or non-equali</a></li><li><a href="SQL_questions.html#q-sqlq-73">What is a SQL Join?</a></li><li><a href="SQL_questions.html#q-sqlq-74">What is natural join?</a></li><li><a href="SQL_questions.html#q-sqlq-75">What is equi join?</a></li><li><a href="SQL_questions.html#q-sqlq-77">Two tables Customers and Orders shown below have common key as customer_id: Table: Customers customer_id (PK) first_name ... Table: Orders order_id (PK) customer_id (FK) ... What i</a></li><li><a href="SQL_questions.html#q-sqlq-86">What is a SQL join? How is it useful?</a></li><li><a href="SQL_questions.html#q-sqlq-87">What are most common types of SQL joins?</a></li><li><a href="SQL_questions.html#q-sqlq-76">Consider the following tables - LOAN and BORROWER: Table: LOAN LOAN_NO B_NAME AMOUNT L-170 DELHI 3000 L-230 KANPUR 4000 Table: BORROWER CUST_NAME LOAN_NO JOHN L-171 KRISH L-230 RAV</a></li><li><a href="SQL_questions.html#q-sqlq-101">With reference to the table below, answer the questions that follow: Table: Employees Empid Firstname Lastname Address City 010 Ravi Kumar Raj nagar GZB 105 Harry Waltor Gandhi nag</a></li><li><a href="SQL_questions.html#q-sqlq-109">List the sum of the totals of orders grouped by customer and state.</a></li><li><a href="SQL_questions.html#q-sqlq-110">List the customers (name) and the total amount of all their orders.</a></li><li><a href="SQL_questions.html#q-sqlq-111">Consider tables EMPL, Dept, SalaryGrade. Answer Questions 24 and 25 on the basis of these tables: List the department names and the number of their employees.</a></li><li><a href="SQL_questions.html#q-sqlq-112">List the employee names and the name of their departments.</a></li><li><a href="python_SQL.html#q-sql-21">Find the names of all employees who work at the &#x27;Scranton&#x27; branch.</a></li><li><a href="python_SQL.html#q-sql-22">Find the names of all clients served by the &#x27;Stamford&#x27; branch.</a></li><li><a href="python_SQL.html#q-sql-23">Find the first and last names of all branch managers.</a></li><li><a href="python_SQL.html#q-sql-24">Find all employees who have made a sale.</a></li><li><a href="python_SQL.html#q-sql-25">Find the names of clients who have worked with &#x27;Michael Scott&#x27;.</a></li><li><a href="python_SQL.html#q-sql-26">Find the total number of sales made by employees from the &#x27;Scranton&#x27; branch.</a></li><li><a href="python_SQL.html#q-sql-27">Find employees whose salary is above the company&#x27;s average salary.</a></li><li><a href="python_SQL.html#q-sql-28">Find all sales that are greater than the average of all sales.</a></li><li><a href="python_SQL.html#q-sql-29">Find the names of employees supervised by &#x27;David Wallace&#x27;.</a></li><li><a href="python_SQL.html#q-sql-32">Find any employee who has not made a sale.</a></li><li><a href="python_SQL.html#q-sql-34">Find all suppliers that supply to the &#x27;Scranton&#x27; branch.</a></li><li><a href="python_SQL.html#q-sql-36">Find the name of the employee who made the single largest sale.</a></li><li><a href="python_SQL.html#q-sql-37">Find all clients who are not located in the same branch as &#x27;Times Newspaper&#x27;.</a></li><li><a href="python_SQL.html#q-sql-39">Find all employees who are not managers.</a></li><li><a href="python_SQL.html#q-sql-41">Find the name of the manager of the branch that has the most clients.</a></li><li><a href="python_SQL.html#q-sql-42">Find the names of employees whose salary is greater than their direct supervisor&#x27;s salary.</a></li><li><a href="python_SQL.html#q-sql-43">List employees who work in a branch that has a supplier named &#x27;Hammer Mill&#x27;.</a></li><li><a href="python_SQL.html#q-sql-44">Find the client who has the highest total sales from the branch managed by &#x27;Michael Scott&#x27;.</a></li><li><a href="python_SQL.html#q-sql-45">Find the employee who has the highest total sales and also manages a branch.</a></li><li><a href="python_SQL.html#q-sql-46">For each employee, show their name and the total sales of their entire branch.</a></li><li><a href="python_SQL.html#q-sql-47">Find employees whose salary is greater than the average salary of their respective branch. (Correlated Subquery)</a></li><li><a href="python_SQL.html#q-sql-48">Find the branch name with the highest average salary.</a></li><li><a href="python_SQL.html#q-sql-49">List clients who are served by an employee who is supervised by &#x27;Michael Scott&#x27;.</a></li><li><a href="python_SQL.html#q-sql-50">Find any branch that has no clients.</a></li><li><a href="python_SQL.html#q-sql-51">Find the name of the employee who made the second-highest total sale (sum of all their sales).</a></li><li><a href="python_SQL.html#q-sql-53">Show employee names and classify them as &#x27;Manager&#x27; or &#x27;Staff&#x27;.</a></li><li><a href="python_SQL.html#q-sql-54">Find the name of the branch whose manager started most recently.</a></li><li><a href="python_SQL.html#q-sql-55">List employees who work at a branch located in &#x27;Corporate&#x27; headquarters.</a></li><li><a href="python_SQL.html#q-sql-56">Find the total sales for each sex (&#x27;M&#x27;, &#x27;F&#x27;).</a></li><li><a href="python_SQL.html#q-sql-57">Find the name of the oldest employee in the &#x27;Scranton&#x27; branch.</a></li><li><a href="python_SQL.html#q-sql-58">Find the client who made the smallest single purchase.</a></li><li><a href="python_SQL.html#q-sql-59">List every client and the name of their branch&#x27;s manager.</a></li><li><a href="python_SQL.html#q-sql-60">Find all employees who work in the same branch as &#x27;Angela Martin&#x27;. (Do not include Angela herself).</a></li><li><a href="SQL_questions.html#q-sqlq-118">After executing INSERT/UPDATE/DELETE, which TCL command permanently saves the changes? (a) SAVE (b) ROLLBACK (c) COMMIT (d) SAVEPOINT</a></li><li><a href="SQL_questions.html#q-sqlq-120">Which command creates a rollback checkpoint without ending the transaction? (a) COMMIT (b) SAVEPOINT (c) CHECKPOINT (d) ROLLBACK</a></li><li><a href="SQL_questions.html#q-sqlq-131">Once a transaction is committed, it can be rolled back.</a></li><li><a href="SQL_questions.html#q-sqlq-132">DDL commands (CREATE, DROP) require an explicit COMMIT in MySQL.</a></li><li><a href="Python_Revision.html#q-rev-109">What does COMMIT do? Can it be rolled back?</a></li><li><a href="SQL_questions.html#q-sqlq-128">Increase the salary of all IT department employees by 10%. Then save the change permanently.</a></li><li><a href="SQL_questions.html#q-sqlq-78">Write SQL queries for (a) to (d) based on the tables PASSENGER and FLIGHT given below : Table: PASSENGER PNO NAME GENDER FNO 1001 Suresh MALE F101 1002 Anita FEMALE F104 1003 Harja</a></li><li><a href="SQL_questions.html#q-sqlq-79">Consider the tables Admin and Transport given below : Table: Admin Sid S_name Address S_type S001 Sandhya Rohini Day Boarder S002 Vedanshi Rohtak Day Scholar S003 Vibhu Raj Nagar N</a></li><li><a href="SQL_questions.html#q-sqlq-80">Given the following tables for a database LIBRARY : Table: BOOKS Book_Id Book_Name Author_Name Publishers Price Type Qty C0001 Fast Cook Lata Kapoor EPB 355 Cookery 5 F0001 The Tea</a></li><li><a href="SQL_questions.html#q-sqlq-81">Consider the following DEPT and WORKER tables. Write SQL queries for (i) to (iv) and find outputs for SQL queries (v) to (viii) : Table: DEPT DCODE DEPARTMENT CITY D01 MEDIA DELHI </a></li><li><a href="SQL_questions.html#q-sqlq-98">In a Database, there are two tables given below: Table: EMPLOYEE EMPLOYEEID NAME SALES JOBID E1 SUMIT SINHA 1100000 102 E2 VIJAY SINGH TOMAR 1300000 101 E3 AJAY RAJPAL 1400000 103 </a></li><li><a href="SQL_questions.html#q-sqlq-99">Consider the following tables Employee and Salary. Write SQL commands for the statements (i) to (iv) and give outputs for SQL queries (v) to (vii). Table: Employee Eid Name Depid Q</a></li><li><a href="SQL_questions.html#q-sqlq-192">What is the output of SELECT COUNT(*), COUNT(Comm) FROM EMP; ? 6, 6 6, 3 3, 3 6, 0</a></li><li><a href="SQL_questions.html#q-sqlq-193">What is the output of SELECT AVG(Comm) FROM EMP; ? 1583.3333 3166.6667 9500 NULL</a></li><li><a href="SQL_questions.html#q-sqlq-194">If neither ASC nor DESC is written, in which order does ORDER BY Salary arrange the rows? Descending Ascending The order in which rows were inserted Random</a></li><li><a href="SQL_questions.html#q-sqlq-195">Which query correctly displays each employee&#x27;s name along with the annual salary under the heading Annual Salary ? SELECT EName, Salary*12 AS Annual Salary FROM EMP; SELECT EName, </a></li><li><a href="SQL_questions.html#q-sqlq-196">What are the degree and cardinality of the result of SELECT * FROM EMP NATURAL JOIN DEPT; ? Degree 9, Cardinality 6 Degree 8, Cardinality 6 Degree 8, Cardinality 24 Degree 9, Cardi</a></li><li><a href="SQL_questions.html#q-sqlq-197">What are the degree and cardinality of the Cartesian product SELECT * FROM EMP, DEPT; ? Degree 9, Cardinality 24 Degree 8, Cardinality 6 Degree 9, Cardinality 10 Degree 18, Cardina</a></li><li><a href="SQL_questions.html#q-sqlq-198">How many rows does this query return? SELECT EName FROM EMP WHERE City = &#x27;Delhi&#x27; OR City = &#x27;Mumbai&#x27; AND Salary &gt; 50000; 1 2 4 6</a></li><li><a href="SQL_questions.html#q-sqlq-199">EmpID is the primary key of EMP. What happens when this command is run? INSERT INTO EMP VALUES (103, &#x27;Gopal&#x27;, &#x27;D2&#x27;, 41000, NULL, &#x27;Pune&#x27;); The row is inserted The old row 103 is rep</a></li><li><a href="SQL_questions.html#q-sqlq-200">Display the name and total earning (Salary + Comm) with the heading Total of the employees who get a commission.</a></li><li><a href="SQL_questions.html#q-sqlq-201">Display the details of employees who do not live in Delhi or Mumbai.</a></li><li><a href="SQL_questions.html#q-sqlq-202">Display the names and salaries of employees whose name does not start with &#x27;A&#x27; and whose salary is not between 40000 and 50000.</a></li><li><a href="SQL_questions.html#q-sqlq-203">Display each department name with the number of employees working in it.</a></li><li><a href="SQL_questions.html#q-sqlq-204">Display all employees sorted by department code in ascending order, and within the same department by salary in descending order.</a></li><li><a href="SQL_questions.html#q-sqlq-205">Find the output: SELECT DCode, SUM(Salary), COUNT(*) FROM EMP GROUP BY DCode HAVING SUM(Salary) &gt; 90000;</a></li><li><a href="SQL_questions.html#q-sqlq-206">Find the output: SELECT EName, DName FROM EMP, DEPT WHERE EMP.DCode = DEPT.DCode AND Location = &#x27;Delhi&#x27;;</a></li><li><a href="SQL_questions.html#q-sqlq-207">Find the output: SELECT EName, Salary + Comm FROM EMP WHERE City = &#x27;Delhi&#x27;;</a></li><li><a href="SQL_questions.html#q-sqlq-208">Find the output: SELECT COUNT(DISTINCT City) FROM EMP;</a></li><li><a href="SQL_questions.html#q-sqlq-209">Find the output: SELECT MAX(Salary) - MIN(Salary) AS Gap FROM EMP WHERE DCode &lt;&gt; &#x27;D2&#x27;;</a></li><li><a href="SQL_questions.html#q-sqlq-210">Any arithmetic expression that involves a NULL value, such as Salary + NULL , gives NULL.</a></li><li><a href="SQL_questions.html#q-sqlq-211">In a natural join, the common column appears only once in the result.</a></li></ul></details></section><section class="panel" role="tabpanel" aria-labelledby="tab-board" id="board" data-panel="board" hidden><h2>Questions in the style of the sample paper</h2><p>These are new questions of the same kind as in the CBSE sample paper 2026–27. <a href="https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/ComputerScience-SQP.pdf">Open the official sample paper (PDF)</a></p><details class="tables-note"><summary>See the tables used in these questions</summary><h3>Sample tables used throughout</h3>
+<strong>Table: STUDENT</strong><br><div class="table-scroll"><table><tbody><tr><td><strong>RollNo</strong></td><td><strong>Name</strong></td><td><strong>Class</strong></td><td><strong>Stream</strong></td><td><strong>Marks</strong></td><td><strong>City</strong></td></tr><tr><td>1</td><td>Aarav</td><td>12A</td><td>Science</td><td>92</td><td>Kolkata</td></tr><tr><td>2</td><td>Diya</td><td>12B</td><td>Commerce</td><td>78</td><td>Howrah</td></tr><tr><td>3</td><td>Kabir</td><td>12A</td><td>Science</td><td>65</td><td>Kolkata</td></tr><tr><td>4</td><td>Meera</td><td>12C</td><td>Humanities</td><td>88</td><td>Durgapur</td></tr><tr><td>5</td><td>Rohan</td><td>12B</td><td>Commerce</td><td>NULL</td><td>Howrah</td></tr><tr><td>6</td><td>Sneha</td><td>12A</td><td>Science</td><td>74</td><td>Siliguri</td></tr><tr><td>7</td><td>Arjun</td><td>12C</td><td>Humanities</td><td>59</td><td>Kolkata</td></tr><tr><td>8</td><td>Ananya</td><td>12B</td><td>Commerce</td><td>81</td><td>Durgapur</td></tr></tbody></table></div>
+
+<strong>Table: EMPLOYEE</strong><br><div class="table-scroll"><table><tbody><tr><td><strong>EmpNo</strong></td><td><strong>EName</strong></td><td><strong>Gender</strong></td><td><strong>DeptNo</strong></td><td><strong>Salary</strong></td><td><strong>Comm</strong></td></tr><tr><td>101</td><td>Ravi Sharma</td><td>M</td><td>10</td><td>52000</td><td>NULL</td></tr><tr><td>102</td><td>Priya Das</td><td>F</td><td>20</td><td>61000</td><td>5000</td></tr><tr><td>103</td><td>Amit Roy</td><td>M</td><td>10</td><td>45000</td><td>NULL</td></tr><tr><td>104</td><td>Neha Gupta</td><td>F</td><td>30</td><td>70000</td><td>8000</td></tr><tr><td>105</td><td>Sourav Pal</td><td>M</td><td>20</td><td>38000</td><td>2000</td></tr><tr><td>106</td><td>Ritu Sen</td><td>F</td><td>40</td><td>47000</td><td>NULL</td></tr></tbody></table></div>
+
+<strong>Table: DEPT</strong><br><div class="table-scroll"><table><tbody><tr><td><strong>DeptNo</strong></td><td><strong>DName</strong></td><td><strong>Location</strong></td></tr><tr><td>10</td><td>Sales</td><td>Kolkata</td></tr><tr><td>20</td><td>Accounts</td><td>Delhi</td></tr><tr><td>30</td><td>HR</td><td>Mumbai</td></tr></tbody></table></div>
+
+<strong>Table: ITEM</strong>  <strong>Table: SUPPLIER</strong><br><div class="table-scroll"><table><tbody><tr><td><strong>ICode</strong></td><td><strong>IName</strong></td><td><strong>Price</strong></td><td><strong>Qty</strong></td><td><strong>SCode</strong></td></tr><tr><td>I01</td><td>Pen</td><td>15</td><td>120</td><td>S01</td></tr><tr><td>I02</td><td>Notebook</td><td>60</td><td>80</td><td>S02</td></tr><tr><td>I03</td><td>Eraser</td><td>5</td><td>200</td><td>S01</td></tr><tr><td>I04</td><td>Marker</td><td>35</td><td>NULL</td><td>S03</td></tr><tr><td>I05</td><td>Stapler</td><td>140</td><td>25</td><td>S02</td></tr></tbody></table></div>
+<div class="table-scroll"><table><tbody><tr><td><strong>SCode</strong></td><td><strong>SName</strong></td><td><strong>City</strong></td></tr><tr><td>S01</td><td>Classmate</td><td>Kolkata</td></tr><tr><td>S02</td><td>Navneet</td><td>Mumbai</td></tr><tr><td>S03</td><td>Camlin</td><td>Pune</td></tr></tbody></table></div>
+
+</details><div id="board-questions"></div></section><section class="panel" role="tabpanel" aria-labelledby="tab-test" id="test" data-panel="test" hidden><h2>Test yourself</h2><p>Ten questions of different types. Tap an option, or write your answer in your notebook and compare it with the solution. Your score is at the end.</p><button type="button" class="primary" id="start-quiz">Start the test</button><div id="quiz"></div><div id="quiz-score" aria-live="polite"></div></section><nav class="pager" aria-label="Chapter navigation"><a href="chapter-networks.html"><small>← Previous chapter</small>Computer Networks</a><a href="chapter-python-mysql.html"><small>Next chapter →</small>Python–MySQL</a></nav><noscript><p>Turn on JavaScript for practice, saved progress and running code. The lesson links and PDFs work without it.</p></noscript><p id="status" class="status" role="status"></p><footer class="footer">Made by a teacher for practice. This is not an official CBSE site. Your progress is saved only on this device. <a href="my-revision.html#backup-title">Copy it to another device</a> · <a href="../index.html">All subjects</a></footer></main><script type="application/json" id="chapter-config">{"key": "sql", "title": "Database Concepts and SQL", "cls": 12, "classes": [12], "count": 159, "chunks": ["assets/qbank/sql-study-1.json"], "pdfs": ["CBSE_Class12_Database_SQL.pdf", "CBSE_Class12_SQL_Exercise_Bank.pdf"], "notes": "assets/qbank/sql-notes.html", "context": "assets/qbank/sql-context.html", "book_count": 90, "ids": ["sql-q1", "sql-q2", "sql-q3", "sql-q4", "sql-q5", "sql-q6", "sql-q7", "sql-q8", "sql-q9", "sql-q10", "sql-q11", "sql-q12", "sql-q13", "sql-q14", "sql-q15", "sql-q16", "sql-q17", "sql-q18", "sql-q19", "sql-q20", "sql-q21", "sql-q22", "sql-q23", "sql-q24", "sql-q25", "sql-q26", "sql-q27", "sql-q28", "sql-q29", "sql-q30", "sql-q31", "sql-q32", "sql-q33", "sql-q34", "sql-q35", "sql-q36", "sql-q37", "sql-q38", "sql-q39", "sql-q40", "sql-q41", "sql-q42", "sql-q43", "sql-q44", "sql-q45", "sql-q46", "sql-q47", "sql-q48", "sql-q49", "sql-q50", "sql-q51", "sql-q52", "sql-q53", "sql-q54", "sql-q55", "sql-q56", "sql-q57", "sql-q58", "sql-q59", "sql-q60", "sql-q61", "sql-q62", "sql-q63", "sql-q64", "sql-q65", "sql-q66", "sql-q67", "sql-q68", "sql-q69", "sql-q70", "sql-q71", "sql-q72", "sql-q73", "sql-q74", "sql-q75", "sql-q76", "sql-q77", "sql-q78", "sql-q79", "sql-q80", "sql-q81", "sql-q82", "sql-q83", "sql-q84", "sql-q85", "sql-q86", "sql-q87", "sql-q88", "sql-q89", "sql-q90", "q-bsql-2", "q-bsql-3", "q-bsql-15", "q-bsql-16", "q-bsql-23", "q-bsql-4", "q-bsql-13", "q-bsql-20", "q-bsql-26", "q-bsql-27", "q-bsql-29", "q-bsql-36", "q-bsql-43", "q-bsql-44", "q-bsql-46", "q-bsql-66", "q-bsql-1", "q-bsql-7", "q-bsql-11", "q-bsql-14", "q-bsql-17", "q-bsql-19", "q-bsql-22", "q-bsql-28", "q-bsql-30", "q-bsql-31", "q-bsql-34", "q-bsql-37", "q-bsql-40", "q-bsql-41", "q-bsql-45", "q-bsql-59", "q-bsql-60", "q-bsql-64", "q-bsql-39", "q-bsql-50", "q-bsql-51", "q-bsql-54", "q-bsql-55", "q-bsql-56", "q-bsql-58", "q-bsql-5", "q-bsql-10", "q-bsql-18", "q-bsql-24", "q-bsql-25", "q-bsql-32", "q-bsql-47", "q-bsql-48", "q-bsql-49", "q-bsql-52", "q-bsql-53", "q-bsql-57", "q-bsql-69", "q-bsql-6", "q-bsql-9", "q-bsql-33", "q-bsql-38", "q-bsql-61", "q-bsql-62", "q-bsql-65", "q-bsql-8", "q-bsql-12", "q-bsql-21", "q-bsql-35", "q-bsql-42", "q-bsql-63", "q-bsql-67", "q-bsql-68"], "unit": "Unit 3: Database (unit total: 20 marks)", "v": "1650bcd5"}</script></body></html>

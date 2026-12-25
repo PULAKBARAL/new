@@ -1,0 +1,90 @@
+<p>A ticket counter applies a discount once, processes each passenger in turn and stays open until closing time. These tasks illustrate selection, repetition over a collection and repetition controlled by a condition.</p>
+<h2>Sequence and selection</h2>
+<p>In <strong>sequential flow</strong>, statements execute in order. A <strong>condition</strong> changes the path. Python uses a colon to begin a block and indentation to show which statements belong together. Use a consistent indentation level, conventionally four spaces.</p>
+<p>An <code>if</code> can act alone. An <code>if–else</code> chooses one of two blocks. In an <code>if–elif–else</code> chain, only the first true branch runs. Separate <code>if</code> statements can all run. Place the most specific overlapping condition first.</p>
+<ol class="concept-path"><li>Read age</li><li>Test under 5</li><li>Otherwise test under 18</li><li>Otherwise use adult fare</li></ol>
+<pre><code class="language-python">age = 12
+if age &lt; 5:
+    fare = 0
+elif age &lt; 18:
+    fare = 10
+else:
+    fare = 20
+print(fare)</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>10</samp></div>
+<p>For age 5 the first test fails and the second succeeds. At 18 both fail. For an absolute value, negate the input only when negative. For divisibility by 3 and 5 together, both remainders must be zero. To sort three numbers, compare and swap the first pair, the last pair, then the first pair again.</p>
+<h2>Count repetitions with a for loop</h2>
+<p>A <code>for</code> loop takes one item at a time from an iterable such as a string, list or range. <code>range(start, stop, step)</code> gives integers up to but excluding stop. The default start is zero and the default step is one. A zero step raises an error.</p>
+<table>
+<thead><tr><th scope="col">Expression</th><th scope="col">Values in order</th><th scope="col">Reason</th></tr></thead>
+<tbody>
+<tr><td><code>range(4)</code></td><td>0, 1, 2, 3</td><td>Four passes</td></tr>
+<tr><td><code>range(2, 9, 3)</code></td><td>2, 5, 8</td><td>The next value would be 11</td></tr>
+<tr><td><code>range(5, 0, -2)</code></td><td>5, 3, 1</td><td>The step moves down</td></tr>
+<tr><td><code>range(5, 1)</code></td><td>No values</td><td>The default step moves away from the stop</td></tr>
+</tbody>
+</table>
+<h3>Build a product or a sum</h3>
+<p>A factorial multiplies the integers from 1 to n. Start a product at 1 because multiplying by 1 preserves the next factor. Start a running sum at 0 for the same reason with addition. For a series, identify the term and whether the starting term has already been included.</p>
+<pre><code class="language-python">product = 1
+for i in range(1, 5):
+    product *= i
+print(product)</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>24</samp></div>
+<table>
+<thead><tr><th scope="col">i</th><th scope="col">Product before</th><th scope="col">Product after</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>2</td><td>1</td><td>2</td></tr>
+<tr><td>3</td><td>2</td><td>6</td></tr>
+<tr><td>4</td><td>6</td><td>24</td></tr>
+</tbody>
+</table>
+<p>With no factors the product stays 1, matching 0!. For the series 1 + x + … + xⁿ, start the total at zero and add <code>x ** i</code> for each i in <code>range(n + 1)</code>.</p>
+<h2>Repeat while a condition holds</h2>
+<p>A <code>while</code> loop tests before each pass, so its body may never run. It is useful when the number of passes is unknown. To add the digits of a positive integer, take the last digit with remainder, then discard that digit using floor division.</p>
+<pre><code class="language-python">number = 407
+total = 0
+while number &gt; 0:
+    total += number % 10
+    number //= 10
+print(total)</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>11</samp></div>
+<p>The successive numbers are 407, 40, 4 and 0. The digits added are 7, 0 and 4. The decreasing non-negative number explains why the loop terminates. For a palindrome test, build a reversed number with <code>reverse = reverse * 10 + digit</code> and retain the original for comparison.</p>
+<h2>Break, continue and nested loops</h2>
+<p><code>break</code> exits the innermost loop immediately. <code>continue</code> skips the remaining statements of the current pass. A search can stop at its first match. When processing marks, a missing entry can be skipped while the rest are processed.</p>
+<p>A <strong>nested loop</strong> completes an inner sequence for every outer item. In this pattern the outer variable decides the row, the inner variable supplies its entries and the last print moves to the next line.</p>
+<pre><code class="language-python">for row in range(1, 4):
+    for col in range(1, row + 1):
+        print(col, end="")
+    print()</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>1
+12
+123</samp></div>
+<p>The inner body runs 1 + 2 + 3 times. If both ranges instead had fixed lengths of 3 and 4, the body would run 12 times unless a branch skipped or stopped it.</p>
+<aside class="learn-pitfall"><strong>Common mistake</strong><p>In a while loop, placing the counter update after a continue can prevent the test from ever changing. Trace at least one skipped pass. Indent a final total outside the loop if it should appear only once.</p></aside>
+<h2>Recognise common practical patterns</h2>
+<p>Before choosing a loop, identify what must be remembered from one pass to the next. The same small set of ideas solves several number problems.</p>
+<table>
+<thead><tr><th scope="col">Task</th><th scope="col">What to track</th><th scope="col">Small check</th></tr></thead>
+<tbody>
+<tr><td>Prime or composite</td><td>For n greater than 1, look for a divisor from 2 to n − 1. Stop on the first exact division. A prime has no such divisor.</td><td>7 is prime. 9 has divisor 3. Neither 0 nor 1 is prime or composite.</td></tr>
+<tr><td>Perfect number</td><td>Add the positive divisors smaller than the number, then compare the sum with the original positive number.</td><td>6 = 1 + 2 + 3.</td></tr>
+<tr><td>Armstrong number</td><td>For a non-negative number with k digits, add each digit raised to power k and compare with the original.</td><td>153 = 1³ + 5³ + 3³.</td></tr>
+<tr><td>Fibonacci terms</td><td>Keep two successive values, initially 0 and 1. Output the first, then advance both using <code>a, b = b, a + b</code>.</td><td>The first six terms are 0, 1, 1, 2, 3, 5.</td></tr>
+<tr><td>GCD and LCM</td><td>For two positive integers, find the largest divisor common to both. Their LCM equals their product divided by their GCD.</td><td>12 and 18 have GCD 6 and LCM 36.</td></tr>
+</tbody>
+</table>
+<h3>Trace a series with a changing denominator</h3>
+<p>For x + x²/2! + x³/3! + … + xⁿ/n!, keep the current factorial as well as the sum. Multiply the previous factorial by the new index before dividing. For x = 2, the first three terms are 2, 2 and 8/6.</p>
+<pre><code class="language-python">x, n = 2, 3
+factorial = 1
+total = 0
+for i in range(1, n + 1):
+    factorial *= i
+    total += x ** i / factorial
+print(round(total, 3))</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>5.333</samp></div>
+<p>For an alternating series such as 1 − x + x² − x³, the sign changes on each pass. Starting the index at zero and using <code>(-x) ** i</code> handles both the sign and the first term.</p>
+<h2>Quick revision</h2>
+<ul class="learn-summary"><li>Choose a branch for alternatives and a loop for repetition.</li><li>Write the first, last and first excluded range values.</li><li>Initialise before the loop, update inside it and display the final result afterwards.</li><li>Test equal values, boundaries and zero iterations.</li></ul>

@@ -1,0 +1,40 @@
+Detailed Syllabus: 
+Module 1: 10L  
+Introduction: Why do we need data structure? [1L]; Concepts of data structures: a) Data and data 
+structure b) Abstract Data Type and Data Type [2L]; Applications Algorithms and programs [1L]; the 
+basic idea of pseudo-code [2L]; Algorithm efficiency and analysis [1L]; time and space complexity 
+analysis of algorithms – order notations [3L]. 
+Module 2: 10L 
+Linear Data Structures  
+Array: Different representations – row-major, column-major [1L]; Sparse matrix - its implementation 
+and usage [1L]; Array representation of polynomials [1L];  
+Linked List: Singly linked list, circular linked list, doubly linked list, linked list representation of 
+polynomials and applications [2L];  
+Stack and Queue: Stack and its implementations (using array, using linked list), applications (Infix to 
+Postfix conversion, Evaluation of Postfix expression etc.) [2L]; Queue, circular queue, dequeue [1L]; 
+Implementation of queue- both linear and circular (using array, using linked list), Applications [1L];  
+Recursion: Principles of recursion – use of the stack, differences between recursion and iteration, tail 
+recursion. Applications - Tower of Hanoi [1L]. 
+Module 3: 12L 
+Nonlinear Data structures: 
+Trees: Basic terminologies, tree representation (using array, using linked list) [1L]; Binary trees - 
+binary tree traversal (pre-, in-, post- order), recursive and non-recursive traversal algorithms of binary 
+tree, threaded binary tree (left, right, full), and expression tree [2L]; Binary search tree- operations 
+(creation, insertion, deletion, searching) [1L];Height balanced binary tree – AVL tree (insertion, 
+deletion with examples only) [1L]; B- Trees –operations (insertion, deletion with examples only) [1L]; 
+B+ Trees – operations (insertion, deletion with examples only) [1L];  
+Graphs: Graph definitions and concepts (directed/undirected graph, weighted/un-weighted edges, 
+subgraph, degree, cut vertex/ articulation point, pendant node, clique, complete graph, connected 
+components – strongly connected component, weakly connected component, path, shortest path, and 
+isomorphism) [1L]; Graph representations/storage implementations – adjacency matrix, adjacency list, 
+adjacency multi-list [1L]; Graph traversal and connectivity – Depth-first search (DFS), Breadth-first 
+search (BFS) – concepts of edges used in DFS and BFS (tree-edge, back-edge, cross-edge, forward
+edge) [2L]; applications. Minimal spanning tree– Prim’s algorithm, Kruskal’s algorithm (basic idea of 
+greedy methods) [2L]. 
+Module 4: 4L  
+Searching and Sorting: 
+Sorting Algorithms: Bubble sort, insertion sort, shell sort, selection sort, merge sort, quick sort, heap 
+sort (concept of max heap, application – priority queue), radix sort[2L]; Time and space complexity 
+derivations [1L];  
+Searching: Sequential search, binary search, interpolation search. Time and space complexity 
+derivations. Hashing: Hashing functions, collision resolution techniques [2L].

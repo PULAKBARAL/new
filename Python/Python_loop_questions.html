@@ -1,0 +1,2462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Questions on if, for and while in Python with answers, for CBSE Class 11 Computer Science.">
+    <title>Flow of Control: Interactive Questions</title>
+    
+
+    <link rel="stylesheet" href="assets/legacy-base.css"><style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* bg-gray-900 */
+            color: #d1d5db; /* text-gray-300 */
+        }
+        .solution {
+            display: none;
+            background-color: #1f2937; /* bg-gray-800 */
+            border-left: 4px solid #3b82f6; /* border-blue-500 */
+            padding: 0.75rem 1rem;
+            margin-top: 1rem;
+            border-radius: 0.375rem;
+            color: #e5e7eb; /* text-gray-200 */
+        }
+        .solution strong {
+            color: #60a5fa; /* text-blue-400 */
+        }
+        code, pre {
+            background-color: #374151; /* bg-gray-700 */
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        pre {
+             background-color: #101010;
+             padding: 1rem;
+             border-radius: 0.5rem;
+             overflow-x: auto;
+             line-height: 1.5;
+        }
+        pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        .toggle-solution-btn {
+            display: inline-block;
+            margin-top: 0.75rem;
+            background-color: #3b82f6;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.375rem;
+            transition: background-color 0.2s;
+            cursor: pointer;
+        }
+        .toggle-solution-btn:hover {
+            background-color: #2563eb;
+        }
+        .sidebar-sticky {
+            position: -webkit-sticky;
+            position: sticky;
+            top: 2rem;
+        }
+         .tab-link {
+            display: block;
+            padding: 0.75rem 1.5rem;
+            margin-bottom: 0.5rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.3s, color 0.3s;
+            cursor: pointer;
+        }
+        .tab-link:hover {
+            background-color: #374151;
+        }
+        .tab-link.active {
+            background-color: #3b82f6;
+            color: white;
+            font-weight: 600;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .question-block {
+            background-color: #1f2937;
+            padding: 1.5rem 2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .question-options {
+            list-style-type: lower-alpha;
+            padding-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+    </style>
+    <!-- Study Hub theme: light/dark look, progress tracking, interactive MCQs (assets/study.css, assets/study.js) -->
+    <script>(function(){var t="light";try{t=localStorage.getItem("sh-theme")||"light"}catch(e){}document.documentElement.setAttribute("data-theme",t)})();</script>
+
+
+
+    <link rel="stylesheet" href="assets/study.css">
+    <script src="assets/study.js" defer></script>
+    <link rel="stylesheet" href="assets/topics.css">
+    <script src="assets/topics.js" defer></script>
+    <script>window.PAGE_TOPICS = {"topics": [["basics", "Flow of Control Basics", [["constructs", "Sequence, Selection & Iteration"], ["blocks", "Statements, Blocks, Indentation & pass"], ["algo", "Algorithms & Flowcharts"]]], ["sel", "Selection: if / elif / else", [["concept", "Concepts"], ["out", "Output & Tracing"], ["err", "Error Finding & Rewriting"], ["prog", "Programs using Selection"]]], ["range", "range() & the for Loop", [["range", "The range() Function"], ["for", "for Loop & Iteration"]]], ["while", "The while Loop", [["concept", "Concepts: Entry-controlled & Infinite Loops"], ["out", "Output & Tracing"], ["err", "Error Finding in Loops"], ["conv", "Converting for ↔ while"]]], ["jump", "break, continue & Loop else", [["bc", "break & continue"], ["else", "The else Clause of Loops"]]], ["nested", "Nested Loops & Patterns", [["nest", "Nested Loops"], ["pat", "Pattern Programs"]]], ["prog", "Programs using Loops", [["num", "Number & Digit Programs"], ["series", "Series & Sums"], ["misc", "Other Programs"]]]], "map": {"q-fc-1": ["basics", "constructs"], "q-fc-3": ["basics", "constructs"], "q-fc-4": ["basics", "constructs"], "q-fc-5": ["basics", "constructs"], "q-fc-7": ["basics", "constructs"], "q-fc-46": ["basics", "constructs"], "q-fc-47": ["basics", "constructs"], "q-fc-52": ["basics", "constructs"], "q-fc-78": ["basics", "constructs"], "q-fc-139": ["basics", "constructs"], "q-fc-2": ["basics", "blocks"], "q-fc-8": ["basics", "blocks"], "q-fc-9": ["basics", "blocks"], "q-fc-45": ["basics", "blocks"], "q-fc-48": ["basics", "blocks"], "q-fc-77": ["basics", "blocks"], "q-fc-83": ["basics", "blocks"], "q-fc-138": ["basics", "blocks"], "q-fc-140": ["basics", "blocks"], "q-fc-141": ["basics", "blocks"], "q-fc-142": ["basics", "algo"], "q-fc-143": ["basics", "algo"], "q-fc-144": ["basics", "algo"], "q-fc-6": ["sel", "concept"], "q-fc-49": ["sel", "concept"], "q-fc-54": ["sel", "concept"], "q-fc-62": ["sel", "concept"], "q-fc-76": ["sel", "concept"], "q-fc-79": ["sel", "concept"], "q-fc-123": ["sel", "concept"], "q-fc-150": ["sel", "concept"], "q-fc-11": ["sel", "out"], "q-fc-12": ["sel", "out"], "q-fc-13": ["sel", "out"], "q-fc-14": ["sel", "out"], "q-fc-15": ["sel", "out"], "q-fc-16": ["sel", "out"], "q-fc-17": ["sel", "out"], "q-fc-89": ["sel", "out"], "q-fc-154": ["sel", "out"], "q-fc-155": ["sel", "out"], "q-fc-157": ["sel", "out"], "q-fc-10": ["sel", "err"], "q-fc-153": ["sel", "err"], "q-fc-156": ["sel", "err"], "q-fc-158": ["sel", "err"], "q-fc-95": ["sel", "prog"], "q-fc-103": ["sel", "prog"], "q-fc-109": ["sel", "prog"], "q-fc-120": ["sel", "prog"], "q-fc-128": ["sel", "prog"], "q-fc-131": ["sel", "prog"], "q-fc-137": ["sel", "prog"], "q-fc-168": ["sel", "prog"], "q-fc-169": ["sel", "prog"], "q-fc-170": ["sel", "prog"], "q-fc-171": ["sel", "prog"], "q-fc-172": ["sel", "prog"], "q-fc-173": ["sel", "prog"], "q-fc-174": ["sel", "prog"], "q-fc-179": ["sel", "prog"], "q-fc-180": ["sel", "prog"], "q-fc-194": ["sel", "prog"], "q-fc-195": ["sel", "prog"], "q-fc-196": ["sel", "prog"], "q-fc-18": ["range", "range"], "q-fc-22": ["range", "range"], "q-fc-23": ["range", "range"], "q-fc-24": ["range", "range"], "q-fc-25": ["range", "range"], "q-fc-26": ["range", "range"], "q-fc-27": ["range", "range"], "q-fc-28": ["range", "range"], "q-fc-65": ["range", "range"], "q-fc-75": ["range", "range"], "q-fc-80": ["range", "range"], "q-fc-86": ["range", "range"], "q-fc-124": ["range", "range"], "q-fc-29": ["range", "for"], "q-fc-31": ["range", "for"], "q-fc-36": ["range", "for"], "q-fc-42": ["range", "for"], "q-fc-50": ["range", "for"], "q-fc-51": ["range", "for"], "q-fc-53": ["range", "for"], "q-fc-63": ["range", "for"], "q-fc-66": ["range", "for"], "q-fc-159": ["range", "for"], "q-fc-160": ["range", "for"], "q-fc-19": ["while", "concept"], "q-fc-32": ["while", "concept"], "q-fc-44": ["while", "concept"], "q-fc-64": ["while", "concept"], "q-fc-74": ["while", "concept"], "q-fc-84": ["while", "concept"], "q-fc-126": ["while", "concept"], "q-fc-145": ["while", "concept"], "q-fc-146": ["while", "concept"], "q-fc-151": ["while", "concept"], "q-fc-37": ["while", "out"], "q-fc-38": ["while", "out"], "q-fc-39": ["while", "out"], "q-fc-40": ["while", "out"], "q-fc-91": ["while", "out"], "q-fc-93": ["while", "out"], "q-fc-127": ["while", "out"], "q-fc-163": ["while", "out"], "q-fc-87": ["while", "err"], "q-fc-88": ["while", "err"], "q-fc-90": ["while", "err"], "q-fc-94": ["while", "err"], "q-fc-167": ["while", "err"], "q-fc-41": ["while", "conv"], "q-fc-73": ["while", "conv"], "q-fc-161": ["while", "conv"], "q-fc-162": ["while", "conv"], "q-fc-20": ["jump", "bc"], "q-fc-21": ["jump", "bc"], "q-fc-30": ["jump", "bc"], "q-fc-33": ["jump", "bc"], "q-fc-35": ["jump", "bc"], "q-fc-58": ["jump", "bc"], "q-fc-59": ["jump", "bc"], "q-fc-60": ["jump", "bc"], "q-fc-72": ["jump", "bc"], "q-fc-81": ["jump", "bc"], "q-fc-82": ["jump", "bc"], "q-fc-125": ["jump", "bc"], "q-fc-149": ["jump", "bc"], "q-fc-152": ["jump", "bc"], "q-fc-166": ["jump", "bc"], "q-fc-34": ["jump", "else"], "q-fc-55": ["jump", "else"], "q-fc-56": ["jump", "else"], "q-fc-57": ["jump", "else"], "q-fc-67": ["jump", "else"], "q-fc-68": ["jump", "else"], "q-fc-69": ["jump", "else"], "q-fc-70": ["jump", "else"], "q-fc-71": ["jump", "else"], "q-fc-85": ["jump", "else"], "q-fc-147": ["jump", "else"], "q-fc-148": ["jump", "else"], "q-fc-43": ["nested", "nest"], "q-fc-61": ["nested", "nest"], "q-fc-164": ["nested", "nest"], "q-fc-165": ["nested", "nest"], "q-fc-107": ["nested", "pat"], "q-fc-121": ["nested", "pat"], "q-fc-122": ["nested", "pat"], "q-fc-136": ["nested", "pat"], "q-fc-191": ["nested", "pat"], "q-fc-192": ["nested", "pat"], "q-fc-193": ["nested", "pat"], "q-fc-96": ["prog", "num"], "q-fc-97": ["prog", "num"], "q-fc-100": ["prog", "num"], "q-fc-101": ["prog", "num"], "q-fc-102": ["prog", "num"], "q-fc-104": ["prog", "num"], "q-fc-105": ["prog", "num"], "q-fc-106": ["prog", "num"], "q-fc-108": ["prog", "num"], "q-fc-113": ["prog", "num"], "q-fc-114": ["prog", "num"], "q-fc-115": ["prog", "num"], "q-fc-116": ["prog", "num"], "q-fc-117": ["prog", "num"], "q-fc-134": ["prog", "num"], "q-fc-135": ["prog", "num"], "q-fc-175": ["prog", "num"], "q-fc-184": ["prog", "num"], "q-fc-185": ["prog", "num"], "q-fc-186": ["prog", "num"], "q-fc-197": ["prog", "num"], "q-fc-92": ["prog", "series"], "q-fc-110": ["prog", "series"], "q-fc-111": ["prog", "series"], "q-fc-112": ["prog", "series"], "q-fc-118": ["prog", "series"], "q-fc-132": ["prog", "series"], "q-fc-133": ["prog", "series"], "q-fc-176": ["prog", "series"], "q-fc-177": ["prog", "series"], "q-fc-187": ["prog", "series"], "q-fc-188": ["prog", "series"], "q-fc-190": ["prog", "series"], "q-fc-98": ["prog", "misc"], "q-fc-99": ["prog", "misc"], "q-fc-119": ["prog", "misc"], "q-fc-129": ["prog", "misc"], "q-fc-130": ["prog", "misc"], "q-fc-178": ["prog", "misc"], "q-fc-181": ["prog", "misc"], "q-fc-182": ["prog", "misc"], "q-fc-183": ["prog", "misc"], "q-fc-189": ["prog", "misc"], "q-fc-198": ["range", "range"], "q-fc-199": ["jump", "else"], "q-fc-200": ["jump", "else"], "q-fc-201": ["while", "concept"], "q-fc-202": ["jump", "bc"], "q-fc-203": ["range", "range"], "q-fc-204": ["while", "concept"], "q-fc-205": ["range", "range"], "q-fc-206": ["while", "concept"], "q-fc-207": ["range", "range"], "q-fc-208": ["jump", "else"], "q-fc-209": ["range", "for"], "q-fc-210": ["nested", "nest"], "q-fc-211": ["while", "out"], "q-fc-212": ["sel", "err"], "q-fc-213": ["sel", "err"], "q-fc-214": ["while", "concept"], "q-fc-215": ["prog", "num"], "q-fc-216": ["prog", "num"], "q-fc-217": ["nested", "pat"], "q-fc-218": ["prog", "num"], "q-fc-219": ["prog", "misc"], "q-fc-220": ["prog", "misc"]}, "isNew": ["q-fc-198", "q-fc-199", "q-fc-200", "q-fc-201", "q-fc-202", "q-fc-203", "q-fc-204", "q-fc-205", "q-fc-206", "q-fc-207", "q-fc-208", "q-fc-209", "q-fc-210", "q-fc-211", "q-fc-212", "q-fc-213", "q-fc-214", "q-fc-215", "q-fc-216", "q-fc-217", "q-fc-218", "q-fc-219", "q-fc-220"], "board": ["q-fc-198", "q-fc-199", "q-fc-201", "q-fc-203", "q-fc-205", "q-fc-207", "q-fc-208", "q-fc-209", "q-fc-210", "q-fc-211", "q-fc-212", "q-fc-214", "q-fc-215", "q-fc-216", "q-fc-217", "q-fc-219", "q-fc-220"]};</script>
+<link rel="stylesheet" href="assets/clean.css">
+<script src="assets/clean.js" defer></script>
+<link rel="stylesheet" href="assets/legacy-tailwind.css"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"></head>
+<body class="p-4 sm:p-6 md:p-8">
+
+    <div class="container mx-auto max-w-7xl">
+        <header class="text-center mb-10">
+            <h1 class="text-3xl sm:text-4xl font-bold text-white">Flow of Control: Questions</h1>
+            <p class="text-lg text-gray-400 mt-2">From "Computer Science with Python - XI"</p>
+        </header>
+
+        <div class="flex flex-col md:flex-row gap-8">
+             <!-- Sidebar Navigation -->
+            <aside class="w-full md:w-1/4 self-start sidebar-sticky">
+                <div class="bg-gray-800 p-6 rounded-xl shadow-2xl">
+                     <h2 class="text-xl font-bold mb-4 text-white">Categories</h2>
+                     <nav id="sidebar-nav">
+                        <!-- Theory / Concept Questions -->
+                        <p style="font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#6b7280;padding:0.3rem 0.75rem;margin-bottom:0.2rem;">Theory</p>
+                        <a class="tab-link active" data-target="mcq" style="border-left:3px solid #3b82f6;">
+                            Multiple Choice <span style="float:right;font-size:0.65rem;background:#1d4ed8;color:#bfdbfe;padding:1px 6px;border-radius:9999px;font-weight:700;">48</span>
+                        </a>
+                        <a class="tab-link" data-target="fill-in-the-blanks" style="border-left:3px solid #3b82f6;">
+                            Fill in the Blanks <span style="float:right;font-size:0.65rem;background:#1d4ed8;color:#bfdbfe;padding:1px 6px;border-radius:9999px;font-weight:700;">20</span>
+                        </a>
+                        <a class="tab-link" data-target="true-false" style="border-left:3px solid #3b82f6;">
+                            True / False <span style="float:right;font-size:0.65rem;background:#1d4ed8;color:#bfdbfe;padding:1px 6px;border-radius:9999px;font-weight:700;">17</span>
+                        </a>
+                        <a class="tab-link" data-target="assertions-reasons" style="border-left:3px solid #3b82f6;">
+                            Assertions &amp; Reasons <span style="float:right;font-size:0.65rem;background:#1d4ed8;color:#bfdbfe;padding:1px 6px;border-radius:9999px;font-weight:700;">8</span>
+                        </a>
+
+                        <!-- Output / Programming -->
+                        <p style="font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#6b7280;padding:0.3rem 0.75rem;margin-top:0.75rem;margin-bottom:0.2rem;">Output &amp; Programming</p>
+                        <a class="tab-link" data-target="solved-problems" style="border-left:3px solid #f97316;">
+                            Solved Problems <span style="float:right;font-size:0.65rem;background:#9a3412;color:#fed7aa;padding:1px 6px;border-radius:9999px;font-weight:700;">40+</span>
+                        </a>
+                        <a class="tab-link" data-target="ncert-questions" style="border-left:3px solid #f97316;">
+                            NCERT Questions <span style="float:right;font-size:0.65rem;background:#9a3412;color:#fed7aa;padding:1px 6px;border-radius:9999px;font-weight:700;">Board</span>
+                        </a>
+                        <a class="tab-link" data-target="short-answer" style="border-left:3px solid #f97316;">
+                            Short Answer
+                        </a>
+                        <a class="tab-link" data-target="application-based" style="border-left:3px solid #16a34a;">
+                            Application Based <span style="float:right;font-size:0.65rem;background:#166534;color:#bbf7d0;padding:1px 6px;border-radius:9999px;font-weight:700;">Real</span>
+                        </a>
+                        <a class="tab-link" data-target="programming-practice" style="border-left:3px solid #7c3aed;">
+                            Programming Practice <span style="float:right;font-size:0.65rem;background:#5b21b6;color:#ddd6fe;padding:1px 6px;border-radius:9999px;font-weight:700;">Code</span>
+                        </a>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main id="questions" class="w-full md:w-3/4">
+                
+                <section id="mcq" class="content-section active question-block">
+                    <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-4 text-white">Multiple Choice Questions (48)</h2>
+                    <!-- Key concept note -->
+                    <div style="background:rgba(30,58,95,0.35);border:1px solid #1e40af;border-radius:0.5rem;padding:0.9rem 1.25rem;margin-bottom:1.25rem;font-size:0.85rem;">
+                        <strong style="color:#93c5fd;">Key Concept — loop <code>else</code> clause:</strong>
+                        <span style="color:#d1d5db;"> Python's <code>for</code>/<code>while</code> can have an <code>else</code> block that runs <strong>only if the loop completed normally</strong> (not terminated by <code>break</code>). This is CBSE Class 11 syllabus and commonly tested.</span>
+                        <pre style="background:#0c1220;padding:0.6rem;border-radius:0.35rem;margin-top:0.5rem;font-size:0.78rem;color:#e5e7eb;"><code>for i in range(2, n):
+    if n % i == 0:
+        print("Not prime"); break
+else:             # runs only if break never executed
+    print("Prime")</code></pre>
+                    </div>
+                    <p style="font-size:0.75rem;color:#6b7280;margin-bottom:0.75rem;">
+                        Difficulty: <span style="background:#166534;color:#86efac;padding:1px 6px;border-radius:3px;font-weight:700;">Easy</span>
+                        <span style="background:#92400e;color:#fde68a;padding:1px 6px;border-radius:3px;font-weight:700;margin-left:4px;">Medium</span>
+                        <span style="background:#7f1d1d;color:#fca5a5;padding:1px 6px;border-radius:3px;font-weight:700;margin-left:4px;">Hard</span>
+                    </p>
+                    <ol class="list-decimal list-inside space-y-6">
+                        <!-- All 43 questions will be populated here -->
+                        <li id="q-fc-1">In a Python program, a control structure:
+                            <ul class="question-options">
+                                <li>directs the order of execution of the statements in the program</li>
+                                <li>dictates what happens before the program starts and after it terminates</li>
+                                <li>defines program-specific data structures</li>
+                                <li>manages the input and output of control characters</li>
+                            </ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (a) directs the order of execution of the statements in the program</div>
+                        </li>
+                        <li id="q-fc-2">An empty/null statement in Python is
+                             <ul class="question-options"><li>go</li><li>pass</li><li>over</li><li>;</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (b) pass</div>
+                        </li>
+                        <li id="q-fc-3">The order of statement execution in the form of top to bottom, is known as
+                             <ul class="question-options"><li>selection</li><li>repetition</li><li>sequence</li><li>flow</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (c) sequence</div>
+                        </li>
+                        <li id="q-fc-4">The ____ construct allows to choose statements to be executed, depending upon the result of a condition.
+                             <ul class="question-options"><li>selection</li><li>repetition</li><li>sequence</li><li>flow</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (a) selection</div>
+                        </li>
+                        <li id="q-fc-5">The ____ construct repeats a set of statements a specified number of times or as long as a condition is true.
+                             <ul class="question-options"><li>selection</li><li>repetition</li><li>sequence</li><li>flow</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (b) repetition</div>
+                        </li>
+                        <li id="q-fc-6">Which of the following statements will make a selection construct?
+                             <ul class="question-options"><li>if</li><li>if-else</li><li>for</li><li>while</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (a) if and (b) if-else. Both are selection constructs.</div>
+                        </li>
+                         <li id="q-fc-7">Which of the following statements will make a repetition construct?
+                             <ul class="question-options"><li>if</li><li>if-else</li><li>for</li><li>while</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (c) for and (d) while are both correct.</div>
+                        </li>
+                        <li id="q-fc-8">In Python, which of the following will create a block in a compound statement?
+                            <ul class="question-options"><li>colon</li><li>statements consistently indented one level deeper than the header</li><li>indentation in any form</li><li>{}</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (b) statements consistently indented one level deeper than the header</div>
+                        </li>
+                        <li id="q-fc-9">What signifies the end of a statement block or suite in Python?
+                            <ul class="question-options"><li>A comment</li><li>}</li><li>end</li><li>A line that is indented less than the previous line</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (d) A line that is indented less than the previous line</div>
+                        </li>
+                        <li id="q-fc-10">Which one of the following if statements will not execute successfully?
+                            <ul class="question-options"><li>if (1, 2): print('foo')</li><li>if (1, 2) print('foo')</li><li><pre style="margin:0;display:inline-block;vertical-align:top;">if (1, 2):
+    print('foo')</pre></li><li>if (1): print('foo')</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (b) if (1, 2) print('foo'). It is missing the colon ':' at the end of the if condition.</div>
+                        </li>
+                        <li id="q-fc-11">What does the following Python program display?
+                            <pre><code>x = 3
+if x == 0:
+    print("Am I here?", end='')
+elif x == 3:
+    print("Or here?", end='')
+else:
+    pass
+print(" Or over here?")</code></pre>
+                            <ul class="question-options"><li>Am I here?</li><li>Or here?</li><li>Am I here? Or here?</li><li>Or here? Or over here?</li><li>Am I here? Or over here?</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (d) Or here? Or over here?. The <code>elif x == 3:</code> condition is true, so "Or here?" is printed. The program flow then continues after the if-elif-else block, and the final print statement is executed.</div>
+                        </li>
+                        <li id="q-fc-12">If the user inputs: 2&lt;ENTER&gt;, what does the following code snippet print?
+                            <pre><code>x = float(input())
+if(x == 1):
+    print("Yes")
+elif(x >= 2):
+    print("Maybe")
+else:
+    print("No")</code></pre>
+                             <ul class="question-options"><li>Yes</li><li>No</li><li>Maybe</li><li>Nothing is printed</li><li>Error</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (c) Maybe. The input <code>2</code> is converted to a float <code>2.0</code>. The condition <code>x >= 2</code> is true.</div>
+                        </li>
+                         <li>Consider the following code segment for questions 13-17:
+                            <pre><code>a = int(input("Enter an integer: "))
+b = int(input("Enter an integer: "))
+if a <= 0:
+    b = b + 1
+else:
+    a = a + 1
+if a > 0 and b > 0:
+    print("W")
+elif a > 0:
+    print("X")
+if b > 0:
+    print("Y")
+else:
+    print("Z")</code></pre>
+                            <h3 id="q-fc-13" class="text-lg font-semibold mt-4">13. What letters will be printed if the user enters 0 for a and 0 for b?</h3>
+                             <ul class="question-options"><li>Only W</li><li>Only X</li><li>Only Y</li><li>W and X</li><li>W, X and Y</li></ul>
+                             <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (c) Only Y. <br><b>Trace:</b> <code>a</code>=0, <code>b</code>=0. <code>if a &lt;= 0</code> is true, so <code>b</code> becomes 1. The first <code>if/elif</code> block is skipped because <code>a > 0</code> is false. The second <code>if b > 0</code> is true, so "Y" is printed.</div>
+                            
+                            <h3 id="q-fc-14" class="text-lg font-semibold mt-4">14. What letters will be printed if the user enters 1 for a and 1 for b?</h3>
+                            <ul class="question-options"><li>W and X</li><li>W and Y</li><li>X and Y</li><li>X and Z</li><li>W, X and Y</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (b) W and Y. <br><b>Trace:</b> <code>a</code>=1, <code>b</code>=1. <code>if a &lt;= 0</code> is false, <code>else</code> runs, <code>a</code> becomes 2. <code>if a > 0 and b > 0</code> is true, prints "W". <code>if b > 0</code> is true, prints "Y".</div>
+
+                            <h3 id="q-fc-15" class="text-lg font-semibold mt-4">15. What letters will be printed if the user enters 1 for a and -1 for b?</h3>
+                            <ul class="question-options"><li>W and X</li><li>X and Y</li><li>Y and Z</li><li>X and Z</li><li>W and Z</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (d) X and Z. <br><b>Trace:</b> <code>a</code>=1, <code>b</code>=-1. <code>if a &lt;= 0</code> is false, <code>else</code> runs, <code>a</code> becomes 2. <code>if a > 0 and b > 0</code> is false. <code>elif a > 0</code> is true, prints "X". <code>if b > 0</code> is false, <code>else</code> runs, prints "Z".</div>
+
+                            <h3 id="q-fc-16" class="text-lg font-semibold mt-4">16. What letters will be printed if the user enters 1 for a and 0 for b?</h3>
+                            <ul class="question-options"><li>W and X</li><li>X and Y</li><li>Y and Z</li><li>X and Z</li><li>W and Z</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (d) X and Z. <br><b>Trace:</b> <code>a</code>=1, <code>b</code>=0. <code>if a &lt;= 0</code> is false, <code>else</code> runs, <code>a</code> becomes 2. <code>if a > 0 and b > 0</code> is false. <code>elif a > 0</code> is true, prints "X". <code>if b > 0</code> is false, <code>else</code> runs, prints "Z".</div>
+
+                             <h3 id="q-fc-17" class="text-lg font-semibold mt-4">17. What letters will be printed if the user enters -1 for a and -1 for b?</h3>
+                            <ul class="question-options"><li>Only W</li><li>Only X</li><li>Only Y</li><li>Only Z</li><li>No letters are printed</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (d) Only Z. <br><b>Trace:</b> <code>a</code>=-1, <code>b</code>=-1. <code>if a &lt;= 0</code> is true, <code>b</code> becomes 0. The first <code>if/elif</code> block is skipped. The second <code>if b > 0</code> is false, <code>else</code> runs, prints "Z".</div>
+                        </li>
+                        <li id="q-fc-18">What values are generated when the function <code>range(6, 0, -2)</code> is executed?
+                            <ul class="question-options"><li>[4, 2]</li><li>[4, 2, 0]</li><li>[6, 4, 2]</li><li>[6, 4, 2, 0]</li><li>[6, 4, 2, 0, -2]</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (c) [6, 4, 2]. The range starts at 6 and decrements by 2, stopping before it reaches 0.</div>
+                        </li>
+                        <li id="q-fc-19">Which loop construct is available in some languages but has no direct Python syntax?
+                             <ul class="question-options"><li>for</li><li>while</li><li>do-while</li><li>if-else</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (c) do-while. Python does not have a do-while loop structure.</div>
+                        </li>
+                        <li id="q-fc-20">Which of the following statement(s) will terminate the whole loop and proceed to the statement following the loop?
+                             <ul class="question-options"><li>pass</li><li>break</li><li>continue</li><li>goto</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (b) break</div>
+                        </li>
+                        <li id="q-fc-21">Which of the following statement(s) will terminate only the current pass of the loop and proceed with the next iteration of the loop?
+                             <ul class="question-options"><li>pass</li><li>break</li><li>continue</li><li>goto</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (c) continue</div>
+                        </li>
+                        <li id="q-fc-22">Function <code>range(3)</code> is equivalent to:
+                             <ul class="question-options"><li>range(1, 3)</li><li>range(0, 3)</li><li>range(0, 3, 1)</li><li>range(1, 3, 0)</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (b) range(0, 3) and (c) range(0, 3, 1) are both equivalent. The default start is 0 and the default step is 1.</div>
+                        </li>
+                         <li id="q-fc-23">Function <code>range(3)</code> will yield an iteratable sequence like
+                             <ul class="question-options"><li>[0, 1, 2]</li><li>[0, 1, 2, 3]</li><li>[1, 2, 3]</li><li>[0, 2]</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (a) [0, 1, 2]</div>
+                        </li>
+                        <li id="q-fc-24">Function <code>range(0, 5, 2)</code> will yield on iterable sequence like
+                            <ul class="question-options"><li>[0, 2, 4]</li><li>[1, 3, 5]</li><li>[0, 1, 2, 5]</li><li>[0, 5, 2]</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (a) [0, 2, 4]</div>
+                        </li>
+                        <li id="q-fc-25">Function <code>range(10, 5, -2)</code> will yield an iterable sequence like
+                            <ul class="question-options"><li>[10, 8, 6]</li><li>[9, 7, 5]</li><li>[6, 8, 10]</li><li>[5, 7, 9]</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (a) [10, 8, 6]</div>
+                        </li>
+                        <li id="q-fc-26">Function <code>range(10, 5, 2)</code> will yield an iterable sequence like
+                            <ul class="question-options"><li>[]</li><li>[10, 8, 6]</li><li>[2, 5, 8]</li><li>[8, 5, 2]</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (a) []. The start (10) is greater than the stop (5), but the step (2) is positive, so the sequence is empty.</div>
+                        </li>
+                        <li id="q-fc-27">Consider the loop given below: <pre><code>for i in range(-5):
+    print(i)</code></pre> How many times will this loop run?
+                             <ul class="question-options"><li>5</li><li>0</li><li>infinite</li><li>Error</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (b) 0. <code>range()</code> with a single negative argument produces an empty sequence.</div>
+                        </li>
+                        <li id="q-fc-28">Consider the loop given below: <pre><code>for i in range(10, 5, -3):
+    print(i)</code></pre> How many times will this loop run?
+                            <ul class="question-options"><li>3</li><li>2</li><li>1</li><li>Infinite</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (b) 2. The loop will execute for i = 10 and i = 7.</div>
+                        </li>
+                        <li id="q-fc-29">Consider the loop given below: <pre><code>for i in range(3):
+    pass</code></pre> What will be the final value of i after this loop?
+                            <ul class="question-options"><li>0</li><li>1</li><li>2</li><li>3</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (c) 2. The loop iterates through 0, 1, and 2. The final value assigned to <code>i</code> is 2.</div>
+                        </li>
+                        <li id="q-fc-30">Consider the loop given below: <pre><code>for i in range(7, 4, -2):
+    break</code></pre> What will be the final value of i after this loop?
+                            <ul class="question-options"><li>4</li><li>5</li><li>7</li><li>-2</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (c) 7. The loop starts by assigning 7 to <code>i</code> and then immediately executes <code>break</code>, terminating the loop.</div>
+                        </li>
+                        <li id="q-fc-31">Which object cannot be iterated over directly in <code>for a in object:</code>?<ul class="opts"><li>(a) [1, 2]</li><li>(b) range(3)</li><li>(c) 7</li><li>(d) "ABC"</li></ul><button class="toggle-solution-btn">Show Answer</button><div class="solution"><strong>Answer: (c)</strong> An integer is not iterable; the other three objects are.</div></li>
+                        <li id="q-fc-32">Which of the following are entry controlled loops?
+                             <ul class="question-options"><li>if</li><li>if-else</li><li>for</li><li>while</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (c) for and (d) while. Both check their condition before executing the loop body for the first time.</div>
+                        </li>
+                        <li id="q-fc-33">Consider the loop given below. What will be the final value of i after the loop? <pre><code>for i in range(10):
+    break</code></pre>
+                             <ul class="question-options"><li>10</li><li>0</li><li>Error</li><li>9</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (b) 0. The loop starts by assigning 0 to <code>i</code> and then immediately breaks.</div>
+                        </li>
+                        <li id="q-fc-34">The else statement can be a part of ____ statement in Python.
+                             <ul class="question-options"><li>if</li><li>def</li><li>while</li><li>for</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (a) if, (c) while, and (d) for.</div>
+                        </li>
+                        <li id="q-fc-35">Which of the following are jump statements?
+                             <ul class="question-options"><li>if</li><li>break</li><li>while</li><li>continue</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (b) break and (d) continue.</div>
+                        </li>
+                        <li id="q-fc-36">Consider the following code segment: <pre><code>for i in range(2, 4):
+    print(i)</code></pre> What values(s) are printed when it executes?
+                            <ul class="question-options"><li>2</li><li>3</li><li>2 and 3</li><li>3 and 4</li><li>2, 3 and 4</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (c) 2 and 3. <code>range(2, 4)</code> generates the sequence 2, 3.</div>
+                        </li>
+                        <li id="q-fc-37">When the following code runs, how many times is the line "x = x * 2" executed? <pre><code>x = 1
+while (x < 20):
+    x = x * 2</code></pre>
+                            <ul class="question-options"><li>2</li><li>5</li><li>19</li><li>4</li><li>32</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (b) 5.
+                            <br><b>Trace:</b>
+                            <br>1. x=1, 1&lt;20 -> x becomes 2
+                            <br>2. x=2, 2&lt;20 -> x becomes 4
+                            <br>3. x=4, 4&lt;20 -> x becomes 8
+                            <br>4. x=8, 8&lt;20 -> x becomes 16
+                            <br>5. x=16, 16&lt;20 -> x becomes 32
+                            <br>Loop terminates as 32 is not &lt; 20. The line was executed 5 times.</div>
+                        </li>
+                        <li id="q-fc-38">What is the output when this code executes? <pre><code>x = 1
+while (x <= 5):
+    x + 1
+print(x)</code></pre>
+                            <ul class="question-options"><li>6</li><li>1</li><li>4</li><li>5</li><li>no output</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (e) no output. This is an infinite loop. The line <code>x + 1</code> calculates a new value but does not assign it back to <code>x</code>. Therefore, <code>x</code> always remains 1, the condition <code>x &lt;= 5</code> is always true, and the <code>print(x)</code> statement after the loop is never reached.</div>
+                        </li>
+                        <li id="q-fc-39">How many times does the following code execute? <pre><code>x = 1
+while (x <= 5):
+    x + 1
+print(x)</code></pre>
+                            <ul class="question-options"><li>6</li><li>1</li><li>4</li><li>5</li><li>infinite</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (e) infinite. For the same reason as the previous question, it's an infinite loop.</div>
+                        </li>
+                        <li id="q-fc-40">What is the output produced when this code executes? <pre><code>i = 1
+while (i <= 7):
+    i *= 2
+print(i)</code></pre>
+                            <ul class="question-options"><li>8</li><li>16</li><li>4</li><li>14</li><li>no output</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (a) 8.
+                            <br><b>Trace:</b>
+                            <br>1. i=1, 1&lt;=7 -> i becomes 2
+                            <br>2. i=2, 2&lt;=7 -> i becomes 4
+                            <br>3. i=4, 4&lt;=7 -> i becomes 8
+                            <br>Loop terminates as 8 is not &lt;= 7. The final value of <code>i</code>, which is 8, is printed.</div>
+                        </li>
+                        <li id="q-fc-41">Consider the following loop: <pre><code>j = 10
+while j >= 5:
+    print("X")
+    j = j - 1</code></pre> Which of the following for loops will generate the same output?
+                            <ul class="question-options">
+                                <li>for j in range(-1, -5, -1): print("X")</li>
+                                <li>for j in range(0, 5): print("X")</li>
+                                <li>for j in range(10, -1, -2): print("X")</li>
+                                <li>for j in range(10, 5): print("X")</li>
+                                <li>for j in range(10, 4, -1): print("X")</li>
+                            </ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (c) and (e). The while loop prints "X" six times (for j = 10, 9, 8, 7, 6, 5). <code>range(10, -1, -2)</code> generates 10, 8, 6, 4, 2, 0 and <code>range(10, 4, -1)</code> generates 10, 9, 8, 7, 6, 5. Both have six values, so both loops print "X" six times. (a) prints it 4 times, (b) 5 times and (d) not at all.</div>
+                        </li>
+                        <li id="q-fc-42">What is the output produced when this code executes? <pre><code>a = 0
+for i in range(4, 8):
+    if i % 2 == 0:
+        a = a + i
+print(a)</code></pre>
+                            <ul class="question-options"><li>4</li><li>8</li><li>10</li><li>18</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (c) 10. The loop iterates through i = 4, 5, 6, 7. The even numbers are 4 and 6. The sum <code>a</code> becomes <code>0 + 4 + 6 = 10</code>.</div>
+                        </li>
+                        <li id="q-fc-43">Which of the following code segments contain an example of a nested loop?
+                            <ul class="question-options">
+                                <li><code>for i in range(10): print(i)</code></li>
+                                <li><code>for i in range(10): print(i)<br>for j in range(10): print(j)</code></li>
+                                <li><pre>for i in range(10):
+    print(i)
+    while i < 20:
+        print(i)
+        i = i + 1</pre></li>
+                                <li><code>for i in range(10): print(i)<br>while i < 20: print(i)</code></li>
+                            </ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (c). A nested loop is a loop inside the body of another loop. In (c), the <code>while</code> loop is inside the <code>for</code> loop.</div>
+                        </li>
+                        <li id="q-fc-198">How many times will the following loop run? <pre><code>for i in range(5, 50, 7):
+    print(i)</code></pre>
+                            <ul class="question-options"><li>6</li><li>7</li><li>8</li><li>45</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (b) i takes the values 5, 12, 19, 26, 33, 40, 47 (the next value 54 is not less than 50), so the loop runs 7 times.</div>
+                        </li>
+                        <li id="q-fc-199">What is the output of the following code? <pre><code>for i in range(1, 10):
+    if i % 4 == 0:
+        break
+    print(i, end=&quot; &quot;)
+else:
+    print(&quot;Done&quot;)</code></pre>
+                            <ul class="question-options"><li>1 2 3</li><li>1 2 3 Done</li><li>1 2 3 4</li><li>1 2 3 5 6 7 9 Done</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (a) When i becomes 4, <code>break</code> ends the loop. Because the loop was terminated by <code>break</code>, its <code>else</code> block is skipped.</div>
+                        </li>
+                        <li id="q-fc-200">What is the output of the following code? <pre><code>i = 0
+while i &lt; 3:
+    print(i, end=&quot; &quot;)
+    i += 1
+else:
+    print(&quot;over&quot;)</code></pre>
+                            <ul class="question-options"><li>0 1 2</li><li>0 1 2 over</li><li>0 1 2 3 over</li><li>over</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (b) The loop ends normally when <code>i &lt; 3</code> becomes False, so the <code>else</code> block of the while loop runs.</div>
+                        </li>
+                        <li id="q-fc-201">Which of the following loops is an infinite (endless) loop?
+                            <ul class="question-options"><li><code>i = 0<br>while i &lt; 5:<br>&nbsp;&nbsp;&nbsp;&nbsp;i += 1</code></li><li><code>i = 10<br>while i &gt; 0:<br>&nbsp;&nbsp;&nbsp;&nbsp;i -= 2</code></li><li><code>i = 1<br>while i != 10:<br>&nbsp;&nbsp;&nbsp;&nbsp;i += 2</code></li><li><code>for i in range(100):<br>&nbsp;&nbsp;&nbsp;&nbsp;pass</code></li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (c) In (c) i takes the values 1, 3, 5, 7, 9, 11, … — it is always odd, so it never equals 10 and the condition <code>i != 10</code> never becomes False.</div>
+                        </li>
+                        <li id="q-fc-202">What is the output of the following code? <pre><code>for i in range(1, 8):
+    if i % 3 == 0:
+        continue
+    print(i, end=&quot;&quot;)</code></pre>
+                            <ul class="question-options"><li>12</li><li>12457</li><li>1245678</li><li>124578</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (b) <code>continue</code> skips only the multiples of 3 (3 and 6); every other value from 1 to 7 is printed. 8 is not printed because range(1, 8) stops at 7.</div>
+                        </li>
+                    </ol>
+                </section>
+
+                <section id="fill-in-the-blanks" class="content-section question-block">
+                    <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-6 text-white">Fill in the Blanks</h2>
+                     <ol class="list-decimal list-inside space-y-4">
+                        <li id="q-fc-44">The <strong>while</strong> loop tests a condition before executing the body-of-the-loop.</li>
+                        <li id="q-fc-45">The <strong>pass</strong> statement is a do nothing statement in Python.</li>
+                        <li id="q-fc-46">The <strong>for</strong> and <strong>while</strong> statements for the repetition construct in Python.</li>
+                        <li id="q-fc-47">Three constructs that govern the flow of control are <strong>sequence</strong>, <strong>selection</strong> and <strong>repetition/iteration</strong>.</li>
+                        <li id="q-fc-48">In Python, <strong>indentation</strong> defines a block of statements.</li>
+                        <li id="q-fc-49">An <strong>if-elif-else</strong> statement has less number of conditional checks than two successive ifs.</li>
+                        <li id="q-fc-50">The <strong>in</strong> operator tests if a given value is contained in a sequence or not.</li>
+                        <li id="q-fc-51">The two membership operators are <strong>in</strong> and <strong>not in</strong>.</li>
+                        <li id="q-fc-52">An iteration refers to one repetition of a <strong>loop</strong>.</li>
+                        <li id="q-fc-53">The <strong>for</strong> loop iterates over a sequence.</li>
+                        <li id="q-fc-54">The <strong>if</strong> statement forms the selection construct in Python.</li>
+                        <li id="q-fc-55">The <strong>else</strong> clause can occur with an if as well as with loops.</li>
+                        <li id="q-fc-56">The <strong>else</strong> block of a loop gets executed when a loop ends normally.</li>
+                        <li id="q-fc-57">The else block of a loop will not get executed if a <strong>break</strong> statement has terminated the loop.</li>
+                        <li id="q-fc-58">The <strong>break</strong> statement terminates the execution of the whole loop.</li>
+                        <li id="q-fc-59">The <strong>continue</strong> statement terminates only a single iteration of the loop.</li>
+                        <li id="q-fc-60">The break and continue statements, together are called <strong>jump</strong> statements.</li>
+                        <li id="q-fc-61">In a nested loop, a break statement inside the inner loop, will terminate the <strong>inner</strong> loop only.</li>
+                        <li id="q-fc-203">The statement <code>for i in range(2, 11, 3):</code> makes i take the values _______________. <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> 2, 5, 8 (11 is excluded)</div></li>
+                        <li id="q-fc-204">A loop whose terminating condition never becomes false is called an _______________ loop. <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> infinite (endless)</div></li>
+                    </ol>
+                </section>
+
+                <section id="true-false" class="content-section question-block">
+                    <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-6 text-white">True/False Questions</h2>
+                    <ol class="list-decimal list-inside space-y-4">
+                        <li id="q-fc-62">An if-else tests less number of conditions than two successive ifs. <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> True. <code>if-elif</code> or <code>if-else</code> avoids testing subsequent conditions if a prior one was met.</div></li>
+                        <li id="q-fc-63">A for loop is termed as a determinable loop. <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> True. It's often called a definite or counting loop because the number of iterations is known beforehand based on the length of the sequence.</div></li>
+                        <li id="q-fc-64">The while loop is an exit controlled loop. <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> False. It is an entry-controlled loop; the condition is checked before entering the loop body.</div></li>
+                        <li id="q-fc-65">The range() creates an iterable sequence. <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> True.</div></li>
+                        <li id="q-fc-66">The for loop can also tests a condition before executing the loop-body. <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> True. The implicit condition is "are there more items in the sequence?".</div></li>
+                        <li id="q-fc-67">Only if statement can have an else clause. <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> False. <code>for</code> and <code>while</code> loops can also have <code>else</code> clauses.</div></li>
+                        <li id="q-fc-68">A loop can also take an else clause. <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> True.</div></li>
+                        <li id="q-fc-69">The else clause of a loop gets executed only when a break statement terminates it. <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> False. It's the opposite; the <code>else</code> clause is skipped if the loop is terminated by a <code>break</code>.</div></li>
+                        <li id="q-fc-70">An loop with an else clause executes its else clause only when the loop terminates normally. <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> True. "Terminates normally" means the loop condition becomes false (for <code>while</code>) or the sequence is exhausted (for <code>for</code>).</div></li>
+                        <li id="q-fc-71">A loop with an else clause cannot have a break statement. <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> False. A loop can have both, but the <code>else</code> block will be skipped if the <code>break</code> is executed.</div></li>
+                        <li id="q-fc-72">A continue statement can replace a break statement. <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> False. They have different purposes. <code>continue</code> skips the current iteration, <code>break</code> exits the entire loop.</div></li>
+                        <li id="q-fc-73">For a for loop, an equivalent while loop can always be written. <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> True.</div></li>
+                        <li id="q-fc-74">A fixed <code>for i in range(10)</code> loop can always replace a while loop that waits for an unknown number of user attempts.<button class="toggle-solution-btn">Show Answer</button><div class="solution"><strong>False.</strong> Ten iterations impose a bound that the original loop may not have. This question concerns fixed-range loops, not the expressive power of all Python iterators.</div></li>
+                        <li id="q-fc-75">The range() function can only be used in for loops. <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> False. <code>range()</code> can be used anywhere an iterable is needed, e.g., <code>list(range(5))</code>.</div></li>
+                        <li id="q-fc-76">An if-elif-else statement is equivalent to a nested-if statement. <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> True. <code>if-elif-else</code> is just a more readable way to write a specific structure of nested <code>if-else</code> statements.</div></li>
+                        <li id="q-fc-205"><code>range(1, 10)</code> includes the value 10. <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> False. The stop value is never included; <code>range(1, 10)</code> gives 1 to 9.</div></li>
+                        <li id="q-fc-206">The body of a while loop may not execute even once. <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> True. while is entry-controlled: if the condition is False at the start (e.g. <code>while 5 &lt; 2:</code>), the body is skipped completely.</div></li>
+                    </ol>
+                </section>
+                
+                <section id="assertions-reasons" class="content-section question-block">
+                    <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-6 text-white">Assertions and Reasons</h2>
+                    <ol class="list-decimal list-inside space-y-6">
+                        <li id="q-fc-77"><strong>Assertion (A):</strong> Python's pass statement is an empty statement. <br><strong>Reason (R):</strong> An empty statement does nothing.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (a) Both A and R are true and R is the correct explanation of A.</div>
+                        </li>
+                        <li id="q-fc-78"><strong>Assertion (A):</strong> The flow of control in a program can occur sequentially, selectively or iteratively. <br><strong>Reason (R):</strong> The sequence construct means that the statements will get executed sequentially.
+                             <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (b) Both A and R are true but R is not the correct explanation of A. R explains only one part of A, not the whole assertion.</div>
+                        </li>
+                        <li id="q-fc-79"><strong>Assertion (A):</strong> Python statement 'if' represents selection construct. <br><strong>Reason (R):</strong> The selection construct means the execution of a set of statements, depending upon the outcome of a condition.
+                             <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (a) Both A and R are true and R is the correct explanation of A.</div>
+                        </li>
+                        <li id="q-fc-80"><strong>Assertion (A):</strong> The for loop is a counting loop that works with sequences of values. <br><strong>Reason (R):</strong> The range() function generates a sequence of list type.
+                             <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (c) A is true but R is false. In Python 3, <code>range()</code> generates an immutable sequence object of type <code>range</code>, not a list, for efficiency.</div>
+                        </li>
+                        <li id="q-fc-81"><strong>Assertion (A):</strong> Both break and continue are jump statements. <br><strong>Reason (R):</strong> Both break and continue can stop the loops and hence can substitute one-another.
+                             <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (c) A is true but R is false. They cannot substitute one another as they have different functionalities.</div>
+                        </li>
+                        <li id="q-fc-82"><strong>Assertion (A):</strong> Only while loops can use break statement. <br><strong>Reason (R):</strong> Loop while is a conditional loop of Python and stops when its condition results in false.
+                             <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (d) A is false but R is true. Assertion A is false because <code>for</code> loops can also use the <code>break</code> statement. Reason R is a correct description of a <code>while</code> loop.</div>
+                        </li>
+                        <li id="q-fc-207"><strong>Assertion (A):</strong> <code>range(1, 10)</code> produces 9 values. <br><strong>Reason (R):</strong> The stop value given to range() is excluded from the sequence.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (a) Both A and R are true and R is the correct explanation of A.</div>
+                        </li>
+                        <li id="q-fc-208"><strong>Assertion (A):</strong> The code <code>for i in range(5):<br>&nbsp;&nbsp;&nbsp;&nbsp;if i == 2: continue<br>else:<br>&nbsp;&nbsp;&nbsp;&nbsp;print('End')</code> prints End. <br><strong>Reason (R):</strong> continue does not terminate the loop, so the loop ends normally and its else block runs.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (a) Both A and R are true and R is the correct explanation of A.</div>
+                        </li>
+                    </ol>
+                </section>
+
+                <section id="solved-problems" class="content-section question-block">
+                     <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-6 text-white">Solved Problems</h2>
+                     <ol class="list-decimal list-inside space-y-6">
+                        <li id="q-fc-83">What is a statement? What is the significance of an empty statement?
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">A statement is an instruction given to the computer to perform any kind of action. An empty statement (<code>pass</code> in Python) is useful in situations where the syntax requires a statement but the program's logic doesn't need any action. It acts as a placeholder.</div>
+                        </li>
+                        <li id="q-fc-84">If you are asked to label the Python loops as determinable or non-determinable, which label would you give to which loop?
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">The 'for loop' is determinable as the number of iterations is known beforehand based on the length of the sequence. The 'while loop' is non-determinable as its iterations depend on a condition that may not be known in advance.</div>
+                        </li>
+                         <li id="q-fc-85">Describe the else clauses used with conditionals and loops in this chapter.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">(a) <code>else</code> in an <code>if</code> statement: Executes when the <code>if</code> condition is false. <br>(b) <code>else</code> in a loop statement: Executes when the loop terminates normally (not via a <code>break</code> statement).</div>
+                        </li>
+                        <li id="q-fc-86">Use the Python range() function to create the following list: [7, 3, -1, -5].
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>list(range(7, -6, -4))</code></pre></div>
+                        </li>
+                        <li id="q-fc-87">Identify and correct the problem with following code:
+                            <pre><code>countdown = 10
+while countdown > 0:
+    print(countdown, end='')
+    countdown - 1
+print("Finally.")</code></pre>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Problem:</strong> It's an infinite loop. The line <code>countdown - 1</code> calculates a value but doesn't update the <code>countdown</code> variable.
+                            <br><strong>Correction:</strong> Change <code>countdown - 1</code> to <code>countdown = countdown - 1</code> or <code>countdown -= 1</code>.</div>
+                        </li>
+                        <li id="q-fc-88">Following code is meant to be an interactive grade calculation script... Find all the bugs and fix them.
+                            <pre><code>For i: range(1..100)
+    grade == float (input("What\'s the grade percentage?"))
+    if grade > 90
+        print ("That's an A+!")
+    if 80 > grade > 90:
+        print ("""An A is really good!""")
+    elsif 60 < grade:
+        print (You got an A-!)
+    else grade < 60:
+        print ("Sorry, you need an A- to qualify!")</code></pre>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">
+                                <strong>Corrected Code:</strong>
+                                <pre><code>for i in range(100):
+    grade = float(input("What's the grade percentage?"))
+    if grade >= 90:
+        print("That's an A+!")
+    elif grade >= 80:
+        print("An A is really good!")
+    elif grade >= 60:
+        print("You got an A-!")
+    else:
+        print("Sorry, you need an A- to qualify!")</code></pre>
+                                <strong>Bugs Fixed:</strong>
+                                <ul class="list-disc list-inside mt-2">
+                                    <li><code>For i: range(1..100)</code> changed to valid <code>for i in range(100):</code>.</li>
+                                    <li><code>grade == float(...)</code> changed to assignment <code>grade = float(...)</code>.</li>
+                                    <li>Missing colons <code>:</code> added after <code>if</code>, <code>elif</code>, and <code>else</code> conditions.</li>
+                                    <li><code>if 80 > grade > 90:</code> is an impossible condition, changed to <code>elif grade >= 80:</code>.</li>
+                                    <li><code>elsif</code> changed to <code>elif</code>.</li>
+                                    <li><code>else grade &lt; 60:</code> changed to a simple <code>else:</code>.</li>
+                                    <li>Conditions adjusted to be inclusive (e.g., <code>>= 90</code>).</li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li id="q-fc-89">What is the output of following code?
+                            <pre><code>if (4 + 5 == 10):
+    print("TRUE")
+else:
+    print("FALSE")
+print("TRUE")</code></pre>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Output:</strong><br>FALSE<br>TRUE</div>
+                        </li>
+                        <li id="q-fc-90">Following code contains an endless loop. Could you find out why? Suggest a solution.
+                            <pre><code>n = 10
+answer = 1
+while (n > 0):
+    answer = answer + n ** 2
+    n = n + 1
+print(answer)</code></pre>
+                             <button class="toggle-solution-btn">Show Solution</button>
+                             <div class="solution"><strong>Reason:</strong> The loop condition is <code>n > 0</code>. Inside the loop, <code>n</code> is always incremented (<code>n = n + 1</code>), so it will always be greater than 0 and the condition will never become false.
+                             <br><strong>Solution:</strong> Change the update statement to <code>n = n - 1</code> so that <code>n</code> eventually becomes 0 and the loop terminates.</div>
+                        </li>
+                        <li id="q-fc-91">Consider below given two code fragments. What will be their outputs for inputs 'Jacob', '12345', 'END', 'end'?
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+                                <pre><code># Code (a)
+name = ""
+while True:
+    name = input("Enter name ('end' to exit):")
+    if name == "end":
+        break
+    print("Hello", name)
+else:
+    print("Wasn't it fun?")</code></pre>
+                                <pre><code># Code (b)
+name = ""
+while name != "end":
+    name = input("Enter name ('end' to exit):")
+    if name == "end":
+        pass
+    print("Hello", name)
+else:
+    print("Wasn't it fun?")</code></pre>
+                             </div>
+                             <button class="toggle-solution-btn">Show Solution</button>
+                             <div class="solution">
+                                <strong>Code (a) Output:</strong>
+                                <ul class="list-disc list-inside mt-2">
+                                    <li>'Jacob' -> Hello Jacob</li>
+                                    <li>'12345' -> Hello 12345</li>
+                                    <li>'END' -> Hello END</li>
+                                    <li>'end' -> (Loop breaks, no output from loop, else is skipped)</li>
+                                </ul>
+                                <strong>Code (b) Output:</strong>
+                                <ul class="list-disc list-inside mt-2">
+                                    <li>'Jacob' -> Hello Jacob</li>
+                                    <li>'12345' -> Hello 12345</li>
+                                    <li>'END' -> Hello END</li>
+                                    <li>'end' -> Hello end<br>Wasn't it fun?</li>
+                                </ul>
+                                <strong>Reason for difference:</strong> In (a), <code>break</code> exits the loop immediately, skipping the <code>else</code> block. In (b), when 'end' is entered, the loop condition becomes false for the <em>next</em> iteration. The <code>print("Hello", name)</code> still runs for 'end', and then the loop terminates normally, so the <code>else</code> block is executed.
+                             </div>
+                        </li>
+                        <li id="q-fc-92">Write Python code to add the odd numbers up to (and including) a given value N and print the result.
+                             <button class="toggle-solution-btn">Show Solution</button>
+                             <div class="solution"><pre><code>N = int(input('Enter number: '))
+sum_odd = 0
+i = 1
+while i <= N:
+    sum_odd = sum_odd + i
+    i = i + 2
+print(sum_odd)</code></pre></div>
+                        </li>
+                        <li id="q-fc-93">Consider the following Python program... What is the output when the input value is (a) 5? (b) 0?
+                            <pre><code>N = int(input("Enter N:"))
+i = 1
+sum = 0
+while i < N:
+    if i % 2 == 0:
+        sum = sum + i
+    i = i + 1
+print(sum)</code></pre>
+                             <button class="toggle-solution-btn">Show Solution</button>
+                             <div class="solution"><strong>(a) Input 5:</strong> The loop runs for i=1, 2, 3, 4. The even numbers are 2 and 4. Sum = 2 + 4 = 6. <strong>Output: 6</strong>
+                             <br><strong>(b) Input 0:</strong> The condition <code>i &lt; N</code> (1 < 0) is false from the start. The loop never runs. <strong>Output: 0</strong></div>
+                        </li>
+                        <li id="q-fc-94">Consider the following Python program, intended to calculate factorials... (a) What happens when the user enters 5? (b) How would you fix this program?
+                            <pre><code>number = int(input("Enter number"))
+n, result = number, 1
+while True or n:
+    result = result * n
+    n = n - 1
+factorial = result
+print("factorial of", number, "is", factorial)</code></pre>
+                             <button class="toggle-solution-btn">Show Solution</button>
+                             <div class="solution"><strong>(a) What happens:</strong> It enters an infinite loop. The condition <code>True or n</code> will always evaluate to <code>True</code>, regardless of the value of <code>n</code>.
+                             <br><strong>(b) How to fix:</strong> The condition should just check if <code>n</code> is positive. Change <code>while True or n:</code> to <code>while n > 0:</code>.</div>
+                        </li>
+                        <li id="q-fc-95">Write a program to input three numbers and display the largest / smallest number.
+                             <button class="toggle-solution-btn">Show Solution</button>
+                             <div class="solution"><pre><code>num1 = float(input("Enter 1st number: "))
+num2 = float(input("Enter 2nd number: "))
+num3 = float(input("Enter 3rd number: "))
+largest = max(num1, num2, num3)
+smallest = min(num1, num2, num3)
+print("The largest number is", largest)
+print("The smallest number is", smallest)</code></pre></div>
+                        </li>
+                        <li id="q-fc-96">Write a program to input a 6 digit number and divide it into three 2 digit numbers.
+                             <button class="toggle-solution-btn">Show Solution</button>
+                             <div class="solution"><pre><code>num_str = input("Enter a 6 digit number: ")
+if len(num_str) == 6 and num_str.isdigit():
+    n1 = int(num_str[0:2])
+    n2 = int(num_str[2:4])
+    n3 = int(num_str[4:6])
+    print("Three 2-digit numbers are:", n1, n2, n3)
+else:
+    print("Please enter a valid 6 digit number")</code></pre></div>
+                        </li>
+                        <li id="q-fc-97">Write a program to input a number and then print its first and last digit raised to the length of the number.
+                             <button class="toggle-solution-btn">Show Solution</button>
+                             <div class="solution"><pre><code>import math
+num_str = input("Enter a number: ")
+num = int(num_str)
+ln = len(num_str)
+last_digit = num % 10
+first_digit = int(num_str[0])
+print("First digit raised to length:", math.pow(first_digit, ln))
+print("Last digit raised to length:", math.pow(last_digit, ln))</code></pre></div>
+                        </li>
+                        <li id="q-fc-98">Write a program to find lowest and second lowest number from the 10 numbers input.
+                             <button class="toggle-solution-btn">Show Solution</button>
+                             <div class="solution"><pre><code>import math
+lowest = math.inf
+second_lowest = math.inf
+for i in range(10):
+    n = int(input(f"Enter number {i+1}: "))
+    if n < lowest:
+        second_lowest = lowest
+        lowest = n
+    elif n < second_lowest and n != lowest:
+        second_lowest = n
+print("The lowest number is:", lowest)
+print("The second lowest number is:", second_lowest)</code></pre></div>
+                        </li>
+                        <li id="q-fc-99">Number Guessing Game - This program generates a random number between 1 and 100 and continuously asks the user to guess the number, giving hints along the way.
+                             <button class="toggle-solution-btn">Show Solution</button>
+                             <div class="solution"><pre><code>import random
+secretNum = random.randint(1, 100)
+guessNum = 0
+while guessNum != secretNum:
+    guessNum = int(input("Guess a number between 1 and 100: "))
+    if guessNum < secretNum:
+        print("Your guess is too low.")
+    elif guessNum > secretNum:
+        print("Your guess is too high.")
+print("Congratulations! You guessed the number correctly.")</code></pre></div>
+                        </li>
+                        <li id="q-fc-100">Write a Python script to print Fibonacci series' first 20 elements.
+                             <button class="toggle-solution-btn">Show Solution</button>
+                             <div class="solution"><pre><code>a, b = 0, 1
+for _ in range(20):
+    print(a, end=" ")
+    a, b = b, a + b
+print()</code></pre></div>
+                        </li>
+                        <li id="q-fc-101">Write a Python script to read an integer > 1000 and reverse the number.
+                             <button class="toggle-solution-btn">Show Solution</button>
+                             <div class="solution"><pre><code>num = int(input("Enter an integer (>1000):"))
+reverse = 0
+tnum = num
+while tnum > 0:
+    digit = tnum % 10
+    reverse = reverse * 10 + digit
+    tnum = tnum // 10
+print("Reverse of", num, "is", reverse)</code></pre></div>
+                        </li>
+                        <li id="q-fc-102">Write a Python script to generate divisors of a number.
+                             <button class="toggle-solution-btn">Show Solution</button>
+                             <div class="solution"><pre><code>num = int(input("Enter an integer: "))
+print("The divisors of", num, "are:")
+for i in range(1, num + 1):
+    if num % i == 0:
+        print(i, end=' ')
+print()</code></pre></div>
+                        </li>
+                        <li id="q-fc-103">Input three angles and determine if they form a triangle or not.
+                             <button class="toggle-solution-btn">Show Solution</button>
+                             <div class="solution"><pre><code>angle1 = float(input("Enter angle 1: "))
+angle2 = float(input("Enter angle 2: "))
+angle3 = float(input("Enter angle 3: "))
+if angle1 > 0 and angle2 > 0 and angle3 > 0 and (angle1 + angle2 + angle3) == 180:
+    print("Angles form a triangle.")
+else:
+    print("Angles do not form a triangle.")</code></pre></div>
+                        </li>
+                        <li id="q-fc-104">Write a program to input two integers x and n, compute x^n using a loop.
+                             <button class="toggle-solution-btn">Show Solution</button>
+                             <div class="solution"><pre><code>x = int(input("Enter a positive number(x): "))
+n = int(input("Enter the power (n): "))
+power = 1
+for _ in range(n):
+    power = power * x
+print(x, "to the power", n, "is", power)</code></pre></div>
+                        </li>
+                        <li id="q-fc-105">Write a program to input a number and calculate double factorial.
+                             <button class="toggle-solution-btn">Show Solution</button>
+                             <div class="solution"><pre><code>num = int(input("Enter a number: "))
+fac = 1
+for i in range(num, 0, -2):
+    fac *= i
+print(num, "!! is:", fac)</code></pre></div>
+                        </li>
+                        <li id="q-fc-106">Write a Python script that displays first ten Mersenne numbers.
+                             <button class="toggle-solution-btn">Show Solution</button>
+                             <div class="solution"><pre><code>print("First 10 Mersenne numbers are:")
+for a in range(1, 11):
+    mersnum = 2**a - 1
+    print(mersnum, end=" ")
+print()</code></pre></div>
+                        </li>
+                        <li id="q-fc-107">Write Python script to print the following pattern:
+                            <pre><code>1
+1 3
+1 3 5
+1 3 5 7</code></pre>
+                             <button class="toggle-solution-btn">Show Solution</button>
+                             <div class="solution"><pre><code>for i in range(1, 5):
+    for j in range(i):
+        print(2 * j + 1, end=' ')
+    print()</code></pre></div>
+                        </li>
+                        <li id="q-fc-108">Modify the Mersenne numbers script (two questions above) so that it also displays 'Prime' next to the Mersenne Prime numbers.
+                             <button class="toggle-solution-btn">Show Solution</button>
+                             <div class="solution"><pre><code># Function to check for prime
+def is_prime(n):
+    if n <= 1:
+        return False
+    for i in range(2, int(n**0.5) + 1):
+        if n % i == 0:
+            return False
+    return True
+
+print("First 20 Mersenne numbers:")
+for a in range(1, 21):
+    mersnum = 2**a - 1
+    if is_prime(mersnum):
+        print(mersnum, "\tPrime")
+    else:
+        print(mersnum)</code></pre></div>
+                        </li>
+                        <li id="q-fc-109">Write a program to calculate BMI and print the Nutritional Status.
+                             <button class="toggle-solution-btn">Show Solution</button>
+                             <div class="solution"><pre><code>weight_in_kg = float(input("Enter weight in kg: "))
+height_in_meter = float(input("Enter height in meters: "))
+bmi = weight_in_kg / (height_in_meter ** 2)
+print("BMI is:", round(bmi, 2), end=" ")
+if bmi < 18.5:
+    print("... Underweight")
+elif bmi < 25:
+    print("... Normal")
+elif bmi < 30:
+    print("... Overweight")
+else:
+    print("... Obese")</code></pre></div>
+                        </li>
+                        <li id="q-fc-110">Write a program to find sum of the series: s = 1 + x + x^2 + ... + x^n
+                             <button class="toggle-solution-btn">Show Solution</button>
+                             <div class="solution"><pre><code>x = float(input("Enter value of x: "))
+n = int(input("Enter value of n: "))
+s = 0
+for a in range(n + 1):
+    s += x**a
+print("Sum of series:", s)</code></pre></div>
+                        </li>
+                        <li id="q-fc-111">Write a program to find sum of the series: 1 - x + x^2 - x^3 + ... x^n
+                             <button class="toggle-solution-btn">Show Solution</button>
+                             <div class="solution"><pre><code>x = float(input("Enter value of x: "))
+n = int(input("Enter value of n: "))
+s = 0
+for a in range(n + 1):
+    s += ((-1)**a) * (x**a)
+print("Sum of series:", s)</code></pre></div>
+                        </li>
+                        <li id="q-fc-112">Write a program to find sum of the series: x + x^2/2! - x^3/3! + ...
+                             <button class="toggle-solution-btn">Show Solution</button>
+                             <div class="solution"><pre><code>import math
+x = int(input("Enter value of x: "))
+n = int(input("Enter the number of terms (n): "))
+s = x
+sign = 1
+for a in range(2, n + 1):
+    term = (x**a) / math.factorial(a)
+    s += term * sign
+    sign *= -1
+print("Sum of series:", s)</code></pre></div>
+                        </li>
+                        <li id="q-fc-113">Write a program to check if a given number is a perfect number or not.
+                             <button class="toggle-solution-btn">Show Solution</button>
+                             <div class="solution"><pre><code>n = int(input("Enter number: "))
+summ = 0
+for i in range(1, n):
+    if n % i == 0:
+        summ = summ + i
+if summ == n:
+    print(n, "is a Perfect number!")
+else:
+    print(n, "is not a Perfect number!")</code></pre></div>
+                        </li>
+                        <li id="q-fc-114">Write a program to check if a given number is an Armstrong number or not.
+                             <button class="toggle-solution-btn">Show Solution</button>
+                             <div class="solution"><pre><code>num_str = input("Enter a number: ")
+num = int(num_str)
+order = len(num_str)
+summ = 0
+temp = num
+while temp > 0:
+    digit = temp % 10
+    summ += digit ** order
+    temp //= 10
+if num == summ:
+    print(num, "is an Armstrong number")
+else:
+    print(num, "is Not an Armstrong number")</code></pre></div>
+                        </li>
+                        <li id="q-fc-115">Write a program to check if a given number is a palindrome number or not.
+                             <button class="toggle-solution-btn">Show Solution</button>
+                             <div class="solution"><pre><code>num = int(input("Enter number:"))
+temp = num
+rev = 0
+while(temp > 0):
+    dig = temp % 10
+    rev = rev * 10 + dig
+    temp = temp // 10
+if(num == rev):
+    print("Number", num, "is a palindrome!")
+else:
+    print("Number", num, "is not a palindrome!")</code></pre></div>
+                        </li>
+                        <li id="q-fc-116">Write a program to print Fibonacci series.
+                             <button class="toggle-solution-btn">Show Solution</button>
+                             <div class="solution"><pre><code>t = int(input("How many terms? "))
+first, second = 0, 1
+print("Fibonacci series is:")
+for i in range(t):
+    print(first, end=", ")
+    first, second = second, first + second
+print()</code></pre></div>
+                        </li>
+                        <li id="q-fc-117">Write a Python script to input two numbers and print their lcm and gcd.
+                             <button class="toggle-solution-btn">Show Solution</button>
+                             <div class="solution"><pre><code>import math
+x = int(input("Enter first number: "))
+y = int(input("Enter second number: "))
+hcf = math.gcd(x, y)
+lcm = (x * y) // hcf
+print("The H.C.F. is", hcf)
+print("The L.C.M. is", lcm)</code></pre></div>
+                        </li>
+                        <li id="q-fc-118">Write a Python script to calculate sum of following series: s=(1)+(1+2)+...+(1+2+...+n)
+                             <button class="toggle-solution-btn">Show Solution</button>
+                             <div class="solution"><pre><code>n = int(input("How many terms? "))
+total_sum = 0
+for i in range(1, n + 1):
+    term_sum = 0
+    for j in range(1, i + 1):
+        term_sum += j
+    total_sum += term_sum
+print("Sum of", n, "terms is", total_sum)</code></pre></div>
+                        </li>
+                        <li id="q-fc-119">Write a program to design a dice throw.
+                             <button class="toggle-solution-btn">Show Solution</button>
+                             <div class="solution"><pre><code>import random
+n = int(input("How many dice throws? "))
+for i in range(1, n + 1):
+    print("Throw", i, ":", random.randint(1, 6))</code></pre></div>
+                        </li>
+                        <li id="q-fc-120">Write a program to implement a simple calculator for two input numbers.
+                             <button class="toggle-solution-btn">Show Solution</button>
+                             <div class="solution"><pre><code>a = int(input("Enter number 1: "))
+b = int(input("Enter number 2: "))
+while True:
+    print("\nCalculator Menu")
+    print("1.Add\n2.Subtract\n3.Multiply\n4.Divide\n5.Exit")
+    ch = int(input("Enter Choice(1-5): "))
+    if ch == 1: print("Sum =", a + b)
+    elif ch == 2: print("Difference =", a - b)
+    elif ch == 3: print("Product =", a * b)
+    elif ch == 4: 
+        if b != 0: print("Quotient =", a / b)
+        else: print("Error: Division by zero")
+    elif ch == 5: break
+    else: print("Invalid Choice")</code></pre></div>
+                        </li>
+                        <li id="q-fc-121">Write a program to print the following using a single loop:
+                            <pre><code>1
+11
+111
+1111
+11111</code></pre>
+                             <button class="toggle-solution-btn">Show Solution</button>
+                             <div class="solution"><pre><code>n = 1
+for _ in range(5):
+    print(n)
+    n = n * 10 + 1</code></pre></div>
+                        </li>
+                        <li id="q-fc-122">Write a program to print a pattern like:
+                            <pre><code>4321
+432
+43
+4</code></pre>
+                             <button class="toggle-solution-btn">Show Solution</button>
+                             <div class="solution"><pre><code>for i in range(4, 0, -1):
+    for j in range(4, 4 - i, -1):
+        print(j, end="")
+    print()</code></pre></div>
+                        </li>
+                     </ol>
+                </section>
+                
+                <section id="ncert-questions" class="content-section question-block">
+                    <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-6 text-white">NCERT Questions</h2>
+                    <ol class="list-decimal list-inside space-y-6">
+                        <li id="q-fc-123">What is the difference between else and elif construct of if statement?
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">The <code>else</code> clause executes only when the preceding <code>if</code> (and any <code>elif</code>) conditions are false. The <code>elif</code> (else if) clause tests a <em>new</em> condition only if the preceding <code>if</code> condition was false. It allows for a chain of checks, whereas <code>else</code> is a final fallback with no condition.</div>
+                        </li>
+                        <li id="q-fc-124">What is the purpose of range() function? Given one example.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">The <code>range()</code> function generates an immutable sequence of numbers. It's commonly used in <code>for</code> loops to iterate a specific number of times.
+                            <br><strong>Example:</strong> <code>for i in range(3): print(i)</code> will print 0, 1, 2.</div>
+                        </li>
+                        <li id="q-fc-125">Differentiate between break and continue statements using examples.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">
+                                <strong><code>break</code></strong> terminates the entire loop it is in.
+                                <pre><code>for i in range(5):
+    if i == 3:
+        break
+    print(i) # Output: 0 1 2</code></pre>
+                                <strong><code>continue</code></strong> skips the rest of the current iteration and proceeds to the next one.
+                                <pre><code>for i in range(5):
+    if i == 3:
+        continue
+    print(i) # Output: 0 1 2 4</code></pre>
+                            </div>
+                        </li>
+                        <li id="q-fc-126">What is an infinite loop? Give one example.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">An infinite loop is a loop whose terminating condition is never met, causing it to run endlessly.
+                            <br><strong>Example:</strong>
+                            <pre><code>x = 1
+while x > 0:
+    print("Help!")
+    x = x + 1 # x will always be greater than 0</code></pre></div>
+                        </li>
+                        <li id="q-fc-127">Find the output of the following program segments:
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+                                <pre><code>(i) a = 110
+while a > 100:
+    print(a)
+    a -= 2</code></pre>
+                                <pre><code>(ii) for i in range(20, 30, 2):
+    print(i)</code></pre>
+                                <pre><code>(iii) country = 'INDIA'
+for i in country:
+    print(i)</code></pre>
+                                <pre><code>(iv) i = 0; sum = 0
+while i < 9:
+    if i % 4 == 0:
+        sum = sum + i
+    i = i + 2
+print(sum)</code></pre>
+                                <pre><code>(v) for x in range(1, 4):
+    for y in range(2, 5):
+        if x * y > 10:
+            break
+        print(x * y)</code></pre>
+                                <pre><code>(vi) var = 7
+while var > 0:
+    print('Current...:', var)
+    var = var - 1
+    if var == 3:
+        break
+    else:
+        if var == 6:
+            var = var - 1
+            continue
+print("Good bye!")</code></pre>
+                            </div>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">
+                                <p><strong>(i) Output:</strong> 110, 108, 106, 104, 102</p>
+                                <p><strong>(ii) Output:</strong> 20, 22, 24, 26, 28</p>
+                                <p><strong>(iii) Output:</strong> I, N, D, I, A (each on a new line)</p>
+                                <p><strong>(iv) Output:</strong> 12 (sum of 0 + 4 + 8)</p>
+                                <p><strong>(v) Output:</strong> 2, 3, 4, 4, 6, 8, 6, 9</p>
+                                <p><strong>(vi) Output:</strong> Current...: 7, Current...: 5, Current...: 4, Good bye!</p>
+                            </div>
+                        </li>
+                        <li id="q-fc-128">Write a program that takes the name and age of the user as input and displays a message whether the user is eligible to apply for a driving license or not.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>name = input("Enter name: ")
+age = int(input("Enter age: "))
+if age >= 18:
+    print(name, "is eligible for a driving license.")
+else:
+    print(name, "is not eligible for a driving license.")</code></pre></div>
+                        </li>
+                        <li id="q-fc-129">Write a function to print the table of a given number.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>def print_table():
+    n = int(input("Enter number: "))
+    for i in range(1, 11):
+        print(n, "x", i, "=", (n * i))
+
+print_table()</code></pre></div>
+                        </li>
+                        <li id="q-fc-130">Write a program that prints minimum and maximum of five numbers entered by the user.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>n = int(input("Enter a number: "))
+mn, mx = n, n
+for i in range(4):
+    n = int(input("Enter a number: "))
+    if mx < n:
+        mx = n
+    if mn > n:
+        mn = n
+print("Maximum of numbers entered:", mx)
+print("Minimum of numbers entered:", mn)</code></pre></div>
+                        </li>
+                        <li id="q-fc-131">Write a program to check if the year entered by the user is a leap year or not.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>yr = int(input("Enter a 4-digit year: "))
+if (yr % 400 == 0) or (yr % 100 != 0 and yr % 4 == 0):
+    print(yr, "is a leap year")
+else:
+    print(yr, "is not a leap year")</code></pre></div>
+                        </li>
+                        <li id="q-fc-132">Write a program to generate the sequence: -5, 10, -15, 20, ... upto n.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>n = int(input("Enter limit: "))
+sign = -1
+for i in range(5, n + 1, 5):
+    term = i * sign
+    print(term, end=" ")
+    sign *= -1
+print()</code></pre></div>
+                        </li>
+                        <li id="q-fc-133">Write a program to find the sum of 1 + 1/8 + 1/27 ... + 1/n^3.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>n = int(input("Enter limit (n): "))
+ssum = 0
+for i in range(1, n + 1):
+    ssum += 1 / (i**3)
+print("Sum =", ssum)</code></pre></div>
+                        </li>
+                        <li id="q-fc-134">Write a program to find the sum of digits of an integer number.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>num = int(input("Enter number: "))
+ssum = 0
+nnum = num
+while nnum > 0:
+    digit = nnum % 10
+    nnum = nnum // 10
+    ssum += digit
+print("Sum of digits of number", num, "is:", ssum)</code></pre></div>
+                        </li>
+                        <li id="q-fc-135">Write a function that checks whether an input number is a palindrome or not.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>def check_palindrome():
+    num = int(input("Enter number: "))
+    rev = 0
+    nnum = num
+    while nnum > 0:
+        digit = nnum % 10
+        nnum = nnum // 10
+        rev = rev * 10 + digit
+    if rev == num:
+        print(num, "is a palindrome number.")
+    else:
+        print(num, "is not a palindrome number.")
+
+check_palindrome()</code></pre></div>
+                        </li>
+                        <li id="q-fc-136">Write a program to print the following patterns:
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+                                <pre><code>(i)
+  *
+ ***
+*****
+ ***
+  *</code></pre>
+                                <pre><code>(ii)
+*
+**
+***
+**
+*</code></pre>
+                                <pre><code>(iii)
+12345
+1234
+123
+12
+1</code></pre>
+                                <pre><code>(iv)
+        1
+      2 1 2
+    3 2 1 2 3
+  4 3 2 1 2 3 4
+5 4 3 2 1 2 3 4 5</code></pre>
+                            </div>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">
+                                <p><strong>Solution (i) - Diamond:</strong></p>
+                                <pre><code>n = 3 # Number of rows for half
+for i in range(n):
+    print(" " * (n - i - 1) + "*" * (2 * i + 1))
+for i in range(n - 2, -1, -1):
+    print(" " * (n - i - 1) + "*" * (2 * i + 1))</code></pre>
+                                <p><strong>Solution (ii) - Arrowhead:</strong></p>
+                                <pre><code>n = 3 # Number of rows for half
+for i in range(n):
+    print("*" * (i + 1))
+for i in range(n - 1, 0, -1):
+    print("*" * i)</code></pre>
+                                <p><strong>Solution (iii) - Inverted Number Triangle:</strong></p>
+                                <pre><code>n = 5
+for i in range(n, 0, -1):
+    for j in range(1, i + 1):
+        print(j, end="")
+    print()</code></pre>
+                                <p><strong>Solution (iv) - Number Pyramid:</strong></p>
+                                <pre><code>n = 5
+for i in range(1, n + 1):
+    print("  " * (n - i), end="")
+    for j in range(i, 0, -1):
+        print(j, end=" ")
+    for j in range(2, i + 1):
+        print(j, end=" ")
+    print()</code></pre>
+                            </div>
+                        </li>
+                        <li id="q-fc-137">Write a program to find the grade of a student based on marks.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>marks = float(input("Enter marks: "))
+if marks > 90:
+    grade = 'A'
+elif marks > 80:
+    grade = 'B'
+elif marks > 70:
+    grade = 'C'
+elif marks > 60:
+    grade = 'D'
+else:
+    grade = 'E'
+print("For marks", marks, "the Grade is", grade)</code></pre></div>
+                        </li>
+                    </ol>
+                </section>
+
+                <section id="short-answer" class="content-section question-block">
+                    <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-6 text-white">Short Answer/Conceptual Questions</h2>
+                    <ol class="list-decimal list-inside space-y-6">
+                        <li id="q-fc-138">What is the common structure of Python compound statements?
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">A compound statement in Python has a header line ending with a colon (:) followed by an indented block of one or more statements. Example: <code>if condition:</code></div>
+                        </li>
+                        <li id="q-fc-139">What is the importance of the three programming constructs?
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">The three basic constructs (Sequence, Selection, Iteration) are fundamentally important because it has been proven that any algorithm or program can be constructed using only these three patterns. They are the building blocks of all logic.</div>
+                        </li>
+                        <li id="q-fc-140">What is empty statement? What is its need?
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">An empty statement is one that does nothing. In Python, it's the <code>pass</code> statement. It is needed when the syntax of the language requires a statement, but the logic of the program requires no action. It's often used as a placeholder for future code.</div>
+                        </li>
+                        <li id="q-fc-141">Which Python statement can be termed as empty statement?
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">The <code>pass</code> statement.</div>
+                        </li>
+                        <li id="q-fc-142">What is an algorithm?
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">An algorithm is a finite, step-by-step set of instructions or rules to be followed in calculations or other problem-solving operations, especially by a computer.</div>
+                        </li>
+                        <li id="q-fc-143">What is a flowchart? How is it useful?
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">A flowchart is a graphical representation of an algorithm or process. It's useful for visualizing the flow of logic, identifying steps, and making the process easier to understand and communicate to others.</div>
+                        </li>
+                        <li id="q-fc-144">Draw flowchart for displaying first 10 odd numbers.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">A flowchart would look like this:
+                                <ol class="list-decimal list-inside mt-2">
+                                    <li>(Start)</li>
+                                    <li>(Process) Initialize a variable, say <code>num = 1</code>.</li>
+                                    <li>(Process) Initialize a counter, say <code>count = 0</code>.</li>
+                                    <li>(Loop Start/Condition) Is <code>count &lt; 10</code>?</li>
+                                    <li>(If Yes -> Output) Print <code>num</code>.</li>
+                                    <li>(Process) <code>num = num + 2</code>.</li>
+                                    <li>(Process) <code>count = count + 1</code>.</li>
+                                    <li>(Flow) Go back to the loop condition (Step 4).</li>
+                                    <li>(If No -> End)</li>
+                                </ol>
+                            </div>
+                        </li>
+                        <li id="q-fc-145">What is entry-controlled loop?
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">An entry-controlled loop is a loop where the test condition is checked <em>before</em> the body of the loop is executed. If the condition is false initially, the loop body will not execute even once. Both <code>for</code> and <code>while</code> loops in Python are entry-controlled.</div>
+                        </li>
+                        <li id="q-fc-146">What are the four elements of a while loop in Python?
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">
+                                <ol class="list-decimal list-inside mt-2">
+                                    <li><strong>Initialization:</strong> Setting up the loop control variable before the loop begins.</li>
+                                    <li><strong>Condition:</strong> The test expression that is checked before each iteration.</li>
+                                    <li><strong>Loop Body:</strong> The block of statements that is executed on each iteration.</li>
+                                    <li><strong>Update:</strong> Modifying the loop control variable inside the loop body to eventually make the condition false.</li>
+                                </ol>
+                            </div>
+                        </li>
+                        <li id="q-fc-147">What is the difference between else clause of if-else and else clause of Python loops?
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">The <code>else</code> clause of an <code>if</code> statement executes when the <code>if</code> condition is false. The <code>else</code> clause of a loop executes only when the loop terminates normally (i.e., its condition becomes false), not when it is terminated by a <code>break</code> statement.</div>
+                        </li>
+                        <li id="q-fc-148">In which cases, the else clause of a loop does not get executed?
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">The <code>else</code> clause of a loop does not get executed if the loop is terminated by a <code>break</code> statement.</div>
+                        </li>
+                        <li id="q-fc-149">What are jump statements? Name them.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">Jump statements are statements that transfer control of the program to another part of the code unconditionally. In Python, the main jump statements are <code>break</code> and <code>continue</code>.</div>
+                        </li>
+                        <li id="q-fc-150">How and when are named conditions useful?
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">Named conditions (assigning a boolean expression to a variable) are useful for improving code readability, especially when a condition is complex or used in multiple places. For example: <code>is_eligible = (age >= 18 and has_license); if is_eligible: ...</code></div>
+                        </li>
+                        <li id="q-fc-151">What are endless loops? Why do such loops occur?
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">Endless (or infinite) loops are loops that never terminate. They occur when the loop's terminating condition is never met, usually because the loop control variable is not updated correctly or the condition is always true.</div>
+                        </li>
+                        <li id="q-fc-152">How is break statement different from continue?
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><code>break</code> immediately terminates the entire loop and execution continues at the statement following the loop. <code>continue</code> terminates only the <em>current iteration</em> of the loop and execution continues with the next iteration.</div>
+                        </li>
+                        <li id="q-fc-214">Differentiate between a for loop and a while loop. Give an example of each.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><p><strong>for loop:</strong> iterates over an iterable such as a range, string or list. It is often convenient when visiting collection elements or a known range. The loop variable is updated automatically.</p>
+<p class="mt-2"><strong>while loop:</strong> a conditional (indefinite) loop. It repeats as long as a condition is True, and is used when the number of iterations is not known in advance. Any names used in the condition must be bound before they are read. The condition must eventually become false or the loop must exit with, for example, break; a separate counter is not required.</p>
+<pre><code># for: print 1 to 5
+for i in range(1, 6):
+    print(i)
+
+# while: print 1 to 5
+i = 1
+while i &lt;= 5:
+    print(i)
+    i += 1</code></pre></div>
+                        </li>
+                    </ol>
+                </section>
+
+                <section id="application-based" class="content-section question-block">
+                    <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-6 text-white">Application Based Questions</h2>
+                    <ol class="list-decimal list-inside space-y-6">
+                        <li id="q-fc-153">Rewrite the following code fragment that saves on the number of comparisons:
+                            <pre><code>if (a == 0):
+    print("Zero")
+if (a == 1):
+    print("One")
+if (a == 2):
+    print("Two")
+if (a == 3):
+    print("Three")</code></pre>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">Using <code>if-elif-else</code> prevents unnecessary checks once a condition is met.
+                            <pre><code>if a == 0:
+    print("Zero")
+elif a == 1:
+    print("One")
+elif a == 2:
+    print("Two")
+elif a == 3:
+    print("Three")</code></pre></div>
+                        </li>
+                        <li id="q-fc-154">Under what conditions will this code fragment print "water"?
+                            <pre><code>if temp < 32:
+    print("ice")
+elif temp < 212:
+    print("water")
+else:
+    print("steam")</code></pre>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">It will print "water" when <code>temp</code> is greater than or equal to 32 AND less than 212.</div>
+                        </li>
+                        <li id="q-fc-155">What is the output produced by the following code?
+                            <pre><code>x = 1
+if x > 3:
+    if x > 4:
+        print("A", end=' ')
+    else:
+        print("B", end=' ')
+elif x < 2:
+    if (x != 0):
+        print("C", end=' ')
+print("D")</code></pre>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Output:</strong> C D
+                            <br><strong>Explanation:</strong> <code>x > 3</code> is false. <code>elif x &lt; 2</code> is true. Inside that, <code>x != 0</code> is true, so "C" is printed. The <code>print("D")</code> statement is outside the if/elif structure and always executes.</div>
+                        </li>
+                        <li id="q-fc-156">What is the error in following code? Correct the code:
+                            <pre><code>weather = 'raining'
+if weather = 'sunny':
+    print("wear sunblock")
+elif weather = "snow":
+    print("going skiing")
+else:
+    print(weather)</code></pre>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Error:</strong> The code uses the assignment operator <code>=</code> instead of the comparison operator <code>==</code> in the <code>if</code> and <code>elif</code> conditions.
+                            <br><strong>Corrected Code:</strong>
+                            <pre><code>weather = 'raining'
+if weather == 'sunny':
+    print("wear sunblock")
+elif weather == "snow":
+    print("going skiing")
+else:
+    print(weather)</code></pre></div>
+                        </li>
+                        <li id="q-fc-157">What is the output of the following lines of code?
+                            <pre><code>if int('zero') == 0:
+    print("zero")
+elif str(0) == 'zero':
+    print(0)
+elif str(0) == '0':
+    print(str(0))
+else:
+    print("none of the above")</code></pre>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">It will produce a <code>ValueError</code>. The first line <code>int('zero')</code> attempts to convert the string "zero" into an integer, which is not possible and crashes the program. If that line were removed, the output would be <code>0</code> because <code>str(0) == '0'</code> is true.</div>
+                        </li>
+                        <li id="q-fc-158">Find the errors in the code given below and correct the code:
+                            <pre><code>if n == 0
+    print("zero")
+elif n == 1
+    print("one")
+elif n == 2:
+    print("two")
+else n == 3:
+    print("three")</code></pre>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Errors:</strong> Missing colons <code>:</code> after the first two conditions. The final <code>else</code> should not have a condition.
+                            <br><strong>Corrected Code:</strong>
+                            <pre><code>if n == 0:
+    print("zero")
+elif n == 1:
+    print("one")
+elif n == 2:
+    print("two")
+elif n == 3: # Changed to elif to be explicit
+    print("three")</code></pre></div>
+                        </li>
+                        <li id="q-fc-159">What is following code doing? What would it print for input as 3?
+                            <pre><code>n = int(input("Enter an integer:"))
+if n < 1:
+    print("invalid value")
+else:
+    for i in range(1, n + 1):
+        print(i * i)</code></pre>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Doing:</strong> The code prints the squares of all integers from 1 up to the input number <code>n</code>.
+                            <br><strong>Output for input 3:</strong>
+                            <pre><code>1
+4
+9</code></pre></div>
+                        </li>
+                        <li id="q-fc-160">How are following two code fragments different from one another?
+                            <pre><code># Code (a)
+if n > 0:
+    for a in range(1, n + n):
+        print(a / (n / 2))
+else:
+    print("Now quiting")</code></pre>
+                            <pre><code># Code (b)
+if n > 0:
+    for a in range(1, n + n):
+        print(a / (n / 2))
+    else:
+        print("Now quiting")</code></pre>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">In Code (a), the <code>else</code> belongs to the <code>if</code> statement. It will execute only if <code>n &lt;= 0</code>.
+                            <br>In Code (b), the <code>else</code> belongs to the <code>for</code> loop. It will execute after the <code>for</code> loop completes normally (i.e., is not terminated by a <code>break</code> statement). Since there is no <code>break</code>, "Now quiting" will always be printed after the loop if <code>n > 0</code>.</div>
+                        </li>
+                        <li id="q-fc-161">Rewrite the following code fragments using for loop:
+                            <p><strong>(a)</strong></p><pre><code>i = 100
+while (i &gt; 0):
+    print(i)
+    i -= 3</code></pre>
+                            <p><strong>(b)</strong></p><pre><code>while num &gt; 0:
+    print(num % 10)
+    num = num // 10</code></pre>
+                            <p><strong>(c)</strong></p><pre><code>num = int(input("Enter a number (0 to stop): "))
+while num != 0:
+    print(num)
+    num = int(input("Enter a number (0 to stop): "))</code></pre>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">
+                                <p><strong>(a)</strong></p><pre><code>for i in range(100, 0, -3):
+    print(i)</code></pre>
+                                <p><strong>(b)</strong> This is tricky with a <code>for</code> loop as the loop variable changes based on division. A <code>while</code> loop is more natural. But if forced:</p><pre><code># Not a direct conversion, while is better
+num_str = str(num)
+for digit_char in reversed(num_str):
+    print(digit_char)</code></pre>
+                                <p><strong>(c)</strong> This cannot be directly converted to a simple <code>for</code> loop because the loop variable <code>num</code> is changed in an unpredictable way inside the loop. The <code>while</code> loop is the correct construct here.</p>
+                            </div>
+                        </li>
+                        <li id="q-fc-162">Rewrite following code fragments using while loops:
+                            <p><strong>(a)</strong></p><pre><code>min = 0
+max = num
+if num &lt; 0:
+    min = num
+    max = 0      # compute sum of integers from min to max
+sum = 0
+for i in range(min, max + 1):
+    sum += i</code></pre>
+                            <p><strong>(b)</strong></p><pre><code>for i in range(1, 16):
+    if i % 3 == 0:
+        print(i)</code></pre>
+                            <p><strong>(c)</strong></p><pre><code>for i in range(4):
+    for j in range(5):
+        if i + 1 == j or j + i == 4:
+            print("+", end='')
+        else:
+            print("o", end=' ')
+    print()</code></pre>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">
+                                <p><strong>(a)</strong></p><pre><code># Assuming num is defined
+if num < 0:
+    min_val = num
+    max_val = 0
+else:
+    min_val = 0
+    max_val = num
+sum_val = 0
+i = min_val
+while i <= max_val:
+    sum_val += i
+    i += 1</code></pre>
+                                <p><strong>(b)</strong></p><pre><code>i = 1
+while i < 16:
+    if i % 3 == 0:
+        print(i)
+    i += 1</code></pre>
+                                <p><strong>(c)</strong></p><pre><code>i = 0
+while i < 4:
+    j = 0
+    while j < 5:
+        if i + 1 == j or j + i == 4:
+            print("+", end='')
+        else:
+            print("o", end=' ')
+        j += 1
+    print()
+    i += 1</code></pre>
+                            </div>
+                        </li>
+                        <li id="q-fc-163">Predict the output of the following code fragments:
+                            <p><strong>(a)</strong></p><pre><code>count = 0
+while count &lt; 10:
+    print("Hello")
+    count += 1</code></pre>
+                            <p><strong>(b)</strong></p><pre><code>x = 10
+y = 0
+while x &gt; y:
+    print(x, y)
+    x = x - 1
+    y = y + 1</code></pre>
+                            <p><strong>(c)</strong></p><pre><code>keepgoing = True
+x = 100
+while keepgoing:
+    print(x)
+    x = x - 10
+    if x &lt; 50:
+        keepgoing = False</code></pre>
+                            <p><strong>(d)</strong></p><pre><code>x = 45
+while x &lt; 50:
+    print(x)</code></pre>
+                            <p><strong>(e)</strong></p><pre><code>for x in [1, 2, 3, 4, 5]:
+    print(x)</code></pre>
+                            <p><strong>(f)</strong></p><pre><code>for x in range(5):
+    print(x)</code></pre>
+                            <p><strong>(g)</strong></p><pre><code>for p in range(1, 10):
+    print(p)</code></pre>
+                            <p><strong>(h)</strong></p><pre><code>for q in range(100, 50, -10):
+    print(q)</code></pre>
+                            <p><strong>(i)</strong></p><pre><code>for z in range(-500, 500, 100):
+    print(z)</code></pre>
+                            <p><strong>(j)</strong></p><pre><code>for y in range(500, 100, 100):
+    print(y)</code></pre>
+                            <p><strong>(k)</strong></p><pre><code>x = 10
+y = 5
+for i in range(x - y * 2):
+    print("%", i)</code></pre>
+                            <p><strong>(l)</strong></p><pre><code>for x in [1, 2, 3]:
+    for y in [4, 5, 6]:
+        print(x, y)</code></pre>
+                            <p><strong>(m)</strong></p><pre><code>for x in range(3):
+    for y in range(4):
+        print(x, y, x + y)</code></pre>
+                            <p><strong>(n)</strong></p><pre><code>c = 0
+for x in range(10):
+    for y in range(5):
+        c += 1
+print(c)</code></pre>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">
+                                <p><strong>(a)</strong> Prints "Hello" 10 times, each on a new line.</p>
+                                <p><strong>(b)</strong> Prints pairs of numbers: (10, 0), (9, 1), (8, 2), (7, 3), (6, 4). The loop stops when x is no longer > y.</p>
+                                <p><strong>(c)</strong> Prints 100, 90, 80, 70, 60, 50. The loop stops when x becomes 40.</p>
+                                <p><strong>(d)</strong> Infinite loop. Prints 45 endlessly because x is never incremented.</p>
+                                <p><strong>(e)</strong> Prints 1, 2, 3, 4, 5, each on a new line.</p>
+                                <p><strong>(f)</strong> Prints 0, 1, 2, 3, 4, each on a new line.</p>
+                                <p><strong>(g)</strong> Prints 1 through 9, each on a new line.</p>
+                                <p><strong>(h)</strong> Prints 100, 90, 80, 70, 60, each on a new line.</p>
+                                <p><strong>(i)</strong> Prints -500, -400, -300, -200, -100, 0, 100, 200, 300, 400.</p>
+                                <p><strong>(j)</strong> This will not print anything, as <code>range(500, 100, 100)</code> is an empty range.</p>
+                                <p><strong>(k)</strong> <code>x - y * 2</code> is <code>10 - 5 * 2 = 0</code>. <code>range(0)</code> is empty, so nothing is printed.</p>
+                                <p><strong>(l)</strong> Prints all pairs: (1, 4), (1, 5), (1, 6), (2, 4), (2, 5), (2, 6), (3, 4), (3, 5), (3, 6).</p>
+                                <p><strong>(m)</strong> Prints x, y, and their sum for each pair in the nested loop.</p>
+                                <p><strong>(n)</strong> The loops run 10 * 5 = 50 times. The final value of c will be 50.</p>
+                            </div>
+                        </li>
+                        <li id="q-fc-164">What is the output of the following code?
+                            <pre><code>for i in range(4):
+    for j in range(5):
+        if i + 1 == j or j + i == 4:
+            print("+", end='')
+        else:
+            print("o", end=' ')
+    print()</code></pre>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>o +o o +
+o o ++o 
+o o ++o 
+o +o o +</code></pre><p>Note: "o" is printed with <code>end=' '</code> (a space after it), while "+" is printed with <code>end=''</code> (no space).</p></div>
+                        </li>
+                        <li id="q-fc-165">In the nested for loop code above (Q. 12), how many times is the condition of the if clause evaluated?
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">The outer loop runs 4 times and the inner loop runs 5 times for each outer iteration. So, the <code>if</code> condition is evaluated 4 * 5 = 20 times.</div>
+                        </li>
+                        <li id="q-fc-166">Which of the following Python programs implements this control flow? Inside a loop: if condition A1 is true, the loop continues with the next iteration; otherwise, if condition A2 is true, the loop ends; otherwise "what" is printed. After the loop ends, "ever" is printed. (A1 and A2 stand for conditions.)
+                            <p><strong>(a)</strong></p><pre><code>while True:
+    if A1:
+        continue
+    elif A2:
+        break
+    else:
+        print("what")
+print("ever")</code></pre>
+                            <p><strong>(b)</strong></p><pre><code>while True:
+    if A1:
+        break
+    elif A2:
+        continue
+    else:
+        print("what")
+print("ever")</code></pre>
+                            <p><strong>(c)</strong></p><pre><code>while True:
+    if A1:
+        continue
+    elif A2:
+        print("what")
+    else:
+        break
+print("ever")</code></pre>
+                            <p><strong>(d)</strong></p><pre><code>while True:
+    if A1:
+        continue
+    if A2:
+        print("what")
+    break
+print("ever")</code></pre>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (a). It correctly implements the logic: <code>continue</code> for A1, <code>break</code> for A2, and <code>print("what")</code> for all other cases within the loop. The <code>print("ever")</code> happens after the loop breaks.</div>
+                        </li>
+                        <li id="q-fc-167">Find the error. Consider the following program...
+                            <pre><code>a = int(input("Enter a value: "))
+while a != 0:
+    count = count + 1
+    a = int(input("Enter a value: "))
+print("You entered", count, "values.")</code></pre>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Error:</strong> <code>NameError: name 'count' is not defined</code>. The variable <code>count</code> is used before it has been initialized.
+                            <br><strong>Correction:</strong> Add <code>count = 0</code> before the <code>while</code> loop.</div>
+                        </li>
+                        <li id="q-fc-209">What is the output of the following code?
+                            <pre><code>s = &quot;PyThOn&quot;
+for ch in s:
+    if ch.isupper():
+        print(ch.lower(), end=&quot;&quot;)
+    else:
+        print(&quot;*&quot;, end=&quot;&quot;)</code></pre>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Output:</strong><pre><code>p*t*o*</code></pre><p>Each uppercase letter (P, T, O) is printed in lowercase and every other character is replaced by *.</p></div>
+                        </li>
+                        <li id="q-fc-210">What is the output of the following code?
+                            <pre><code>for i in range(1, 4):
+    for j in range(1, 4):
+        if j == i:
+            break
+        print(i, j)</code></pre>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Output:</strong><pre><code>2 1
+3 1
+3 2</code></pre><p>The inner loop stops as soon as j equals i, so it prints only the pairs with j &lt; i. For i = 1 nothing is printed. The <code>break</code> ends only the inner loop.</p></div>
+                        </li>
+                        <li id="q-fc-211">What is the output of the following code?
+                            <pre><code>num = 1234
+s = 0
+while num &gt; 0:
+    d = num % 10
+    if d % 2 == 0:
+        s = s + d
+    num = num // 10
+print(s)</code></pre>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Output:</strong><pre><code>6</code></pre><p>The digits are taken from the right: 4, 3, 2, 1. Only the even digits 4 and 2 are added, so s = 6.</p></div>
+                        </li>
+                        <li id="q-fc-212">Rewrite the following code after removing all the syntax errors. Underline each correction. What will the corrected code print if the user enters 20?
+                            <pre><code>Num = int(input(&quot;Number:&quot;)
+Sum = 0
+for i in range(10,Num,3)
+    Sum+=1
+    if i%2=0:
+        print(i*2)
+    Else:
+        print(i*3)
+print Sum</code></pre>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Corrected code:</strong><pre><code>Num = int(input(&quot;Number:&quot;))      # missing ) added
+Sum = 0
+for i in range(10, Num, 3):     # colon added
+    Sum += 1
+    if i % 2 == 0:              # = changed to ==
+        print(i * 2)
+    else:                       # Else -&gt; else
+        print(i * 3)
+print(Sum)                      # print needs ( )</code></pre><strong>Output (input 20):</strong><pre><code>20
+39
+32
+57
+4</code></pre><p>With Num = 20, i takes 10, 13, 16, 19: 10 and 16 are even (printed doubled: 20, 32), 13 and 19 are odd (printed tripled: 39, 57). Sum counts 4 iterations.</p></div>
+                        </li>
+                        <li id="q-fc-213">Find and correct the errors in the following code. Write the output of the corrected code.
+                            <pre><code>for i in range[1, 5]:
+    if i % 2 == 0
+        print(i, &quot;even&quot;)
+    else if:
+        print(i, &quot;odd&quot;)</code></pre>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Corrected code:</strong><pre><code>for i in range(1, 5):          # range is called with ( ), not [ ]
+    if i % 2 == 0:             # colon added
+        print(i, &quot;even&quot;)
+    else:                      # &quot;else if:&quot; is invalid; else needs no condition
+        print(i, &quot;odd&quot;)</code></pre><strong>Output:</strong><pre><code>1 odd
+2 even
+3 odd
+4 even</code></pre><p>Python has no <code>else if</code>; use <code>elif condition:</code> or, as here, a plain <code>else:</code>.</p></div>
+                        </li>
+                    </ol>
+                </section>
+
+                <section id="programming-practice" class="content-section question-block">
+                    <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-6 text-white">Programming Practice</h2>
+                    <ol class="list-decimal list-inside space-y-6">
+                        <li id="q-fc-168">Write a Python script that asks the user to enter a length in centimetres. If the user enters a negative length, the program should tell the user that the entry is invalid. Otherwise, the program should convert the length to inches and print out the result. There are 2.54 centimetres in an inch.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>cm = float(input("Enter a length in centimetres: "))
+if cm < 0:
+    print("Invalid entry. Length cannot be negative.")
+else:
+    inches = cm / 2.54
+    print(f"{cm} cm is equal to {inches:.2f} inches.")</code></pre></div>
+                        </li>
+                        <li id="q-fc-169">A store charges 120 per item if you buy less than 10 items. If you buy between 10 and 99 items, the cost is 100 per item. If you buy 100 or more items, the cost is 70 per item. Write a program that asks the user how many items they are buying and prints the total cost.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>items = int(input("How many items are you buying? "))
+if items < 10:
+    cost_per_item = 120
+elif items < 100: # Between 10 and 99
+    cost_per_item = 100
+else: # 100 or more
+    cost_per_item = 70
+total_cost = items * cost_per_item
+print(f"The total cost is: ${total_cost}")</code></pre></div>
+                        </li>
+                        <li id="q-fc-170">Write a program that reads from user - (i) an hour between 1 to 12 and (ii) number of hours ahead. The program should then print the time after those many hours.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>current_hour = int(input("Enter hour between 1-12: "))
+hours_ahead = int(input("How many hours ahead: "))
+# We use modulo 12. The logic handles the 12 o'clock case.
+# (current_hour + hours_ahead - 1) % 12 + 1 works correctly.
+new_hour = (current_hour + hours_ahead - 1) % 12 + 1
+print(f"Time at that time would be {new_hour} O'clock")</code></pre></div>
+                        </li>
+                        <li id="q-fc-171">Write a program that asks the user for two numbers and prints "Close" if the numbers are within .001 of each other and "Not close" otherwise.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>num1 = float(input("Enter the first number: "))
+num2 = float(input("Enter the second number: "))
+if abs(num1 - num2) < 0.001:
+    print("Close")
+else:
+    print("Not close")</code></pre></div>
+                        </li>
+                        <li id="q-fc-172">A year is a leap year if it is divisible by 4, except that years divisible by 100 are not leap years unless they are also divisible by 400. Write a program that asks the user for a year and prints out whether it is a leap year or not.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>yr = int(input("Enter a year: "))
+if (yr % 400 == 0) or (yr % 100 != 0 and yr % 4 == 0):
+    print(yr, "is a leap year")
+else:
+    print(yr, "is not a leap year")</code></pre></div>
+                        </li>
+                        <li id="q-fc-173">Write a program to input length of three sides of a triangle. Then check if these sides will form a triangle or not. (Rule is a + b > c; b+c > a; c+a > b)
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>a = float(input("Enter side a: "))
+b = float(input("Enter side b: "))
+c = float(input("Enter side c: "))
+if a + b > c and b + c > a and c + a > b:
+    print("The sides can form a triangle.")
+else:
+    print("The sides cannot form a triangle.")</code></pre></div>
+                        </li>
+                        <li id="q-fc-174">Write a short program to input a digit and print it in words.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>digit = int(input("Enter a single digit (0-9): "))
+words = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"]
+if 0 <= digit <= 9:
+    print(words[digit])
+else:
+    print("Invalid input. Please enter a single digit.")</code></pre></div>
+                        </li>
+                        <li id="q-fc-175">Write a short program to check whether square root of a number is prime or not.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>import math
+
+def is_prime(n):
+    if n <= 1:
+        return False
+    for i in range(2, int(math.sqrt(n)) + 1):
+        if n % i == 0:
+            return False
+    return True
+
+num = int(input("Enter a number: "))
+if num < 0:
+    print("Cannot take square root of a negative number.")
+else:
+    sqrt_num = math.sqrt(num)
+    if sqrt_num == int(sqrt_num): # Check if it's a perfect square
+        sqrt_int = int(sqrt_num)
+        if is_prime(sqrt_int):
+            print(f"The square root ({sqrt_int}) is prime.")
+        else:
+            print(f"The square root ({sqrt_int}) is not prime.")
+    else:
+        print("The number is not a perfect square.")</code></pre></div>
+                        </li>
+                        <li id="q-fc-176">Write a short program to print first n odd numbers in descending order.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>n = int(input("How many odd numbers to print? "))
+start_odd = 2 * n - 1
+for i in range(start_odd, 0, -2):
+    print(i, end=" ")
+print()</code></pre></div>
+                        </li>
+                        <li id="q-fc-177">Write a short program to print the following series: (i) 1 4 7 10.... 40. (ii) 1 -4 7 -10.....-40
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">
+                                <p><strong>Series (i):</strong></p>
+                                <pre><code>for i in range(1, 41, 3):
+    print(i, end=" ")
+print()</code></pre>
+                                <p><strong>Series (ii):</strong></p>
+                                <pre><code>sign = 1
+for i in range(1, 41, 3):
+    print(i * sign, end=" ")
+    sign *= -1
+print()</code></pre>
+                            </div>
+                        </li>
+                        <li id="q-fc-178">Write a short program to find average of list of numbers entered through keyboard.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>count = int(input("How many numbers do you want to enter? "))
+total_sum = 0
+for i in range(count):
+    num = float(input(f"Enter number {i+1}: "))
+    total_sum += num
+if count > 0:
+    average = total_sum / count
+    print(f"The average is: {average}")
+else:
+    print("No numbers entered.")</code></pre></div>
+                        </li>
+                        <li id="q-fc-179">Write a program to input 3 sides of a triangle and print whether it is an equilateral, scalene or isosceles triangle.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>a = float(input("Enter side a: "))
+b = float(input("Enter side b: "))
+c = float(input("Enter side c: "))
+if a + b > c and b + c > a and c + a > b:
+    if a == b == c:
+        print("It is an equilateral triangle.")
+    elif a == b or b == c or c == a:
+        print("It is an isosceles triangle.")
+    else:
+        print("It is a scalene triangle.")
+else:
+    print("The sides cannot form a triangle.")</code></pre></div>
+                        </li>
+                        <li id="q-fc-180">Write a program to take an integer a as an input and check whether it ends with 4 or 8. If it ends with 4, print "ends with 4", if it ends with 8, print "ends with 8", otherwise print "ends with neither".
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>num = int(input("Enter an integer: "))
+last_digit = num % 10
+if last_digit == 4:
+    print("Ends with 4")
+elif last_digit == 8:
+    print("Ends with 8")
+else:
+    print("Ends with neither")</code></pre></div>
+                        </li>
+                        <li id="q-fc-181">Write a program to take N (N>20) as an input from the user. Print numbers from 11 to N. When the number is a multiple of 3, print "Tipsy", when it is a multiple of 7, print "Topsy". When it is a multiple of both, print "TipsyTopsy".
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>N = int(input("Enter N (must be > 20): "))
+if N > 20:
+    for i in range(11, N + 1):
+        if i % 3 == 0 and i % 7 == 0:
+            print("TipsyTopsy")
+        elif i % 3 == 0:
+            print("Tipsy")
+        elif i % 7 == 0:
+            print("Topsy")
+        else:
+            print(i)
+else:
+    print("N must be greater than 20.")</code></pre></div>
+                        </li>
+                        <li id="q-fc-182">Write a short program to find largest number of a list of numbers entered through keyboard.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>count = int(input("How many numbers? "))
+if count > 0:
+    largest = float(input("Enter number 1: "))
+    for i in range(1, count):
+        num = float(input(f"Enter number {i+1}: "))
+        if num > largest:
+            largest = num
+    print("The largest number is:", largest)</code></pre></div>
+                        </li>
+                        <li id="q-fc-183">Write a program to input N numbers and then print the second largest number.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>import math
+count = int(input("How many numbers? "))
+largest = -math.inf
+second_largest = -math.inf
+for i in range(count):
+    num = float(input(f"Enter number {i+1}: "))
+    if num > largest:
+        second_largest = largest
+        largest = num
+    elif num > second_largest and num != largest:
+        second_largest = num
+if second_largest == -math.inf:
+    print("No second largest number found.")
+else:
+    print("The second largest number is:", second_largest)</code></pre></div>
+                        </li>
+                        <li id="q-fc-184">Given a list of integers, write a program to find those which are palindromes. For example, the number 4321234 is a palindrome as it reads the same from left to right and from right to left.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>numbers = [121, 123, 434, 55, 678, 8, 919]
+print("Palindrome numbers in the list are:")
+for num in numbers:
+    if str(num) == str(num)[::-1]:
+        print(num)</code></pre></div>
+                        </li>
+                        <li id="q-fc-185">Write a complete Python program to do the following: (i) read an integer X. (ii) determine the number of digits n in X. (iii) form an integer Y that has the number of digits n at ten's place and the most significant digit of X at one's place. (iv) Output Y.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>X_str = input("Enter an integer X: ")
+n = len(X_str)
+most_significant_digit = X_str[0]
+Y_str = str(n) + most_significant_digit
+Y = int(Y_str)
+print(f"For X={X_str}, the new number Y is {Y}")</code></pre></div>
+                        </li>
+                        <li id="q-fc-186">Write a Python program to print every integer between 1 and n divisible by m. Also report whether the number that is divisible by m is even or odd.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>n = int(input("Enter the upper limit (n): "))
+m = int(input("Enter the divisor (m): "))
+for i in range(1, n + 1):
+    if i % m == 0:
+        if i % 2 == 0:
+            print(f"{i} is divisible by {m} and is even.")
+        else:
+            print(f"{i} is divisible by {m} and is odd.")</code></pre></div>
+                        </li>
+                        <li id="q-fc-187">Write Python programs to sum the given sequences: (a) 2/9 - 5/13 + 8/17... (print 7 terms) (b) 1^2 + 3^2 + 5^2 + ... + n^2 (Input n)
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">
+                                <p><strong>(a) 2/9 - 5/13 + 8/17... (7 terms)</strong></p>
+                                <pre><code>total_sum = 0
+numerator = 2
+denominator = 9
+sign = 1
+for _ in range(7):
+    term = numerator / denominator
+    total_sum += term * sign
+    # Optional: print each term to see the calculation
+    # print(f"Adding term: {sign * term}")
+    numerator += 3
+    denominator += 4
+    sign *= -1
+print("Total sum:", total_sum)</code></pre>
+                                <p><strong>(b) 1^2 + 3^2 + 5^2 + ... + n^2</strong></p>
+                                <pre><code>n = int(input("Enter the limit n (must be odd): "))
+total_sum = 0
+if n % 2 != 0:
+    for i in range(1, n + 1, 2):
+        total_sum += i**2
+    print("Total sum:", total_sum)
+else:
+    print("n must be an odd number.")</code></pre>
+                            </div>
+                        </li>
+                        <li id="q-fc-188">Write a Python program to sum the sequence: 1 + 1/1! + 1/2! + ... + 1/n! (Input n)
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>import math
+n = int(input("Enter the limit n: "))
+total_sum = 0
+for i in range(n + 1):
+    total_sum += 1 / math.factorial(i)
+print("Sum of the series:", total_sum)</code></pre></div>
+                        </li>
+                        <li id="q-fc-189">Write a program to accept the age of n employees and count the number of persons in the following age group: (i) 26-35 (ii) 36-45 (iii) 46-55.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>n = int(input("How many employees? "))
+group1 = 0 # 26-35
+group2 = 0 # 36-45
+group3 = 0 # 46-55
+for i in range(n):
+    age = int(input(f"Enter age for employee {i+1}: "))
+    if 26 <= age <= 35:
+        group1 += 1
+    elif 36 <= age <= 45:
+        group2 += 1
+    elif 46 <= age <= 55:
+        group3 += 1
+print("Age group 26-35:", group1)
+print("Age group 36-45:", group2)
+print("Age group 46-55:", group3)</code></pre></div>
+                        </li>
+                        <li id="q-fc-190">Write programs to find the sum of the following series: (a) x - x^2/2! + ... - x^6/6! (b) x + x^2/2 + ... + x^n/n
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">
+                                <p><strong>(a) x - x^2/2! + x^3/3! - x^4/4! + x^5/5! - x^6/6!</strong></p>
+                                <pre><code>import math
+x = float(input("Enter value for x: "))
+total_sum = 0
+for i in range(1, 7):
+    term = (x**i) / math.factorial(i)
+    if i % 2 == 0: # even power, subtract
+        total_sum -= term
+    else: # odd power, add
+        total_sum += term
+print("Sum of series:", total_sum)</code></pre>
+                                <p><strong>(b) x + x^2/2 + x^3/3 + ... + x^n/n</strong></p>
+                                <pre><code>x = float(input("Enter value for x: "))
+n = int(input("Enter limit n: "))
+total_sum = 0
+for i in range(1, n + 1):
+    total_sum += (x**i) / i
+print("Sum of series:", total_sum)</code></pre>
+                            </div>
+                        </li>
+                        <li id="q-fc-191">Write programs to print the following shapes:
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+                                <pre><code>(a)
+*
+**
+***
+****
+*****</code></pre>
+                                <pre><code>(b)
+    *
+   **
+  ***
+ ****
+*****</code></pre>
+                                <pre><code>(c)
+*****
+*   *
+*   *
+*   *
+*****</code></pre>
+                                <pre><code>(d)
+* * * * *
+ * * * *
+  * * *
+   * *
+    *</code></pre>
+                            </div>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">
+                                <p><strong>(a) Right Triangle</strong></p><pre><code>for i in range(1, 6): print("*" * i)</code></pre>
+                                <p><strong>(b) Mirrored Right Triangle</strong></p><pre><code>for i in range(1, 6): print(" " * (5 - i) + "*" * i)</code></pre>
+                                <p><strong>(c) Hollow Square</strong></p><pre><code>n = 5
+print("*" * n)
+for i in range(n - 2):
+    print("*" + " " * (n - 2) + "*")
+print("*" * n)</code></pre>
+                                <p><strong>(d) Inverted Pyramid</strong></p><pre><code>n = 5
+for i in range(n, 0, -1):
+    print(" " * (n - i) + "* " * i)</code></pre>
+                            </div>
+                        </li>
+                        <li id="q-fc-192">Write programs using nested loops to produce the following patterns:
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+                                <pre><code>(a)
+A
+A B
+A B C
+A B C D
+A B C D E</code></pre>
+                                <pre><code>(b)
+A
+B B
+C C C
+D D D D
+E E E E E</code></pre>
+                                <pre><code>(c)
+        0
+      2 2
+    4 4 4
+  6 6 6 6
+8 8 8 8 8</code></pre>
+                                <pre><code>(d)
+A B C D E F
+A B C D E
+A B C D
+A B C
+A B
+A</code></pre>
+                            </div>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">
+                                <p><strong>(a) Alphabet Triangle</strong></p><pre><code>for i in range(5):
+    for j in range(i + 1):
+        print(chr(65 + j), end=" ")
+    print()</code></pre>
+                                <p><strong>(b) Repeated Alphabet Triangle</strong></p><pre><code>for i in range(5):
+    for j in range(i + 1):
+        print(chr(65 + i), end=" ")
+    print()</code></pre>
+                                <p><strong>(c) Even Number Pyramid</strong></p><pre><code>for i in range(5):
+    print("  " * (4-i), end="")
+    for j in range(i+1):
+        print(i*2, end=" ")
+    print()</code></pre>
+                                <p><strong>(d) Inverted Alphabet Triangle</strong></p><pre><code>for i in range(6, 0, -1):
+    for j in range(i):
+        print(chr(65 + j), end=" ")
+    print()</code></pre>
+                            </div>
+                        </li>
+                        <li id="q-fc-193">Write a program using nested loops to produce a rectangle of asterisks with 6 rows and 20 *s per row.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>for row in range(6):
+    for column in range(20):
+        print("*", end="")
+    print()</code></pre></div>
+                        </li>
+                        <li id="q-fc-194">Given three numbers A, B and C, write a program to write their values in an ascending order.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>A = float(input("Enter number A: "))
+B = float(input("Enter number B: "))
+C = float(input("Enter number C: "))
+numbers = sorted([A, B, C])
+print("Smallest number =", numbers[0])
+print("Next higher number =", numbers[1])
+print("Highest number =", numbers[2])</code></pre></div>
+                        </li>
+                        <li id="q-fc-195">Write a Python script to input temperature. Then ask them what units, Celsius or Fahrenheit, the temperature is in. Your program should convert the temperature to the other unit.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>temp = float(input("Enter temperature: "))
+unit = input("Enter unit (C for Celsius, F for Fahrenheit): ").upper()
+if unit == 'C':
+    f = (9/5 * temp) + 32
+    print(f"{temp}°C is {f}°F")
+elif unit == 'F':
+    c = 5/9 * (temp - 32)
+    print(f"{temp}°F is {c}°C")
+else:
+    print("Invalid unit.")</code></pre></div>
+                        </li>
+                        <li id="q-fc-196">Ask the user to enter a temperature in Celsius. The program should print a message based on the temperature.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>temp = float(input("Enter temperature in Celsius: "))
+if temp < -273.15:
+    print("Temperature is invalid because it is below absolute zero.")
+elif temp == -273.15:
+    print("Temperature is absolute 0.")
+elif temp < 0:
+    print("Temperature is below freezing.")
+elif temp == 0:
+    print("Temperature is at the freezing point.")
+elif temp < 100:
+    print("Temperature is in the normal range.")
+elif temp == 100:
+    print("Temperature is at the boiling point.")
+else:
+    print("Temperature is above the boiling point.")</code></pre></div>
+                        </li>
+                        <li id="q-fc-197">Write a program to display all of the integers from 1 up to and including some integer entered by the user followed by a list of each number's prime factors.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>def get_prime_factors(n):
+    factors = []
+    d = 2
+    while d * d <= n:
+        while (n % d) == 0:
+            factors.append(str(d))
+            n //= d
+        d += 1
+    if n > 1:
+       factors.append(str(n))
+    return factors
+
+max_val = int(input("Enter the maximum value to display: "))
+for i in range(1, max_val + 1):
+    if i == 1:
+        print("1 = 1")
+        continue
+    factors = get_prime_factors(i)
+    if len(factors) == 1:
+        print(f"{i} = {factors[0]} (prime)")
+    else:
+        print(f"{i} = {' x '.join(factors)}")</code></pre></div>
+                        </li>
+                        <li id="q-fc-215">Write a program to input a number and check whether it is a prime number or not.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>n = int(input(&quot;Enter a number: &quot;))
+if n &lt; 2:
+    print(n, &quot;is not a prime number&quot;)
+else:
+    for i in range(2, n):
+        if n % i == 0:
+            print(n, &quot;is not a prime number&quot;)
+            break
+    else:
+        print(n, &quot;is a prime number&quot;)</code></pre><p class="mt-2"><strong>Sample run (input 29):</strong></p><pre><code>29 is a prime number</code></pre><p class="mt-2"><strong>Sample run (input 21):</strong></p><pre><code>21 is not a prime number</code></pre><p class="mt-2"><strong>Sample run (input 1):</strong></p><pre><code>1 is not a prime number</code></pre><p class="mt-2">The <code>else</code> of the for loop runs only if no divisor was found (no <code>break</code>). 0 and 1 are not prime.</p></div>
+                        </li>
+                        <li id="q-fc-216">Write a program to input an integer and display the sum of its even digits and the sum of its odd digits.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>n = int(input(&quot;Enter an integer: &quot;))
+n = abs(n)                 # ignore the sign
+even_sum = odd_sum = 0
+while n &gt; 0:
+    d = n % 10
+    if d % 2 == 0:
+        even_sum += d
+    else:
+        odd_sum += d
+    n = n // 10
+print(&quot;Sum of even digits:&quot;, even_sum)
+print(&quot;Sum of odd digits:&quot;, odd_sum)</code></pre><p class="mt-2"><strong>Sample run (input 472813):</strong></p><pre><code>Sum of even digits: 14
+Sum of odd digits: 11</code></pre><p class="mt-2">For 472813: even digits 4, 2, 8 → 14; odd digits 7, 1, 3 → 11.</p></div>
+                        </li>
+                        <li id="q-fc-217">Write a program to print Floyd's triangle with n rows.<br>Example for n = 4:<pre>1
+2 3
+4 5 6
+7 8 9 10</pre>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>n = int(input(&quot;Number of rows: &quot;))
+num = 1
+for i in range(1, n + 1):          # row i has i numbers
+    for j in range(i):
+        print(num, end=&quot; &quot;)
+        num += 1
+    print()</code></pre><p class="mt-2"><strong>Sample run (input 4):</strong></p><pre><code>1 
+2 3 
+4 5 6 
+7 8 9 10 </code></pre></div>
+                        </li>
+                        <li id="q-fc-218">Write a program to print all the 3-digit Armstrong numbers (numbers equal to the sum of the cubes of their digits).
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>for num in range(100, 1000):
+    s = 0
+    t = num
+    while t &gt; 0:
+        d = t % 10
+        s += d ** 3
+        t //= 10
+    if s == num:
+        print(num)</code></pre><p class="mt-2"><strong>Output:</strong></p><pre><code>153
+370
+371
+407</code></pre></div>
+                        </li>
+                        <li id="q-fc-219">Write a program that keeps reading numbers from the user until 0 is entered. Then display how many positive and how many negative numbers were entered, and their total.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>pos = neg = total = 0
+while True:
+    x = int(input(&quot;Enter a number (0 to stop): &quot;))
+    if x == 0:
+        break
+    if x &gt; 0:
+        pos += 1
+    else:
+        neg += 1
+    total += x
+print(&quot;Positive:&quot;, pos)
+print(&quot;Negative:&quot;, neg)
+print(&quot;Total:&quot;, total)</code></pre><p class="mt-2"><strong>Output for the inputs 5, -3, 8, -1, 0:</strong></p><pre><code>Positive: 2
+Negative: 2
+Total: 9</code></pre></div>
+                        </li>
+                        <li id="q-fc-220">Write a menu-driven program using a while loop that repeatedly offers: 1. Area of circle 2. Area of rectangle 3. Exit, and computes the chosen area until the user selects Exit.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>while True:
+    print(&quot;1. Area of circle&quot;)
+    print(&quot;2. Area of rectangle&quot;)
+    print(&quot;3. Exit&quot;)
+    ch = int(input(&quot;Enter your choice: &quot;))
+    if ch == 1:
+        r = float(input(&quot;Radius: &quot;))
+        print(&quot;Area =&quot;, 3.14 * r * r)
+    elif ch == 2:
+        l = float(input(&quot;Length: &quot;))
+        b = float(input(&quot;Breadth: &quot;))
+        print(&quot;Area =&quot;, l * b)
+    elif ch == 3:
+        print(&quot;Bye!&quot;)
+        break
+    else:
+        print(&quot;Invalid choice&quot;)</code></pre></div>
+                        </li>
+                    </ol>
+                </section>
+
+            </main>
+        </div>
+        <footer class="text-center mt-12 text-sm text-gray-500">
+            <p>Happy Learning!</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.tab-link');
+            const contentSections = document.querySelectorAll('.content-section');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    const targetId = tab.dataset.target;
+                    contentSections.forEach(section => {
+                        if (section.id === targetId) {
+                            section.classList.add('active');
+                        } else {
+                            section.classList.remove('active');
+                        }
+                    });
+                    // Scroll to the top of the main content area for better UX on mobile
+                    document.getElementById('questions').scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+
+            const toggleButtons = document.querySelectorAll('.toggle-solution-btn');
+            toggleButtons.forEach(button => {
+                button.addEventListener('click', (event) => {
+                    const clickedButton = event.currentTarget;
+                    const solutionDiv = clickedButton.nextElementSibling;
+                    if (solutionDiv && solutionDiv.classList.contains('solution')) {
+                        const isVisible = solutionDiv.style.display === 'block';
+                        solutionDiv.style.display = isVisible ? 'none' : 'block';
+                        clickedButton.textContent = isVisible ? 'Hide Solution' : 'Show Solution';
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Python for CBSE Class 11: if and loops, strings, lists, tuples, dictionaries and sets, with examples and questions.">
+    <title>Python Basics Part II</title>
+    
+
+    <link rel="stylesheet" href="assets/legacy-base.css"><style>
+        /* Replicating the theme from python_network.html */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* bg-gray-900 */
+            color: #d1d5db; /* text-gray-300 */
+        }
+        .solution {
+            display: none;
+            background-color: #1f2937; /* bg-gray-800 */
+            border-left: 4px solid #3b82f6; /* border-blue-500 */
+            padding: 0.75rem 1rem;
+            margin-top: 1rem;
+            border-radius: 0.375rem;
+            color: #e5e7eb; /* text-gray-200 */
+        }
+        .solution strong {
+            color: #60a5fa; /* text-blue-400 */
+        }
+        code {
+            background-color: #374151; /* bg-gray-700 */
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            color: #93c5fd; /* text-blue-300 */
+        }
+        pre {
+             background-color: #0c121e;
+             padding: 1rem;
+             border-radius: 0.5rem;
+             overflow-x: auto;
+             line-height: 1.5;
+        }
+        pre code {
+            background-color: transparent;
+            padding: 0;
+            color: #e5e7eb; /* text-gray-200 */
+        }
+        .toggle-solution-btn {
+            display: inline-block;
+            margin-top: 0.75rem;
+            background-color: #3b82f6;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.375rem;
+            transition: background-color 0.2s;
+            cursor: pointer;
+        }
+        .toggle-solution-btn:hover {
+            background-color: #2563eb;
+        }
+        .sidebar-sticky {
+            position: -webkit-sticky;
+            position: sticky;
+            top: 2rem;
+        }
+         .tab-link {
+            display: block;
+            padding: 0.75rem 1.5rem;
+            margin-bottom: 0.5rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.3s, color 0.3s;
+            cursor: pointer;
+        }
+        .tab-link:hover {
+            background-color: #374151;
+        }
+        .tab-link.active {
+            background-color: #3b82f6;
+            color: white;
+            font-weight: 600;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .question-block {
+            background-color: #1f2937;
+            padding: 1.5rem 2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+        }
+        th, td {
+            border: 1px solid #4b5563; /* border-gray-600 */
+            padding: 0.75rem;
+            text-align: left;
+        }
+        th {
+            background-color: #374151; /* bg-gray-700 */
+        }
+        .text-blue-300 {
+            color: #93c5fd;
+        }
+        .text-blue-400 {
+            color: #60a5fa;
+        }
+    </style>
+    <!-- Study Hub theme: light/dark look, progress tracking, interactive MCQs (assets/study.css, assets/study.js) -->
+    <script>(function(){var t="light";try{t=localStorage.getItem("sh-theme")||"light"}catch(e){}document.documentElement.setAttribute("data-theme",t)})();</script>
+
+
+
+    <link rel="stylesheet" href="assets/study.css">
+    <script src="assets/study.js" defer></script>
+<link rel="stylesheet" href="assets/clean.css">
+<script src="assets/clean.js" defer></script>
+<link rel="stylesheet" href="assets/legacy-tailwind.css"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"></head>
+<body class="p-4 sm:p-6 md:p-8">
+
+    <div class="container mx-auto max-w-7xl">
+        <!-- Back to Home Button -->
+        <a href="python.html" class="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-lg bg-gray-700 hover:bg-blue-600 text-white font-semibold shadow transition-colors duration-200">
+            &larr; Python Home
+        </a>
+        <header class="text-center mb-10">
+            <h1 class="text-3xl sm:text-4xl font-bold text-white">Python Basics Part II: Control Flow & Data Structures</h1>
+            <p class="mt-2 text-lg text-gray-400">Now that we have the basic building blocks—variables, data types, and operators—we can start building more interesting programs. This part will teach you how to control the flow of your program's execution with conditions and loops, and how to manage collections of data using Python's powerful built-in structures.</p>
+        </header>
+
+        <div class="flex flex-col md:flex-row gap-8">
+             <!-- Sidebar Navigation -->
+            <aside class="w-full md:w-1/4 self-start sidebar-sticky">
+                <div class="bg-gray-800 p-6 rounded-xl shadow-2xl">
+                     <h2 class="text-xl font-bold mb-4 text-white">Sections</h2>
+                     <nav id="sidebar-nav">
+                        <a class="tab-link active" data-target="sec1">1. Input & Output</a>
+                        <a class="tab-link" data-target="sec2">2. Conditional Statements</a>
+                        <a class="tab-link" data-target="sec3">3. Loops</a>
+                        <a class="tab-link" data-target="sec4">4. Lists & Tuples</a>
+                        <a class="tab-link" data-target="sec5">5. Strings & Methods</a>
+                        <a class="tab-link" data-target="sec6">6. Dictionaries</a>
+                        <a class="tab-link" data-target="sec8">7. Sets</a>
+                        <a class="tab-link" data-target="sec7">8. Practice Questions</a>
+                        <a class="tab-link" data-target="sec9">9. Question Bank (MCQ/A&amp;R)</a>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main id="main-content" class="w-full md:w-3/4">
+                
+                <section id="sec1" class="content-section active question-block">
+                    <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-6 text-white">1. Input and Output Statements</h2>
+                    <div class="space-y-4">
+                        <p>A program isn't very useful if it can't interact with the user. <strong>Output</strong> is how the program presents information to the user, and <strong>input</strong> is how the program receives information from the user.</p>
+                        
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">The <code>print()</code> Function in Detail</h3>
+                        <p>We've already used the <code>print()</code> function to display simple messages. It's a versatile function with some useful options called parameters.</p>
+                        <ul class="list-disc list-inside ml-4 space-y-4">
+                            <li><strong>Printing Multiple Items:</strong> You can print multiple values by separating them with commas. By default, <code>print()</code> will insert a space between them.
+<pre><code>name = "Sonia"
+age = 16
+print("Name:", name, "Age:", age)
+# Output: Name: Sonia Age: 16</code></pre>
+                            </li>
+                            <li><strong>The <code>sep</code> Parameter:</strong> The <code>sep</code> parameter allows you to specify a different separator instead of the default space.
+<pre><code>print("08", "08", "2024", sep="-")
+# Output: 08-08-2024
+
+print("one", "two", "three", sep="***")
+# Output: one***two***three</code></pre>
+                            </li>
+                            <li><strong>The <code>end</code> Parameter:</strong> By default, after a <code>print()</code> statement finishes, it moves the cursor to a new line. The <code>end</code> parameter lets you change this behavior.
+<pre><code>print("Hello", end=" ") 
+print("World!")
+# Output: Hello World!
+
+print("The first part", end=", and ") 
+print("the second part.")
+# Output: The first part, and the second part.</code></pre>
+                            </li>
+                        </ul>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">The <code>input()</code> Function</h3>
+                        <p>To get data from the user, we use the <code>input()</code> function. You can provide a string prompt inside the parentheses, which will be displayed to the user.</p>
+<pre><code>name = input("Please enter your name: ") 
+print("Welcome,", name)</code></pre>
+                        <p>When this code runs, it will display the prompt, wait for the user to type something and press Enter, and then store the user's entry in the <code>name</code> variable.</p>
+
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Type Conversion (Casting): The Most Important <code>input()</code> Rule</h4>
+                        <p>The most critical rule to remember about <code>input()</code>: <strong>it always returns the data as a string (<code>str</code>)</strong>, no matter what the user types. This can lead to one of the most common beginner errors.</p>
+                        <p><strong>Problem (leads to concatenation):</strong></p>
+<pre><code>num1 = input("Enter the first number: ") # User enters 10
+num2 = input("Enter the second number: ") # User enters 20
+sum_result = num1 + num2 
+print("The sum is:", sum_result)
+# Expected: 30, Actual Output: The sum is: 1020</code></pre>
+                        <p><strong>Analysis:</strong> The program didn't perform mathematical addition. Because <code>input()</code> returns strings, <code>num1</code> was the string "10" and <code>num2</code> was the string "20". The <code>+</code> operator, when used with strings, performs concatenation (joining them together).</p>
+                        <p><strong>Solution (with type casting):</strong></p>
+<pre><code>num1_str = input("Enter the first number: ")
+num2_str = input("Enter the second number: ")
+
+# Convert the string inputs to integers
+num1 = int(num1_str)
+num2 = int(num2_str)
+sum_result = num1 + num2
+print("The sum is:", sum_result)
+# Output: The sum is: 30</code></pre>
+                        <p>You can also perform the conversion in one line, which is a common practice:</p>
+<pre><code>num1 = int(input("Enter the first number: "))</code></pre>
+                    </div>
+                </section>
+                
+                <section id="sec2" class="content-section question-block">
+                    <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-6 text-white">2. Conditional Statements (if, if-else, if-elif)</h2>
+                    <div class="space-y-4">
+                        <p>So far, our programs have executed in a straight line, from top to bottom. This is called <strong>sequential flow</strong>. But to write truly useful programs, we need to be able to make decisions and execute different code based on certain conditions. This is called <strong>conditional flow</strong>. A key aspect of their syntax is <strong>indentation</strong>: the block of code to be executed under a condition must be indented.</p>
+                        
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">The <code>if</code> Statement</h3>
+                        <p>The <code>if</code> statement is the simplest form of decision-making. It executes a block of code only if a given condition is <code>True</code>.</p>
+                        <p><strong>Syntax:</strong></p>
+<pre><code>if condition:
+    # This block of code runs only if the condition is True
+    statement_1
+    statement_2</code></pre>
+                        <p><strong>Example:</strong></p>
+<pre><code>num = int(input("Enter a number: "))
+if num > 0:
+    print("The number is positive.")
+print("This line will always execute.")</code></pre>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">The <code>if-else</code> Statement</h3>
+                        <p>The <code>if-else</code> statement provides an alternative path. If the condition is <code>True</code>, the <code>if</code> block runs. If it's <code>False</code>, the <code>else</code> block runs.</p>
+                        <p><strong>Syntax:</strong></p>
+<pre><code>if condition:
+    # Runs if condition is True
+    block_A
+else:
+    # Runs if condition is False
+    block_B</code></pre>
+                        <p><strong>Example:</strong></p>
+<pre><code>num = int(input("Enter an integer: "))
+if num % 2 == 0:
+    print(num, "is an even number.")
+else:
+    print(num, "is an odd number.")</code></pre>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">The <code>if-elif-else</code> Chain</h3>
+                        <p>When you have more than two possibilities, you can use the <code>if-elif-else</code> chain. <code>elif</code> is short for "else if". Python checks the conditions from top to bottom and executes the <strong>first</strong> block where the condition is <code>True</code>. If no conditions are true, the final <code>else</code> block is executed (if it exists).</p>
+                        <p><strong>Clarifying <code>elif</code> vs. multiple <code>if</code>s:</strong></p>
+                        <p>Using <code>elif</code> is crucial for checking mutually exclusive conditions. Consider assigning a grade based on marks.</p>
+                        <p><strong>Incorrect way (using multiple ifs):</strong></p>
+<pre><code>marks = 95
+if marks >= 90:
+    print("Grade A") # This will print
+if marks >= 80:
+    print("Grade B") # This will also print!
+if marks >= 70:
+    print("Grade C") # This will also print!</code></pre>
+                        <p>This is logically incorrect because a student with 95 marks gets all three grades.</p>
+                        <p><strong>Correct way (using if-elif-else):</strong></p>
+<pre><code>marks = 95
+if marks >= 90:
+    print("Grade A") # This prints, and the chain stops.
+elif marks >= 80:
+    print("Grade B")
+elif marks >= 70:
+    print("Grade C")
+else:
+    print("Grade D")</code></pre>
+                    </div>
+                </section>
+                
+                <section id="sec3" class="content-section question-block">
+                    <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-6 text-white">3. Loops (for, while)</h2>
+                    <div class="space-y-4">
+                        <p>Loops are used to execute a block of code repeatedly. This process is called <strong>iteration</strong>. Python provides two main types of loops: the for loop and the while loop.</p>
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Which Loop Should I Use?</h3>
+                        <ul class="list-disc list-inside ml-4 space-y-2">
+                            <li>Use a <strong><code>for</code> loop</strong> when you know how many times you want to iterate or when you want to iterate over every item in a sequence.</li>
+                            <li>Use a <strong><code>while</code> loop</strong> when you want to loop as long as a certain condition is true, especially when you don't know the exact number of iterations.</li>
+                        </ul>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">The <code>while</code> Loop</h3>
+                        <p>A <code>while</code> loop repeats a block of code as long as its condition remains <code>True</code>.</p>
+<pre><code>count = 1
+while count <= 5:
+    print(count)
+    count = count + 1 # Important: Update the loop variable!
+# Output (each number on a new line):
+# 1
+# 2
+# 3
+# 4
+# 5</code></pre>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">The <code>for</code> Loop and <code>range()</code></h3>
+                        <p>A <code>for</code> loop is used for iterating over a sequence. The <code>range()</code> function is often used to generate a sequence of numbers for the loop.</p>
+                        <ul class="list-disc list-inside ml-4 space-y-2">
+                            <li><code>range(stop)</code>: Generates numbers from 0 up to (but not including) stop.</li>
+                            <li><code>range(start, stop)</code>: Generates numbers from start up to (but not including) stop. <code>range(2, 6)</code> → 2, 3, 4, 5</li>
+                            <li><code>range(start, stop, step)</code>: Generates numbers from start up to (but not including) stop, changing by step each time. <code>range(1, 10, 3)</code> → 1, 4, 7</li>
+                        </ul>
+<pre><code># Iterate over a string
+for character in "Python":
+    print(character, end=' ')
+# Output: P y t h o n 
+
+# Using range()
+for i in range(1, 6): # Generates numbers 1, 2, 3, 4, 5
+    print(i)</code></pre>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Loop Control Statements</h3>
+                        <div class="overflow-x-auto">
+                        <table>
+                            <thead><tr><th>Statement</th><th>Effect</th><th>When to use</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>break</code></td><td>Immediately terminates the enclosing loop</td><td>When you've found what you were looking for</td></tr>
+                                <tr><td><code>continue</code></td><td>Skips the rest of the current iteration; moves to the next</td><td>When a particular value should be skipped</td></tr>
+                                <tr><td><code>pass</code></td><td>Does nothing — it's a no-op placeholder</td><td>When syntax requires a block but you have nothing to write yet</td></tr>
+                            </tbody>
+                        </table>
+                        </div>
+<pre><code># break — stop at first number divisible by 7
+for num in range(1, 21):
+    if num % 5 == 0:
+        continue  # Skip multiples of 5
+    if num % 7 == 0:
+        print("Found:", num)
+        break     # Exit the loop
+
+# pass — placeholder (nothing happens in else branch yet)
+x = 10
+if x > 5:
+    print("x is greater than 5")
+else:
+    pass   # TODO: handle this case later
+
+# pass in an empty loop body
+for i in range(5):
+    pass   # loop runs but does nothing (useful as a skeleton)</code></pre>
+
+                        <div class="mt-4 bg-blue-900/20 border border-blue-700/40 rounded-lg p-4">
+                            <h4 class="font-semibold text-blue-300 mb-1">The <code>else</code> Clause on Loops <span class="text-xs text-yellow-300 font-bold bg-yellow-900/30 px-2 py-0.5 rounded ml-2">CBSE Class 11</span></h4>
+                            <p class="text-sm text-gray-300">Python allows an <code>else</code> block after a <code>for</code> or <code>while</code> loop. The <code>else</code> block runs <strong>only if the loop completed normally</strong> (i.e., was NOT terminated by a <code>break</code>).</p>
+<pre><code># Example: check if a number is prime
+n = 17
+for i in range(2, n):
+    if n % i == 0:
+        print(n, "is NOT prime")
+        break
+else:
+    # Runs only if the loop did not hit break
+    print(n, "is prime")
+# Output: 17 is prime</code></pre>
+                        </div>
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Nested Loops</h3>
+                        <p>You can place one loop inside another. This is called a <strong>nested loop</strong>. It's commonly used for working with 2D data structures or for printing patterns.</p>
+<pre><code># Outer loop controls the number of rows
+for i in range(1, 6):
+    # Inner loop controls the number of stars in each row
+    for j in range(i):
+        print("*", end="")
+    print() # Move to the next line after each row</code></pre>
+                    </div>
+                </section>
+
+                <section id="sec4" class="content-section question-block">
+                    <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-6 text-white">4. Lists and Tuples</h2>
+                    <div class="space-y-4">
+                        <p>Python offers powerful data structures for grouping and organizing data. The two most fundamental sequence types are lists and tuples. Both can store an ordered collection of items, but they have one critical difference that defines their use.</p>
+                        
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Lists (<code>list</code>)</h3>
+                        <p>A <strong>list</strong> is an ordered collection of items enclosed in square brackets <code>[]</code>. Lists are <strong>mutable</strong>, which means you can change their content after they are created—you can add, remove, or change items.</p>
+                        
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Creating a List:</h4>
+<pre><code>empty_list = []
+student_marks = [88, 92, 75, 99, 85]
+mixed_list = ["Ravi", 11, "A", 95.5]</code></pre>
+
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Accessing Elements (Indexing and Slicing):</h4>
+                        <p>You access elements using their index, starting from 0. Slicing works just like with strings to get a sub-list.</p>
+<pre><code>marks = [88, 92, 75, 99, 85]
+print(marks[0])       # Output: 88 (first item)
+print(marks[-1])      # Output: 85 (last item)
+print(marks[1:4])     # Output: [92, 75, 99] (items from index 1 to 3)</code></pre>
+
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Modifying a List:</h4>
+                        <p>Because lists are mutable, you can change them directly.</p>
+<pre><code>marks = [88, 92, 75, 99, 85]
+marks[2] = 80 # Change the value at index 2
+print(marks)  # Output: [88, 92, 80, 99, 85]</code></pre>
+
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Common List Methods:</h4>
+                        <div class="overflow-x-auto">
+                           <table>
+                                <thead>
+                                    <tr><th>Function/Method</th><th>Description</th><th>Example</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>append()</code></td><td>Adds a single element to the end of the list.</td><td><code>my_list = [1, 2, 3] <br> my_list.append(4) <br> print(my_list) -> [1, 2, 3, 4]</code></td></tr>
+                                    <tr><td><code>extend()</code></td><td>Adds all elements from an iterable (like another list) to the end of the list.</td><td><code>my_list = [1, 2, 3] <br> my_list.extend([4, 5]) <br> print(my_list) -> [1, 2, 3, 4, 5]</code></td></tr>
+                                    <tr><td><code>insert()</code></td><td>Inserts an element at a specified index.</td><td><code>my_list = [1, 2, 3] <br> my_list.insert(1, 'a') <br> print(my_list) -> [1, 'a', 2, 3]</code></td></tr>
+                                    <tr><td><code>remove()</code></td><td>Removes the first item from the list that has the specified value.</td><td><code>my_list = [1, 2, 3, 2] <br> my_list.remove(2) <br> print(my_list) -> [1, 3, 2]</code></td></tr>
+                                    <tr><td><code>pop()</code></td><td>Removes and returns the element at the specified index. If no index is specified, it removes and returns the last element.</td><td><code>my_list = [1, 2, 3] <br> item = my_list.pop(1) <br> print(item) -> 2 <br> print(my_list) -> [1, 3]</code></td></tr>
+                                    <tr><td><code>clear()</code></td><td>Removes all elements from the list.</td><td><code>my_list = [1, 2, 3] <br> my_list.clear() <br> print(my_list) -> []</code></td></tr>
+                                    <tr><td><code>index()</code></td><td>Returns the index of the first element with the specified value.</td><td><code>my_list = [1, 2, 3, 2] <br> idx = my_list.index(2) <br> print(idx) -> 1</code></td></tr>
+                                    <tr><td><code>count()</code></td><td>Returns the number of elements with the specified value.</td><td><code>my_list = [1, 2, 3, 2] <br> num = my_list.count(2) <br> print(num) -> 2</code></td></tr>
+                                    <tr><td><code>sort()</code></td><td>Sorts the list in place (modifies the original list).</td><td><code>my_list = [3, 1, 2] <br> my_list.sort() <br> print(my_list) -> [1, 2, 3]</code></td></tr>
+                                    <tr><td><code>sorted()</code></td><td>Returns a new sorted list from the items in an iterable, leaving the original list unchanged.</td><td><code>my_list = [3, 1, 2] <br> new_list = sorted(my_list) <br> print(new_list) -> [1, 2, 3] <br> print(my_list) -> [3, 1, 2]</code></td></tr>
+                                    <tr><td><code>reverse()</code></td><td>Reverses the order of the elements in the list in place.</td><td><code>my_list = [1, 2, 3] <br> my_list.reverse() <br> print(my_list) -> [3, 2, 1]</code></td></tr>
+                                    <tr><td><code>copy()</code></td><td>Returns a shallow copy of the list.</td><td><code>my_list = [1, 2, 3] <br> new_list = my_list.copy() <br> print(new_list) -> [1, 2, 3]</code></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+<pre><code>scores = [90, 80, 95, 80]
+scores.append(85)      # scores is now [90, 80, 95, 80, 85]
+scores.sort()          # scores is now [80, 80, 85, 90, 95]
+scores.remove(80)      # scores is now [80, 85, 90, 95] (only the first 80 is removed)</code></pre>
+
+                        <!-- LIST COMPREHENSIONS -->
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">List Comprehensions <span class="text-xs text-yellow-300 font-bold bg-yellow-900/30 px-2 py-0.5 rounded ml-2">Beyond CBSE syllabus</span></h3>
+                        <p>A <strong>list comprehension</strong> is a concise, readable way to create a new list by applying an expression to each item in an existing iterable, optionally filtering items with a condition.</p>
+                        <p class="mt-1"><strong>Syntax:</strong> <code>[expression for item in iterable if condition]</code></p>
+                        <div class="overflow-x-auto mt-2">
+                        <table>
+                            <thead><tr><th>Regular loop approach</th><th>List comprehension (equivalent)</th><th>Result</th></tr></thead>
+                            <tbody>
+                                <tr>
+                                    <td><pre style="margin:0;padding:0.4rem;font-size:0.78rem;"><code>sq = []
+for x in range(1,6):
+    sq.append(x**2)</code></pre></td>
+                                    <td><code>[x**2 for x in range(1,6)]</code></td>
+                                    <td><code>[1, 4, 9, 16, 25]</code></td>
+                                </tr>
+                                <tr>
+                                    <td><pre style="margin:0;padding:0.4rem;font-size:0.78rem;"><code>ev = []
+for x in range(1,11):
+    if x%2==0:
+        ev.append(x)</code></pre></td>
+                                    <td><code>[x for x in range(1,11) if x%2==0]</code></td>
+                                    <td><code>[2, 4, 6, 8, 10]</code></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        </div>
+<pre><code># Examples of list comprehensions
+
+# 1. Squares of numbers 1 to 5
+squares = [x**2 for x in range(1, 6)]
+print(squares)       # [1, 4, 9, 16, 25]
+
+# 2. Even numbers from 1 to 10
+evens = [x for x in range(1, 11) if x % 2 == 0]
+print(evens)         # [2, 4, 6, 8, 10]
+
+# 3. Uppercase version of each word
+words = ["hello", "world", "python"]
+upper = [w.upper() for w in words]
+print(upper)         # ['HELLO', 'WORLD', 'PYTHON']
+
+# 4. Flatten nested list
+matrix = [[1,2],[3,4],[5,6]]
+flat = [num for row in matrix for num in row]
+print(flat)          # [1, 2, 3, 4, 5, 6]</code></pre>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Tuples (<code>tuple</code>)</h3>
+                        <p>A <strong>tuple</strong> is an ordered collection of items enclosed in parentheses <code>()</code>. Tuples are <strong>immutable</strong>, meaning once a tuple is created, you cannot change its content.</p>
+                        
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Creating a Tuple:</h4>
+<pre><code>empty_tuple = ()
+point = (10, 20) # Represents an (x, y) coordinate
+student_data = ("Ravi", 11, "A", 95.5)
+# Parentheses are optional for creation
+another_tuple = 1, 2, 3</code></pre>
+                        <p>To create a tuple with a single element, you must include a trailing comma: <code>single_item_tuple = (50,)</code>. Without the comma, Python would think <code>(50)</code> is just the number 50.</p>
+
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Accessing Elements:</h4>
+                        <p>Indexing and slicing work exactly the same for tuples as they do for lists.</p>
+<pre><code>student_data = ("Ravi", 11, "A", 95.5)
+print(student_data[0])   # Output: Ravi
+print(student_data[1:3]) # Output: (11, 'A')</code></pre>
+
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Immutability in Action:</h4>
+                        <p>If you try to change an element in a tuple, Python will raise a TypeError.</p>
+<pre><code>point = (10, 20)
+# point[0] = 15  # This will cause a TypeError!</code></pre>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">List vs. Tuple: A Detailed Comparison</h3>
+                        <p>The choice between a list and a tuple is a key design decision in Python. While they seem similar, their difference in mutability leads to different use cases, performance characteristics, and capabilities.</p>
+                        <div class="overflow-x-auto">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Feature</th>
+                                        <th>List</th>
+                                        <th>Tuple</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Mutability</td><td>Mutable: Can be changed after creation.</td><td>Immutable: Cannot be changed after creation.</td></tr>
+                                    <tr><td>Syntax</td><td><code>[1, 2, 3]</code> (Square brackets)</td><td><code>(1, 2, 3)</code> (Parentheses)</td></tr>
+                                    <tr><td>Performance</td><td>Supports resizing; do not infer a universal speed comparison.</td><td>Performance depends on the operation and Python implementation; immutability is the key distinction.</td></tr>
+                                    <tr><td>Memory Usage</td><td>Consumes more memory to allow for resizing.</td><td>More memory-efficient as it's stored in a single block of memory.</td></tr>
+                                    <tr><td>Methods</td><td>Rich set of methods for modification (append, sort, etc.).</td><td>Fewer methods; only non-modifying ones like count and index.</td></tr>
+                                    <tr><td>Primary Use Case</td><td>For collections of items that need to be modified, like a list of scores or a to-do list. Typically used for <strong>homogeneous</strong> data (items of the same type).</td><td>For fixed collections of data that should not change, like coordinates or database records. Provides <strong>data integrity</strong>. Often used for <strong>heterogeneous</strong> data (items of different types representing a single entity).</td></tr>
+                                    <tr><td>Can be a Dictionary Key?</td><td>No, because they are mutable.</td><td>Only when every element is hashable; a tuple containing a list is not hashable.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">When to Use a List vs. When to Use a Tuple:</h4>
+                        <ul class="list-disc list-inside ml-4 space-y-2">
+                            <li><strong>Use a LIST when:</strong> You have a collection of similar items (e.g., a list of student names). You expect the collection to grow, shrink, or have its items change over time.</li>
+                            <li><strong>Use a TUPLE when:</strong> You want to store a collection of items that represents a single, fixed record (e.g., <code>student = ("Aditya Sharma", 12345, "XI-B")</code>). You want to ensure that the data cannot be accidentally changed. You need a slight performance boost or need to use the collection as a key in a dictionary.</li>
+                        </ul>
+                    </div>
+                </section>
+                
+                <section id="sec5" class="content-section question-block">
+                    <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-6 text-white">5. Strings and String Methods</h2>
+                    <div class="space-y-4">
+                        <p>In Python, a string is an <strong>immutable sequence of characters</strong>. This means it behaves much like a tuple—it's ordered, you can access its characters using indexing and slicing, but you cannot change it in place.</p>
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">String Traversal and Operations</h3>
+                        <p>You can process a string character-by-character using a <code>for</code> loop (traversal). You can also use <code>+</code> for concatenation and <code>*</code> for repetition.</p>
+<pre><code>my_word = "Python"
+print(my_word[0])   # Output: P
+# my_word[0] = 'J'  # This will raise a TypeError</code></pre>
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">The Foundation: String Indexing</h3>
+                        <p>Before you can slice a string, you need to understand how each character in the string is indexed. Python supports two types of indexing for its sequences.</p>
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">1. Forward (Positive) Indexing</h4>
+                        <p>Forward indexing starts from the beginning of the string. The first character has an index of 0, the second has an index of 1, and so on.</p>
+<pre><code>s = "Python"
+# P y t h o n
+# 0 1 2 3 4 5
+print(s[0]) # Output: P
+print(s[3]) # Output: h</code></pre>
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">2. Backward (Negative) Indexing</h4>
+                        <p>Backward indexing starts from the end of the string. The last character has an index of -1, the second to last has an index of -2, and so on. This is particularly useful when you want to access characters at the end of a string without knowing its length.</p>
+<pre><code>s = "Python"
+# P  y  t  h  o  n
+# -6 -5 -4 -3 -2 -1
+print(s[-1]) # Output: n
+print(s[-6]) # Output: P</code></pre>
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">The Slicing Syntax: [start:stop:step]</h3>
+                        <p>Slicing allows you to extract a substring. The full syntax is <code>[start:stop:step]</code>.</p>
+                        <ul class="list-disc list-inside ml-4 space-y-2">
+                            <li><strong>start:</strong> The index where the slice begins (inclusive). If omitted, it defaults to the beginning of the string (0).</li>
+                            <li><strong>stop:</strong> The index where the slice ends (exclusive). The slice goes up to, but does not include, this index. If omitted, it defaults to the end of the string.</li>
+                            <li><strong>step:</strong> The amount of "step" between characters. If omitted, it defaults to 1.</li>
+                        </ul>
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Basic Slicing (start and stop)</h4>
+                        <p>This is the most common form of slicing.</p>
+<pre><code>s = "Programming"
+# P r o g r a m m i n g
+# 0 1 2 3 4 5 6 7 8 9 10
+print(s[2:7]) # Output: "ogram"
+
+# Omitting the start index (from the beginning to index 5)
+print(s[:5]) # Output: "Progr"
+
+# Omitting the stop index (from index 3 to the end)
+print(s[3:]) # Output: "gramming"
+
+# Creating a full copy of the string
+print(s[:]) # Output: "Programming"</code></pre>
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Slicing with a Step</h4>
+                        <p>The step value allows you to skip characters.</p>
+<pre><code>s = "Programming"
+# Get every second character from the beginning to the end
+print(s[::2]) # Output: "Pormig"
+
+# Get every second character from index 1 to index 8
+print(s[1:8:2]) # Output: "rgam"</code></pre>
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Advanced Slicing Techniques</h3>
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Reversing a String</h4>
+                        <p>The most elegant way to reverse a string in Python is by using a negative step.</p>
+<pre><code>s = "Python"
+# A step of -1 means start from the end and move backwards
+print(s[::-1]) # Output: "nohtyP"</code></pre>
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Combining Positive and Negative Indices</h4>
+                        <p>You can mix positive and negative indices for powerful slicing combinations.</p>
+<pre><code>s = "Programming"
+# P  r  o  g  r  a  m  m  i  n  g
+# 0  1  2  3  4  5  6  7  8  9  10
+#-11-10 -9 -8 -7 -6 -5 -4 -3 -2 -1
+
+# Get characters from the 3rd element from the end (-3) up to the end
+print(s[-3:]) # Output: "ing"
+
+# Get characters from the start up to the 3rd element from the end
+print(s[:-3]) # Output: "Programm"
+
+# Get characters from index 2 up to the 3rd from the end
+print(s[2:-3]) # Output: "ogramm"</code></pre>
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Summary</h3>
+                        <ul class="list-disc list-inside ml-4 space-y-2">
+                            <li><strong>Indexing:</strong> Access a single character with <code>string[index]</code>.</li>
+                            <li><strong>Slicing:</strong> Extract a substring with <code>string[start:stop:step]</code>.</li>
+                            <li><strong>Defaults:</strong> step defaults to 1. For a positive step, omitted bounds span beginning to end; for a negative step they span last item to before the first. Step zero raises ValueError.</li>
+                            <li><strong>Reversing:</strong> With omitted start and stop, a step of -1 reverses the string.</li>
+                        </ul>
+                        <p>Mastering string slicing will make your Python code more efficient, readable, and "Pythonic".</p>
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Essential String Methods</h3>
+                        <p>Python's <code>str</code> class has a rich set of methods for manipulating strings. String methods do not modify the original string. Depending on the method, the result may be a string, integer, Boolean, list or tuple.</p>
+                        <div class="overflow-x-auto">
+                           <table>
+                                <thead>
+                                    <tr><th>Method</th><th>What it Does</th><th>Quick Example</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>s.lower()</code></td><td>Converts the string to all lowercase.</td><td><code>"PyThOn".lower() -> "python"</code></td></tr>
+                                    <tr><td><code>s.upper()</code></td><td>Converts the string to all uppercase.</td><td><code>"PyThOn".upper() -> "PYTHON"</code></td></tr>
+                                    <tr><td><code>s.capitalize()</code></td><td>Capitalizes the first character and lowercases the remaining characters.</td><td><code>"hello world".capitalize() -> "Hello world"</code></td></tr>
+                                    <tr><td><code>s.title()</code></td><td>Capitalizes the first character of every word.</td><td><code>"hello world".title() -> "Hello World"</code></td></tr>
+                                    <tr><td><code>s.strip()</code></td><td>Removes leading and trailing whitespace.</td><td><code>"  hello  ".strip() -> "hello"</code></td></tr>
+                                    <tr><td><code>s.replace(old, new)</code></td><td>Replaces all occurrences of old with new.</td><td><code>"I like cats".replace("cats", "dogs") -> "I like dogs"</code></td></tr>
+                                    <tr><td><code>s.split(sep)</code></td><td>Splits the string into a list of substrings.</td><td><code>"Hello,World".split(",") -> ['Hello', 'World']</code></td></tr>
+                                    <tr><td><code>sep.join(list)</code></td><td>Joins list elements into a single string.</td><td><code>"-".join(['a', 'b', 'c']) -> "a-b-c"</code></td></tr>
+                                    <tr><td><code>s.find(sub)</code></td><td>Returns the index of sub, or -1 if not found.</td><td><code>"hello".find("ll") -> 2</code></td></tr>
+                                    <tr><td><code>s.index(sub)</code></td><td>Same as find(), but raises a ValueError if sub is not found.</td><td><code>"hello".index("ll") -> 2</code></td></tr>
+                                    <tr><td><code>s.count(sub)</code></td><td>Returns the number of times sub appears in the string.</td><td><code>"banana".count("na") -> 2</code></td></tr>
+                                    <tr><td><code>s.isalpha()</code></td><td>Returns True if all characters are letters.</td><td><code>"Python".isalpha() -> True</code></td></tr>
+                                    <tr><td><code>s.isdigit()</code></td><td>Returns True if all characters are digits.</td><td><code>"123".isdigit() -> True</code></td></tr>
+                                    <tr><td><code>s.isalnum()</code></td><td>Returns True if all characters are letters or digits.</td><td><code>"Python3".isalnum() -> True</code></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Understanding <code>find()</code> vs. <code>index()</code></h4>
+                        <p>Use <code>find()</code> when you are not sure if the substring exists to avoid crashing your program. Use <code>index()</code> when your logic assumes the substring must exist; an error will alert you to logical flaws.</p>
+
+                        <!-- STRING FORMATTING -->
+                        <h3 class="text-xl font-semibold text-blue-300 pt-6">String Formatting <span class="text-xs text-yellow-300 font-bold bg-yellow-900/30 px-2 py-0.5 rounded ml-2">CBSE Class 11</span></h3>
+                        <p>Python provides three ways to embed values inside strings. The <code>%</code> and <code>.format()</code> styles appear in CBSE material (especially in Class 12 Python–MySQL programs); f-strings are beyond the syllabus but are the modern standard:</p>
+                        <div class="overflow-x-auto mt-2">
+                        <table>
+                            <thead><tr><th>Method</th><th>Syntax</th><th>Notes</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>% formatting</strong><br>(old style)</td><td><code>"Hello %s, you are %d years old" % (name, age)</code></td><td>Uses <code>%s</code> (string), <code>%d</code> (int), <code>%f</code> (float). Older style.</td></tr>
+                                <tr><td><strong>.format()</strong></td><td><code>"Hello {}, you are {} years old".format(name, age)</code></td><td>Positional or keyword placeholders. Python 3+.</td></tr>
+                                <tr><td><strong>f-strings</strong><br>(recommended)</td><td><code>f"Hello {name}, you are {age} years old"</code></td><td>Python 3.6+. Most readable. Expressions allowed inside <code>{}</code>.</td></tr>
+                            </tbody>
+                        </table>
+                        </div>
+<pre><code>name = "Riya"
+marks = 92
+avg = 92.5
+
+# % formatting
+print("Name: %s, Marks: %d, Average: %.2f" % (name, marks, avg))
+# Output: Name: Riya, Marks: 92, Average: 92.50
+
+# .format()
+print("Name: {}, Marks: {}, Average: {:.2f}".format(name, marks, avg))
+# Output: Name: Riya, Marks: 92, Average: 92.50
+
+# f-strings (preferred)
+print(f"Name: {name}, Marks: {marks}, Average: {avg:.2f}")
+# Output: Name: Riya, Marks: 92, Average: 92.50
+
+# Expressions inside f-strings
+x = 5
+print(f"Square of {x} is {x**2}")   # Square of 5 is 25
+
+# Alignment and width
+print(f"{'Product':<15} {'Price':>8}")
+print(f"{'Apple':<15} {45.5:>8.2f}")
+# Product            Price
+# Apple              45.50</code></pre>
+                        <div class="mt-3 bg-yellow-900/20 border border-yellow-700/40 rounded-lg p-3 text-sm">
+                            <strong class="text-yellow-300">Board Tip:</strong> Learn <code>%</code> and <code>.format()</code> well, since they appear in CBSE-style programs (e.g., building SQL queries in Class 12). f-strings are the most modern and concise; you may use them in your own programs.
+                        </div>
+                    </div>
+                </section>
+
+                <section id="sec6" class="content-section question-block">
+                    <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-6 text-white">The Ultimate Guide to Python Dictionaries</h2>
+                    <div class="space-y-4">
+                        <p>Dictionaries are a fundamental and versatile data structure in Python. Unlike sequence types like lists or tuples, which are indexed by a range of numbers, dictionaries are indexed by unique keys. They are an implementation of a hash table and are incredibly useful for storing and retrieving data in a key-value format.</p>
+                        <p>This guide provides a comprehensive overview of Python dictionaries, from their basic properties to advanced techniques.</p>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Core Concepts of a Dictionary</h3>
+                        <p>A dictionary stores data in <strong>key-value pairs</strong>. Each item consists of a unique key that maps to a corresponding value. Think of it like a real-world dictionary where each word (the key) has a definition (the value).</p>
+                        <p>Key properties of Python dictionaries include:</p>
+                        <ul class="list-disc list-inside ml-4 space-y-2">
+                            <li><strong>Mutable:</strong> You can add, change, or remove items after the dictionary has been created.</li>
+                            <li><strong>Ordered (Python 3.7+):</strong> As of Python 3.7, dictionaries preserve the order in which items were inserted. In earlier versions, they were unordered.</li>
+                            <li><strong>Unique Keys:</strong> Keys within a dictionary must be unique. If a key is duplicated, the last assignment will overwrite the previous value.</li>
+                            <li><strong>Heterogeneous:</strong> Keys and values can be of different data types. Keys must be hashable; strings and numbers qualify, but a tuple containing a list does not.</li>
+                        </ul>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Creating a Dictionary</h3>
+                        <p>You can create a dictionary in several ways:</p>
+                        <ol class="list-decimal list-inside space-y-2 mt-2">
+                            <li><strong>Using Curly Braces {}:</strong> This is the most common method, where key-value pairs are enclosed in curly braces and separated by commas.
+                                <pre><code># A dictionary of student grades
+student_grades = {"Alice": 92, "Bob": 88, "Charlie": 95}
+print(student_grades)
+# Output: {'Alice': 92, 'Bob': 88, 'Charlie': 95}</code></pre>
+                            </li>
+                            <li><strong>Using the dict() Constructor:</strong> The dict() function can be used to create dictionaries from keyword arguments or from an iterable of key-value pairs (like a list of tuples).
+                                <pre><code># Using keyword arguments
+person = dict(name="John Doe", age=30, city="New York")
+print(person)
+# Output: {'name': 'John Doe', 'age': 30, 'city': 'New York'}
+
+# Using a list of tuples
+capitals = dict([('USA', 'Washington D.C.'), ('France', 'Paris')])
+print(capitals)
+# Output: {'USA': 'Washington D.C.', 'France': 'Paris'}</code></pre>
+                            </li>
+                        </ol>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Rules for Dictionary Keys and Values</h3>
+                        <ul class="list-disc list-inside ml-4 space-y-2">
+                            <li><strong>Keys must be hashable:</strong> Keys must be hashable. Strings and numbers are hashable; tuples qualify only if every element is hashable. Lists and dictionaries cannot be keys.</li>
+                            <li><strong>Values can be of any type:</strong> The values in a dictionary can be of any data type, including numbers, strings, lists, or even other dictionaries.</li>
+                        </ul>
+                        <pre><code># Valid keys: string, integer, tuple
+valid_dict = {
+    "name": "Alice",
+    1: [1, 2, 3],
+    (1, 2): "a tuple key"
+}
+
+# Invalid key: list (will raise a TypeError)
+# invalid_dict = {
+#   ["hobbies"]: ["reading", "coding"]
+# }</code></pre>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Common Dictionary Operations</h3>
+                        
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Accessing Items</h4>
+                        <p>You can retrieve the value associated with a key in two main ways:</p>
+                        <ul class="list-disc list-inside ml-4 space-y-2">
+                            <li><strong>Square Brackets []:</strong> Directly access the value using its key. This will raise a KeyError if the key does not exist.
+                                <pre><code>student_grades = {"Alice": 92, "Bob": 88}
+print(student_grades["Alice"]) # Output: 92</code></pre>
+                            </li>
+                            <li><strong>get() Method:</strong> Safely access a value. If the key doesn't exist, it returns None by default, or a specified default value, preventing a KeyError.
+                                <pre><code>print(student_grades.get("Bob"))      # Output: 88
+print(student_grades.get("David"))    # Output: None
+print(student_grades.get("David", "Not Found")) # Output: Not Found</code></pre>
+                            </li>
+                        </ul>
+
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Adding and Updating Items</h4>
+                        <ul class="list-disc list-inside ml-4 space-y-2">
+                            <li><strong>Assignment:</strong> Add a new key-value pair or update an existing one using the assignment operator.
+                                <pre><code>student_grades = {"Alice": 92}
+student_grades["David"] = 78 # Add a new item
+student_grades["Alice"] = 94 # Update an existing item
+print(student_grades)
+# Output: {'Alice': 94, 'David': 78}</code></pre>
+                            </li>
+                            <li><strong>update() Method:</strong> Merge another dictionary or an iterable of key-value pairs into the current dictionary.
+                                <pre><code>student_grades.update({"Eve": 89, "Frank": 91})
+print(student_grades)
+# Output: {'Alice': 94, 'David': 78, 'Eve': 89, 'Frank': 91}</code></pre>
+                            </li>
+                        </ul>
+
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Removing Items</h4>
+                        <p>There are several ways to remove items from a dictionary:</p>
+                        <ul class="list-disc list-inside ml-4 space-y-2">
+                            <li><strong>pop(key):</strong> Removes the item with the specified key and returns its value. Raises a KeyError if the key is not found.</li>
+                            <li><strong>popitem():</strong> Removes and returns the last inserted key-value pair as a tuple.</li>
+                            <li><strong>clear():</strong> Removes all items from the dictionary, making it empty.</li>
+                            <li><strong>del Keyword:</strong> Deletes the item with the specified key.</li>
+                        </ul>
+                        <pre><code>student_grades = {'Alice': 94, 'David': 78, 'Eve': 89, 'Frank': 91}
+
+# Using pop()
+eve_grade = student_grades.pop("Eve")
+print(f"Removed Eve's grade: {eve_grade}") # Output: 89
+
+# Using popitem()
+last_item = student_grades.popitem()
+print(f"Removed last item: {last_item}") # Output: ('Frank', 91)
+
+# Using del
+del student_grades['David']
+print(student_grades) # Output: {'Alice': 94}
+
+# Using clear()
+student_grades.clear()
+print(student_grades) # Output: {}</code></pre>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Iterating Through a Dictionary</h3>
+                        <p>You can loop through a dictionary's keys, values, or both.</p>
+                        <pre><code>person = {"name": "John Doe", "age": 30, "city": "New York"}
+
+# Iterate over keys (default)
+print("Keys:")
+for key in person:
+    print(key)
+
+# Iterate over values
+print("\nValues:")
+for value in person.values():
+    print(value)
+
+# Iterate over key-value pairs
+print("\nItems:")
+for key, value in person.items():
+    print(f"{key}: {value}")</code></pre>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Dictionary Methods at a Glance</h3>
+                        <p>Here is a summary of the most common dictionary methods in a table format.</p>
+                        <div class="overflow-x-auto">
+                            <table>
+                                <thead>
+                                    <tr><th>Method</th><th>Description</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>clear()</code></td><td>Removes all items from the dictionary.</td></tr>
+                                    <tr><td><code>copy()</code></td><td>Returns a shallow copy of the dictionary.</td></tr>
+                                    <tr><td><code>fromkeys(keys, value)</code></td><td>Creates a new dictionary from a sequence of keys and an optional value.</td></tr>
+                                    <tr><td><code>get(key, default)</code></td><td>Returns the value for a key, or a default value if the key is not found.</td></tr>
+                                    <tr><td><code>items()</code></td><td>Returns a view object of the dictionary's key-value pairs as tuples.</td></tr>
+                                    <tr><td><code>keys()</code></td><td>Returns a view object of all the keys in the dictionary.</td></tr>
+                                    <tr><td><code>pop(key, default)</code></td><td>Removes and returns the value for a key.</td></tr>
+                                    <tr><td><code>popitem()</code></td><td>Removes and returns the last inserted key-value pair.</td></tr>
+                                    <tr><td><code>setdefault(key, value)</code></td><td>Inserts a key with a value if the key is not present.</td></tr>
+                                    <tr><td><code>update(other)</code></td><td>Updates the dictionary with key-value pairs from another dictionary or iterable.</td></tr>
+                                    <tr><td><code>values()</code></td><td>Returns a view object of all the values in the dictionary.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Advanced Concepts</h3>
+                        
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Nested Dictionaries</h4>
+                        <p>A nested dictionary is a dictionary that contains other dictionaries as values. This is useful for storing complex, hierarchical data.</p>
+                        <pre><code># Creating a nested dictionary
+employees = {
+    'emp1': {'name': 'Alice', 'position': 'Developer'},
+    'emp2': {'name': 'Bob', 'position': 'Designer'}
+}
+
+# Accessing a nested value
+print(employees['emp1']['name']) # Output: Alice
+
+# Adding to a nested dictionary
+employees['emp1']['department'] = 'Engineering'
+print(employees['emp1'])
+# Output: {'name': 'Alice', 'position': 'Developer', 'department': 'Engineering'}</code></pre>
+
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Dictionary Comprehensions</h4>
+                        <p>Dictionary comprehensions provide a concise and readable way to create dictionaries from iterables. They can also include conditional logic to filter items.</p>
+                        <p>The basic syntax is: <code>{key_expression: value_expression for item in iterable}</code></p>
+                        <pre><code># Create a dictionary of numbers and their squares
+squares = {x: x*x for x in range(1, 6)}
+print(squares)
+# Output: {1: 1, 2: 4, 3: 9, 4: 16, 5: 25}
+
+# Create a dictionary from two lists
+keys = ['a', 'b', 'c']
+values = [1, 2, 3]
+my_dict = {k: v for (k, v) in zip(keys, values)}
+print(my_dict)
+# Output: {'a': 1, 'b': 2, 'c': 3}
+
+# With a conditional
+even_squares = {x: x*x for x in range(1, 11) if x % 2 == 0}
+print(even_squares)
+# Output: {2: 4, 4: 16, 6: 36, 8: 64, 10: 100}</code></pre>
+
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Copying Dictionaries: Shallow vs. Deep Copy</h4>
+                        <p>When you need to duplicate a dictionary, it's important to understand the difference between a shallow and a deep copy.</p>
+                        <ul class="list-disc list-inside ml-4 space-y-2">
+                            <li><strong>Shallow Copy:</strong> Creates a new dictionary object, but it does not create copies of the objects inside the original dictionary. Both dictionaries will share references to the same inner objects. You can create a shallow copy using the <code>.copy()</code> method or <code>dict()</code>.</li>
+                            <li><strong>Deep Copy:</strong> Creates a completely independent copy of the original dictionary and all the objects it contains, including nested objects. This requires the <code>copy</code> module.</li>
+                        </ul>
+                        <pre><code>import copy
+
+original = {'a': 1, 'b': [2, 3]}
+
+# Shallow copy
+shallow = original.copy()
+shallow['b'].append(4)
+print(f"Original after shallow copy modification: {original}")
+# Output: {'a': 1, 'b': [2, 3, 4]} (Original is modified)
+
+# Deep copy
+original = {'a': 1, 'b': [2, 3]} # Reset original
+deep = copy.deepcopy(original)
+deep['b'].append(4)
+print(f"Original after deep copy modification: {original}")
+# Output: {'a': 1, 'b': [2, 3]} (Original is not modified)</code></pre>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Conclusion</h3>
+                        <p>Dictionaries are an essential part of a Python programmer's toolkit. Their ability to store data as key-value pairs makes them ideal for situations where you need fast lookups and flexible data structures. While lists are perfect for ordered sequences of items, dictionaries excel when you need to associate unique keys with values.</p>
+                    </div>
+                </section>
+
+                <!-- ═══ NEW SECTION 8: SET DATA TYPE ═══ -->
+                <section id="sec8" class="content-section question-block">
+                    <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-6 text-white">7. Sets (<code>set</code>) <span class="text-sm text-yellow-300 font-semibold bg-yellow-900/30 px-2 py-1 rounded ml-2">Beyond CBSE syllabus — additional reading</span></h2>
+                    <div class="space-y-5">
+                        <p>A <strong>set</strong> is an <strong>unordered</strong>, <strong>mutable</strong> collection of <strong>unique</strong> elements. Sets use curly braces <code>{}</code> like dictionaries, but contain only values (no key-value pairs). Sets are used when you need to store distinct items and perform mathematical set operations.</p>
+
+                        <!-- Key Properties -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="bg-blue-900/20 border border-blue-700/40 rounded-lg p-3 text-center">
+                                <div class="text-2xl mb-1">🔀</div>
+                                <h4 class="font-bold text-blue-300 text-sm">Unordered</h4>
+                                <p class="text-xs text-gray-400">No guaranteed order; cannot use index to access</p>
+                            </div>
+                            <div class="bg-green-900/20 border border-green-700/40 rounded-lg p-3 text-center">
+                                <div class="text-2xl mb-1">✨</div>
+                                <h4 class="font-bold text-green-300 text-sm">Unique Elements</h4>
+                                <p class="text-xs text-gray-400">Duplicates are automatically removed</p>
+                            </div>
+                            <div class="bg-purple-900/20 border border-purple-700/40 rounded-lg p-3 text-center">
+                                <div class="text-2xl mb-1">🔧</div>
+                                <h4 class="font-bold text-purple-300 text-sm">Mutable</h4>
+                                <p class="text-xs text-gray-400">Can add/remove elements after creation</p>
+                            </div>
+                        </div>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-2">Creating a Set</h3>
+<pre><code># Using curly braces
+fruits = {"apple", "banana", "cherry"}
+print(fruits)          # Output order may vary: {'banana', 'apple', 'cherry'}
+
+# Duplicates are removed automatically
+numbers = {1, 2, 2, 3, 3, 3}
+print(numbers)         # {1, 2, 3}
+
+# Using set() constructor
+chars = set("hello")   # Creates set from iterable
+print(chars)           # {'h', 'e', 'l', 'o'} — only unique chars
+
+# Empty set — MUST use set(), NOT {} (that creates a dict)
+empty = set()
+print(type(empty))     # &lt;class 'set'&gt;</code></pre>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-2">Set Methods</h3>
+                        <div class="overflow-x-auto">
+                        <table>
+                            <thead><tr><th>Method</th><th>Description</th><th>Example</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>add(elem)</code></td><td>Adds a single element</td><td><code>s.add(4) → {1,2,3,4}</code></td></tr>
+                                <tr><td><code>remove(elem)</code></td><td>Removes elem; raises <code>KeyError</code> if absent</td><td><code>s.remove(2)</code></td></tr>
+                                <tr><td><code>discard(elem)</code></td><td>Removes elem; does NOT raise error if absent</td><td><code>s.discard(99)</code> (safe)</td></tr>
+                                <tr><td><code>pop()</code></td><td>Removes and returns an arbitrary element</td><td><code>s.pop()</code></td></tr>
+                                <tr><td><code>clear()</code></td><td>Removes all elements</td><td><code>s.clear() → set()</code></td></tr>
+                                <tr><td><code>copy()</code></td><td>Returns a shallow copy</td><td><code>s2 = s.copy()</code></td></tr>
+                                <tr><td><code>len(s)</code></td><td>Number of elements</td><td><code>len({1,2,3}) → 3</code></td></tr>
+                            </tbody>
+                        </table>
+                        </div>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-2">Set Operations (Mathematical)</h3>
+                        <p>Sets support mathematical operations that are very useful for comparing collections:</p>
+<pre><code>A = {1, 2, 3, 4, 5}
+B = {4, 5, 6, 7, 8}
+
+# Union — all elements from both sets
+print(A | B)                  # {1,2,3,4,5,6,7,8}
+print(A.union(B))             # same
+
+# Intersection — elements common to both
+print(A &amp; B)                  # {4, 5}
+print(A.intersection(B))      # same
+
+# Difference — in A but not in B
+print(A - B)                  # {1, 2, 3}
+print(A.difference(B))        # same
+
+# Symmetric Difference — in either but not both
+print(A ^ B)                  # {1,2,3,6,7,8}
+print(A.symmetric_difference(B))  # same
+
+# Subset and Superset
+print({1,2}.issubset(A))      # True ({1,2} ⊂ A)
+print(A.issuperset({1,2}))    # True (A ⊃ {1,2})</code></pre>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-2">Frozenset</h3>
+                        <p>A <code>frozenset</code> is an <strong>immutable</strong> version of a set. It cannot be modified after creation and can be used as a dictionary key.</p>
+<pre><code>fs = frozenset([1, 2, 3])
+print(fs)              # frozenset({1, 2, 3})
+# fs.add(4)           # AttributeError — cannot modify</code></pre>
+
+                        <!-- Comparison Table: All 4 Collection Types -->
+                        <h3 class="text-xl font-semibold text-blue-300 pt-2">Comparison: List vs Tuple vs Set vs Dict <span class="text-xs text-yellow-300 font-bold bg-yellow-900/30 px-2 py-0.5 rounded ml-2">1-Mark Board Question</span></h3>
+                        <div class="overflow-x-auto">
+                        <table>
+                            <thead><tr><th>Feature</th><th style="color:#86efac">List</th><th style="color:#fde68a">Tuple</th><th style="color:#c4b5fd">Set</th><th style="color:#93c5fd">Dict</th></tr></thead>
+                            <tbody>
+                                <tr><td>Syntax</td><td><code>[1,2,3]</code></td><td><code>(1,2,3)</code></td><td><code>{1,2,3}</code></td><td><code>{'k':v}</code></td></tr>
+                                <tr><td>Ordered?</td><td>✅ Yes</td><td>✅ Yes</td><td>❌ No</td><td>✅ Yes (3.7+)</td></tr>
+                                <tr><td>Mutable?</td><td>✅ Yes</td><td>❌ No</td><td>✅ Yes</td><td>✅ Yes</td></tr>
+                                <tr><td>Duplicates?</td><td>✅ Allowed</td><td>✅ Allowed</td><td>❌ Not allowed</td><td>Keys unique</td></tr>
+                                <tr><td>Indexed?</td><td>✅ By integer</td><td>✅ By integer</td><td>❌ No</td><td>✅ By key</td></tr>
+                                <tr><td>Can be dict key?</td><td>❌ (mutable)</td><td>✅ (immutable)</td><td>❌ (mutable)</td><td>—</td></tr>
+                                <tr><td>Use case</td><td>Ordered changeable collection</td><td>Fixed records</td><td>Unique items, set math</td><td>Key-value lookup</td></tr>
+                            </tbody>
+                        </table>
+                        </div>
+
+                        <!-- Practice Questions -->
+                        <h3 class="text-xl font-semibold text-blue-300 pt-2">Quick Practice</h3>
+                        <ol class="list-decimal list-inside space-y-2 text-gray-300">
+                            <li>What is the output of <code>print(set("mississippi"))</code>?</li>
+                            <li>What is the difference between <code>remove()</code> and <code>discard()</code>?</li>
+                            <li>Write one line to find common elements between lists <code>L1 = [1,2,3,4]</code> and <code>L2 = [3,4,5,6]</code> using sets.</li>
+                            <li>Why can't you create an empty set with <code>{}</code>?</li>
+                            <li>What is a frozenset and how does it differ from a regular set?</li>
+                        </ol>
+                        <div class="mt-2 bg-gray-700 rounded-lg p-3 text-sm text-gray-300">
+                            <strong class="text-green-300">Answers:</strong><br>
+                            1. <code>{'m','i','s','p'}</code> (order may vary) — duplicates removed<br>
+                            2. <code>remove()</code> raises <code>KeyError</code> if element absent; <code>discard()</code> does nothing<br>
+                            3. <code>print(set(L1) &amp; set(L2))</code> → <code>{3, 4}</code><br>
+                            4. <code>{}</code> creates an empty <strong>dict</strong>; use <code>set()</code> for empty set<br>
+                            5. Frozenset is immutable (cannot add/remove); can be used as dict key
+                        </div>
+                    </div>
+                </section>
+
+                <section id="sec7" class="content-section question-block">
+                    <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-6 text-white">8. Solved Examples &amp; Practice Questions</h2>
+                    <div class="space-y-6">
+                        <p>The final step in learning is to apply your knowledge. This section provides solved examples and a list of practice questions aligned with the CBSE practical syllabus to help you prepare for your exams and build your problem-solving skills.</p>
+                        <h3 id="q-b2-1" class="text-xl font-semibold text-blue-300">Solved Example 1: String Analysis</h3>
+<pre><code># Program to analyze a user-inputted string.
+# It counts the number of vowels, consonants, uppercase, and lowercase letters.
+line = input("Enter a string: ")
+vowel_count = consonant_count = uppercase_count = lowercase_count = 0
+digit_count = space_count = 0
+vowels = "aeiouAEIOU"
+
+for char in line:
+    if char.isalpha():
+        if char.isupper():
+            uppercase_count += 1
+        else:
+            lowercase_count += 1
+        if char in vowels:
+            vowel_count += 1
+        else:
+            consonant_count += 1
+    elif char.isdigit():
+        digit_count += 1
+    elif char.isspace():
+        space_count += 1
+
+print("\n--- String Statistics ---")
+print(f"Total Vowels: {vowel_count}")
+print(f"Total Consonants: {consonant_count}")
+print(f"Total Uppercase Characters: {uppercase_count}")
+print(f"Total Lowercase Characters: {lowercase_count}")
+print(f"Total Digits: {digit_count}")
+print(f"Total Spaces: {space_count}")
+</code></pre>
+                        <h3 id="q-b2-2" class="text-xl font-semibold text-blue-300 pt-4">Solved Example 2: Factorial of a Number</h3>
+<pre><code># Program to calculate the factorial of a non-negative integer.
+num = int(input("Enter a non-negative number: "))
+factorial = 1
+
+if num < 0:
+    print("Factorial does not exist for negative numbers.")
+elif num == 0:
+    print("The factorial of 0 is 1.")
+else:
+    for i in range(1, num + 1):
+        factorial = factorial * i
+    print("The factorial of", num, "is", factorial)
+</code></pre>
+                        
+                        <div>
+                            <h3 class="text-xl font-semibold text-blue-300 pt-4">Level 1: Basics & Operators</h3>
+                            <ol class="list-decimal list-inside space-y-2 mt-2">
+                                <li id="q-b2-3">Write a program that accepts the radius of a circle from the user and computes its area and circumference.</li>
+                                <li id="q-b2-4">Write a program to calculate the simple interest based on user-provided principal, rate, and time.</li>
+                                <li id="q-b2-5">Write a program that reads two numbers and an arithmetic operator (+, -, *, /) from the user and displays the computed result.</li>
+                                <li id="q-b2-6">Write a program to swap two numbers without using a temporary variable.</li>
+                            </ol>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-blue-300 pt-4">Level 2: Conditionals & Loops</h3>
+                            <ol class="list-decimal list-inside space-y-2 mt-2">
+                                <li id="q-b2-7">Write a program to check if a number entered by the user is prime or composite.</li>
+                                <li id="q-b2-8">Write a program to generate and display the first n terms of the Fibonacci series, where n is entered by the user.</li>
+                                <li id="q-b2-9">Write a program to check if a number is a palindrome (e.g., 121) or an Armstrong number (e.g., 153).</li>
+                                <li id="q-b2-10">Write a program to find the greatest common divisor (GCD) and least common multiple (LCM) of two integers.</li>
+                                <li id="q-b2-11">Using a nested loop, print the following pattern: <br>1 <br>2 2 <br>3 3 3 <br>4 4 4 4 <br>5 5 5 5 5</li>
+                            </ol>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-blue-300 pt-4">Level 3: Strings, Lists, and Tuples</h3>
+                            <ol class="list-decimal list-inside space-y-2 mt-2">
+                                <li id="q-b2-12">Write a program that reads a string and checks if it is a palindrome.</li>
+                                <li id="q-b2-13">Write a program that takes a string and displays a new string with all the vowels removed.</li>
+                                <li id="q-b2-14">Write a program that accepts a list of numbers from the user and finds the largest and second-largest numbers in the list.</li>
+                                <li id="q-b2-15">Write a program to input a list of numbers and swap the elements at even index locations with the elements at odd index locations.</li>
+                                <li id="q-b2-16">Write a program to search for a given element in a list and print its index if found, otherwise print "Element not found".</li>
+                                <li id="q-b2-17">Create a tuple containing the names of the months of the year. Ask the user to enter a month number and display the corresponding month name.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ═══ SEC 9: QUESTION BANK ═══ -->
+                <section id="sec9" class="content-section question-block">
+                    <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-4 text-white">9. Question Bank — Control Flow &amp; Data Structures</h2>
+                    <p class="text-sm text-gray-400 mb-6">100 questions &nbsp;·&nbsp;
+                        <span style="background:#166534;color:#86efac;padding:1px 7px;border-radius:3px;font-size:0.7rem;font-weight:700;">Type A</span> 1-mark &nbsp;
+                        <span style="background:#92400e;color:#fde68a;padding:1px 7px;border-radius:3px;font-size:0.7rem;font-weight:700;">Type B</span> 2-3 mark &nbsp;
+                        <span style="background:#5b21b6;color:#ddd6fe;padding:1px 7px;border-radius:3px;font-size:0.7rem;font-weight:700;">Type C</span> 4-5 mark
+                    </p>
+                    <div class="space-y-5">
+
+                    <!-- TYPE A: MCQs -->
+                    <div style="background:#1f2937;border-radius:0.75rem;padding:1rem 1.5rem;">
+                        <h3 class="text-xl font-semibold text-blue-300 mb-4">Type A — MCQs (25)</h3>
+                        <ol class="list-decimal list-inside space-y-4 text-gray-300">
+                            <li id="q-b2-18">What will <code>print(10 == 10.0)</code> output?
+                                <ul class="list-none ml-6 mt-1 text-gray-400"><li>(a) False  (b) True  (c) Error  (d) 10</li></ul>
+                                <p class="text-green-400 text-sm mt-1">Answer: (b) True — Python compares values across numeric types.</p></li>
+                            <li id="q-b2-19">What does <code>range(1, 10, 2)</code> produce?
+                                <ul class="list-none ml-6 mt-1 text-gray-400"><li>(a) 1,2,3,...,10  (b) 1,3,5,7,9  (c) 2,4,6,8  (d) 1,3,5,7,8,9</li></ul>
+                                <p class="text-green-400 text-sm mt-1">Answer: (b) — Start=1, stop=10 (exclusive), step=2.</p></li>
+                            <li id="q-b2-20">Which list method removes the first occurrence of a value?
+                                <ul class="list-none ml-6 mt-1 text-gray-400"><li>(a) <code>pop()</code>  (b) <code>del</code>  (c) <code>remove()</code>  (d) <code>discard()</code></li></ul>
+                                <p class="text-green-400 text-sm mt-1">Answer: (c) — <code>remove(value)</code> removes the first matching element.</p></li>
+                            <li id="q-b2-21">What is the result of <code>len("Hello World")</code>?
+                                <ul class="list-none ml-6 mt-1 text-gray-400"><li>(a) 10  (b) 11  (c) 5  (d) 12</li></ul>
+                                <p class="text-green-400 text-sm mt-1">Answer: (b) — Counts all characters including the space: H-e-l-l-o-space-W-o-r-l-d = 11.</p></li>
+                            <li id="q-b2-22">What is the output of <code>"Python"[2:5]</code>?
+                                <ul class="list-none ml-6 mt-1 text-gray-400"><li>(a) "Pyt"  (b) "yth"  (c) "tho"  (d) "thn"</li></ul>
+                                <p class="text-green-400 text-sm mt-1">Answer: (c) — Index 2='t', 3='h', 4='o'; stop=5 is exclusive.</p></li>
+                            <li id="q-b2-23">Which statement is used to skip the current iteration in a loop?
+                                <ul class="list-none ml-6 mt-1 text-gray-400"><li>(a) <code>break</code>  (b) <code>stop</code>  (c) <code>pass</code>  (d) <code>continue</code></li></ul>
+                                <p class="text-green-400 text-sm mt-1">Answer: (d) — <code>continue</code> skips the rest of the current iteration; <code>break</code> exits the loop.</p></li>
+                            <li id="q-b2-24">What is the output of <code>print([1,2,3] + [4,5])</code>?
+                                <ul class="list-none ml-6 mt-1 text-gray-400"><li>(a) [5,7]  (b) [1,2,3,4,5]  (c) [[1,2,3],[4,5]]  (d) Error</li></ul>
+                                <p class="text-green-400 text-sm mt-1">Answer: (b) — The <code>+</code> operator concatenates lists.</p></li>
+                            <li id="q-b2-25">Which of the following creates an empty set?
+                                <ul class="list-none ml-6 mt-1 text-gray-400"><li>(a) <code>{}</code>  (b) <code>set()</code>  (c) <code>[]</code>  (d) <code>()</code></li></ul>
+                                <p class="text-green-400 text-sm mt-1">Answer: (b) — <code>{}</code> creates an empty dict; use <code>set()</code> for an empty set.</p></li>
+                            <li id="q-b2-26">What is the output of <code>[x**2 for x in range(4)]</code>?
+                                <ul class="list-none ml-6 mt-1 text-gray-400"><li>(a) [0,1,4,9]  (b) [1,4,9,16]  (c) [0,1,2,3]  (d) [4,9,16,25]</li></ul>
+                                <p class="text-green-400 text-sm mt-1">Answer: (a) — range(4) = 0,1,2,3; squares = 0,1,4,9.</p></li>
+                            <li id="q-b2-27">Which of the following can be used as a dictionary key?
+                                <ul class="list-none ml-6 mt-1 text-gray-400"><li>(a) list  (b) dict  (c) set  (d) tuple of integers</li></ul>
+                                <p class="text-green-400 text-sm mt-1">Answer: (d) — Keys must be hashable. A tuple is hashable only when all its elements are hashable; a tuple containing a list cannot be a key.</p></li>
+                            <li id="q-b2-28">What does <code>"hello".upper()</code> return?
+                                <ul class="list-none ml-6 mt-1 text-gray-400"><li>(a) "Hello"  (b) "HELLO"  (c) "hello"  (d) "hELLO"</li></ul>
+                                <p class="text-green-400 text-sm mt-1">Answer: (b) — <code>upper()</code> converts all characters to uppercase.</p></li>
+                            <li id="q-b2-29">What is the output of <code>print({1,2,3} &amp; {2,3,4})</code>?
+                                <ul class="list-none ml-6 mt-1 text-gray-400"><li>(a) {1,2,3,4}  (b) {2,3}  (c) {1,4}  (d) {1,2,3}</li></ul>
+                                <p class="text-green-400 text-sm mt-1">Answer: (b) — <code>&amp;</code> is intersection; common elements = {2,3}.</p></li>
+                            <li id="q-b2-30">What is the result of <code>len({"a":1,"b":2,"c":3})</code>?
+                                <ul class="list-none ml-6 mt-1 text-gray-400"><li>(a) 6  (b) 1  (c) 3  (d) Error</li></ul>
+                                <p class="text-green-400 text-sm mt-1">Answer: (c) — <code>len()</code> on a dict returns the number of key-value pairs.</p></li>
+                            <li id="q-b2-31">Which string method splits a string into a list of words?
+                                <ul class="list-none ml-6 mt-1 text-gray-400"><li>(a) <code>break()</code>  (b) <code>split()</code>  (c) <code>divide()</code>  (d) <code>slice()</code></li></ul>
+                                <p class="text-green-400 text-sm mt-1">Answer: (b) — <code>str.split()</code> splits on whitespace by default.</p></li>
+                            <li id="q-b2-32">What does <code>"abc"[-1]</code> return?
+                                <ul class="list-none ml-6 mt-1 text-gray-400"><li>(a) 'a'  (b) 'b'  (c) 'c'  (d) Error</li></ul>
+                                <p class="text-green-400 text-sm mt-1">Answer: (c) — Negative index -1 accesses the last character.</p></li>
+                            <li id="q-b2-33">What is the output of <code>print(list(range(0,10,3)))</code>?
+                                <ul class="list-none ml-6 mt-1 text-gray-400"><li>(a) [0,3,6,9]  (b) [0,3,6]  (c) [3,6,9]  (d) [0,3,6,9,12]</li></ul>
+                                <p class="text-green-400 text-sm mt-1">Answer: (a) — 0,3,6,9 (10 is excluded).</p></li>
+                            <li id="q-b2-34">What does <code>dict.get("key", "default")</code> return when "key" is absent?
+                                <ul class="list-none ml-6 mt-1 text-gray-400"><li>(a) None  (b) Error  (c) "default"  (d) 0</li></ul>
+                                <p class="text-green-400 text-sm mt-1">Answer: (c) — <code>get(key, default)</code> returns default if key not found.</p></li>
+                            <li id="q-b2-35">How many times does the body of the following loop execute? <code>for i in range(2, 10, 3):</code>
+                                <ul class="list-none ml-6 mt-1 text-gray-400"><li>(a) 8  (b) 3  (c) 4  (d) 2</li></ul>
+                                <p class="text-green-400 text-sm mt-1">Answer: (b) — i takes values 2, 5, 8 (3 iterations; next would be 11 which exceeds 10).</p></li>
+                            <li id="q-b2-36">What is the output of <code>print("ha" * 3)</code>?
+                                <ul class="list-none ml-6 mt-1 text-gray-400"><li>(a) "ha ha ha"  (b) "hahaha"  (c) 3  (d) Error</li></ul>
+                                <p class="text-green-400 text-sm mt-1">Answer: (b) — String repetition with <code>*</code>.</p></li>
+                            <li id="q-b2-37">Which statement does NOTHING but is syntactically valid as a placeholder?
+                                <ul class="list-none ml-6 mt-1 text-gray-400"><li>(a) <code>break</code>  (b) <code>continue</code>  (c) <code>pass</code>  (d) <code>return</code></li></ul>
+                                <p class="text-green-400 text-sm mt-1">Answer: (c) — <code>pass</code> is a no-op placeholder.</p></li>
+                            <li id="q-b2-38">What is the output of <code>print("Python".find("th"))</code>?
+                                <ul class="list-none ml-6 mt-1 text-gray-400"><li>(a) True  (b) 2  (c) 3  (d) -1</li></ul>
+                                <p class="text-green-400 text-sm mt-1">Answer: (b) — 'th' starts at index 2 (P=0,y=1,t=2).</p></li>
+                            <li id="q-b2-39">A <code>for</code> loop's <code>else</code> block runs when:
+                                <ul class="list-none ml-6 mt-1 text-gray-400"><li>(a) The loop body raises an error  (b) The loop is terminated by <code>break</code>  (c) The loop completes normally without <code>break</code>  (d) The loop exits by return</li></ul>
+                                <p class="text-green-400 text-sm mt-1">Answer: (c) — The else runs only if the loop was NOT exited by break.</p></li>
+                            <li id="q-b2-40">What is the output of <code>print([1,2,3].pop())</code>?
+                                <ul class="list-none ml-6 mt-1 text-gray-400"><li>(a) 1  (b) 2  (c) 3  (d) [1,2]</li></ul>
+                                <p class="text-green-400 text-sm mt-1">Answer: (c) — <code>pop()</code> without argument removes and returns the last element.</p></li>
+                            <li id="q-b2-41">What does <code>set("banana")</code> produce?
+                                <ul class="list-none ml-6 mt-1 text-gray-400"><li>(a) {'b','a','n','a','n','a'}  (b) {'b','a','n'}  (c) {'banana'}  (d) Error</li></ul>
+                                <p class="text-green-400 text-sm mt-1">Answer: (b) — Sets contain unique elements only.</p></li>
+                            <li id="q-b2-42">What is the output of <code>print(f"{3.14159:.2f}")</code>?
+                                <ul class="list-none ml-6 mt-1 text-gray-400"><li>(a) 3.14  (b) 3.1  (c) 3.15  (d) 3</li></ul>
+                                <p class="text-green-400 text-sm mt-1">Answer: (a) — <code>:.2f</code> formats to 2 decimal places.</p></li>
+                        </ol>
+                    </div>
+
+                    <!-- TYPE A: Fill in the Blanks -->
+                    <div style="background:#1f2937;border-radius:0.75rem;padding:1rem 1.5rem;">
+                        <h3 class="text-xl font-semibold text-blue-300 mb-4">Type A — Fill in the Blanks (15)</h3>
+                        <ol class="list-decimal list-inside space-y-3 text-gray-300">
+                            <li id="q-b2-43">The function that reads user input and always returns a <span class="text-yellow-300">___</span> is <span class="text-yellow-300">___</span>. <span class="text-green-400 text-sm">[string; input()]</span></li>
+                            <li id="q-b2-44">The <span class="text-yellow-300">___</span> loop is used when the number of iterations is known in advance. <span class="text-green-400 text-sm">[for]</span></li>
+                            <li id="q-b2-45"><code>range(5)</code> generates numbers from <span class="text-yellow-300">___</span> to <span class="text-yellow-300">___</span>. <span class="text-green-400 text-sm">[0 to 4]</span></li>
+                            <li id="q-b2-46">Lists are <span class="text-yellow-300">___</span> (can be changed), while tuples are <span class="text-yellow-300">___</span> (cannot be changed). <span class="text-green-400 text-sm">[mutable; immutable]</span></li>
+                            <li id="q-b2-47">The <span class="text-yellow-300">___</span> method adds an element at the end of a list. <span class="text-green-400 text-sm">[append()]</span></li>
+                            <li id="q-b2-48">To create an empty set, you must use <span class="text-yellow-300">___</span> not <code>{}</code>. <span class="text-green-400 text-sm">[set()]</span></li>
+                            <li id="q-b2-49">Dictionary keys must be <span class="text-yellow-300">___</span> (cannot be lists or sets). <span class="text-green-400 text-sm">[hashable]</span></li>
+                            <li id="q-b2-50">The string method that removes leading and trailing whitespace is <span class="text-yellow-300">___</span>. <span class="text-green-400 text-sm">[strip()]</span></li>
+                            <li id="q-b2-51">In a list comprehension, <code>[x for x in range(10) if x%2==0]</code> creates a list of all <span class="text-yellow-300">___</span> numbers from 0 to 9. <span class="text-green-400 text-sm">[even]</span></li>
+                            <li id="q-b2-52">The set operation <code>A | B</code> computes the <span class="text-yellow-300">___</span> of sets A and B. <span class="text-green-400 text-sm">[union]</span></li>
+                            <li id="q-b2-53"><code>print("Hello", end="")</code> uses the <span class="text-yellow-300">___</span> parameter to suppress the default newline. <span class="text-green-400 text-sm">[end]</span></li>
+                            <li id="q-b2-54">The output of <code>"abc"[::-1]</code> is <span class="text-yellow-300">___</span>. <span class="text-green-400 text-sm">["cba" — reversal using step -1]</span></li>
+                            <li id="q-b2-55">To get all keys from a dictionary <code>d</code>, use <span class="text-yellow-300">___</span>. <span class="text-green-400 text-sm">[d.keys()]</span></li>
+                            <li id="q-b2-56">The <span class="text-yellow-300">___</span> statement breaks out of a loop immediately. <span class="text-green-400 text-sm">[break]</span></li>
+                            <li id="q-b2-57">A string formatted as <code>f"Name: {name}"</code> is called an <span class="text-yellow-300">___</span>. <span class="text-green-400 text-sm">[f-string / formatted string literal]</span></li>
+                        </ol>
+                    </div>
+
+                    <!-- TYPE A: True / False -->
+                    <div style="background:#1f2937;border-radius:0.75rem;padding:1rem 1.5rem;">
+                        <h3 class="text-xl font-semibold text-blue-300 mb-4">Type A — True / False (15)</h3>
+                        <ol class="list-decimal list-inside space-y-3 text-gray-300">
+                            <li id="q-b2-58"><code>input()</code> always returns the user's input as a string. <span class="text-green-400 text-sm">[True]</span></li>
+                            <li id="q-b2-59">Lists and tuples support negative indexing. <span class="text-green-400 text-sm">[True]</span></li>
+                            <li id="q-b2-60">Tuples can be modified after creation using index assignment. <span class="text-green-400 text-sm">[False — tuples are immutable]</span></li>
+                            <li id="q-b2-61">Sets can contain duplicate elements. <span class="text-green-400 text-sm">[False — sets store only unique elements]</span></li>
+                            <li id="q-b2-62">The <code>pass</code> statement terminates the current loop. <span class="text-green-400 text-sm">[False — <code>pass</code> does nothing; <code>break</code> terminates the loop]</span></li>
+                            <li id="q-b2-63">A dictionary can have two different keys mapping to the same value. <span class="text-green-400 text-sm">[True — values can be duplicated, only keys must be unique]</span></li>
+                            <li id="q-b2-64"><code>"hello".upper()</code> modifies the original string. <span class="text-green-400 text-sm">[False — strings are immutable; <code>upper()</code> returns a new string]</span></li>
+                            <li id="q-b2-65"><code>for i in range(5): pass</code> executes the loop 5 times. <span class="text-green-400 text-sm">[True — loop still runs, pass just does nothing inside]</span></li>
+                            <li id="q-b2-66">List comprehensions always produce a list. <span class="text-green-400 text-sm">[True — <code>[...]</code> comprehensions always create list objects]</span></li>
+                            <li id="q-b2-67"><code>{} &amp; {1,2,3}</code> is a valid set intersection. <span class="text-green-400 text-sm">[False — <code>{}</code> creates a dict; use <code>set() &amp; {1,2,3}</code>]</span></li>
+                            <li id="q-b2-68"><code>print(sep=",", "a", "b")</code> is valid Python syntax. <span class="text-green-400 text-sm">[False — keyword arguments must come after positional arguments: <code>print("a","b",sep=",")</code>]</span></li>
+                            <li id="q-b2-69">A <code>while</code> loop always executes at least once. <span class="text-green-400 text-sm">[False — if the condition is False initially, the body never executes]</span></li>
+                            <li id="q-b2-70"><code>sorted()</code> modifies the original list, but <code>list.sort()</code> does not. <span class="text-green-400 text-sm">[False — it's the opposite: <code>sorted()</code> returns a new list; <code>.sort()</code> modifies in-place]</span></li>
+                            <li id="q-b2-71">An empty list, empty dict, and empty set are all falsy in Python. <span class="text-green-400 text-sm">[True — all empty containers are falsy]</span></li>
+                            <li id="q-b2-72"><code>str.split()</code> without arguments splits on all whitespace and removes empty strings. <span class="text-green-400 text-sm">[True]</span></li>
+                        </ol>
+                    </div>
+
+                    <!-- TYPE B: Assertion & Reason -->
+                    <div style="background:#1f2937;border-radius:0.75rem;padding:1rem 1.5rem;">
+                        <h3 class="text-xl font-semibold text-blue-300 mb-3">Type B — Assertion &amp; Reason (10)</h3>
+                        <p class="text-xs text-gray-400 mb-4 italic">Options: (a) Both true; R explains A &nbsp;|&nbsp; (b) Both true; R doesn't explain A &nbsp;|&nbsp; (c) A true, R false &nbsp;|&nbsp; (d) A false, R true</p>
+                        <ol class="list-decimal list-inside space-y-5 text-gray-300">
+                            <li id="q-b2-73"><strong>A:</strong> <code>append()</code> and <code>extend()</code> can both add multiple elements to a list at once.<br>
+                                <strong>R:</strong> <code>extend()</code> unpacks an iterable and adds each element individually; <code>append()</code> adds a single object (even a list).<br>
+                                <span class="text-green-400 text-sm">Answer: (d) — A is false; <code>append()</code> adds only one object. R is true.</span></li>
+
+                            <li id="q-b2-74"><strong>A:</strong> The output of <code>print("Python"[::-1])</code> is <code>nohtyP</code>.<br>
+                                <strong>R:</strong> A slice with step <code>-1</code> reverses the sequence.<br>
+                                <span class="text-green-400 text-sm">Answer: (a) — Both true; R correctly explains A.</span></li>
+
+                            <li id="q-b2-75"><strong>A:</strong> Sets are unordered, so <code>set1 == set2</code> compares only elements, not their insertion order.<br>
+                                <strong>R:</strong> Sets have no concept of element ordering, unlike lists or tuples.<br>
+                                <span class="text-green-400 text-sm">Answer: (a) — Both true; R correctly explains A.</span></li>
+
+                            <li id="q-b2-76"><strong>A:</strong> A <code>for</code> loop's <code>else</code> block always executes after the loop finishes.<br>
+                                <strong>R:</strong> The <code>else</code> block only executes when the loop completes normally (without a <code>break</code>).<br>
+                                <span class="text-green-400 text-sm">Answer: (d) — A is false (else doesn't run after a break). R is true.</span></li>
+
+                            <li id="q-b2-77"><strong>A:</strong> <code>d.get("key")</code> and <code>d["key"]</code> behave identically when "key" is not in the dictionary <code>d</code>.<br>
+                                <strong>R:</strong> For a missing key, <code>get()</code> returns <code>None</code> (or the default value given), whereas direct access <code>[]</code> raises <code>KeyError</code>.<br>
+                                <span class="text-green-400 text-sm">Answer: (d) — A is false: the two do not behave identically. R is true: <code>d.get("key")</code> returns <code>None</code>, while <code>d["key"]</code> raises <code>KeyError</code>.</span></li>
+
+                            <li id="q-b2-78"><strong>A:</strong> <code>list.sort()</code> and <code>sorted(list)</code> both sort a list in place.<br>
+                                <strong>R:</strong> <code>sorted()</code> creates a new sorted list; <code>.sort()</code> sorts in-place and returns <code>None</code>.<br>
+                                <span class="text-green-400 text-sm">Answer: (d) — A is false (<code>sorted()</code> doesn't sort in-place). R is true.</span></li>
+
+                            <li id="q-b2-79"><strong>A:</strong> In Python, an <code>if</code> block must always be followed by an <code>else</code> block.<br>
+                                <strong>R:</strong> The <code>else</code> block is optional in an <code>if</code> statement.<br>
+                                <span class="text-green-400 text-sm">Answer: (d) — A is false; else is optional. R is true.</span></li>
+
+                            <li id="q-b2-80"><strong>A:</strong> List comprehension <code>[x for x in range(5) if x%2==0]</code> produces the same result as the equivalent <code>for</code> loop with an <code>if</code> filter.<br>
+                                <strong>R:</strong> List comprehensions are syntactic shorthand for filter-and-transform loops.<br>
+                                <span class="text-green-400 text-sm">Answer: (a) — Both true; R correctly explains A.</span></li>
+
+                            <li id="q-b2-81"><strong>A:</strong> <code>print("a", "b", sep="-")</code> outputs <code>a-b</code>.<br>
+                                <strong>R:</strong> The <code>sep</code> parameter specifies the separator placed between multiple arguments to <code>print()</code>.<br>
+                                <span class="text-green-400 text-sm">Answer: (a) — Both true; R correctly explains A.</span></li>
+
+                            <li id="q-b2-82"><strong>A:</strong> <code>continue</code> and <code>break</code> both advance execution to the next iteration of a loop.<br>
+                                <strong>R:</strong> <code>continue</code> only skips to the next iteration; <code>break</code> exits the loop entirely.<br>
+                                <span class="text-green-400 text-sm">Answer: (d) — A is false (break doesn't continue the loop). R is true.</span></li>
+                        </ol>
+                    </div>
+
+                    <!-- TYPE B: Output-Based -->
+                    <div style="background:#1f2937;border-radius:0.75rem;padding:1rem 1.5rem;">
+                        <h3 class="text-xl font-semibold text-blue-300 mb-4">Type B — Output-Based Questions (10)</h3>
+                        <ol class="list-decimal list-inside space-y-5 text-gray-300">
+                            <li id="q-b2-83">What is the output?
+                                <pre><code>for i in range(1, 6):
+    if i == 3:
+        continue
+    print(i, end=' ')</code></pre>
+                                <p class="text-green-400 text-sm mt-1">Output: <code>1 2 4 5 </code> — 3 is skipped by continue.</p></li>
+
+                            <li id="q-b2-84">What is the output?
+                                <pre><code>lst = [10, 20, 30, 40]
+lst.append(50)
+lst.remove(20)
+print(lst)</code></pre>
+                                <p class="text-green-400 text-sm mt-1">Output: <code>[10, 30, 40, 50]</code></p></li>
+
+                            <li id="q-b2-85">What is the output?
+                                <pre><code>d = {"a": 1, "b": 2}
+d["c"] = 3
+d["a"] = 10
+print(len(d), d["a"])</code></pre>
+                                <p class="text-green-400 text-sm mt-1">Output: <code>3 10</code> — 3 keys; "a" updated to 10.</p></li>
+
+                            <li id="q-b2-86">What is the output?
+                                <pre><code>s = "Hello, World!"
+print(s.count("l"))
+print(s.replace("World", "Python"))</code></pre>
+                                <p class="text-green-400 text-sm mt-1">Output:<br><code>3</code> (l appears at positions 2,3,10)<br><code>Hello, Python!</code></p></li>
+
+                            <li id="q-b2-87">What is the output?
+                                <pre><code>for i in range(5):
+    if i == 3:
+        break
+else:
+    print("Loop completed")
+print("Done")</code></pre>
+                                <p class="text-green-400 text-sm mt-1">Output: <code>Done</code> — break exits loop so else does NOT run; only "Done" prints.</p></li>
+
+                            <li id="q-b2-88">What is the output?
+                                <pre><code>t = (1, 2, 3)
+print(t[1], t[-1], t[0:2])</code></pre>
+                                <p class="text-green-400 text-sm mt-1">Output: <code>2 3 (1, 2)</code></p></li>
+
+                            <li id="q-b2-89">What is the output?
+                                <pre><code>A = {1, 2, 3, 4}
+B = {3, 4, 5, 6}
+print(A - B)
+print(A ^ B)</code></pre>
+                                <p class="text-green-400 text-sm mt-1">Output:<br><code>{1, 2}</code> (A minus B: elements in A not in B)<br><code>{1, 2, 5, 6}</code> (symmetric difference: in either but not both)</p></li>
+
+                            <li id="q-b2-90">What is the output?
+                                <pre><code>squares = {x: x*x for x in range(1, 5)}
+print(squares)</code></pre>
+                                <p class="text-green-400 text-sm mt-1">Output: <code>{1: 1, 2: 4, 3: 9, 4: 16}</code></p></li>
+
+                            <li id="q-b2-91">What is the output?
+                                <pre><code>name = "Alice"
+age = 25
+print(f"Name: {name}, Age in 5 years: {age + 5}")</code></pre>
+                                <p class="text-green-400 text-sm mt-1">Output: <code>Name: Alice, Age in 5 years: 30</code></p></li>
+
+                            <li id="q-b2-92">Find the error and fix it:
+                                <pre><code>t = (1, 2, 3)
+t[0] = 10
+print(t)</code></pre>
+                                <p class="text-green-400 text-sm mt-1">Error: <code>TypeError: 'tuple' object does not support item assignment</code><br>Fix: Use a list instead: <code>t = [1, 2, 3]; t[0] = 10</code></p></li>
+                        </ol>
+                    </div>
+
+                    <!-- TYPE C: Programming -->
+                    <div style="background:#1f2937;border-radius:0.75rem;padding:1rem 1.5rem;">
+                        <h3 class="text-xl font-semibold text-blue-300 mb-4">Type C — Programming Questions (5)</h3>
+                        <ol class="list-decimal list-inside space-y-6 text-gray-300">
+                            <li id="q-b2-93"><strong>Write a program</strong> to accept 10 numbers from the user, store them in a list, and display the sum, average, maximum, and minimum.
+                                <pre class="mt-2"><code>nums = []
+for i in range(10):
+    nums.append(int(input("Enter a number: ")))
+print(f"Sum: {sum(nums)}, Average: {sum(nums)/len(nums):.2f}")
+print(f"Max: {max(nums)}, Min: {min(nums)}")</code></pre></li>
+
+                            <li id="q-b2-94"><strong>Write a program</strong> to count the frequency of each word in a sentence entered by the user (use a dictionary).
+                                <pre class="mt-2"><code>sentence = input("Enter a sentence: ").lower()
+words = sentence.split()
+freq = {}
+for word in words:
+    freq[word] = freq.get(word, 0) + 1
+for word, count in sorted(freq.items()):
+    print(f"'{word}': {count}")</code></pre></li>
+
+                            <li id="q-b2-95"><strong>Write a program</strong> using a <code>while</code> loop and <code>break</code> to implement a simple guessing game: the program picks a number 1–10 and the user guesses until correct.
+                                <pre class="mt-2"><code>import random
+secret = random.randint(1, 10)
+while True:
+    guess = int(input("Guess (1-10): "))
+    if guess < secret:
+        print("Too low!")
+    elif guess > secret:
+        print("Too high!")
+    else:
+        print("Correct!"); break</code></pre></li>
+
+                            <li id="q-b2-96"><strong>Write a program</strong> to remove duplicates from a list while preserving the original order (do NOT simply convert to a set).
+                                <pre class="mt-2"><code>lst = [3, 1, 4, 1, 5, 9, 2, 6, 5, 3]
+unique = []
+for x in lst:
+    if x not in unique:
+        unique.append(x)
+print(unique)  # [3, 1, 4, 5, 9, 2, 6]</code></pre></li>
+
+                            <li id="q-b2-97"><strong>Write a program</strong> that reads a string and displays: (a) the string reversed, (b) the count of vowels, (c) whether it is a palindrome.
+                                <pre class="mt-2"><code>s = input("Enter string: ").lower()
+rev = s[::-1]
+vowels = 0
+for c in s:
+    if c in "aeiou":
+        vowels += 1
+print(f"Reversed: {rev}")
+print(f"Vowels: {vowels}")
+print(f"Palindrome: {s == rev}")</code></pre></li>
+                        </ol>
+                    </div>
+
+
+                    <!-- TUPLES: focus practice -->
+                    <div style="background:#1f2937;border-radius:0.75rem;padding:1rem 1.5rem;">
+                        <h3 class="text-xl font-semibold text-blue-300 mb-4">Tuples — Focus Practice (20)</h3>
+                        <h4 class="text-lg font-semibold text-blue-300 mb-3">Type A — MCQs (5)</h4>
+                        <ol class="list-decimal list-inside space-y-4 text-gray-300">
+                            <li id="q-b2-98">Which statement creates a tuple containing the single element 5?
+                                <ul class="list-none ml-6 mt-1 text-gray-400"><li>(a) <code>t = (5)</code></li><li>(b) <code>t = (5,)</code></li><li>(c) <code>t = [5]</code></li><li>(d) <code>t = tuple(5)</code></li></ul>
+                                <p class="text-green-400 text-sm mt-1">Answer: (b) — <code>(5)</code> is just the integer 5; the trailing comma makes it a tuple. <code>tuple(5)</code> gives a TypeError because an integer is not iterable.</p></li>
+                            <li id="q-b2-99">If <code>t = (1, 2, 3, 4, 5)</code>, what is <code>t[1:4]</code>?
+                                <ul class="list-none ml-6 mt-1 text-gray-400"><li>(a) (1, 2, 3)</li><li>(b) (2, 3, 4)</li><li>(c) (2, 3, 4, 5)</li><li>(d) [2, 3, 4]</li></ul>
+                                <p class="text-green-400 text-sm mt-1">Answer: (b) — slicing a tuple gives a tuple of indexes 1, 2 and 3 (stop index 4 is excluded).</p></li>
+                            <li id="q-b2-100">For <code>t = (10, 20, 30)</code>, which of these is valid?
+                                <ul class="list-none ml-6 mt-1 text-gray-400"><li>(a) <code>t[0] = 5</code></li><li>(b) <code>t.append(40)</code></li><li>(c) <code>t + (40,)</code></li><li>(d) <code>del t[1]</code></li></ul>
+                                <p class="text-green-400 text-sm mt-1">Answer: (c) — concatenation creates a <em>new</em> tuple <code>(10, 20, 30, 40)</code>. The others try to change the tuple, which is immutable.</p></li>
+                            <li id="q-b2-101">What is the output of <code>t = (1, 2, 2, 3, 2); print(t.count(2), t.index(2))</code>?
+                                <ul class="list-none ml-6 mt-1 text-gray-400"><li>(a) 3 1</li><li>(b) 3 2</li><li>(c) 2 1</li><li>(d) 1 3</li></ul>
+                                <p class="text-green-400 text-sm mt-1">Answer: (a) — 2 occurs 3 times; its first occurrence is at index 1.</p></li>
+                            <li id="q-b2-102">What is the output of <code>print(tuple("abc"))</code>?
+                                <ul class="list-none ml-6 mt-1 text-gray-400"><li>(a) ('abc',)</li><li>(b) ('a', 'b', 'c')</li><li>(c) ['a', 'b', 'c']</li><li>(d) Error</li></ul>
+                                <p class="text-green-400 text-sm mt-1">Answer: (b) — <code>tuple()</code> takes each item of the string as a separate element.</p></li>
+                        </ol>
+                        <h4 class="text-lg font-semibold text-blue-300 mt-6 mb-3">Type A — Fill in the Blanks (3)</h4>
+                        <ol class="list-decimal list-inside space-y-3 text-gray-300">
+                            <li id="q-b2-103">The built-in function <span class="text-yellow-300">___</span> converts a list into a tuple. <span class="text-green-400 text-sm">[tuple()]</span></li>
+                            <li id="q-b2-104"><code>a, b, c = (10, 20, 30)</code> is an example of tuple <span class="text-yellow-300">___</span>. <span class="text-green-400 text-sm">[unpacking]</span></li>
+                            <li id="q-b2-105"><code>t = 1, 2, 3</code> — combining several values into one tuple is called tuple <span class="text-yellow-300">___</span>. <span class="text-green-400 text-sm">[packing]</span></li>
+                        </ol>
+                        <h4 class="text-lg font-semibold text-blue-300 mt-6 mb-3">Type A — True / False (4)</h4>
+                        <ol class="list-decimal list-inside space-y-3 text-gray-300">
+                            <li id="q-b2-106"><code>t = 1, 2, 3</code> creates a tuple even without parentheses. <span class="text-green-400 text-sm">[True — the commas make the tuple]</span></li>
+                            <li id="q-b2-107">A tuple can contain a list, and the list inside the tuple can be changed. <span class="text-green-400 text-sm">[True — the tuple holds a reference to the list; the list itself is mutable]</span></li>
+                            <li id="q-b2-108"><code>sorted()</code> applied to a tuple returns a tuple. <span class="text-green-400 text-sm">[False — sorted() always returns a list]</span></li>
+                            <li id="q-b2-109">Comparing tuples: <code>(1, 2) &lt; (1, 3)</code> evaluates to <code>True</code>. <span class="text-green-400 text-sm">[True — tuples are compared element by element; 2 &lt; 3]</span></li>
+                        </ol>
+                        <h4 class="text-lg font-semibold text-blue-300 mt-6 mb-3">Type B — Output &amp; Error Finding (5)</h4>
+                        <ol class="list-decimal list-inside space-y-5 text-gray-300">
+                            <li id="q-b2-110">What is the output?
+                                <pre><code>t = (4, 8, 12)
+print(t * 2)</code></pre>
+                                <p class="text-green-400 text-sm mt-1">Output: <code>(4, 8, 12, 4, 8, 12)</code> — <code>*</code> repeats the tuple.</p></li>
+                            <li id="q-b2-111">What is the output?
+                                <pre><code>t = (5, 1, 9, 3)
+print(max(t), min(t), sum(t), sorted(t))</code></pre>
+                                <p class="text-green-400 text-sm mt-1">Output: <code>9 1 18 [1, 3, 5, 9]</code> — note that <code>sorted()</code> returns a list.</p></li>
+                            <li id="q-b2-112">What is the output?
+                                <pre><code>t = (1, [2, 3], 4)
+t[1].append(5)
+print(t)</code></pre>
+                                <p class="text-green-400 text-sm mt-1">Output: <code>(1, [2, 3, 5], 4)</code> — the tuple still holds the same list, but that list was changed.</p></li>
+                            <li id="q-b2-113">What is the output?
+                                <pre><code>t = (10, 20, 30, 40, 50)
+print(t[-1], t[::-1], t[1:-1])</code></pre>
+                                <p class="text-green-400 text-sm mt-1">Output: <code>50 (50, 40, 30, 20, 10) (20, 30, 40)</code></p></li>
+                            <li id="q-b2-114">Find the error in this tuple code and correct it:
+                                <pre><code>t = (3, 6, 9)
+t.append(12)
+print(t)</code></pre>
+                                <p class="text-green-400 text-sm mt-1">Error: <code>AttributeError: 'tuple' object has no attribute 'append'</code>. Tuples cannot be changed in place. Fix: <code>t = t + (12,)</code>, which creates a new tuple <code>(3, 6, 9, 12)</code>.</p></li>
+                        </ol>
+                        <h4 class="text-lg font-semibold text-blue-300 mt-6 mb-3">Type C — Programs (3)</h4>
+                        <ol class="list-decimal list-inside space-y-6 text-gray-300">
+                            <li id="q-b2-115"><strong>Write a program</strong> to input <em>n</em> numbers (assume n &gt; 0), store them in a tuple and display the tuple, the largest and smallest numbers and their average.
+                                <pre class="mt-2"><code>n = int(input("How many numbers? "))
+t = ()
+for i in range(n):
+    num = int(input("Enter a number: "))
+    t = t + (num,)
+print("Tuple:", t)
+print("Largest:", max(t), "Smallest:", min(t))
+print("Average:", sum(t) / len(t))</code></pre></li>
+                            <li id="q-b2-116"><strong>Write a program</strong> that reads a tuple of integers and creates a new tuple containing only the even numbers.
+                                <pre class="mt-2"><code>values = []
+for value in input("Enter integers separated by spaces: ").split():
+    values.append(int(value))
+t = tuple(values)
+evens = ()
+for x in t:
+    if x % 2 == 0:
+        evens = evens + (x,)
+print("Even numbers:", evens)</code></pre></li>
+                            <li id="q-b2-117"><strong>Write a program</strong> to search for a value in the tuple <code>(12, 45, 7, 23, 45, 90)</code> and display the index of its first occurrence, or a message if it is not found.
+                                <pre class="mt-2"><code>t = (12, 45, 7, 23, 45, 90)
+key = int(input("Enter value to search: "))
+found = False
+for i in range(len(t)):
+    if t[i] == key:
+        print(key, "found at index", i)
+        found = True
+        break
+if not found:
+    print(key, "not found in the tuple")</code></pre></li>
+                        </ol>
+                    </div>
+
+                    </div>
+                </section>
+                <!-- END SEC 9 -->
+
+            </main>
+        </div>
+        <footer class="text-center mt-12 text-sm text-gray-500">
+            <p>Happy Learning!</p>
+        </footer>
+    </div>
+
+    <script>
+        // JavaScript for tabbed navigation
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.tab-link');
+            const contentSections = document.querySelectorAll('.content-section');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    // Deactivate all tabs and content sections
+                    tabs.forEach(t => t.classList.remove('active'));
+                    contentSections.forEach(s => s.classList.remove('active'));
+
+                    // Activate the clicked tab and its corresponding content
+                    tab.classList.add('active');
+                    const targetId = tab.dataset.target;
+                    const targetSection = document.getElementById(targetId);
+                    if (targetSection) {
+                        targetSection.classList.add('active');
+                    }
+                    
+                    // Scroll to the top of the content for better UX
+                    window.scrollTo(0, 0); 
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

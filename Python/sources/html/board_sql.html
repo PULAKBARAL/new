@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Concepts & SQL — Board Practice | Pulak's Study Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .solution { display: none; background-color: #2d3748; border-left: 4px solid #63b3ed; padding: 0.75rem 1rem; margin-top: 0.75rem; border-radius: 0.375rem; color: #e2e8f0; }
+        .solution strong { color: #63b3ed; }
+        code { background-color: #4a5568; padding: 2px 4px; border-radius: 4px; font-family: 'JetBrains Mono', 'Courier New', monospace; }
+        pre { background-color: #1f2937; padding: 1rem; border-radius: 0.5rem; overflow-x: auto; line-height: 1.5; margin: 0.6rem 0; }
+        pre > code { background-color: transparent; padding: 0; border-radius: 0; }
+        .toggle-solution-btn { display: inline-block; margin-top: 0.75rem; background-color: #3b82f6; color: white; font-size: 0.75rem; font-weight: bold; padding: 0.25rem 0.75rem; border-radius: 0.375rem; transition: background-color 0.2s; }
+        .toggle-solution-btn:hover { background-color: #2563eb; }
+        .tab-link { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: 0.7rem 1.1rem; margin-bottom: 0.4rem; border-radius: 0.5rem; transition: background-color 0.3s, color 0.3s; cursor: pointer; }
+        .tab-link:hover { background-color: #4a5568; }
+        .tab-link.active { background-color: #3b82f6; color: white; font-weight: 600; }
+        .tab-link .cnt { font-size: .72rem; opacity: .75; font-variant-numeric: tabular-nums; }
+        .content-section { display: none; }
+        .content-section.active { display: block; }
+        .content-section h2 { font-size: 1.5rem; font-weight: 600; color: #fff; border-bottom: 2px solid #374151; padding-bottom: .75rem; margin-bottom: 1.25rem; }
+        .tab-intro { font-size: .88rem; color: #9ca3af; margin-bottom: 1.25rem; }
+        .sidebar-sticky { position: sticky; top: 2rem; }
+        ol.qlist { list-style: decimal; padding-left: 1.6rem; }
+        ol.qlist > li { margin-bottom: 1.9rem; padding-left: .3rem; line-height: 1.65; }
+        ol.qlist > li::marker { font-weight: 700; color: #60a5fa; }
+        ul.opts, ul.opts-plain { list-style: none; margin: .5rem 0 0 .25rem; color: #9ca3af; }
+        ul.opts li, ul.opts-plain li { margin: .2rem 0; }
+        .sol-label { margin-top: .6rem; font-weight: 600; color: #93c5fd; font-size: .85rem; }
+        .sol-note { margin-top: .5rem; font-size: .9rem; }
+        .out-box { background: #0b2239 !important; border-left: 3px solid #60a5fa !important; }
+        .badge { display: inline-block; font-size: .72rem; font-weight: 700; padding: 2px 10px; border-radius: 9999px; background: #5b21b6; color: #ddd6fe; }
+        table.sqlt { border-collapse: collapse; margin: .5rem 0; font-size: .85rem; }
+        table.sqlt th, table.sqlt td { border: 1px solid #4b5563; padding: 4px 10px; text-align: left; }
+        table.sqlt th { background: #374151; color: #fff; }
+        pre code.language-sql { white-space: pre-wrap !important; word-break: break-word; }
+        .tbl-title { font-weight: 600; color: #93c5fd; margin-top: .9rem; }
+    </style>
+    <!-- Study Hub theme: light/dark look, progress tracking, interactive MCQs (assets/study.css, assets/study.js) -->
+    <script>(function(){var t="light";try{t=localStorage.getItem("sh-theme")||"light"}catch(e){}document.documentElement.setAttribute("data-theme",t)})();</script>
+
+
+
+    <link rel="stylesheet" href="assets/study.css">
+    <script src="assets/study.js" defer></script>
+<link rel="stylesheet" href="assets/clean.css">
+<script src="assets/clean.js" defer></script>
+</head>
+<body class="bg-gray-900 text-gray-300">
+    <div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-7xl">
+        <div class="flex flex-wrap gap-3 mb-6">
+            <a href="python.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-700 hover:bg-blue-600 text-white font-semibold shadow transition-colors duration-200">&larr; Python Home</a>
+            <a href="question_bank.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-700 hover:bg-blue-600 text-white font-semibold shadow transition-colors duration-200">Question Bank</a>
+        </div>
+        <header class="text-center mb-10">
+            <span class="badge">Class 12 · Unit 3</span>
+            <h1 class="text-3xl sm:text-4xl font-bold text-white mt-3">Database Concepts & SQL — Board Practice Set</h1>
+            <p class="text-lg text-gray-400 mt-2">Board-level questions on the relational model, keys, DDL / DML, operators, aggregate functions, GROUP BY / HAVING and joins.</p>
+            <p class="text-sm text-gray-500 mt-2">69 questions with answers · Topics: relational model & keys · DDL & DML · WHERE, IN, BETWEEN, LIKE, IS NULL · DISTINCT · ORDER BY · aggregate functions · GROUP BY & HAVING · Cartesian product, equi-join, natural join</p>
+            <p class="text-xs text-gray-500 mt-2">All questions use the STAFF and DEPT tables, shown at the top of each tab. Every query was run against these tables to check the answer.</p>
+        </header>
+
+        <div class="flex flex-col md:flex-row gap-8">
+            <aside class="w-full md:w-1/4 self-start sidebar-sticky">
+                <div class="bg-gray-800 p-6 rounded-xl shadow-2xl">
+                    <h2 class="text-xl font-bold mb-4 text-white">Question Types</h2>
+                    <nav id="sidebar-nav">
+<a class="tab-link active" data-target="mcq">MCQs <span class="cnt">14</span></a>
+<a class="tab-link" data-target="fill">Fill in the Blanks <span class="cnt">8</span></a>
+<a class="tab-link" data-target="tf">True / False <span class="cnt">8</span></a>
+<a class="tab-link" data-target="ar">Assertion & Reason <span class="cnt">6</span></a>
+<a class="tab-link" data-target="error">Error Identification <span class="cnt">10</span></a>
+<a class="tab-link" data-target="output">Output-Based <span class="cnt">11</span></a>
+<a class="tab-link" data-target="programming">Write SQL Queries <span class="cnt">12</span></a>
+                    </nav>
+                </div>
+            </aside>
+
+            <main class="w-full md:w-3/4 bg-gray-800 p-6 sm:p-8 rounded-xl shadow-2xl">
+<section id="mcq" class="content-section active">
+<h2>Multiple Choice Questions</h2>
+<p class="tab-intro">Questions refer to the STAFF and DEPT tables below. Click an option to check your answer.</p><p class="tbl-title">Table: STAFF</p><table class="sqlt"><tr><th>SID</th><th>SName</th><th>DeptNo</th><th>Gender</th><th>Salary</th><th>City</th></tr><tr><td>101</td><td>Asha</td><td>D1</td><td>F</td><td>45000</td><td>Delhi</td></tr><tr><td>102</td><td>Bharat</td><td>D2</td><td>M</td><td>38000</td><td>Pune</td></tr><tr><td>103</td><td>Chitra</td><td>D1</td><td>F</td><td>52000</td><td>Mumbai</td></tr><tr><td>104</td><td>Deepak</td><td>D3</td><td>M</td><td>61000</td><td>Delhi</td></tr><tr><td>105</td><td>Esha</td><td>D2</td><td>F</td><td>NULL</td><td>Pune</td></tr><tr><td>106</td><td>Farhan</td><td>D3</td><td>M</td><td>47000</td><td>Delhi</td></tr><tr><td>107</td><td>Gita</td><td>D1</td><td>F</td><td>39000</td><td>Chennai</td></tr></table><p class="tbl-title">Table: DEPT</p><table class="sqlt"><tr><th>DeptNo</th><th>DName</th><th>Floor</th></tr><tr><td>D1</td><td>Sales</td><td>1</td></tr><tr><td>D2</td><td>HR</td><td>2</td></tr><tr><td>D3</td><td>IT</td><td>3</td></tr><tr><td>D4</td><td>Admin</td><td>1</td></tr></table><p class="tab-intro">SID is the primary key of STAFF; DeptNo is the primary key of DEPT and a foreign key in STAFF.</p><ol class="qlist">
+<li id="q-bsql-1">In a relation, a row is called a:
+<ul class="opts"><li>(a) attribute</li><li>(b) tuple</li><li>(c) domain</li><li>(d) degree</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) tuple</strong></div></li>
+<li id="q-bsql-2">What are the degree and cardinality of the STAFF table?
+<ul class="opts"><li>(a) 6 and 7</li><li>(b) 7 and 6</li><li>(c) 6 and 6</li><li>(d) 7 and 7</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (a) 6 and 7</strong> — Degree = number of columns (6); cardinality = number of rows (7).</div></li>
+<li id="q-bsql-3">Which column of STAFF is a foreign key?
+<ul class="opts"><li>(a) SID</li><li>(b) SName</li><li>(c) DeptNo</li><li>(d) Salary</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (c) DeptNo</strong></div></li>
+<li id="q-bsql-4">Which SQL command is a DDL command?
+<ul class="opts"><li>(a) UPDATE</li><li>(b) ALTER</li><li>(c) INSERT</li><li>(d) SELECT</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) ALTER</strong></div></li>
+<li id="q-bsql-5">What is the output of <code>SELECT COUNT(Salary) FROM STAFF;</code>?
+<ul class="opts"><li>(a) 7</li><li>(b) 6</li><li>(c) 5</li><li>(d) NULL</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) 6</strong> — COUNT(column) ignores NULL values; Esha's salary is NULL.</div></li>
+<li id="q-bsql-6">Which clause is used to apply a condition on groups formed by GROUP BY?
+<ul class="opts"><li>(a) WHERE</li><li>(b) HAVING</li><li>(c) ORDER BY</li><li>(d) DISTINCT</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) HAVING</strong></div></li>
+<li id="q-bsql-7">Which query lists staff whose names start with "D"?
+<ul class="opts"><li>(a) <code>WHERE SName = 'D%'</code></li><li>(b) <code>WHERE SName LIKE 'D%'</code></li><li>(c) <code>WHERE SName LIKE '%D'</code></li><li>(d) <code>WHERE SName IN 'D'</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) <code>WHERE SName LIKE 'D%'</code></strong></div></li>
+<li id="q-bsql-8">The Cartesian product of STAFF and DEPT has how many rows?
+<ul class="opts"><li>(a) 11</li><li>(b) 28</li><li>(c) 9</li><li>(d) 7</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) 28</strong> — 7 × 4 = 28 rows (and 6 + 3 = 9 columns).</div></li>
+<li id="q-bsql-9">Which keyword removes duplicate values from the result of a query?
+<ul class="opts"><li>(a) UNIQUE</li><li>(b) DISTINCT</li><li>(c) DIFFERENT</li><li>(d) GROUP</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) DISTINCT</strong></div></li>
+<li id="q-bsql-10">Which of the following is NOT an aggregate function?
+<ul class="opts"><li>(a) MAX()</li><li>(b) COUNT()</li><li>(c) AVG()</li><li>(d) LENGTH()</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (d) LENGTH()</strong></div></li>
+<li id="q-bsql-11">Which condition selects rows where Salary is between 40000 and 50000, both inclusive?
+<ul class="opts"><li>(a) <code>Salary &gt; 40000 AND Salary &lt; 50000</code></li><li>(b) <code>Salary BETWEEN 40000 AND 50000</code></li><li>(c) <code>Salary IN (40000, 50000)</code></li><li>(d) <code>Salary BETWEEN 40000, 50000</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) <code>Salary BETWEEN 40000 AND 50000</code></strong></div></li>
+<li id="q-bsql-12">In an equi-join of STAFF and DEPT on DeptNo, the DeptNo column appears:
+<ul class="opts"><li>(a) once</li><li>(b) twice</li><li>(c) not at all</li><li>(d) four times</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) twice</strong> — An equi-join keeps both columns; a NATURAL JOIN shows the common column only once.</div></li>
+<li id="q-bsql-13">Which command adds a new column <code>Email</code> to STAFF?
+<ul class="opts"><li>(a) <code>UPDATE STAFF ADD Email VARCHAR(30);</code></li><li>(b) <code>ALTER TABLE STAFF ADD Email VARCHAR(30);</code></li><li>(c) <code>INSERT INTO STAFF (Email);</code></li><li>(d) <code>ALTER STAFF Email VARCHAR(30);</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) <code>ALTER TABLE STAFF ADD Email VARCHAR(30);</code></strong></div></li>
+<li id="q-bsql-14">Which statement about NULL is correct?
+<ul class="opts"><li>(a) NULL is the same as 0</li><li>(b) NULL is the same as an empty string</li><li>(c) NULL means the value is unknown or not available</li><li>(d) <code>Salary = NULL</code> finds rows with a missing salary</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (c) NULL means the value is unknown or not available</strong></div></li>
+</ol>
+</section>
+<section id="fill" class="content-section">
+<h2>Fill in the Blanks</h2>
+<ol class="qlist">
+<li id="q-bsql-15">The set of all possible values of an attribute is called its ______.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>domain</strong></div></li>
+<li id="q-bsql-16">A ______ key is a candidate key that is not chosen as the primary key.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>alternate</strong></div></li>
+<li id="q-bsql-17">The ______ constraint makes sure a column does not accept NULL values.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>NOT NULL</strong></div></li>
+<li id="q-bsql-18"><code>ORDER BY Salary ______</code> arranges rows from the highest to the lowest salary.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>DESC</strong></div></li>
+<li id="q-bsql-19">In <code>LIKE</code> patterns, ______ matches any number of characters and ______ matches exactly one character.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>%</strong>; <strong>_</strong> (underscore)</div></li>
+<li id="q-bsql-20">The command ______ shows the structure of a table.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>DESCRIBE</strong> (or DESC)</div></li>
+<li id="q-bsql-21">A join that shows the common column only once is called a ______ join.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>natural</strong></div></li>
+<li id="q-bsql-22"><code>SELECT Salary * 12 AS Annual FROM STAFF;</code> — the word <code>Annual</code> is called a column ______.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>alias</strong></div></li>
+</ol>
+</section>
+<section id="tf" class="content-section">
+<h2>True / False</h2>
+<ol class="qlist">
+<li id="q-bsql-23">A table can have more than one primary key.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>False</strong> — It has only one primary key, though that key may consist of several columns.</div></li>
+<li id="q-bsql-24"><code>COUNT(*)</code> counts rows even if some columns contain NULL.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>True</strong></div></li>
+<li id="q-bsql-25">A WHERE clause can contain an aggregate function such as <code>SUM(Salary) &gt; 100000</code>.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>False</strong> — Conditions on aggregates go in HAVING.</div></li>
+<li id="q-bsql-26"><code>DELETE FROM STAFF;</code> removes all rows but keeps the table structure.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>True</strong></div></li>
+<li id="q-bsql-27">The degree of a relation changes when a new row is inserted.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>False</strong> — Inserting a row changes the cardinality, not the degree.</div></li>
+<li id="q-bsql-28">A foreign key value must match a primary key value of the referenced table (or be NULL).
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>True</strong></div></li>
+<li id="q-bsql-29"><code>DROP TABLE</code> is a DML command.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>False</strong> — It is DDL.</div></li>
+<li id="q-bsql-30"><code>SELECT DISTINCT City FROM STAFF;</code> returns 4 rows for the given table.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>True</strong> — Delhi, Pune, Mumbai and Chennai.</div></li>
+</ol>
+</section>
+<section id="ar" class="content-section">
+<h2>Assertion & Reason</h2>
+<p class="tab-intro">(a) Both A and R are true and R is the correct explanation of A. (b) Both A and R are true but R is not the correct explanation of A. (c) A is true but R is false. (d) A is false but R is true.</p><ol class="qlist">
+<li id="q-bsql-31"><strong>Assertion (A):</strong> SID can be the primary key of STAFF.<br><strong>Reason (R):</strong> SID is unique and not NULL for every staff member.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (a)</strong> Both A and R are true and R is the correct explanation of A.</div></li>
+<li id="q-bsql-32"><strong>Assertion (A):</strong> <code>SELECT AVG(Salary) FROM STAFF;</code> divides the total salary by 7.<br><strong>Reason (R):</strong> AVG() ignores NULL values.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (d)</strong> A is false but R is true. Esha's NULL salary is ignored, so the total is divided by 6.</div></li>
+<li id="q-bsql-33"><strong>Assertion (A):</strong> HAVING is used to filter groups.<br><strong>Reason (R):</strong> HAVING is applied after the rows are grouped by GROUP BY.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (a)</strong> Both A and R are true and R is the correct explanation of A.</div></li>
+<li id="q-bsql-34"><strong>Assertion (A):</strong> DeptNo cannot be the primary key of STAFF.<br><strong>Reason (R):</strong> DeptNo has duplicate values in STAFF.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (a)</strong> Both A and R are true and R is the correct explanation of A.</div></li>
+<li id="q-bsql-35"><strong>Assertion (A):</strong> An equi-join and a Cartesian product of STAFF and DEPT return the same number of rows.<br><strong>Reason (R):</strong> An equi-join uses a condition on the common column to combine only matching rows.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (d)</strong> A is false but R is true. The equi-join returns 7 rows; the Cartesian product returns 28.</div></li>
+<li id="q-bsql-36"><strong>Assertion (A):</strong> <code>UPDATE STAFF SET Salary = Salary + 1000;</code> changes the salary of all staff with a known salary.<br><strong>Reason (R):</strong> An UPDATE without a WHERE clause applies to every row of the table.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (a)</strong> Both A and R are true and R is the correct explanation of A. For Esha, NULL + 1000 is still NULL.</div></li>
+</ol>
+</section>
+<section id="error" class="content-section">
+<h2>Error Identification</h2>
+<p class="tab-intro">Find the error in each SQL statement and write the correct statement.</p><p class="tbl-title">Table: STAFF</p><table class="sqlt"><tr><th>SID</th><th>SName</th><th>DeptNo</th><th>Gender</th><th>Salary</th><th>City</th></tr><tr><td>101</td><td>Asha</td><td>D1</td><td>F</td><td>45000</td><td>Delhi</td></tr><tr><td>102</td><td>Bharat</td><td>D2</td><td>M</td><td>38000</td><td>Pune</td></tr><tr><td>103</td><td>Chitra</td><td>D1</td><td>F</td><td>52000</td><td>Mumbai</td></tr><tr><td>104</td><td>Deepak</td><td>D3</td><td>M</td><td>61000</td><td>Delhi</td></tr><tr><td>105</td><td>Esha</td><td>D2</td><td>F</td><td>NULL</td><td>Pune</td></tr><tr><td>106</td><td>Farhan</td><td>D3</td><td>M</td><td>47000</td><td>Delhi</td></tr><tr><td>107</td><td>Gita</td><td>D1</td><td>F</td><td>39000</td><td>Chennai</td></tr></table><p class="tbl-title">Table: DEPT</p><table class="sqlt"><tr><th>DeptNo</th><th>DName</th><th>Floor</th></tr><tr><td>D1</td><td>Sales</td><td>1</td></tr><tr><td>D2</td><td>HR</td><td>2</td></tr><tr><td>D3</td><td>IT</td><td>3</td></tr><tr><td>D4</td><td>Admin</td><td>1</td></tr></table><p class="tab-intro">SID is the primary key of STAFF; DeptNo is the primary key of DEPT and a foreign key in STAFF.</p><ol class="qlist">
+<li id="q-bsql-37">The query should list staff whose salary is not known, but it returns no rows. Correct it.
+<pre><code class="language-sql">SELECT * FROM STAFF WHERE Salary = NULL;</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Logical error:</strong> A comparison with NULL using <code>=</code> is never true; use <code>IS NULL</code>.<p class="sol-label">Corrected:</p><pre><code class="language-sql">SELECT * FROM STAFF WHERE Salary IS NULL;</code></pre><p class="sol-label">Result of the corrected query:</p><table class="sqlt"><tr><th>SID</th><th>SName</th><th>DeptNo</th><th>Gender</th><th>Salary</th><th>City</th></tr><tr><td>105</td><td>Esha</td><td>D2</td><td>F</td><td>NULL</td><td>Pune</td></tr></table></div></li>
+<li id="q-bsql-38">Identify the error.
+<pre><code class="language-sql">SELECT DeptNo, COUNT(*) FROM STAFF WHERE COUNT(*) &gt; 2 GROUP BY DeptNo;</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> An aggregate function cannot be used in WHERE ("Invalid use of group function"). Use HAVING after GROUP BY.<p class="sol-label">Corrected:</p><pre><code class="language-sql">SELECT DeptNo, COUNT(*) FROM STAFF GROUP BY DeptNo HAVING COUNT(*) &gt; 2;</code></pre><p class="sol-label">Result of the corrected query:</p><table class="sqlt"><tr><th>DeptNo</th><th>COUNT(*)</th></tr><tr><td>D1</td><td>3</td></tr></table></div></li>
+<li id="q-bsql-39">Identify the error.
+<pre><code class="language-sql">SELECT * FROM STAFF ORDER BY Salary DESC WHERE City = 'Delhi';</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> The clauses are in the wrong order; WHERE must come before ORDER BY.<p class="sol-label">Corrected:</p><pre><code class="language-sql">SELECT * FROM STAFF WHERE City = 'Delhi' ORDER BY Salary DESC;</code></pre><p class="sol-label">Result of the corrected query:</p><table class="sqlt"><tr><th>SID</th><th>SName</th><th>DeptNo</th><th>Gender</th><th>Salary</th><th>City</th></tr><tr><td>104</td><td>Deepak</td><td>D3</td><td>M</td><td>61000</td><td>Delhi</td></tr><tr><td>106</td><td>Farhan</td><td>D3</td><td>M</td><td>47000</td><td>Delhi</td></tr><tr><td>101</td><td>Asha</td><td>D1</td><td>F</td><td>45000</td><td>Delhi</td></tr></table></div></li>
+<li id="q-bsql-40">Find the error.
+<pre><code class="language-sql">SELECT SName FROM STAFF WHERE Salary BETWEEN 40000, 50000;</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> BETWEEN uses AND between the two values, not a comma.<p class="sol-label">Corrected:</p><pre><code class="language-sql">SELECT SName FROM STAFF WHERE Salary BETWEEN 40000 AND 50000;</code></pre><p class="sol-label">Result of the corrected query:</p><table class="sqlt"><tr><th>SName</th></tr><tr><td>Asha</td></tr><tr><td>Farhan</td></tr></table></div></li>
+<li id="q-bsql-41">The query should list staff from Delhi and Pune, but only Delhi staff are shown. Correct it.
+<pre><code class="language-sql">SELECT SName FROM STAFF WHERE City = 'Delhi' OR 'Pune';</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Logical error:</strong> <code>OR 'Pune'</code> is not compared with City — the string on its own is treated as false, so only the first condition works.<p class="sol-label">Corrected:</p><pre><code class="language-sql">SELECT SName FROM STAFF WHERE City = 'Delhi' OR City = 'Pune';</code></pre><p class="sol-label">Result of the corrected query:</p><table class="sqlt"><tr><th>SName</th></tr><tr><td>Asha</td></tr><tr><td>Bharat</td></tr><tr><td>Deepak</td></tr><tr><td>Esha</td></tr><tr><td>Farhan</td></tr></table></div></li>
+<li id="q-bsql-42">Identify the error.
+<pre><code class="language-sql">SELECT SName, DName FROM STAFF, DEPT WHERE DeptNo = DeptNo;</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> DeptNo exists in both tables, so it is ambiguous. Qualify it with the table name.<p class="sol-label">Corrected:</p><pre><code class="language-sql">SELECT SName, DName FROM STAFF, DEPT WHERE STAFF.DeptNo = DEPT.DeptNo;</code></pre></div></li>
+<li id="q-bsql-43">Find the error.
+<pre><code class="language-sql">INSERT INTO DEPT VALUES ('D5', 'Finance');</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> DEPT has 3 columns but only 2 values are given ("Column count doesn't match value count"). Give all values or name the columns.<p class="sol-label">Corrected:</p><pre><code class="language-sql">INSERT INTO DEPT (DeptNo, DName) VALUES ('D5', 'Finance');</code></pre></div></li>
+<li id="q-bsql-44">Identify the error.
+<pre><code class="language-sql">UPDATE STAFF Salary = Salary + 1000 WHERE SID = 102;</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> The keyword SET is missing.<p class="sol-label">Corrected:</p><pre><code class="language-sql">UPDATE STAFF SET Salary = Salary + 1000 WHERE SID = 102;</code></pre></div></li>
+<li id="q-bsql-45">The query should show names starting with "A" but returns nothing. Correct it.
+<pre><code class="language-sql">SELECT SName FROM STAFF WHERE SName LIKE 'A*';</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Logical error:</strong> SQL uses <code>%</code> as the wildcard for any number of characters, not <code>*</code>.<p class="sol-label">Corrected:</p><pre><code class="language-sql">SELECT SName FROM STAFF WHERE SName LIKE 'A%';</code></pre><p class="sol-label">Result of the corrected query:</p><table class="sqlt"><tr><th>SName</th></tr><tr><td>Asha</td></tr></table></div></li>
+<li id="q-bsql-46">Identify the error.
+<pre><code class="language-sql">DELETE * FROM STAFF WHERE City = 'Pune';</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> DELETE removes whole rows, so no column list or <code>*</code> is written.<p class="sol-label">Corrected:</p><pre><code class="language-sql">DELETE FROM STAFF WHERE City = 'Pune';</code></pre></div></li>
+</ol>
+</section>
+<section id="output" class="content-section">
+<h2>Output-Based Questions</h2>
+<p class="tbl-title">Table: STAFF</p><table class="sqlt"><tr><th>SID</th><th>SName</th><th>DeptNo</th><th>Gender</th><th>Salary</th><th>City</th></tr><tr><td>101</td><td>Asha</td><td>D1</td><td>F</td><td>45000</td><td>Delhi</td></tr><tr><td>102</td><td>Bharat</td><td>D2</td><td>M</td><td>38000</td><td>Pune</td></tr><tr><td>103</td><td>Chitra</td><td>D1</td><td>F</td><td>52000</td><td>Mumbai</td></tr><tr><td>104</td><td>Deepak</td><td>D3</td><td>M</td><td>61000</td><td>Delhi</td></tr><tr><td>105</td><td>Esha</td><td>D2</td><td>F</td><td>NULL</td><td>Pune</td></tr><tr><td>106</td><td>Farhan</td><td>D3</td><td>M</td><td>47000</td><td>Delhi</td></tr><tr><td>107</td><td>Gita</td><td>D1</td><td>F</td><td>39000</td><td>Chennai</td></tr></table><p class="tbl-title">Table: DEPT</p><table class="sqlt"><tr><th>DeptNo</th><th>DName</th><th>Floor</th></tr><tr><td>D1</td><td>Sales</td><td>1</td></tr><tr><td>D2</td><td>HR</td><td>2</td></tr><tr><td>D3</td><td>IT</td><td>3</td></tr><tr><td>D4</td><td>Admin</td><td>1</td></tr></table><p class="tab-intro">SID is the primary key of STAFF; DeptNo is the primary key of DEPT and a foreign key in STAFF.</p><ol class="qlist">
+<li id="q-bsql-47">Write the output of the following query.
+<pre><code class="language-sql">SELECT DeptNo, COUNT(*) FROM STAFF GROUP BY DeptNo ORDER BY DeptNo;</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><table class="sqlt"><tr><th>DeptNo</th><th>COUNT(*)</th></tr><tr><td>D1</td><td>3</td></tr><tr><td>D2</td><td>2</td></tr><tr><td>D3</td><td>2</td></tr></table></div></li>
+<li id="q-bsql-48">Write the output.
+<pre><code class="language-sql">SELECT COUNT(*), COUNT(Salary), MAX(Salary), MIN(Salary) FROM STAFF;</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><table class="sqlt"><tr><th>COUNT(*)</th><th>COUNT(Salary)</th><th>MAX(Salary)</th><th>MIN(Salary)</th></tr><tr><td>7</td><td>6</td><td>61000</td><td>38000</td></tr></table></div></li>
+<li id="q-bsql-49">Write the output.
+<pre><code class="language-sql">SELECT City, MAX(Salary) FROM STAFF GROUP BY City HAVING COUNT(*) &gt;= 2 ORDER BY City;</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><table class="sqlt"><tr><th>City</th><th>MAX(Salary)</th></tr><tr><td>Delhi</td><td>61000</td></tr><tr><td>Pune</td><td>38000</td></tr></table><p class="sol-note">Only Delhi (3 staff) and Pune (2 staff) form groups of 2 or more; in Pune the NULL salary is ignored.</p></div></li>
+<li id="q-bsql-50">Write the output.
+<pre><code class="language-sql">SELECT SName, Salary FROM STAFF WHERE Gender = 'F' AND Salary &gt; 40000 ORDER BY Salary DESC;</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><table class="sqlt"><tr><th>SName</th><th>Salary</th></tr><tr><td>Chitra</td><td>52000</td></tr><tr><td>Asha</td><td>45000</td></tr></table></div></li>
+<li id="q-bsql-51">Write the output.
+<pre><code class="language-sql">SELECT S.SName, D.DName FROM STAFF S, DEPT D WHERE S.DeptNo = D.DeptNo AND D.Floor = 1 ORDER BY S.SName;</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><table class="sqlt"><tr><th>SName</th><th>DName</th></tr><tr><td>Asha</td><td>Sales</td></tr><tr><td>Chitra</td><td>Sales</td></tr><tr><td>Gita</td><td>Sales</td></tr></table><p class="sol-note">Floor 1 has D1 (Sales) and D4 (Admin); no staff member works in D4.</p></div></li>
+<li id="q-bsql-52">Write the output.
+<pre><code class="language-sql">SELECT DName, SUM(Salary) FROM STAFF NATURAL JOIN DEPT GROUP BY DName ORDER BY DName;</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><table class="sqlt"><tr><th>DName</th><th>SUM(Salary)</th></tr><tr><td>HR</td><td>38000</td></tr><tr><td>IT</td><td>108000</td></tr><tr><td>Sales</td><td>136000</td></tr></table></div></li>
+<li id="q-bsql-53">Write the output.
+<pre><code class="language-sql">SELECT AVG(Salary) FROM STAFF WHERE DeptNo = 'D3';</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><table class="sqlt"><tr><th>AVG(Salary)</th></tr><tr><td>54000.0000</td></tr></table><p class="sol-note">(61000 + 47000) / 2 = 54000. MySQL shows the average of an INT column with 4 decimal places.</p></div></li>
+<li id="q-bsql-54">Write the output.
+<pre><code class="language-sql">SELECT SName FROM STAFF WHERE SName LIKE '%a' AND City &lt;&gt; 'Delhi' ORDER BY SName;</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><table class="sqlt"><tr><th>SName</th></tr><tr><td>Chitra</td></tr><tr><td>Esha</td></tr><tr><td>Gita</td></tr></table><p class="sol-note">Names ending in "a": Asha, Chitra, Esha, Gita — Asha is excluded because she is in Delhi.</p></div></li>
+<li id="q-bsql-55">Write the output.
+<pre><code class="language-sql">SELECT DISTINCT DeptNo FROM STAFF WHERE Salary IS NULL OR Salary &lt; 40000 ORDER BY DeptNo;</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><table class="sqlt"><tr><th>DeptNo</th></tr><tr><td>D1</td></tr><tr><td>D2</td></tr></table><p class="sol-note">Bharat (D2, 38000), Esha (D2, NULL) and Gita (D1, 39000) qualify; DISTINCT removes the repeated D2.</p></div></li>
+<li id="q-bsql-56">Write the output.
+<pre><code class="language-sql">SELECT SName, Salary * 12 AS Annual FROM STAFF WHERE DeptNo = 'D3' ORDER BY Annual DESC;</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><table class="sqlt"><tr><th>SName</th><th>Annual</th></tr><tr><td>Deepak</td><td>732000</td></tr><tr><td>Farhan</td><td>564000</td></tr></table></div></li>
+<li id="q-bsql-57">Write the output.
+<pre><code class="language-sql">SELECT Gender, COUNT(*), SUM(Salary) FROM STAFF GROUP BY Gender ORDER BY Gender;</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><table class="sqlt"><tr><th>Gender</th><th>COUNT(*)</th><th>SUM(Salary)</th></tr><tr><td>F</td><td>4</td><td>136000</td></tr><tr><td>M</td><td>3</td><td>146000</td></tr></table></div></li>
+</ol>
+</section>
+<section id="programming" class="content-section">
+<h2>Write SQL Queries</h2>
+<p class="tab-intro">Write SQL commands for the following, based on the STAFF and DEPT tables.</p><p class="tbl-title">Table: STAFF</p><table class="sqlt"><tr><th>SID</th><th>SName</th><th>DeptNo</th><th>Gender</th><th>Salary</th><th>City</th></tr><tr><td>101</td><td>Asha</td><td>D1</td><td>F</td><td>45000</td><td>Delhi</td></tr><tr><td>102</td><td>Bharat</td><td>D2</td><td>M</td><td>38000</td><td>Pune</td></tr><tr><td>103</td><td>Chitra</td><td>D1</td><td>F</td><td>52000</td><td>Mumbai</td></tr><tr><td>104</td><td>Deepak</td><td>D3</td><td>M</td><td>61000</td><td>Delhi</td></tr><tr><td>105</td><td>Esha</td><td>D2</td><td>F</td><td>NULL</td><td>Pune</td></tr><tr><td>106</td><td>Farhan</td><td>D3</td><td>M</td><td>47000</td><td>Delhi</td></tr><tr><td>107</td><td>Gita</td><td>D1</td><td>F</td><td>39000</td><td>Chennai</td></tr></table><p class="tbl-title">Table: DEPT</p><table class="sqlt"><tr><th>DeptNo</th><th>DName</th><th>Floor</th></tr><tr><td>D1</td><td>Sales</td><td>1</td></tr><tr><td>D2</td><td>HR</td><td>2</td></tr><tr><td>D3</td><td>IT</td><td>3</td></tr><tr><td>D4</td><td>Admin</td><td>1</td></tr></table><p class="tab-intro">SID is the primary key of STAFF; DeptNo is the primary key of DEPT and a foreign key in STAFF.</p><ol class="qlist">
+<li id="q-bsql-58">Display the names and salaries of all staff members in descending order of salary.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Query:</strong><pre><code class="language-sql">SELECT SName, Salary FROM STAFF ORDER BY Salary DESC;</code></pre><p class="sol-label">Output:</p><table class="sqlt"><tr><th>SName</th><th>Salary</th></tr><tr><td>Deepak</td><td>61000</td></tr><tr><td>Chitra</td><td>52000</td></tr><tr><td>Farhan</td><td>47000</td></tr><tr><td>Asha</td><td>45000</td></tr><tr><td>Gita</td><td>39000</td></tr><tr><td>Bharat</td><td>38000</td></tr><tr><td>Esha</td><td>NULL</td></tr></table><p class="sol-note">In MySQL, NULL values come last in descending order (first in ascending order).</p></div></li>
+<li id="q-bsql-59">Display the details of staff members who live in Delhi or Mumbai.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Query:</strong><pre><code class="language-sql">SELECT * FROM STAFF WHERE City IN ('Delhi', 'Mumbai');</code></pre><p class="sol-label">Output:</p><table class="sqlt"><tr><th>SID</th><th>SName</th><th>DeptNo</th><th>Gender</th><th>Salary</th><th>City</th></tr><tr><td>101</td><td>Asha</td><td>D1</td><td>F</td><td>45000</td><td>Delhi</td></tr><tr><td>103</td><td>Chitra</td><td>D1</td><td>F</td><td>52000</td><td>Mumbai</td></tr><tr><td>104</td><td>Deepak</td><td>D3</td><td>M</td><td>61000</td><td>Delhi</td></tr><tr><td>106</td><td>Farhan</td><td>D3</td><td>M</td><td>47000</td><td>Delhi</td></tr></table></div></li>
+<li id="q-bsql-60">Display the names of staff members whose salary is not known.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Query:</strong><pre><code class="language-sql">SELECT SName FROM STAFF WHERE Salary IS NULL;</code></pre><p class="sol-label">Output:</p><table class="sqlt"><tr><th>SName</th></tr><tr><td>Esha</td></tr></table></div></li>
+<li id="q-bsql-61">Display the number of staff members in each city.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Query:</strong><pre><code class="language-sql">SELECT City, COUNT(*) FROM STAFF GROUP BY City;</code></pre><p class="sol-label">Output:</p><table class="sqlt"><tr><th>City</th><th>COUNT(*)</th></tr><tr><td>Chennai</td><td>1</td></tr><tr><td>Delhi</td><td>3</td></tr><tr><td>Mumbai</td><td>1</td></tr><tr><td>Pune</td><td>2</td></tr></table><p class="sol-note">Add ORDER BY City if the output should be sorted.</p></div></li>
+<li id="q-bsql-62">Display each department number with its average salary, only for departments whose average salary is more than 45000.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Query:</strong><pre><code class="language-sql">SELECT DeptNo, AVG(Salary) FROM STAFF GROUP BY DeptNo HAVING AVG(Salary) &gt; 45000;</code></pre><p class="sol-label">Output:</p><table class="sqlt"><tr><th>DeptNo</th><th>AVG(Salary)</th></tr><tr><td>D1</td><td>45333.3333</td></tr><tr><td>D3</td><td>54000.0000</td></tr></table><p class="sol-note">D1: (45000 + 52000 + 39000) / 3 = 45333.3333; D2: only Bharat's 38000 counts (NULL is ignored); D3: 54000.</p></div></li>
+<li id="q-bsql-63">Display the name of each staff member along with the name of their department.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Query:</strong><pre><code class="language-sql">SELECT SName, DName FROM STAFF, DEPT WHERE STAFF.DeptNo = DEPT.DeptNo;</code></pre><p class="sol-label">Output:</p><table class="sqlt"><tr><th>SName</th><th>DName</th></tr><tr><td>Asha</td><td>Sales</td></tr><tr><td>Bharat</td><td>HR</td></tr><tr><td>Chitra</td><td>Sales</td></tr><tr><td>Deepak</td><td>IT</td></tr><tr><td>Esha</td><td>HR</td></tr><tr><td>Farhan</td><td>IT</td></tr><tr><td>Gita</td><td>Sales</td></tr></table></div></li>
+<li id="q-bsql-64">Display the names of female staff members who earn between 40000 and 55000.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Query:</strong><pre><code class="language-sql">SELECT SName FROM STAFF WHERE Gender = 'F' AND Salary BETWEEN 40000 AND 55000;</code></pre><p class="sol-label">Output:</p><table class="sqlt"><tr><th>SName</th></tr><tr><td>Asha</td></tr><tr><td>Chitra</td></tr></table></div></li>
+<li id="q-bsql-65">Display the highest salary in each department, department-wise, in ascending order of the highest salary.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Query:</strong><pre><code class="language-sql">SELECT DeptNo, MAX(Salary) FROM STAFF GROUP BY DeptNo ORDER BY MAX(Salary);</code></pre><p class="sol-label">Output:</p><table class="sqlt"><tr><th>DeptNo</th><th>MAX(Salary)</th></tr><tr><td>D2</td><td>38000</td></tr><tr><td>D1</td><td>52000</td></tr><tr><td>D3</td><td>61000</td></tr></table></div></li>
+<li id="q-bsql-66">Increase the salary of all staff members of department D2 by 5000.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Query:</strong><pre><code class="language-sql">UPDATE STAFF SET Salary = Salary + 5000 WHERE DeptNo = 'D2';
+SELECT SName, Salary FROM STAFF WHERE DeptNo = 'D2';</code></pre><p class="sol-label">Output:</p><table class="sqlt"><tr><th>SName</th><th>Salary</th></tr><tr><td>Bharat</td><td>43000</td></tr><tr><td>Esha</td><td>NULL</td></tr></table><p class="sol-note">The SELECT is only to show the effect. Esha's salary stays NULL because NULL + 5000 is NULL.</p></div></li>
+<li id="q-bsql-67">Display the names and cities of the staff members who work on floor 2, using a natural join.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Query:</strong><pre><code class="language-sql">SELECT SName, City FROM STAFF NATURAL JOIN DEPT WHERE Floor = 2;</code></pre><p class="sol-label">Output:</p><table class="sqlt"><tr><th>SName</th><th>City</th></tr><tr><td>Bharat</td><td>Pune</td></tr><tr><td>Esha</td><td>Pune</td></tr></table></div></li>
+<li id="q-bsql-68">Display the department names and the number of staff in each department located on floor 1 or 3.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Query:</strong><pre><code class="language-sql">SELECT DName, COUNT(*) FROM STAFF S, DEPT D WHERE S.DeptNo = D.DeptNo AND Floor IN (1, 3) GROUP BY DName;</code></pre><p class="sol-label">Output:</p><table class="sqlt"><tr><th>DName</th><th>COUNT(*)</th></tr><tr><td>IT</td><td>2</td></tr><tr><td>Sales</td><td>3</td></tr></table></div></li>
+<li id="q-bsql-69">Delete the records of staff members whose salary is NULL.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Query:</strong><pre><code class="language-sql">DELETE FROM STAFF WHERE Salary IS NULL;
+SELECT COUNT(*) FROM STAFF;</code></pre><p class="sol-label">Output:</p><table class="sqlt"><tr><th>COUNT(*)</th></tr><tr><td>6</td></tr></table><p class="sol-note">The SELECT shows that 6 rows remain.</p></div></li>
+</ol>
+</section>
+            </main>
+        </div>
+        <footer class="text-center mt-12 text-sm text-gray-500">
+            <p>CBSE Class 12 Computer Science (083) · Board Practice Set · Every program and output on this page was run and checked in Python 3.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var tabs = document.querySelectorAll('.tab-link');
+            var sections = document.querySelectorAll('.content-section');
+            tabs.forEach(function (tab) {
+                tab.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    tabs.forEach(function (t) { t.classList.remove('active'); });
+                    sections.forEach(function (s) { s.classList.remove('active'); });
+                    tab.classList.add('active');
+                    document.getElementById(tab.dataset.target).classList.add('active');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+            document.querySelectorAll('.toggle-solution-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var sol = btn.nextElementSibling;
+                    if (!sol || !sol.classList.contains('solution')) return;
+                    var open = sol.style.display === 'block';
+                    sol.style.display = open ? 'none' : 'block';
+                    btn.textContent = open ? 'Show Answer' : 'Hide Answer';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

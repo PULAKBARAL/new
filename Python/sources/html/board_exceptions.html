@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exception Handling — Board Practice | Pulak's Study Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .solution { display: none; background-color: #2d3748; border-left: 4px solid #63b3ed; padding: 0.75rem 1rem; margin-top: 0.75rem; border-radius: 0.375rem; color: #e2e8f0; }
+        .solution strong { color: #63b3ed; }
+        code { background-color: #4a5568; padding: 2px 4px; border-radius: 4px; font-family: 'JetBrains Mono', 'Courier New', monospace; }
+        pre { background-color: #1f2937; padding: 1rem; border-radius: 0.5rem; overflow-x: auto; line-height: 1.5; margin: 0.6rem 0; }
+        pre > code { background-color: transparent; padding: 0; border-radius: 0; }
+        .toggle-solution-btn { display: inline-block; margin-top: 0.75rem; background-color: #3b82f6; color: white; font-size: 0.75rem; font-weight: bold; padding: 0.25rem 0.75rem; border-radius: 0.375rem; transition: background-color 0.2s; }
+        .toggle-solution-btn:hover { background-color: #2563eb; }
+        .tab-link { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: 0.7rem 1.1rem; margin-bottom: 0.4rem; border-radius: 0.5rem; transition: background-color 0.3s, color 0.3s; cursor: pointer; }
+        .tab-link:hover { background-color: #4a5568; }
+        .tab-link.active { background-color: #3b82f6; color: white; font-weight: 600; }
+        .tab-link .cnt { font-size: .72rem; opacity: .75; font-variant-numeric: tabular-nums; }
+        .content-section { display: none; }
+        .content-section.active { display: block; }
+        .content-section h2 { font-size: 1.5rem; font-weight: 600; color: #fff; border-bottom: 2px solid #374151; padding-bottom: .75rem; margin-bottom: 1.25rem; }
+        .tab-intro { font-size: .88rem; color: #9ca3af; margin-bottom: 1.25rem; }
+        .sidebar-sticky { position: sticky; top: 2rem; }
+        ol.qlist { list-style: decimal; padding-left: 1.6rem; }
+        ol.qlist > li { margin-bottom: 1.9rem; padding-left: .3rem; line-height: 1.65; }
+        ol.qlist > li::marker { font-weight: 700; color: #60a5fa; }
+        ul.opts, ul.opts-plain { list-style: none; margin: .5rem 0 0 .25rem; color: #9ca3af; }
+        ul.opts li, ul.opts-plain li { margin: .2rem 0; }
+        .sol-label { margin-top: .6rem; font-weight: 600; color: #93c5fd; font-size: .85rem; }
+        .sol-note { margin-top: .5rem; font-size: .9rem; }
+        .out-box { background: #0b2239 !important; border-left: 3px solid #60a5fa !important; }
+        .badge { display: inline-block; font-size: .72rem; font-weight: 700; padding: 2px 10px; border-radius: 9999px; background: #5b21b6; color: #ddd6fe; }
+        table.sqlt { border-collapse: collapse; margin: .5rem 0; font-size: .85rem; }
+        table.sqlt th, table.sqlt td { border: 1px solid #4b5563; padding: 4px 10px; text-align: left; }
+        table.sqlt th { background: #374151; color: #fff; }
+        pre code.language-sql { white-space: pre-wrap !important; word-break: break-word; }
+        .tbl-title { font-weight: 600; color: #93c5fd; margin-top: .9rem; }
+    </style>
+    <!-- Study Hub theme: light/dark look, progress tracking, interactive MCQs (assets/study.css, assets/study.js) -->
+    <script>(function(){var t="light";try{t=localStorage.getItem("sh-theme")||"light"}catch(e){}document.documentElement.setAttribute("data-theme",t)})();</script>
+
+
+
+    <link rel="stylesheet" href="assets/study.css">
+    <script src="assets/study.js" defer></script>
+<link rel="stylesheet" href="assets/clean.css">
+<script src="assets/clean.js" defer></script>
+</head>
+<body class="bg-gray-900 text-gray-300">
+    <div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-7xl">
+        <div class="flex flex-wrap gap-3 mb-6">
+            <a href="python.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-700 hover:bg-blue-600 text-white font-semibold shadow transition-colors duration-200">&larr; Python Home</a>
+            <a href="question_bank.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-700 hover:bg-blue-600 text-white font-semibold shadow transition-colors duration-200">Question Bank</a>
+        </div>
+        <header class="text-center mb-10">
+            <span class="badge">Class 12 · Unit 1</span>
+            <h1 class="text-3xl sm:text-4xl font-bold text-white mt-3">Exception Handling — Board Practice Set</h1>
+            <p class="text-lg text-gray-400 mt-2">Board-level questions on errors and exceptions, built-in exceptions, raise / assert and try-except-else-finally.</p>
+            <p class="text-sm text-gray-500 mt-2">59 questions with answers · Topics: syntax errors vs exceptions · built-in exceptions · raise & assert · try-except · multiple except · else & finally</p>
+            
+        </header>
+
+        <div class="flex flex-col md:flex-row gap-8">
+            <aside class="w-full md:w-1/4 self-start sidebar-sticky">
+                <div class="bg-gray-800 p-6 rounded-xl shadow-2xl">
+                    <h2 class="text-xl font-bold mb-4 text-white">Question Types</h2>
+                    <nav id="sidebar-nav">
+<a class="tab-link active" data-target="mcq">MCQs <span class="cnt">12</span></a>
+<a class="tab-link" data-target="fill">Fill in the Blanks <span class="cnt">8</span></a>
+<a class="tab-link" data-target="tf">True / False <span class="cnt">8</span></a>
+<a class="tab-link" data-target="ar">Assertion & Reason <span class="cnt">5</span></a>
+<a class="tab-link" data-target="error">Error Identification <span class="cnt">8</span></a>
+<a class="tab-link" data-target="output">Output-Based <span class="cnt">10</span></a>
+<a class="tab-link" data-target="programming">Programming <span class="cnt">8</span></a>
+                    </nav>
+                </div>
+            </aside>
+
+            <main class="w-full md:w-3/4 bg-gray-800 p-6 sm:p-8 rounded-xl shadow-2xl">
+<section id="mcq" class="content-section active">
+<h2>Multiple Choice Questions</h2>
+<p class="tab-intro">Click an option to check your answer.</p><ol class="qlist">
+<li id="q-bex-1">Which exception is raised by <code>int("12a")</code>?
+<ul class="opts"><li>(a) <code>TypeError</code></li><li>(b) <code>ValueError</code></li><li>(c) <code>NameError</code></li><li>(d) <code>SyntaxError</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) <code>ValueError</code></strong> — The argument has the right type (a string) but an invalid value for conversion.</div></li>
+<li id="q-bex-2">Which exception is raised when an index is out of range for a list?
+<ul class="opts"><li>(a) <code>KeyError</code></li><li>(b) <code>IndexError</code></li><li>(c) <code>ValueError</code></li><li>(d) <code>OverflowError</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) <code>IndexError</code></strong></div></li>
+<li id="q-bex-3">Which block is executed <em>whether or not</em> an exception occurs?
+<ul class="opts"><li>(a) <code>try</code></li><li>(b) <code>except</code></li><li>(c) <code>else</code></li><li>(d) <code>finally</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (d) <code>finally</code></strong></div></li>
+<li id="q-bex-4">The <code>else</code> block of a <code>try</code> statement runs when:
+<ul class="opts"><li>(a) an exception occurs in the try block</li><li>(b) no exception occurs in the try block</li><li>(c) the finally block raises an exception</li><li>(d) always</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) no exception occurs in the try block</strong></div></li>
+<li id="q-bex-5">What is the output?<pre><code class="language-python">try:
+    x = 5 / 0
+    print("A", end=" ")
+except ZeroDivisionError:
+    print("B", end=" ")
+finally:
+    print("C")</code></pre>
+<ul class="opts"><li>(a) <code>A</code></li><li>(b) <code>B</code></li><li>(c) <code>A C</code></li><li>(d) <code>B C</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (d) <code>B C</code></strong> — Division by zero raises <code>ZeroDivisionError</code>, so the except block prints B; finally always prints C.</div></li>
+<li id="q-bex-6">Which keyword is used to raise an exception deliberately?
+<ul class="opts"><li>(a) <code>throw</code></li><li>(b) <code>raise</code></li><li>(c) <code>except</code></li><li>(d) <code>error</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) <code>raise</code></strong></div></li>
+<li id="q-bex-7">Which exception is raised when an <code>assert</code> condition is <code>False</code>?
+<ul class="opts"><li>(a) <code>AssertError</code></li><li>(b) <code>AssertionError</code></li><li>(c) <code>ValueError</code></li><li>(d) <code>RuntimeError</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) <code>AssertionError</code></strong></div></li>
+<li id="q-bex-8">Which of the following is detected <em>before</em> the program starts running (and is therefore not handled by try-except in the same file)?
+<ul class="opts"><li>(a) <code>ZeroDivisionError</code></li><li>(b) <code>NameError</code></li><li>(c) <code>SyntaxError</code></li><li>(d) <code>ValueError</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (c) <code>SyntaxError</code></strong> — Syntax errors stop the whole file from being compiled; the others happen at run time and can be caught.</div></li>
+<li id="q-bex-9">Accessing <code>d["z"]</code> where <code>d = {"a": 1}</code> raises:
+<ul class="opts"><li>(a) <code>IndexError</code></li><li>(b) <code>KeyError</code></li><li>(c) <code>NameError</code></li><li>(d) <code>LookupFailure</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) <code>KeyError</code></strong></div></li>
+<li id="q-bex-10">What is the output?<pre><code class="language-python">try:
+    n = "5" + 1
+except ValueError:
+    print(1)
+except TypeError:
+    print(2)
+except:
+    print(3)</code></pre>
+<ul class="opts"><li>(a) <code>1</code></li><li>(b) <code>2</code></li><li>(c) <code>3</code></li><li>(d) <code>1</code> followed by an error message</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) <code>2</code></strong> — The first matching except block handles the exception; <code>"5" + 1</code> raises a TypeError.</div></li>
+<li id="q-bex-11">Opening a file that does not exist in read mode raises:
+<ul class="opts"><li>(a) <code>FileNotFoundError</code></li><li>(b) <code>EOFError</code></li><li>(c) <code>ImportError</code></li><li>(d) <code>KeyError</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (a) <code>FileNotFoundError</code></strong> — <code>FileNotFoundError</code> is a kind of <code>IOError</code> (in Python 3 <code>IOError</code> is another name for <code>OSError</code>).</div></li>
+<li id="q-bex-12"><code>pickle.load()</code> raises which exception when it reaches the end of a binary file?
+<ul class="opts"><li>(a) <code>IndexError</code></li><li>(b) <code>EOFError</code></li><li>(c) <code>IOError</code></li><li>(d) <code>StopError</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) <code>EOFError</code></strong></div></li>
+</ol>
+</section>
+<section id="fill" class="content-section">
+<h2>Fill in the Blanks</h2>
+<ol class="qlist">
+<li id="q-bex-13">An error that occurs while a syntactically correct program is running is called an ______.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>exception</strong> (run-time error)</div></li>
+<li id="q-bex-14">The code that may raise an exception is written in the ______ block.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>try</strong></div></li>
+<li id="q-bex-15">The block that handles an exception is the ______ block.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>except</strong></div></li>
+<li id="q-bex-16">Using a variable that has not been defined raises ______.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>NameError</strong></div></li>
+<li id="q-bex-17"><code>import maths</code> (a module that does not exist) raises ______.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>ModuleNotFoundError</strong>, a kind of <strong>ImportError</strong></div></li>
+<li id="q-bex-18">Pressing Ctrl+C while a program is waiting for input raises ______.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>KeyboardInterrupt</strong></div></li>
+<li id="q-bex-19">Syntactically invalid indentation in a program causes an ______.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>IndentationError</strong></div></li>
+<li id="q-bex-20">The statement <code>assert x &gt; 0, "x must be positive"</code> raises an ______ when x is −3.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>AssertionError</strong> (with the message "x must be positive")</div></li>
+</ol>
+</section>
+<section id="tf" class="content-section">
+<h2>True / False</h2>
+<ol class="qlist">
+<li id="q-bex-21">A <code>try</code> block can have more than one <code>except</code> block.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>True</strong></div></li>
+<li id="q-bex-22">The <code>finally</code> block is skipped if an exception is handled by an <code>except</code> block.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>False</strong> — <code>finally</code> always runs.</div></li>
+<li id="q-bex-23">An <code>except</code> block without an exception name catches every exception, so it must be the last except block.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>True</strong></div></li>
+<li id="q-bex-24">The <code>else</code> block of a try statement must come before the <code>except</code> blocks.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>False</strong> — Order: try → except… → else → finally.</div></li>
+<li id="q-bex-25"><code>SyntaxError</code> and <code>IndentationError</code> are detected when the program is being compiled, before it runs.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>True</strong></div></li>
+<li id="q-bex-26"><code>10 / 0</code> and <code>10 // 0</code> both raise <code>ZeroDivisionError</code>.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>True</strong></div></li>
+<li id="q-bex-27">After a matching handler completes normally, any finally block runs, then execution continues after the try statement.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>True</strong> — Control does not go back into the try block.</div></li>
+<li id="q-bex-28"><code>raise</code> can only be used inside an <code>except</code> block.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>False</strong> — It can be used anywhere, e.g. inside an if statement to report invalid data.</div></li>
+</ol>
+</section>
+<section id="ar" class="content-section">
+<h2>Assertion & Reason</h2>
+<p class="tab-intro">(a) Both A and R are true and R is the correct explanation of A. (b) Both A and R are true but R is not the correct explanation of A. (c) A is true but R is false. (d) A is false but R is true.</p><ol class="qlist">
+<li id="q-bex-29"><strong>Assertion (A):</strong> A program that divides by a number entered by the user should use try-except.<br><strong>Reason (R):</strong> If the user enters 0, a <code>ZeroDivisionError</code> occurs and the program would otherwise stop abruptly.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (a)</strong> Both A and R are true and R is the correct explanation of A.</div></li>
+<li id="q-bex-30"><strong>Assertion (A):</strong> The finally block is a good place to close a file.<br><strong>Reason (R):</strong> The finally block runs whether or not an exception occurs.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (a)</strong> Both A and R are true and R is the correct explanation of A.</div></li>
+<li id="q-bex-31"><strong>Assertion (A):</strong> <code>int("3.5")</code> returns 3.<br><strong>Reason (R):</strong> <code>int()</code> truncates a float towards zero.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (d)</strong> A is false but R is true. <code>int("3.5")</code> raises ValueError because "3.5" is not a valid integer string; R is true for a float such as <code>int(3.5)</code>.</div></li>
+<li id="q-bex-32"><strong>Assertion (A):</strong> A missing closing bracket in the same source file can be handled by its try-except statement.<br><strong>Reason (R):</strong> try-except handles exceptions that occur while the program is running.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (d)</strong> A is false but R is true. A missing bracket is a SyntaxError, found before the program runs, so try-except in the same program cannot catch it. R is true.</div></li>
+<li id="q-bex-33"><strong>Assertion (A):</strong> <code>except (ValueError, TypeError):</code> handles both exceptions.<br><strong>Reason (R):</strong> Several exception names can be grouped in a tuple in one except clause.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (a)</strong> Both A and R are true and R is the correct explanation of A.</div></li>
+</ol>
+</section>
+<section id="error" class="content-section">
+<h2>Error Identification</h2>
+<p class="tab-intro">Find the error, say what kind it is and rewrite the correct code.</p><ol class="qlist">
+<li id="q-bex-34">Identify the error.
+<pre><code class="language-python">try:
+    n = int("abc")
+except:
+    print("Some error")
+except ValueError:
+    print("Not a number")</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> <code>SyntaxError</code> — A bare <code>except:</code> catches everything, so it must be the <em>last</em> except clause ("default 'except:' must be last").<p class="sol-label">Corrected code:</p><pre><code class="language-python">try:
+    n = int("abc")
+except ValueError:
+    print("Not a number")
+except:
+    print("Some error")</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">Not a number</code></pre></div></li>
+<li id="q-bex-35">The program still crashes. Why? Correct it.
+<pre><code class="language-python">a, b = 10, 0
+try:
+    print(a / b)
+except ValueError:
+    print("Invalid input")</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> <code>ZeroDivisionError</code> — The exception raised is <code>ZeroDivisionError</code>, but only <code>ValueError</code> is handled, so it is not caught.<p class="sol-label">Corrected code:</p><pre><code class="language-python">a, b = 10, 0
+try:
+    print(a / b)
+except ZeroDivisionError:
+    print("Cannot divide by zero")</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">Cannot divide by zero</code></pre></div></li>
+<li id="q-bex-36">Identify the error.
+<pre><code class="language-python">try:
+    x = int("5")
+print(x)</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> <code>SyntaxError</code> — A <code>try</code> block must be followed by at least one <code>except</code> or a <code>finally</code> block.<p class="sol-label">Corrected code:</p><pre><code class="language-python">try:
+    x = int("5")
+except ValueError:
+    x = 0
+print(x)</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">5</code></pre></div></li>
+<li id="q-bex-37">The program should print a message instead of crashing, but it still stops with an error. Find it.
+<pre><code class="language-python">try:
+    n = 10 / 0
+except ZeroDivideError:
+    print("Cannot divide by zero")</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> <code>NameError</code> — The exception name is misspelt. When the ZeroDivisionError occurs, Python evaluates <code>ZeroDivideError</code> to match it and finds no such name, so a <code>NameError</code> is raised. The correct name is <code>ZeroDivisionError</code>.<p class="sol-label">Corrected code:</p><pre><code class="language-python">try:
+    n = 10 / 0
+except ZeroDivisionError:
+    print("Cannot divide by zero")</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">Cannot divide by zero</code></pre></div></li>
+<li id="q-bex-38">Identify the error in the order of blocks.
+<pre><code class="language-python">try:
+    print(10 / 2)
+finally:
+    print("Done")
+except ZeroDivisionError:
+    print("Error")</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> <code>SyntaxError</code> — <code>finally</code> must be the last block of the try statement.<p class="sol-label">Corrected code:</p><pre><code class="language-python">try:
+    print(10 / 2)
+except ZeroDivisionError:
+    print("Error")
+finally:
+    print("Done")</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">5.0
+Done</code></pre></div></li>
+<li id="q-bex-39">The function should reject negative marks, but it raises a different error. Correct the raise statement.
+<pre><code class="language-python">def set_marks(m):
+    if m &lt; 0:
+        raise "Marks cannot be negative"
+    return m
+
+print(set_marks(-5))</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> <code>TypeError</code> — Only exception objects can be raised; raising a string gives <code>TypeError: exceptions must derive from BaseException</code>.<p class="sol-label">Corrected code:</p><pre><code class="language-python">def set_marks(m):
+    if m &lt; 0:
+        raise ValueError("Marks cannot be negative")
+    return m
+
+try:
+    print(set_marks(-5))
+except ValueError as e:
+    print(e)</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">Marks cannot be negative</code></pre></div></li>
+<li id="q-bex-40">This should print the 4th element or a message if it does not exist. Find the error.
+<pre><code class="language-python">L = [1, 2, 3]
+try:
+    print(L[3])
+except KeyError:
+    print("No such element")</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> <code>IndexError</code> — A list index out of range raises <code>IndexError</code>, not <code>KeyError</code> (KeyError is for dictionaries).<p class="sol-label">Corrected code:</p><pre><code class="language-python">L = [1, 2, 3]
+try:
+    print(L[3])
+except IndexError:
+    print("No such element")</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">No such element</code></pre></div></li>
+<li id="q-bex-41">The program should keep asking until a valid integer is entered, but it stops at the first wrong input. Find the logical error.
+<pre><code class="language-python">while True:
+    try:
+        n = int(input("Enter a number: "))
+    except ValueError:
+        print("Try again")
+    break
+print("You entered", n)</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> <code>NameError</code> — <code>break</code> is outside the try block, so the loop always ends after one attempt. With wrong input, <code>n</code> is never assigned and the last line raises NameError. The <code>break</code> belongs inside <code>try</code>, after a successful conversion.<p class="sol-label">Corrected code:</p><pre><code class="language-python">while True:
+    try:
+        n = int(input("Enter a number: "))
+        break
+    except ValueError:
+        print("Try again")
+print("You entered", n)</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">Enter a number: abc
+Try again
+Enter a number: 7
+You entered 7</code></pre></div></li>
+</ol>
+</section>
+<section id="output" class="content-section">
+<h2>Output-Based Questions</h2>
+<p class="tab-intro">Remember: the rest of the try block is skipped after an exception; else runs only when there is no exception; finally always runs.</p><ol class="qlist">
+<li id="q-bex-42">Predict the output.
+<pre><code class="language-python">try:
+    L = [10, 20, 30]
+    print(L[1])
+    print(L[5])
+    print("End of try")
+except IndexError:
+    print("Index problem")
+print("Program continues")</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">20
+Index problem
+Program continues</code></pre><p class="sol-note">The statement after the error in the try block (<code>"End of try"</code>) is skipped.</p></div></li>
+<li id="q-bex-43">What is the output?
+<pre><code class="language-python">def divide(a, b):
+    try:
+        r = a // b
+    except ZeroDivisionError:
+        print("Divide by zero")
+        r = 0
+    else:
+        print("Division done")
+    finally:
+        print("Finished")
+    return r
+
+print(divide(9, 2))
+print(divide(9, 0))</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">Division done
+Finished
+4
+Divide by zero
+Finished
+0</code></pre></div></li>
+<li id="q-bex-44">Predict the output.
+<pre><code class="language-python">data = ["12", "x", "7", None]
+total = 0
+for item in data:
+    try:
+        total += int(item)
+    except ValueError:
+        print("Bad value:", item)
+    except TypeError:
+        print("Missing value")
+print("Total =", total)</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">Bad value: x
+Missing value
+Total = 19</code></pre><p class="sol-note"><code>int("x")</code> → ValueError; <code>int(None)</code> → TypeError.</p></div></li>
+<li id="q-bex-45">What is the output?
+<pre><code class="language-python">d = {"a": 1, "b": 2}
+for key in ["a", "c", "b"]:
+    try:
+        print(d[key], end=" ")
+    except KeyError:
+        print("?", end=" ")
+    finally:
+        print("|", end=" ")</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">1 | ? | 2 |</code></pre></div></li>
+<li id="q-bex-46">Predict the output.
+<pre><code class="language-python">def check(age):
+    if age &lt; 0:
+        raise ValueError("Age cannot be negative")
+    return age
+
+for a in [15, -2]:
+    try:
+        print("Age:", check(a))
+    except ValueError as e:
+        print("Error:", e)</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">Age: 15
+Error: Age cannot be negative</code></pre></div></li>
+<li id="q-bex-47">What is the output?
+<pre><code class="language-python">try:
+    x = 10
+    assert x &gt; 20, "x is too small"
+    print("Checked")
+except AssertionError as msg:
+    print(msg)</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">x is too small</code></pre></div></li>
+<li id="q-bex-48">Predict the output.
+<pre><code class="language-python">try:
+    print("A")
+    n = int("25")
+    print("B")
+except:
+    print("C")
+else:
+    print("D")
+finally:
+    print("E")</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">A
+B
+D
+E</code></pre><p class="sol-note">No exception occurs, so the else block (D) and the finally block (E) run; the except block is skipped.</p></div></li>
+<li id="q-bex-49">What is the output? (Nested function call inside try.)
+<pre><code class="language-python">def f(L, i):
+    return L[i] * 2
+
+nums = [4, 5]
+for i in range(3):
+    try:
+        print(f(nums, i))
+    except IndexError:
+        print("No element", i)</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">8
+10
+No element 2</code></pre><p class="sol-note">The IndexError raised inside <code>f()</code> is not handled there, so it passes back to the caller and is caught by its try statement.</p></div></li>
+<li id="q-bex-50">Predict the output.
+<pre><code class="language-python">values = [5, 0, "2"]
+for v in values:
+    try:
+        print(10 / v)
+    except ZeroDivisionError:
+        print("zero")
+    except TypeError:
+        print("type")</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">2.0
+zero
+type</code></pre></div></li>
+<li id="q-bex-51">What is the output?
+<pre><code class="language-python">count = 0
+for s in ["3", "4.5", "6", "seven"]:
+    try:
+        count += int(s)
+    except ValueError:
+        count -= 1
+print(count)</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">7</code></pre><p class="sol-note">3 − 1 ("4.5" is not an int string) + 6 − 1 ("seven") = 7.</p></div></li>
+</ol>
+</section>
+<section id="programming" class="content-section">
+<h2>Programming Questions</h2>
+<ol class="qlist">
+<li id="q-bex-52">Write a program that inputs two integers and prints their quotient. Handle <code>ValueError</code> (non-numeric input) and <code>ZeroDivisionError</code> with suitable messages.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">try:
+    a = int(input("Enter dividend: "))
+    b = int(input("Enter divisor: "))
+    print("Quotient =", a / b)
+except ValueError:
+    print("Please enter integers only")
+except ZeroDivisionError:
+    print("Divisor cannot be zero")</code></pre><p class="sol-label">Sample output, with the typed values:</p><pre class="out-box"><code class="language-plaintext">Enter dividend: 20
+Enter divisor: 0
+Divisor cannot be zero</code></pre><p class="sol-note">Sample input: 20 and 0.</p></div></li>
+<li id="q-bex-53">Write a function <code>safe_get(L, i)</code> that returns <code>L[i]</code>, or <code>None</code> if the integer index is out of range.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">def safe_get(L, i):
+    try:
+        return L[i]
+    except IndexError:
+        return None
+
+print(safe_get([10, 20, 30], 1))
+print(safe_get([10, 20, 30], 7))</code></pre><p class="sol-label">Sample output:</p><pre class="out-box"><code class="language-plaintext">20
+None</code></pre></div></li>
+<li id="q-bex-54">Write a program that keeps asking the user for an integer until a valid one is entered, and then prints its square.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">while True:
+    try:
+        n = int(input("Enter an integer: "))
+        break
+    except ValueError:
+        print("Invalid! Try again.")
+print("Square =", n * n)</code></pre><p class="sol-label">Sample output, with the typed values:</p><pre class="out-box"><code class="language-plaintext">Enter an integer: nine
+Invalid! Try again.
+Enter an integer: 9
+Square = 81</code></pre><p class="sol-note">Sample input: "nine" and then 9.</p></div></li>
+<li id="q-bex-55">Write a function <code>Withdraw(balance, amount)</code> that raises a <code>ValueError</code> if <code>amount</code> is more than <code>balance</code>, otherwise returns the new balance. Call it inside try-except.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">def Withdraw(balance, amount):
+    if amount &gt; balance:
+        raise ValueError("Insufficient balance")
+    return balance - amount
+
+try:
+    print(Withdraw(5000, 1200))
+    print(Withdraw(5000, 8000))
+except ValueError as e:
+    print("Error:", e)</code></pre><p class="sol-label">Sample output:</p><pre class="out-box"><code class="language-plaintext">3800
+Error: Insufficient balance</code></pre></div></li>
+<li id="q-bex-56">Write a program that reads and displays a text file whose name is entered by the user. If the file does not exist, display "File not found". Always print "Done" at the end using <code>finally</code>.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">name = input("File name: ")
+try:
+    f = open(name, "r")
+    print(f.read())
+    f.close()
+except FileNotFoundError:
+    print("File not found")
+finally:
+    print("Done")</code></pre><p class="sol-label">Sample output, with the typed values:</p><pre class="out-box"><code class="language-plaintext">File name: marks.txt
+File not found
+Done</code></pre><p class="sol-note">Sample run where marks.txt does not exist.</p></div></li>
+<li id="q-bex-57">Write a function <code>Average(L)</code> that returns the average of a list of numbers. It should return 0 for an empty list by handling <code>ZeroDivisionError</code>.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">def Average(L):
+    try:
+        return sum(L) / len(L)
+    except ZeroDivisionError:
+        return 0
+
+print(Average([10, 20, 30, 40]))
+print(Average([]))</code></pre><p class="sol-label">Sample output:</p><pre class="out-box"><code class="language-plaintext">25.0
+0</code></pre></div></li>
+<li id="q-bex-58">Write a program that converts every element of <code>["10", "abc", "30", "4x"]</code> to an integer and stores the valid ones in a new list, counting the invalid ones.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">items = ["10", "abc", "30", "4x"]
+valid = []
+bad = 0
+for s in items:
+    try:
+        valid.append(int(s))
+    except ValueError:
+        bad += 1
+print(valid, "Invalid:", bad)</code></pre><p class="sol-label">Sample output:</p><pre class="out-box"><code class="language-plaintext">[10, 30] Invalid: 2</code></pre></div></li>
+<li id="q-bex-59">A binary file <code>STUDENT.DAT</code> contains several pickled records (lists). Write a function <code>CountRec()</code> that reads the file until the end using <code>EOFError</code> and returns the number of records.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">import pickle
+
+def CountRec():
+    count = 0
+    with open("STUDENT.DAT", "rb") as f:
+        try:
+            while True:
+                pickle.load(f)
+                count += 1
+        except EOFError:
+            pass
+    return count
+
+print("Records:", CountRec())</code></pre><p class="sol-label">Sample output:</p><pre class="out-box"><code class="language-plaintext">Records: 3</code></pre><p class="sol-note">Output shown for a file with 3 records.</p></div></li>
+</ol>
+</section>
+            </main>
+        </div>
+        <footer class="text-center mt-12 text-sm text-gray-500">
+            <p>CBSE Class 12 Computer Science (083) · Board Practice Set · Every program and output on this page was run and checked in Python 3.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var tabs = document.querySelectorAll('.tab-link');
+            var sections = document.querySelectorAll('.content-section');
+            tabs.forEach(function (tab) {
+                tab.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    tabs.forEach(function (t) { t.classList.remove('active'); });
+                    sections.forEach(function (s) { s.classList.remove('active'); });
+                    tab.classList.add('active');
+                    document.getElementById(tab.dataset.target).classList.add('active');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+            document.querySelectorAll('.toggle-solution-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var sol = btn.nextElementSibling;
+                    if (!sol || !sol.classList.contains('solution')) return;
+                    var open = sol.style.display === 'block';
+                    sol.style.display = open ? 'none' : 'block';
+                    btn.textContent = open ? 'Show Answer' : 'Hide Answer';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

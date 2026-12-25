@@ -1,0 +1,716 @@
+{
+  "class11-q3.19": {
+    "date": "2026-12-07",
+    "correction": "Loop returns to the incoming decision edge, 4 mm above dec.north, instead of resetting sum and i.",
+    "pdf_method": "Incremental vector-path correction on physical page 18, content object 306; all other page content unchanged. TeX compilation unavailable in sandbox.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class11_CS_QuestionBank.pdf",
+        "original_sha256": "c832ff23e81e08c8c31f360693906181fcd099a3e828587d6bf79fa9a865adba",
+        "corrected_sha256": "c2c893ed07215a08af78fda9ca11ffbef3f5d013c2d090da05e6b717f5bf24f4"
+      },
+      {
+        "path": "sources/tex/CBSE_Class11_CS_QuestionBank.tex",
+        "original_sha256": "76fbde5e821d95a01353aa8c283db43ecc62ee22f93d878936897b148b3fde2e",
+        "corrected_sha256": "d86f84bbb69dd3dc4579d9d0311cbd96fa8447f5ebf1be2db9df2cbb92f77c03"
+      }
+    ]
+  },
+  "class11-q7.16": {
+    "date": "2026-12-24",
+    "correction": "The program gave the wrong second largest number when the first number was the largest, for example [90, 45, 12].",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class11_CS_QuestionBank.pdf",
+        "original_sha256": "c2c893ed07215a08af78fda9ca11ffbef3f5d013c2d090da05e6b717f5bf24f4",
+        "corrected_sha256": "01e5c1c186003e9047243e6b7370dd24ef467372f3ec96e719ced8eb0ca7beb3"
+      },
+      {
+        "path": "sources/tex/CBSE_Class11_CS_QuestionBank.tex",
+        "original_sha256": "d86f84bbb69dd3dc4579d9d0311cbd96fa8447f5ebf1be2db9df2cbb92f77c03",
+        "corrected_sha256": "35b7371294c03d3de5b389fa6967e797877a1f05b9f72f7569b9152e2c269aa3"
+      }
+    ]
+  },
+  "class11-q5.15": {
+    "date": "2026-12-24",
+    "correction": "With // every term is 0, also the last one (5 // 6 is 0).",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class11_CS_QuestionBank.pdf",
+        "original_sha256": "c2c893ed07215a08af78fda9ca11ffbef3f5d013c2d090da05e6b717f5bf24f4",
+        "corrected_sha256": "01e5c1c186003e9047243e6b7370dd24ef467372f3ec96e719ced8eb0ca7beb3"
+      },
+      {
+        "path": "sources/tex/CBSE_Class11_CS_QuestionBank.tex",
+        "original_sha256": "d86f84bbb69dd3dc4579d9d0311cbd96fa8447f5ebf1be2db9df2cbb92f77c03",
+        "corrected_sha256": "35b7371294c03d3de5b389fa6967e797877a1f05b9f72f7569b9152e2c269aa3"
+      }
+    ]
+  },
+  "class11-q1.19": {
+    "date": "2026-12-24",
+    "correction": "Cost per byte falls in the same order as speed. Only capacity goes the other way.",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class11_CS_QuestionBank.pdf",
+        "original_sha256": "c2c893ed07215a08af78fda9ca11ffbef3f5d013c2d090da05e6b717f5bf24f4",
+        "corrected_sha256": "01e5c1c186003e9047243e6b7370dd24ef467372f3ec96e719ced8eb0ca7beb3"
+      },
+      {
+        "path": "sources/tex/CBSE_Class11_CS_QuestionBank.tex",
+        "original_sha256": "d86f84bbb69dd3dc4579d9d0311cbd96fa8447f5ebf1be2db9df2cbb92f77c03",
+        "corrected_sha256": "35b7371294c03d3de5b389fa6967e797877a1f05b9f72f7569b9152e2c269aa3"
+      }
+    ]
+  },
+  "class11-q2.12": {
+    "date": "2026-12-24",
+    "correction": "ISCII was developed by the Department of Electronics. The Bureau of Indian Standards adopted it in 1991 as IS 13194.",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class11_CS_QuestionBank.pdf",
+        "original_sha256": "c2c893ed07215a08af78fda9ca11ffbef3f5d013c2d090da05e6b717f5bf24f4",
+        "corrected_sha256": "01e5c1c186003e9047243e6b7370dd24ef467372f3ec96e719ced8eb0ca7beb3"
+      },
+      {
+        "path": "sources/tex/CBSE_Class11_CS_QuestionBank.tex",
+        "original_sha256": "d86f84bbb69dd3dc4579d9d0311cbd96fa8447f5ebf1be2db9df2cbb92f77c03",
+        "corrected_sha256": "35b7371294c03d3de5b389fa6967e797877a1f05b9f72f7569b9152e2c269aa3"
+      }
+    ]
+  },
+  "class11-q11.16": {
+    "date": "2026-12-24",
+    "correction": "Section 43 gives compensation for damage. It is not one of the offences (Sections 65 to 78). The same act done dishonestly is an offence under Section 66.",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class11_CS_QuestionBank.pdf",
+        "original_sha256": "c2c893ed07215a08af78fda9ca11ffbef3f5d013c2d090da05e6b717f5bf24f4",
+        "corrected_sha256": "01e5c1c186003e9047243e6b7370dd24ef467372f3ec96e719ced8eb0ca7beb3"
+      },
+      {
+        "path": "sources/tex/CBSE_Class11_CS_QuestionBank.tex",
+        "original_sha256": "d86f84bbb69dd3dc4579d9d0311cbd96fa8447f5ebf1be2db9df2cbb92f77c03",
+        "corrected_sha256": "35b7371294c03d3de5b389fa6967e797877a1f05b9f72f7569b9152e2c269aa3"
+      }
+    ]
+  },
+  "class11-q7.19": {
+    "date": "2026-12-24",
+    "correction": "The reason said that B comes before A in the alphabet.",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class11_CS_QuestionBank.pdf",
+        "original_sha256": "c2c893ed07215a08af78fda9ca11ffbef3f5d013c2d090da05e6b717f5bf24f4",
+        "corrected_sha256": "01e5c1c186003e9047243e6b7370dd24ef467372f3ec96e719ced8eb0ca7beb3"
+      },
+      {
+        "path": "sources/tex/CBSE_Class11_CS_QuestionBank.tex",
+        "original_sha256": "d86f84bbb69dd3dc4579d9d0311cbd96fa8447f5ebf1be2db9df2cbb92f77c03",
+        "corrected_sha256": "35b7371294c03d3de5b389fa6967e797877a1f05b9f72f7569b9152e2c269aa3"
+      }
+    ]
+  },
+  "class11-q4.17": {
+    "date": "2026-12-24",
+    "correction": "The answer named a missing bracket. Only the closing quote is missing.",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class11_CS_QuestionBank.pdf",
+        "original_sha256": "c2c893ed07215a08af78fda9ca11ffbef3f5d013c2d090da05e6b717f5bf24f4",
+        "corrected_sha256": "01e5c1c186003e9047243e6b7370dd24ef467372f3ec96e719ced8eb0ca7beb3"
+      },
+      {
+        "path": "sources/tex/CBSE_Class11_CS_QuestionBank.tex",
+        "original_sha256": "d86f84bbb69dd3dc4579d9d0311cbd96fa8447f5ebf1be2db9df2cbb92f77c03",
+        "corrected_sha256": "35b7371294c03d3de5b389fa6967e797877a1f05b9f72f7569b9152e2c269aa3"
+      }
+    ]
+  },
+  "binary-csv-q38": {
+    "date": "2026-12-24",
+    "correction": "seek(0, 2) and seek(0, 1) are also allowed in text mode.",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class12_Binary_CSV_QuestionBank.pdf",
+        "original_sha256": "104b7e3fa26b49c386f831d498055ddec52448969af6f6ffca79c78d24b4d06f",
+        "corrected_sha256": "c9d81a6aacd32bc2ea509b26b6edf74b70e3d5d9e4dd73c4472e27b5f01f55a9"
+      },
+      {
+        "path": "sources/tex/CBSE_Class12_Binary_CSV_QuestionBank.tex",
+        "original_sha256": "2b4d704a7af61365d7e599677d9eeae10cbb2ed44334c062e7fa478790dfb8cf",
+        "corrected_sha256": "d9f77446a87fec3c1654e04cb1ddf9c790720e3b4758f62482854d26887fefe4"
+      }
+    ]
+  },
+  "binary-csv-q164": {
+    "date": "2026-12-24",
+    "correction": "Statement (d) was called true without a limit, but input() raises EOFError too. The promised figures were not in the next question, so they are now in the answer.",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class12_Binary_CSV_QuestionBank.pdf",
+        "original_sha256": "104b7e3fa26b49c386f831d498055ddec52448969af6f6ffca79c78d24b4d06f",
+        "corrected_sha256": "c9d81a6aacd32bc2ea509b26b6edf74b70e3d5d9e4dd73c4472e27b5f01f55a9"
+      },
+      {
+        "path": "sources/tex/CBSE_Class12_Binary_CSV_QuestionBank.tex",
+        "original_sha256": "2b4d704a7af61365d7e599677d9eeae10cbb2ed44334c062e7fa478790dfb8cf",
+        "corrected_sha256": "d9f77446a87fec3c1654e04cb1ddf9c790720e3b4758f62482854d26887fefe4"
+      }
+    ]
+  },
+  "binary-csv-q170": {
+    "date": "2026-12-24",
+    "correction": "The reason was false: one CSV file can be read with readline() and with next(reader).",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class12_Binary_CSV_QuestionBank.pdf",
+        "original_sha256": "104b7e3fa26b49c386f831d498055ddec52448969af6f6ffca79c78d24b4d06f",
+        "corrected_sha256": "c9d81a6aacd32bc2ea509b26b6edf74b70e3d5d9e4dd73c4472e27b5f01f55a9"
+      },
+      {
+        "path": "sources/tex/CBSE_Class12_Binary_CSV_QuestionBank.tex",
+        "original_sha256": "2b4d704a7af61365d7e599677d9eeae10cbb2ed44334c062e7fa478790dfb8cf",
+        "corrected_sha256": "d9f77446a87fec3c1654e04cb1ddf9c790720e3b4758f62482854d26887fefe4"
+      }
+    ]
+  },
+  "binary-csv-q171": {
+    "date": "2026-12-24",
+    "correction": "Mode b is not only for pickle. It is for every binary file, for example pictures.",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class12_Binary_CSV_QuestionBank.pdf",
+        "original_sha256": "104b7e3fa26b49c386f831d498055ddec52448969af6f6ffca79c78d24b4d06f",
+        "corrected_sha256": "c9d81a6aacd32bc2ea509b26b6edf74b70e3d5d9e4dd73c4472e27b5f01f55a9"
+      },
+      {
+        "path": "sources/tex/CBSE_Class12_Binary_CSV_QuestionBank.tex",
+        "original_sha256": "2b4d704a7af61365d7e599677d9eeae10cbb2ed44334c062e7fa478790dfb8cf",
+        "corrected_sha256": "d9f77446a87fec3c1654e04cb1ddf9c790720e3b4758f62482854d26887fefe4"
+      }
+    ]
+  },
+  "binary-csv-q174": {
+    "date": "2026-12-24",
+    "correction": "With the usual Windows encoding (cp1252) the error is TypeError.",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class12_Binary_CSV_QuestionBank.pdf",
+        "original_sha256": "104b7e3fa26b49c386f831d498055ddec52448969af6f6ffca79c78d24b4d06f",
+        "corrected_sha256": "c9d81a6aacd32bc2ea509b26b6edf74b70e3d5d9e4dd73c4472e27b5f01f55a9"
+      },
+      {
+        "path": "sources/tex/CBSE_Class12_Binary_CSV_QuestionBank.tex",
+        "original_sha256": "2b4d704a7af61365d7e599677d9eeae10cbb2ed44334c062e7fa478790dfb8cf",
+        "corrected_sha256": "d9f77446a87fec3c1654e04cb1ddf9c790720e3b4758f62482854d26887fefe4"
+      }
+    ]
+  },
+  "binary-csv-q65": {
+    "date": "2026-12-24",
+    "correction": "The question asks for APPENDREC() without parameters. A note tells how to read the values.",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class12_Binary_CSV_QuestionBank.pdf",
+        "original_sha256": "104b7e3fa26b49c386f831d498055ddec52448969af6f6ffca79c78d24b4d06f",
+        "corrected_sha256": "c9d81a6aacd32bc2ea509b26b6edf74b70e3d5d9e4dd73c4472e27b5f01f55a9"
+      },
+      {
+        "path": "sources/tex/CBSE_Class12_Binary_CSV_QuestionBank.tex",
+        "original_sha256": "2b4d704a7af61365d7e599677d9eeae10cbb2ed44334c062e7fa478790dfb8cf",
+        "corrected_sha256": "d9f77446a87fec3c1654e04cb1ddf9c790720e3b4758f62482854d26887fefe4"
+      }
+    ]
+  },
+  "binary-csv-q159": {
+    "date": "2026-12-24",
+    "correction": "The question does not say that the file has a heading row. A note tells what to do without one.",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class12_Binary_CSV_QuestionBank.pdf",
+        "original_sha256": "104b7e3fa26b49c386f831d498055ddec52448969af6f6ffca79c78d24b4d06f",
+        "corrected_sha256": "c9d81a6aacd32bc2ea509b26b6edf74b70e3d5d9e4dd73c4472e27b5f01f55a9"
+      },
+      {
+        "path": "sources/tex/CBSE_Class12_Binary_CSV_QuestionBank.tex",
+        "original_sha256": "2b4d704a7af61365d7e599677d9eeae10cbb2ed44334c062e7fa478790dfb8cf",
+        "corrected_sha256": "d9f77446a87fec3c1654e04cb1ddf9c790720e3b4758f62482854d26887fefe4"
+      }
+    ]
+  },
+  "binary-csv-q76": {
+    "date": "2026-12-24",
+    "correction": "The output showed two lines that the three calls do not print. They are the records in the file afterwards.",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class12_Binary_CSV_QuestionBank.pdf",
+        "original_sha256": "104b7e3fa26b49c386f831d498055ddec52448969af6f6ffca79c78d24b4d06f",
+        "corrected_sha256": "c9d81a6aacd32bc2ea509b26b6edf74b70e3d5d9e4dd73c4472e27b5f01f55a9"
+      },
+      {
+        "path": "sources/tex/CBSE_Class12_Binary_CSV_QuestionBank.tex",
+        "original_sha256": "2b4d704a7af61365d7e599677d9eeae10cbb2ed44334c062e7fa478790dfb8cf",
+        "corrected_sha256": "d9f77446a87fec3c1654e04cb1ddf9c790720e3b4758f62482854d26887fefe4"
+      }
+    ]
+  },
+  "binary-csv-q75": {
+    "date": "2026-12-24",
+    "correction": "The question writes ADDBOOK() without parameters, the answer has three. A sentence explains it.",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class12_Binary_CSV_QuestionBank.pdf",
+        "original_sha256": "104b7e3fa26b49c386f831d498055ddec52448969af6f6ffca79c78d24b4d06f",
+        "corrected_sha256": "c9d81a6aacd32bc2ea509b26b6edf74b70e3d5d9e4dd73c4472e27b5f01f55a9"
+      },
+      {
+        "path": "sources/tex/CBSE_Class12_Binary_CSV_QuestionBank.tex",
+        "original_sha256": "2b4d704a7af61365d7e599677d9eeae10cbb2ed44334c062e7fa478790dfb8cf",
+        "corrected_sha256": "d9f77446a87fec3c1654e04cb1ddf9c790720e3b4758f62482854d26887fefe4"
+      }
+    ]
+  },
+  "binary-csv-q66": {
+    "date": "2026-12-24",
+    "correction": "The output box also showed the records of the file, which the program does not print. They are now in a box of their own, \"File contents\".",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class12_Binary_CSV_QuestionBank.pdf",
+        "original_sha256": "104b7e3fa26b49c386f831d498055ddec52448969af6f6ffca79c78d24b4d06f",
+        "corrected_sha256": "c9d81a6aacd32bc2ea509b26b6edf74b70e3d5d9e4dd73c4472e27b5f01f55a9"
+      },
+      {
+        "path": "sources/tex/CBSE_Class12_Binary_CSV_QuestionBank.tex",
+        "original_sha256": "2b4d704a7af61365d7e599677d9eeae10cbb2ed44334c062e7fa478790dfb8cf",
+        "corrected_sha256": "d9f77446a87fec3c1654e04cb1ddf9c790720e3b4758f62482854d26887fefe4"
+      }
+    ]
+  },
+  "binary-csv-q67": {
+    "date": "2026-12-24",
+    "correction": "The output box also showed the records of the file, which the program does not print. They are now in a box of their own, \"File contents\".",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class12_Binary_CSV_QuestionBank.pdf",
+        "original_sha256": "104b7e3fa26b49c386f831d498055ddec52448969af6f6ffca79c78d24b4d06f",
+        "corrected_sha256": "c9d81a6aacd32bc2ea509b26b6edf74b70e3d5d9e4dd73c4472e27b5f01f55a9"
+      },
+      {
+        "path": "sources/tex/CBSE_Class12_Binary_CSV_QuestionBank.tex",
+        "original_sha256": "2b4d704a7af61365d7e599677d9eeae10cbb2ed44334c062e7fa478790dfb8cf",
+        "corrected_sha256": "d9f77446a87fec3c1654e04cb1ddf9c790720e3b4758f62482854d26887fefe4"
+      }
+    ]
+  },
+  "binary-csv-q68": {
+    "date": "2026-12-24",
+    "correction": "The output box also showed the records of the file, which the program does not print. They are now in a box of their own, \"File contents\".",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class12_Binary_CSV_QuestionBank.pdf",
+        "original_sha256": "104b7e3fa26b49c386f831d498055ddec52448969af6f6ffca79c78d24b4d06f",
+        "corrected_sha256": "c9d81a6aacd32bc2ea509b26b6edf74b70e3d5d9e4dd73c4472e27b5f01f55a9"
+      },
+      {
+        "path": "sources/tex/CBSE_Class12_Binary_CSV_QuestionBank.tex",
+        "original_sha256": "2b4d704a7af61365d7e599677d9eeae10cbb2ed44334c062e7fa478790dfb8cf",
+        "corrected_sha256": "d9f77446a87fec3c1654e04cb1ddf9c790720e3b4758f62482854d26887fefe4"
+      }
+    ]
+  },
+  "binary-csv-q78": {
+    "date": "2026-12-24",
+    "correction": "The output box also showed the records of the file, which the program does not print. They are now in a box of their own, \"File contents\".",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class12_Binary_CSV_QuestionBank.pdf",
+        "original_sha256": "104b7e3fa26b49c386f831d498055ddec52448969af6f6ffca79c78d24b4d06f",
+        "corrected_sha256": "c9d81a6aacd32bc2ea509b26b6edf74b70e3d5d9e4dd73c4472e27b5f01f55a9"
+      },
+      {
+        "path": "sources/tex/CBSE_Class12_Binary_CSV_QuestionBank.tex",
+        "original_sha256": "2b4d704a7af61365d7e599677d9eeae10cbb2ed44334c062e7fa478790dfb8cf",
+        "corrected_sha256": "d9f77446a87fec3c1654e04cb1ddf9c790720e3b4758f62482854d26887fefe4"
+      }
+    ]
+  },
+  "binary-csv-q139": {
+    "date": "2026-12-24",
+    "correction": "The output box also showed the records of the file, which the program does not print. They are now in a box of their own, \"File contents\".",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class12_Binary_CSV_QuestionBank.pdf",
+        "original_sha256": "104b7e3fa26b49c386f831d498055ddec52448969af6f6ffca79c78d24b4d06f",
+        "corrected_sha256": "c9d81a6aacd32bc2ea509b26b6edf74b70e3d5d9e4dd73c4472e27b5f01f55a9"
+      },
+      {
+        "path": "sources/tex/CBSE_Class12_Binary_CSV_QuestionBank.tex",
+        "original_sha256": "2b4d704a7af61365d7e599677d9eeae10cbb2ed44334c062e7fa478790dfb8cf",
+        "corrected_sha256": "d9f77446a87fec3c1654e04cb1ddf9c790720e3b4758f62482854d26887fefe4"
+      }
+    ]
+  },
+  "networks-q60": {
+    "date": "2026-12-24",
+    "correction": "The solution accepts the layout with the least total cable, but did not say that this layout needs no repeater (no run is longer than 100 m).",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class12_Computer_Networks.pdf",
+        "original_sha256": "8039234876f1980aa5ec358410d1cdf65cf3a10fd8946ff6482f5049305805b0",
+        "corrected_sha256": "bd8207c4faea1ddffbe1e2e91ebb7332803b7e8c168d4687037671c84c3dcc91"
+      },
+      {
+        "path": "sources/tex/CBSE_Class12_Computer_Networks.tex",
+        "original_sha256": "1563d88e0f1f6f9d70280ace704e55e2d0ea680b2d099724e0912aad919311d0",
+        "corrected_sha256": "59ffd03d1cd2e3a02a15b6877504114a273cbffb90508a83fe06948d0a2be6fd"
+      }
+    ]
+  },
+  "networks-q61": {
+    "date": "2026-12-24",
+    "correction": "The solution accepts the layout with the least total cable, but did not say that this layout needs no repeater (no run is longer than 100 m).",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class12_Computer_Networks.pdf",
+        "original_sha256": "8039234876f1980aa5ec358410d1cdf65cf3a10fd8946ff6482f5049305805b0",
+        "corrected_sha256": "bd8207c4faea1ddffbe1e2e91ebb7332803b7e8c168d4687037671c84c3dcc91"
+      },
+      {
+        "path": "sources/tex/CBSE_Class12_Computer_Networks.tex",
+        "original_sha256": "1563d88e0f1f6f9d70280ace704e55e2d0ea680b2d099724e0912aad919311d0",
+        "corrected_sha256": "59ffd03d1cd2e3a02a15b6877504114a273cbffb90508a83fe06948d0a2be6fd"
+      }
+    ]
+  },
+  "networks-q62": {
+    "date": "2026-12-24",
+    "correction": "The solution accepts the layout with the least total cable, but did not say that this layout needs no repeater (no run is longer than 100 m).",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class12_Computer_Networks.pdf",
+        "original_sha256": "8039234876f1980aa5ec358410d1cdf65cf3a10fd8946ff6482f5049305805b0",
+        "corrected_sha256": "bd8207c4faea1ddffbe1e2e91ebb7332803b7e8c168d4687037671c84c3dcc91"
+      },
+      {
+        "path": "sources/tex/CBSE_Class12_Computer_Networks.tex",
+        "original_sha256": "1563d88e0f1f6f9d70280ace704e55e2d0ea680b2d099724e0912aad919311d0",
+        "corrected_sha256": "59ffd03d1cd2e3a02a15b6877504114a273cbffb90508a83fe06948d0a2be6fd"
+      }
+    ]
+  },
+  "networks-q63": {
+    "date": "2026-12-24",
+    "correction": "The solution accepts the layout with the least total cable, but did not say that this layout needs no repeater (no run is longer than 100 m).",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class12_Computer_Networks.pdf",
+        "original_sha256": "8039234876f1980aa5ec358410d1cdf65cf3a10fd8946ff6482f5049305805b0",
+        "corrected_sha256": "bd8207c4faea1ddffbe1e2e91ebb7332803b7e8c168d4687037671c84c3dcc91"
+      },
+      {
+        "path": "sources/tex/CBSE_Class12_Computer_Networks.tex",
+        "original_sha256": "1563d88e0f1f6f9d70280ace704e55e2d0ea680b2d099724e0912aad919311d0",
+        "corrected_sha256": "59ffd03d1cd2e3a02a15b6877504114a273cbffb90508a83fe06948d0a2be6fd"
+      }
+    ]
+  },
+  "networks-q64": {
+    "date": "2026-12-24",
+    "correction": "The solution accepts the layout with the least total cable, but did not say that this layout needs no repeater (no run is longer than 100 m).",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class12_Computer_Networks.pdf",
+        "original_sha256": "8039234876f1980aa5ec358410d1cdf65cf3a10fd8946ff6482f5049305805b0",
+        "corrected_sha256": "bd8207c4faea1ddffbe1e2e91ebb7332803b7e8c168d4687037671c84c3dcc91"
+      },
+      {
+        "path": "sources/tex/CBSE_Class12_Computer_Networks.tex",
+        "original_sha256": "1563d88e0f1f6f9d70280ace704e55e2d0ea680b2d099724e0912aad919311d0",
+        "corrected_sha256": "59ffd03d1cd2e3a02a15b6877504114a273cbffb90508a83fe06948d0a2be6fd"
+      }
+    ]
+  },
+  "networks-q65": {
+    "date": "2026-12-24",
+    "correction": "The solution accepts the layout with the least total cable, but did not say that this layout needs no repeater (no run is longer than 100 m).",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class12_Computer_Networks.pdf",
+        "original_sha256": "8039234876f1980aa5ec358410d1cdf65cf3a10fd8946ff6482f5049305805b0",
+        "corrected_sha256": "bd8207c4faea1ddffbe1e2e91ebb7332803b7e8c168d4687037671c84c3dcc91"
+      },
+      {
+        "path": "sources/tex/CBSE_Class12_Computer_Networks.tex",
+        "original_sha256": "1563d88e0f1f6f9d70280ace704e55e2d0ea680b2d099724e0912aad919311d0",
+        "corrected_sha256": "59ffd03d1cd2e3a02a15b6877504114a273cbffb90508a83fe06948d0a2be6fd"
+      }
+    ]
+  },
+  "networks-q70": {
+    "date": "2026-12-24",
+    "correction": "The solution accepts the layout with the least total cable, but did not say that this layout needs no repeater (no run is longer than 100 m).",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class12_Computer_Networks.pdf",
+        "original_sha256": "8039234876f1980aa5ec358410d1cdf65cf3a10fd8946ff6482f5049305805b0",
+        "corrected_sha256": "bd8207c4faea1ddffbe1e2e91ebb7332803b7e8c168d4687037671c84c3dcc91"
+      },
+      {
+        "path": "sources/tex/CBSE_Class12_Computer_Networks.tex",
+        "original_sha256": "1563d88e0f1f6f9d70280ace704e55e2d0ea680b2d099724e0912aad919311d0",
+        "corrected_sha256": "59ffd03d1cd2e3a02a15b6877504114a273cbffb90508a83fe06948d0a2be6fd"
+      }
+    ]
+  },
+  "networks-q71": {
+    "date": "2026-12-24",
+    "correction": "The solution accepts the layout with the least total cable, but did not say that this layout needs no repeater (no run is longer than 100 m).",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class12_Computer_Networks.pdf",
+        "original_sha256": "8039234876f1980aa5ec358410d1cdf65cf3a10fd8946ff6482f5049305805b0",
+        "corrected_sha256": "bd8207c4faea1ddffbe1e2e91ebb7332803b7e8c168d4687037671c84c3dcc91"
+      },
+      {
+        "path": "sources/tex/CBSE_Class12_Computer_Networks.tex",
+        "original_sha256": "1563d88e0f1f6f9d70280ace704e55e2d0ea680b2d099724e0912aad919311d0",
+        "corrected_sha256": "59ffd03d1cd2e3a02a15b6877504114a273cbffb90508a83fe06948d0a2be6fd"
+      }
+    ]
+  },
+  "sql-q27": {
+    "date": "2026-12-24",
+    "correction": "One employee has DeptNo 40, which is not in DEPT, so MySQL would refuse the foreign key for this row.",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class12_Database_SQL.pdf",
+        "original_sha256": "35986107ad92724a47c1b7dee7c5377bffcee909dc025ca2d15c4c7747ad436e",
+        "corrected_sha256": "de4b2df9c36c15c7147977ff35fe578c8d52575522e4944a3be037d81c5ee2d9"
+      },
+      {
+        "path": "sources/tex/CBSE_Class12_Database_SQL.tex",
+        "original_sha256": "ce69da1511d95118960c57383e62aa91b97e35e8132c9a9a221f989745faa198",
+        "corrected_sha256": "ae4d256744f14628f1a85a36f613789aafbe466035fd1e7aab1b25c520aac018"
+      }
+    ]
+  },
+  "exceptions-q48": {
+    "date": "2026-12-24",
+    "correction": "The sample output did not agree with the records of STUDENT.DAT used in the other questions and in the Run boxes.",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class12_Exception_Handling.pdf",
+        "original_sha256": "2009e8b9d93132aec4f31d15bc72f2fc0fdc73298a8743440ba63ff7f861276a",
+        "corrected_sha256": "8350fae8693b20be19216a990d8ae7374b9c48ed15d533e9216368698a9af1e0"
+      },
+      {
+        "path": "sources/tex/CBSE_Class12_Exception_Handling.tex",
+        "original_sha256": "70fa79574d9f6822d226676bb9544e4e504089daf4ade8c165f3b787238a55e8",
+        "corrected_sha256": "b509fa38070e76fd401cfbacf420486ca3c47fdb743ca64a245b5eb237ca6bff"
+      }
+    ]
+  },
+  "exceptions-q26": {
+    "date": "2026-12-24",
+    "correction": "At the end of a text file read() gives an empty string and no EOFError.",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class12_Exception_Handling.pdf",
+        "original_sha256": "2009e8b9d93132aec4f31d15bc72f2fc0fdc73298a8743440ba63ff7f861276a",
+        "corrected_sha256": "8350fae8693b20be19216a990d8ae7374b9c48ed15d533e9216368698a9af1e0"
+      },
+      {
+        "path": "sources/tex/CBSE_Class12_Exception_Handling.tex",
+        "original_sha256": "70fa79574d9f6822d226676bb9544e4e504089daf4ade8c165f3b787238a55e8",
+        "corrected_sha256": "b509fa38070e76fd401cfbacf420486ca3c47fdb743ca64a245b5eb237ca6bff"
+      }
+    ]
+  },
+  "text-files-q64": {
+    "date": "2026-12-24",
+    "correction": "Counted lines with \"smiles\" too. Now compares whole words.",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class12_FileHandling_TextFiles.pdf",
+        "original_sha256": "a69f41321c143fd4ce8d1d6df2e899e63ce4a46376ff13063b22e39d315f6a0f",
+        "corrected_sha256": "360b04278ee72cd2ca1dd00446b7ab3d5610ca41d645808b0ae3c7987f9f8ecb"
+      },
+      {
+        "path": "sources/tex/CBSE_Class12_FileHandling_TextFiles.tex",
+        "original_sha256": "18af9d245523e93ed20cf5cd6515e2e64ecb50fe3e4ec899d5b2921c4fb5f32b",
+        "corrected_sha256": "feb4556eb1fe72cd03efb4b26b45aa2c0773021f91a7a50bc80c6a6dd42d636c"
+      }
+    ]
+  },
+  "text-files-q67": {
+    "date": "2026-12-24",
+    "correction": "Copied lines with \"there\" too. Now compares whole words.",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class12_FileHandling_TextFiles.pdf",
+        "original_sha256": "a69f41321c143fd4ce8d1d6df2e899e63ce4a46376ff13063b22e39d315f6a0f",
+        "corrected_sha256": "360b04278ee72cd2ca1dd00446b7ab3d5610ca41d645808b0ae3c7987f9f8ecb"
+      },
+      {
+        "path": "sources/tex/CBSE_Class12_FileHandling_TextFiles.tex",
+        "original_sha256": "18af9d245523e93ed20cf5cd6515e2e64ecb50fe3e4ec899d5b2921c4fb5f32b",
+        "corrected_sha256": "feb4556eb1fe72cd03efb4b26b45aa2c0773021f91a7a50bc80c6a6dd42d636c"
+      }
+    ]
+  },
+  "text-files-q20": {
+    "date": "2026-12-24",
+    "correction": "A text file can be smaller (54 bytes against 139 bytes for the same five records), so the assertion is true. The key (d) became (b).",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class12_FileHandling_TextFiles.pdf",
+        "original_sha256": "a69f41321c143fd4ce8d1d6df2e899e63ce4a46376ff13063b22e39d315f6a0f",
+        "corrected_sha256": "360b04278ee72cd2ca1dd00446b7ab3d5610ca41d645808b0ae3c7987f9f8ecb"
+      },
+      {
+        "path": "sources/tex/CBSE_Class12_FileHandling_TextFiles.tex",
+        "original_sha256": "18af9d245523e93ed20cf5cd6515e2e64ecb50fe3e4ec899d5b2921c4fb5f32b",
+        "corrected_sha256": "feb4556eb1fe72cd03efb4b26b45aa2c0773021f91a7a50bc80c6a6dd42d636c"
+      }
+    ]
+  },
+  "text-files-q66": {
+    "date": "2026-12-24",
+    "correction": "\"Total letters = 87\" counted three full stops as letters. There are 84 letters.",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class12_FileHandling_TextFiles.pdf",
+        "original_sha256": "a69f41321c143fd4ce8d1d6df2e899e63ce4a46376ff13063b22e39d315f6a0f",
+        "corrected_sha256": "360b04278ee72cd2ca1dd00446b7ab3d5610ca41d645808b0ae3c7987f9f8ecb"
+      },
+      {
+        "path": "sources/tex/CBSE_Class12_FileHandling_TextFiles.tex",
+        "original_sha256": "18af9d245523e93ed20cf5cd6515e2e64ecb50fe3e4ec899d5b2921c4fb5f32b",
+        "corrected_sha256": "feb4556eb1fe72cd03efb4b26b45aa2c0773021f91a7a50bc80c6a6dd42d636c"
+      }
+    ]
+  },
+  "functions-q85": {
+    "date": "2026-12-24",
+    "correction": "The last line of the program was printed twice.",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class12_Functions_QuestionBank.pdf",
+        "original_sha256": "50978eeab96ed92c8e533367e650b75f9cbd8999a404e7fdce3c751ce72c858c",
+        "corrected_sha256": "72f354e8c32a84e501389d17dbac1b435f2f26fe18f77544ca9d78863446a3e6"
+      },
+      {
+        "path": "sources/tex/CBSE_Class12_Functions_QuestionBank.tex",
+        "original_sha256": "a65474f892162b5fdd74c9f472255420d264a3d9df22ba74159b94a9ab3f01ef",
+        "corrected_sha256": "5374ea322e7038bbdd7f2c7cd8346d13326ac63738140048be5109b4b05ba77a"
+      }
+    ]
+  },
+  "functions-q87": {
+    "date": "2026-12-24",
+    "correction": "The last line of the program was printed twice.",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class12_Functions_QuestionBank.pdf",
+        "original_sha256": "50978eeab96ed92c8e533367e650b75f9cbd8999a404e7fdce3c751ce72c858c",
+        "corrected_sha256": "72f354e8c32a84e501389d17dbac1b435f2f26fe18f77544ca9d78863446a3e6"
+      },
+      {
+        "path": "sources/tex/CBSE_Class12_Functions_QuestionBank.tex",
+        "original_sha256": "a65474f892162b5fdd74c9f472255420d264a3d9df22ba74159b94a9ab3f01ef",
+        "corrected_sha256": "5374ea322e7038bbdd7f2c7cd8346d13326ac63738140048be5109b4b05ba77a"
+      }
+    ]
+  },
+  "python-mysql-q44": {
+    "date": "2026-12-24",
+    "correction": "Said \"No such student\" for a student whose marks are NULL.",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class12_Python_MySQL_Connectivity.pdf",
+        "original_sha256": "805a95cb4d05e192cb88731578ca9305f7c81827aad9c399c14f114055b8bb8f",
+        "corrected_sha256": "af49073dae88f0554ec62325004766aa2d864e8c67bc63805ce95501aba7603c"
+      },
+      {
+        "path": "sources/tex/CBSE_Class12_Python_MySQL_Connectivity.tex",
+        "original_sha256": "390dea526e95f9c4e277f2a7fd8534687288f9ba8ae5aa743d200060b124d702",
+        "corrected_sha256": "d950489e615856aee9c8a00cebc9ec682a0824c0e769a158ba8d9f3692a3f04d"
+      }
+    ]
+  },
+  "stack-q38": {
+    "date": "2026-12-24",
+    "correction": "The question says that the string is entered by the user; the input line was missing.",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class12_Stack_QuestionBank.pdf",
+        "original_sha256": "0b95ccfa90a1fc783550381b5f404aa794bc9dc7db210dd47af886f9dd4d3690",
+        "corrected_sha256": "f83be77a6122173d9a7b67601d07617c1b80bfc4864873fd94be982fafdad3c8"
+      },
+      {
+        "path": "sources/tex/CBSE_Class12_Stack_QuestionBank.tex",
+        "original_sha256": "21a995293bf35f9dc6e88d4ff3cb22ea3a10f10c1fec3ab8abc9351096496f4b",
+        "corrected_sha256": "fbbf4510faf645e18930897d647acef01db504f5d6000b608787979817cb71fb"
+      }
+    ]
+  },
+  "stack-q35": {
+    "date": "2026-12-24",
+    "correction": "The question asks for one function that pushes, pops and displays. The old PushBooks(books) displayed nothing.",
+    "pdf_method": "Whole PDF rebuilt from the corrected TeX with pdflatex; same number of pages.",
+    "files": [
+      {
+        "path": "downloads/CBSE_Class12_Stack_QuestionBank.pdf",
+        "original_sha256": "0b95ccfa90a1fc783550381b5f404aa794bc9dc7db210dd47af886f9dd4d3690",
+        "corrected_sha256": "f83be77a6122173d9a7b67601d07617c1b80bfc4864873fd94be982fafdad3c8"
+      },
+      {
+        "path": "sources/tex/CBSE_Class12_Stack_QuestionBank.tex",
+        "original_sha256": "21a995293bf35f9dc6e88d4ff3cb22ea3a10f10c1fec3ab8abc9351096496f4b",
+        "corrected_sha256": "fbbf4510faf645e18930897d647acef01db504f5d6000b608787979817cb71fb"
+      }
+    ]
+  }
+}

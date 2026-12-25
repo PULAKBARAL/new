@@ -1,0 +1,3105 @@
+% CBSE Class XII Computer Science (083) -- Functions question bank
+% Compile twice with pdfLaTeX (Overleaf or MiKTeX). The solutions are written to
+% <jobname>.sol in the first pass and printed after all the questions.
+\documentclass[11pt,a4paper,oneside]{report}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{textcomp}
+\usepackage[default]{lato}
+\usepackage[scale=0.88]{plex-mono}
+\usepackage{microtype}
+\usepackage[a4paper,top=2.3cm,bottom=2.2cm,left=3.1cm,right=1.8cm,headheight=15pt]{geometry}
+\usepackage{xcolor,amsmath,booktabs,array,enumitem,multicol,listings,fancyhdr,titlesec,needspace,fancyvrb,newunicodechar}
+\usepackage{tcolorbox}\tcbuselibrary{skins,breakable}
+\usepackage[hidelinks,bookmarksdepth=0]{hyperref}
+\newunicodechar{π}{\ensuremath{\pi}}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{×}{\ensuremath{\times}}
+
+\definecolor{ink}{RGB}{26,34,46}
+\definecolor{accent}{RGB}{18,84,128}
+\definecolor{soft}{RGB}{95,103,115}
+\definecolor{ansgreen}{RGB}{10,100,60}
+\definecolor{codebg}{RGB}{245,247,249}
+\definecolor{outbg}{RGB}{253,247,234}
+\definecolor{rulecol}{RGB}{205,212,220}
+\definecolor{kwcol}{RGB}{128,24,96}
+\definecolor{strcol}{RGB}{150,62,18}
+\definecolor{comcol}{RGB}{90,105,95}
+\color{ink}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\raggedbottom
+
+\titleformat{\chapter}[block]{\normalfont\LARGE\bfseries\color{accent}}{}{0pt}{}
+\titlespacing*{\chapter}{-1.5cm}{-14pt}{8pt}
+\titleformat{\section}{\normalfont\Large\bfseries\color{accent}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{14pt}{4pt}
+\setcounter{secnumdepth}{-1}\setcounter{tocdepth}{0}
+
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0.4pt}
+\fancyheadoffset[L]{1.5cm}
+\fancyhead[L]{\small\textcolor{soft}{CBSE XII CS (083)\enspace$\cdot$\enspace Functions}}
+\fancyhead[R]{\small\textcolor{soft}{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\small\hyperlink{contents}{\textcolor{accent}{Contents}}}
+\fancypagestyle{plain}{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+
+\lstdefinestyle{py}{language=Python,basicstyle=\ttfamily\small,keywordstyle=\color{kwcol}\bfseries,
+  stringstyle=\color{strcol},commentstyle=\color{comcol},showstringspaces=false,upquote=true,
+  columns=fullflexible,keepspaces=true,breaklines=true,frame=leftline,framerule=1.4pt,rulecolor=\color{accent!55},
+  framexleftmargin=5pt,xleftmargin=10pt,backgroundcolor=\color{codebg},aboveskip=6pt,belowskip=6pt}
+\lstdefinestyle{out}{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,breaklines=true,upquote=true,
+  frame=leftline,framerule=1.4pt,rulecolor=\color{orange!75!black},framexleftmargin=5pt,xleftmargin=10pt,
+  backgroundcolor=\color{outbg},aboveskip=2pt,belowskip=6pt}
+\lstnewenvironment{code}{\lstset{style=py}}{}
+\newcommand{\outlabel}{\par\needspace{3\baselineskip}{\footnotesize\bfseries\color{soft}Output}\par\nobreak\vspace{-3pt}}
+\lstnewenvironment{pyout}{\outlabel\lstset{style=out}}{}
+\newtcolorbox{corrected}{enhanced,breakable,colback=codebg,colframe=codebg,borderline west={1.4pt}{0pt}{accent!55},
+  sharp corners,boxrule=0pt,left=8pt,right=4pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt,fontupper=\small}
+\newcommand{\py}[1]{\texttt{#1}}
+\newcommand{\sectionnote}[1]{{\small\color{soft}#1\par}\medskip}
+\setlist[enumerate]{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=2em}
+\setlength{\multicolsep}{2pt}
+
+% ---- question in place, solution stored for the second half ----
+\newcounter{qnum}
+\newcommand{\marksword}[1]{#1~mark\ifnum#1>1 s\fi}
+\newcommand{\margintag}[3]{\leavevmode\llap{\smash{\parbox[t]{1.5cm}{\raggedright\strut
+  {\bfseries\color{accent}Q#1}\\[-1pt]{\scriptsize\color{soft}\marksword{#2}}\\[-2pt]{\scriptsize #3}}}}}
+\newenvironment{question}[1][1]
+  {\par\needspace{6\baselineskip}\refstepcounter{qnum}\hypertarget{q\arabic{qnum}}{}%
+   \immediate\write\solfile{\string\solution{\arabic{qnum}}{#1}}%
+   \margintag{\arabic{qnum}}{#1}{\hyperlink{a\arabic{qnum}}{\color{ansgreen}Answer}}\ignorespaces}
+  {\par\vspace{2.3\baselineskip plus 8pt minus 4pt}}
+\newwrite\solfile
+\makeatletter
+\newenvironment{answer}
+  {\@bsphack\begingroup\let\do\@makeother\dospecials\catcode`\^^M\active
+   \def\verbatim@processline{\immediate\write\solfile{\the\verbatim@line}}\verbatim@start}
+  {\immediate\write\solfile{\string\solutionend}\endgroup\@esphack}
+\makeatother
+\usepackage{verbatim}
+\newcommand{\solution}[2]{\par\needspace{5\baselineskip}\hypertarget{a#1}{}%
+  \margintag{#1}{#2}{\hyperlink{q#1}{\color{accent}Question}}\ignorespaces}
+\newcommand{\solutionend}{\par\vspace{2pt}\noindent\textcolor{rulecol}{\rule{\linewidth}{0.4pt}}\par\vspace{7pt}}
+\newcommand{\partsection}[1]{\needspace{10\baselineskip}}
+\newcommand{\solhead}[1]{\immediate\write\solfile{\string\solsection{#1}}}
+\newcommand{\solsection}[1]{\needspace{9\baselineskip}\vspace{8pt}{\Large\bfseries\color{accent}\hspace{-1.5cm}#1\par}\markboth{Solutions: #1}{}\vspace{6pt}}
+
+\begin{document}
+\immediate\openout\solfile=\jobname.sol
+\hypertarget{contents}{}\thispagestyle{empty}
+\hspace*{-1.5cm}\begin{minipage}{\dimexpr\linewidth+1.5cm}
+{\color{soft}\bfseries CBSE CLASS XII\enspace$\cdot$\enspace COMPUTER SCIENCE (083)\enspace$\cdot$\enspace 2026--27}\par\medskip
+{\Huge\bfseries\color{accent}Functions\par}\smallskip
+{\Large Question bank with solutions and marking points\par}\medskip
+{\color{rulecol}\rule{\linewidth}{1pt}}\par\smallskip
+113 questions based on the official 2026--27 syllabus and sample question paper. All questions come first and the solutions follow. Click \textbf{Answer} beside a question to see its solution and \textbf{Question} to return.\par\medskip
+{\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}llllll@{}}\toprule
+ & \textbf{Section} & \textbf{Questions} & \textbf{Count} & \textbf{Marks each} & \textbf{Page}\\ \midrule
+A & Multiple Choice Questions & Q1--18 & 18 & 1 & \pageref{secA} \\
+B & Assertion and Reason & Q19--23 & 5 & 1 & \pageref{secB} \\
+C & Short Answer Questions & Q24--33 & 10 & 1--2 & \pageref{secC} \\
+D & Distinguish Between & Q34--40 & 7 & 2--3 & \pageref{secD} \\
+E & Predict the Output & Q41--57 & 17 & 1--3 & \pageref{secE} \\
+F & Find and Correct the Errors & Q58--64 & 7 & 2 & \pageref{secF} \\
+G & Programs & Q65--81 & 17 & 2--3 & \pageref{secG} \\
+H & Long Answer and Application-Based Questions & Q82--87 & 6 & 2--5 & \pageref{secH} \\
+I & Board Paper Pattern -- CBSE Sample Paper 2026--27 & Q88--92 & 5 & 1--3 & \pageref{secI} \\
+J & Multiple Choice Questions -- Board Practice Set & Q93--98 & 6 & 1 & \pageref{secJ} \\
+K & Assertion and Reason -- Board Practice Set & Q99--100 & 2 & 1 & \pageref{secK} \\
+L & Short Answer Questions -- Board Practice Set & Q101--102 & 2 & 2 & \pageref{secL} \\
+M & Predict the Output -- Board Practice Set & Q103--106 & 4 & 2 & \pageref{secM} \\
+N & Find and Correct the Errors -- Board Practice Set & Q107--108 & 2 & 2 & \pageref{secN} \\
+O & Programs -- Board Practice Set & Q109--113 & 5 & 2--3 & \pageref{secO} \\
+\bottomrule\end{tabular}}\par\medskip
+\textbf{Syllabus covered.} Types of functions (built-in functions, functions defined in a module, user-defined functions), creating user-defined functions, arguments and parameters, default parameters, positional parameters, functions returning values, flow of execution, scope of a variable (global scope, local scope).\par\medskip
+\textbf{Before the examination.} Attempt Sections I to O as a timed set. Allow about 1 minute for a 1-mark question, 4 minutes for a 2-mark question and 7 minutes for a 3-mark question.
+\end{minipage}
+\clearpage
+\markboth{How to use this book}{}
+\section*{Questions by topic}
+{\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6cm}>{\raggedright\arraybackslash}p{9.5cm}@{}}\toprule
+\textbf{Topic} & \textbf{Question numbers}\\ \midrule
+Built-in, module and user-defined functions & 3, 17, 18, 23, 25, 34, 40, 96, 97, 102 \\
+Defining and calling a function & 1, 10, 24, 26, 39, 58, 60, 61, 101, 107, 108 \\
+Positional and default parameters & 4, 5, 12, 13, 19, 28, 35, 41--43, 50, 57, 59, 63, 79, 95, 101, 104, 113 \\
+Returning one or more values & 2, 6, 9, 11, 21, 27, 31, 33, 38, 53, 55, 64, 74, 75, 78, 81, 99 \\
+Flow of execution & 15, 16, 32, 54, 86, 98 \\
+Local and global scope & 7, 8, 14, 20, 29, 30, 36, 44, 48, 49, 56, 62, 83, 88--90, 94, 100, 105 \\
+Lists, dictionaries and tuples as arguments & 22, 37, 51, 52, 57, 65, 66, 84, 85, 87, 104, 68, 106, 109--112 \\
+Strings and numbers in functions & 45, 46, 67, 70--73, 76, 77, 80--82, 91, 92, 103 \\
+Random module and text files & 47, 69, 93 \\
+\bottomrule\end{tabular}}
+\section*{Where this chapter appears in the CBSE sample paper 2026--27}
+{\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{8.2cm}p{4.2cm}@{}}\toprule
+\textbf{SQP} & \textbf{Marks} & \textbf{What is asked} & \textbf{Practise}\\ \midrule
+Q6 & 1 & Possible output of code that uses the \py{random} module & 47, 93 \\
+Q16 & 1 & Result of assigning to a global name inside a function & 56, 88, 89, 94 \\
+Q22 & 2 & Global and local variables with an example & 29, 36, 90, 101 \\
+Q23 & 2 & Rewrite the code after removing all the errors & 58--64, 107, 108 \\
+Q24 & 2 & Write a function on a list & 65, 74, 91, 109 \\
+Q25 & 2 & Built-in functions and methods & 102 \\
+Q26 & 2 & Output of a program with a loop and string tests & 46, 103 \\
+Q31 & 3 & Write a function with a loop, a condition and a returned value & 66, 75, 92, 110 \\
+\bottomrule\end{tabular}}
+\section*{How to write the answer}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+\item \textbf{Multiple choice:} write the option letter and its text.
+\item \textbf{Output:} write each line exactly as Python displays it, with the same spaces and separators.
+\item \textbf{Errors:} rewrite the full code and underline each correction. A list of errors alone is not enough.
+\item \textbf{Function with return:} the function must use \py{return}. If the question says display, use \py{print()}.
+\item \textbf{OR questions:} attempt only one alternative.
+\end{itemize}
+{\small\color{soft}Marks shown with the solutions are suggested for practice. For the official scheme see the CBSE academic website:
+\href{https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/ComputerScience-SQP.pdf}{\textcolor{accent}{sample question paper}} and
+\href{https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/ComputerScience-MS.pdf}{\textcolor{accent}{marking scheme}}.\par}
+
+%------------------------------------------------------------
+\chapter{Section A --- Multiple Choice Questions}\label{secA}\solhead{Section A --- Multiple Choice Questions}
+\sectionnote{1 mark each. Write the correct option and its text.}
+
+% Q1
+\needspace{8\baselineskip}
+\begin{question}[1]
+Which keyword begins a Python function definition?\par
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{func}
+  \item \py{def}
+  \item \py{define}
+  \item \py{function}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+(b) \py{def}\par
+The keyword is followed by a name, a parameter list in parentheses and a colon.\par
+\end{answer}
+
+% Q2
+\needspace{8\baselineskip}
+\begin{question}[1]
+What value does a function return if it has no \py{return} statement?\par
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{0}
+  \item An empty string
+  \item It causes an error
+  \item \py{None}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+(d) \py{None}\par
+Such a function may still display output using \py{print()}, but the value it returns is \py{None}.\par
+\end{answer}
+
+% Q3
+\needspace{8\baselineskip}
+\begin{question}[1]
+Which of the following calls works without importing any module?\par
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{len(\textquotedbl{}rain\textquotedbl{})}
+  \item \py{sqrt(25)}
+  \item \py{mean([3, 5])}
+  \item \py{randint(1, 6)}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+(a) \py{len(\textquotedbl{}rain\textquotedbl{})}\par
+\py{len()} is a built-in function. The other functions are defined in the \py{math}, \py{statistics} and \py{random} modules.\par
+\end{answer}
+
+% Q4
+\needspace{8\baselineskip}
+\begin{question}[1]
+In \py{def calc(a, b=5):}, what does the \py{=5} specify?\par
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item A value that cannot change
+  \item A value returned by calc
+  \item A default value for b
+  \item A compulsory second argument
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+(c) A default value for b\par
+The call \py{calc(4)} uses 5 for b. A call such as \py{calc(4, 9)} supplies 9 instead.\par
+\end{answer}
+
+% Q5
+\needspace{8\baselineskip}
+\begin{question}[1]
+Which of the following function headers is \textbf{invalid}?\par
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{def f(a, b=2):}
+  \item \py{def f(a=1, b=2):}
+  \item \py{def f(a=1, b):}
+  \item \py{def f(a, b):}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+(c) \py{def f(a=1, b):}\par
+A parameter without a default value cannot come after a parameter that has a default value.\par
+\end{answer}
+
+% Q6
+\needspace{11\baselineskip}
+\begin{question}[1]
+What will be the output of the following code?\par
+\begin{code}
+def f():
+    return 1, 2, 3
+
+print(type(f()))
+\end{code}
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{<class \textquotesingle{}list\textquotesingle{}>}
+  \item \py{<class \textquotesingle{}int\textquotesingle{}>}
+  \item \py{<class \textquotesingle{}set\textquotesingle{}>}
+  \item \py{<class \textquotesingle{}tuple\textquotesingle{}>}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+(d) \py{<class \textquotesingle{}tuple\textquotesingle{}>}\par
+The comma-separated values are packed into one tuple. The type of the returned object is \py{tuple}.\par
+\end{answer}
+
+% Q7
+\needspace{9\baselineskip}
+\begin{question}[1]
+A function contains the statement \py{score = 12} and has no \py{global} statement. The variable \py{score} is\par
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item a global variable
+  \item a local variable of the function
+  \item a built-in name
+  \item a default parameter
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+(b) a local variable of the function\par
+A variable that is given a value inside a function is local to that function, unless it is declared with \py{global}.\par
+\end{answer}
+
+% Q8
+\needspace{9\baselineskip}
+\begin{question}[1]
+Which statement inside a function allows it to change the value of the global variable \py{total}?\par
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{global total}
+  \item \py{public total}
+  \item \py{extern total}
+  \item \py{local total}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+(a) \py{global total}\par
+The statement is written before \py{total} is used in the function. It is not needed if the function only reads the value of \py{total}.\par
+\end{answer}
+
+% Q9
+\needspace{8\baselineskip}
+\begin{question}[1]
+What does a function return when it executes \py{return a, b} with \py{a = 4} and \py{b = 7}?\par
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{4}
+  \item \py{[4, 7]}
+  \item \py{(4, 7)}
+  \item \py{11}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+(c) \py{(4, 7)}\par
+Values separated by commas are returned together as one tuple. The calling statement can store the tuple in one variable or unpack it into two.\par
+\end{answer}
+
+% Q10
+\needspace{9\baselineskip}
+\begin{question}[1]
+A function has the header \py{def add(x, y):} and is called as \py{add(3, 7)}. The values 3 and 7 are called\par
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item parameters
+  \item arguments
+  \item local variables
+  \item return values
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+(b) arguments\par
+Arguments are the values given in the call. The names \py{x} and \py{y} in the header are the parameters.\par
+\end{answer}
+
+% Q11
+\needspace{11\baselineskip}
+\begin{question}[1]
+What will be the output of the following code?\par
+\begin{code}
+def greet():
+    print("Hello", end=" ")
+
+print(greet())
+\end{code}
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{Hello}
+  \item \py{Hello Hello}
+  \item \py{Hello None}
+  \item \py{None}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+(c) \py{Hello None}\par
+The function displays \py{Hello}. It has no \py{return} statement, so it returns \py{None}, which the outer \py{print()} displays.\par
+\end{answer}
+
+% Q12
+\needspace{9\baselineskip}
+\begin{question}[1]
+For a function with the header \py{def info(name, age, city=\textquotedbl{}Delhi\textquotedbl{}):}, which call will cause an error?\par
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{info(\textquotedbl{}Asha\textquotedbl{}, 17)}
+  \item \py{info(\textquotedbl{}Asha\textquotedbl{}, 17, \textquotedbl{}Pune\textquotedbl{})}
+  \item \py{info(\textquotedbl{}Asha\textquotedbl{})}
+  \item \py{info(\textquotedbl{}Asha\textquotedbl{}, 17, \textquotedbl{}Delhi\textquotedbl{})}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+(c) \py{info(\textquotedbl{}Asha\textquotedbl{})}\par
+\py{name} and \py{age} have no default values, so the call must supply both. The missing value for \py{age} causes a \py{TypeError}.\par
+\end{answer}
+
+% Q13
+\needspace{11\baselineskip}
+\begin{question}[1]
+What will be the output of the following code?\par
+\begin{code}
+def fun(x, y=10):
+    return x + y
+
+print(fun(5), fun(5, 5))
+\end{code}
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{15 15}
+  \item \py{15 10}
+  \item \py{10 10}
+  \item \py{TypeError}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+(b) \py{15 10}\par
+The first call uses 10 for y. The second supplies 5, so the two sums are 15 and 10.\par
+\end{answer}
+
+% Q14
+\needspace{13\baselineskip}
+\begin{question}[1]
+What will be the output of the following code?\par
+\begin{code}
+a = 5
+def f():
+    a = 10
+
+f()
+print(a)
+\end{code}
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{10}
+  \item \py{None}
+  \item \py{5}
+  \item \py{NameError}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+(c) \py{5}\par
+The assignment inside f creates a local name. The outer a still refers to 5.\par
+\end{answer}
+
+% Q15
+\needspace{13\baselineskip}
+\begin{question}[1]
+What will be the output of the following code?\par
+\begin{code}
+def g(n):
+    return n + 2
+
+def h(n):
+    return g(n) * 2
+
+print(h(3))
+\end{code}
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{10}
+  \item \py{8}
+  \item \py{12}
+  \item \py{6}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+(a) \py{10}\par
+The call \py{g(3)} returns 5. Function h multiplies this by 2 and returns 10.\par
+\end{answer}
+
+% Q16
+\needspace{8\baselineskip}
+\begin{question}[1]
+The order in which the statements of a program are executed is called\par
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item scope
+  \item indentation
+  \item parameter passing
+  \item flow of execution
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+(d) flow of execution\par
+A function call moves control to the function. When the function ends, control returns to the statement that called it.\par
+\end{answer}
+
+% Q17
+\needspace{5\baselineskip}
+\begin{question}[1]
+Fill in the blank. A function written by the programmer using \py{def} is called a \_\_\_\_\_\_\_\_\_\_ function.\par
+\end{question}
+\begin{answer}
+User-defined. The programmer provides the body and can call it whenever the task is needed.\par
+\end{answer}
+
+% Q18
+\needspace{8\baselineskip}
+\begin{question}[1]
+Which row gives the standard modules for \py{ceil}, \py{randint} and \py{median}, in that order?\par
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item math, statistics, random
+  \item math, random, statistics
+  \item random, math, statistics
+  \item statistics, random, math
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+(b) math, random, statistics\par
+Use \py{math.ceil}, \py{random.randint} and \py{statistics.median} after importing the modules. Built-ins such as \py{len} and \py{max} are available without importing \py{builtins}.\par
+\end{answer}
+
+
+%------------------------------------------------------------
+\chapter{Section B --- Assertion and Reason}\label{secB}\solhead{Section B --- Assertion and Reason}
+\sectionnote{1 mark each. Choose the correct option for each question. (a) Both A and R are true and R is the correct explanation of A. (b) Both A and R are true but R is not the correct explanation of A. (c) A is true but R is false. (d) A is false but R is true.}
+
+% Q19
+\needspace{6\baselineskip}
+\begin{question}[1]
+\textbf{Assertion (A):} The function header \py{def total(a=5, b):} is invalid.\par
+\textbf{Reason (R):} A parameter without a default value cannot be written after a parameter with a default value.\par
+\end{question}
+\begin{answer}
+(a) Both A and R are true and R is the correct explanation of A.\par
+One correct header is \py{def total(b, a=5):}.\par
+\end{answer}
+
+% Q20
+\needspace{7\baselineskip}
+\begin{question}[1]
+\textbf{Assertion (A):} A function can use the value of a global variable without the \py{global} statement, provided the function does not assign a value to it.\par
+\textbf{Reason (R):} Every use of a global variable inside a function must be preceded by a \py{global} statement.\par
+\end{question}
+\begin{answer}
+(c) A is true but R is false.\par
+The \py{global} statement is needed only when the function assigns a new value to the global variable.\par
+\end{answer}
+
+% Q21
+\needspace{5\baselineskip}
+\begin{question}[1]
+\textbf{Assertion (A):} Every function in Python must contain a \py{return} statement.\par
+\textbf{Reason (R):} A function that ends without executing a \py{return} statement returns \py{None}.\par
+\end{question}
+\begin{answer}
+(d) A is false but R is true.\par
+A function that only displays a message is valid without \py{return}.\par
+\end{answer}
+
+% Q22
+\needspace{6\baselineskip}
+\begin{question}[1]
+\textbf{Assertion (A):} If a function executes \py{L.append(9)} on a list passed to it, the change is also seen outside the function.\par
+\textbf{Reason (R):} A list is mutable, and the parameter refers to the same list as the argument.\par
+\end{question}
+\begin{answer}
+(a) Both A and R are true and R is the correct explanation of A.\par
+If the function assigned a new list to \py{L} instead, the original list would not change.\par
+\end{answer}
+
+% Q23
+\needspace{5\baselineskip}
+\begin{question}[1]
+\textbf{Assertion (A):} The function \py{len()} can be used in a program without importing any module.\par
+\textbf{Reason (R):} A user-defined function can have default parameters.\par
+\end{question}
+\begin{answer}
+(b) Both A and R are true but R is not the correct explanation of A.\par
+\py{len()} needs no import because it is a built-in function. The reason is a true statement about a different topic.\par
+\textbf{How to test a reason:} read A and R separately. If both are true, say “A is true \textbf{because} R”. If that sentence does not make sense, the answer is (b).\par
+\end{answer}
+
+
+%------------------------------------------------------------
+\chapter{Section C --- Short Answer Questions}\label{secC}\solhead{Section C --- Short Answer Questions}
+\sectionnote{1 or 2 marks each. Give a short example when the question asks for one.}
+
+% Q24
+\needspace{4\baselineskip}
+\begin{question}[2]
+Define a function. State two advantages of using functions in a program.\par
+\end{question}
+\begin{answer}
+A function is a callable block of code that performs a task. It lets a program reuse the same logic at several points. It also lets a programmer test or correct that logic in one place.\par
+{\small\textbf{Marks:} Definition 1. Two distinct advantages ½ each.}\par
+\end{answer}
+
+% Q25
+\needspace{5\baselineskip}
+\begin{question}[2]
+Classify \py{len}, \py{math.sqrt} and the user-defined function \py{area}. Supply a valid definition of \py{area} for the area of a rectangle.\par
+\end{question}
+\begin{answer}
+\py{len} is built in. \py{math.sqrt} is defined in the math module. The function below is user-defined.\par
+\begin{code}
+def area(length, breadth):
+    return length * breadth
+\end{code}
+{\small\textbf{Marks:} Three classifications ½ each. Valid definition ½.}\par
+\end{answer}
+
+% Q26
+\needspace{4\baselineskip}
+\begin{question}[2]
+Using a definition and a call, distinguish between a parameter and an argument.\par
+\end{question}
+\begin{answer}
+A parameter is a name in the function header. An argument is the actual value supplied in a call. Here a and b are parameters, while 3 and 7 are arguments.\par
+\begin{code}
+def add(a, b):
+    return a + b
+
+print(add(3, 7))
+\end{code}
+{\small\textbf{Marks:} 1 mark for each term with its example.}\par
+\end{answer}
+
+% Q27
+\needspace{5\baselineskip}
+\begin{question}[1]
+What value does a function return when it executes the statement \py{return} without any value? Name the type of this value.\par
+\end{question}
+\begin{answer}
+It returns \py{None}. The type of \py{None} is \py{NoneType}.\par
+\end{answer}
+
+% Q28
+\needspace{4\baselineskip}
+\begin{question}[2]
+What is a default parameter? Show one call that uses its default and one that overrides it.\par
+\end{question}
+\begin{answer}
+A parameter with a default has a value that is used when the corresponding argument is omitted. In these headers, put required positional parameters before defaulted ones.\par
+\begin{code}
+def greet(name, msg="Good morning"):
+    print(msg, name)
+
+greet("Aarav")
+greet("Diya", "Good evening")
+\end{code}
+{\small\textbf{Marks:} Meaning 1. Each correct call ½.}\par
+\end{answer}
+
+% Q29
+\needspace{4\baselineskip}
+\begin{question}[2]
+What is meant by the scope of a variable? Explain local scope and global scope.\par
+\end{question}
+\begin{answer}
+The scope of a variable is the part of the program in which the variable can be used.\par
+\textbf{Local scope:} a variable created inside a function, including its parameters, can be used only inside that function.\par
+\textbf{Global scope:} a variable created outside all functions can be used anywhere in the program after it is created.\par
+{\small\textbf{Marks:} Meaning of scope 1. Local and global scope ½ each.}\par
+\end{answer}
+
+% Q30
+\needspace{5\baselineskip}
+\begin{question}[2]
+What is the use of the \py{global} keyword? Give an example in which a function changes the value of a global variable.\par
+\end{question}
+\begin{answer}
+The \py{global} keyword tells Python that an assignment inside the function must change the global variable and not create a local one.\par
+\begin{code}
+x = 10
+def change():
+    global x
+    x = 20
+
+change()
+print(x)
+\end{code}
+\begin{pyout}
+20
+\end{pyout}
+{\small\textbf{Marks:} Purpose 1. Correct example 1.}\par
+\end{answer}
+
+% Q31
+\needspace{4\baselineskip}
+\begin{question}[1]
+Write one statement inside a function to return both \py{low} and \py{high}, in that order.\par
+\end{question}
+\begin{answer}
+Use \py{return low, high}. The two values are packed into one tuple.\par
+\end{answer}
+
+% Q32
+\needspace{5\baselineskip}
+\begin{question}[2]
+What is meant by flow of execution? Explain where control goes when a call occurs in the expression \py{answer = 2 * cost(5)}.\par
+\end{question}
+\begin{answer}
+Flow of execution is the order in which statements and expressions run. The call transfers control to cost. Its returned value replaces the call in the expression. The multiplication then finishes and the result is assigned to answer.\par
+{\small\textbf{Marks:} Meaning 1. Return to the unfinished expression 1.}\par
+\end{answer}
+
+% Q33
+\needspace{5\baselineskip}
+\begin{question}[2]
+What is a void function? How is it different from a function that returns a value? Give one example of each.\par
+\end{question}
+\begin{answer}
+A void function does its work but does not return a value using \py{return}. If its result is used, the value is \py{None}. A function that returns a value sends the result back to the place of the call.\par
+\begin{code}
+def show(n):          # void function
+    print(n * n)
+
+def square(n):        # returns a value
+    return n * n
+
+show(4)
+print(square(4) + 1)
+\end{code}
+\begin{pyout}
+16
+17
+\end{pyout}
+{\small\textbf{Marks:} Difference 1. One example of each ½.}\par
+\end{answer}
+
+
+%------------------------------------------------------------
+\chapter{Section D --- Distinguish Between}\label{secD}\solhead{Section D --- Distinguish Between}
+\sectionnote{2 or 3 marks each.}
+
+% Q34
+\needspace{4\baselineskip}
+\begin{question}[2]
+Distinguish a built-in function from a user-defined function. Give one example of each.\par
+\end{question}
+\begin{answer}
+Python makes a built-in such as \py{len} available automatically. A user-defined function is written by the programmer. Here is an example.\par
+\begin{code}
+def area(r):
+    return 3.14 * r * r
+\end{code}
+{\small\textbf{Marks:} 1 mark for each category with its example.}\par
+\end{answer}
+
+% Q35
+\needspace{4\baselineskip}
+\begin{question}[2]
+Differentiate between positional parameters and default parameters. Give a suitable example.\par
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.44\linewidth}>{\raggedright\arraybackslash}p{0.49\linewidth}}
+\toprule
+\textbf{Positional parameter} & \textbf{Default parameter}\\
+\midrule
+It has no value in the function header. & It is given a value in the function header.\\
+The call must supply an argument for it. & The argument may be left out of the call.\\
+Arguments are matched by position. & It is written after the positional parameters.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{code}
+def cost(rate, qty=1):
+    return rate * qty
+
+print(cost(50))
+print(cost(50, 3))
+\end{code}
+\begin{pyout}
+50
+150
+\end{pyout}
+Here \py{rate} is a positional parameter and \py{qty} is a default parameter.\par
+{\small\textbf{Marks:} Difference 1. Correct example 1.}\par
+\end{answer}
+
+% Q36
+\needspace{5\baselineskip}
+\begin{question}[2]
+Differentiate between a local variable and a global variable. When does a function need the \py{global} keyword?\par
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.50\linewidth}>{\raggedright\arraybackslash}p{0.43\linewidth}}
+\toprule
+\textbf{Local variable} & \textbf{Global variable}\\
+\midrule
+Created inside a function. & Created outside all functions.\\
+Can be used only in that function. & Can be used throughout the program.\\
+Exists only while the function is running. & Exists until the program ends.\\
+\bottomrule
+\end{tabular}
+\end{center}
+A function needs \py{global} when it assigns a new value to a global variable. It is not needed to read the variable or to append to a global list.\par
+{\small\textbf{Marks:} Differences 1. Correct use of \py{global} 1.}\par
+\end{answer}
+
+% Q37
+\needspace{6\baselineskip}
+\begin{question}[3]
+Write a program with a function that adds 10 to an integer parameter and appends 100 to a list parameter. Show the values before and after the call, and explain why the integer is unchanged but the list is changed.\par
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{code}
+def modify(n, items):
+    n = n + 10
+    items.append(100)
+    print("Inside:", n, items)
+
+num = 5
+values = [1, 2]
+modify(num, values)
+print("Outside:", num, values)
+\end{code}
+\begin{pyout}
+Inside: 15 [1, 2, 100]
+Outside: 5 [1, 2, 100]
+\end{pyout}
+An integer is immutable, so \py{n = n + 10} gives \py{n} a new value inside the function only. A list is mutable, and \py{items} refers to the same list as \py{values}, so the appended element is seen outside the function too.\par
+{\small\textbf{Marks:} Correct program 1. Integer explained 1. List explained 1.}\par
+\end{answer}
+
+% Q38
+\needspace{4\baselineskip}
+\begin{question}[2]
+Explain the difference between \py{print} and \py{return}. Show that a function can do both.\par
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{code}
+def double(x):
+    print("Input", x)
+    return 2 * x
+
+answer = double(5)
+print(answer)
+\end{code}
+\begin{pyout}
+Input 5
+10
+\end{pyout}
+A print call displays text. A return statement ends the function call and passes a value back to the caller, here 10. A function that only prints and reaches the end returns \py{None}.\par
+{\small\textbf{Marks:} One mark for each operation correctly explained and illustrated.}\par
+\end{answer}
+
+% Q39
+\needspace{4\baselineskip}
+\begin{question}[2]
+Distinguish a function definition from a function call. Illustrate both.\par
+\end{question}
+\begin{answer}
+A function definition gives the name, parameters and body of the function. A call runs the body with the supplied arguments. The definition below displays nothing. The final line calls square and prints 16.\par
+\begin{code}
+def square(n):
+    return n * n
+
+print(square(4))
+\end{code}
+{\small\textbf{Marks:} 1 mark for the definition and 1 for the call, with explanations.}\par
+\end{answer}
+
+% Q40
+\needspace{5\baselineskip}
+\begin{question}[2]
+How does using \py{math.sqrt} differ from using a built-in such as \py{abs}? Show two valid ways of importing and calling the square-root function.\par
+\end{question}
+\begin{answer}
+A built-in such as \py{abs} is available automatically. \py{import math} makes the module name available. \py{from math import sqrt} makes the function name available.\par
+\begin{code}
+import math
+print(math.sqrt(16))
+from math import sqrt
+print(sqrt(16))
+\end{code}
+{\small\textbf{Marks:} Difference 1. Each matching import and call ½.}\par
+Check the name that was imported\par
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.32\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}}
+\toprule
+\textbf{Import statement} & \textbf{Name you can use} & \textbf{Example}\\
+\midrule
+None & \py{abs} & \py{abs(-4)} gives 4\\
+\py{import math} & \py{math.sqrt} & \py{math.sqrt(16)} gives 4.0\\
+\py{from math import sqrt} & \py{sqrt} & \py{sqrt(16)} gives 4.0\\
+\bottomrule
+\end{tabular}
+\end{center}
+If the only import is \py{import math}, a call to \py{sqrt(16)} raises \py{NameError}. The module name is available, so write \py{math.sqrt(16)} instead.\par
+\end{answer}
+
+
+%------------------------------------------------------------
+\chapter{Section E --- Predict the Output}\label{secE}\solhead{Section E --- Predict the Output}
+\sectionnote{2 or 3 marks each. Write the output exactly as Python displays it, with the same spaces and separators.}
+
+% Q41
+\needspace{15\baselineskip}
+\begin{question}[2]
+Write the output of the following code:\par
+\begin{code}
+def Change(P, Q=30):
+    P = P + Q
+    Q = P - Q
+    print(P, "#", Q)
+    return P
+
+R = 150
+S = 100
+R = Change(R, S)
+print(R, "#", S)
+S = Change(S)
+print(R, "#", S)
+\end{code}
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{pyout}
+250 # 150
+250 # 100
+130 # 100
+250 # 130
+\end{pyout}
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}}
+\toprule
+\textbf{Call} & \textbf{P, Q at the start} & \textbf{P, Q at \py{return}} & \textbf{R, S after the call}\\
+\midrule
+\py{Change(R, S)} & 150, 100 & 250, 150 & 250, 100\\
+\py{Change(S)} & 100, 30 & 130, 100 & 250, 130\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first call leaves P = 250 and Q = 150. Its return value becomes R. In the second call P starts at 100 and Q defaults to 30. The final locals are 130 and 100, and S receives 130.\par
+{\small\textbf{Marks:} ½ mark for each correct line of output.}\par
+\end{answer}
+
+% Q42
+\needspace{15\baselineskip}
+\begin{question}[2]
+Predict the output of the following code:\par
+\begin{code}
+def Call(P=40, Q=20):
+    P = P + Q
+    Q = P - Q
+    print(P, '@', Q)
+    return P
+
+R = 200
+S = 100
+R = Call(R, S)
+print(R, '@', S)
+S = Call(S)
+print(R, '@', S)
+\end{code}
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{pyout}
+300 @ 200
+300 @ 100
+120 @ 100
+300 @ 120
+\end{pyout}
+Both arguments are supplied to the first call. The second receives S as its first argument, so only Q defaults to 20. The returned 120 is assigned to S.\par
+{\small\textbf{Marks:} ½ mark for each correct line of output.}\par
+\end{answer}
+
+% Q43
+\needspace{13\baselineskip}
+\begin{question}[2]
+Predict the output of the following code:\par
+\begin{code}
+def Update(X=10, Y=20):
+    X = X + Y
+    Y = X - Y
+    print(X, "*", Y)
+
+A = 200
+B = 100
+Update(A, B)
+Update(B)
+Update()
+\end{code}
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{pyout}
+300 * 200
+120 * 100
+30 * 10
+\end{pyout}
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule
+\textbf{Call} & \textbf{X at the start} & \textbf{Y at the start} & \textbf{Printed}\\
+\midrule
+\py{Update(A, B)} & 200 & 100 & \py{300 * 200}\\
+\py{Update(B)} & 100 & 20 (default) & \py{120 * 100}\\
+\py{Update()} & 10 (default) & 20 (default) & \py{30 * 10}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Reassigning the two local parameters affects neither outer name. After all three calls, A = 200 and B = 100.\par
+{\small\textbf{Marks:} ½ mark for each correct line, ½ mark for the *, spaces and line breaks.}\par
+\end{answer}
+
+% Q44
+\needspace{13\baselineskip}
+\begin{question}[2]
+Write the output of the following code:\par
+\begin{code}
+Num = 20
+def Fun(x):
+    global Num
+    Num = Num + x
+    return Num
+
+print(Fun(5))
+print(Num)
+print(Fun(10))
+print(Num)
+\end{code}
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{pyout}
+25
+25
+35
+35
+\end{pyout}
+Both assignments update the same global variable Num. The second call begins with 25.\par
+{\small\textbf{Marks:} Each line ½.}\par
+\end{answer}
+
+% Q45
+\needspace{11\baselineskip}
+\begin{question}[2]
+Predict the output of the following code:\par
+\begin{code}
+def Total(Number):
+    Sum = 0
+    for C in range(1, Number + 1):
+        Sum = Sum + C
+    return Sum
+
+print(Total(4))
+print(Total(3))
+\end{code}
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{pyout}
+10
+6
+\end{pyout}
+Each call starts with Sum equal to zero. The inclusive upper bounds give 1 + 2 + 3 + 4 and 1 + 2 + 3.\par
+{\small\textbf{Marks:} Each line 1.}\par
+\end{answer}
+
+% Q46
+\needspace{15\baselineskip}
+\begin{question}[2]
+Write the output of the following code:\par
+\begin{code}
+def Encrypt(S):
+    T = ""
+    for ch in S:
+        if ch.isupper():
+            T = T + ch.lower()
+        elif ch.islower():
+            T = T + ch.upper()
+        else:
+            T = T + "*"
+    return T
+
+print(Encrypt("Hello World 12"))
+\end{code}
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{pyout}
+hELLO*wORLD***
+\end{pyout}
+Uppercase letters become lowercase and lowercase letters become uppercase. The two spaces and two digits each become an asterisk. The final space and both digits produce three consecutive asterisks.\par
+{\small\textbf{Marks:} 1 mark for the changed letters, 1 mark for the three * and the first *.}\par
+\end{answer}
+
+% Q47
+\needspace{15\baselineskip}
+\begin{question}[2]
+What possible output(s) are expected when the following code is executed? Also write the minimum and maximum values that can be assigned to the variable \py{N}.\par
+\begin{code}
+import random
+def Generate():
+    N = random.randint(1, 3) + 10
+    print(N, end=" ")
+
+for i in range(4):
+    Generate()
+\end{code}
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{10 11 12 13}
+  \item \py{11 13 13 12}
+  \item \py{11 12 13 14}
+  \item \py{12 11 13}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+(b) \py{11 13 13 12}\par
+\py{randint(1, 3)} gives 1, 2 or 3, so \py{N} is 11, 12 or 13. The loop prints exactly four values. Option (a) contains 10, option (c) contains 14 and option (d) has only three values.\par
+Minimum value of \py{N} = 11. Maximum value of \py{N} = 13.\par
+{\small\textbf{Marks:} Correct option 1. Minimum and maximum ½ each.}\par
+\end{answer}
+
+% Q48
+\needspace{10\baselineskip}
+\begin{question}[2]
+Predict the output of the following code:\par
+\begin{code}
+x = 10
+def f():
+    x = 20
+    print("inside:", x)
+
+f()
+print("outside:", x)
+\end{code}
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{pyout}
+inside: 20
+outside: 10
+\end{pyout}
+The assignment creates a local x. The global x still refers to 10.\par
+{\small\textbf{Marks:} Each line 1.}\par
+\end{answer}
+
+% Q49
+\needspace{11\baselineskip}
+\begin{question}[2]
+Write the output of the following code:\par
+\begin{code}
+x = 10
+def f():
+    global x
+    x = 20
+    print("inside:", x)
+
+f()
+print("outside:", x)
+\end{code}
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{pyout}
+inside: 20
+outside: 20
+\end{pyout}
+With \py{global x}, the function assigns to the same name that the last print reads.\par
+{\small\textbf{Marks:} Output 1. Effect of the declaration 1.}\par
+\end{answer}
+
+% Q50
+\needspace{10\baselineskip}
+\begin{question}[2]
+Predict the output of the following code:\par
+\begin{code}
+def calc(a, b=5, c=10):
+    return a + b + c
+
+print(calc(1))
+print(calc(1, 2))
+print(calc(1, 2, 3))
+print(calc(calc(1), 0, 4))
+\end{code}
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{pyout}
+16
+13
+6
+20
+\end{pyout}
+\begin{center}\small
+\begin{tabular}{lllll}
+\toprule
+\textbf{Call} & \textbf{a} & \textbf{b} & \textbf{c} & \textbf{Sum}\\
+\midrule
+\py{calc(1)} & 1 & 5 & 10 & 16\\
+\py{calc(1, 2)} & 1 & 2 & 10 & 13\\
+\py{calc(1, 2, 3)} & 1 & 2 & 3 & 6\\
+\py{calc(16, 0, 4)} & 16 & 0 & 4 & 20\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last statement the inner call \py{calc(1)} is evaluated first and gives 16.\par
+{\small\textbf{Marks:} ½ mark for each correct line of output.}\par
+\end{answer}
+
+% Q51
+\needspace{12\baselineskip}
+\begin{question}[2]
+Predict the output of the following code:\par
+\begin{code}
+def modify(items):
+    items.append(100)
+    items = [0]
+    return items
+
+values = [1, 2]
+result = modify(values)
+print(values)
+print(result)
+\end{code}
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{pyout}
+[1, 2, 100]
+[0]
+\end{pyout}
+Appending 100 changes the original list. The assignment \py{items = [0]} then makes the parameter refer to a new list. The return statement sends that new list back to the caller.\par
+{\small\textbf{Marks:} 1 mark for each correct line of output.}\par
+\end{answer}
+
+% Q52
+\needspace{14\baselineskip}
+\begin{question}[2]
+Predict the output of the following code:\par
+\begin{code}
+L = [1, 2, 3]
+def f():
+    L.append(4)
+
+f()
+print(L)
+M = [1, 2, 3]
+def g():
+    M = [9]
+
+g()
+print(M)
+\end{code}
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{pyout}
+[1, 2, 3, 4]
+[1, 2, 3]
+\end{pyout}
+Function f changes the object referred to by L. Function \py{g} creates a new local variable \py{M}, so the global \py{M} is not changed. The \py{global} keyword is not needed for \py{L.append(4)}.\par
+{\small\textbf{Marks:} 1 mark for each correct line of output.}\par
+\end{answer}
+
+% Q53
+\needspace{8\baselineskip}
+\begin{question}[2]
+Write the output of the following code:\par
+\begin{code}
+def show(x):
+    print(x * 2)
+
+r = show(5)
+print(r, type(r))
+\end{code}
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{pyout}
+10
+None <class 'NoneType'>
+\end{pyout}
+The call to show displays 10. It reaches the end of its body, so r receives \py{None}.\par
+{\small\textbf{Marks:} Each line 1.}\par
+\end{answer}
+
+% Q54
+\needspace{13\baselineskip}
+\begin{question}[2]
+Predict the output of the following code:\par
+\begin{code}
+def A():
+    print("In A start")
+    B()
+    print("In A end")
+
+def B():
+    print("In B")
+
+print("Main start")
+A()
+print("Main end")
+\end{code}
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{pyout}
+Main start
+In A start
+In B
+In A end
+Main end
+\end{pyout}
+The definitions of A and B run first, creating both functions. A calls B after its first message. B returns to A before A prints its final message. The last main-program line runs after A returns.\par
+{\small\textbf{Marks:} 2 marks for all five lines in the correct order, 1 mark if one line is out of place.}\par
+\end{answer}
+
+% Q55
+\needspace{11\baselineskip}
+\begin{question}[2]
+Write the output of the following code:\par
+\begin{code}
+def check(n):
+    if n > 0:
+        return "Positive"
+    return "Not positive"
+    print("never printed")
+
+print(check(5))
+print(check(-5))
+\end{code}
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{pyout}
+Positive
+Not positive
+\end{pyout}
+A positive input takes the first return. Every other input takes the second. Neither path reaches the final print.\par
+{\small\textbf{Marks:} Output 1. Explanation 1.}\par
+\end{answer}
+
+% Q56
+\needspace{13\baselineskip}
+\begin{question}[1]
+What happens when the following code is run?\par
+\begin{code}
+x = 10
+def f():
+    print(x)
+    x = 20
+
+f()
+\end{code}
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item It prints 10.
+  \item It prints 20.
+  \item It stops with an error.
+  \item It prints None.
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+(c) It stops with an error.\par
+Because the function assigns a value to \py{x}, Python treats \py{x} as a local variable in the whole function. The statement \py{print(x)} uses it before it has a value. The error is \py{UnboundLocalError}.\par
+\end{answer}
+
+% Q57
+\needspace{14\baselineskip}
+\begin{question}[3]
+Predict the output of the following code:\par
+\begin{code}
+def Shift(L, n=1):
+    for i in range(len(L)):
+        L[i] = L[i] + n
+        n = n + 1
+    return n
+
+A = [5, 5, 5]
+p = Shift(A)
+print(A, p)
+q = Shift(A, 2)
+print(A, q)
+\end{code}
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{pyout}
+[6, 7, 8] 4
+[8, 10, 12] 5
+\end{pyout}
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.30\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.20\linewidth}}
+\toprule
+\textbf{Call} & \textbf{\py{n} used for each element} & \textbf{List after the call} & \textbf{Value returned}\\
+\midrule
+\py{Shift(A)} & 1, 2, 3 & \py{[6, 7, 8]} & 4\\
+\py{Shift(A, 2)} & 2, 3, 4 & \py{[8, 10, 12]} & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+The list is mutable, so the second call starts with the list already changed by the first call.\par
+{\small\textbf{Marks:} ½ mark for each list and each returned value. 1 mark for the explanation of the second call.}\par
+\end{answer}
+
+
+%------------------------------------------------------------
+\chapter{Section F --- Find and Correct the Errors}\label{secF}\solhead{Section F --- Find and Correct the Errors}
+\sectionnote{2 marks each. Rewrite the full code and underline every correction.}
+
+% Q58
+\needspace{8\baselineskip}
+\begin{question}[2]
+Rewrite the following code after removing the error(s). Underline each correction done in the code.\par
+\begin{code}
+def area(r)
+    return 3.14 * r ** 2
+
+print(Area(5))
+\end{code}
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{corrected}\mbox{}\texttt{def\ area(r)\underline{:}}\\
+\mbox{}\texttt{\ \ \ \ return\ 3.14\ *\ r\ **\ 2}\\
+\mbox{}\texttt{}\\
+\mbox{}\texttt{print(\underline{area}(5))}\end{corrected}
+The header needs a colon. Python is case-sensitive, so the call must use \py{area} and not \py{Area}. The corrected code prints:\par
+\begin{pyout}
+78.5
+\end{pyout}
+{\small\textbf{Marks:} 1 mark for each correction.}\par
+\end{answer}
+
+% Q59
+\needspace{8\baselineskip}
+\begin{question}[2]
+Rewrite the following code after removing the error(s). Underline each correction done in the code. Also write the output of the corrected code.\par
+\begin{code}
+def f(a=5, b):
+    return a + b
+
+print(f(2))
+\end{code}
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{corrected}\mbox{}\texttt{def\ f(\underline{b,\ a=5}):}\\
+\mbox{}\texttt{\ \ \ \ return\ a\ +\ b}\\
+\mbox{}\texttt{}\\
+\mbox{}\texttt{print(f(2))}\end{corrected}
+The parameter without a default value must come first. In the call \py{f(2)}, \py{b} is 2 and \py{a} takes its default value 5.\par
+\begin{pyout}
+7
+\end{pyout}
+{\small\textbf{Marks:} Correct header 1. Output 1.}\par
+\end{answer}
+
+% Q60
+\needspace{9\baselineskip}
+\begin{question}[2]
+Rewrite the following code after removing the error(s). Underline each correction done in the code.\par
+\begin{code}
+def Table(n=2):
+    for i in range(1, 4)
+        print(n * i, end=" ")
+
+table(5)
+\end{code}
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{corrected}\mbox{}\texttt{def\ Table(n=2):}\\
+\mbox{}\texttt{\ \ \ \ for\ i\ in\ range(1,\ 4)\underline{:}}\\
+\mbox{}\texttt{\ \ \ \ \ \ \ \ print(n\ *\ i,\ end=\textquotedbl{}\ \textquotedbl{})}\\
+\mbox{}\texttt{}\\
+\mbox{}\texttt{\underline{Table}(5)}\end{corrected}
+The \py{for} statement needs a colon, and the function is called with the wrong case. The corrected code prints:\par
+\begin{pyout}
+5 10 15 
+\end{pyout}
+{\small\textbf{Marks:} 1 mark for each correction.}\par
+\end{answer}
+
+% Q61
+\needspace{11\baselineskip}
+\begin{question}[2]
+Rewrite the following code after removing the error(s). Underline each correction done in the code.\par
+\begin{code}
+def Total(N)
+    S = 0
+    for C in Range(1, N+1)
+        S = S + C
+    Return S
+
+print(Total(5))
+\end{code}
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{corrected}\mbox{}\texttt{def\ Total(N)\underline{:}}\\
+\mbox{}\texttt{\ \ \ \ S\ =\ 0}\\
+\mbox{}\texttt{\ \ \ \ for\ C\ in\ \underline{range}(1,\ N+1)\underline{:}}\\
+\mbox{}\texttt{\ \ \ \ \ \ \ \ S\ =\ S\ +\ C}\\
+\mbox{}\texttt{\ \ \ \ \underline{return}\ S}\\
+\mbox{}\texttt{}\\
+\mbox{}\texttt{print(Total(5))}\end{corrected}
+The corrected code prints:\par
+\begin{pyout}
+15
+\end{pyout}
+{\small\textbf{Marks:} ½ mark for each of the four corrections.}\par
+\end{answer}
+
+% Q62
+\needspace{10\baselineskip}
+\begin{question}[2]
+The following code stops with an error when it is run. Name the error. Rewrite the corrected code and underline each correction.\par
+\begin{code}
+count = 0
+def increase():
+    count = count + 1
+
+increase()
+print(count)
+\end{code}
+\end{question}
+\begin{answer}
+The error is \py{UnboundLocalError}. The function assigns to \py{count}, so \py{count} is local, and it is used before it has a value.\par
+\begin{corrected}\mbox{}\texttt{count\ =\ 0}\\
+\mbox{}\texttt{def\ increase():}\\
+\mbox{}\texttt{\ \ \ \ \underline{global\ count}}\\
+\mbox{}\texttt{\ \ \ \ count\ =\ count\ +\ 1}\\
+\mbox{}\texttt{}\\
+\mbox{}\texttt{increase()}\\
+\mbox{}\texttt{print(count)}\end{corrected}
+The corrected code prints:\par
+\begin{pyout}
+1
+\end{pyout}
+{\small\textbf{Marks:} Name of the error 1. Correction 1.}\par
+\end{answer}
+
+% Q63
+\needspace{8\baselineskip}
+\begin{question}[2]
+The following code stops with an error when it is run. Name the error. Correct the function header so that the call \py{total(5)} works, and underline the correction.\par
+\begin{code}
+def total(a, b):
+    return a + b
+
+print(total(5))
+\end{code}
+\end{question}
+\begin{answer}
+The error is \py{TypeError}, because no value is supplied for \py{b}. A default value makes the second argument optional.\par
+\begin{corrected}\mbox{}\texttt{def\ total(a,\ \underline{b=0}):}\\
+\mbox{}\texttt{\ \ \ \ return\ a\ +\ b}\\
+\mbox{}\texttt{}\\
+\mbox{}\texttt{print(total(5))}\end{corrected}
+The corrected code prints:\par
+\begin{pyout}
+5
+\end{pyout}
+{\small\textbf{Marks:} Name of the error 1. Correct header 1.}\par
+\end{answer}
+
+% Q64
+\needspace{9\baselineskip}
+\begin{question}[2]
+The following code stops with an error when it is run. Name the error. Rewrite the last two lines so that all three returned values are displayed, and underline each correction.\par
+\begin{code}
+def stats(L):
+    return max(L), min(L), sum(L)
+
+a, b = stats([4, 9, 2, 7])
+print(a, b)
+\end{code}
+\end{question}
+\begin{answer}
+The error is \py{ValueError}, because three returned values cannot be stored in two variables.\par
+\begin{corrected}\mbox{}\texttt{def\ stats(L):}\\
+\mbox{}\texttt{\ \ \ \ return\ max(L),\ min(L),\ sum(L)}\\
+\mbox{}\texttt{}\\
+\mbox{}\texttt{a,\ b,\ \underline{c}\ =\ stats([4,\ 9,\ 2,\ 7])}\\
+\mbox{}\texttt{print(a,\ b,\ \underline{c})}\end{corrected}
+The corrected code prints:\par
+\begin{pyout}
+9 2 22
+\end{pyout}
+{\small\textbf{Marks:} Name of the error 1. Corrections 1.}\par
+\end{answer}
+
+
+%------------------------------------------------------------
+\chapter{Section G --- Programs}\label{secG}\solhead{Section G --- Programs}
+\sectionnote{2 or 3 marks each. Write the function with the given name.}
+
+% Q65
+\needspace{5\baselineskip}
+\begin{question}[2]
+Write a function \py{CountEven(L)} to return the number of even integers in L. An empty list should give 0.\par
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{code}
+def CountEven(L):
+    count = 0
+    for x in L:
+        if x % 2 == 0:
+            count += 1
+    return count
+
+print(CountEven([12, 7, 8, 5, 20, 3]))
+\end{code}
+\begin{pyout}
+3
+\end{pyout}
+{\small\textbf{Marks:} Header ½. Traversal and test 1. Return ½.}\par
+\end{answer}
+
+% Q66
+\needspace{5\baselineskip}
+\begin{question}[3]
+A dictionary D maps student names to marks. Write \py{Toppers(D)} to return a list of names whose marks are strictly above 75. Preserve the order of the dictionary.\par
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{code}
+def Toppers(D):
+    names = []
+    for name in D:
+        if D[name] > 75:
+            names.append(name)
+    return names
+
+D = {"Aarav": 78, "Diya": 92, "Kabir": 75, "Meera": 88}
+print(Toppers(D))
+\end{code}
+\begin{pyout}
+['Aarav', 'Diya', 'Meera']
+\end{pyout}
+A mark of exactly 75 does not qualify.\par
+{\small\textbf{Marks:} Traverse the dictionary 1. Strict test 1. Build and return the list 1.}\par
+\end{answer}
+
+% Q67
+\needspace{6\baselineskip}
+\begin{question}[3]
+For a string S, write \py{CountWords(S)} to return the number of words and \py{LongWords(S)} to return the words longer than four characters in their original order. Treat whitespace as the separator.\par
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{code}
+def CountWords(S):
+    return len(S.split())
+
+def LongWords(S):
+    result = []
+    for word in S.split():
+        if len(word) > 4:
+            result.append(word)
+    return result
+
+S = "Functions make programs modular and readable"
+print(CountWords(S))
+print(LongWords(S))
+\end{code}
+\begin{pyout}
+6
+['Functions', 'programs', 'modular', 'readable']
+\end{pyout}
+{\small\textbf{Marks:} Word count 1. Selection 1. Return the new list in order 1.}\par
+\end{answer}
+
+% Q68
+\needspace{5\baselineskip}
+\begin{question}[2]
+Write a function \py{Squares(n)} to return the squares of the integers from 1 through n in order. Assume n is a non-negative integer.\par
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{code}
+def Squares(n):
+    result = []
+    for i in range(1, n + 1):
+        result.append(i * i)
+    return result
+
+print(Squares(5))
+\end{code}
+\begin{pyout}
+[1, 4, 9, 16, 25]
+\end{pyout}
+A new local list keeps repeated calls independent. For n = 0 the result is an empty list.\par
+{\small\textbf{Marks:} Header ½. Inclusive range and squares 1. Return ½.}\par
+\end{answer}
+
+% Q69
+\needspace{7\baselineskip}
+\begin{question}[3]
+Write and call \py{CountLines(fname)} to return the number of lines in an existing text file, including blank lines. Use the file \py{NOTES.TXT} for the call.\par
+The example file has three lines. The first contains Tea, the second is blank and the third contains Milk.\par
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{code}
+def CountLines(fname):
+    count = 0
+    with open(fname, "r") as f:
+        for line in f:
+            count += 1
+    return count
+
+print(CountLines("NOTES.TXT"))
+\end{code}
+\begin{pyout}
+3
+\end{pyout}
+A blank line is still a line. The with statement closes the file on exit. A correct explicit open and close is also acceptable.\par
+{\small\textbf{Marks:} Header and call 1. Open and manage the file 1. Count and return 1.}\par
+\end{answer}
+
+% Q70
+\needspace{5\baselineskip}
+\begin{question}[2]
+Write a function \py{area(r)} to return the area of a circle. Use 3.14159 for π. Call it with radius 7 and display the result rounded to two decimal places.\par
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{code}
+def area(r):
+    return 3.14159 * r * r
+
+print(round(area(7), 2))
+\end{code}
+\begin{pyout}
+153.94
+\end{pyout}
+{\small\textbf{Marks:} Formula and return 1. Correct call and rounding 1.}\par
+\end{answer}
+
+% Q71
+\needspace{5\baselineskip}
+\begin{question}[2]
+Write a function \py{factorial(n)} to return the factorial of a non-negative integer n. Demonstrate the calls for 6 and 0.\par
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{code}
+def factorial(n):
+    product = 1
+    for i in range(1, n + 1):
+        product *= i
+    return product
+
+print(factorial(6))
+print(factorial(0))
+\end{code}
+\begin{pyout}
+720
+1
+\end{pyout}
+When n is zero, the loop runs zero times and the initial product remains 1.\par
+{\small\textbf{Marks:} Product, including the zero case, 1. Return and two calls 1.}\par
+\end{answer}
+
+% Q72
+\needspace{5\baselineskip}
+\begin{question}[3]
+Write a function \py{isPrime(n)} to return a Boolean indicating whether the integer n is prime. Handle integers below 2. Test 29, 1 and 9.\par
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{code}
+def isPrime(n):
+    if n < 2:
+        return False
+    i = 2
+    while i * i <= n:
+        if n % i == 0:
+            return False
+        i += 1
+    return True
+
+print(isPrime(29), isPrime(1), isPrime(9))
+\end{code}
+\begin{pyout}
+True False False
+\end{pyout}
+If a number has a factor pair, at least one factor is at most its square root. The inclusive comparison catches perfect squares.\par
+{\small\textbf{Marks:} Reject n below 2 (1). Correct factor test and loop (1). Boolean results and calls (1).}\par
+\end{answer}
+
+% Q73
+\needspace{5\baselineskip}
+\begin{question}[2]
+Write a function \py{countVowels(s)} to return the number of occurrences of a, e, i, o and u, ignoring case.\par
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{code}
+def countVowels(s):
+    count = 0
+    for ch in s.lower():
+        if ch in "aeiou":
+            count += 1
+    return count
+
+print(countVowels("Computer Science"))
+\end{code}
+\begin{pyout}
+6
+\end{pyout}
+{\small\textbf{Marks:} Case-insensitive test 1. Count and return 1.}\par
+\end{answer}
+
+% Q74
+\needspace{5\baselineskip}
+\begin{question}[2]
+Write a function \py{maxMin(L)} for a non-empty list of numbers. Return the largest and smallest values in that order. Unpack and print the results for \py{[45, 12, 78, 33, 90]}.\par
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{code}
+def maxMin(L):
+    return max(L), min(L)
+
+hi, lo = maxMin([45, 12, 78, 33, 90])
+print(hi, lo)
+\end{code}
+\begin{pyout}
+90 12
+\end{pyout}
+{\small\textbf{Marks:} Correct pair and order 1. Unpacking and display 1.}\par
+\end{answer}
+
+% Q75
+\needspace{5\baselineskip}
+\begin{question}[3]
+Write a function \py{splitEO(L)} to return two lists, first the even integers and then the odd integers. Preserve the input order in each list.\par
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{code}
+def splitEO(L):
+    even = []
+    odd = []
+    for x in L:
+        if x % 2 == 0:
+            even.append(x)
+        else:
+            odd.append(x)
+    return even, odd
+
+print(splitEO([12, 7, 8, 5, 20, 3]))
+\end{code}
+\begin{pyout}
+([12, 8, 20], [7, 5, 3])
+\end{pyout}
+{\small\textbf{Marks:} Initialise and traverse 1. Classify and append 1. Return both lists in order 1.}\par
+\end{answer}
+
+% Q76
+\needspace{5\baselineskip}
+\begin{question}[2]
+Write a function \py{isPalin(s)} to return True if a word reads the same forwards and backwards, ignoring case. Show calls for Madam and hello.\par
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{code}
+def isPalin(s):
+    word = s.lower()
+    return word == word[::-1]
+
+print(isPalin("Madam"), isPalin("hello"))
+\end{code}
+\begin{pyout}
+True False
+\end{pyout}
+{\small\textbf{Marks:} Case handling and reversal 1. Comparison, return and calls 1.}\par
+\end{answer}
+
+% Q77
+\needspace{7\baselineskip}
+\begin{question}[3]
+Write a function \py{grade(m)} to return a grade for an integer mark from 0 to 100. Test the four lower boundaries and a failing mark.\par
+\begin{center}\small
+\begin{tabular}{llllll}
+\toprule
+\textbf{Marks} & \textbf{90–100} & \textbf{75–89} & \textbf{60–74} & \textbf{40–59} & \textbf{0–39}\\
+\midrule
+Grade & A & B & C & D & F\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{code}
+def grade(m):
+    if m >= 90:
+        return "A"
+    if m >= 75:
+        return "B"
+    if m >= 60:
+        return "C"
+    if m >= 40:
+        return "D"
+    return "F"
+
+for m in [90, 75, 60, 40, 39]:
+    print(m, grade(m))
+\end{code}
+\begin{pyout}
+90 A
+75 B
+60 C
+40 D
+39 F
+\end{pyout}
+{\small\textbf{Marks:} Thresholds 1. Correct returns 1. Boundary tests 1.}\par
+\end{answer}
+
+% Q78
+\needspace{5\baselineskip}
+\begin{question}[2]
+Write a function \py{swap(a, b)} that returns the two values in reverse order. Use its result to swap the values of \py{x = 5} and \py{y = 9} in the calling code.\par
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{code}
+def swap(a, b):
+    return b, a
+
+x, y = 5, 9
+x, y = swap(x, y)
+print(x, y)
+\end{code}
+\begin{pyout}
+9 5
+\end{pyout}
+{\small\textbf{Marks:} Reversed pair 1. Assignment at the call site 1.}\par
+\end{answer}
+
+% Q79
+\needspace{6\baselineskip}
+\begin{question}[3]
+Write a function \py{simpleInterest(p, r=8.5, t=1)} that returns the simple interest p × r × t / 100. Call it for a principal of 5000 (i) with the default rate and time, (ii) with a rate of 10 for the default time, and (iii) with a rate of 10 for 2 years.\par
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{code}
+def simpleInterest(p, r=8.5, t=1):
+    return p * r * t / 100
+
+print(simpleInterest(5000))
+print(simpleInterest(5000, 10))
+print(simpleInterest(5000, 10, 2))
+\end{code}
+\begin{pyout}
+425.0
+500.0
+1000.0
+\end{pyout}
+{\small\textbf{Marks:} Header with default values 1. Formula and return 1. Three correct calls 1.}\par
+\end{answer}
+
+% Q80
+\needspace{5\baselineskip}
+\begin{question}[3]
+Write a function \py{digitSum(n)} to return the sum of the decimal digits of an integer. Ignore its sign. Demonstrate the function for −4213 and 0.\par
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{code}
+def digitSum(n):
+    n = abs(n)
+    total = 0
+    while n > 0:
+        total += n % 10
+        n //= 10
+    return total
+
+print(digitSum(-4213), digitSum(0))
+\end{code}
+\begin{pyout}
+10 0
+\end{pyout}
+{\small\textbf{Marks:} Sign and zero handling 1. Digit processing 1. Return and calls 1.}\par
+\end{answer}
+
+% Q81
+\needspace{6\baselineskip}
+\begin{question}[3]
+Write a function \py{countChars(s)} to return three counts in order, for uppercase letters, lowercase letters and digits. Ignore other characters. Unpack and display the result for \py{\textquotedbl{}Hello World 123\textquotedbl{}}.\par
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{code}
+def countChars(s):
+    upper = lower = digits = 0
+    for ch in s:
+        if ch.isupper():
+            upper += 1
+        elif ch.islower():
+            lower += 1
+        elif ch.isdigit():
+            digits += 1
+    return upper, lower, digits
+
+up, lo, dg = countChars("Hello World 123")
+print(up, lo, dg)
+\end{code}
+\begin{pyout}
+2 8 3
+\end{pyout}
+{\small\textbf{Marks:} Traversal and counters 1. Three tests 1. Return, unpack and display 1.}\par
+\end{answer}
+
+
+%------------------------------------------------------------
+\chapter{Section H --- Long Answer and Application-Based Questions}\label{secH}\solhead{Section H --- Long Answer and Application-Based Questions}
+\sectionnote{3 to 5 marks each. Suitable for practical work and longer practice.}
+
+% Q82
+\needspace{10\baselineskip}
+\begin{question}[5]
+Build a menu that accepts one choice, calls the corresponding function and displays its result. Define a separate function for each operation. Read all inputs in the main program.\par
+1. Find the area of a circle for a non-negative radius. Use 3.14159 for π and round the displayed area to two decimal places.\par
+2. Find the factorial of an integer. Display \py{Invalid input} if it is negative.\par
+3. Return True or False according to whether an integer is prime.\par
+4. Reverse a string. For an unrecognised integer choice, display \py{Invalid choice}.\par
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{code}
+def area(r):
+    return 3.14159 * r * r
+
+def factorial(n):
+    product = 1
+    for i in range(1, n + 1):
+        product *= i
+    return product
+
+def isPrime(n):
+    if n < 2:
+        return False
+    i = 2
+    while i * i <= n:
+        if n % i == 0:
+            return False
+        i += 1
+    return True
+
+def reverseStr(s):
+    return s[::-1]
+
+print("1 Area   2 Factorial   3 Prime test   4 Reverse")
+choice = int(input("Choice: "))
+if choice == 1:
+    r = float(input("Radius: "))
+    print(round(area(r), 2))
+elif choice == 2:
+    n = int(input("Integer: "))
+    if n < 0:
+        print("Invalid input")
+    else:
+        print(factorial(n))
+elif choice == 3:
+    print(isPrime(int(input("Integer: "))))
+elif choice == 4:
+    print(reverseStr(input("Text: ")))
+else:
+    print("Invalid choice")
+\end{code}
+Test each choice in a separate run. A radius of 7 gives 153.94. The factorial of 0 is 1. The prime test for 9 gives False. Reversing \py{east} gives \py{tsae}.\par
+{\small\textbf{Marks:} Each working function 1. Menu, calls and error handling 1.}\par
+\end{answer}
+
+% Q83
+\needspace{7\baselineskip}
+\begin{question}[4]
+Write a program with a global variable \py{total = 100} and three functions: \py{local\_demo()} creates a local variable \py{total} with the value 50 and prints it, \py{read\_only()} prints the global variable, and \py{update()} changes the global variable to 50. Call the functions in this order, print \py{total} at the end and explain the output.\par
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{code}
+total = 100
+def local_demo():
+    total = 50
+    print(total)
+
+def read_only():
+    print(total)
+
+def update():
+    global total
+    total = 50
+
+local_demo()
+read_only()
+update()
+print(total)
+\end{code}
+\begin{pyout}
+50
+100
+50
+\end{pyout}
+The first function creates a local variable, so the global value stays 100, as the second line shows. Only \py{update()} changes the global variable, because it uses the \py{global} statement.\par
+{\small\textbf{Marks:} Each correct function 1. Calls, output and explanation 1.}\par
+\end{answer}
+
+% Q84
+\needspace{6\baselineskip}
+\begin{question}[4]
+A function receives a number and a list. Reassign the number locally to its double, append 99 to the list and return the doubled number. Show the caller’s original number, the returned number and the list. Explain the result.\par
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{code}
+def change(num, items):
+    num = num * 2
+    items.append(99)
+    return num
+
+a = 5
+b = [1, 2]
+doubled = change(a, b)
+print(a, doubled, b)
+\end{code}
+\begin{pyout}
+5 10 [1, 2, 99]
+\end{pyout}
+The assignment inside the function changes only the local variable, so \py{a} is still 5. The caller can save 10 through the return value. The append changes the list shared with b.\par
+{\small\textbf{Marks:} Local calculation 1. Append 1. Return and call 1. Explanation 1.}\par
+\end{answer}
+
+% Q85
+\needspace{7\baselineskip}
+\begin{question}[4]
+A class has a non-empty list of numerical marks. Write three functions to return (i) the mean, (ii) the highest and lowest marks, and (iii) a list of marks strictly above the mean. The last function must call the first.\par
+Show all three results for \py{[67, 88, 45, 92, 73]}.\par
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{code}
+def average(marks):
+    return sum(marks) / len(marks)
+
+def highLow(marks):
+    return max(marks), min(marks)
+
+def aboveAvg(marks):
+    mean = average(marks)
+    selected = []
+    for m in marks:
+        if m > mean:
+            selected.append(m)
+    return selected
+
+scores = [67, 88, 45, 92, 73]
+print(average(scores))
+print(highLow(scores))
+print(aboveAvg(scores))
+\end{code}
+\begin{pyout}
+73.0
+(92, 45)
+[88, 92]
+\end{pyout}
+The sum is 365. Dividing by 5 gives 73, so a mark of exactly 73 is excluded.\par
+{\small\textbf{Marks:} Three correct functions 1 each. Calls and results 1.}\par
+\end{answer}
+
+% Q86
+\needspace{11\baselineskip}
+\begin{question}[2]
+Predict the output of the following code:\par
+\begin{code}
+def outer(x):
+    print("outer")
+    return 2 * inner(x)
+
+def inner(n):
+    print("inner")
+    return n + 1
+
+print(outer(4) + 1)
+\end{code}
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{pyout}
+outer
+inner
+11
+\end{pyout}
+Both definitions run before the first call. The call to inner returns 5 to outer, so the multiplication gives 10. The return from outer resumes the addition in the main program, which gives 11.\par
+{\small\textbf{Marks:} ½ mark each for outer and inner, 1 mark for 11.}\par
+\end{answer}
+
+% Q87
+\needspace{10\baselineskip}
+\begin{question}[5]
+A school maintains a global dictionary \py{students} of names and integer marks. Write three functions and demonstrate them with at least three records.\par
+\begin{enumerate}[label=(\alph*)]
+  \item \py{addStudent(name, marks)} inserts or updates a record. Explain why this needs no global declaration.
+  \item \py{topper(D)} returns the name and mark of the highest scorer. If several students tie, keep the one inserted first. Return None for an empty dictionary.
+  \item \py{countPass(D)} returns the number of students with at least 40 marks.
+\end{enumerate}
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{code}
+students = {}
+def addStudent(name, marks):
+    students[name] = marks
+
+def topper(D):
+    if not D:
+        return None
+    best = None
+    for name in D:
+        if best is None or D[name] > D[best]:
+            best = name
+    return best, D[best]
+
+def countPass(D):
+    count = 0
+    for name in D:
+        if D[name] >= 40:
+            count += 1
+    return count
+
+addStudent("Aarav", 40)
+addStudent("Diya", 92)
+addStudent("Kabir", 92)
+addStudent("Mira", 35)
+print(topper(students))
+print(countPass(students))
+\end{code}
+\begin{pyout}
+('Diya', 92)
+3
+\end{pyout}
+The statement \py{students[name] = marks} changes the existing dictionary. It does not assign a new value to \py{students}, so \py{global} is not needed. The strict greater-than comparison keeps Diya when Kabir ties. Aarav passes with exactly 40.\par
+{\small\textbf{Marks:} Insert or update 1. Explanation 1. Topper, including ties and empty input 2. Pass count 1.}\par
+\end{answer}
+
+
+%------------------------------------------------------------
+\chapter{Section I --- Board Paper Pattern --- CBSE Sample Paper 2026--27}\label{secI}\solhead{Section I --- Board Paper Pattern --- CBSE Sample Paper 2026--27}
+\sectionnote{Written in the format, marks and level of the official sample paper. The questions are original.}
+
+% Q88
+\needspace{15\baselineskip}
+\begin{question}[1]
+\textit{\small (Pattern of SQP Q16)}\par\noindent
+What will be the output of the following code?\par
+\begin{code}
+x = 10
+def change():
+    global x
+    x = x + 5
+    y = x * 2
+    return y
+
+print(change(), x)
+\end{code}
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{20 10}
+  \item \py{30 15}
+  \item \py{30 10}
+  \item An error
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+(b) \py{30 15}\par
+Python evaluates \py{change()} first. It makes the global \py{x} equal to 15 and returns 30. The second value printed is therefore 15.\par
+\end{answer}
+
+% Q89
+\needspace{14\baselineskip}
+\begin{question}[1]
+\textit{\small (Pattern of SQP Q16)}\par\noindent
+What will be the output of the following code?\par
+\begin{code}
+a = 4
+def show(a):
+    a = a * 3
+    print(a, end=' ')
+
+show(a)
+print(a)
+\end{code}
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{12 12}
+  \item \py{4 4}
+  \item \py{4 12}
+  \item \py{12 4}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+(d) \py{12 4}\par
+The parameter a is local. Its value becomes 12, while the outer a stays 4. The first print uses a space instead of a newline, so 4 follows on the same line.\par
+\end{answer}
+
+% Q90
+\needspace{4\baselineskip}
+\begin{question}[2]
+\textit{\small (Pattern of SQP Q22)}\par\noindent
+What are a global variable and a local variable? Explain with the help of one example.\par
+\end{question}
+\begin{answer}
+A \textbf{global variable} is created outside all functions and can be used throughout the program. A \textbf{local variable} is created inside a function and can be used only in that function.\par
+\begin{code}
+count = 0                       # global variable
+def visit(name):
+    global count
+    msg = "Welcome " + name     # local variable
+    count = count + 1
+    print(msg, count)
+
+visit("Riya")
+visit("Kabir")
+print(count)
+\end{code}
+\begin{pyout}
+Welcome Riya 1
+Welcome Kabir 2
+2
+\end{pyout}
+{\small\textbf{Marks:} Each definition ½. Example showing both 1.}\par
+\end{answer}
+
+% Q91
+\needspace{9\baselineskip}
+\begin{question}[2]
+\textit{\small (Pattern of SQP Q24)}\par\noindent
+(A) Write a function \py{LongWords(L)} to return a new list of words longer than four letters, converted to uppercase. Preserve their order. For \py{[\textquotedbl{}tree\textquotedbl{}, \textquotedbl{}river\textquotedbl{}, \textquotedbl{}sky\textquotedbl{}, \textquotedbl{}mountain\textquotedbl{}]} the result is \py{[\textquotedbl{}RIVER\textquotedbl{}, \textquotedbl{}MOUNTAIN\textquotedbl{}]}.\par
+\begin{center}\textbf{OR}\end{center}
+(B) Write a function \py{CountOdd(L)} to print the number of odd integers in the list. For \py{[4, 7, 9, 12, 15, 20]} the output is 3.\par
+\end{question}
+\begin{answer}
+(A)\par
+\begin{code}
+def LongWords(L):
+    result = []
+    for word in L:
+        if len(word) > 4:
+            result.append(word.upper())
+    return result
+
+print(LongWords(["tree", "river", "sky", "mountain"]))
+\end{code}
+\begin{pyout}
+['RIVER', 'MOUNTAIN']
+\end{pyout}
+{\small\textbf{Marks:} Header ½. Filter and convert 1. Return ½.}\par
+(B)\par
+\begin{code}
+def CountOdd(L):
+    count = 0
+    for n in L:
+        if n % 2 != 0:
+            count += 1
+    print(count)
+
+CountOdd([4, 7, 9, 12, 15, 20])
+\end{code}
+\begin{pyout}
+3
+\end{pyout}
+{\small\textbf{Marks:} Header ½. Count odd values 1. Display ½.}\par
+Check what the caller receives\par
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.31\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}}
+\toprule
+\textbf{Call} & \textbf{Displayed by the function} & \textbf{Returned to the caller}\\
+\midrule
+\py{LongWords([\textquotedbl{}blue\textquotedbl{}, \textquotedbl{}green\textquotedbl{}])} & Nothing & \py{[\textquotesingle{}GREEN\textquotesingle{}]}\\
+\py{CountOdd([0, -5, 9])} & 2 & \py{None}\\
+\bottomrule
+\end{tabular}
+\end{center}
+In A the outer print displays the list that the function returns. In B the function itself prints the count. Writing \py{print(CountOdd([0, -5, 9]))} would display an extra line containing \py{None}.\par
+\end{answer}
+
+% Q92
+\needspace{10\baselineskip}
+\begin{question}[3]
+\textit{\small (Pattern of SQP Q31)}\par\noindent
+(A) Write a function \py{MostVowels(L)} to return the word containing the greatest number of vowels from a non-empty list of words. Count a, e, i, o and u, ignoring case. Keep the first word in a tie.\par
+\begin{center}\textbf{OR}\end{center}
+(B) Write a function \py{CountRising(T)} to return the number of ordered pairs in a tuple T for which the first number is strictly smaller than the second. Test it on \py{((2, 5), (9, 3), (4, 4), (1, 8))}.\par
+\end{question}
+\begin{answer}
+(A)\par
+\begin{code}
+def MostVowels(L):
+    best = L[0]
+    most = -1
+    for word in L:
+        count = 0
+        for ch in word.lower():
+            if ch in "aeiou":
+                count += 1
+        if count > most:
+            best = word
+            most = count
+    return best
+
+print(MostVowels(["sky", "banana", "tree", "education"]))
+\end{code}
+\begin{pyout}
+education
+\end{pyout}
+{\small\textbf{Marks:} Count vowels per word 1. Track the maximum and retain the first tie 1. Return the word 1.}\par
+(B)\par
+\begin{code}
+def CountRising(T):
+    count = 0
+    for a, b in T:
+        if a < b:
+            count += 1
+    return count
+
+print(CountRising(((2, 5), (9, 3), (4, 4), (1, 8))))
+\end{code}
+\begin{pyout}
+2
+\end{pyout}
+{\small\textbf{Marks:} Traverse the pairs 1. Strict comparison 1. Count, return and test 1.}\par
+Boundary checks\par
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.35\linewidth}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.47\linewidth}}
+\toprule
+\textbf{Call} & \textbf{Result} & \textbf{Reason}\\
+\midrule
+\py{MostVowels([\textquotedbl{}Pear\textquotedbl{}, \textquotedbl{}lime\textquotedbl{}])} & \py{\textquotesingle{}Pear\textquotesingle{}} & Both have two vowels. The first is kept.\\
+\py{MostVowels([\textquotedbl{}sky\textquotedbl{}, \textquotedbl{}my\textquotedbl{}])} & \py{\textquotesingle{}sky\textquotesingle{}} & Neither word has a vowel.\\
+\py{CountRising(((3, 3), (4, 2)))} & 0 & Equal and decreasing pairs are not counted.\\
+\py{CountRising(())} & 0 & There are no pairs.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{answer}
+
+
+%------------------------------------------------------------
+\chapter{Section J --- Multiple Choice Questions --- Board Practice Set}\label{secJ}\solhead{Section J --- Multiple Choice Questions --- Board Practice Set}
+\sectionnote{1 mark each.}
+
+% Q93
+\needspace{14\baselineskip}
+\begin{question}[1]
+\textit{\small (Pattern of SQP Q6)}\par\noindent
+Which of the following is a possible output of the given code?\par
+\begin{code}
+import random
+L = [10, 20, 30, 40, 50]
+s = random.randrange(1, 3)
+e = random.randint(3, 4)
+for i in range(s, e):
+    print(L[i], end='@')
+\end{code}
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{10@20@30@}
+  \item \py{30@40@}
+  \item \py{20@30@40@50@}
+  \item \py{40@50@}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+(b) \py{30@40@}\par
+\py{randrange(1, 3)} gives 1 or 2 and \py{randint(3, 4)} gives 3 or 4. The possible outputs are \py{20@30@}, \py{20@30@40@}, \py{30@} and \py{30@40@}. 10 has index 0 and 50 has index 4, so neither can be printed.\par
+\end{answer}
+
+% Q94
+\needspace{13\baselineskip}
+\begin{question}[1]
+\textit{\small (Pattern of SQP Q16)}\par\noindent
+What will be the output of the following code?\par
+\begin{code}
+marks = 40
+def bonus():
+    marks = marks + 5
+    print(marks)
+bonus()
+\end{code}
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{45}
+  \item \py{40}
+  \item The code stops with an error.
+  \item \py{None}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+(c) The code stops with an error.\par
+The assignment makes \py{marks} a local variable, and it is used on the right-hand side before it has a value. The error is \py{UnboundLocalError}. Writing \py{global marks} as the first line of the function makes it print 45.\par
+\end{answer}
+
+% Q95
+\needspace{9\baselineskip}
+\begin{question}[1]
+A function has the header \py{def bill(item, qty=1, rate=50):}. Which of the following calls is \textbf{invalid}?\par
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{bill(\textquotedbl{}Pen\textquotedbl{})}
+  \item \py{bill(\textquotedbl{}Pen\textquotedbl{}, 2)}
+  \item \py{bill()}
+  \item \py{bill(\textquotedbl{}Pen\textquotedbl{}, 2, 10)}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+(c) \py{bill()}\par
+\py{item} has no default value, so every call must supply it.\par
+\end{answer}
+
+% Q96
+\needspace{9\baselineskip}
+\begin{question}[1]
+What will be the output of the following statement?\par
+\begin{code}
+print(len(str(round(45.678, 1))))
+\end{code}
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{3}
+  \item \py{4}
+  \item \py{5}
+  \item \py{6}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+(b) \py{4}\par
+The innermost call runs first. \py{round(45.678, 1)} gives 45.7, \py{str()} changes it to \py{\textquotesingle{}45.7\textquotesingle{}}, and \py{len()} counts 4 characters including the decimal point.\par
+\end{answer}
+
+% Q97
+\needspace{10\baselineskip}
+\begin{question}[1]
+What will be the output of the following code?\par
+\begin{code}
+import math
+print(math.ceil(-2.5), math.floor(-2.5))
+\end{code}
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{-2 -3}
+  \item \py{-3 -2}
+  \item \py{-2 -2}
+  \item \py{-3 -3}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+(a) \py{-2 -3}\par
+\py{ceil()} gives the smallest integer not less than the number and \py{floor()} gives the largest integer not greater than it.\par
+\end{answer}
+
+% Q98
+\needspace{13\baselineskip}
+\begin{question}[1]
+In which order are the numbered lines executed?\par
+\begin{code}
+def f(x):          # Line 1
+    return x + 1   # Line 2
+a = 4              # Line 3
+b = f(a)           # Line 4
+print(b)           # Line 5
+\end{code}
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item 1, 2, 3, 4, 5
+  \item 1, 3, 4, 2, 4, 5
+  \item 3, 4, 1, 2, 5
+  \item 1, 3, 4, 5, 2
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+(b) 1, 3, 4, 2, 4, 5\par
+Line 1 only defines the function. The body runs when line 4 calls it. Control then returns to line 4, where the result is stored in \py{b}.\par
+\end{answer}
+
+
+%------------------------------------------------------------
+\needspace{12\baselineskip}\section{Section K --- Assertion and Reason --- Board Practice Set}\markboth{Section K}{}\label{secK}\solhead{Section K --- Assertion and Reason --- Board Practice Set}
+\sectionnote{1 mark each. Use the same four options as in Section B.}
+
+% Q99
+\needspace{5\baselineskip}
+\begin{question}[1]
+\textbf{Assertion (A):} A function in Python can return more than one value.\par
+\textbf{Reason (R):} Values separated by commas after \py{return} are sent back together as a tuple.\par
+\end{question}
+\begin{answer}
+(a) Both A and R are true and R is the correct explanation of A.\par
+\end{answer}
+
+% Q100
+\needspace{7\baselineskip}
+\begin{question}[1]
+\textbf{Assertion (A):} A local variable of a function can be printed by the main program after the function ends.\par
+\textbf{Reason (R):} A local variable is created when the function runs and is removed when the function ends.\par
+\end{question}
+\begin{answer}
+(d) A is false but R is true.\par
+Using the local variable outside the function causes a \py{NameError}.\par
+\end{answer}
+
+
+%------------------------------------------------------------
+\needspace{12\baselineskip}\section{Section L --- Short Answer Questions --- Board Practice Set}\markboth{Section L}{}\label{secL}\solhead{Section L --- Short Answer Questions --- Board Practice Set}
+\sectionnote{2 marks each. Attempt any one alternative.}
+
+% Q101
+\needspace{10\baselineskip}
+\begin{question}[2]
+\textit{\small (Pattern of SQP Q22)}\par\noindent
+(A) What is a default parameter? Write one function header that uses it correctly.\par
+\begin{center}\textbf{OR}\end{center}
+(B) What is the difference between an argument and a parameter? Name both in the following code:\par
+\begin{code}
+def cube(n):
+    return n ** 3
+
+print(cube(4))
+\end{code}
+\end{question}
+\begin{answer}
+(A) A default parameter is given a value in the function header. This value is used when the call does not supply an argument for it. Example: \py{def greet(name, msg=\textquotedbl{}Hello\textquotedbl{}):}. Here \py{msg} is a default parameter.\par
+{\small\textbf{Marks:} Meaning 1. Correct header 1.}\par
+(B) A parameter is the variable written in the function header. An argument is the value supplied in the function call. Here \py{n} is the parameter and 4 is the argument.\par
+{\small\textbf{Marks:} Difference 1. Naming both ½ each.}\par
+\end{answer}
+
+% Q102
+\needspace{12\baselineskip}
+\begin{question}[2]
+\textit{\small (Pattern of SQP Q25)}\par\noindent
+(A) \py{S} is a string and \py{L} is a list of numbers. Using only built-in functions or methods, write one Python statement each to\par
+(i) check whether \py{S} ends with \py{\textquotesingle{}.in\textquotesingle{}} and display the result.\par
+(ii) arrange \py{L} in descending order.\par
+\begin{center}\textbf{OR}\end{center}
+(B) What will be the output of the following code?\par
+\begin{code}
+s = 'Board Exam 2027'
+print(s.find('Exam'))
+print(s.replace('2027', 'Ready'))
+\end{code}
+\end{question}
+\begin{answer}
+(A) (i) \py{print(S.endswith(\textquotesingle{}.in\textquotesingle{}))}\par
+(ii) \py{L.sort(reverse=True)}\par
+{\small\textbf{Marks:} 1 mark for each correct statement.}\par
+(B)\par
+\begin{pyout}
+6
+Board Exam Ready
+\end{pyout}
+\py{find()} returns the index at which \py{\textquotesingle{}Exam\textquotesingle{}} begins. The space at index 5 is also counted.\par
+{\small\textbf{Marks:} 1 mark for each correct line of output.}\par
+\end{answer}
+
+
+%------------------------------------------------------------
+\needspace{12\baselineskip}\section{Section M --- Predict the Output --- Board Practice Set}\markboth{Section M}{}\label{secM}\solhead{Section M --- Predict the Output --- Board Practice Set}
+\sectionnote{2 marks each.}
+
+% Q103
+\needspace{19\baselineskip}
+\begin{question}[2]
+\textit{\small (Pattern of SQP Q26)}\par\noindent
+Write the output of the following code:\par
+\begin{code}
+def Change(s):
+    t = ''
+    i = 0
+    while i < len(s):
+        if s[i].isupper():
+            t = t + s[i].lower()
+        elif s[i].isdigit():
+            t = t + str(int(s[i]) + 1)
+        elif s[i].isalpha():
+            t = t + s[i].upper()
+        else:
+            t = t + '-'
+        i = i + 1
+    return t
+
+print(Change('Exam#27'))
+\end{code}
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{pyout}
+eXAM-38
+\end{pyout}
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+\textbf{Characters} & \textbf{Condition that is true} & \textbf{Added to \py{t}}\\
+\midrule
+\py{E} & \py{isupper()} & \py{e}\\
+\py{x}, \py{a}, \py{m} & \py{isalpha()} & \py{X}, \py{A}, \py{M}\\
+\py{\#} & \py{else} & \py{-}\\
+\py{2}, \py{7} & \py{isdigit()} & \py{3}, \py{8}\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Marks:} Letters 1. Symbol ½. Digits ½.}\par
+\end{answer}
+
+% Q104
+\needspace{11\baselineskip}
+\begin{question}[2]
+Predict the output of the following code:\par
+\begin{code}
+def Modify(L, n=2):
+    for i in range(0, len(L), n):
+        L[i] = L[i] * n
+    print(L)
+
+A = [1, 2, 3, 4, 5]
+Modify(A)
+Modify(A, 3)
+\end{code}
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{pyout}
+[2, 2, 6, 4, 10]
+[6, 2, 6, 12, 10]
+\end{pyout}
+The first call uses the default \py{n = 2} and changes the elements at indices 0, 2 and 4. The second call changes the elements at indices 0 and 3 of the same list.\par
+{\small\textbf{Marks:} 1 mark for each correct line.}\par
+\end{answer}
+
+% Q105
+\needspace{12\baselineskip}
+\begin{question}[2]
+Write the output of the following code:\par
+\begin{code}
+a = 3
+def P(x):
+    global a
+    a = a + x
+    return a * 2
+
+b = P(4)
+c = P(b)
+print(a, b, c, sep='*')
+\end{code}
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{pyout}
+21*14*42
+\end{pyout}
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+\textbf{Call} & \textbf{\py{a} after the call} & \textbf{Value returned}\\
+\midrule
+\py{P(4)} & 3 + 4 = 7 & 14, stored in \py{b}\\
+\py{P(14)} & 7 + 14 = 21 & 42, stored in \py{c}\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Marks:} ½ mark for each value and ½ mark for the separators.}\par
+\end{answer}
+
+% Q106
+\needspace{12\baselineskip}
+\begin{question}[2]
+Predict the output of the following code:\par
+\begin{code}
+def Count(T):
+    d = {}
+    for x in T:
+        d[x] = d.get(x, 0) + 1
+    return d
+
+D = Count((3, 5, 3, 8, 5, 3))
+print(D)
+print(len(D), max(D))
+\end{code}
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{pyout}
+{3: 3, 5: 2, 8: 1}
+3 8
+\end{pyout}
+The dictionary stores how many times each number occurs. \py{max(D)} compares the keys and not the values.\par
+{\small\textbf{Marks:} Dictionary 1. Second line ½ for each value.}\par
+\end{answer}
+
+
+%------------------------------------------------------------
+\needspace{12\baselineskip}\section{Section N --- Find and Correct the Errors --- Board Practice Set}\markboth{Section N}{}\label{secN}\solhead{Section N --- Find and Correct the Errors --- Board Practice Set}
+\sectionnote{2 marks each. Every code has four errors.}
+
+% Q107
+\needspace{12\baselineskip}
+\begin{question}[2]
+\textit{\small (Pattern of SQP Q23)}\par\noindent
+The following code should display the number of uppercase letters in a string. Rewrite the code after removing all the errors. Underline each correction done in the code.\par
+\begin{code}
+def CountUpper(text)
+    n = 0
+    for i in range(0, len(text):
+        if text[i].isupper()
+            n + 1 = n
+    return n
+
+print(CountUpper("CBSE Exam"))
+\end{code}
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{corrected}\mbox{}\texttt{def\ CountUpper(text)\underline{:}}\\
+\mbox{}\texttt{\ \ \ \ n\ =\ 0}\\
+\mbox{}\texttt{\ \ \ \ for\ i\ in\ range(0,\ len(text)\underline{)}:}\\
+\mbox{}\texttt{\ \ \ \ \ \ \ \ if\ text[i].isupper()\underline{:}}\\
+\mbox{}\texttt{\ \ \ \ \ \ \ \ \ \ \ \ \underline{n\ =\ n\ +\ 1}}\\
+\mbox{}\texttt{\ \ \ \ return\ n}\\
+\mbox{}\texttt{}\\
+\mbox{}\texttt{print(CountUpper(\textquotedbl{}CBSE\ Exam\textquotedbl{}))}\end{corrected}
+The corrected code prints:\par
+\begin{pyout}
+5
+\end{pyout}
+{\small\textbf{Marks:} ½ mark for each of the four corrections.}\par
+\end{answer}
+
+% Q108
+\needspace{12\baselineskip}
+\begin{question}[2]
+\textit{\small (Pattern of SQP Q23)}\par\noindent
+The following code should display the largest number in a list. Rewrite the code after removing all the errors. Underline each correction done in the code.\par
+\begin{code}
+def Largest(L):
+    big = L(0)
+    for x in L
+        if x > big:
+            big == x
+    Return big
+
+print(Largest([4, 19, 7]))
+\end{code}
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{corrected}\mbox{}\texttt{def\ Largest(L):}\\
+\mbox{}\texttt{\ \ \ \ big\ =\ \underline{L[0]}}\\
+\mbox{}\texttt{\ \ \ \ for\ x\ in\ L\underline{:}}\\
+\mbox{}\texttt{\ \ \ \ \ \ \ \ if\ x\ >\ big:}\\
+\mbox{}\texttt{\ \ \ \ \ \ \ \ \ \ \ \ big\ \underline{=}\ x}\\
+\mbox{}\texttt{\ \ \ \ \underline{return}\ big}\\
+\mbox{}\texttt{}\\
+\mbox{}\texttt{print(Largest([4,\ 19,\ 7]))}\end{corrected}
+The corrected code prints:\par
+\begin{pyout}
+19
+\end{pyout}
+{\small\textbf{Marks:} ½ mark for each of the four corrections.}\par
+\end{answer}
+
+
+%------------------------------------------------------------
+\needspace{12\baselineskip}\section{Section O --- Programs --- Board Practice Set}\markboth{Section O}{}\label{secO}\solhead{Section O --- Programs --- Board Practice Set}
+\sectionnote{2 or 3 marks each.}
+
+% Q109
+\needspace{9\baselineskip}
+\begin{question}[2]
+\textit{\small (Pattern of SQP Q24)}\par\noindent
+(A) Write a function \py{SquareEven(L)} that takes a list of integers and returns a new list containing the squares of the even numbers. For \py{[3, 4, 7, 10]} it returns \py{[16, 100]}.\par
+\begin{center}\textbf{OR}\end{center}
+(B) Write a function \py{ShowShort(words)} that takes a list of words and displays the words having fewer than 4 letters, each on a new line. For \py{[\textquotesingle{}sun\textquotesingle{}, \textquotesingle{}cloud\textquotesingle{}, \textquotesingle{}sky\textquotesingle{}, \textquotesingle{}rain\textquotesingle{}]} it displays \py{sun} and \py{sky}.\par
+\end{question}
+\begin{answer}
+(A)\par
+\begin{code}
+def SquareEven(L):
+    result = []
+    for n in L:
+        if n % 2 == 0:
+            result.append(n * n)
+    return result
+
+print(SquareEven([3, 4, 7, 10]))
+\end{code}
+\begin{pyout}
+[16, 100]
+\end{pyout}
+{\small\textbf{Marks:} Header ½. Loop, condition and square 1. Return ½.}\par
+(B)\par
+\begin{code}
+def ShowShort(words):
+    for w in words:
+        if len(w) < 4:
+            print(w)
+
+ShowShort(['sun', 'cloud', 'sky', 'rain'])
+\end{code}
+\begin{pyout}
+sun
+sky
+\end{pyout}
+{\small\textbf{Marks:} Header ½. Loop and condition 1. Display ½.}\par
+\end{answer}
+
+% Q110
+\needspace{10\baselineskip}
+\begin{question}[3]
+\textit{\small (Pattern of SQP Q31)}\par\noindent
+(A) Write a function \py{AvgPositive(L)} that returns the average of the positive numbers in a list. If the list has no positive number, the function returns 0. For \py{[4, -2, 6, 0, 8]} it returns \py{6.0}.\par
+\begin{center}\textbf{OR}\end{center}
+(B) Write a function \py{SameStart(T)} that takes a nested tuple of word pairs and returns the number of pairs in which both words begin with the same letter, ignoring case. For \py{((\textquotesingle{}red\textquotesingle{}, \textquotesingle{}Rose\textquotesingle{}), (\textquotesingle{}blue\textquotesingle{}, \textquotesingle{}sky\textquotesingle{}), (\textquotesingle{}Green\textquotesingle{}, \textquotesingle{}grass\textquotesingle{}))} it returns 2.\par
+\end{question}
+\begin{answer}
+(A)\par
+\begin{code}
+def AvgPositive(L):
+    total = 0
+    count = 0
+    for n in L:
+        if n > 0:
+            total = total + n
+            count = count + 1
+    if count == 0:
+        return 0
+    return total / count
+
+print(AvgPositive([4, -2, 6, 0, 8]))
+print(AvgPositive([-1, 0]))
+\end{code}
+\begin{pyout}
+6.0
+0
+\end{pyout}
+{\small\textbf{Marks:} Header ½. Loop, condition, sum and count 1½. No positive number ½. Return ½.}\par
+(B)\par
+\begin{code}
+def SameStart(T):
+    count = 0
+    for a, b in T:
+        if a[0].lower() == b[0].lower():
+            count = count + 1
+    return count
+
+T = (('red', 'Rose'), ('blue', 'sky'), ('Green', 'grass'))
+print(SameStart(T))
+\end{code}
+\begin{pyout}
+2
+\end{pyout}
+{\small\textbf{Marks:} Header ½. Loop over the pairs 1. Condition and count 1. Return ½.}\par
+\end{answer}
+
+% Q111
+\needspace{6\baselineskip}
+\begin{question}[3]
+Write a function \py{Interchange(L)} that exchanges the first half of a list with its second half and displays the changed list. The list has an even number of elements. For \py{[5, 8, 2, 9, 1, 6]} it displays \py{[9, 1, 6, 5, 8, 2]}.\par
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{code}
+def Interchange(L):
+    half = len(L) // 2
+    for i in range(half):
+        L[i], L[half + i] = L[half + i], L[i]
+    print(L)
+
+Interchange([5, 8, 2, 9, 1, 6])
+\end{code}
+\begin{pyout}
+[9, 1, 6, 5, 8, 2]
+\end{pyout}
+The answer \py{L = L[half:] + L[:half]} followed by \py{print(L)} is also correct.\par
+{\small\textbf{Marks:} Header ½. Finding the middle ½. Loop and exchange 1½. Display ½.}\par
+\end{answer}
+
+% Q112
+\needspace{5\baselineskip}
+\begin{question}[3]
+A dictionary \py{D} stores the names of players and their runs. Write a function \py{HighRuns(D)} that returns a new dictionary containing only the players with more than 50 runs.\par
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{code}
+def HighRuns(D):
+    result = {}
+    for name in D:
+        if D[name] > 50:
+            result[name] = D[name]
+    return result
+
+D = {'Ishan': 72, 'Rahul': 50, 'Smriti': 91, 'Pooja': 34}
+print(HighRuns(D))
+\end{code}
+\begin{pyout}
+{'Ishan': 72, 'Smriti': 91}
+\end{pyout}
+{\small\textbf{Marks:} Header and empty dictionary 1. Loop and condition 1. Adding the pair and return 1.}\par
+\end{answer}
+
+% Q113
+\needspace{7\baselineskip}
+\begin{question}[3]
+An electricity company charges Rs 5 per unit for the first 100 units and Rs 8 per unit for the units above 100. A meter rent of Rs 50 is added unless another value is given. Write a function \py{Bill(units, rent=50)} that returns the amount to be paid. Call it for (i) 80 units, (ii) 150 units and (iii) 150 units with no meter rent.\par
+\end{question}
+\begin{answer}
+\vspace{-1.35\baselineskip}
+\begin{code}
+def Bill(units, rent=50):
+    if units <= 100:
+        amount = units * 5
+    else:
+        amount = 100 * 5 + (units - 100) * 8
+    return amount + rent
+
+print(Bill(80))
+print(Bill(150))
+print(Bill(150, 0))
+\end{code}
+\begin{pyout}
+450
+950
+900
+\end{pyout}
+{\small\textbf{Marks:} Header with default parameter ½. Both rates 1½. Return ½. Three calls ½.}\par
+\end{answer}
+
+\immediate\closeout\solfile
+\clearpage
+\chapter{Solutions}
+\sectionnote{Marks in each solution show how the answer may be credited.}
+\input{\jobname.sol}
+\clearpage
+\chapter{Quick Revision}
+\section*{1. Trace the call before the body}
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule
+\textbf{Call to \py{price(units, rate=5)}} & \textbf{units} & \textbf{rate} & \textbf{units x rate}\\
+\midrule
+\py{price(3)} & 3 & 5 & 15\\
+\py{price(3, 8)} & 3 & 8 & 24\\
+\bottomrule
+\end{tabular}
+\end{center}
+Parameters are written in the header. Arguments are written in the call. A default value is used only when the argument is left out.
+
+\section*{2. Check whether the original value changes}
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+\textbf{Statement inside the function} & \textbf{Effect outside the function}\\
+\midrule
+\py{n = n + 1} & The original number does not change.\\
+\py{L = [9]} & The original list does not change.\\
+\py{L.append(9)} & The original list changes.\\
+\py{L[0] = 9} & The original list changes.\\
+\py{D[key] = value} & The original dictionary changes.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{3. Decide whether a variable is local or global}
+A variable that is assigned a value in a function is local in the whole function, unless the function declares it with \py{global}. Using a local variable before it has a value stops the program with \py{UnboundLocalError}.
+
+\section*{4. Separate what is displayed from what is returned}
+\begin{code}
+def price(units, rate=5):
+    print(units)
+    return units * rate
+
+bill = price(3)
+print(bill + 2)
+\end{code}
+\begin{pyout}
+3
+17
+\end{pyout}
+The call displays 3 and returns 15. A function without a \py{return} statement returns \py{None}.
+
+\section*{5. Read the last word of the question}
+If the question says \emph{return}, use \py{return} and let the call display the result. If it says \emph{display} or \emph{print}, use \py{print()} inside the function.
+\end{document}

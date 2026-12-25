@@ -1,0 +1,222 @@
+<article class="old-theory theory-side theory-single"><div class="theory-body">
+<section class="theory-section theory-basics" id="learn-basic-partii-sec6" tabindex="-1"><div class="question-block">
+                    <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-6 text-white">The Ultimate Guide to Python Dictionaries</h2>
+                    <div class="space-y-4">
+                        <p>Dictionaries are a fundamental and versatile data structure in Python. Unlike sequence types like lists or tuples, which are indexed by a range of numbers, dictionaries are indexed by unique keys. They are an implementation of a hash table and are incredibly useful for storing and retrieving data in a key-value format.</p>
+                        <p>This guide provides a comprehensive overview of Python dictionaries, from their basic properties to advanced techniques.</p>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Core Concepts of a Dictionary</h3>
+                        <p>A dictionary stores data in <strong>key-value pairs</strong>. Each item consists of a unique key that maps to a corresponding value. Think of it like a real-world dictionary where each word (the key) has a definition (the value).</p>
+                        <p>Key properties of Python dictionaries include:</p>
+                        <ul class="list-disc list-inside ml-4 space-y-2">
+                            <li><strong>Mutable:</strong> You can add, change, or remove items after the dictionary has been created.</li>
+                            <li><strong>Ordered (Python 3.7+):</strong> As of Python 3.7, dictionaries preserve the order in which items were inserted. In earlier versions, they were unordered.</li>
+                            <li><strong>Unique Keys:</strong> Keys within a dictionary must be unique. If a key is duplicated, the last assignment will overwrite the previous value.</li>
+                            <li><strong>Heterogeneous:</strong> Keys and values can be of different data types. Keys must be hashable; strings and numbers qualify, but a tuple containing a list does not.</li>
+                        </ul>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Creating a Dictionary</h3>
+                        <p>You can create a dictionary in several ways:</p>
+                        <ol class="list-decimal list-inside space-y-2 mt-2">
+                            <li><strong>Using Curly Braces {}:</strong> This is the most common method, where key-value pairs are enclosed in curly braces and separated by commas.
+                                <pre><code># A dictionary of student grades
+student_grades = {"Alice": 92, "Bob": 88, "Charlie": 95}
+print(student_grades)
+# Output: {'Alice': 92, 'Bob': 88, 'Charlie': 95}</code></pre>
+                            </li>
+                            <li><strong>Using the dict() Constructor:</strong> The dict() function can be used to create dictionaries from keyword arguments or from an iterable of key-value pairs (like a list of tuples).
+                                <pre><code># Using keyword arguments
+person = dict(name="John Doe", age=30, city="New York")
+print(person)
+# Output: {'name': 'John Doe', 'age': 30, 'city': 'New York'}
+
+# Using a list of tuples
+capitals = dict([('USA', 'Washington D.C.'), ('France', 'Paris')])
+print(capitals)
+# Output: {'USA': 'Washington D.C.', 'France': 'Paris'}</code></pre>
+                            </li>
+                        </ol>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Rules for Dictionary Keys and Values</h3>
+                        <ul class="list-disc list-inside ml-4 space-y-2">
+                            <li><strong>Keys must be hashable:</strong> Keys must be hashable. Strings and numbers are hashable; tuples qualify only if every element is hashable. Lists and dictionaries cannot be keys.</li>
+                            <li><strong>Values can be of any type:</strong> The values in a dictionary can be of any data type, including numbers, strings, lists, or even other dictionaries.</li>
+                        </ul>
+                        <pre><code># Valid keys: string, integer, tuple
+valid_dict = {
+    "name": "Alice",
+    1: [1, 2, 3],
+    (1, 2): "a tuple key"
+}
+
+# Invalid key: list (will raise a TypeError)
+# invalid_dict = {
+#   ["hobbies"]: ["reading", "coding"]
+# }</code></pre>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Common Dictionary Operations</h3>
+                        
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Accessing Items</h4>
+                        <p>You can retrieve the value associated with a key in two main ways:</p>
+                        <ul class="list-disc list-inside ml-4 space-y-2">
+                            <li><strong>Square Brackets []:</strong> Directly access the value using its key. This will raise a KeyError if the key does not exist.
+                                <pre><code>student_grades = {"Alice": 92, "Bob": 88}
+print(student_grades["Alice"]) # Output: 92</code></pre>
+                            </li>
+                            <li><strong>get() Method:</strong> Safely access a value. If the key doesn't exist, it returns None by default, or a specified default value, preventing a KeyError.
+                                <pre><code>print(student_grades.get("Bob"))      # Output: 88
+print(student_grades.get("David"))    # Output: None
+print(student_grades.get("David", "Not Found")) # Output: Not Found</code></pre>
+                            </li>
+                        </ul>
+
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Adding and Updating Items</h4>
+                        <ul class="list-disc list-inside ml-4 space-y-2">
+                            <li><strong>Assignment:</strong> Add a new key-value pair or update an existing one using the assignment operator.
+                                <pre><code>student_grades = {"Alice": 92}
+student_grades["David"] = 78 # Add a new item
+student_grades["Alice"] = 94 # Update an existing item
+print(student_grades)
+# Output: {'Alice': 94, 'David': 78}</code></pre>
+                            </li>
+                            <li><strong>update() Method:</strong> Merge another dictionary or an iterable of key-value pairs into the current dictionary.
+                                <pre><code>student_grades.update({"Eve": 89, "Frank": 91})
+print(student_grades)
+# Output: {'Alice': 94, 'David': 78, 'Eve': 89, 'Frank': 91}</code></pre>
+                            </li>
+                        </ul>
+
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Removing Items</h4>
+                        <p>There are several ways to remove items from a dictionary:</p>
+                        <ul class="list-disc list-inside ml-4 space-y-2">
+                            <li><strong>pop(key):</strong> Removes the item with the specified key and returns its value. Raises a KeyError if the key is not found.</li>
+                            <li><strong>popitem():</strong> Removes and returns the last inserted key-value pair as a tuple.</li>
+                            <li><strong>clear():</strong> Removes all items from the dictionary, making it empty.</li>
+                            <li><strong>del Keyword:</strong> Deletes the item with the specified key.</li>
+                        </ul>
+                        <pre><code>student_grades = {'Alice': 94, 'David': 78, 'Eve': 89, 'Frank': 91}
+
+# Using pop()
+eve_grade = student_grades.pop("Eve")
+print(f"Removed Eve's grade: {eve_grade}") # Output: 89
+
+# Using popitem()
+last_item = student_grades.popitem()
+print(f"Removed last item: {last_item}") # Output: ('Frank', 91)
+
+# Using del
+del student_grades['David']
+print(student_grades) # Output: {'Alice': 94}
+
+# Using clear()
+student_grades.clear()
+print(student_grades) # Output: {}</code></pre>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Iterating Through a Dictionary</h3>
+                        <p>You can loop through a dictionary's keys, values, or both.</p>
+                        <pre><code>person = {"name": "John Doe", "age": 30, "city": "New York"}
+
+# Iterate over keys (default)
+print("Keys:")
+for key in person:
+    print(key)
+
+# Iterate over values
+print("\nValues:")
+for value in person.values():
+    print(value)
+
+# Iterate over key-value pairs
+print("\nItems:")
+for key, value in person.items():
+    print(f"{key}: {value}")</code></pre>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Dictionary Methods at a Glance</h3>
+                        <p>Here is a summary of the most common dictionary methods in a table format.</p>
+                        <div class="overflow-x-auto">
+                            <table>
+                                <thead>
+                                    <tr><th>Method</th><th>Description</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>clear()</code></td><td>Removes all items from the dictionary.</td></tr>
+                                    <tr><td><code>copy()</code></td><td>Returns a shallow copy of the dictionary.</td></tr>
+                                    <tr><td><code>fromkeys(keys, value)</code></td><td>Creates a new dictionary from a sequence of keys and an optional value.</td></tr>
+                                    <tr><td><code>get(key, default)</code></td><td>Returns the value for a key, or a default value if the key is not found.</td></tr>
+                                    <tr><td><code>items()</code></td><td>Returns a view object of the dictionary's key-value pairs as tuples.</td></tr>
+                                    <tr><td><code>keys()</code></td><td>Returns a view object of all the keys in the dictionary.</td></tr>
+                                    <tr><td><code>pop(key, default)</code></td><td>Removes and returns the value for a key.</td></tr>
+                                    <tr><td><code>popitem()</code></td><td>Removes and returns the last inserted key-value pair.</td></tr>
+                                    <tr><td><code>setdefault(key, value)</code></td><td>Inserts a key with a value if the key is not present.</td></tr>
+                                    <tr><td><code>update(other)</code></td><td>Updates the dictionary with key-value pairs from another dictionary or iterable.</td></tr>
+                                    <tr><td><code>values()</code></td><td>Returns a view object of all the values in the dictionary.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Advanced Concepts</h3>
+                        
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Nested Dictionaries</h4>
+                        <p>A nested dictionary is a dictionary that contains other dictionaries as values. This is useful for storing complex, hierarchical data.</p>
+                        <pre><code># Creating a nested dictionary
+employees = {
+    'emp1': {'name': 'Alice', 'position': 'Developer'},
+    'emp2': {'name': 'Bob', 'position': 'Designer'}
+}
+
+# Accessing a nested value
+print(employees['emp1']['name']) # Output: Alice
+
+# Adding to a nested dictionary
+employees['emp1']['department'] = 'Engineering'
+print(employees['emp1'])
+# Output: {'name': 'Alice', 'position': 'Developer', 'department': 'Engineering'}</code></pre>
+
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Dictionary Comprehensions</h4>
+                        <p>Dictionary comprehensions provide a concise and readable way to create dictionaries from iterables. They can also include conditional logic to filter items.</p>
+                        <p>The basic syntax is: <code>{key_expression: value_expression for item in iterable}</code></p>
+                        <pre><code># Create a dictionary of numbers and their squares
+squares = {x: x*x for x in range(1, 6)}
+print(squares)
+# Output: {1: 1, 2: 4, 3: 9, 4: 16, 5: 25}
+
+# Create a dictionary from two lists
+keys = ['a', 'b', 'c']
+values = [1, 2, 3]
+my_dict = {k: v for (k, v) in zip(keys, values)}
+print(my_dict)
+# Output: {'a': 1, 'b': 2, 'c': 3}
+
+# With a conditional
+even_squares = {x: x*x for x in range(1, 11) if x % 2 == 0}
+print(even_squares)
+# Output: {2: 4, 4: 16, 6: 36, 8: 64, 10: 100}</code></pre>
+
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Copying Dictionaries: Shallow vs. Deep Copy</h4>
+                        <p>When you need to duplicate a dictionary, it's important to understand the difference between a shallow and a deep copy.</p>
+                        <ul class="list-disc list-inside ml-4 space-y-2">
+                            <li><strong>Shallow Copy:</strong> Creates a new dictionary object, but it does not create copies of the objects inside the original dictionary. Both dictionaries will share references to the same inner objects. You can create a shallow copy using the <code>.copy()</code> method or <code>dict()</code>.</li>
+                            <li><strong>Deep Copy:</strong> Creates a completely independent copy of the original dictionary and all the objects it contains, including nested objects. This requires the <code>copy</code> module.</li>
+                        </ul>
+                        <pre><code>import copy
+
+original = {'a': 1, 'b': [2, 3]}
+
+# Shallow copy
+shallow = original.copy()
+shallow['b'].append(4)
+print(f"Original after shallow copy modification: {original}")
+# Output: {'a': 1, 'b': [2, 3, 4]} (Original is modified)
+
+# Deep copy
+original = {'a': 1, 'b': [2, 3]} # Reset original
+deep = copy.deepcopy(original)
+deep['b'].append(4)
+print(f"Original after deep copy modification: {original}")
+# Output: {'a': 1, 'b': [2, 3]} (Original is not modified)</code></pre>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Conclusion</h3>
+                        <p>Dictionaries are an essential part of a Python programmer's toolkit. Their ability to store data as key-value pairs makes them ideal for situations where you need fast lookups and flexible data structures. While lists are perfect for ordered sequences of items, dictionaries excel when you need to associate unique keys with values.</p>
+                    </div>
+                </div></section>
+</div></article>

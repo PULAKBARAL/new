@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question Bank | Pulak's Study Hub</title>
+    <meta name="description" content="Every Python, SQL and Networks question on the study hub, arranged chapter-wise and topic-wise in CBSE syllabus order.">
+    <!-- Study Hub theme: light/dark look (assets/study.css, assets/study.js) -->
+    <script>(function(){var t="light";try{t=localStorage.getItem("sh-theme")||"light"}catch(e){}document.documentElement.setAttribute("data-theme",t)})();</script>
+
+
+
+    <link rel="stylesheet" href="assets/study.css">
+    <style>
+        :root[data-theme="light"] {
+            --qb-11: #1d4ed8; --qb-11-soft: #eff6ff; --qb-11-line: #bfdbfe;
+            --qb-12: #6d28d9; --qb-12-soft: #f5f3ff; --qb-12-line: #ddd6fe;
+            --qb-hover: #f8fafc;
+        }
+        :root[data-theme="dark"] {
+            --qb-11: #93c5fd; --qb-11-soft: rgba(59,130,246,.14); --qb-11-line: rgba(96,165,250,.40);
+            --qb-12: #c4b5fd; --qb-12-soft: rgba(139,92,246,.16); --qb-12-line: rgba(167,139,250,.40);
+            --qb-hover: #263142;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--sh-bg) !important; color: var(--sh-text) !important; font-family: var(--sh-font); line-height: 1.55; }
+        a { color: inherit; }
+        .qb-wrap { max-width: 1240px; margin: 0 auto; padding: 24px 16px 80px; }
+
+        /* header */
+        .qb-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+        .qb-back { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 10px; font-weight: 600; font-size: .9rem;
+                   background: var(--sh-surface); border: 1px solid var(--sh-border); text-decoration: none; box-shadow: var(--sh-shadow); }
+        .qb-back:hover { border-color: var(--sh-brand-line); color: var(--sh-brand); }
+        .qb-eyebrow { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--sh-muted); font-weight: 700; }
+        .qb-hero { background: var(--sh-surface); border: 1px solid var(--sh-border); border-radius: var(--sh-radius); padding: 22px 24px; box-shadow: var(--sh-shadow); margin-bottom: 16px; }
+        .qb-hero h1 { margin: 0 0 6px; font-size: clamp(1.6rem, 3.2vw, 2.2rem); letter-spacing: -.02em; color: var(--sh-text) !important; }
+        .qb-hero p { margin: 0; color: var(--sh-text-2); max-width: 75ch; }
+        .qb-stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+        .qb-stat { background: var(--sh-surface-2); border: 1px solid var(--sh-border); border-radius: 10px; padding: 8px 12px; font-size: .82rem; color: var(--sh-text-2); }
+        .qb-stat b { display: block; font-size: 1.15rem; color: var(--sh-text); font-variant-numeric: tabular-nums; }
+
+        .qb-rubric { margin: 0 12px 10px 3em; color: var(--sh-text-2); font-size: .8rem; }
+        .qb-rubric summary { cursor: pointer; }
+        .qb-rubric p { margin: 6px 0; }
+        /* controls */
+        .qb-controls { position: sticky; top: 0; z-index: 20; background: var(--sh-bg); padding: 10px 0 12px; border-bottom: 1px solid var(--sh-border); margin-bottom: 18px; }
+        .qb-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .qb-row + .qb-row { margin-top: 8px; }
+        .qb-search { flex: 1 1 260px; display: flex; align-items: center; gap: 8px; background: var(--sh-surface); border: 1px solid var(--sh-border-strong); border-radius: 10px; padding: 0 12px; min-width: 0; }
+        .qb-search:focus-within { border-color: var(--sh-brand); box-shadow: 0 0 0 3px var(--sh-brand-soft); }
+        .qb-search svg { width: 17px; height: 17px; color: var(--sh-muted); flex-shrink: 0; }
+        .qb-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--sh-text); font: inherit; padding: 9px 0; }
+        .qb-seg { display: inline-flex; background: var(--sh-surface); border: 1px solid var(--sh-border-strong); border-radius: 10px; padding: 3px; }
+        .qb-seg button { border: 0; background: transparent; color: var(--sh-text-2); font: inherit; font-size: .85rem; font-weight: 600; padding: 6px 12px; border-radius: 7px; cursor: pointer; }
+        .qb-seg button[aria-pressed="true"] { background: var(--sh-brand); color: #fff; }
+        .qb-btn { border: 1px solid var(--sh-border-strong); background: var(--sh-surface); color: var(--sh-text-2); font: inherit; font-size: .82rem; font-weight: 600; padding: 7px 11px; border-radius: 10px; cursor: pointer; }
+        .qb-btn:hover { color: var(--sh-brand); border-color: var(--sh-brand-line); }
+        .qb-chip { border: 1px solid var(--sh-border); background: var(--sh-surface); color: var(--sh-text-2); font: inherit; font-size: .78rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+        .qb-chip span { color: var(--sh-muted); font-weight: 500; margin-left: 4px; font-variant-numeric: tabular-nums; }
+        .qb-chip[aria-pressed="true"] { background: var(--sh-brand-soft); border-color: var(--sh-brand-line); color: var(--sh-brand); }
+        :root[data-theme="dark"] .qb-chip[aria-pressed="true"] { color: #c7d2fe; }
+        .qb-jump { display: none; width: 100%; font: inherit; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--sh-border-strong); background: var(--sh-surface); color: var(--sh-text); }
+        .qb-result { font-size: .8rem; color: var(--sh-muted); margin-left: auto; }
+
+        /* layout */
+        .qb-layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 24px; align-items: start; }
+        .qb-nav { position: sticky; top: 150px; max-height: calc(100vh - 170px); overflow: auto; padding-right: 4px; }
+        .qb-nav h3 { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--sh-muted) !important; margin: 16px 0 6px; }
+        .qb-nav h3:first-child { margin-top: 0; }
+        .qb-nav button { display: flex; width: 100%; justify-content: space-between; gap: 8px; text-align: left; border: 0; background: transparent; color: var(--sh-text-2);
+                         font: inherit; font-size: .88rem; padding: 6px 10px; border-radius: 8px; cursor: pointer; border-left: 3px solid transparent; }
+        .qb-nav button:hover { background: var(--sh-surface); color: var(--sh-text); }
+        .qb-nav button.qb-on { background: var(--sh-surface); color: var(--sh-text); font-weight: 600; border-left-color: var(--sh-brand); }
+        .qb-nav button .n { color: var(--sh-muted); font-size: .78rem; font-variant-numeric: tabular-nums; }
+        .qb-nav button.qb-empty { opacity: .45; }
+
+        /* chapters + topics */
+        .qb-unit { margin: 28px 0 10px; display: flex; align-items: center; gap: 10px; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+        .qb-unit:first-child { margin-top: 0; }
+        .qb-unit::after { content: ""; flex: 1; height: 1px; background: var(--sh-border-strong); }
+        .qb-unit.c11 { color: var(--qb-11); } .qb-unit.c12 { color: var(--qb-12); }
+        .qb-chapter { background: var(--sh-surface); border: 1px solid var(--sh-border); border-radius: var(--sh-radius); box-shadow: var(--sh-shadow); margin-bottom: 16px; overflow: hidden; scroll-margin-top: 150px; }
+        .qb-chhead { padding: 16px 18px 12px; border-bottom: 1px solid var(--sh-border); }
+        .qb-chhead h2 { margin: 4px 0 2px; font-size: 1.25rem; letter-spacing: -.01em; color: var(--sh-text) !important; }
+        .qb-badge { display: inline-block; font-size: .7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid; }
+        .qb-badge.c11 { color: var(--qb-11); background: var(--qb-11-soft); border-color: var(--qb-11-line); }
+        .qb-badge.c12 { color: var(--qb-12); background: var(--qb-12-soft); border-color: var(--qb-12-line); }
+        .qb-chmeta { font-size: .82rem; color: var(--sh-muted); }
+        .qb-topic { border-top: 1px solid var(--sh-border); }
+        .qb-topic:first-of-type { border-top: 0; }
+        .qb-topic > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 11px 18px; font-weight: 600; font-size: .95rem; }
+        .qb-topic > summary::-webkit-details-marker { display: none; }
+        .qb-topic > summary:hover { background: var(--qb-hover); }
+        .qb-topic > summary .chev { width: 16px; height: 16px; color: var(--sh-muted); transition: transform .15s; flex-shrink: 0; }
+        .qb-topic[open] > summary .chev { transform: rotate(90deg); }
+        .qb-topic > summary .num { color: var(--sh-muted); font-variant-numeric: tabular-nums; font-weight: 600; min-width: 2.3em; }
+        .qb-topic > summary .ttl { flex: 1; }
+        .qb-topic > summary .cnt { font-size: .78rem; font-weight: 600; color: var(--sh-text-2); background: var(--sh-surface-2); border: 1px solid var(--sh-border); border-radius: 999px; padding: 1px 9px; font-variant-numeric: tabular-nums; }
+        .qb-list { list-style: none; margin: 0; padding: 0 10px 10px 10px; }
+        .qb-list li { margin: 0; }
+        .qb-q { display: grid; grid-template-columns: 2.4em 132px minmax(0, 1fr); gap: 10px; align-items: start; padding: 9px 10px; border-radius: 10px; text-decoration: none; }
+        .qb-q:hover { background: var(--qb-hover); }
+        .qb-q:focus-visible { outline: 2px solid var(--sh-brand); outline-offset: 1px; }
+        .qb-q .i { color: var(--sh-muted); font-size: .8rem; font-variant-numeric: tabular-nums; padding-top: 2px; text-align: right; }
+        .qb-q .tx { font-size: .9rem; color: var(--sh-text); overflow-wrap: anywhere; }
+        .qb-q .src { display: block; margin-top: 3px; font-size: .74rem; color: var(--sh-muted); }
+        .qb-q .src::after { content: " ↗"; }
+        .qb-q.qb-seen .i::before { content: "✓ "; color: var(--sh-ok); }
+        .qb-tag { display: inline-block; font-size: .66rem; font-weight: 700; padding: 0 6px; border-radius: 4px; margin-right: 6px; vertical-align: 1px; background: #fef3c7; color: #92400e; }
+        :root[data-theme="dark"] .qb-tag { background: rgba(245,158,11,.18); color: #fcd34d; }
+        .qb-type { display: inline-block; font-size: .7rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--sh-border); background: var(--sh-surface-2); color: var(--sh-text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+        .qb-none { display: none; padding: 40px 16px; text-align: center; color: var(--sh-muted); background: var(--sh-surface); border: 1px dashed var(--sh-border-strong); border-radius: var(--sh-radius); }
+        .qb-hide { display: none !important; }
+        .qb-foot { margin-top: 36px; text-align: center; font-size: .8rem; color: var(--sh-muted); }
+
+        @media (max-width: 900px) {
+            .qb-controls { position: static; }
+            .qb-layout { grid-template-columns: 1fr; }
+            .qb-nav { display: none; }
+            .qb-jump { display: block; }
+            .qb-chapter { scroll-margin-top: 16px; }
+        }
+        @media (max-width: 560px) {
+            .qb-q { grid-template-columns: 1.9em minmax(0, 1fr); }
+            .qb-q .ty { grid-column: 2; }
+            .qb-q .tx { grid-column: 2; }
+            .qb-hero { padding: 18px 16px; }
+            .qb-result { margin-left: 0; width: 100%; }
+        }
+    </style>
+    <script src="assets/qbank-data.js"></script>
+    <script src="assets/study.js" defer></script>
+<link rel="stylesheet" href="assets/clean.css">
+<script src="assets/clean.js" defer></script>
+</head>
+<body>
+<div class="qb-wrap">
+    <div class="qb-head">
+        <a class="qb-back" href="python.html">← Python chapters</a>
+        <span class="qb-eyebrow">CBSE Class 11 &amp; 12</span>
+    </div>
+
+    <section class="qb-hero">
+        <h1>Question Bank — Chapter-wise</h1>
+        <p>Every question from the Python, SQL and Networks pages, arranged in syllabus order: <strong>Class → Unit → Chapter → Topic</strong>. Inside each topic, questions run from quick recall (MCQ, fill-ups, true/false) to output tracing and programs. Click a question to open it on its page; the right tab opens and the question is highlighted.</p>
+        <div class="qb-stats" id="qb-stats"></div>
+        <p>Scope labels distinguish prescribed topics from optional extensions. Marks and difficulty are suggested practice estimates, not official CBSE allocations. Use each solution for question-specific guidance. Chapter practice selects up to 10 core questions across available formats; write your answers before checking the linked solutions.</p>
+    </section>
+
+    <div class="qb-controls">
+        <div class="qb-row">
+            <label class="qb-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input type="search" id="qb-q" placeholder="Search questions, e.g. readlines, GROUP BY, router…" aria-label="Search questions">
+            </label>
+            <div class="qb-seg" role="group" aria-label="Class">
+                <button type="button" data-cls="0" aria-pressed="true">All</button>
+                <button type="button" data-cls="11" aria-pressed="false">Class 11</button>
+                <button type="button" data-cls="12" aria-pressed="false">Class 12</button>
+            </div>
+            <label for="qb-scope">Study scope</label>
+            <select id="qb-scope" class="qb-btn"><option value="all">All material</option><option value="core">Core syllabus focus</option><option value="enrichment">Optional enrichment</option></select>
+            <button type="button" class="qb-btn" id="qb-reset-practice" hidden>End practice set</button>
+            <button type="button" class="qb-btn" id="qb-expand">Expand all</button>
+        </div>
+        <div class="qb-row" id="qb-types" role="group" aria-label="Question type"></div>
+        <div class="qb-row">
+            <select class="qb-jump" id="qb-jump" aria-label="Jump to chapter"></select>
+            <span class="qb-result" id="qb-result" aria-live="polite"></span>
+        </div>
+    </div>
+
+    <div class="qb-layout">
+        <nav class="qb-nav" id="qb-nav" aria-label="Chapters"></nav>
+        <main id="qb-main">
+            <div class="qb-none" id="qb-none">No questions match. Try another word or clear the filters.</div>
+        </main>
+    </div>
+
+    <p class="qb-foot">Ticks (✓) mark questions you have opened from this page (saved in this browser only).<br>© 2025 Pulak Baral | CBSE Class 11 &amp; 12 Python Study Hub</p>
+</div>
+
+<script>
+(function () {
+    'use strict';
+    var D = window.QBANK;
+    if (!D) { document.getElementById('qb-main').textContent = 'Question data could not be loaded (assets/qbank-data.js).'; return; }
+    var SEEN_KEY = 'sh-qb-seen';
+    var seen = {};
+    try { seen = JSON.parse(localStorage.getItem(SEEN_KEY) || '{}') || {}; } catch (e) { seen = {}; }
+
+    var CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+    var main = document.getElementById('qb-main');
+    var nav = document.getElementById('qb-nav');
+    var jump = document.getElementById('qb-jump');
+    var state = { q: '', cls: 0, type: -1, scope: 'all', practice: null };
+    function rowKey(r) { return r[3] + ':' + r[4]; }
+
+    function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = text;
+        return e;
+    }
+
+    /* ---- group rows: chapter -> topic -> [rows] (data is already in syllabus order) ---- */
+    var chapters = D.chapters.map(function (c, ci) {
+        return { c: c, ci: ci, topics: c.topics.map(function (t) { return { title: t, rows: [] }; }) };
+    });
+    D.q.forEach(function (r) { chapters[r[0]].topics[r[1]].rows.push(r); });
+
+    /* ---- stats ---- */
+    var n11 = 0, n12 = 0, nTopics = 0;
+    chapters.forEach(function (ch) {
+        ch.total = ch.topics.reduce(function (a, t) { return a + t.rows.length; }, 0);
+        ch.topics = ch.topics.filter(function (t) { return t.rows.length; });
+        nTopics += ch.topics.length;
+        if (ch.c.cls === 11) n11 += ch.total; else n12 += ch.total;
+    });
+    [['' + D.q.length, 'questions'], [String(chapters.length), 'chapters'], [String(nTopics), 'topics'],
+     [String(n11), 'Class 11'], [String(n12), 'Class 12']].forEach(function (s) {
+        var d = el('div', 'qb-stat'); var b = el('b', null, Number(s[0]).toLocaleString('en-IN'));
+        d.appendChild(b); d.appendChild(document.createTextNode(s[1]));
+        document.getElementById('qb-stats').appendChild(d);
+    });
+
+    /* ---- type chips ---- */
+    var typeBox = document.getElementById('qb-types');
+    var typeCount = D.types.map(function () { return 0; });
+    D.q.forEach(function (r) { typeCount[r[2]]++; });
+    function chip(label, idx, count) {
+        var b = el('button', 'qb-chip', label);
+        b.type = 'button';
+        b.setAttribute('aria-pressed', idx === -1 ? 'true' : 'false');
+        b.dataset.type = idx;
+        var s = el('span', null, count); b.appendChild(s);
+        typeBox.appendChild(b);
+    }
+    chip('All types', -1, D.q.length);
+    D.types.forEach(function (t, i) { if (typeCount[i]) chip(t, i, typeCount[i]); });
+
+    /* ---- build chapters ---- */
+    var lastUnit = '', chNo = { 11: 0, 12: 0 }, navUnit = '';
+    chapters.forEach(function (ch) {
+        var c = ch.c, k = 'c' + c.cls;
+        var unitKey = c.cls + c.unit;
+        chNo[c.cls]++;
+        ch.no = chNo[c.cls];
+        if (unitKey !== lastUnit) {
+            lastUnit = unitKey;
+            var u = el('div', 'qb-unit ' + k, 'Class ' + c.cls + ' · ' + c.unit);
+            u.dataset.cls = c.cls;
+            main.appendChild(u);
+            ch.unitEl = u;
+        }
+        var sec = el('section', 'qb-chapter');
+        sec.id = 'ch-' + c.k;
+        sec.dataset.cls = c.cls;
+        var head = el('div', 'qb-chhead');
+        head.appendChild(el('span', 'qb-badge ' + k, 'Class ' + c.cls + ' · ' + c.unit.split(' — ')[0]));
+        head.appendChild(el('h2', null, ch.no + '. ' + c.title));
+        var meta = el('div', 'qb-chmeta');
+        head.appendChild(meta);
+        var practiceButton = el('button', 'qb-btn', 'Practise up to 10 core questions');
+        practiceButton.type = 'button';
+        practiceButton.addEventListener('click', function () { startPractice(ch); });
+        head.appendChild(practiceButton);
+        sec.appendChild(head);
+        ch.meta = meta;
+        ch.sec = sec;
+        ch.topics.forEach(function (t, ti) {
+            var det = el('details', 'qb-topic');
+            var sum = el('summary');
+            sum.innerHTML = CHEV;
+            sum.appendChild(el('span', 'num', ch.no + '.' + (ti + 1)));
+            sum.appendChild(el('span', 'ttl', t.title));
+            var cnt = el('span', 'cnt', t.rows.length);
+            sum.appendChild(cnt);
+            det.appendChild(sum);
+            var ol = el('ol', 'qb-list');
+            t.items = t.rows.map(function (r, qi) {
+                var page = D.pages[r[3]];
+                var li = el('li');
+                var a = el('a', 'qb-q' + (seen[page[0] + '#' + r[4]] ? ' qb-seen' : ''));
+                a.href = page[0] + '#' + r[4];
+                a.appendChild(el('span', 'i', qi + 1));
+                var ty = el('span', 'ty'); ty.appendChild(el('span', 'qb-type', D.types[r[2]])); a.appendChild(ty);
+                var tx = el('span', 'tx');
+                if (r[6]) r[6].split(' ').forEach(function (g) { tx.appendChild(el('span', 'qb-tag', g)); });
+                tx.appendChild(document.createTextNode(r[5]));
+                tx.appendChild(el('span', 'src', page[1]));
+                a.appendChild(tx);
+                li.appendChild(a);
+                if (r[7]) {
+                    var rubric = el('details', 'qb-rubric');
+                    rubric.appendChild(el('summary', null, 'Suggested ' + r[7].marks + ' mark(s) · ' + r[7].level + ' · ' + (r[7].scope === 'core' ? 'Core focus' : 'Enrichment')));
+                    rubric.appendChild(el('p', null, r[7].guidance));
+                    li.appendChild(rubric);
+                }
+                ol.appendChild(li);
+                return { li: li, r: r, hay: (r[5] + ' ' + r[6] + ' ' + t.title + ' ' + c.title + ' ' + page[1] + ' ' + D.types[r[2]]).toLowerCase() };
+            });
+            det.appendChild(ol);
+            sec.appendChild(det);
+            t.det = det; t.cnt = cnt;
+        });
+        main.appendChild(sec);
+
+        // nav + mobile jump
+        if (navUnit !== unitKey) {
+            navUnit = unitKey;
+            nav.appendChild(el('h3', null, 'Class ' + c.cls + ' · ' + c.unit.split(' — ')[0] + ' — ' + c.unit.split(' — ')[1]));
+            var og = el('optgroup'); og.label = 'Class ' + c.cls + ' · ' + c.unit; jump.appendChild(og); ch.og = og;
+        }
+        var nb = el('button');
+        nb.type = 'button';
+        nb.appendChild(el('span', null, ch.no + '. ' + c.title));
+        var nn = el('span', 'n', ch.total); nb.appendChild(nn);
+        nb.addEventListener('click', function () { goTo(ch); });
+        nav.appendChild(nb);
+        ch.nav = nb; ch.navN = nn;
+        var opt = el('option', null, ch.no + '. ' + c.title); opt.value = ch.ci;
+        jump.lastChild.appendChild(opt);
+        ch.opt = opt;
+    });
+    var first = el('option', null, 'Jump to a chapter…'); first.value = ''; first.selected = true;
+    jump.insertBefore(first, jump.firstChild);
+    jump.addEventListener('change', function () { if (this.value !== '') goTo(chapters[+this.value]); this.value = ''; });
+
+    function goTo(ch) {
+        if (ch.sec.classList.contains('qb-hide')) return;
+        ch.sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        var firstOpen = ch.topics.filter(function (t) { return !t.det.classList.contains('qb-hide'); })[0];
+        if (firstOpen && !ch.topics.some(function (t) { return t.det.open; })) firstOpen.det.open = true;
+    }
+
+    /* ---- filtering ---- */
+    var resultEl = document.getElementById('qb-result');
+    function apply() {
+        var words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+        var total = 0, filtering = words.length > 0 || state.type >= 0 || state.scope !== "all" || !!state.practice;
+        chapters.forEach(function (ch) {
+            var chShown = 0;
+            var clsOk = !state.cls || ch.c.cls === state.cls;
+            ch.topics.forEach(function (t) {
+                var shown = 0;
+                t.items.forEach(function (it) {
+                    var ok = clsOk && (state.type < 0 || it.r[2] === state.type) &&
+                        (state.scope === 'all' || (it.r[7] && it.r[7].scope === state.scope)) &&
+                        (!state.practice || state.practice.has(rowKey(it.r))) &&
+                        words.every(function (w) { return it.hay.indexOf(w) >= 0; });
+                    it.li.classList.toggle('qb-hide', !ok);
+                    if (ok) shown++;
+                });
+                t.det.classList.toggle('qb-hide', !shown);
+                t.cnt.textContent = shown === t.rows.length ? shown : shown + ' / ' + t.rows.length;
+                if (filtering && shown) t.det.open = true;
+                chShown += shown;
+            });
+            ch.sec.classList.toggle('qb-hide', !chShown);
+            ch.nav.classList.toggle('qb-empty', !chShown);
+            ch.navN.textContent = chShown;
+            ch.opt.disabled = !chShown;
+            var tys = {};
+            ch.topics.forEach(function (t) { t.items.forEach(function (it) { if (!it.li.classList.contains('qb-hide')) tys[it.r[2]] = (tys[it.r[2]] || 0) + 1; }); });
+            ch.meta.textContent = chShown + (chShown === 1 ? ' question' : ' questions') + ' · ' + ch.topics.length + ' topics' +
+                (Object.keys(tys).length ? ' · ' + Object.keys(tys).map(function (k) { return tys[k] + ' ' + D.types[k]; }).join(', ') : '');
+            total += chShown;
+        });
+        document.querySelectorAll('.qb-unit').forEach(function (u) {
+            var s = u.nextElementSibling, any = false;
+            while (s && s.classList.contains('qb-chapter')) { if (!s.classList.contains('qb-hide')) any = true; s = s.nextElementSibling; }
+            u.classList.toggle('qb-hide', !any);
+        });
+        document.getElementById('qb-none').style.display = total ? 'none' : 'block';
+        resultEl.textContent = filtering || state.cls ? 'Showing ' + total.toLocaleString('en-IN') + ' of ' + D.q.length.toLocaleString('en-IN') + ' questions' : '';
+    }
+
+    function startPractice(ch) {
+        var groups = {};
+        ch.topics.forEach(function (t) { t.rows.forEach(function (r) {
+            if (r[7] && r[7].scope === 'core') (groups[r[2]] || (groups[r[2]] = [])).push(r);
+        }); });
+        Object.keys(groups).forEach(function (k) {
+            var a = groups[k];
+            for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = a[i]; a[i] = a[j]; a[j] = tmp; }
+        });
+        state.practice = new Set();
+        var keys = Object.keys(groups);
+        while (state.practice.size < 10 && keys.some(function (k) { return groups[k].length; })) {
+            keys.forEach(function (k) { if (groups[k].length && state.practice.size < 10) state.practice.add(rowKey(groups[k].pop())); });
+        }
+        state.q = ''; state.type = -1; state.cls = 0; state.scope = 'core';
+        document.getElementById('qb-q').value = '';
+        document.getElementById('qb-scope').value = 'core';
+        typeBox.querySelectorAll('.qb-chip').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.type === -1)); });
+        document.querySelectorAll('.qb-seg button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.cls === 0)); });
+        document.getElementById('qb-reset-practice').hidden = false;
+        apply();
+        resultEl.textContent = 'Practice set: ' + state.practice.size + ' questions from ' + ch.c.title + '. Open each question, attempt it, then check its solution.';
+        if (state.practice.size) goTo(ch);
+    }
+    document.getElementById('qb-reset-practice').addEventListener('click', function () { state.practice = null; this.hidden = true; apply(); });
+    document.getElementById('qb-scope').addEventListener('change', function () { state.scope = this.value; state.practice = null; document.getElementById('qb-reset-practice').hidden = true; apply(); });
+
+    var timer;
+    document.getElementById('qb-q').addEventListener('input', function () {
+        var v = this.value;
+        clearTimeout(timer);
+        timer = setTimeout(function () { state.q = v.trim(); apply(); }, 120);
+    });
+    document.querySelectorAll('.qb-seg button').forEach(function (b) {
+        b.addEventListener('click', function () {
+            document.querySelectorAll('.qb-seg button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+            state.cls = +b.dataset.cls; apply();
+        });
+    });
+    typeBox.addEventListener('click', function (e) {
+        var b = e.target.closest('.qb-chip'); if (!b) return;
+        typeBox.querySelectorAll('.qb-chip').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        state.type = +b.dataset.type; apply();
+    });
+    var expandBtn = document.getElementById('qb-expand');
+    expandBtn.addEventListener('click', function () {
+        var open = expandBtn.textContent === 'Expand all';
+        chapters.forEach(function (ch) { ch.topics.forEach(function (t) { t.det.open = open; }); });
+        expandBtn.textContent = open ? 'Collapse all' : 'Expand all';
+    });
+
+    /* ---- remember which questions were opened (this browser only) ---- */
+    main.addEventListener('click', function (e) {
+        var a = e.target.closest('a.qb-q'); if (!a) return;
+        seen[a.getAttribute('href')] = 1;
+        a.classList.add('qb-seen');
+        try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen)); } catch (err) { /* storage blocked: ignore */ }
+    });
+
+    /* ---- highlight the chapter in view ---- */
+    if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+                if (!en.isIntersecting) return;
+                chapters.forEach(function (ch) { ch.nav.classList.toggle('qb-on', ch.sec === en.target); });
+            });
+        }, { rootMargin: '-35% 0px -60% 0px' });
+        chapters.forEach(function (ch) { io.observe(ch.sec); });
+    }
+
+    // first topic of the first chapter open as a starting point
+    if (chapters[0] && chapters[0].topics[0]) chapters[0].topics[0].det.open = true;
+    apply();
+})();
+</script>
+</body>
+</html>

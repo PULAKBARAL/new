@@ -1,0 +1,26 @@
+<h3>Quick Revision</h3>
+<h3>1. Trace the call before the body</h3>
+<div class="book-note"><div class="table-scroll"><table><tbody><tr><td><strong>Call to <code>price(units, rate=5)</code></strong></td><td><strong>units</strong></td><td><strong>rate</strong></td><td><strong>units x rate</strong></td></tr><tr><td><code>price(3)</code></td><td>3</td><td>5</td><td>15</td></tr><tr><td><code>price(3, 8)</code></td><td>3</td><td>8</td><td>24</td></tr></tbody></table></div>
+</div>
+Parameters are written in the header. Arguments are written in the call. A default value is used only when the argument is left out.
+
+<h3>2. Check whether the original value changes</h3>
+<div class="book-note"><div class="table-scroll"><table><tbody><tr><td><strong>Statement inside the function</strong></td><td><strong>Effect outside the function</strong></td></tr><tr><td><code>n = n + 1</code></td><td>The original number does not change.</td></tr><tr><td><code>L = [9]</code></td><td>The original list does not change.</td></tr><tr><td><code>L.append(9)</code></td><td>The original list changes.</td></tr><tr><td><code>L[0] = 9</code></td><td>The original list changes.</td></tr><tr><td><code>D[key] = value</code></td><td>The original dictionary changes.</td></tr></tbody></table></div>
+</div>
+
+<h3>3. Decide whether a variable is local or global</h3>
+A variable that is assigned a value in a function is local in the whole function, unless the function declares it with <code>global</code>. Using a local variable before it has a value stops the program with <code>UnboundLocalError</code>.
+
+<h3>4. Separate what is displayed from what is returned</h3>
+<pre><code class="language-python">def price(units, rate=5):
+    print(units)
+    return units * rate
+
+bill = price(3)
+print(bill + 2)</code></pre>
+<p class="block-label">Output</p><pre><code class="language-text">3
+17</code></pre>
+The call displays 3 and returns 15. A function without a <code>return</code> statement returns <code>None</code>.
+
+<h3>5. Read the last word of the question</h3>
+If the question says <em>return</em>, use <code>return</code> and let the call display the result. If it says <em>display</em> or <em>print</em>, use <code>print()</code> inside the function.

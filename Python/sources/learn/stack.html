@@ -1,0 +1,83 @@
+<p>In a drawing app, undo removes the last stroke first. You draw a circle, then a line, then a label. Undo removes the label before the line. A stack works with this rule.</p>
+<h2>One end for both operations</h2>
+<p>A <strong>data structure</strong> is a way to store data. It also has rules for using the data. A <strong>stack</strong> follows the rule <strong>last in, first out (LIFO)</strong>. The item that went in last comes out first. You can use only one end of a stack. This end is called the <strong>top</strong>. The oldest item is at the bottom. You can remove it only after you remove all items above it.</p>
+<p><strong>Push</strong> puts an item on the top. <strong>Pop</strong> removes the top item and gives it back. If you only read the top item and do not remove it, this is sometimes called <strong>peek</strong>. A stack can be empty. If you try to pop from an empty stack, this is called <strong>underflow</strong>.</p>
+<table>
+<thead><tr><th scope="col">Action</th><th scope="col">Items from bottom to top</th><th scope="col">Pop gives back</th><th scope="col">New top</th></tr></thead>
+<tbody>
+<tr><td>Start</td><td>Empty</td><td>Nothing</td><td>No top</td></tr>
+<tr><td>Push circle</td><td>circle</td><td>Nothing</td><td>circle</td></tr>
+<tr><td>Push line</td><td>circle, line</td><td>Nothing</td><td>line</td></tr>
+<tr><td>Push label</td><td>circle, line, label</td><td>Nothing</td><td>label</td></tr>
+<tr><td>Pop</td><td>circle, line</td><td>label</td><td>line</td></tr>
+<tr><td>Push arrow</td><td>circle, line, arrow</td><td>Nothing</td><td>arrow</td></tr>
+<tr><td>Pop</td><td>circle, line</td><td>arrow</td><td>line</td></tr>
+</tbody>
+</table>
+<p>The two pops give label and then arrow, because there was a push between them. So if push and pop are mixed, do not just write all items in reverse order. Work out one action after the other.</p>
+<h2>Represent a stack with a list</h2>
+<p>We can use a Python list as a stack. Take the right end of the list as the top. Use the same end in every operation. <code>append(item)</code> pushes one item. <code>pop()</code> removes the last item and gives it back. <code>len(stack)</code> gives the number of items. If the stack is not empty, <code>stack[-1]</code> is the top item.</p>
+<pre><code class="language-python">def push(stack, item):
+    stack.append(item)
+
+def pop_item(stack):
+    if not stack:
+        return None
+    return stack.pop()
+
+history = []
+push(history, "circle")
+push(history, "line")
+print(history[-1])
+print(pop_item(history))
+print(history)
+print(pop_item(history))
+print(pop_item(history))</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>line
+line
+['circle']
+circle
+None</samp></div>
+<p>The first <code>print</code> only reads the top. The list does not change. The first call of <code>pop_item()</code> really removes line. The second call removes circle. At the third call the stack is empty. The test <code>if not stack</code> means “if the stack is empty”, so the function gives None. In this program None can mean “empty”, because all items are names of strokes. If None can be a real item, choose another sign for “empty”.</p>
+<h2>Push selected records</h2>
+<p>In many questions you get records and a condition. First decide what one item of the stack is. If a name and a quantity belong together, push them as one pair with one <code>append()</code>. Test the condition on the correct field. Push the records in the same order in which they come. The next program pushes only the records with a quantity below 5.</p>
+<pre><code class="language-python">stock = [("Pens", 4), ("Files", 10), ("Clips", 2)]
+low = []
+for name, quantity in stock:
+    if quantity &lt; 5:
+        low.append((name, quantity))
+while low:
+    print(low.pop())
+print("Empty", len(low) == 0)</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>('Clips', 2)
+('Pens', 4)
+Empty True</samp></div>
+<p>Pens goes in first. Files does not go in, because 10 is not below 5. Clips goes in last and comes out first. The loop <code>while low:</code> runs as long as the stack has an item. If no record goes in, this loop does not run at all.</p>
+<p>Sometimes you must show the stack from top to bottom and keep all items. Do this before the pops. Visit the indexes from <code>len(low) - 1</code> down to 0, or use a loop over <code>low[::-1]</code>.</p>
+<h2>The board question: two functions that share one stack</h2>
+<p>In the 3-mark question you usually write two functions. One function pushes and the other pops. The stack is a <strong>parameter</strong> of both functions, so both work on the same list. Use exactly the function names and the parameters that the question gives.</p>
+<p><strong>Example.</strong> The dictionary <code>runs</code> has the names of players and their runs. <code>PushStars(runs, stack)</code> pushes the names of the players with more than 50 runs. <code>PopStars(stack)</code> pops and shows all the names. Then it shows <em>Stack is empty</em>.</p>
+<pre><code class="language-python">def PushStars(runs, stack):
+    for name in runs:
+        if runs[name] &gt; 50:
+            stack.append(name)
+
+def PopStars(stack):
+    while len(stack) &gt; 0:
+        print(stack.pop())
+    print("Stack is empty")
+
+runs = {"Asha": 72, "Ravi": 34, "Meena": 91}
+stars = []
+PushStars(runs, stars)
+PopStars(stars)</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>Meena
+Asha
+Stack is empty</samp></div>
+<p>The name that was pushed last comes out first. Ravi is not pushed, because 34 is not more than 50. The data can also be a list of tuples, such as <code>[("Pen", 10), ("Bag", 900)]</code>. Then change only the loop to <code>for item, price in data:</code> and test the price.</p>
+<p>If the stack is a parameter, do not write <code>stack = []</code> inside the push function. This line makes a new list. The list of the main program stays empty.</p>
+<h2>Test the boundary cases</h2>
+<p>A <strong>boundary case</strong> is a case at the limit. Start with an empty stack. Test one pop. Test a push and then a pop. Test two pops, one after the other. If there is a condition, test a value that is equal to the limit. Then you see the difference between <code>&lt;</code> and <code>&lt;=</code>. A stack has a maximum size only if the question gives one. If such a stack is full, another push gives an <strong>overflow</strong>.</p>
+<aside class="learn-pitfall"><strong>Common mistake</strong><p>If the right end is the top, do not use <code>pop(0)</code>. It removes the oldest item. Do not use <code>remove(value)</code>. It can delete an item from the middle. Also do not write <code>stack = stack.append(item)</code>. <code>append()</code> gives back None, so the name stack no longer refers to your list.</p></aside>
+<h2>Quick revision</h2>
+<ul class="learn-summary"><li>Decide which end is the top and always use this end.</li><li>Push one complete item each time.</li><li>Check that the stack is not empty before you read or remove the top.</li><li>The item that pop gives back is not the same as the items that stay in the stack.</li><li>If the stack must stay as it is, show it without pop.</li></ul>

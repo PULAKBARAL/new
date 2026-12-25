@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>try{document.documentElement.dataset.theme=localStorage.getItem('dsa-theme')==='dark'?'dark':'light'}catch(e){}</script><noscript><style>details.answer[hidden],[data-panel][hidden]{display:block!important}</style></noscript><title>Divide and Conquer | DAA | Pulak’s Study Hub</title><meta name="description" content="Divide and conquer: merge sort, quicksort, the lower bound for sorting by comparisons, and Strassen&#x27;s matrix multiplication. With traces, C programs and exam questions."><link rel="canonical" href="https://pulakbaral.github.io/home/DAA/divide-and-conquer.html"><meta property="og:title" content="Divide and Conquer | DAA | Pulak’s Study Hub"><meta property="og:description" content="Divide and conquer: merge sort, quicksort, the lower bound for sorting by comparisons, and Strassen&#x27;s matrix multiplication. With traces, C programs and exam questions."><meta property="og:url" content="https://pulakbaral.github.io/home/DAA/divide-and-conquer.html"><meta name="theme-color" content="#116657"><link rel="icon" href="../DSA/assets/icon.svg" type="image/svg+xml"><link rel="preload" href="../DSA/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../DSA/assets/app.css?v=2146fad9"><script src="../DSA/assets/trace.js?v=2146fad9" defer></script><script src="../DSA/assets/algo-sort.js?v=2146fad9" defer></script><script src="../DSA/assets/algo-divide.js?v=2146fad9" defer></script><script src="../DSA/assets/app.js?v=2146fad9" defer></script></head>
+<body data-chapter="divide" data-name="Divide and Conquer" data-path="DAA/divide-and-conquer.html"><a class="skip" href="#main">Skip to the page text</a><header class="topbar"><div class="topline"><a class="brand" href="daa.html">Pulak’s Study Hub</a><nav class="mainnav" aria-label="Main"><a href="../DSA/dsa.html">DSA</a><a href="daa.html" aria-current="true">DAA</a><a href="mixed-test.html">Mixed test</a><a href="../DSA/revision.html">My revision</a></nav><details class="menu"><summary>Menu</summary><div class="menu-panel"><button type="button" id="theme">Dark screen</button><h2>Chapters: DAA</h2><a href="analysis.html">Analysis and Recurrences</a><a href="divide-and-conquer.html" aria-current=page>Divide and Conquer</a><a href="greedy.html">Greedy Algorithms</a><a href="dynamic-programming.html">Dynamic Programming</a><a href="backtracking.html">Backtracking and Branch and Bound</a><a href="string-matching.html">String Matching</a><a href="graph-algorithms.html">Graph Algorithms</a><a href="network-flow.html">Network Flow</a><a href="np-completeness.html">P, NP and NP-completeness</a><a href="approximation-and-randomised.html">Approximation and Randomised Algorithms</a><h2>All chapters</h2><a href="../DSA/compare.html">Compare all algorithms</a><a href="../DSA/programs.html">All C programs</a><a href="../DSA/course.html">Topics in your course</a><h2>Site</h2><a href="../index.html">All subjects</a></div></details></div></header>
+<main class="wrap" id="main" tabindex="-1"><p class="crumb"><a href="daa.html">DAA home</a> / Chapter 2</p><h1>Divide and Conquer</h1><p class="meta">Merge sort, quicksort, lower bound of sorting, Strassen</p><p class="meta"><span class="chapter-count">30 questions</span> · 3 C programs · <a href="#sheet">One-page summary</a></p><nav class="tabs" role="tablist" aria-label="Parts of this chapter"><button type="button" role="tab" id="tab-learn" data-tab="learn" aria-controls="learn" aria-selected="true">Learn</button><button type="button" role="tab" id="tab-trace" data-tab="trace" aria-controls="trace" aria-selected="false">Trace</button><button type="button" role="tab" id="tab-program" data-tab="program" aria-controls="program" aria-selected="false">C code</button><button type="button" role="tab" id="tab-practise" data-tab="practise" aria-controls="practise" aria-selected="false">Practise</button><button type="button" role="tab" id="tab-test" data-tab="test" aria-controls="test" aria-selected="false">Test</button></nav><section class="panel" id="learn" data-panel="learn" role=tabpanel aria-labelledby=tab-learn><div class="start"><h2 id="start-here">Start here</h2><p>After this chapter you can:</p>
+<ul>
+<li>explain divide, conquer and combine</li>
+<li>trace and analyse merge sort and quicksort</li>
+<li>prove that no comparison sort is faster than n log n in the worst case</li>
+<li>multiply two 2 × 2 matrices with the 7 products of Strassen</li>
+</ul>
+<p><strong>You need before:</strong> <a href="analysis.html#master">recurrences and the Master theorem</a> and recursion in C. <strong>Time:</strong> about 2 hours for the lesson, 1 hour for the questions.</p>
+<div class="box"><b>What do Θ and O mean?</b><p><strong>Θ(1)</strong>: always the same few steps. <strong>Θ(n)</strong>: with two times more elements, about two times more steps. <strong>Θ(n<sup>2</sup>)</strong>: about four times more steps. <strong>O(n)</strong>: at most like Θ(n), perhaps fewer. <a href="../DSA/Introduction.html#big-o">More about it</a></p>
+</div>
+</div><details class="toc" open><summary>In this lesson</summary><ol><li><a href="#idea">The idea</a></li><li><a href="#max-min">Warm-up: maximum and minimum together</a></li><li><a href="#merge-sort">Merge sort</a></li><li><a href="#quicksort">Quicksort</a></li><li><a href="#quicksort-time">The time of quicksort</a></li><li><a href="#which-sort">Merge sort or quicksort?</a></li><li><a href="#lower-bound">Lower bound for sorting</a></li><li><a href="#strassen">Strassen: multiply matrices faster</a></li></ol></details><h2 id="idea">The idea</h2>
+<p>You must sort 200 exam papers by roll number. You give 100 papers to a friend and keep 100. Each of you sorts one pile. Then you put the two sorted piles together: look at the two top papers and always take the smaller one.</p>
+<p>This is <strong>divide and conquer</strong>:</p>
+<ol>
+<li><strong>Divide</strong> the problem into smaller problems of the same kind.</li>
+<li><strong>Conquer</strong> the smaller problems by recursion. If a problem is very small, solve it directly.</li>
+<li><strong>Combine</strong> the answers.</li>
+</ol>
+<p>The time follows a recurrence: T(n) = (number of parts) · T(size of a part) + (time to divide and combine).</p>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Divide</th>
+<th>Combine</th>
+<th>Recurrence</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>binary search</td>
+<td>find the middle</td>
+<td>nothing</td>
+<td>T(n/2) + 1</td>
+<td>Θ(log n)</td>
+</tr>
+<tr>
+<td>maximum and minimum</td>
+<td>find the middle</td>
+<td>2 comparisons</td>
+<td>2T(n/2) + 2</td>
+<td>Θ(n)</td>
+</tr>
+<tr>
+<td>merge sort</td>
+<td>find the middle</td>
+<td>merge, n steps</td>
+<td>2T(n/2) + n</td>
+<td>Θ(n log n)</td>
+</tr>
+<tr>
+<td>quicksort, good case</td>
+<td>partition, n steps</td>
+<td>nothing</td>
+<td>2T(n/2) + n</td>
+<td>Θ(n log n)</td>
+</tr>
+<tr>
+<td>Strassen</td>
+<td>cut into 4 blocks</td>
+<td>18 additions of blocks</td>
+<td>7T(n/2) + n<sup>2</sup></td>
+<td>Θ(n<sup>log<sub>2</sub> 7</sup>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Divide and conquer is a good choice when the parts are <strong>independent</strong>: no small problem is solved two times. If the same small problem comes again and again, use dynamic programming.</p>
+<h2 id="max-min">Warm-up: maximum and minimum together</h2>
+<p>One loop needs n - 1 comparisons for the maximum and n - 1 for the minimum: 2n - 2.</p>
+<p>Divide and conquer is better. For two numbers <strong>one</strong> comparison gives both answers. To combine two halves we need two comparisons.</p>
+<p>T(1) = 0, T(2) = 1, T(n) = 2T(n/2) + 2. For n = 2, 4, 8, … the solution is <strong>3n/2 - 2</strong>.</p>
+<figure><div class="tv-arr" role="img" aria-label="14, 6, -3, 25, 9, -11, 18, 2"><span class="tv-cells"><span class="tv-c "><small>0</small><b>14</b><i></i></span><span class="tv-c "><small>1</small><b>6</b><i></i></span><span class="tv-c "><small>2</small><b>-3</b><i></i></span><span class="tv-c done"><small>3</small><b>25</b><i></i></span><span class="tv-c "><small>4</small><b>9</b><i></i></span><span class="tv-c done"><small>5</small><b>-11</b><i></i></span><span class="tv-c "><small>6</small><b>18</b><i></i></span><span class="tv-c "><small>7</small><b>2</b><i></i></span></span></div><figcaption>For n = 8: 10 comparisons. One simple loop needs 14.</figcaption></figure>
+<p>The time is Θ(n) for both. Only the constant is smaller.</p>
+<h2 id="merge-sort">Merge sort</h2>
+<p>Cut the array in the middle, sort both halves, merge them.</p>
+<pre class="pseudo" tabindex="0">MERGE-SORT(A, lo, hi)
+  if lo &gt;= hi
+      return
+  mid = (lo + hi) / 2   // rounded down
+  MERGE-SORT(A, lo, mid)
+  MERGE-SORT(A, mid + 1, hi)
+  MERGE(A, lo, mid, hi)</pre>
+<p>The work is in <strong>MERGE</strong>. Both parts are sorted. So the smallest number that is left is always at the front of one of the two parts.</p>
+<p class="given"><b>Example.</b> Numbers: 2 5 1 6</p><ol class="steps"><li><p>1 &lt; 2, so we take 1 from the right part.</p><div class="tv-arr" role="img" aria-label="Left part: 2, 5"><span class="tv-l">Left part</span><span class="tv-cells"><span class="tv-c "><small>0</small><b>2</b><i>i</i></span><span class="tv-c "><small>1</small><b>5</b><i></i></span></span></div><div class="tv-arr" role="img" aria-label="Right part: 1, 6"><span class="tv-l">Right part</span><span class="tv-cells"><span class="tv-c cur"><small>0</small><b>1</b><i></i></span><span class="tv-c "><small>1</small><b>6</b><i>j</i></span></span></div><div class="tv-arr" role="img" aria-label="Merged: 1, empty, empty, empty"><span class="tv-l">Merged</span><span class="tv-cells"><span class="tv-c done"><small>0</small><b>1</b><i></i></span><span class="tv-c "><small>1</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>2</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>3</small><b>&nbsp;</b><i></i></span></span></div></li><li><p>2 ≤ 6, so we take 2 from the left part.</p><div class="tv-arr" role="img" aria-label="Left part: 2, 5"><span class="tv-l">Left part</span><span class="tv-cells"><span class="tv-c cur"><small>0</small><b>2</b><i></i></span><span class="tv-c "><small>1</small><b>5</b><i>i</i></span></span></div><div class="tv-arr" role="img" aria-label="Right part: 1, 6"><span class="tv-l">Right part</span><span class="tv-cells"><span class="tv-c off"><small>0</small><b>1</b><i></i></span><span class="tv-c "><small>1</small><b>6</b><i>j</i></span></span></div><div class="tv-arr" role="img" aria-label="Merged: 1, 2, empty, empty"><span class="tv-l">Merged</span><span class="tv-cells"><span class="tv-c "><small>0</small><b>1</b><i></i></span><span class="tv-c done"><small>1</small><b>2</b><i></i></span><span class="tv-c "><small>2</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>3</small><b>&nbsp;</b><i></i></span></span></div></li><li><p>5 ≤ 6, so we take 5 from the left part.</p><div class="tv-arr" role="img" aria-label="Left part: 2, 5"><span class="tv-l">Left part</span><span class="tv-cells"><span class="tv-c off"><small>0</small><b>2</b><i></i></span><span class="tv-c cur"><small>1</small><b>5</b><i></i></span></span></div><div class="tv-arr" role="img" aria-label="Right part: 1, 6"><span class="tv-l">Right part</span><span class="tv-cells"><span class="tv-c off"><small>0</small><b>1</b><i></i></span><span class="tv-c "><small>1</small><b>6</b><i>j</i></span></span></div><div class="tv-arr" role="img" aria-label="Merged: 1, 2, 5, empty"><span class="tv-l">Merged</span><span class="tv-cells"><span class="tv-c "><small>0</small><b>1</b><i></i></span><span class="tv-c "><small>1</small><b>2</b><i></i></span><span class="tv-c done"><small>2</small><b>5</b><i></i></span><span class="tv-c "><small>3</small><b>&nbsp;</b><i></i></span></span></div></li><li><p>The left part is empty. We copy the rest (6). Positions 0 to 3 are sorted: 1 2 5 6.</p><div class="tv-arr" role="img" aria-label="1, 2, 5, 6"><span class="tv-cells"><span class="tv-c done"><small>0</small><b>1</b><i></i></span><span class="tv-c done"><small>1</small><b>2</b><i></i></span><span class="tv-c done"><small>2</small><b>5</b><i></i></span><span class="tv-c done"><small>3</small><b>6</b><i></i></span></span></div></li></ol>
+<p><strong>Why is it correct?</strong> Invariant of the merge loop: the output holds the smallest numbers of both parts in sorted order. It is true at the start (the output is empty). Each step adds the smallest number that is left. At the end all numbers are in the output.</p>
+<p><strong>Time.</strong> Merging n numbers needs at most n - 1 comparisons and Θ(n) steps. T(n) = 2T(n/2) + n = Θ(n log n). The best, the average and the worst case are all Θ(n log n), because the array is always cut and merged in the same way.</p>
+<p><strong>Space.</strong> Θ(n) for the helper array and Θ(log n) for the call stack.</p>
+<p><strong>Stable:</strong> yes, if the left number is taken when both are equal (<code>&lt;=</code>).</p>
+<h2 id="quicksort">Quicksort</h2>
+<p>Merge sort divides without thinking and works hard to combine. Quicksort does the opposite: it works hard to divide, and there is nothing to combine.</p>
+<p>Choose one number, the <strong>pivot</strong>. Put all numbers that are not larger on its left and all larger numbers on its right. This is <strong>partition</strong>. Now the pivot is at its final place. Sort the left side and the right side in the same way.</p>
+<pre class="pseudo" tabindex="0">QUICKSORT(A, lo, hi)
+  if lo &lt; hi
+      p = PARTITION(A, lo, hi)
+      QUICKSORT(A, lo, p - 1)
+      QUICKSORT(A, p + 1, hi)
+
+PARTITION(A, lo, hi)    // Lomuto
+  pivot = A[hi]
+  i = lo - 1
+  for j = lo to hi - 1
+      if A[j] &lt;= pivot
+          i = i + 1
+          swap A[i] and A[j]
+  swap A[i + 1] and A[hi]
+  return i + 1</pre>
+<p><strong>Invariant of partition:</strong> A[lo..i] ≤ pivot, A[i+1..j-1] &gt; pivot.</p>
+<p class="given"><b>Example.</b> Numbers: 5 9 3 8 1 7 2 6; Partition: Lomuto: pivot = last number</p><p class="left-out">Some steps are left out here. You see all steps under <a href="#trace">Trace</a>.</p><ol class="steps"><li><p>Positions 0 to 7: the pivot is the last number, 6. i starts at -1.</p><div class="tv-arr" role="img" aria-label="5, 9, 3, 8, 1, 7, 2, 6"><span class="tv-cells"><span class="tv-c "><small>0</small><b>5</b><i></i></span><span class="tv-c "><small>1</small><b>9</b><i></i></span><span class="tv-c "><small>2</small><b>3</b><i></i></span><span class="tv-c "><small>3</small><b>8</b><i></i></span><span class="tv-c "><small>4</small><b>1</b><i></i></span><span class="tv-c "><small>5</small><b>7</b><i></i></span><span class="tv-c "><small>6</small><b>2</b><i></i></span><span class="tv-c cur"><small>7</small><b>6</b><i>pivot</i></span></span></div><p class="tv-kv"><span class=""><b>i</b> = -1</span></p></li><li><p>5 ≤ 6: i becomes 0. 5 stays where it is.</p><div class="tv-arr" role="img" aria-label="5, 9, 3, 8, 1, 7, 2, 6"><span class="tv-cells"><span class="tv-c cur"><small>0</small><b>5</b><i>i, j</i></span><span class="tv-c "><small>1</small><b>9</b><i></i></span><span class="tv-c "><small>2</small><b>3</b><i></i></span><span class="tv-c "><small>3</small><b>8</b><i></i></span><span class="tv-c "><small>4</small><b>1</b><i></i></span><span class="tv-c "><small>5</small><b>7</b><i></i></span><span class="tv-c "><small>6</small><b>2</b><i></i></span><span class="tv-c cur"><small>7</small><b>6</b><i>pivot</i></span></span></div><p class="tv-kv"><span class=""><b>i</b> = 0</span></p></li><li><p>9 &gt; 6: 9 stays on the right side. i does not change.</p><div class="tv-arr" role="img" aria-label="5, 9, 3, 8, 1, 7, 2, 6"><span class="tv-cells"><span class="tv-c cmp"><small>0</small><b>5</b><i>i</i></span><span class="tv-c cur"><small>1</small><b>9</b><i>j</i></span><span class="tv-c "><small>2</small><b>3</b><i></i></span><span class="tv-c "><small>3</small><b>8</b><i></i></span><span class="tv-c "><small>4</small><b>1</b><i></i></span><span class="tv-c "><small>5</small><b>7</b><i></i></span><span class="tv-c "><small>6</small><b>2</b><i></i></span><span class="tv-c cur"><small>7</small><b>6</b><i>pivot</i></span></span></div><p class="tv-kv"><span class=""><b>i</b> = 0</span></p></li><li><p>3 ≤ 6: i becomes 1. We swap 3 with 9.</p><div class="tv-arr" role="img" aria-label="5, 3, 9, 8, 1, 7, 2, 6"><span class="tv-cells"><span class="tv-c cmp"><small>0</small><b>5</b><i></i></span><span class="tv-c cmp"><small>1</small><b>3</b><i>i</i></span><span class="tv-c cur"><small>2</small><b>9</b><i>j</i></span><span class="tv-c "><small>3</small><b>8</b><i></i></span><span class="tv-c "><small>4</small><b>1</b><i></i></span><span class="tv-c "><small>5</small><b>7</b><i></i></span><span class="tv-c "><small>6</small><b>2</b><i></i></span><span class="tv-c cur"><small>7</small><b>6</b><i>pivot</i></span></span></div><p class="tv-kv"><span class=""><b>i</b> = 1</span></p></li><li><p>1 ≤ 6: i becomes 2. We swap 1 with 9.</p><div class="tv-arr" role="img" aria-label="5, 3, 1, 8, 9, 7, 2, 6"><span class="tv-cells"><span class="tv-c cmp"><small>0</small><b>5</b><i></i></span><span class="tv-c cmp"><small>1</small><b>3</b><i></i></span><span class="tv-c cmp"><small>2</small><b>1</b><i>i</i></span><span class="tv-c "><small>3</small><b>8</b><i></i></span><span class="tv-c cur"><small>4</small><b>9</b><i>j</i></span><span class="tv-c "><small>5</small><b>7</b><i></i></span><span class="tv-c "><small>6</small><b>2</b><i></i></span><span class="tv-c cur"><small>7</small><b>6</b><i>pivot</i></span></span></div><p class="tv-kv"><span class=""><b>i</b> = 2</span></p></li><li><p>We put the pivot 6 at position i + 1 = 4. This is its final place.</p><div class="tv-arr" role="img" aria-label="5, 3, 1, 2, 6, 7, 8, 9"><span class="tv-cells"><span class="tv-c "><small>0</small><b>5</b><i></i></span><span class="tv-c "><small>1</small><b>3</b><i></i></span><span class="tv-c "><small>2</small><b>1</b><i></i></span><span class="tv-c "><small>3</small><b>2</b><i></i></span><span class="tv-c done"><small>4</small><b>6</b><i>pivot</i></span><span class="tv-c "><small>5</small><b>7</b><i></i></span><span class="tv-c "><small>6</small><b>8</b><i></i></span><span class="tv-c "><small>7</small><b>9</b><i></i></span></span></div></li></ol>
+<p><strong>Two ways to partition.</strong> Lomuto (above) takes the last number as the pivot and puts it at its final place. Hoare takes the first number and moves two pointers from the ends to the middle. Hoare makes fewer swaps, but the pivot is <strong>not</strong> always at its final place, so the recursion is (lo, p) and (p + 1, hi).</p>
+<h2 id="quicksort-time">The time of quicksort</h2>
+<p>A partition of n numbers needs n - 1 comparisons. The rest depends on the pivot.</p>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>When</th>
+<th>Recurrence</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Best</td>
+<td>the pivot is always in the middle</td>
+<td>2T(n/2) + n</td>
+<td>Θ(n log n)</td>
+</tr>
+<tr>
+<td>Worst</td>
+<td>the pivot is always the smallest or the largest number</td>
+<td>T(n - 1) + n</td>
+<td>Θ(n<sup>2</sup>)</td>
+</tr>
+<tr>
+<td>Average</td>
+<td>all orders are equally likely</td>
+<td></td>
+<td>Θ(n log n)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The worst case is easy to meet.</strong> With the last number as the pivot, a <strong>sorted</strong> array is the worst case: one side is empty each time. The comparisons are (n - 1) + (n - 2) + … + 1 = n(n - 1)/2. Many equal numbers are also bad for Lomuto.</p>
+<p><strong>Why is the average good?</strong> Even a bad split helps if it is not extreme. Suppose each split is 9 to 1. Then T(n) = T(9n/10) + T(n/10) + n. The recursion tree has Θ(log n) levels and each level costs at most n. So the time is still Θ(n log n).</p>
+<p><strong>Repair:</strong> choose the pivot by chance (randomised quicksort) or take the middle one of three numbers. Then a sorted array is not a problem any more. The expected number of comparisons of randomised quicksort for different numbers is about 1.39 n log<sub>2</sub> n for very large n. (For n = 1000 the exact number is about 10986.)</p>
+<p><strong>Space:</strong> the call stack is Θ(log n) in the best case and Θ(n) in the worst case. If the program first sorts the smaller side by recursion and uses a loop for the larger side, Θ(log n) is enough. Quicksort is <strong>not stable</strong>.</p>
+<h2 id="which-sort">Merge sort or quicksort?</h2>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Merge sort</th>
+<th>Quicksort</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Worst case</td>
+<td>Θ(n log n)</td>
+<td>Θ(n<sup>2</sup>)</td>
+</tr>
+<tr>
+<td>Average case</td>
+<td>Θ(n log n)</td>
+<td>Θ(n log n), usually faster in practice</td>
+</tr>
+<tr>
+<td>Extra space</td>
+<td>Θ(n)</td>
+<td>Θ(log n) for the stack, on average</td>
+</tr>
+<tr>
+<td>Stable</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Good for</td>
+<td>linked lists, files, when a promise is needed</td>
+<td>arrays in memory</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="lower-bound">Lower bound for sorting</h2>
+<p>Can a sort be faster than n log n? Not if it learns the order only by <strong>comparing</strong> two numbers.</p>
+<p>Every such algorithm is a <strong>decision tree</strong>. Each inner node is a question &quot;is a ≤ b?&quot;. Each leaf is one possible order.</p>
+<figure><div class="tv-svg"><svg viewBox="0 0 315 224" role="img" aria-label="Decision tree for three numbers: a≤b? (b≤c? (abc, a≤c? (acb, cab)), a≤c? (bac, b≤c? (bca, cba)))" style="max-width:362px;min-width:265px"><line class="te " x1="105.6" y1="138" x2="79.69999999999999" y2="196"/><text class="tel" x="84.64999999999999" y="169">yes</text><line class="te " x1="105.6" y1="138" x2="131.5" y2="196"/><text class="tel" x="126.55" y="169">no</text><line class="te " x1="66.75" y1="80" x2="27.9" y2="138"/><text class="tel" x="39.325" y="111">yes</text><line class="te " x1="66.75" y1="80" x2="105.6" y2="138"/><text class="tel" x="94.175" y="111">no</text><line class="te " x1="261" y1="138" x2="235.1" y2="196"/><text class="tel" x="240.05" y="169">yes</text><line class="te " x1="261" y1="138" x2="286.9" y2="196"/><text class="tel" x="281.95" y="169">no</text><line class="te " x1="222.14999999999998" y1="80" x2="183.29999999999998" y2="138"/><text class="tel" x="194.72499999999997" y="111">yes</text><line class="te " x1="222.14999999999998" y1="80" x2="261" y2="138"/><text class="tel" x="249.575" y="111">no</text><line class="te " x1="144.45" y1="22" x2="66.75" y2="80"/><text class="tel" x="97.6" y="53">yes</text><line class="te " x1="144.45" y1="22" x2="222.14999999999998" y2="80"/><text class="tel" x="191.29999999999998" y="53">no</text><g class="tn done"><rect x="8" y="123" width="39.8" height="30" rx="15"/><text x="27.9" y="143">abc</text></g><g class="tn done"><rect x="59.79999999999999" y="181" width="39.8" height="30" rx="15"/><text x="79.69999999999999" y="201">acb</text></g><g class="tn done"><rect x="111.6" y="181" width="39.8" height="30" rx="15"/><text x="131.5" y="201">cab</text></g><g class="tn "><rect x="81.39999999999999" y="123" width="48.4" height="30" rx="15"/><text x="105.6" y="143">a≤c?</text></g><g class="tn "><rect x="42.55" y="65" width="48.4" height="30" rx="15"/><text x="66.75" y="85">b≤c?</text></g><g class="tn done"><rect x="163.39999999999998" y="123" width="39.8" height="30" rx="15"/><text x="183.29999999999998" y="143">bac</text></g><g class="tn done"><rect x="215.2" y="181" width="39.8" height="30" rx="15"/><text x="235.1" y="201">bca</text></g><g class="tn done"><rect x="267" y="181" width="39.8" height="30" rx="15"/><text x="286.9" y="201">cba</text></g><g class="tn "><rect x="236.8" y="123" width="48.4" height="30" rx="15"/><text x="261" y="143">b≤c?</text></g><g class="tn "><rect x="197.95" y="65" width="48.4" height="30" rx="15"/><text x="222.14999999999998" y="85">a≤c?</text></g><g class="tn "><rect x="120.24999999999999" y="7" width="48.4" height="30" rx="15"/><text x="144.45" y="27">a≤b?</text></g></svg></div><figcaption>A decision tree for three numbers: 6 leaves, one for each order. Its height is 3.</figcaption></figure>
+<div class="box"><b>The proof in four lines</b><ol>
+<li>n different numbers have n! orders. The tree needs at least n! leaves.</li>
+<li>A binary tree of height h has at most 2<sup>h</sup> leaves.</li>
+<li>So 2<sup>h</sup> ≥ n!, and h ≥ log<sub>2</sub>(n!).</li>
+<li>log<sub>2</sub>(n!) is Θ(n log n). The height is the number of comparisons in the worst case. So every comparison sort needs Ω(n log n) comparisons in the worst case.</li>
+</ol>
+</div>
+<p>A short way to see line 4: the largest n/2 factors of n! are all at least n/2. So n! ≥ (n/2)<sup>n/2</sup> and log<sub>2</sub>(n!) ≥ (n/2) · log<sub>2</sub>(n/2).</p>
+<p>Merge sort and heapsort reach this bound. We say they are <strong>asymptotically optimal</strong>. Counting sort and radix sort are faster for some inputs, because they do not compare two numbers. Counting sort uses the numbers as positions in a table. Radix sort looks at the digits.</p>
+<h2 id="strassen">Strassen: multiply matrices faster</h2>
+<p>The usual way to multiply two n × n matrices uses three loops: n<sup>3</sup> multiplications.</p>
+<p>Cut each matrix into four blocks of size n/2. The simple formulas (c11 = a11·b11 + a12·b21, and so on) need <strong>8</strong> products of blocks. T(n) = 8T(n/2) + n<sup>2</sup> = Θ(n<sup>3</sup>). Nothing is won.</p>
+<p>Strassen (1969) found a way with <strong>7</strong> products and more additions:</p>
+<div class="scroll" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>a11 · (b12 - b22)</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>(a11 + a12) · b22</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>(a21 + a22) · b11</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>a22 · (b21 - b11)</td>
+</tr>
+<tr>
+<td>P5</td>
+<td>(a11 + a22) · (b11 + b22)</td>
+</tr>
+<tr>
+<td>P6</td>
+<td>(a12 - a22) · (b21 + b22)</td>
+</tr>
+<tr>
+<td>P7</td>
+<td>(a11 - a21) · (b11 + b12)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>c11</td>
+<td>P5 + P4 - P2 + P6</td>
+</tr>
+<tr>
+<td>c12</td>
+<td>P1 + P2</td>
+</tr>
+<tr>
+<td>c21</td>
+<td>P3 + P4</td>
+</tr>
+<tr>
+<td>c22</td>
+<td>P5 + P1 - P3 - P7</td>
+</tr>
+</tbody>
+</table></div>
+<p>T(n) = 7T(n/2) + Θ(n<sup>2</sup>). Master theorem, case 1: <strong>Θ(n<sup>log<sub>2</sub> 7</sup>)</strong>, about n<sup>2.81</sup>.</p>
+<p>If n is not a power of 2, we can add rows and columns of zeros. For small matrices the usual way is faster, because Strassen makes many additions.</p>
+<details class="more"><summary>Going further: more algorithms of this kind</summary><ul>
+<li><strong>Selection:</strong> find the k-th smallest number without sorting. Partition as in quicksort, but go on with one side only. The expected time is Θ(n). (CLRS 4e, section 9.2.)</li>
+<li><strong>Closest pair of points</strong> in the plane: Θ(n log n) and not Θ(n<sup>2</sup>).</li>
+<li><strong>Multiplying large numbers</strong> (Karatsuba): 3 products of half-size numbers in place of 4: T(n) = 3T(n/2) + n = Θ(n<sup>log<sub>2</sub> 3</sup>).</li>
+</ul>
+</details>
+<div class="box"><b>Next step</b><p>Go to <a href="#trace">Trace</a> and move through one example. Then try the <a href="#practise">questions</a>.</p></div></section><section class="panel" id="trace" data-panel="trace" role=tabpanel aria-labelledby=tab-trace><h2 id="trace-merge-sort">Trace: merge sort</h2><p>Follow the pointers i and j. The smaller front number is taken.</p><div class="tracer" data-trace="merge-sort" data-input='{&quot;a&quot;: &quot;7 3 9 4 6 1 8 5&quot;}'><p>We cut the array into two halves again and again, until each part has one number. Then we merge.</p><div class="tv-arr" role="img" aria-label="7, 3, 9, 4, 6, 1, 8, 5"><span class="tv-cells"><span class="tv-c "><small>0</small><b>7</b><i></i></span><span class="tv-c "><small>1</small><b>3</b><i></i></span><span class="tv-c "><small>2</small><b>9</b><i></i></span><span class="tv-c "><small>3</small><b>4</b><i></i></span><span class="tv-c "><small>4</small><b>6</b><i></i></span><span class="tv-c "><small>5</small><b>1</b><i></i></span><span class="tv-c "><small>6</small><b>8</b><i></i></span><span class="tv-c "><small>7</small><b>5</b><i></i></span></span></div><p class="notice">Switch on JavaScript to move through the steps.</p></div>
+<h2 id="trace-quick-sort">Trace: quicksort</h2><p>Try a sorted array too. Count how often one side is empty.</p><div class="tracer" data-trace="quick-sort" data-input='{&quot;a&quot;: &quot;5 9 3 8 1 7 2 6&quot;, &quot;how&quot;: &quot;lomuto&quot;}'><p>We choose a pivot. Smaller numbers go to the left, larger numbers go to the right. Then the pivot is at its final place.</p><div class="tv-arr" role="img" aria-label="5, 9, 3, 8, 1, 7, 2, 6"><span class="tv-cells"><span class="tv-c "><small>0</small><b>5</b><i></i></span><span class="tv-c "><small>1</small><b>9</b><i></i></span><span class="tv-c "><small>2</small><b>3</b><i></i></span><span class="tv-c "><small>3</small><b>8</b><i></i></span><span class="tv-c "><small>4</small><b>1</b><i></i></span><span class="tv-c "><small>5</small><b>7</b><i></i></span><span class="tv-c "><small>6</small><b>2</b><i></i></span><span class="tv-c "><small>7</small><b>6</b><i></i></span></span></div><p class="notice">Switch on JavaScript to move through the steps.</p></div>
+<h2 id="trace-max-min">Trace: maximum and minimum</h2><p>Two numbers need only one comparison.</p><div class="tracer" data-trace="max-min" data-input='{&quot;a&quot;: &quot;14 6 -3 25 9 -11 18 2&quot;}'><p>We want the largest and the smallest number. We cut the array into two halves.</p><div class="tv-arr" role="img" aria-label="14, 6, -3, 25, 9, -11, 18, 2"><span class="tv-cells"><span class="tv-c "><small>0</small><b>14</b><i></i></span><span class="tv-c "><small>1</small><b>6</b><i></i></span><span class="tv-c "><small>2</small><b>-3</b><i></i></span><span class="tv-c "><small>3</small><b>25</b><i></i></span><span class="tv-c "><small>4</small><b>9</b><i></i></span><span class="tv-c "><small>5</small><b>-11</b><i></i></span><span class="tv-c "><small>6</small><b>18</b><i></i></span><span class="tv-c "><small>7</small><b>2</b><i></i></span></span></div><p class="notice">Switch on JavaScript to move through the steps.</p></div>
+<h2 id="trace-strassen">Trace: Strassen for 2 × 2</h2><p>Type your own two matrices and compare with your work on paper.</p><div class="tracer" data-trace="strassen" data-input='{&quot;a&quot;: &quot;1 2 3 4&quot;, &quot;b&quot;: &quot;5 6 7 8&quot;}'><p>We multiply A and B with 7 multiplications. The usual way needs 8.</p><div class="tv-tab" tabindex="0" role="group" aria-label="A"><table><caption>A</caption><tbody><tr><td class="">1</td><td class="">2</td></tr><tr><td class="">3</td><td class="">4</td></tr></tbody></table></div><div class="tv-tab" tabindex="0" role="group" aria-label="B"><table><caption>B</caption><tbody><tr><td class="">5</td><td class="">6</td></tr><tr><td class="">7</td><td class="">8</td></tr></tbody></table></div><p class="notice">Switch on JavaScript to move through the steps.</p></div>
+</section><section class="panel" id="program" data-panel="program" role=tabpanel aria-labelledby=tab-program><details class="more howto"><summary>How to run a program</summary><ol>
+<li>Save the program as a <code>.c</code> file, for example <code>merge_sort.c</code>. Not <code>.cpp</code>: C++ has other rules, and some of the programs do not compile with it.</li>
+<li>Compile it. In a terminal, in the folder of the file: <code>gcc -std=c11 merge_sort.c -o merge_sort -lm</code></li>
+<li>Start it: <code>./merge_sort</code> on Linux and Mac, <code>.\merge_sort.exe</code> on Windows.</li>
+<li>Most programs do not ask a question. They wait. Type the numbers that stand at "Input" and press Enter.</li>
+</ol><p><b>Dev-C++ or Code::Blocks:</b> if you see the error "'for' loop initial declarations are only allowed in C99 mode", switch on C99 or C11 in the settings of the compiler (the "language standard"). Old versions use the C of 1989.</p><p><b>Large numbers:</b> each number that you type must fit into an <code>int</code>, from -2147483648 to 2147483647. The programs do not find a larger number, and the result is wrong.</p></details><details class="more"><summary>C words in these programs that may be new for you</summary><ul><li><code>static</code> before a function or a variable outside of functions: it is used only in this file. You can leave it out.</li><li><code>const</code>: a promise: this value is only read, not changed.</li><li><code>malloc</code> and <code>free</code>: get memory while the program runs, and give it back. <code>malloc</code> gives <code>NULL</code> if there is no memory.</li><li><code>long long</code>: a whole number with at least 64 bits (printf: <code>%lld</code>).</li></ul></details><section class="program"><h2 id="c-merge-sort">Merge sort</h2><p>Input: n, then n numbers. One helper array <code>t</code> is made once, not in every call.</p><p class="no-print"><a class="action" href="code/merge_sort.c" download>Download merge_sort.c</a></p><div class="code-wrap"><button type=button class=copy>Copy</button><pre tabindex="0"><code><span class="cm">/* Merge sort. It also counts the comparisons. */</span>
+<span class="kw">#include &lt;stdio.h&gt;</span>
+<span class="kw">#include &lt;stdlib.h&gt;</span>
+<span class="kw">#define MAX 100000</span>
+
+<span class="kw">static</span> <span class="kw">long</span> <span class="kw">long</span> comparisons;
+
+<span class="cm">/* a[lo..mid] and a[mid+1..hi] are sorted. Merge them with help of t[]. */</span>
+<span class="kw">static</span> <span class="kw">void</span> merge(<span class="kw">int</span> a[], <span class="kw">int</span> t[], <span class="kw">int</span> lo, <span class="kw">int</span> mid, <span class="kw">int</span> hi)
+{
+    <span class="kw">int</span> i = lo, j = mid + <span class="nu">1</span>, k = lo;
+
+    <span class="kw">while</span> (i &lt;= mid &amp;&amp; j &lt;= hi) {
+        comparisons++;
+        <span class="kw">if</span> (a[i] &lt;= a[j])           <span class="cm">/* &lt;= keeps the sort stable */</span>
+            t[k++] = a[i++];
+        <span class="kw">else</span>
+            t[k++] = a[j++];
+    }
+    <span class="kw">while</span> (i &lt;= mid)
+        t[k++] = a[i++];
+    <span class="kw">while</span> (j &lt;= hi)
+        t[k++] = a[j++];
+    <span class="kw">for</span> (k = lo; k &lt;= hi; k++)
+        a[k] = t[k];
+}
+
+<span class="kw">static</span> <span class="kw">void</span> merge_sort(<span class="kw">int</span> a[], <span class="kw">int</span> t[], <span class="kw">int</span> lo, <span class="kw">int</span> hi)
+{
+    <span class="kw">if</span> (lo &gt;= hi)                   <span class="cm">/* 0 or 1 number: nothing to do */</span>
+        <span class="kw">return</span>;
+    <span class="kw">int</span> mid = lo + (hi - lo) / <span class="nu">2</span>;
+    merge_sort(a, t, lo, mid);
+    merge_sort(a, t, mid + <span class="nu">1</span>, hi);
+    merge(a, t, lo, mid, hi);
+}
+
+<span class="kw">int</span> main(<span class="kw">void</span>)
+{
+    <span class="kw">int</span> n;
+
+    <span class="kw">if</span> (scanf(<span class="st">"%d"</span>, &amp;n) != <span class="nu">1</span> || n &lt; <span class="nu">0</span> || n &gt; MAX) {
+        printf(<span class="st">"Wrong input: n must be from 0 to %d\n"</span>, MAX);
+        <span class="kw">return</span> <span class="nu">1</span>;
+    }
+    <span class="kw">int</span> *a = malloc((n + <span class="nu">1</span>) * <span class="kw">sizeof</span> *a);
+    <span class="kw">int</span> *t = malloc((n + <span class="nu">1</span>) * <span class="kw">sizeof</span> *t);
+    <span class="kw">if</span> (a == <span class="kw">NULL</span> || t == <span class="kw">NULL</span>) {
+        printf(<span class="st">"Not enough memory\n"</span>);
+        free(a);
+        free(t);
+        <span class="kw">return</span> <span class="nu">1</span>;
+    }
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; n; i++)
+        <span class="kw">if</span> (scanf(<span class="st">"%d"</span>, &amp;a[i]) != <span class="nu">1</span>) {
+            printf(<span class="st">"Wrong input: type %d numbers\n"</span>, n);
+            free(a);
+            free(t);
+            <span class="kw">return</span> <span class="nu">1</span>;
+        }
+
+    merge_sort(a, t, <span class="nu">0</span>, n - <span class="nu">1</span>);
+
+    printf(<span class="st">"Sorted:"</span>);
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; n; i++)
+        printf(<span class="st">" %d"</span>, a[i]);
+    printf(<span class="st">"\nComparisons: %lld\n"</span>, comparisons);
+    free(a);
+    free(t);
+    <span class="kw">return</span> <span class="nu">0</span>;
+}</code></pre></div><h3>What it prints</h3><p>Input: <code>8</code><br><code>7 3 9 4 6 1 8 5</code></p><pre class="out" tabindex="0">Sorted: 1 3 4 5 6 7 8 9
+Comparisons: 17
+</pre><h3>Test it</h3><div class="scroll" tabindex="0" role="group" aria-label="Test inputs"><table><thead><tr><th>Input</th><th>Output</th><th>What this tests</th></tr></thead><tbody><tr><td><code>8</code><br><code>1 2 3 4 5 6 7 8</code></td><td><code>Sorted: 1 2 3 4 5 6 7 8</code><br><code>Comparisons: 12</code></td><td>sorted: 12 comparisons, the fewest for n = 8</td></tr><tr><td><code>7</code><br><code>9 8 7 6 5 4 3</code></td><td><code>Sorted: 3 4 5 6 7 8 9</code><br><code>Comparisons: 9</code></td><td>n is not a power of 2</td></tr><tr><td><code>4</code><br><code>5 5 5 5</code></td><td><code>Sorted: 5 5 5 5</code><br><code>Comparisons: 4</code></td><td>equal numbers</td></tr><tr><td><code>1</code><br><code>42</code></td><td><code>Sorted: 42</code><br><code>Comparisons: 0</code></td><td>one number</td></tr><tr><td><code>0</code></td><td><code>Sorted:</code><br><code>Comparisons: 0</code></td><td>empty array</td></tr><tr><td><code>2</code><br><code>3 a</code></td><td><code>Wrong input: type 2 numbers</code></td><td>wrong input</td></tr></tbody></table></div><h3>Common mistakes</h3><ul><li>Writing <code>a[i] &lt; a[j]</code> instead of <code>a[i] &lt;= a[j]</code>. The result is sorted, but equal numbers change their order: the sort is not stable.</li><li>Forgetting to copy the rest of the left or of the right part after the first loop.</li><li>Writing <code>mid = (lo + hi) / 2</code>. For very large positions lo + hi can be too big for <code>int</code>. <code>lo + (hi - lo) / 2</code> is safe.</li><li>Calling <code>malloc</code> in every merge and never calling <code>free</code>: a memory leak.</li></ul></section>
+<section class="program"><h2 id="c-quick-sort">Quicksort (Lomuto)</h2><p>Input: n, then n numbers. Compare the number of comparisons for a mixed array and for a sorted array.</p><p class="no-print"><a class="action" href="code/quick_sort.c" download>Download quick_sort.c</a></p><div class="code-wrap"><button type=button class=copy>Copy</button><pre tabindex="0"><code><span class="cm">/* Quicksort with Lomuto partition: the pivot is the last number. */</span>
+<span class="kw">#include &lt;stdio.h&gt;</span>
+<span class="kw">#define MAX 1000</span>
+
+<span class="kw">static</span> <span class="kw">long</span> <span class="kw">long</span> comparisons;
+
+<span class="kw">static</span> <span class="kw">void</span> swap(<span class="kw">int</span> *x, <span class="kw">int</span> *y)
+{
+    <span class="kw">int</span> t = *x;
+    *x = *y;
+    *y = t;
+}
+
+<span class="cm">/* Puts the pivot at its final place and returns this position. */</span>
+<span class="kw">static</span> <span class="kw">int</span> partition(<span class="kw">int</span> a[], <span class="kw">int</span> lo, <span class="kw">int</span> hi)
+{
+    <span class="kw">int</span> pivot = a[hi];
+    <span class="kw">int</span> i = lo - <span class="nu">1</span>;                 <span class="cm">/* a[lo..i] is &lt;= pivot */</span>
+
+    <span class="kw">for</span> (<span class="kw">int</span> j = lo; j &lt; hi; j++) {
+        comparisons++;
+        <span class="kw">if</span> (a[j] &lt;= pivot) {
+            i++;
+            swap(&amp;a[i], &amp;a[j]);
+        }
+    }
+    swap(&amp;a[i + <span class="nu">1</span>], &amp;a[hi]);
+    <span class="kw">return</span> i + <span class="nu">1</span>;
+}
+
+<span class="kw">static</span> <span class="kw">void</span> quick_sort(<span class="kw">int</span> a[], <span class="kw">int</span> lo, <span class="kw">int</span> hi)
+{
+    <span class="kw">if</span> (lo &lt; hi) {
+        <span class="kw">int</span> p = partition(a, lo, hi);
+        quick_sort(a, lo, p - <span class="nu">1</span>);
+        quick_sort(a, p + <span class="nu">1</span>, hi);
+    }
+}
+
+<span class="kw">int</span> main(<span class="kw">void</span>)
+{
+    <span class="kw">int</span> a[MAX], n;
+
+    <span class="kw">if</span> (scanf(<span class="st">"%d"</span>, &amp;n) != <span class="nu">1</span> || n &lt; <span class="nu">0</span> || n &gt; MAX) {
+        printf(<span class="st">"Wrong input: n must be from 0 to %d\n"</span>, MAX);
+        <span class="kw">return</span> <span class="nu">1</span>;
+    }
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; n; i++)
+        <span class="kw">if</span> (scanf(<span class="st">"%d"</span>, &amp;a[i]) != <span class="nu">1</span>) {
+            printf(<span class="st">"Wrong input: type %d numbers\n"</span>, n);
+            <span class="kw">return</span> <span class="nu">1</span>;
+        }
+
+    quick_sort(a, <span class="nu">0</span>, n - <span class="nu">1</span>);
+
+    printf(<span class="st">"Sorted:"</span>);
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; n; i++)
+        printf(<span class="st">" %d"</span>, a[i]);
+    printf(<span class="st">"\nComparisons: %lld\n"</span>, comparisons);
+    <span class="kw">return</span> <span class="nu">0</span>;
+}</code></pre></div><h3>What it prints</h3><p>Input: <code>8</code><br><code>5 9 3 8 1 7 2 6</code></p><pre class="out" tabindex="0">Sorted: 1 2 3 5 6 7 8 9
+Comparisons: 14
+</pre><h3>Test it</h3><div class="scroll" tabindex="0" role="group" aria-label="Test inputs"><table><thead><tr><th>Input</th><th>Output</th><th>What this tests</th></tr></thead><tbody><tr><td><code>8</code><br><code>1 2 3 4 5 6 7 8</code></td><td><code>Sorted: 1 2 3 4 5 6 7 8</code><br><code>Comparisons: 28</code></td><td>worst case, sorted: n(n - 1)/2 = 28</td></tr><tr><td><code>7</code><br><code>1 3 2 6 5 7 4</code></td><td><code>Sorted: 1 2 3 4 5 6 7</code><br><code>Comparisons: 10</code></td><td>best case for n = 7: the pivot is always in the middle</td></tr><tr><td><code>6</code><br><code>4 4 4 4 4 4</code></td><td><code>Sorted: 4 4 4 4 4 4</code><br><code>Comparisons: 15</code></td><td>all equal: also n(n - 1)/2 with this partition</td></tr><tr><td><code>1</code><br><code>9</code></td><td><code>Sorted: 9</code><br><code>Comparisons: 0</code></td><td>one number</td></tr><tr><td><code>0</code></td><td><code>Sorted:</code><br><code>Comparisons: 0</code></td><td>empty array</td></tr><tr><td><code>5000</code></td><td><code>Wrong input: n must be from 0 to 1000</code></td><td>wrong input: too many numbers</td></tr></tbody></table></div><h3>Common mistakes</h3><ul><li>Calling <code>quick_sort(a, lo, p)</code> instead of <code>quick_sort(a, lo, p - 1)</code>. For a sorted array p is hi, so the function calls itself with the same values and never stops.</li><li>Using the recursion of Lomuto with the partition of Hoare. Hoare needs (lo, p) and (p + 1, hi).</li><li>Forgetting <code>if (lo &lt; hi)</code>. The recursion has no end.</li><li>Saying &quot;quicksort is always faster than merge sort&quot;. In the worst case it needs Θ(n<sup>2</sup>) steps.</li></ul></section>
+<section class="program"><h2 id="c-max-min">Maximum and minimum by divide and conquer</h2><p>Input: n, then n numbers. For n = 2, 4, 8, 16, … the program needs 3n/2 - 2 comparisons. One simple loop needs 2n - 2.</p><p class="no-print"><a class="action" href="code/max_min.c" download>Download max_min.c</a></p><div class="code-wrap"><button type=button class=copy>Copy</button><pre tabindex="0"><code><span class="cm">/* The largest and the smallest number by divide and conquer. */</span>
+<span class="kw">#include &lt;stdio.h&gt;</span>
+<span class="kw">#define MAX 1000</span>
+
+<span class="kw">static</span> <span class="kw">int</span> comparisons;
+
+<span class="kw">static</span> <span class="kw">void</span> max_min(<span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">int</span> lo, <span class="kw">int</span> hi, <span class="kw">int</span> *max, <span class="kw">int</span> *min)
+{
+    <span class="kw">if</span> (lo == hi) {                         <span class="cm">/* one number */</span>
+        *max = *min = a[lo];
+    } <span class="kw">else</span> <span class="kw">if</span> (hi == lo + <span class="nu">1</span>) {              <span class="cm">/* two numbers */</span>
+        comparisons++;
+        <span class="kw">if</span> (a[lo] &gt; a[hi]) {
+            *max = a[lo];
+            *min = a[hi];
+        } <span class="kw">else</span> {
+            *max = a[hi];
+            *min = a[lo];
+        }
+    } <span class="kw">else</span> {
+        <span class="kw">int</span> max2, min2, mid = lo + (hi - lo) / <span class="nu">2</span>;
+        max_min(a, lo, mid, max, min);
+        max_min(a, mid + <span class="nu">1</span>, hi, &amp;max2, &amp;min2);
+        comparisons += <span class="nu">2</span>;
+        <span class="kw">if</span> (max2 &gt; *max)
+            *max = max2;
+        <span class="kw">if</span> (min2 &lt; *min)
+            *min = min2;
+    }
+}
+
+<span class="kw">int</span> main(<span class="kw">void</span>)
+{
+    <span class="kw">int</span> a[MAX], n, max, min;
+
+    <span class="kw">if</span> (scanf(<span class="st">"%d"</span>, &amp;n) != <span class="nu">1</span> || n &lt; <span class="nu">1</span> || n &gt; MAX) {
+        printf(<span class="st">"Wrong input: n must be from 1 to %d\n"</span>, MAX);
+        <span class="kw">return</span> <span class="nu">1</span>;
+    }
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; n; i++)
+        <span class="kw">if</span> (scanf(<span class="st">"%d"</span>, &amp;a[i]) != <span class="nu">1</span>) {
+            printf(<span class="st">"Wrong input: type %d numbers\n"</span>, n);
+            <span class="kw">return</span> <span class="nu">1</span>;
+        }
+    max_min(a, <span class="nu">0</span>, n - <span class="nu">1</span>, &amp;max, &amp;min);
+    printf(<span class="st">"Largest: %d, smallest: %d\n"</span>, max, min);
+    printf(<span class="st">"Comparisons: %d (one simple loop: %d)\n"</span>,
+           comparisons, <span class="nu">2</span> * (n - <span class="nu">1</span>));
+    <span class="kw">return</span> <span class="nu">0</span>;
+}</code></pre></div><h3>What it prints</h3><p>Input: <code>8</code><br><code>14 6 -3 25 9 -11 18 2</code></p><pre class="out" tabindex="0">Largest: 25, smallest: -11
+Comparisons: 10 (one simple loop: 14)
+</pre><h3>Test it</h3><div class="scroll" tabindex="0" role="group" aria-label="Test inputs"><table><thead><tr><th>Input</th><th>Output</th><th>What this tests</th></tr></thead><tbody><tr><td><code>2</code><br><code>7 3</code></td><td><code>Largest: 7, smallest: 3</code><br><code>Comparisons: 1 (one simple loop: 2)</code></td><td>two numbers: one comparison</td></tr><tr><td><code>1</code><br><code>5</code></td><td><code>Largest: 5, smallest: 5</code><br><code>Comparisons: 0 (one simple loop: 0)</code></td><td>one number: no comparison</td></tr><tr><td><code>5</code><br><code>4 4 4 4 4</code></td><td><code>Largest: 4, smallest: 4</code><br><code>Comparisons: 6 (one simple loop: 8)</code></td><td>equal numbers</td></tr><tr><td><code>6</code><br><code>1 2 3 4 5 6</code></td><td><code>Largest: 6, smallest: 1</code><br><code>Comparisons: 8 (one simple loop: 10)</code></td><td>sorted; 6 is not a power of 2, so the count is a little higher</td></tr><tr><td><code>0</code></td><td><code>Wrong input: n must be from 1 to 1000</code></td><td>wrong input: an empty array has no largest number</td></tr></tbody></table></div><h3>Common mistakes</h3><ul><li>Leaving out the case of two numbers. The program is still right, but it needs 2n - 2 comparisons again.</li><li>Returning two values with <code>return max, min;</code>. In C this returns only <code>min</code>. Use pointers or a <code>struct</code>.</li></ul></section>
+</section><section class="panel" id="practise" data-panel="practise" role=tabpanel aria-labelledby=tab-practise><details class="more" id="model-answers"><summary>How to write a 5 mark and a 10 mark answer</summary><div class="box"><b>The marks here are a suggestion</b><p>Each university decides its own marks. The points are the ones that a teacher usually looks for.</p>
+</div>
+<p><strong>&quot;Explain merge sort&quot; or &quot;Explain quicksort&quot; (10 marks).</strong> Use five headings: idea with the three steps (2), pseudocode (2), example with all steps (3), time with the recurrence (2), space or stability (1). Look at <a href="#divide-q28">question 28</a> and <a href="#divide-q29">question 29</a>.</p>
+<p><strong>In the example, write every line.</strong> A teacher can give marks for a right step even if the end is wrong.</p>
+<p><strong>&quot;Derive the time&quot; (5 marks).</strong> First the recurrence and why, then the solution with a named method. Look at <a href="#divide-q27">question 27</a>.</p>
+<p><strong>The lower bound (5 marks)</strong> has one key sentence: &quot;The tree needs n! leaves, and a binary tree of height h has at most 2<sup>h</sup> leaves.&quot; Without it there is no proof.</p>
+</details><h2 class="sr">Questions</h2><div class="filters no-print"><label for="f-kind">Type<select id="f-kind"><option value="">All types</option><option value="mcq">Multiple choice</option><option value="num">Numerical problem</option><option value="trace">Trace by hand</option><option value="output">Find the output</option><option value="error">Find the mistake</option><option value="code">Write a program</option><option value="e2">Exam question, 2 marks</option><option value="e5">Exam question, 5 marks</option><option value="e10">Exam question, 10 marks</option></select></label><label for="f-state">Show<select id="f-state"><option value="">All</option><option value="new">Not done</option><option value="wrong">To revise</option><option value="right">Right</option></select></label><span id="f-count" aria-live="polite"></span></div><p id="f-none" class="notice" hidden>No question fits. Choose "All".</p><article class="question" id="divide-q1" data-kind="mcq" data-marks="1" data-group="mcq" data-key="b"><h3>Question 1 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>In which step does merge sort compare the numbers?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="divide-q1" value="a"><span>(a) conquer</span></label><label class="opt"><input type="radio" name="divide-q1" value="b"><span>(b) combine</span></label><label class="opt"><input type="radio" name="divide-q1" value="c"><span>(c) divide</span></label><label class="opt"><input type="radio" name="divide-q1" value="d"><span>(d) in all three steps</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (b) combine</b></p><div class=""><p>Merge sort cuts the array without looking at the numbers. All comparisons are in the merge, the combine step. Quicksort compares in the divide step.</p>
+</div><a class="ref" href="#idea">Read: The idea</a></details></article><article class="question" id="divide-q2" data-kind="mcq" data-marks="1" data-group="mcq" data-key="d"><h3>Question 2 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>When is divide and conquer a bad choice?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="divide-q2" value="a"><span>(a) when the parts are independent</span></label><label class="opt"><input type="radio" name="divide-q2" value="b"><span>(b) when the parts have the same size</span></label><label class="opt"><input type="radio" name="divide-q2" value="c"><span>(c) when the problem can be cut into two halves</span></label><label class="opt"><input type="radio" name="divide-q2" value="d"><span>(d) when the same small problem is solved again and again</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (d) when the same small problem is solved again and again</b></p><div class=""><p>Example: Fibonacci with plain recursion solves the same problem many times. Dynamic programming stores the results.</p>
+</div><a class="ref" href="#idea">Read: The idea</a></details></article><article class="question" id="divide-q3" data-kind="fill" data-marks="3" data-group="trace" data-key="5"><h3>Question 3 · Trace by hand · 3 marks <span class="q-state"></span></h3><p>Merge the two sorted parts 2 6 9 and 1 7 8. How many comparisons are needed?</p>
+<form novalidate><div class="fill"><label for="divide-q3-in">Your answer</label><input id="divide-q3-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 5</b></p><div class=""><p>2-1 (take 1), 2-7 (take 2), 6-7 (take 6), 9-7 (take 7), 9-8 (take 8). Now the right part is empty and 9 is copied without a comparison. That makes 5.</p>
+</div><a class="ref" href="#merge-sort">Read: Merge sort</a></details></article><article class="question" id="divide-q4" data-kind="fill" data-marks="3" data-group="trace" data-key="3 8 1 5"><h3>Question 4 · Trace by hand · 3 marks <span class="q-state"></span></h3><p>Merge sort works on 8 3 5 1 (mid is rounded down). Write the array just before the <strong>last</strong> merge.</p>
+<form novalidate><div class="fill"><label for="divide-q4-in">Your answer</label><input id="divide-q4-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 3 8 1 5</b></p><div class=""><p>The left half 8 3 becomes 3 8. The right half 5 1 becomes 1 5. Then the last merge gives 1 3 5 8.</p>
+</div><a class="ref" href="#merge-sort">Read: Merge sort</a></details></article><article class="question" id="divide-q5" data-kind="fill" data-marks="2" data-group="num" data-key="17"><h3>Question 5 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>What is the largest number of comparisons that merge sort can need for n = 8?</p>
+<form novalidate><div class="fill"><label for="divide-q5-in">Your answer</label><input id="divide-q5-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 17</b></p><div class=""><p>Worst case of a merge of two parts with together m numbers: m - 1. Level by level: 4 × 1 + 2 × 3 + 1 × 7 = 4 + 6 + 7 = 17.</p>
+</div><a class="ref" href="#merge-sort">Read: Merge sort</a></details></article><article class="question" id="divide-q6" data-kind="mcq" data-marks="1" data-group="mcq" data-key="b"><h3>Question 6 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Which statement about merge sort is right?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="divide-q6" value="a"><span>(a) It needs only O(1) extra space on arrays.</span></label><label class="opt"><input type="radio" name="divide-q6" value="b"><span>(b) It needs Θ(n log n) time for every input.</span></label><label class="opt"><input type="radio" name="divide-q6" value="c"><span>(c) Its worst case is Θ(n<sup>2</sup>).</span></label><label class="opt"><input type="radio" name="divide-q6" value="d"><span>(d) For a sorted array it needs Θ(n) time.</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (b) It needs Θ(n log n) time for every input.</b></p><div class=""><p>The array is always cut into halves and every level is merged. For a sorted array there are fewer comparisons, but still about half as many: Θ(n log n).</p>
+</div><a class="ref" href="#merge-sort">Read: Merge sort</a></details></article><article class="question" id="divide-q7" data-kind="fill" data-marks="3" data-group="trace" data-key="2 4 5 7 9"><h3>Question 7 · Trace by hand · 3 marks <span class="q-state"></span></h3><p>Do <strong>one</strong> Lomuto partition of 7 2 9 4 5 (pivot = last number, 5). Write the array after the partition.</p>
+<form novalidate><div class="fill"><label for="divide-q7-in">Your answer</label><input id="divide-q7-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 2 4 5 7 9</b></p><div class=""><p>i = -1. 7 &gt; 5: nothing. 2 ≤ 5: i = 0, swap 7 and 2: 2 7 9 4 5. 9: nothing. 4 ≤ 5: i = 1, swap 7 and 4: 2 4 9 7 5. At the end swap A[2] = 9 with the pivot: 2 4 5 7 9.</p>
+</div><a class="ref" href="#quicksort">Read: Quicksort</a></details></article><article class="question" id="divide-q8" data-kind="fill" data-marks="2" data-group="num" data-key="3"><h3>Question 8 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>At which position (counted from 0) is the pivot after one Lomuto partition of 6 1 8 3 9 2 5?</p>
+<form novalidate><div class="fill"><label for="divide-q8-in">Your answer</label><input id="divide-q8-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 3</b></p><div class=""><p>The pivot is 5. The numbers 1, 3, 2 are not larger. So three numbers stand on its left and it goes to position 3.</p>
+</div><a class="ref" href="#quicksort">Read: Quicksort</a></details></article><article class="question" id="divide-q9" data-kind="mcq" data-marks="1" data-group="mcq" data-key="d"><h3>Question 9 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Quicksort takes the last number as the pivot. Which input of n different numbers gives the worst case?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="divide-q9" value="a"><span>(a) no input, it is always Θ(n log n)</span></label><label class="opt"><input type="radio" name="divide-q9" value="b"><span>(b) the pivot is always the middle number</span></label><label class="opt"><input type="radio" name="divide-q9" value="c"><span>(c) a random order</span></label><label class="opt"><input type="radio" name="divide-q9" value="d"><span>(d) numbers in sorted order</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (d) numbers in sorted order</b></p><div class=""><p>In a sorted array the last number is the largest one. The right side is empty each time: T(n) = T(n - 1) + n = Θ(n<sup>2</sup>). Reverse order is also a worst case.</p>
+</div><a class="ref" href="#quicksort-time">Read: The time of quicksort</a></details></article><article class="question" id="divide-q10" data-kind="fill" data-marks="2" data-group="num" data-key="45"><h3>Question 10 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>How many comparisons with the pivot does quicksort (Lomuto) make for the sorted array 1 2 3 … 10?</p>
+<form novalidate><div class="fill"><label for="divide-q10-in">Your answer</label><input id="divide-q10-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 45</b></p><div class=""><p>9 + 8 + 7 + … + 1 = 10 × 9/2 = 45.</p>
+</div><a class="ref" href="#quicksort-time">Read: The time of quicksort</a></details></article><article class="question" id="divide-q11" data-kind="mcq" data-marks="1" data-group="mcq" data-key="a"><h3>Question 11 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Each partition splits the numbers 90 to 10 (in percent). What is the time of quicksort?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="divide-q11" value="a"><span>(a) Θ(n log n)</span></label><label class="opt"><input type="radio" name="divide-q11" value="b"><span>(b) Θ(n log<sup>2</sup> n)</span></label><label class="opt"><input type="radio" name="divide-q11" value="c"><span>(c) Θ(n<sup>2</sup>)</span></label><label class="opt"><input type="radio" name="divide-q11" value="d"><span>(d) Θ(n)</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (a) Θ(n log n)</b></p><div class=""><p>T(n) = T(9n/10) + T(n/10) + n. The longest path has log<sub>10/9</sub> n levels. This is Θ(log n). Each level costs at most n.</p>
+</div><a class="ref" href="#quicksort-time">Read: The time of quicksort</a></details></article><article class="question" id="divide-q12" data-kind="mcq" data-marks="1" data-group="mcq" data-key="a"><h3>Question 12 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Which pair of calls is right after the partition of <strong>Hoare</strong> returned p?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="divide-q12" value="a"><span>(a) (lo, p) and (p + 1, hi)</span></label><label class="opt"><input type="radio" name="divide-q12" value="b"><span>(b) (lo, p - 1) and (p + 1, hi)</span></label><label class="opt"><input type="radio" name="divide-q12" value="c"><span>(c) (lo, p) and (p, hi)</span></label><label class="opt"><input type="radio" name="divide-q12" value="d"><span>(d) (lo, p - 2) and (p, hi)</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (a) (lo, p) and (p + 1, hi)</b></p><div class=""><p>With Hoare the pivot is not always at position p. So position p must stay in the left part. Example: 2 1 2 is not sorted if p is left out.</p>
+</div><a class="ref" href="#quicksort">Read: Quicksort</a></details></article><article class="question" id="divide-q13" data-kind="mcq" data-marks="1" data-group="mcq" data-key="c"><h3>Question 13 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>You must sort 10 million records in a file. Records with equal keys must keep their order. Which sort do you choose?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="divide-q13" value="a"><span>(a) quicksort</span></label><label class="opt"><input type="radio" name="divide-q13" value="b"><span>(b) selection sort</span></label><label class="opt"><input type="radio" name="divide-q13" value="c"><span>(c) merge sort</span></label><label class="opt"><input type="radio" name="divide-q13" value="d"><span>(d) heapsort</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (c) merge sort</b></p><div class=""><p>We need a stable sort with a good worst case. Merge sort is stable and reads the data in order, which is good for files. Quicksort and heapsort are not stable. Selection sort is Θ(n<sup>2</sup>).</p>
+</div><a class="ref" href="#which-sort">Read: Merge sort or quicksort?</a></details></article><article class="question" id="divide-q14" data-kind="fill" data-marks="2" data-group="num" data-key="24"><h3>Question 14 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>How many leaves does a decision tree need at least to sort 4 different numbers?</p>
+<form novalidate><div class="fill"><label for="divide-q14-in">Your answer</label><input id="divide-q14-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 24</b></p><div class=""><p>One leaf for each order: 4! = 4 × 3 × 2 × 1 = 24.</p>
+</div><a class="ref" href="#lower-bound">Read: Lower bound for sorting</a></details></article><article class="question" id="divide-q15" data-kind="fill" data-marks="2" data-group="num" data-key="7"><h3>Question 15 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>What does the bound ⌈log<sub>2</sub>(n!)⌉ give for n = 5? (⌈ ⌉ means: round up.)</p>
+<form novalidate><div class="fill"><label for="divide-q15-in">Your answer</label><input id="divide-q15-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 7</b></p><div class=""><p>5! = 120. 2<sup>6</sup> = 64 is too small, 2<sup>7</sup> = 128 is enough. So at least 7 comparisons are needed in the worst case.</p>
+</div><a class="ref" href="#lower-bound">Read: Lower bound for sorting</a></details></article><article class="question" id="divide-q16" data-kind="mcq" data-marks="1" data-group="mcq" data-key="c"><h3>Question 16 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Counting sort needs only Θ(n + k) time. Why is this no contradiction to the lower bound?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="divide-q16" value="a"><span>(a) Counting sort is wrong for large n.</span></label><label class="opt"><input type="radio" name="divide-q16" value="b"><span>(b) The lower bound is about space.</span></label><label class="opt"><input type="radio" name="divide-q16" value="c"><span>(c) Counting sort does not compare two numbers with each other.</span></label><label class="opt"><input type="radio" name="divide-q16" value="d"><span>(d) The lower bound is only for sorted arrays.</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (c) Counting sort does not compare two numbers with each other.</b></p><div class=""><p>The proof uses a decision tree of comparisons. Counting sort uses the numbers as positions in a table.</p>
+</div><a class="ref" href="#lower-bound">Read: Lower bound for sorting</a></details></article><article class="question" id="divide-q17" data-kind="fill" data-marks="3" data-group="trace" data-key="42"><h3>Question 17 · Trace by hand · 3 marks <span class="q-state"></span></h3><p>A = (4 2 / 1 3) and B = (5 6 / 2 1). Compute P5 = (a11 + a22) · (b11 + b22).</p>
+<form novalidate><div class="fill"><label for="divide-q17-in">Your answer</label><input id="divide-q17-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 42</b></p><div class=""><p>a11 + a22 = 4 + 3 = 7. b11 + b22 = 5 + 1 = 6. 7 × 6 = 42.</p>
+</div><a class="ref" href="#strassen">Read: Strassen: multiply matrices faster</a></details></article><article class="question" id="divide-q18" data-kind="fill" data-marks="2" data-group="num" data-key="343"><h3>Question 18 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>How many multiplications of numbers does Strassen make for two 8 × 8 matrices (down to size 1)?</p>
+<form novalidate><div class="fill"><label for="divide-q18-in">Your answer</label><input id="divide-q18-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 343</b></p><div class=""><p>8 = 2<sup>3</sup>, so there are three levels: 7<sup>3</sup> = 343. The usual way needs 8<sup>3</sup> = 512.</p>
+</div><a class="ref" href="#strassen">Read: Strassen: multiply matrices faster</a></details></article><article class="question" id="divide-q19" data-kind="mcq" data-marks="1" data-group="mcq" data-key="c"><h3>Question 19 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Someone finds a method with 6 products of blocks of size n/2 and Θ(n<sup>2</sup>) additions. What is its time?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="divide-q19" value="a"><span>(a) Θ(n<sup>2</sup>)</span></label><label class="opt"><input type="radio" name="divide-q19" value="b"><span>(b) Θ(n<sup>3</sup>)</span></label><label class="opt"><input type="radio" name="divide-q19" value="c"><span>(c) Θ(n<sup>log<sub>2</sub> 6</sup>)</span></label><label class="opt"><input type="radio" name="divide-q19" value="d"><span>(d) Θ(6n<sup>2</sup>)</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (c) Θ(n<sup>log<sub>2</sub> 6</sup>)</b></p><div class=""><p>T(n) = 6T(n/2) + n<sup>2</sup>. n<sup>log<sub>2</sub> 6</sup> is about n<sup>2.585</sup>. It is larger than n<sup>2</sup> by a power of n. Case 1.</p>
+</div><a class="ref" href="#strassen">Read: Strassen: multiply matrices faster</a></details></article><article class="question" id="divide-q20" data-kind="fill" data-marks="2" data-group="num" data-key="22"><h3>Question 20 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>How many comparisons does the divide and conquer method need for the maximum and the minimum of 16 numbers?</p>
+<form novalidate><div class="fill"><label for="divide-q20-in">Your answer</label><input id="divide-q20-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 22</b></p><div class=""><p>3n/2 - 2 = 24 - 2 = 22. One simple loop needs 30.</p>
+</div><a class="ref" href="#max-min">Read: Warm-up: maximum and minimum together</a></details></article><article class="question" id="divide-q21" data-kind="fill" data-marks="2" data-group="error"><h3>Question 21 · Find the mistake · 2 marks <span class="q-state"></span></h3><p>This program does not stop for the input 1 2 3. Why?</p>
+<pre tabindex="0"><code><span class="kw">void</span> quick_sort(<span class="kw">int</span> a[], <span class="kw">int</span> lo, <span class="kw">int</span> hi)
+{
+    <span class="kw">if</span> (lo &lt; hi) {
+        <span class="cm">/* Lomuto */</span>
+        <span class="kw">int</span> p = partition(a, lo, hi);
+        quick_sort(a, lo, p);
+        quick_sort(a, p + <span class="nu">1</span>, hi);
+    }
+}</code></pre>
+<details class="answer"><summary>Show the answer</summary><div class=""><p>For a sorted array the pivot is the largest number and p = hi. The first call is then quick_sort(a, lo, hi) again, with the same values. The recursion never ends. With Lomuto the calls must be (lo, p - 1) and (p + 1, hi).</p>
+</div><a class="ref" href="#quicksort">Read: Quicksort</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="divide-q22" data-kind="fill" data-marks="2" data-group="output" data-key="24"><h3>Question 22 · Find the output · 2 marks <span class="q-state"></span></h3><p>What does this program print?</p>
+<pre tabindex="0"><code><span class="kw">int</span> f(<span class="kw">int</span> lo, <span class="kw">int</span> hi)
+{
+    <span class="kw">if</span> (lo &gt;= hi)
+        <span class="kw">return</span> <span class="nu">0</span>;
+    <span class="kw">int</span> mid = (lo + hi) / <span class="nu">2</span>;
+    <span class="kw">return</span> f(lo, mid) + f(mid + <span class="nu">1</span>, hi) + (hi - lo + <span class="nu">1</span>);
+}
+<span class="cm">//main</span>
+printf(<span class="st">"%d"</span>, f(<span class="nu">0</span>, <span class="nu">7</span>));</code></pre>
+<form novalidate><div class="fill"><label for="divide-q22-in">Your answer</label><input id="divide-q22-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 24</b></p><div class=""><p>f adds the size of the part in every call that is cut. For 8 numbers: 8 + 2 × 4 + 4 × 2 = 24. This is n log<sub>2</sub> n = 8 × 3, the work of merge sort.</p>
+</div><a class="ref" href="#merge-sort">Read: Merge sort</a></details></article><article class="question" id="divide-q23" data-kind="fill" data-marks="2" data-group="e2"><h3>Question 23 · Exam question, 2 marks <span class="q-state"></span></h3><p>Name the three steps of divide and conquer and say what they are in merge sort.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p><strong>Divide:</strong> cut the array in the middle. <strong>Conquer:</strong> sort both halves by recursion. <em>(1 mark)</em> <strong>Combine:</strong> merge the two sorted halves. <em>(1 mark)</em></p>
+</div><a class="ref" href="#idea">Read: The idea</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="divide-q24" data-kind="fill" data-marks="2" data-group="e2"><h3>Question 24 · Exam question, 2 marks <span class="q-state"></span></h3><p>Would you choose merge sort or quicksort? Give one reason for each.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p>Merge sort when we need a promise for the worst case, Θ(n log n), or a stable sort. <em>(1 mark)</em> Quicksort for arrays in memory: it needs no helper array and is usually faster on average. <em>(1 mark)</em></p>
+</div><a class="ref" href="#which-sort">Read: Merge sort or quicksort?</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="divide-q25" data-kind="fill" data-marks="5" data-group="e5"><h3>Question 25 · Exam question, 5 marks <span class="q-state"></span></h3><p>Prove that every comparison sort needs Ω(n log n) comparisons in the worst case.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><ol>
+<li>A comparison sort for a fixed n is a decision tree: inner nodes are comparisons, leaves are orders. <em>(1 mark)</em></li>
+<li>There are n! orders. Each must be a leaf. So the tree has at least n! leaves. <em>(1 mark)</em></li>
+<li>A binary tree of height h has at most 2<sup>h</sup> leaves: 2<sup>h</sup> ≥ n!. <em>(1 mark)</em></li>
+<li>So h ≥ log<sub>2</sub>(n!). <em>(1 mark)</em></li>
+<li>n! ≥ (n/2)<sup>n/2</sup>, so log<sub>2</sub>(n!) ≥ (n/2) log<sub>2</sub>(n/2) = Ω(n log n). The height h is the number of comparisons in the worst case. <em>(1 mark)</em></li>
+</ol>
+</div><a class="ref" href="#lower-bound">Read: Lower bound for sorting</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="divide-q26" data-kind="fill" data-marks="5" data-group="e5"><h3>Question 26 · Exam question, 5 marks <span class="q-state"></span></h3><p>Multiply A = (2 1 / 0 3) and B = (4 5 / 1 2) with the method of Strassen. Show the seven products.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p>P1 = 2 × (5 - 2) = 6. P2 = (2 + 1) × 2 = 6. P3 = (0 + 3) × 4 = 12. P4 = 3 × (1 - 4) = -9. <em>(1.5 marks)</em></p>
+<p>P5 = (2 + 3) × (4 + 2) = 30. P6 = (1 - 3) × (1 + 2) = -6. P7 = (2 - 0) × (4 + 5) = 18. <em>(1.5 marks)</em></p>
+<p>c11 = 30 - 9 - 6 - 6 = 9. c12 = 6 + 6 = 12. c21 = 12 - 9 = 3. c22 = 30 + 6 - 12 - 18 = 6. <em>(1.5 marks)</em></p>
+<p>Check with the usual way: 2×4 + 1×1 = 9, 2×5 + 1×2 = 12, 3×1 = 3, 3×2 = 6. <em>(0.5 marks)</em></p>
+</div><a class="ref" href="#strassen">Read: Strassen: multiply matrices faster</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="divide-q27" data-kind="fill" data-marks="5" data-group="e5"><h3>Question 27 · Exam question, 5 marks <span class="q-state"></span></h3><p>Derive the best case and the worst case time of quicksort.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p>A partition of n numbers costs Θ(n). <em>(1 mark)</em></p>
+<p><strong>Worst case:</strong> the pivot is always the smallest or the largest number. One side has n - 1 numbers, the other has 0. T(n) = T(n - 1) + n. <em>(1 mark)</em> T(n) = n + (n - 1) + … + 1 = n(n + 1)/2 = Θ(n<sup>2</sup>). <em>(1 mark)</em></p>
+<p><strong>Best case:</strong> the pivot is always in the middle. T(n) = 2T(n/2) + n. <em>(1 mark)</em> Master theorem with a = b = 2: f(n) = n = n<sup>log<sub>2</sub> 2</sup>, case 2: Θ(n log n). <em>(1 mark)</em></p>
+</div><a class="ref" href="#quicksort-time">Read: The time of quicksort</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="divide-q28" data-kind="fill" data-marks="10" data-group="e10"><h3>Question 28 · Exam question, 10 marks <span class="q-state"></span></h3><p>Explain how merge sort uses divide and conquer. Show all steps for 45 17 62 8 33 24 51. Derive its time and its space.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p><strong>Idea</strong> <em>(2 marks)</em>: divide the array in the middle; sort both halves by recursion; combine the sorted halves with a merge. One number is always sorted: this is the base case.</p>
+<p><strong>Pseudocode</strong> <em>(2 marks)</em>: MERGE-SORT(A, lo, hi): if lo &lt; hi, then mid = (lo + hi)/2 rounded down; MERGE-SORT(A, lo, mid); MERGE-SORT(A, mid + 1, hi); MERGE(A, lo, mid, hi).</p>
+<p><strong>Example</strong> <em>(3 marks)</em>:</p>
+<figure class="trees"><div class="trees-row"><div class="tv-svg" tabindex="0" role="group" aria-label="Picture, move it left and right"><svg viewBox="0 0 305 224" role="img" aria-label="Tree: 45 17 62 8 33 24 51 (45 17 62 8 (45 17 (45, 17), 62 8 (62, 8)), 33 24 51 (33 24 (33, 24), 51))" style="width:305px;max-width:100%;min-width:300px"><line class="te " x1="45.2" y1="138" x2="23.6" y2="196"/><line class="te " x1="45.2" y1="138" x2="66.80000000000001" y2="196"/><line class="te " x1="131.3" y1="138" x2="110" y2="196"/><line class="te " x1="131.3" y1="138" x2="152.60000000000002" y2="196"/><line class="te " x1="88.25" y1="80" x2="45.2" y2="138"/><line class="te " x1="88.25" y1="80" x2="131.3" y2="138"/><line class="te " x1="216.8" y1="138" x2="195.20000000000002" y2="196"/><line class="te " x1="216.8" y1="138" x2="238.4" y2="196"/><line class="te " x1="249.20000000000002" y1="80" x2="216.8" y2="138"/><line class="te " x1="249.20000000000002" y1="80" x2="281.6" y2="138"/><line class="te " x1="168.72500000000002" y1="22" x2="88.25" y2="80"/><line class="te " x1="168.72500000000002" y1="22" x2="249.20000000000002" y2="80"/><g class="tn "><rect x="8.000000000000002" y="181" width="31.2" height="30" rx="4"/><text x="23.6" y="201">45</text></g><g class="tn "><rect x="51.20000000000001" y="181" width="31.2" height="30" rx="4"/><text x="66.80000000000001" y="201">17</text></g><g class="tn "><rect x="16.700000000000003" y="123" width="57" height="30" rx="4"/><text x="45.2" y="143">45 17</text></g><g class="tn "><rect x="94.4" y="181" width="31.2" height="30" rx="4"/><text x="110" y="201">62</text></g><g class="tn "><rect x="137.60000000000002" y="181" width="30" height="30" rx="4"/><text x="152.60000000000002" y="201">8</text></g><g class="tn "><rect x="107.10000000000001" y="123" width="48.4" height="30" rx="4"/><text x="131.3" y="143">62 8</text></g><g class="tn "><rect x="38.25" y="65" width="100" height="30" rx="4"/><text x="88.25" y="85">45 17 62 8</text></g><g class="tn "><rect x="179.60000000000002" y="181" width="31.2" height="30" rx="4"/><text x="195.20000000000002" y="201">33</text></g><g class="tn "><rect x="222.8" y="181" width="31.2" height="30" rx="4"/><text x="238.4" y="201">24</text></g><g class="tn "><rect x="188.3" y="123" width="57" height="30" rx="4"/><text x="216.8" y="143">33 24</text></g><g class="tn "><rect x="266" y="123" width="31.2" height="30" rx="4"/><text x="281.6" y="143">51</text></g><g class="tn "><rect x="207.8" y="65" width="82.8" height="30" rx="4"/><text x="249.20000000000002" y="85">33 24 51</text></g><g class="tn "><rect x="80.02500000000002" y="7" width="177.4" height="30" rx="4"/><text x="168.72500000000002" y="27">45 17 62 8 33 24 51</text></g></svg></div></div><figcaption>Divide, from top to bottom.</figcaption></figure>
+<ul>
+<li>merge: 17 45 | 8 62 | 24 33 | 51</li>
+<li>merge: 8 17 45 62 | 24 33 51</li>
+<li>merge: 8 17 24 33 45 51 62</li>
+</ul>
+<p><strong>Time</strong> <em>(2 marks)</em>: cutting costs a constant time, merging n numbers costs n. T(n) = 2T(n/2) + n. Level i has 2<sup>i</sup> parts of size n/2<sup>i</sup>, so each level costs n. There are log<sub>2</sub> n + 1 levels. T(n) = Θ(n log n) in every case.</p>
+<p><strong>Space</strong> <em>(1 mark)</em>: helper array Θ(n), stack Θ(log n). Together Θ(n).</p>
+</div><a class="ref" href="#merge-sort">Read: Merge sort</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="divide-q29" data-kind="fill" data-marks="10" data-group="e10"><h3>Question 29 · Exam question, 10 marks <span class="q-state"></span></h3><p>Write quicksort with its partition. Trace the first partition of 9 3 7 1 8 5 with the last number as the pivot. Analyse best, worst and average case.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p><strong>Algorithm</strong> <em>(3 marks)</em>:</p>
+<pre class="pseudo" tabindex="0">QUICKSORT(A, lo, hi)
+  if lo &lt; hi
+      p = PARTITION(A, lo, hi)
+      QUICKSORT(A, lo, p - 1)
+      QUICKSORT(A, p + 1, hi)
+
+PARTITION(A, lo, hi)
+  pivot = A[hi]
+  i = lo - 1
+  for j = lo to hi - 1
+      if A[j] &lt;= pivot
+          i = i + 1
+          swap A[i] and A[j]
+  swap A[i + 1] and A[hi]
+  return i + 1</pre>
+<p><strong>Trace</strong> <em>(3 marks)</em>: pivot 5, i = -1.</p>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>j</th>
+<th>A[j]</th>
+<th>Action</th>
+<th>Array</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>9</td>
+<td>9 &gt; 5, nothing</td>
+<td>9 3 7 1 8 5</td>
+</tr>
+<tr>
+<td>1</td>
+<td>3</td>
+<td>i = 0, swap A[0], A[1]</td>
+<td>3 9 7 1 8 5</td>
+</tr>
+<tr>
+<td>2</td>
+<td>7</td>
+<td>nothing</td>
+<td>3 9 7 1 8 5</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>i = 1, swap A[1], A[3]</td>
+<td>3 1 7 9 8 5</td>
+</tr>
+<tr>
+<td>4</td>
+<td>8</td>
+<td>nothing</td>
+<td>3 1 7 9 8 5</td>
+</tr>
+<tr>
+<td>end</td>
+<td></td>
+<td>swap A[2] and the pivot</td>
+<td>3 1 5 9 8 7</td>
+</tr>
+</tbody>
+</table></div>
+<p>The pivot 5 is at its final place, position 2.</p>
+<p><strong>Worst case</strong> <em>(2 marks)</em>: T(n) = T(n - 1) + n = Θ(n<sup>2</sup>), for example for a sorted array.</p>
+<p><strong>Best case</strong> <em>(1 mark)</em>: T(n) = 2T(n/2) + n = Θ(n log n).</p>
+<p><strong>Average case</strong> <em>(1 mark)</em>: Θ(n log n). Even a split of 9 to 1 in each step gives Θ(log n) levels with cost at most n.</p>
+</div><a class="ref" href="#quicksort">Read: Quicksort</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="divide-q30" data-kind="fill" data-marks="5" data-group="code"><h3>Question 30 · Write a program · 5 marks <span class="q-state"></span></h3><p>Write a C function <code>int is_sorted(const int a[], int n)</code> that returns 1 if the array is sorted and 0 if not. How many comparisons does it need? Is this a contradiction to the lower bound Ω(n log n)?</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><pre tabindex="0"><code><span class="kw">int</span> is_sorted(<span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">int</span> n)
+{
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">1</span>; i &lt; n; i++)
+        <span class="kw">if</span> (a[i - <span class="nu">1</span>] &gt; a[i])
+            <span class="kw">return</span> <span class="nu">0</span>;
+    <span class="kw">return</span> <span class="nu">1</span>;
+}</code></pre>
+<p>It needs at most n - 1 comparisons: Θ(n) in the worst case. This is no contradiction. The lower bound is for <strong>sorting</strong>. Checking has only two possible answers, not n!.</p>
+</div><a class="ref" href="#lower-bound">Read: Lower bound for sorting</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article></section><section class="panel" id="test" data-panel="test" role=tabpanel aria-labelledby=tab-test><h2 id="chapter-test">Chapter test</h2><p>10 questions. The site marks them. Your answers stay in this browser if you close the page.<noscript> JavaScript is switched off: the site cannot mark your answers. Open "Show the answer" below each question.</noscript> There is no time limit.</p><p class="test-bar"><span class="test-count">0 of 10 answered</span></p><div class="test-result" hidden></div><form novalidate><article class="question" id="divide-t1" data-kind="mcq" data-marks="1" data-group="mcq" data-key="c"><h3>Question 1 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Which algorithm does its main work in the <strong>divide</strong> step?</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="divide-t1" value="a"><span>(a) binary search in the combine step</span></label><label class="opt"><input type="radio" name="divide-t1" value="b"><span>(b) none</span></label><label class="opt"><input type="radio" name="divide-t1" value="c"><span>(c) quicksort</span></label><label class="opt"><input type="radio" name="divide-t1" value="d"><span>(d) merge sort</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (c) quicksort</b></p><div class=""><p>Quicksort partitions first. After the recursion there is nothing to combine.</p>
+</div><a class="ref" href="#idea">Read: The idea</a></details></article><article class="question" id="divide-t2" data-kind="fill" data-marks="2" data-group="num" data-key="3"><h3>Question 2 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>How many comparisons does the merge of 1 2 3 and 4 5 6 need?</p>
+<div class="fill"><label for="divide-t2-in">Your answer</label><input id="divide-t2-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 3</b></p><div class=""><p>1-4, 2-4, 3-4. Then the left part is empty. 4 5 6 are copied.</p>
+</div><a class="ref" href="#merge-sort">Read: Merge sort</a></details></article><article class="question" id="divide-t3" data-kind="mcq" data-marks="1" data-group="mcq" data-key="b"><h3>Question 3 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>What is the worst case time of merge sort?</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="divide-t3" value="a"><span>(a) Θ(n<sup>2</sup>)</span></label><label class="opt"><input type="radio" name="divide-t3" value="b"><span>(b) Θ(n log n)</span></label><label class="opt"><input type="radio" name="divide-t3" value="c"><span>(c) Θ(n)</span></label><label class="opt"><input type="radio" name="divide-t3" value="d"><span>(d) Θ(log n)</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (b) Θ(n log n)</b></p><div class=""><p>T(n) = 2T(n/2) + n, for every input.</p>
+</div><a class="ref" href="#merge-sort">Read: Merge sort</a></details></article><article class="question" id="divide-t4" data-kind="fill" data-marks="2" data-group="num" data-key="2"><h3>Question 4 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>Lomuto partition of 4 9 2 7 6 (pivot = 6). At which position (from 0) is the pivot at the end?</p>
+<div class="fill"><label for="divide-t4-in">Your answer</label><input id="divide-t4-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 2</b></p><div class=""><p>4 and 2 are not larger than 6. So the pivot goes to position 2.</p>
+</div><a class="ref" href="#quicksort">Read: Quicksort</a></details></article><article class="question" id="divide-t5" data-kind="mcq" data-marks="1" data-group="mcq" data-key="b"><h3>Question 5 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>What is the recurrence of quicksort in the worst case?</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="divide-t5" value="a"><span>(a) T(n) = 2T(n/2) + n</span></label><label class="opt"><input type="radio" name="divide-t5" value="b"><span>(b) T(n) = T(n - 1) + n</span></label><label class="opt"><input type="radio" name="divide-t5" value="c"><span>(c) T(n) = T(n/2) + n</span></label><label class="opt"><input type="radio" name="divide-t5" value="d"><span>(d) T(n) = 2T(n - 1) + 1</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (b) T(n) = T(n - 1) + n</b></p><div class=""><p>One side is empty, the other has n - 1 numbers.</p>
+</div><a class="ref" href="#quicksort-time">Read: The time of quicksort</a></details></article><article class="question" id="divide-t6" data-kind="mcq" data-marks="1" data-group="mcq" data-key="d"><h3>Question 6 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Which one is true?</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="divide-t6" value="a"><span>(a) Quicksort has a better worst case than merge sort.</span></label><label class="opt"><input type="radio" name="divide-t6" value="b"><span>(b) Quicksort is stable and merge sort is not.</span></label><label class="opt"><input type="radio" name="divide-t6" value="c"><span>(c) Both need Θ(n<sup>2</sup>) time in the worst case.</span></label><label class="opt"><input type="radio" name="divide-t6" value="d"><span>(d) Merge sort needs Θ(n) extra space on arrays.</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (d) Merge sort needs Θ(n) extra space on arrays.</b></p><div class=""><p>Merge sort uses a helper array of n numbers. It is stable, and its worst case is Θ(n log n). Quicksort is not stable and its worst case is Θ(n<sup>2</sup>).</p>
+</div><a class="ref" href="#which-sort">Read: Merge sort or quicksort?</a></details></article><article class="question" id="divide-t7" data-kind="fill" data-marks="2" data-group="num" data-key="5"><h3>Question 7 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>How many comparisons does every comparison sort need at least, in the worst case, for 4 different numbers? Use ⌈log<sub>2</sub>(4!)⌉.</p>
+<div class="fill"><label for="divide-t7-in">Your answer</label><input id="divide-t7-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 5</b></p><div class=""><p>4! = 24. 2<sup>4</sup> = 16 is too small, 2<sup>5</sup> = 32 is enough.</p>
+</div><a class="ref" href="#lower-bound">Read: Lower bound for sorting</a></details></article><article class="question" id="divide-t8" data-kind="fill" data-marks="2" data-group="num" data-key="49"><h3>Question 8 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>How many multiplications of numbers does Strassen make for 4 × 4 matrices (down to size 1)?</p>
+<div class="fill"><label for="divide-t8-in">Your answer</label><input id="divide-t8-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 49</b></p><div class=""><p>7 × 7 = 49.</p>
+</div><a class="ref" href="#strassen">Read: Strassen: multiply matrices faster</a></details></article><article class="question" id="divide-t9" data-kind="mcq" data-marks="1" data-group="mcq" data-key="a"><h3>Question 9 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>What is the time of Strassen's algorithm?</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="divide-t9" value="a"><span>(a) Θ(n<sup>log<sub>2</sub> 7</sup>)</span></label><label class="opt"><input type="radio" name="divide-t9" value="b"><span>(b) Θ(n<sup>3</sup>)</span></label><label class="opt"><input type="radio" name="divide-t9" value="c"><span>(c) Θ(n<sup>2</sup> log n)</span></label><label class="opt"><input type="radio" name="divide-t9" value="d"><span>(d) Θ(n<sup>7/2</sup>)</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (a) Θ(n<sup>log<sub>2</sub> 7</sup>)</b></p><div class=""><p>T(n) = 7T(n/2) + n<sup>2</sup>, case 1 of the Master theorem.</p>
+</div><a class="ref" href="#strassen">Read: Strassen: multiply matrices faster</a></details></article><article class="question" id="divide-t10" data-kind="fill" data-marks="2" data-group="num" data-key="10"><h3>Question 10 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>How many comparisons does divide and conquer need for the maximum and the minimum of 8 numbers?</p>
+<div class="fill"><label for="divide-t10-in">Your answer</label><input id="divide-t10-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 10</b></p><div class=""><p>3 × 8/2 - 2 = 10.</p>
+</div><a class="ref" href="#max-min">Read: Warm-up: maximum and minimum together</a></details></article><p class="test-note notice" role="status" style="background:none;padding:0"></p><button type="submit" class="primary big test-end">Finish the test</button><button type="button" class="big test-again" hidden>Do the test again</button></form></section><section class="panel" id="sheet" data-panel="sheet" aria-label=Summary><p class="no-print"><button type="button" class="print primary">Print this page</button> <a class="action" href="#learn">Back to the lesson</a></p><h2 id="summary">Divide and Conquer: one-page summary</h2><p><strong>Divide and conquer:</strong> divide, conquer (recursion), combine. Good when the parts are independent.</p>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Merge sort</th>
+<th>Quicksort (pivot = last)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main work</td>
+<td>combine (merge)</td>
+<td>divide (partition)</td>
+</tr>
+<tr>
+<td>Best</td>
+<td>Θ(n log n)</td>
+<td>Θ(n log n)</td>
+</tr>
+<tr>
+<td>Average</td>
+<td>Θ(n log n)</td>
+<td>Θ(n log n)</td>
+</tr>
+<tr>
+<td>Worst</td>
+<td>Θ(n log n)</td>
+<td>Θ(n<sup>2</sup>): sorted input</td>
+</tr>
+<tr>
+<td>Recurrence, worst</td>
+<td>2T(n/2) + n</td>
+<td>T(n - 1) + n</td>
+</tr>
+<tr>
+<td>Extra space</td>
+<td>Θ(n)</td>
+<td>stack: Θ(log n) to Θ(n)</td>
+</tr>
+<tr>
+<td>Stable</td>
+<td>yes, with <code>&lt;=</code></td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Merge:</strong> compare the two front numbers, take the smaller one. At most n - 1 comparisons.</p>
+<p><strong>Lomuto partition:</strong> pivot = A[hi], i = lo - 1. For j = lo to hi - 1: if A[j] ≤ pivot, then i = i + 1 and swap A[i], A[j]. At the end swap A[i + 1] and A[hi].</p>
+<p><strong>Lower bound:</strong> decision tree, n! leaves, 2<sup>h</sup> ≥ n!, so h ≥ log<sub>2</sub>(n!) = Θ(n log n). Only for sorts that compare.</p>
+<p><strong>Maximum and minimum:</strong> 3n/2 - 2 comparisons for n = 2, 4, 8, …</p>
+<p><strong>Strassen:</strong> P1 = a11(b12 - b22), P2 = (a11 + a12)b22, P3 = (a21 + a22)b11, P4 = a22(b21 - b11), P5 = (a11 + a22)(b11 + b22), P6 = (a12 - a22)(b21 + b22), P7 = (a11 - a21)(b11 + b12).
+c11 = P5 + P4 - P2 + P6, c12 = P1 + P2, c21 = P3 + P4, c22 = P5 + P1 - P3 - P7. T(n) = 7T(n/2) + n<sup>2</sup> = Θ(n<sup>log<sub>2</sub> 7</sup>), about n<sup>2.81</sup>.</p>
+<div class="box warn"><b>Traps</b><ul>
+<li>A sorted array is the <strong>worst</strong> case for quicksort with the first or last number as the pivot.</li>
+<li>Lomuto: recursion (lo, p - 1), (p + 1, hi). Hoare: (lo, p), (p + 1, hi).</li>
+<li>Test Strassen with (1 2 / 3 4) × (5 6 / 7 8) = (19 22 / 43 50).</li>
+<li>8 products of blocks give Θ(n<sup>3</sup>): nothing is won.</li>
+</ul>
+</div>
+</section><nav class="pager" aria-label="Other chapters"><a href="analysis.html">← Analysis and Recurrences</a><a href="greedy.html">Greedy Algorithms →</a></nav><p class="footer">Array positions are counted from 0, as in C. The theory follows Cormen, Leiserson, Rivest and Stein, <i>Introduction to Algorithms</i>, 4th edition (CLRS). The text here is original.</p></main></body></html>

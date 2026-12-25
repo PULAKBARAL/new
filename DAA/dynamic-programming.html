@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>try{document.documentElement.dataset.theme=localStorage.getItem('dsa-theme')==='dark'?'dark':'light'}catch(e){}</script><noscript><style>details.answer[hidden],[data-panel][hidden]{display:block!important}</style></noscript><title>Dynamic Programming | DAA | Pulak’s Study Hub</title><meta name="description" content="Dynamic programming: Fibonacci, rod cutting, 0/1 knapsack, longest common subsequence, matrix chain and TSP, with tables step by step, C programs and exam questions."><link rel="canonical" href="https://pulakbaral.github.io/home/DAA/dynamic-programming.html"><meta property="og:title" content="Dynamic Programming | DAA | Pulak’s Study Hub"><meta property="og:description" content="Dynamic programming: Fibonacci, rod cutting, 0/1 knapsack, longest common subsequence, matrix chain and TSP, with tables step by step, C programs and exam questions."><meta property="og:url" content="https://pulakbaral.github.io/home/DAA/dynamic-programming.html"><meta name="theme-color" content="#116657"><link rel="icon" href="../DSA/assets/icon.svg" type="image/svg+xml"><link rel="preload" href="../DSA/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../DSA/assets/app.css?v=2146fad9"><script src="../DSA/assets/trace.js?v=2146fad9" defer></script><script src="../DSA/assets/algo-dp.js?v=2146fad9" defer></script><script src="../DSA/assets/app.js?v=2146fad9" defer></script></head>
+<body data-chapter="dp" data-name="Dynamic Programming" data-path="DAA/dynamic-programming.html"><a class="skip" href="#main">Skip to the page text</a><header class="topbar"><div class="topline"><a class="brand" href="daa.html">Pulak’s Study Hub</a><nav class="mainnav" aria-label="Main"><a href="../DSA/dsa.html">DSA</a><a href="daa.html" aria-current="true">DAA</a><a href="mixed-test.html">Mixed test</a><a href="../DSA/revision.html">My revision</a></nav><details class="menu"><summary>Menu</summary><div class="menu-panel"><button type="button" id="theme">Dark screen</button><h2>Chapters: DAA</h2><a href="analysis.html">Analysis and Recurrences</a><a href="divide-and-conquer.html">Divide and Conquer</a><a href="greedy.html">Greedy Algorithms</a><a href="dynamic-programming.html" aria-current=page>Dynamic Programming</a><a href="backtracking.html">Backtracking and Branch and Bound</a><a href="string-matching.html">String Matching</a><a href="graph-algorithms.html">Graph Algorithms</a><a href="network-flow.html">Network Flow</a><a href="np-completeness.html">P, NP and NP-completeness</a><a href="approximation-and-randomised.html">Approximation and Randomised Algorithms</a><h2>All chapters</h2><a href="../DSA/compare.html">Compare all algorithms</a><a href="../DSA/programs.html">All C programs</a><a href="../DSA/course.html">Topics in your course</a><h2>Site</h2><a href="../index.html">All subjects</a></div></details></div></header>
+<main class="wrap" id="main" tabindex="-1"><p class="crumb"><a href="daa.html">DAA home</a> / Chapter 4</p><h1>Dynamic Programming</h1><p class="meta">0/1 knapsack, matrix chain, longest common subsequence, TSP</p><p class="meta"><span class="chapter-count">30 questions</span> · 3 C programs · <a href="#sheet">One-page summary</a></p><nav class="tabs" role="tablist" aria-label="Parts of this chapter"><button type="button" role="tab" id="tab-learn" data-tab="learn" aria-controls="learn" aria-selected="true">Learn</button><button type="button" role="tab" id="tab-trace" data-tab="trace" aria-controls="trace" aria-selected="false">Trace</button><button type="button" role="tab" id="tab-program" data-tab="program" aria-controls="program" aria-selected="false">C code</button><button type="button" role="tab" id="tab-practise" data-tab="practise" aria-controls="practise" aria-selected="false">Practise</button><button type="button" role="tab" id="tab-test" data-tab="test" aria-controls="test" aria-selected="false">Test</button></nav><section class="panel" id="learn" data-panel="learn" role=tabpanel aria-labelledby=tab-learn><div class="start"><h2 id="start-here">Start here</h2><p>After this chapter you can:</p>
+<ul>
+<li>see when dynamic programming (DP) helps</li>
+<li>write the recurrence of a DP problem and fill its table by hand</li>
+<li>find the best value <strong>and</strong> the choices behind it</li>
+<li>say why the 0/1 knapsack is only &quot;pseudo-polynomial&quot;</li>
+</ul>
+<p><strong>You need before:</strong> recursion and <a href="analysis.html#recurrence">recurrences</a>. <strong>Time:</strong> about 2 hours for the lesson, 1 hour for the questions.</p>
+<div class="box"><b>What do Θ and O mean?</b><p><strong>Θ(1)</strong>: always the same few steps. <strong>Θ(n)</strong>: with two times more elements, about two times more steps. <strong>Θ(n<sup>2</sup>)</strong>: about four times more steps. <strong>O(n)</strong>: at most like Θ(n), perhaps fewer. <a href="../DSA/Introduction.html#big-o">More about it</a></p>
+</div>
+</div><details class="toc" open><summary>In this lesson</summary><ol><li><a href="#idea">The idea</a></li><li><a href="#fibonacci">First example: Fibonacci</a></li><li><a href="#recipe">The recipe</a></li><li><a href="#knapsack">0/1 knapsack</a></li><li><a href="#lcs">Longest common subsequence (LCS)</a></li><li><a href="#matrix-chain">Matrix chain multiplication</a></li><li><a href="#tsp">Travelling salesman with DP</a></li><li><a href="#compare">Greedy, divide and conquer, or DP?</a></li></ol></details><h2 id="idea">The idea</h2>
+<p>Someone asks you: 1 + 1 + 1 + 1 + 1 + 1? You say 6. Now she adds one more &quot;+ 1&quot;. You say 7 at once. You did not count again, because you <strong>remembered</strong> the 6.</p>
+<p><strong>Dynamic programming</strong> means: solve each small problem <strong>once</strong>, store the answer, and use it again. It is useful when two things are true:</p>
+<div class="box"><b>When does DP help?</b><ol>
+<li><strong>Optimal substructure:</strong> a best answer of the problem is made of best answers of smaller problems.</li>
+<li><strong>Overlapping subproblems:</strong> the same small problems come again and again.</li>
+</ol>
+</div>
+<p>Divide and conquer also uses smaller problems. But in merge sort the parts are always different. There is nothing to remember.</p>
+<h2 id="fibonacci">First example: Fibonacci</h2>
+<p>F(0) = 0, F(1) = 1, F(n) = F(n - 1) + F(n - 2).</p>
+<p>Plain recursion computes F(5) with 15 calls. F(3) is computed two times, F(2) three times. For F(30) there are 1346269 × 2 - 1 = 2692537 calls.</p>
+<figure><div class="tv-svg"><svg viewBox="0 0 340 282" role="img" aria-label="Calls of F(5): 5 (4 (3 (2 (1, 0), 1), 2 (1, 0)), 3 (2 (1, 0), 1))" style="max-width:391px;min-width:286px"><line class="te " x1="44" y1="196" x2="23" y2="254"/><line class="te " x1="44" y1="196" x2="65" y2="254"/><line class="te " x1="75.5" y1="138" x2="44" y2="196"/><line class="te " x1="75.5" y1="138" x2="107" y2="196"/><line class="te " x1="170" y1="138" x2="149" y2="196"/><line class="te " x1="170" y1="138" x2="191" y2="196"/><line class="te " x1="122.75" y1="80" x2="75.5" y2="138"/><line class="te " x1="122.75" y1="80" x2="170" y2="138"/><line class="te " x1="254" y1="138" x2="233" y2="196"/><line class="te " x1="254" y1="138" x2="275" y2="196"/><line class="te " x1="285.5" y1="80" x2="254" y2="138"/><line class="te " x1="285.5" y1="80" x2="317" y2="138"/><line class="te " x1="204.125" y1="22" x2="122.75" y2="80"/><line class="te " x1="204.125" y1="22" x2="285.5" y2="80"/><g class="tn "><rect x="8" y="239" width="30" height="30" rx="15"/><text x="23" y="259">1</text></g><g class="tn "><rect x="50" y="239" width="30" height="30" rx="15"/><text x="65" y="259">0</text></g><g class="tn "><rect x="29" y="181" width="30" height="30" rx="15"/><text x="44" y="201">2</text></g><g class="tn "><rect x="92" y="181" width="30" height="30" rx="15"/><text x="107" y="201">1</text></g><g class="tn cur"><rect x="60.5" y="123" width="30" height="30" rx="15"/><text x="75.5" y="143">3</text></g><g class="tn "><rect x="134" y="181" width="30" height="30" rx="15"/><text x="149" y="201">1</text></g><g class="tn "><rect x="176" y="181" width="30" height="30" rx="15"/><text x="191" y="201">0</text></g><g class="tn "><rect x="155" y="123" width="30" height="30" rx="15"/><text x="170" y="143">2</text></g><g class="tn "><rect x="107.75" y="65" width="30" height="30" rx="15"/><text x="122.75" y="85">4</text></g><g class="tn "><rect x="218" y="181" width="30" height="30" rx="15"/><text x="233" y="201">1</text></g><g class="tn "><rect x="260" y="181" width="30" height="30" rx="15"/><text x="275" y="201">0</text></g><g class="tn "><rect x="239" y="123" width="30" height="30" rx="15"/><text x="254" y="143">2</text></g><g class="tn "><rect x="302" y="123" width="30" height="30" rx="15"/><text x="317" y="143">1</text></g><g class="tn cur"><rect x="270.5" y="65" width="30" height="30" rx="15"/><text x="285.5" y="85">3</text></g><g class="tn "><rect x="189.125" y="7" width="30" height="30" rx="15"/><text x="204.125" y="27">5</text></g></svg></div><figcaption>The calls of F(5). The two orange nodes are both F(3). The trees below them are the same work.</figcaption></figure>
+<p>There are two ways to use a memory:</p>
+<ul>
+<li><strong>Top-down (memoisation):</strong> keep the recursion. Before you compute F(k), look if it is already stored.</li>
+<li><strong>Bottom-up (table):</strong> fill a table from the smallest problem to the largest one. No recursion.</li>
+</ul>
+<figure><div class="tv-arr" role="img" aria-label="0, 1, 1, 2, 3, 5, 8, 13"><span class="tv-cells"><span class="tv-c "><small>0</small><b>0</b><i></i></span><span class="tv-c "><small>1</small><b>1</b><i></i></span><span class="tv-c "><small>2</small><b>1</b><i></i></span><span class="tv-c "><small>3</small><b>2</b><i></i></span><span class="tv-c "><small>4</small><b>3</b><i></i></span><span class="tv-c "><small>5</small><b>5</b><i></i></span><span class="tv-c "><small>6</small><b>8</b><i></i></span><span class="tv-c done"><small>7</small><b>13</b><i></i></span></span></div><figcaption>Bottom-up: F(7) = 13 with 6 additions.</figcaption></figure>
+<p>Both need Θ(n) steps. Plain recursion needs Θ(φ<sup>n</sup>) steps, where φ is about 1.618.</p>
+<h2 id="recipe">The recipe</h2>
+<p>Use the same five steps for every DP problem:</p>
+<ol>
+<li><strong>Name the small problem.</strong> What does one cell of the table mean? Write a full sentence.</li>
+<li><strong>Write the recurrence.</strong> Look at the last choice. What are the possibilities?</li>
+<li><strong>Write the base cases.</strong></li>
+<li><strong>Choose the order.</strong> Every cell must be ready before it is used.</li>
+<li><strong>Find the choices.</strong> Go back from the last cell.</li>
+</ol>
+<p><strong>Time</strong> = (number of cells) × (time for one cell).</p>
+<p><strong>Example: rod cutting.</strong> A rod of length n can be cut into pieces. A piece of length i has the price p<sub>i</sub>. Find the best total price. Our numbers: the prices are 2, 5, 9, 10 for the lengths 1, 2, 3, 4, and the rod has the length 4.</p>
+<ol>
+<li>r[j] = the best price for a rod of length j.</li>
+<li>The first piece has some length i. The rest has the length j - i: r[j] = max over i = 1..j of (p<sub>i</sub> + r[j - i]).</li>
+<li>r[0] = 0.</li>
+<li>j from 1 to n.</li>
+<li>Store the best i for each j.</li>
+</ol>
+<p class="given"><b>Example.</b> Price of a piece of length 1, 2, 3, …: 2 5 9 10; Length n of the rod: 4</p><ol class="steps"><li><p>Length 1: try every length i for the first piece. The best is i = 1 with price 2.</p><div class="tv-arr" role="img" aria-label="r: 0, 2, empty, empty, empty"><span class="tv-l">r</span><span class="tv-cells"><span class="tv-c cmp"><small>0</small><b>0</b><i></i></span><span class="tv-c cur"><small>1</small><b>2</b><i></i></span><span class="tv-c "><small>2</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>3</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>4</small><b>&nbsp;</b><i></i></span></span></div><div class="tv-tab" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">i</th><th scope="col">price of i + rest</th><th scope="col">sum</th></tr></thead><tbody><tr><th scope="row" class="">1</th><td class="">2 + r[0] = 2 + 0</td><td class="done">2</td></tr></tbody></table></div></li><li><p>Length 2: try every length i for the first piece. The best is i = 2 with price 5.</p><div class="tv-arr" role="img" aria-label="r: 0, 2, 5, empty, empty"><span class="tv-l">r</span><span class="tv-cells"><span class="tv-c cmp"><small>0</small><b>0</b><i></i></span><span class="tv-c "><small>1</small><b>2</b><i></i></span><span class="tv-c cur"><small>2</small><b>5</b><i></i></span><span class="tv-c "><small>3</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>4</small><b>&nbsp;</b><i></i></span></span></div><div class="tv-tab" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">i</th><th scope="col">price of i + rest</th><th scope="col">sum</th></tr></thead><tbody><tr><th scope="row" class="">1</th><td class="">2 + r[1] = 2 + 2</td><td class="">4</td></tr><tr><th scope="row" class="">2</th><td class="">5 + r[0] = 5 + 0</td><td class="done">5</td></tr></tbody></table></div></li><li><p>Length 3: try every length i for the first piece. The best is i = 3 with price 9.</p><div class="tv-arr" role="img" aria-label="r: 0, 2, 5, 9, empty"><span class="tv-l">r</span><span class="tv-cells"><span class="tv-c cmp"><small>0</small><b>0</b><i></i></span><span class="tv-c "><small>1</small><b>2</b><i></i></span><span class="tv-c "><small>2</small><b>5</b><i></i></span><span class="tv-c cur"><small>3</small><b>9</b><i></i></span><span class="tv-c "><small>4</small><b>&nbsp;</b><i></i></span></span></div><div class="tv-tab" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">i</th><th scope="col">price of i + rest</th><th scope="col">sum</th></tr></thead><tbody><tr><th scope="row" class="">1</th><td class="">2 + r[2] = 2 + 5</td><td class="">7</td></tr><tr><th scope="row" class="">2</th><td class="">5 + r[1] = 5 + 2</td><td class="">7</td></tr><tr><th scope="row" class="">3</th><td class="">9 + r[0] = 9 + 0</td><td class="done">9</td></tr></tbody></table></div></li><li><p>Length 4: try every length i for the first piece. The best is i = 1 with price 11.</p><div class="tv-arr" role="img" aria-label="r: 0, 2, 5, 9, 11"><span class="tv-l">r</span><span class="tv-cells"><span class="tv-c "><small>0</small><b>0</b><i></i></span><span class="tv-c "><small>1</small><b>2</b><i></i></span><span class="tv-c "><small>2</small><b>5</b><i></i></span><span class="tv-c cmp"><small>3</small><b>9</b><i></i></span><span class="tv-c cur"><small>4</small><b>11</b><i></i></span></span></div><div class="tv-tab" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">i</th><th scope="col">price of i + rest</th><th scope="col">sum</th></tr></thead><tbody><tr><th scope="row" class="">1</th><td class="">2 + r[3] = 2 + 9</td><td class="done">11</td></tr><tr><th scope="row" class="">2</th><td class="">5 + r[2] = 5 + 5</td><td class="">10</td></tr><tr><th scope="row" class="">3</th><td class="">9 + r[1] = 9 + 2</td><td class="">11</td></tr><tr><th scope="row" class="">4</th><td class="">10 + r[0] = 10 + 0</td><td class="">10</td></tr></tbody></table></div></li><li><p>The best price for length 4 is 11. Cut it into 1 + 3.</p><div class="tv-arr" role="img" aria-label="r: 0, 2, 5, 9, 11"><span class="tv-l">r</span><span class="tv-cells"><span class="tv-c "><small>0</small><b>0</b><i></i></span><span class="tv-c "><small>1</small><b>2</b><i></i></span><span class="tv-c "><small>2</small><b>5</b><i></i></span><span class="tv-c "><small>3</small><b>9</b><i></i></span><span class="tv-c done"><small>4</small><b>11</b><i></i></span></span></div></li></ol>
+<p>There are n cells and each one looks at up to n possibilities: Θ(n<sup>2</sup>).</p>
+<h2 id="knapsack">0/1 knapsack</h2>
+<p><strong>Problem.</strong> n items with values v<sub>i</sub> and weights w<sub>i</sub>, a bag with capacity W. The weights and W are <strong>whole numbers</strong> (0 or more). If a weight is 1.5 kg, change the unit first: 1500 g. Then W gets larger too. Take an item completely or not at all. Get the largest value.</p>
+<ol>
+<li>K[i][c] = the best value with the first i items and capacity c.</li>
+<li>The last item i is not taken, or it is taken (if it fits):</li>
+</ol>
+<p>K[i][c] = K[i - 1][c], if w<sub>i</sub> &gt; c</p>
+<p>K[i][c] = max(K[i - 1][c], K[i - 1][c - w<sub>i</sub>] + v<sub>i</sub>), if w<sub>i</sub> ≤ c</p>
+<ol start="3">
+<li>K[0][c] = 0.</li>
+<li>Row by row.</li>
+<li>Go back from K[n][W]: if K[i][c] ≠ K[i - 1][c], then item i was taken, and we go to the capacity c - w<sub>i</sub>.</li>
+</ol>
+<figure><div class="tv-tab" tabindex="0" role="group" aria-label="K: best value. Row = items we may use, column = capacity"><table><caption>K: best value. Row = items we may use, column = capacity</caption><thead><tr><th scope="col">item</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead><tbody><tr><th scope="row" class="">none</th><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr><tr><th scope="row" class="">1 (4, 3)</th><td class="cur">0</td><td class="">0</td><td class="">0</td><td class="">4</td><td class="">4</td><td class="">4</td><td class="">4</td></tr><tr><th scope="row" class="">2 (5, 4)</th><td class="">0</td><td class="">0</td><td class="">0</td><td class="">4</td><td class="cur">5</td><td class="">5</td><td class="">5</td></tr><tr><th scope="row" class="">3 (3, 2)</th><td class="">0</td><td class="">0</td><td class="">3</td><td class="">4</td><td class="">5</td><td class="">7</td><td class="cur">8</td></tr><tr><th scope="row" class="">4 (7, 5)</th><td class="">0</td><td class="">0</td><td class="">3</td><td class="">4</td><td class="">5</td><td class="">7</td><td class="cur">8</td></tr></tbody></table></div><figcaption>Values 4 5 3 7, weights 3 4 2 5, W = 6. The best value is 8, with items 2 and 3. The orange cells are the way back: 8 = 8, so item 4 is not taken. 8 ≠ 5, so item 3 is taken. In column 4, 5 ≠ 4, so item 2 is taken.</figcaption></figure>
+<p><strong>Time and space:</strong> (n + 1)(W + 1) cells, each in constant time: Θ(n·W).</p>
+<div class="box warn"><b>Θ(nW) is not polynomial</b><p>The input size is counted in bits. The number W needs only about log<sub>2</sub> W bits. If W gets 10 more bits, the table gets 1024 times larger. So Θ(nW) is <strong>pseudo-polynomial</strong>: polynomial in the <strong>value</strong> of W, but exponential in the number of bits of W. The 0/1 knapsack problem is NP-hard.</p>
+</div>
+<h2 id="lcs">Longest common subsequence (LCS)</h2>
+<p>A <strong>subsequence</strong> of a word keeps the order of the letters, but it may have gaps. ACE is a subsequence of ABCDE. A <strong>substring</strong> may not have gaps.</p>
+<p><strong>Problem.</strong> Given two words X (m letters) and Y (n letters), find the longest word that is a subsequence of both. Uses: comparing two files, comparing DNA.</p>
+<ol>
+<li>L[i][j] = the length of an LCS of the first i letters of X and the first j letters of Y.</li>
+<li>Look at the last letters:</li>
+</ol>
+<p>L[i][j] = L[i - 1][j - 1] + 1, if the last letters are equal</p>
+<p>L[i][j] = max(L[i - 1][j], L[i][j - 1]), if they are different</p>
+<ol start="3">
+<li>L[i][0] = L[0][j] = 0.</li>
+<li>Row by row.</li>
+<li>Go back from the last cell. Where the letters are equal, take the letter and go up left. Otherwise go to the larger neighbour (up or left). If both are equal, take either one: the length is the same, but the word can be another one.</li>
+</ol>
+<figure><div class="tv-tab" tabindex="0" role="group" aria-label="Table"><table><thead><tr><td></td><th scope="col">–</th><th scope="col">G</th><th scope="col">R</th><th scope="col">A</th><th scope="col">N</th><th scope="col">D</th><th scope="col">E</th></tr></thead><tbody><tr><th scope="row" class="">–</th><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr><tr><th scope="row" class="">G</th><td class="">0</td><td class="cur">1</td><td class="">1</td><td class="">1</td><td class="">1</td><td class="">1</td><td class="">1</td></tr><tr><th scope="row" class="">A</th><td class="">0</td><td class="">1</td><td class="">1</td><td class="cur">2</td><td class="">2</td><td class="">2</td><td class="">2</td></tr><tr><th scope="row" class="">R</th><td class="">0</td><td class="">1</td><td class="">2</td><td class="">2</td><td class="">2</td><td class="">2</td><td class="">2</td></tr><tr><th scope="row" class="">D</th><td class="">0</td><td class="">1</td><td class="">2</td><td class="">2</td><td class="">2</td><td class="cur">3</td><td class="">3</td></tr><tr><th scope="row" class="">E</th><td class="">0</td><td class="">1</td><td class="">2</td><td class="">2</td><td class="">2</td><td class="">3</td><td class="cur">4</td></tr><tr><th scope="row" class="">N</th><td class="">0</td><td class="">1</td><td class="">2</td><td class="">2</td><td class="">3</td><td class="">3</td><td class="">4</td></tr></tbody></table></div><figcaption>X = GARDEN and Y = GRANDE. The length is 4. The marked cells give one of the answers.</figcaption></figure>
+<p><strong>Time and space:</strong> Θ(m·n). If only the length is needed, two rows are enough: Θ(n) space.</p>
+<p>There can be more than one LCS of the same length. Here GADE and GRDE are both right.</p>
+<h2 id="matrix-chain">Matrix chain multiplication</h2>
+<p>A p × q matrix times a q × r matrix needs p·q·r multiplications of numbers. For a chain A1·A2·…·An the result does not depend on the brackets, but the <strong>cost</strong> does.</p>
+<p>Example: A1 is 20 × 50, A2 is 50 × 4, A3 is 4 × 30.</p>
+<ul>
+<li>(A1 A2) A3: 20·50·4 + 20·4·30 = 4000 + 2400 = <strong>6400</strong></li>
+<li>A1 (A2 A3): 50·4·30 + 20·50·30 = 6000 + 30000 = 36000</li>
+</ul>
+<p><strong>Problem.</strong> Matrix A<sub>i</sub> has the size p<sub>i-1</sub> × p<sub>i</sub>. Find the brackets with the smallest cost.</p>
+<ol>
+<li>m[i][j] = the smallest cost for A<sub>i</sub>·…·A<sub>j</sub>.</li>
+<li>The last multiplication is after some A<sub>k</sub>: m[i][j] = min over i ≤ k &lt; j of (m[i][k] + m[k + 1][j] + p<sub>i-1</sub>·p<sub>k</sub>·p<sub>j</sub>).</li>
+<li>m[i][i] = 0.</li>
+<li>By the length of the chain: first 2 matrices, then 3, and so on.</li>
+<li>Store the best k.</li>
+</ol>
+<ol class="steps"><li><p>4 matrices: A1 is 4 × 3, A2 is 3 × 7, A3 is 7 × 2, A4 is 2 × 5. One matrix alone costs 0.</p><div class="tv-tab" tabindex="0" role="group" aria-label="m: smallest cost. Row = first matrix, column = last matrix"><table><caption>m: smallest cost. Row = first matrix, column = last matrix</caption><thead><tr><td></td><th scope="col">A1</th><th scope="col">A2</th><th scope="col">A3</th><th scope="col">A4</th></tr></thead><tbody><tr><th scope="row" class="">A1</th><td class="">0</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">A2</th><td class="">&nbsp;</td><td class="">0</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">A3</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">0</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">A4</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">0</td></tr></tbody></table></div></li><li><p>A1 to A2: try every place k for the last multiplication. The smallest cost is 84 with k = 1.</p><div class="tv-tab" tabindex="0" role="group" aria-label="m: smallest cost. Row = first matrix, column = last matrix"><table><caption>m: smallest cost. Row = first matrix, column = last matrix</caption><thead><tr><td></td><th scope="col">A1</th><th scope="col">A2</th><th scope="col">A3</th><th scope="col">A4</th></tr></thead><tbody><tr><th scope="row" class="">A1</th><td class="">0</td><td class="cur">84</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">A2</th><td class="">&nbsp;</td><td class="">0</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">A3</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">0</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">A4</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">0</td></tr></tbody></table></div><div class="tv-tab" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">k</th><th scope="col">left + right + p₀·p(k)·p₂</th><th scope="col">cost</th></tr></thead><tbody><tr><th scope="row" class="">1</th><td class="">0 + 0 + 4·3·7</td><td class="done">84</td></tr></tbody></table></div></li><li><p>A2 to A3: try every place k for the last multiplication. The smallest cost is 42 with k = 2.</p><div class="tv-tab" tabindex="0" role="group" aria-label="m: smallest cost. Row = first matrix, column = last matrix"><table><caption>m: smallest cost. Row = first matrix, column = last matrix</caption><thead><tr><td></td><th scope="col">A1</th><th scope="col">A2</th><th scope="col">A3</th><th scope="col">A4</th></tr></thead><tbody><tr><th scope="row" class="">A1</th><td class="">0</td><td class="">84</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">A2</th><td class="">&nbsp;</td><td class="">0</td><td class="cur">42</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">A3</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">0</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">A4</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">0</td></tr></tbody></table></div><div class="tv-tab" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">k</th><th scope="col">left + right + p₁·p(k)·p₃</th><th scope="col">cost</th></tr></thead><tbody><tr><th scope="row" class="">2</th><td class="">0 + 0 + 3·7·2</td><td class="done">42</td></tr></tbody></table></div></li><li><p>A3 to A4: try every place k for the last multiplication. The smallest cost is 70 with k = 3.</p><div class="tv-tab" tabindex="0" role="group" aria-label="m: smallest cost. Row = first matrix, column = last matrix"><table><caption>m: smallest cost. Row = first matrix, column = last matrix</caption><thead><tr><td></td><th scope="col">A1</th><th scope="col">A2</th><th scope="col">A3</th><th scope="col">A4</th></tr></thead><tbody><tr><th scope="row" class="">A1</th><td class="">0</td><td class="">84</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">A2</th><td class="">&nbsp;</td><td class="">0</td><td class="">42</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">A3</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">0</td><td class="cur">70</td></tr><tr><th scope="row" class="">A4</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">0</td></tr></tbody></table></div><div class="tv-tab" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">k</th><th scope="col">left + right + p₂·p(k)·p₄</th><th scope="col">cost</th></tr></thead><tbody><tr><th scope="row" class="">3</th><td class="">0 + 0 + 7·2·5</td><td class="done">70</td></tr></tbody></table></div></li><li><p>A1 to A3: try every place k for the last multiplication. The smallest cost is 66 with k = 1.</p><div class="tv-tab" tabindex="0" role="group" aria-label="m: smallest cost. Row = first matrix, column = last matrix"><table><caption>m: smallest cost. Row = first matrix, column = last matrix</caption><thead><tr><td></td><th scope="col">A1</th><th scope="col">A2</th><th scope="col">A3</th><th scope="col">A4</th></tr></thead><tbody><tr><th scope="row" class="">A1</th><td class="">0</td><td class="">84</td><td class="cur">66</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">A2</th><td class="">&nbsp;</td><td class="">0</td><td class="">42</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">A3</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">0</td><td class="">70</td></tr><tr><th scope="row" class="">A4</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">0</td></tr></tbody></table></div><div class="tv-tab" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">k</th><th scope="col">left + right + p₀·p(k)·p₃</th><th scope="col">cost</th></tr></thead><tbody><tr><th scope="row" class="">1</th><td class="">0 + 42 + 4·3·2</td><td class="done">66</td></tr><tr><th scope="row" class="">2</th><td class="">84 + 0 + 4·7·2</td><td class="">140</td></tr></tbody></table></div></li><li><p>A2 to A4: try every place k for the last multiplication. The smallest cost is 72 with k = 3.</p><div class="tv-tab" tabindex="0" role="group" aria-label="m: smallest cost. Row = first matrix, column = last matrix"><table><caption>m: smallest cost. Row = first matrix, column = last matrix</caption><thead><tr><td></td><th scope="col">A1</th><th scope="col">A2</th><th scope="col">A3</th><th scope="col">A4</th></tr></thead><tbody><tr><th scope="row" class="">A1</th><td class="">0</td><td class="">84</td><td class="">66</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">A2</th><td class="">&nbsp;</td><td class="">0</td><td class="">42</td><td class="cur">72</td></tr><tr><th scope="row" class="">A3</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">0</td><td class="">70</td></tr><tr><th scope="row" class="">A4</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">0</td></tr></tbody></table></div><div class="tv-tab" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">k</th><th scope="col">left + right + p₁·p(k)·p₄</th><th scope="col">cost</th></tr></thead><tbody><tr><th scope="row" class="">2</th><td class="">0 + 70 + 3·7·5</td><td class="">175</td></tr><tr><th scope="row" class="">3</th><td class="">42 + 0 + 3·2·5</td><td class="done">72</td></tr></tbody></table></div></li><li><p>A1 to A4: try every place k for the last multiplication. The smallest cost is 106 with k = 3.</p><div class="tv-tab" tabindex="0" role="group" aria-label="m: smallest cost. Row = first matrix, column = last matrix"><table><caption>m: smallest cost. Row = first matrix, column = last matrix</caption><thead><tr><td></td><th scope="col">A1</th><th scope="col">A2</th><th scope="col">A3</th><th scope="col">A4</th></tr></thead><tbody><tr><th scope="row" class="">A1</th><td class="">0</td><td class="">84</td><td class="">66</td><td class="cur">106</td></tr><tr><th scope="row" class="">A2</th><td class="">&nbsp;</td><td class="">0</td><td class="">42</td><td class="">72</td></tr><tr><th scope="row" class="">A3</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">0</td><td class="">70</td></tr><tr><th scope="row" class="">A4</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">0</td></tr></tbody></table></div><div class="tv-tab" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">k</th><th scope="col">left + right + p₀·p(k)·p₄</th><th scope="col">cost</th></tr></thead><tbody><tr><th scope="row" class="">1</th><td class="">0 + 72 + 4·3·5</td><td class="">132</td></tr><tr><th scope="row" class="">2</th><td class="">84 + 70 + 4·7·5</td><td class="">294</td></tr><tr><th scope="row" class="">3</th><td class="">66 + 0 + 4·2·5</td><td class="done">106</td></tr></tbody></table></div></li><li><p>The smallest number of multiplications is 106. The best order is ((A1 (A2 A3)) A4).</p><div class="tv-tab" tabindex="0" role="group" aria-label="m: smallest cost. Row = first matrix, column = last matrix"><table><caption>m: smallest cost. Row = first matrix, column = last matrix</caption><thead><tr><td></td><th scope="col">A1</th><th scope="col">A2</th><th scope="col">A3</th><th scope="col">A4</th></tr></thead><tbody><tr><th scope="row" class="">A1</th><td class="">0</td><td class="">84</td><td class="">66</td><td class="done">106</td></tr><tr><th scope="row" class="">A2</th><td class="">&nbsp;</td><td class="">0</td><td class="">42</td><td class="">72</td></tr><tr><th scope="row" class="">A3</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">0</td><td class="">70</td></tr><tr><th scope="row" class="">A4</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">0</td></tr></tbody></table></div></li></ol>
+<p><strong>Time:</strong> about n<sup>2</sup>/2 cells, each looks at up to n - 1 places. The exact sum is (n<sup>3</sup> - n)/6: Θ(n<sup>3</sup>). <strong>Space:</strong> Θ(n<sup>2</sup>). The number of different brackets grows exponentially, so brute force is not possible for large n.</p>
+<h2 id="tsp">Travelling salesman with DP</h2>
+<p><strong>Problem (TSP).</strong> Start in city 0, visit every other city exactly once, come back to 0. Make the way as short as possible.</p>
+<p>Brute force tries (n - 1)! orders. The DP of Held and Karp is better:</p>
+<ol>
+<li>g(S, j) = the length of the shortest way that starts in 0, visits all cities of the set S, and ends in j (j is in S).</li>
+<li>The city before j is some k in S: g(S, j) = min over k in S, k ≠ j, of (g(S without j, k) + d(k, j)).</li>
+<li>g({j}, j) = d(0, j).</li>
+<li>Sets with 1 city, then with 2 cities, and so on. (Example with numbers: <a href="#trace-tsp-dp">trace</a>.)</li>
+<li>The answer is min over j of (g(all cities, j) + d(j, 0)).</li>
+</ol>
+<p><strong>Time:</strong> Θ(n<sup>2</sup>·2<sup>n</sup>). <strong>Space:</strong> Θ(n·2<sup>n</sup>). This is still exponential, but much better than (n - 1)!. For n = 20: 20<sup>2</sup>·2<sup>20</sup> is about 4 × 10<sup>8</sup>, and 19! is about 1.2 × 10<sup>17</sup>.</p>
+<h2 id="compare">Greedy, divide and conquer, or DP?</h2>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Divide and conquer</th>
+<th>Greedy</th>
+<th>DP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Small problems</td>
+<td>different</td>
+<td>only one is left</td>
+<td>the same ones again</td>
+</tr>
+<tr>
+<td>Choices</td>
+<td>none</td>
+<td>one choice, never changed</td>
+<td>tries all, keeps the best</td>
+</tr>
+<tr>
+<td>Best answer?</td>
+<td>(not about best answers)</td>
+<td>only with a proof</td>
+<td>yes, with optimal substructure</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>merge sort</td>
+<td>fractional knapsack</td>
+<td>0/1 knapsack</td>
+</tr>
+</tbody>
+</table></div>
+<details class="more"><summary>Going further: more DP problems</summary><ul>
+<li><strong>Edit distance:</strong> the smallest number of inserts, deletes and changes to turn one word into another. The table is like LCS. (CLRS 4e, problem 14-5.)</li>
+<li><strong>Longest increasing subsequence:</strong> Θ(n<sup>2</sup>) with a simple table, Θ(n log n) with binary search.</li>
+<li><strong>Optimal binary search tree:</strong> like matrix chain, Θ(n<sup>3</sup>). (CLRS 4e, section 14.5.)</li>
+<li><strong>Floyd–Warshall</strong> for all shortest paths is also DP. See the chapter on graph algorithms.</li>
+</ul>
+</details>
+<div class="box"><b>Next step</b><p>Go to <a href="#trace">Trace</a> and move through one example. Then try the <a href="#practise">questions</a>.</p></div></section><section class="panel" id="trace" data-panel="trace" role=tabpanel aria-labelledby=tab-trace><h2 id="trace-knapsack">Trace: 0/1 knapsack</h2><p>Each step fills one cell. The dashed cells are the ones that we look at.</p><div class="tracer" data-trace="knapsack" data-input='{&quot;v&quot;: &quot;4 5 3 7&quot;, &quot;w&quot;: &quot;3 4 2 5&quot;, &quot;W&quot;: &quot;6&quot;}'><p>Row &quot;none&quot;: without items the value is 0 for every capacity. In the first column: (value, weight).</p><div class="tv-tab" tabindex="0" role="group" aria-label="K: best value. Row = items we may use, column = capacity"><table><caption>K: best value. Row = items we may use, column = capacity</caption><thead><tr><th scope="col">item</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead><tbody><tr><th scope="row" class="">none</th><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr></tbody></table></div><p class="notice">Switch on JavaScript to move through the steps.</p></div>
+<h2 id="trace-lcs">Trace: longest common subsequence</h2><p>Type two short words.</p><div class="tracer" data-trace="lcs" data-input='{&quot;x&quot;: &quot;GARDEN&quot;, &quot;y&quot;: &quot;GRANDE&quot;}'><p>Cell (i, j) = length for the first i letters of X and the first j letters of Y. The first row and the first column are 0.</p><div class="tv-tab" tabindex="0" role="group" aria-label="Table"><table><thead><tr><td></td><th scope="col">–</th><th scope="col">G</th><th scope="col">R</th><th scope="col">A</th><th scope="col">N</th><th scope="col">D</th><th scope="col">E</th></tr></thead><tbody><tr><th scope="row" class="">–</th><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr><tr><th scope="row" class="">G</th><td class="">0</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">A</th><td class="">0</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">R</th><td class="">0</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">D</th><td class="">0</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">E</th><td class="">0</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">N</th><td class="">0</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr></tbody></table></div><p class="notice">Switch on JavaScript to move through the steps.</p></div>
+<h2 id="trace-matrix-chain">Trace: matrix chain</h2><p>Type the sizes. Matrix A1 has p0 rows and p1 columns.</p><div class="tracer" data-trace="matrix-chain" data-input='{&quot;p&quot;: &quot;4 3 7 2 5&quot;}'><p>4 matrices: A1 is 4 × 3, A2 is 3 × 7, A3 is 7 × 2, A4 is 2 × 5. One matrix alone costs 0.</p><div class="tv-tab" tabindex="0" role="group" aria-label="m: smallest cost. Row = first matrix, column = last matrix"><table><caption>m: smallest cost. Row = first matrix, column = last matrix</caption><thead><tr><td></td><th scope="col">A1</th><th scope="col">A2</th><th scope="col">A3</th><th scope="col">A4</th></tr></thead><tbody><tr><th scope="row" class="">A1</th><td class="">0</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">A2</th><td class="">&nbsp;</td><td class="">0</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">A3</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">0</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">A4</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">0</td></tr></tbody></table></div><p class="notice">Switch on JavaScript to move through the steps.</p></div>
+<h2 id="trace-rod">Trace: rod cutting</h2><p>Prices for pieces of length 1, 2, 3, …</p><div class="tracer" data-trace="rod" data-input='{&quot;p&quot;: &quot;2 5 9 10 14 15 20 21&quot;, &quot;n&quot;: &quot;5&quot;}'><p>r[j] is the best price for a rod of length j. r[0] = 0.</p><div class="tv-arr" role="img" aria-label="r: 0, empty, empty, empty, empty, empty"><span class="tv-l">r</span><span class="tv-cells"><span class="tv-c "><small>0</small><b>0</b><i></i></span><span class="tv-c "><small>1</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>2</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>3</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>4</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>5</small><b>&nbsp;</b><i></i></span></span></div><p class="notice">Switch on JavaScript to move through the steps.</p></div>
+<h2 id="trace-tsp-dp">Trace: TSP with DP</h2><p>Distances between 3 or 4 cities. Use ; between the rows.</p><div class="tracer" data-trace="tsp-dp" data-input='{&quot;d&quot;: &quot;0 8 5 11; 8 0 9 4; 5 9 0 7; 11 4 7 0&quot;}'><p>We start in city 0. g(S, j) is the shortest way from 0 through all cities of S that ends in j.</p><div class="tv-tab" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">from \ to</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead><tbody><tr><th scope="row" class="">0</th><td class="">0</td><td class="">8</td><td class="">5</td><td class="">11</td></tr><tr><th scope="row" class="">1</th><td class="">8</td><td class="">0</td><td class="">9</td><td class="">4</td></tr><tr><th scope="row" class="">2</th><td class="">5</td><td class="">9</td><td class="">0</td><td class="">7</td></tr><tr><th scope="row" class="">3</th><td class="">11</td><td class="">4</td><td class="">7</td><td class="">0</td></tr></tbody></table></div><p class="notice">Switch on JavaScript to move through the steps.</p></div>
+<h2 id="trace-fib-table">Trace: Fibonacci with a table</h2><p>The simplest DP table.</p><div class="tracer" data-trace="fib-table" data-input='{&quot;n&quot;: &quot;7&quot;}'><p>We know F(0) = 0 and F(1) = 1. We fill the table from left to right.</p><div class="tv-arr" role="img" aria-label="0, 1, empty, empty, empty, empty, empty, empty"><span class="tv-cells"><span class="tv-c done"><small>0</small><b>0</b><i></i></span><span class="tv-c done"><small>1</small><b>1</b><i></i></span><span class="tv-c "><small>2</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>3</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>4</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>5</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>6</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>7</small><b>&nbsp;</b><i></i></span></span></div><p class="notice">Switch on JavaScript to move through the steps.</p></div>
+</section><section class="panel" id="program" data-panel="program" role=tabpanel aria-labelledby=tab-program><details class="more howto"><summary>How to run a program</summary><ol>
+<li>Save the program as a <code>.c</code> file, for example <code>fibonacci_dp.c</code>. Not <code>.cpp</code>: C++ has other rules, and some of the programs do not compile with it.</li>
+<li>Compile it. In a terminal, in the folder of the file: <code>gcc -std=c11 fibonacci_dp.c -o fibonacci_dp -lm</code></li>
+<li>Start it: <code>./fibonacci_dp</code> on Linux and Mac, <code>.\fibonacci_dp.exe</code> on Windows.</li>
+<li>Most programs do not ask a question. They wait. Type the numbers that stand at "Input" and press Enter.</li>
+</ol><p><b>Dev-C++ or Code::Blocks:</b> if you see the error "'for' loop initial declarations are only allowed in C99 mode", switch on C99 or C11 in the settings of the compiler (the "language standard"). Old versions use the C of 1989.</p><p><b>Large numbers:</b> each number that you type must fit into an <code>int</code>, from -2147483648 to 2147483647. The programs do not find a larger number, and the result is wrong.</p></details><details class="more"><summary>C words in these programs that may be new for you</summary><ul><li><code>static</code> before a function or a variable outside of functions: it is used only in this file. You can leave it out.</li><li><code>static</code> inside a function: the variable is made once. It keeps its value, and all its places start with 0.</li><li><code>c ? a : b</code>: if c is true, take a, else take b.</li><li><code>long long</code>: a whole number with at least 64 bits (printf: <code>%lld</code>).</li><li><code>%19s</code> in scanf: read a word with at most 19 letters, so that the array is large enough.</li></ul></details><section class="program"><h2 id="c-fibonacci-dp">Fibonacci in three ways</h2><p>The same function with and without memory. Look at the number of calls.</p><p class="no-print"><a class="action" href="code/fibonacci_dp.c" download>Download fibonacci_dp.c</a></p><div class="code-wrap"><button type=button class=copy>Copy</button><pre tabindex="0"><code><span class="cm">/* Fibonacci in three ways: plain recursion, recursion with memory
+   (top-down), and a table (bottom-up). */</span>
+<span class="kw">#include &lt;stdio.h&gt;</span>
+<span class="kw">#define MAX 90</span>
+
+<span class="kw">static</span> <span class="kw">long</span> <span class="kw">long</span> calls;
+
+<span class="kw">static</span> <span class="kw">long</span> <span class="kw">long</span> plain(<span class="kw">int</span> n)                   <span class="cm">/* Theta(1.618^n) */</span>
+{
+    calls++;
+    <span class="kw">return</span> n &lt; <span class="nu">2</span> ? n : plain(n - <span class="nu">1</span>) + plain(n - <span class="nu">2</span>);
+}
+
+<span class="kw">static</span> <span class="kw">long</span> <span class="kw">long</span> top_down(<span class="kw">int</span> n, <span class="kw">long</span> <span class="kw">long</span> memo[])      <span class="cm">/* O(n) */</span>
+{
+    calls++;
+    <span class="kw">if</span> (n &lt; <span class="nu">2</span>)
+        <span class="kw">return</span> n;
+    <span class="kw">if</span> (memo[n] &lt; <span class="nu">0</span>)                            <span class="cm">/* not known yet */</span>
+        memo[n] = top_down(n - <span class="nu">1</span>, memo) + top_down(n - <span class="nu">2</span>, memo);
+    <span class="kw">return</span> memo[n];
+}
+
+<span class="kw">static</span> <span class="kw">long</span> <span class="kw">long</span> bottom_up(<span class="kw">int</span> n)               <span class="cm">/* O(n), O(1) space */</span>
+{
+    <span class="kw">long</span> <span class="kw">long</span> a = <span class="nu">0</span>, b = <span class="nu">1</span>;                     <span class="cm">/* F(0) and F(1) */</span>
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; n; i++) {
+        <span class="kw">long</span> <span class="kw">long</span> next = a + b;
+        a = b;
+        b = next;
+    }
+    <span class="kw">return</span> a;
+}
+
+<span class="kw">int</span> main(<span class="kw">void</span>)
+{
+    <span class="kw">int</span> n;
+    <span class="kw">long</span> <span class="kw">long</span> memo[MAX + <span class="nu">1</span>];
+
+    <span class="kw">if</span> (scanf(<span class="st">"%d"</span>, &amp;n) != <span class="nu">1</span> || n &lt; <span class="nu">0</span> || n &gt; MAX) {
+        printf(<span class="st">"Wrong input: n must be from 0 to %d\n"</span>, MAX);
+        <span class="kw">return</span> <span class="nu">1</span>;
+    }
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt;= n; i++)
+        memo[i] = -<span class="nu">1</span>;
+
+    <span class="kw">if</span> (n &lt;= <span class="nu">30</span>) {
+        <span class="kw">long</span> <span class="kw">long</span> r = plain(n);
+        printf(<span class="st">"Plain recursion: %lld with %lld calls\n"</span>, r, calls);
+    } <span class="kw">else</span> {
+        printf(<span class="st">"Plain recursion: too slow for n &gt; 30\n"</span>);
+    }
+    calls = <span class="nu">0</span>;
+    <span class="kw">long</span> <span class="kw">long</span> r = top_down(n, memo);
+    printf(<span class="st">"Top-down:        %lld with %lld calls\n"</span>, r, calls);
+    printf(<span class="st">"Bottom-up:       %lld with %d steps\n"</span>, bottom_up(n), n);
+    <span class="kw">return</span> <span class="nu">0</span>;
+}</code></pre></div><h3>What it prints</h3><p>Input: <code>10</code></p><pre class="out" tabindex="0">Plain recursion: 55 with 177 calls
+Top-down:        55 with 19 calls
+Bottom-up:       55 with 10 steps
+</pre><h3>Test it</h3><div class="scroll" tabindex="0" role="group" aria-label="Test inputs"><table><thead><tr><th>Input</th><th>Output</th><th>What this tests</th></tr></thead><tbody><tr><td><code>30</code></td><td><code>Plain recursion: 832040 with 2692537 calls</code><br><code>Top-down:        832040 with 59 calls</code><br><code>Bottom-up:       832040 with 30 steps</code></td><td>2.7 million calls against 59</td></tr><tr><td><code>90</code></td><td><code>Plain recursion: too slow for n &gt; 30</code><br><code>Top-down:        2880067194370816120 with 179 calls</code><br><code>Bottom-up:       2880067194370816120 with 90 steps</code></td><td>the largest n that this program takes (F(92) is the last one that fits in long long)</td></tr><tr><td><code>1</code></td><td><code>Plain recursion: 1 with 1 calls</code><br><code>Top-down:        1 with 1 calls</code><br><code>Bottom-up:       1 with 1 steps</code></td><td>base case</td></tr><tr><td><code>0</code></td><td><code>Plain recursion: 0 with 1 calls</code><br><code>Top-down:        0 with 1 calls</code><br><code>Bottom-up:       0 with 0 steps</code></td><td>base case</td></tr><tr><td><code>100</code></td><td><code>Wrong input: n must be from 0 to 90</code></td><td>too large: the value does not fit</td></tr></tbody></table></div><h3>Common mistakes</h3><ul><li>Using 0 as the sign for &quot;not known yet&quot;. It works here only because F(0) is a base case. In other problems 0 can be a stored value, and it would be computed again and again. Use -1.</li><li>Forgetting to store the result in <code>memo[n]</code> before <code>return</code>. Then the program is as slow as plain recursion.</li><li>Using <code>int</code> for the result. F(47) is already larger than a 32-bit <code>int</code>.</li></ul></section>
+<section class="program"><h2 id="c-lcs">Longest common subsequence</h2><p>Input: two words, each with at most 100 letters. The time and the space are Θ(m·n).</p><p class="no-print"><a class="action" href="code/lcs.c" download>Download lcs.c</a></p><div class="code-wrap"><button type=button class=copy>Copy</button><pre tabindex="0"><code><span class="cm">/* Longest common subsequence of two words. */</span>
+<span class="kw">#include &lt;stdio.h&gt;</span>
+<span class="kw">#include &lt;string.h&gt;</span>
+<span class="kw">#define MAX 100</span>
+
+<span class="kw">static</span> <span class="kw">int</span> larger(<span class="kw">int</span> a, <span class="kw">int</span> b)
+{
+    <span class="kw">return</span> a &gt; b ? a : b;
+}
+
+<span class="kw">int</span> main(<span class="kw">void</span>)
+{
+    <span class="kw">char</span> x[MAX + <span class="nu">1</span>], y[MAX + <span class="nu">1</span>], lcs[MAX + <span class="nu">1</span>];
+    <span class="kw">static</span> <span class="kw">int</span> c[MAX + <span class="nu">1</span>][MAX + <span class="nu">1</span>];             <span class="cm">/* starts with zeros */</span>
+
+    <span class="kw">if</span> (scanf(<span class="st">"%100s %100s"</span>, x, y) != <span class="nu">2</span>) {
+        printf(<span class="st">"Wrong input: type two words\n"</span>);
+        <span class="kw">return</span> <span class="nu">1</span>;
+    }
+    <span class="kw">int</span> m = strlen(x), n = strlen(y);
+
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">1</span>; i &lt;= m; i++)
+        <span class="kw">for</span> (<span class="kw">int</span> j = <span class="nu">1</span>; j &lt;= n; j++)
+            <span class="kw">if</span> (x[i - <span class="nu">1</span>] == y[j - <span class="nu">1</span>])
+                c[i][j] = c[i - <span class="nu">1</span>][j - <span class="nu">1</span>] + <span class="nu">1</span>;
+            <span class="kw">else</span>
+                c[i][j] = larger(c[i - <span class="nu">1</span>][j], c[i][j - <span class="nu">1</span>]);
+
+    <span class="cm">/* go back from the last cell and collect the letters */</span>
+    <span class="kw">int</span> i = m, j = n, k = c[m][n];
+    lcs[k] = <span class="st">'\0'</span>;
+    <span class="kw">while</span> (i &gt; <span class="nu">0</span> &amp;&amp; j &gt; <span class="nu">0</span>) {
+        <span class="kw">if</span> (x[i - <span class="nu">1</span>] == y[j - <span class="nu">1</span>]) {
+            lcs[--k] = x[i - <span class="nu">1</span>];
+            i--;
+            j--;
+        } <span class="kw">else</span> <span class="kw">if</span> (c[i - <span class="nu">1</span>][j] &gt;= c[i][j - <span class="nu">1</span>]) {
+            i--;
+        } <span class="kw">else</span> {
+            j--;
+        }
+    }
+    printf(<span class="st">"Length: %d\n"</span>, c[m][n]);
+    printf(<span class="st">"One longest common subsequence: %s\n"</span>,
+           c[m][n] &gt; <span class="nu">0</span> ? lcs : <span class="st">"(none)"</span>);
+    <span class="kw">return</span> <span class="nu">0</span>;
+}</code></pre></div><h3>What it prints</h3><p>Input: <code>GARDEN GRANDE</code></p><pre class="out" tabindex="0">Length: 4
+One longest common subsequence: GADE
+</pre><h3>Test it</h3><div class="scroll" tabindex="0" role="group" aria-label="Test inputs"><table><thead><tr><th>Input</th><th>Output</th><th>What this tests</th></tr></thead><tbody><tr><td><code>stone longest</code></td><td><code>Length: 3</code><br><code>One longest common subsequence: one</code></td><td>small letters</td></tr><tr><td><code>abc abc</code></td><td><code>Length: 3</code><br><code>One longest common subsequence: abc</code></td><td>equal words</td></tr><tr><td><code>abc xyz</code></td><td><code>Length: 0</code><br><code>One longest common subsequence: (none)</code></td><td>no common letter</td></tr><tr><td><code>a banana</code></td><td><code>Length: 1</code><br><code>One longest common subsequence: a</code></td><td>one letter</td></tr><tr><td><code>aaaa aa</code></td><td><code>Length: 2</code><br><code>One longest common subsequence: aa</code></td><td>equal letters</td></tr><tr><td><code>word</code></td><td><code>Wrong input: type two words</code></td><td>wrong input: only one word</td></tr></tbody></table></div><h3>Common mistakes</h3><ul><li>Mixing up <strong>subsequence</strong> and <strong>substring</strong>. A subsequence may have gaps, a substring may not.</li><li>Writing <code>x[i] == y[j]</code>. The table counts from 1, but C strings begin at 0. Use <code>x[i - 1]</code> and <code>y[j - 1]</code>.</li><li>Forgetting the <code>\0</code> at the end of the result.</li></ul></section>
+<section class="program"><h2 id="c-rod-cutting">Rod cutting</h2><p>Input: the length n, then the price of a piece of length 1, 2, …, n. The time is Θ(n<sup>2</sup>).</p><p class="no-print"><a class="action" href="code/rod_cutting.c" download>Download rod_cutting.c</a></p><div class="code-wrap"><button type=button class=copy>Copy</button><pre tabindex="0"><code><span class="cm">/* Rod cutting: cut a rod of length n so that the pieces bring the
+   best price. */</span>
+<span class="kw">#include &lt;stdio.h&gt;</span>
+<span class="kw">#define MAX 100</span>
+
+<span class="kw">int</span> main(<span class="kw">void</span>)
+{
+    <span class="kw">int</span> n, price[MAX + <span class="nu">1</span>], best[MAX + <span class="nu">1</span>], first[MAX + <span class="nu">1</span>];
+
+    <span class="kw">if</span> (scanf(<span class="st">"%d"</span>, &amp;n) != <span class="nu">1</span> || n &lt; <span class="nu">1</span> || n &gt; MAX) {
+        printf(<span class="st">"Wrong input: n must be from 1 to %d\n"</span>, MAX);
+        <span class="kw">return</span> <span class="nu">1</span>;
+    }
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">1</span>; i &lt;= n; i++)
+        <span class="kw">if</span> (scanf(<span class="st">"%d"</span>, &amp;price[i]) != <span class="nu">1</span> || price[i] &lt; <span class="nu">0</span>
+            || price[i] &gt; <span class="nu">1000000</span>) {
+            printf(<span class="st">"Wrong input: type %d prices from 0 to 1000000\n"</span>, n);
+            <span class="kw">return</span> <span class="nu">1</span>;
+        }
+
+    best[<span class="nu">0</span>] = <span class="nu">0</span>;
+    <span class="kw">for</span> (<span class="kw">int</span> len = <span class="nu">1</span>; len &lt;= n; len++) {        <span class="cm">/* small to large */</span>
+        best[len] = -<span class="nu">1</span>;
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">1</span>; i &lt;= len; i++)          <span class="cm">/* first piece */</span>
+            <span class="kw">if</span> (price[i] + best[len - i] &gt; best[len]) {
+                best[len] = price[i] + best[len - i];
+                first[len] = i;
+            }
+    }
+
+    printf(<span class="st">"Best price: %d\nPieces:"</span>, best[n]);
+    <span class="kw">for</span> (<span class="kw">int</span> len = n; len &gt; <span class="nu">0</span>; len -= first[len])
+        printf(<span class="st">" %d"</span>, first[len]);
+    printf(<span class="st">"\n"</span>);
+    <span class="kw">return</span> <span class="nu">0</span>;
+}</code></pre></div><h3>What it prints</h3><p>Input: <code>4</code><br><code>2 5 9 10</code></p><pre class="out" tabindex="0">Best price: 11
+Pieces: 1 3
+</pre><h3>Test it</h3><div class="scroll" tabindex="0" role="group" aria-label="Test inputs"><table><thead><tr><th>Input</th><th>Output</th><th>What this tests</th></tr></thead><tbody><tr><td><code>8</code><br><code>2 5 9 10 14 15 20 21</code></td><td><code>Best price: 23</code><br><code>Pieces: 2 3 3</code></td><td>a longer rod</td></tr><tr><td><code>3</code><br><code>1 2 10</code></td><td><code>Best price: 10</code><br><code>Pieces: 3</code></td><td>do not cut</td></tr><tr><td><code>4</code><br><code>3 5 6 7</code></td><td><code>Best price: 12</code><br><code>Pieces: 1 1 1 1</code></td><td>cut into pieces of length 1</td></tr><tr><td><code>1</code><br><code>4</code></td><td><code>Best price: 4</code><br><code>Pieces: 1</code></td><td>length 1</td></tr><tr><td><code>3</code><br><code>0 0 0</code></td><td><code>Best price: 0</code><br><code>Pieces: 1 1 1</code></td><td>all prices are 0</td></tr><tr><td><code>0</code></td><td><code>Wrong input: n must be from 1 to 100</code></td><td>wrong input</td></tr></tbody></table></div><h3>Common mistakes</h3><ul><li>Starting the inner loop at <code>i = 0</code>. A first piece of length 0 does not make the rod shorter, and <code>price[0]</code> has no value.</li><li>Filling the table from large to small. <code>best[len - i]</code> must be known before <code>best[len]</code>.</li><li>Printing only the price. In an exam you often need the pieces too. Store the first cut.</li></ul></section>
+</section><section class="panel" id="practise" data-panel="practise" role=tabpanel aria-labelledby=tab-practise><details class="more" id="model-answers"><summary>How to write a 5 mark and a 10 mark answer</summary><div class="box"><b>The marks here are a suggestion</b><p>Each university decides its own marks. The points are the ones that a teacher usually looks for.</p>
+</div>
+<p><strong>A DP problem with numbers (10 marks).</strong> Write in this order: what one cell means (1), the recurrence with the base case (2), the full table (4), the best value (1), the choices found by going back (1), the time (1). Look at <a href="#dp-q28">question 28</a> and <a href="#dp-q29">question 29</a>.</p>
+<p><strong>Draw the table first, with all row and column names.</strong> Most lost marks come from a row or a column that is shifted by one.</p>
+<p><strong>&quot;Explain DP&quot; (5 marks).</strong> Optimal substructure (1), overlapping subproblems (1), top-down and bottom-up (1), a small example with a table (2).</p>
+</details><h2 class="sr">Questions</h2><div class="filters no-print"><label for="f-kind">Type<select id="f-kind"><option value="">All types</option><option value="mcq">Multiple choice</option><option value="num">Numerical problem</option><option value="trace">Trace by hand</option><option value="output">Find the output</option><option value="error">Find the mistake</option><option value="code">Write a program</option><option value="e2">Exam question, 2 marks</option><option value="e5">Exam question, 5 marks</option><option value="e10">Exam question, 10 marks</option></select></label><label for="f-state">Show<select id="f-state"><option value="">All</option><option value="new">Not done</option><option value="wrong">To revise</option><option value="right">Right</option></select></label><span id="f-count" aria-live="polite"></span></div><p id="f-none" class="notice" hidden>No question fits. Choose "All".</p><article class="question" id="dp-q1" data-kind="mcq" data-marks="1" data-group="mcq" data-key="c"><h3>Question 1 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Which two properties make a problem good for dynamic programming?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="dp-q1" value="a"><span>(a) a small input and many processors</span></label><label class="opt"><input type="radio" name="dp-q1" value="b"><span>(b) greedy choice and sorting</span></label><label class="opt"><input type="radio" name="dp-q1" value="c"><span>(c) optimal substructure and overlapping subproblems</span></label><label class="opt"><input type="radio" name="dp-q1" value="d"><span>(d) independent parts and a fast combine step</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (c) optimal substructure and overlapping subproblems</b></p><div class=""><p>Optimal substructure gives the recurrence. Overlapping subproblems make the memory useful.</p>
+</div><a class="ref" href="#idea">Read: The idea</a></details></article><article class="question" id="dp-q2" data-kind="fill" data-marks="2" data-group="num" data-key="25"><h3>Question 2 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>How many calls does plain recursion make for F(6)? (The first call counts too.)</p>
+<form novalidate><div class="fill"><label for="dp-q2-in">Your answer</label><input id="dp-q2-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 25</b></p><div class=""><p>calls(0) = calls(1) = 1 and calls(n) = 1 + calls(n - 1) + calls(n - 2): 1, 1, 3, 5, 9, 15, 25.</p>
+</div><a class="ref" href="#fibonacci">Read: First example: Fibonacci</a></details></article><article class="question" id="dp-q3" data-kind="mcq" data-marks="1" data-group="mcq" data-key="d"><h3>Question 3 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>What is the difference between top-down and bottom-up?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="dp-q3" value="a"><span>(a) Bottom-up works only for Fibonacci.</span></label><label class="opt"><input type="radio" name="dp-q3" value="b"><span>(b) Top-down is always faster by a power of n.</span></label><label class="opt"><input type="radio" name="dp-q3" value="c"><span>(c) Top-down does not need memory.</span></label><label class="opt"><input type="radio" name="dp-q3" value="d"><span>(d) Top-down uses recursion with a memory; bottom-up fills a table with loops.</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (d) Top-down uses recursion with a memory; bottom-up fills a table with loops.</b></p><div class=""><p>Both solve each small problem once. Top-down solves only the ones that are needed, but it has the cost of the calls.</p>
+</div><a class="ref" href="#fibonacci">Read: First example: Fibonacci</a></details></article><article class="question" id="dp-q4" data-kind="fill" data-marks="2" data-group="output" data-key="43"><h3>Question 4 · Find the output · 2 marks <span class="q-state"></span></h3><p>What does this program print?</p>
+<pre tabindex="0"><code><span class="kw">int</span> f[<span class="nu">8</span>] = {<span class="nu">0</span>, <span class="nu">1</span>};
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">2</span>; i &lt; <span class="nu">8</span>; i++)
+    f[i] = f[i - <span class="nu">1</span>] + <span class="nu">2</span> * f[i - <span class="nu">2</span>];
+printf(<span class="st">"%d"</span>, f[<span class="nu">7</span>]);</code></pre>
+<form novalidate><div class="fill"><label for="dp-q4-in">Your answer</label><input id="dp-q4-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 43</b></p><div class=""><p>f = 0, 1, 1, 3, 5, 11, 21, 43.</p>
+</div><a class="ref" href="#fibonacci">Read: First example: Fibonacci</a></details></article><article class="question" id="dp-q5" data-kind="fill" data-marks="2" data-group="num" data-key="10"><h3>Question 5 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>Rod cutting with prices 2, 5, 7, 8 for the lengths 1, 2, 3, 4. What is the best price for length 4?</p>
+<form novalidate><div class="fill"><label for="dp-q5-in">Your answer</label><input id="dp-q5-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 10</b></p><div class=""><p>r1 = 2, r2 = 5 (2 + 2 = 4 is less), r3 = 7 (also 2 + 5 = 7), r4 = max(2 + 7, 5 + 5, 7 + 2, 8) = 10.</p>
+</div><a class="ref" href="#recipe">Read: The recipe</a></details></article><article class="question" id="dp-q6" data-kind="mcq" data-marks="1" data-group="mcq" data-key="a"><h3>Question 6 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>A DP table has n<sup>2</sup> cells. Each cell needs a loop over up to n values. What is the time?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="dp-q6" value="a"><span>(a) O(n<sup>3</sup>)</span></label><label class="opt"><input type="radio" name="dp-q6" value="b"><span>(b) always Θ(n<sup>2</sup>)</span></label><label class="opt"><input type="radio" name="dp-q6" value="c"><span>(c) O(n<sup>2</sup> log n)</span></label><label class="opt"><input type="radio" name="dp-q6" value="d"><span>(d) O(n)</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (a) O(n<sup>3</sup>)</b></p><div class=""><p>Time = number of cells × time for one cell = n<sup>2</sup> × n.</p>
+</div><a class="ref" href="#recipe">Read: The recipe</a></details></article><article class="question" id="dp-q7" data-kind="fill" data-marks="2" data-group="num" data-key="23"><h3>Question 7 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>0/1 knapsack, W = 7. Items (value, weight): (10, 3), (13, 4), (7, 2), (8, 3). What is the best value?</p>
+<form novalidate><div class="fill"><label for="dp-q7-in">Your answer</label><input id="dp-q7-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 23</b></p><div class=""><p>Items 1 and 2: value 10 + 13 = 23, weight 3 + 4 = 7. Others: (13, 4) and (7, 2) give 20; (10, 3) and (7, 2) give 17.</p>
+</div><a class="ref" href="#knapsack">Read: 0/1 knapsack</a></details></article><article class="question" id="dp-q8" data-kind="fill" data-marks="3" data-group="trace" data-key="0 0 4 5 5 9"><h3>Question 8 · Trace by hand · 3 marks <span class="q-state"></span></h3><p>Items (value, weight): 1 = (4, 2), 2 = (5, 3). W = 5. Write the row K[2][0..5].</p>
+<form novalidate><div class="fill"><label for="dp-q8-in">Your answer</label><input id="dp-q8-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 0 0 4 5 5 9</b></p><div class=""><p>Row 1: 0 0 4 4 4 4. Row 2: c = 3: max(4, 0 + 5) = 5. c = 4: max(4, 0 + 5) = 5. c = 5: max(4, 4 + 5) = 9.</p>
+</div><a class="ref" href="#knapsack">Read: 0/1 knapsack</a></details></article><article class="question" id="dp-q9" data-kind="mcq" data-marks="1" data-group="mcq" data-key="c"><h3>Question 9 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>In the 0/1 knapsack table K[4][9] = K[3][9]. What does this mean?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="dp-q9" value="a"><span>(a) Item 4 must be taken.</span></label><label class="opt"><input type="radio" name="dp-q9" value="b"><span>(b) Item 4 is too heavy in every case.</span></label><label class="opt"><input type="radio" name="dp-q9" value="c"><span>(c) The best value for capacity 9 can be reached without item 4.</span></label><label class="opt"><input type="radio" name="dp-q9" value="d"><span>(d) The table is wrong.</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (c) The best value for capacity 9 can be reached without item 4.</b></p><div class=""><p>The value did not get larger with item 4. So there is a best choice without it.</p>
+</div><a class="ref" href="#knapsack">Read: 0/1 knapsack</a></details></article><article class="question" id="dp-q10" data-kind="mcq" data-marks="1" data-group="mcq" data-key="b"><h3>Question 10 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Why is Θ(nW) for the 0/1 knapsack <strong>not</strong> a polynomial time?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="dp-q10" value="a"><span>(a) because n can be large</span></label><label class="opt"><input type="radio" name="dp-q10" value="b"><span>(b) because W is written with only about log<sub>2</sub> W bits</span></label><label class="opt"><input type="radio" name="dp-q10" value="c"><span>(c) because the items must be sorted</span></label><label class="opt"><input type="radio" name="dp-q10" value="d"><span>(d) because the table needs memory</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (b) because W is written with only about log<sub>2</sub> W bits</b></p><div class=""><p>The time grows with the value of W. The value is exponential in the number of bits of W.</p>
+</div><a class="ref" href="#knapsack">Read: 0/1 knapsack</a></details></article><article class="question" id="dp-q11" data-kind="fill" data-marks="2" data-group="num" data-key="4"><h3>Question 11 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>What is the length of an LCS of PLANET and PALACE?</p>
+<form novalidate><div class="fill"><label for="dp-q11-in">Your answer</label><input id="dp-q11-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 4</b></p><div class=""><p>PLAE is a subsequence of both: <strong>P</strong> <strong>L</strong> <strong>A</strong> N <strong>E</strong> T and <strong>P</strong> A <strong>L</strong> <strong>A</strong> C <strong>E</strong>. There is no longer one. That makes 4.</p>
+</div><a class="ref" href="#lcs">Read: Longest common subsequence (LCS)</a></details></article><article class="question" id="dp-q12" data-kind="fill" data-marks="2" data-group="num" data-key="4"><h3>Question 12 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>What is the length of an LCS of CRATES and TRACES?</p>
+<form novalidate><div class="fill"><label for="dp-q12-in">Your answer</label><input id="dp-q12-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 4</b></p><div class=""><p>RAES is a subsequence of both: C <strong>R</strong> <strong>A</strong> T <strong>E</strong> <strong>S</strong> and T <strong>R</strong> <strong>A</strong> C <strong>E</strong> <strong>S</strong>. That makes 4.</p>
+</div><a class="ref" href="#lcs">Read: Longest common subsequence (LCS)</a></details></article><article class="question" id="dp-q13" data-kind="mcq" data-marks="1" data-group="mcq" data-key="a"><h3>Question 13 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Which word is a subsequence of PROGRAM but <strong>not</strong> a substring?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="dp-q13" value="a"><span>(a) PGM</span></label><label class="opt"><input type="radio" name="dp-q13" value="b"><span>(b) MARG</span></label><label class="opt"><input type="radio" name="dp-q13" value="c"><span>(c) GRAM</span></label><label class="opt"><input type="radio" name="dp-q13" value="d"><span>(d) ROG</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (a) PGM</b></p><div class=""><p>P, G, M stand in this order with gaps. GRAM and ROG have no gaps: they are substrings. (Every substring is also a subsequence.) MARG has a wrong order.</p>
+</div><a class="ref" href="#lcs">Read: Longest common subsequence (LCS)</a></details></article><article class="question" id="dp-q14" data-kind="mcq" data-marks="1" data-group="mcq" data-key="a"><h3>Question 14 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>X[i] ≠ Y[j]. What is the entry L[i][j]?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="dp-q14" value="a"><span>(a) max(L[i - 1][j], L[i][j - 1])</span></label><label class="opt"><input type="radio" name="dp-q14" value="b"><span>(b) L[i - 1][j - 1] + 1</span></label><label class="opt"><input type="radio" name="dp-q14" value="c"><span>(c) L[i - 1][j - 1]</span></label><label class="opt"><input type="radio" name="dp-q14" value="d"><span>(d) L[i - 1][j] + L[i][j - 1]</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (a) max(L[i - 1][j], L[i][j - 1])</b></p><div class=""><p>At least one of the two last letters is not used at the end of the LCS. So we leave one out and take the better possibility.</p>
+</div><a class="ref" href="#lcs">Read: Longest common subsequence (LCS)</a></details></article><article class="question" id="dp-q15" data-kind="fill" data-marks="2" data-group="num" data-key="1000"><h3>Question 15 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>A is 10 × 20, B is 20 × 5. How many multiplications of numbers does A·B need?</p>
+<form novalidate><div class="fill"><label for="dp-q15-in">Your answer</label><input id="dp-q15-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 1000</b></p><div class=""><p>10 × 20 × 5 = 1000.</p>
+</div><a class="ref" href="#matrix-chain">Read: Matrix chain multiplication</a></details></article><article class="question" id="dp-q16" data-kind="fill" data-marks="2" data-group="num" data-key="2500"><h3>Question 16 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>Matrix chain with sizes p = 10, 20, 5, 30 (three matrices). What is the smallest number of multiplications?</p>
+<form novalidate><div class="fill"><label for="dp-q16-in">Your answer</label><input id="dp-q16-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 2500</b></p><div class=""><p>(A1 A2) A3: 10·20·5 + 10·5·30 = 1000 + 1500 = 2500. A1 (A2 A3): 20·5·30 + 10·20·30 = 3000 + 6000 = 9000.</p>
+</div><a class="ref" href="#matrix-chain">Read: Matrix chain multiplication</a></details></article><article class="question" id="dp-q17" data-kind="fill" data-marks="2" data-group="num" data-key="64"><h3>Question 17 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>Matrix chain with p = 2, 3, 4, 5. What is the smallest number of multiplications?</p>
+<form novalidate><div class="fill"><label for="dp-q17-in">Your answer</label><input id="dp-q17-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 64</b></p><div class=""><p>(A1 A2) A3: 2·3·4 + 2·4·5 = 24 + 40 = 64. A1 (A2 A3): 3·4·5 + 2·3·5 = 60 + 30 = 90.</p>
+</div><a class="ref" href="#matrix-chain">Read: Matrix chain multiplication</a></details></article><article class="question" id="dp-q18" data-kind="mcq" data-marks="1" data-group="mcq" data-key="a"><h3>Question 18 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>In which order is the matrix chain table filled?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="dp-q18" value="a"><span>(a) by the length of the chain, short chains first</span></label><label class="opt"><input type="radio" name="dp-q18" value="b"><span>(b) in any order</span></label><label class="opt"><input type="radio" name="dp-q18" value="c"><span>(c) row by row from the top</span></label><label class="opt"><input type="radio" name="dp-q18" value="d"><span>(d) from the last cell to the first</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (a) by the length of the chain, short chains first</b></p><div class=""><p>m[i][j] needs m[i][k] and m[k + 1][j]. These are shorter chains.</p>
+</div><a class="ref" href="#matrix-chain">Read: Matrix chain multiplication</a></details></article><article class="question" id="dp-q19" data-kind="mcq" data-marks="1" data-group="mcq" data-key="c"><h3>Question 19 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>What is the time of the DP for a chain of n matrices?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="dp-q19" value="a"><span>(a) Θ(2<sup>n</sup>)</span></label><label class="opt"><input type="radio" name="dp-q19" value="b"><span>(b) Θ(n<sup>2</sup>)</span></label><label class="opt"><input type="radio" name="dp-q19" value="c"><span>(c) Θ(n<sup>3</sup>)</span></label><label class="opt"><input type="radio" name="dp-q19" value="d"><span>(d) Θ(n log n)</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (c) Θ(n<sup>3</sup>)</b></p><div class=""><p>About n<sup>2</sup>/2 cells, each tries up to n - 1 values of k. The sum is (n<sup>3</sup> - n)/6.</p>
+</div><a class="ref" href="#matrix-chain">Read: Matrix chain multiplication</a></details></article><article class="question" id="dp-q20" data-kind="fill" data-marks="2" data-group="num" data-key="13"><h3>Question 20 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>Cities 0, 1, 2 with distances d(0,1) = 4, d(1,2) = 3, d(2,0) = 6 (the same in both directions). How long is the shortest tour?</p>
+<form novalidate><div class="fill"><label for="dp-q20-in">Your answer</label><input id="dp-q20-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 13</b></p><div class=""><p>With three cities there is only one tour (and its reverse): 4 + 3 + 6 = 13.</p>
+</div><a class="ref" href="#tsp">Read: Travelling salesman with DP</a></details></article><article class="question" id="dp-q21" data-kind="fill" data-marks="2" data-group="num" data-key="17"><h3>Question 21 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>Distances: 0-1: 2, 0-2: 9, 0-3: 6, 1-2: 4, 1-3: 7, 2-3: 5 (the same in both directions). How long is the shortest tour through 0, 1, 2, 3?</p>
+<form novalidate><div class="fill"><label for="dp-q21-in">Your answer</label><input id="dp-q21-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 17</b></p><div class=""><p>There are three different tours: 0-1-2-3-0: 2 + 4 + 5 + 6 = 17. 0-1-3-2-0: 2 + 7 + 5 + 9 = 23. 0-2-1-3-0: 9 + 4 + 7 + 6 = 26.</p>
+</div><a class="ref" href="#tsp">Read: Travelling salesman with DP</a></details></article><article class="question" id="dp-q22" data-kind="mcq" data-marks="1" data-group="mcq" data-key="c"><h3>Question 22 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>What is the time of the Held-Karp DP for the TSP with n cities?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="dp-q22" value="a"><span>(a) Θ(2<sup>n</sup>/n)</span></label><label class="opt"><input type="radio" name="dp-q22" value="b"><span>(b) Θ(n!)</span></label><label class="opt"><input type="radio" name="dp-q22" value="c"><span>(c) Θ(n<sup>2</sup>·2<sup>n</sup>)</span></label><label class="opt"><input type="radio" name="dp-q22" value="d"><span>(d) Θ(n<sup>3</sup>)</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (c) Θ(n<sup>2</sup>·2<sup>n</sup>)</b></p><div class=""><p>About n·2<sup>n</sup> states (S, j). Each state tries up to n cities k.</p>
+</div><a class="ref" href="#tsp">Read: Travelling salesman with DP</a></details></article><article class="question" id="dp-q23" data-kind="fill" data-marks="2" data-group="error"><h3>Question 23 · Find the mistake · 2 marks <span class="q-state"></span></h3><p>A student fills the LCS table with this code. What is the mistake?</p>
+<pre tabindex="0"><code><span class="kw">if</span> (x[i - <span class="nu">1</span>] == y[j - <span class="nu">1</span>])
+    c[i][j] = max(c[i - <span class="nu">1</span>][j], c[i][j - <span class="nu">1</span>]) + <span class="nu">1</span>;
+<span class="kw">else</span>
+    c[i][j] = max(c[i - <span class="nu">1</span>][j], c[i][j - <span class="nu">1</span>]);</code></pre>
+<details class="answer"><summary>Show the answer</summary><div class=""><p>For equal letters we must take the cell <strong>up left</strong>: c[i - 1][j - 1] + 1. With the student's code one letter can be counted two times. Example: X = A, Y = AA. The right answer is 1, but the code gives 2.</p>
+</div><a class="ref" href="#lcs">Read: Longest common subsequence (LCS)</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="dp-q24" data-kind="fill" data-marks="2" data-group="e2"><h3>Question 24 · Exam question, 2 marks <span class="q-state"></span></h3><p>What are overlapping subproblems? Give an example.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p>The same small problem is needed several times during the recursion. <em>(1 mark)</em> Example: plain recursion for F(5) computes F(3) two times and F(2) three times. <em>(1 mark)</em></p>
+</div><a class="ref" href="#idea">Read: The idea</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="dp-q25" data-kind="fill" data-marks="2" data-group="e2"><h3>Question 25 · Exam question, 2 marks <span class="q-state"></span></h3><p>Compare greedy and dynamic programming for the knapsack problem.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p>Fractional knapsack: greedy by value per weight gives the best answer in Θ(n log n). <em>(1 mark)</em> 0/1 knapsack: greedy can fail. DP compares &quot;take&quot; and &quot;do not take&quot; for each item and capacity and is always right, in Θ(nW). <em>(1 mark)</em></p>
+</div><a class="ref" href="#compare">Read: Greedy, divide and conquer, or DP?</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="dp-q26" data-kind="fill" data-marks="5" data-group="e5"><h3>Question 26 · Exam question, 5 marks <span class="q-state"></span></h3><p>Describe the dynamic programming approach for Fibonacci numbers. Compare it with plain recursion.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><ol>
+<li>Recurrence: F(n) = F(n - 1) + F(n - 2), F(0) = 0, F(1) = 1. <em>(1 mark)</em></li>
+<li>Plain recursion solves the same problems again and again: the number of calls grows like 1.618<sup>n</sup>. <em>(1 mark)</em></li>
+<li>DP stores each value. Bottom-up: f[0] = 0; f[1] = 1; for i = 2 to n: f[i] = f[i - 1] + f[i - 2]. <em>(1 mark)</em></li>
+<li>Example for n = 7: 0 1 1 2 3 5 8 13. <em>(1 mark)</em></li>
+<li>Time Θ(n). Space Θ(n), or O(1) if we keep only the last two values. <em>(1 mark)</em></li>
+</ol>
+</div><a class="ref" href="#fibonacci">Read: First example: Fibonacci</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="dp-q27" data-kind="fill" data-marks="5" data-group="e5"><h3>Question 27 · Exam question, 5 marks <span class="q-state"></span></h3><p>Write the recurrence for the LCS. Fill the table for X = ACB and Y = ABC and give one LCS.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p><strong>Recurrence</strong> <em>(2 marks)</em>: L[i][j] = 0 if i = 0 or j = 0; L[i - 1][j - 1] + 1 if x<sub>i</sub> = y<sub>j</sub>; otherwise max(L[i - 1][j], L[i][j - 1]).</p>
+<p><strong>Table</strong> <em>(2 marks)</em>:</p>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>X \ Y</th>
+<th>–</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>–</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>A</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>C</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>B</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Result</strong> <em>(1 mark)</em>: length 2. AB and AC are both right.</p>
+</div><a class="ref" href="#lcs">Read: Longest common subsequence (LCS)</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="dp-q28" data-kind="fill" data-marks="10" data-group="e10"><h3>Question 28 · Exam question, 10 marks <span class="q-state"></span></h3><p>Solve the 0/1 knapsack with DP: W = 6, items (value, weight): P (5, 1), Q (9, 3), R (11, 4), S (12, 5). Give the recurrence, the table, the best value and the items.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p><strong>Recurrence</strong> <em>(2 marks)</em>: K[i][c] is the best value with the first i items and capacity c. K[i][c] = K[i - 1][c] if w<sub>i</sub> &gt; c, otherwise max(K[i - 1][c], K[i - 1][c - w<sub>i</sub>] + v<sub>i</sub>). K[0][c] = 0.</p>
+<p><strong>Table</strong> <em>(5 marks)</em>:</p>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>P (5, 1)</td>
+<td>0</td>
+<td>5</td>
+<td>5</td>
+<td>5</td>
+<td>5</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Q (9, 3)</td>
+<td>0</td>
+<td>5</td>
+<td>5</td>
+<td>9</td>
+<td>14</td>
+<td>14</td>
+<td>14</td>
+</tr>
+<tr>
+<td>R (11, 4)</td>
+<td>0</td>
+<td>5</td>
+<td>5</td>
+<td>9</td>
+<td>14</td>
+<td>16</td>
+<td>16</td>
+</tr>
+<tr>
+<td>S (12, 5)</td>
+<td>0</td>
+<td>5</td>
+<td>5</td>
+<td>9</td>
+<td>14</td>
+<td>16</td>
+<td>17</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Best value</strong> <em>(1 mark)</em>: K[4][6] = 17.</p>
+<p><strong>Items</strong> <em>(1 mark)</em>: 17 ≠ 16, so S is taken, capacity 6 - 5 = 1. K[3][1] = K[2][1] = K[1][1] = 5: R and Q are not taken. K[1][1] = 5 ≠ 0: P is taken. Items P and S, weight 6, value 17.</p>
+<p><strong>Time</strong> <em>(1 mark)</em>: Θ(nW).</p>
+</div><a class="ref" href="#knapsack">Read: 0/1 knapsack</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="dp-q29" data-kind="fill" data-marks="10" data-group="e10"><h3>Question 29 · Exam question, 10 marks <span class="q-state"></span></h3><p>Find the best order for the matrix chain with p = 6, 2, 5, 3, 4 (four matrices). Show the table and the brackets. Derive the time.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p><strong>Recurrence</strong> <em>(2 marks)</em>: m[i][j] is the smallest cost for the product A<sub>i</sub> · … · A<sub>j</sub>. m[i][j] = min over i ≤ k &lt; j of (m[i][k] + m[k + 1][j] + p<sub>i-1</sub> p<sub>k</sub> p<sub>j</sub>), m[i][i] = 0.</p>
+<p><strong>Length 2</strong> <em>(2 marks)</em>: m[1][2] = 6·2·5 = 60. m[2][3] = 2·5·3 = 30. m[3][4] = 5·3·4 = 60.</p>
+<p><strong>Length 3</strong> <em>(2 marks)</em>: m[1][3] = min(0 + 30 + 6·2·3 = 66, 60 + 0 + 6·5·3 = 150) = 66, k = 1. m[2][4] = min(0 + 60 + 2·5·4 = 100, 30 + 0 + 2·3·4 = 54) = 54, k = 3.</p>
+<p><strong>Length 4</strong> <em>(2 marks)</em>: m[1][4] = min(0 + 54 + 6·2·4 = 102, 60 + 60 + 6·5·4 = 240, 66 + 0 + 6·3·4 = 138) = 102, k = 1.</p>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>m</th>
+<th>A1</th>
+<th>A2</th>
+<th>A3</th>
+<th>A4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>0</td>
+<td>60</td>
+<td>66</td>
+<td>102</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>–</td>
+<td>0</td>
+<td>30</td>
+<td>54</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>–</td>
+<td>–</td>
+<td>0</td>
+<td>60</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The best k: k[1][3] = 1, k[2][4] = 3, k[1][4] = 1.</p>
+<p><strong>Brackets</strong> <em>(1 mark)</em>: A1 ((A2 A3) A4). Cost 102.</p>
+<p><strong>Time</strong> <em>(1 mark)</em>: about n<sup>2</sup>/2 cells, each with up to n - 1 values of k. The exact number is (n<sup>3</sup> - n)/6: Θ(n<sup>3</sup>).</p>
+</div><a class="ref" href="#matrix-chain">Read: Matrix chain multiplication</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="dp-q30" data-kind="fill" data-marks="5" data-group="code"><h3>Question 30 · Write a program · 5 marks <span class="q-state"></span></h3><p>A staircase has n steps. You go up 1 or 2 steps at a time. Write a C function <code>long ways(int n)</code> that returns the number of different ways. What is ways(5)?</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p>The last move is 1 step or 2 steps: ways(n) = ways(n - 1) + ways(n - 2), with ways(0) = 1 and ways(1) = 1.</p>
+<pre tabindex="0"><code><span class="kw">long</span> ways(<span class="kw">int</span> n)
+{
+    <span class="cm">/* ways(0) and ways(1) */</span>
+    <span class="kw">long</span> <span class="kw">long</span> a = <span class="nu">1</span>, b = <span class="nu">1</span>;
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">2</span>; i &lt;= n; i++) {
+        <span class="kw">long</span> <span class="kw">long</span> next = a + b;
+        a = b;
+        b = next;
+    }
+    <span class="kw">return</span> b;
+}</code></pre>
+<p>ways(5) = 8: the values are 1, 1, 2, 3, 5, 8. Time Θ(n), space O(1).</p>
+</div><a class="ref" href="#recipe">Read: The recipe</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article></section><section class="panel" id="test" data-panel="test" role=tabpanel aria-labelledby=tab-test><h2 id="chapter-test">Chapter test</h2><p>10 questions. The site marks them. Your answers stay in this browser if you close the page.<noscript> JavaScript is switched off: the site cannot mark your answers. Open "Show the answer" below each question.</noscript> There is no time limit.</p><p class="test-bar"><span class="test-count">0 of 10 answered</span></p><div class="test-result" hidden></div><form novalidate><article class="question" id="dp-t1" data-kind="mcq" data-marks="1" data-group="mcq" data-key="b"><h3>Question 1 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Merge sort is not a dynamic programming algorithm. Why?</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="dp-t1" value="a"><span>(a) It has no recursion.</span></label><label class="opt"><input type="radio" name="dp-t1" value="b"><span>(b) Its small problems are all different.</span></label><label class="opt"><input type="radio" name="dp-t1" value="c"><span>(c) It needs extra memory.</span></label><label class="opt"><input type="radio" name="dp-t1" value="d"><span>(d) It is too slow.</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (b) Its small problems are all different.</b></p><div class=""><p>There are no overlapping subproblems, so there is nothing to store and use again.</p>
+</div><a class="ref" href="#idea">Read: The idea</a></details></article><article class="question" id="dp-t2" data-kind="fill" data-marks="2" data-group="num" data-key="15"><h3>Question 2 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>How many calls does plain recursion make for F(5)? (The first call counts too.)</p>
+<div class="fill"><label for="dp-t2-in">Your answer</label><input id="dp-t2-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 15</b></p><div class=""><p>1, 1, 3, 5, 9, 15.</p>
+</div><a class="ref" href="#fibonacci">Read: First example: Fibonacci</a></details></article><article class="question" id="dp-t3" data-kind="fill" data-marks="2" data-group="num" data-key="13"><h3>Question 3 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>0/1 knapsack, W = 5. Items (value, weight): (6, 2), (7, 3), (10, 4). What is the best value?</p>
+<div class="fill"><label for="dp-t3-in">Your answer</label><input id="dp-t3-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 13</b></p><div class=""><p>Items 1 and 2: 6 + 7 = 13, weight 5. Item 3 alone gives 10.</p>
+</div><a class="ref" href="#knapsack">Read: 0/1 knapsack</a></details></article><article class="question" id="dp-t4" data-kind="mcq" data-marks="1" data-group="mcq" data-key="d"><h3>Question 4 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>What is the time of the DP for the 0/1 knapsack?</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="dp-t4" value="a"><span>(a) Θ(2<sup>n</sup>)</span></label><label class="opt"><input type="radio" name="dp-t4" value="b"><span>(b) Θ(n + W)</span></label><label class="opt"><input type="radio" name="dp-t4" value="c"><span>(c) Θ(n log n)</span></label><label class="opt"><input type="radio" name="dp-t4" value="d"><span>(d) Θ(nW)</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (d) Θ(nW)</b></p><div class=""><p>(n + 1)(W + 1) cells, each in constant time.</p>
+</div><a class="ref" href="#knapsack">Read: 0/1 knapsack</a></details></article><article class="question" id="dp-t5" data-kind="fill" data-marks="2" data-group="num" data-key="4"><h3>Question 5 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>What is the length of an LCS of BANANA and ATANA?</p>
+<div class="fill"><label for="dp-t5-in">Your answer</label><input id="dp-t5-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 4</b></p><div class=""><p>AANA: A·T·A·N·A without T is AANA, and BANANA has A, A, N, A in this order. That makes 4.</p>
+</div><a class="ref" href="#lcs">Read: Longest common subsequence (LCS)</a></details></article><article class="question" id="dp-t6" data-kind="mcq" data-marks="1" data-group="mcq" data-key="b"><h3>Question 6 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>x<sub>i</sub> = y<sub>j</sub>. What is L[i][j]?</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="dp-t6" value="a"><span>(a) L[i - 1][j] + 1</span></label><label class="opt"><input type="radio" name="dp-t6" value="b"><span>(b) L[i - 1][j - 1] + 1</span></label><label class="opt"><input type="radio" name="dp-t6" value="c"><span>(c) max(L[i - 1][j], L[i][j - 1])</span></label><label class="opt"><input type="radio" name="dp-t6" value="d"><span>(d) L[i][j - 1] + 1</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (b) L[i - 1][j - 1] + 1</b></p><div class=""><p>The equal letter is the last letter of the LCS. Before it we need the LCS of both shorter words.</p>
+</div><a class="ref" href="#lcs">Read: Longest common subsequence (LCS)</a></details></article><article class="question" id="dp-t7" data-kind="fill" data-marks="2" data-group="num" data-key="330"><h3>Question 7 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>Matrix chain with p = 5, 10, 3, 12. What is the smallest number of multiplications?</p>
+<div class="fill"><label for="dp-t7-in">Your answer</label><input id="dp-t7-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 330</b></p><div class=""><p>(A1 A2) A3: 5·10·3 + 5·3·12 = 150 + 180 = 330. A1 (A2 A3): 10·3·12 + 5·10·12 = 360 + 600 = 960.</p>
+</div><a class="ref" href="#matrix-chain">Read: Matrix chain multiplication</a></details></article><article class="question" id="dp-t8" data-kind="fill" data-marks="2" data-group="num" data-key="6"><h3>Question 8 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>Rod cutting with prices 1, 5, 6 for the lengths 1, 2, 3. What is the best price for length 3?</p>
+<div class="fill"><label for="dp-t8-in">Your answer</label><input id="dp-t8-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 6</b></p><div class=""><p>1 + 5 = 6 or one piece of length 3: 6. 1 + 1 + 1 = 3 is less.</p>
+</div><a class="ref" href="#recipe">Read: The recipe</a></details></article><article class="question" id="dp-t9" data-kind="mcq" data-marks="1" data-group="mcq" data-key="b"><h3>Question 9 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Which algorithm for the TSP is always right and faster than trying all (n - 1)! orders for large n?</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="dp-t9" value="a"><span>(a) always go to the nearest city</span></label><label class="opt"><input type="radio" name="dp-t9" value="b"><span>(b) the dynamic programming of Held and Karp</span></label><label class="opt"><input type="radio" name="dp-t9" value="c"><span>(c) sort the cities by distance</span></label><label class="opt"><input type="radio" name="dp-t9" value="d"><span>(d) merge sort on the cities</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (b) the dynamic programming of Held and Karp</b></p><div class=""><p>Θ(n<sup>2</sup>·2<sup>n</sup>) is much less than (n - 1)! for large n. &quot;Nearest city&quot; is a heuristic and can be wrong.</p>
+</div><a class="ref" href="#tsp">Read: Travelling salesman with DP</a></details></article><article class="question" id="dp-t10" data-kind="mcq" data-marks="1" data-group="mcq" data-key="c"><h3>Question 10 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Which sentence is right?</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="dp-t10" value="a"><span>(a) DP never needs memory.</span></label><label class="opt"><input type="radio" name="dp-t10" value="b"><span>(b) DP works only for problems with numbers.</span></label><label class="opt"><input type="radio" name="dp-t10" value="c"><span>(c) DP needs optimal substructure.</span></label><label class="opt"><input type="radio" name="dp-t10" value="d"><span>(d) Greedy always gives the same answer as DP.</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (c) DP needs optimal substructure.</b></p><div class=""><p>Without optimal substructure we cannot build a best answer from best answers of smaller problems.</p>
+</div><a class="ref" href="#compare">Read: Greedy, divide and conquer, or DP?</a></details></article><p class="test-note notice" role="status" style="background:none;padding:0"></p><button type="submit" class="primary big test-end">Finish the test</button><button type="button" class="big test-again" hidden>Do the test again</button></form></section><section class="panel" id="sheet" data-panel="sheet" aria-label=Summary><p class="no-print"><button type="button" class="print primary">Print this page</button> <a class="action" href="#learn">Back to the lesson</a></p><h2 id="summary">Dynamic Programming: one-page summary</h2><p><strong>DP = solve each small problem once and store it.</strong> Needs optimal substructure and overlapping subproblems. Top-down: recursion with a memory. Bottom-up: table with loops.</p>
+<p><strong>Five steps:</strong> meaning of a cell, recurrence, base case, order, go back for the choices. Time = cells × time for one cell.</p>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Recurrence</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rod cutting</td>
+<td>r[j] = max<sub>i</sub> (p<sub>i</sub> + r[j - i])</td>
+<td>Θ(n<sup>2</sup>)</td>
+</tr>
+<tr>
+<td>0/1 knapsack (whole-number weights)</td>
+<td>K[i][c] = max(K[i-1][c], K[i-1][c - w<sub>i</sub>] + v<sub>i</sub>)</td>
+<td>Θ(nW)</td>
+</tr>
+<tr>
+<td>LCS</td>
+<td>equal: L[i-1][j-1] + 1; different: max(up, left)</td>
+<td>Θ(mn)</td>
+</tr>
+<tr>
+<td>Matrix chain</td>
+<td>m[i][j] = min<sub>k</sub> (m[i][k] + m[k+1][j] + p<sub>i-1</sub> p<sub>k</sub> p<sub>j</sub>)</td>
+<td>Θ(n<sup>3</sup>)</td>
+</tr>
+<tr>
+<td>TSP</td>
+<td>g(S, j) = min<sub>k</sub> (g(S without j, k) + d(k, j))</td>
+<td>Θ(n<sup>2</sup> 2<sup>n</sup>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Knapsack, go back:</strong> K[i][c] ≠ K[i-1][c] means: item i is taken, c = c - w<sub>i</sub>.</p>
+<p><strong>LCS, go back:</strong> equal letters: take the letter and go up left. Otherwise go to the larger neighbour (up or left). If both are equal, take either one: the length is the same, but the word can be another one.</p>
+<div class="box warn"><b>Traps</b><ul>
+<li>Θ(nW) is <strong>pseudo-polynomial</strong>: exponential in the number of bits of W. The 0/1 knapsack is NP-hard.</li>
+<li>If the item does not fit, copy the value from above.</li>
+<li>LCS, equal letters: the cell <strong>up left</strong> + 1, not the maximum + 1.</li>
+<li>Matrix chain: A<sub>i</sub> is p<sub>i-1</sub> × p<sub>i</sub>. Four matrices need five numbers.</li>
+<li>Subsequence: gaps are allowed. Substring: no gaps.</li>
+</ul>
+</div>
+</section><nav class="pager" aria-label="Other chapters"><a href="greedy.html">← Greedy Algorithms</a><a href="backtracking.html">Backtracking and Branch and Bound →</a></nav><p class="footer">Array positions are counted from 0, as in C. The theory follows Cormen, Leiserson, Rivest and Stein, <i>Introduction to Algorithms</i>, 4th edition (CLRS). The text here is original.</p></main></body></html>

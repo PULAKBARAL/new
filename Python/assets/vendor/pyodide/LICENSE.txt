@@ -1,0 +1,7 @@
+Pyodide 314.0.8 is distributed under the Mozilla Public License 2.0.
+Licence text: https://www.mozilla.org/en-US/MPL/2.0/
+Source code: https://github.com/pyodide/pyodide
+
+These files are unmodified copies from the npm package "pyodide".
+The Python standard library inside python_stdlib.zip is covered by the
+Python Software Foundation License: https://docs.python.org/3/license.html

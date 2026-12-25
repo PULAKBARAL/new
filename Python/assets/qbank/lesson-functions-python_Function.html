@@ -1,0 +1,631 @@
+<div>
+            <h2>1 Introduction to Functions</h2>
+            <p>In programming, a function is a named, self-contained block of reusable code designed to perform a specific task. Think of functions as mini-programs within your main program. They take some input (called arguments), process it according to a set of instructions, and often produce an output (called a return value).</p>
+            <p>Functions are fundamental building blocks in Python and most other programming languages. Their primary purpose is to organize code, making programs more structured, efficient, and easier to manage. By encapsulating a sequence of operations under a single name, functions allow programmers to execute that sequence multiple times without rewriting the code, promoting the crucial principle of code reusability. This concept is often referred to as &quot;Don&#x27;t Repeat Yourself (DRY).&quot;</p>
+
+            <h2>2 Types of Functions in Python</h2>
+            <p>Python provides different categories of functions, each serving a distinct purpose. Understanding these three main types is essential:</p>
+
+            <h3>1. Built-in Functions:</h3>
+            <p>These functions are pre-defined within the Python interpreter itself and are always available for use without needing to import any special modules. They perform common, fundamental tasks. Examples include:</p>
+            <ul>
+                <li><code>print()</code>: Displays output to the console.</li>
+                <li><code>input()</code>: Reads input from the user.</li>
+                <li><code>len()</code>: Returns the length (number of items) of an object like a string, list, or tuple.</li>
+                <li><code>type()</code>: Returns the data type of an object.</li>
+                <li><code>int()</code>, <code>float()</code>, <code>str()</code>: Convert values to integer, float, or string types, respectively.</li>
+                <li><code>range()</code>: Generates a sequence of numbers, often used in loops.</li>
+                <li><code>max()</code>, <code>min()</code>: Find the maximum or minimum value in an iterable or among arguments.</li>
+                <li><code>sum()</code>: Calculates the sum of items in an iterable.</li>
+            </ul>
+
+            <h3>2. Functions Defined in Modules:</h3>
+            <p>Python comes with a rich standard library organized into modules. A module is essentially a file containing Python definitions and statements (including functions). To use functions from a module, you first need to import that module into your program using the <code>import</code> statement. Examples include:</p>
+            <ul>
+                <li>Functions in the <code>math</code> module (e.g., <code>math.sqrt()</code>, <code>math.pow()</code>, <code>math.sin()</code>, <code>math.ceil()</code>) for mathematical calculations.</li>
+                <li>Functions in the <code>random</code> module (e.g., <code>random.random()</code>, <code>random.randint()</code>, <code>random.choice()</code>) for generating random numbers or making random selections.</li>
+                <li>Functions in the <code>statistics</code> module (e.g., <code>statistics.mean()</code>, <code>statistics.median()</code>) for statistical calculations.</li>
+            </ul>
+
+            <h3>3. User-Defined Functions (UDFs):</h3>
+            <p>These are functions created by the programmer to perform specific tasks tailored to the program&#x27;s needs. UDFs are the core focus when learning about function concepts like definition, calling, parameters, scope, and return values. They allow you to encapsulate your own logic into reusable units.</p>
+        </div><div>
+            <h2>3 User-Defined Functions (UDFs)</h2>
+            <p>User-defined functions (UDFs) are functions written by programmers to perform specific tasks within their applications. They are a cornerstone of structured and efficient programming in Python.</p>
+
+            <h3>3.1 Need and Advantages</h3>
+            <p>While Python&#x27;s built-in functions and standard library modules provide a vast array of tools, programmers often need to create custom logic or repeat specific sequences of operations. Defining your own functions offers several significant advantages:</p>
+            <ul>
+                <li><strong>Modularity:</strong> Functions allow you to break down large, complex programs into smaller, more manageable, and logical units. Each function handles a specific sub-task, making the overall program structure clearer and easier to understand. This separation of concerns simplifies development and maintenance.</li>
+                <li><strong>Reusability:</strong> Once a function is defined, it can be called (invoked) multiple times from different parts of the program or even imported into other programs. This eliminates the need to write the same code block repeatedly, saving time, reducing errors, and making the codebase more concise.</li>
+                <li><strong>Readability:</strong> Giving a function a descriptive name makes the code easier to read and understand. Instead of seeing a block of potentially complex code, a reader sees a function call like <code>calculate_area(length, width)</code>, which clearly indicates the code&#x27;s purpose.</li>
+                <li><strong>Maintainability:</strong> When changes or bug fixes are needed for a specific task, you only need to modify the code within the corresponding function. This change is then reflected everywhere the function is called, simplifying updates and reducing the risk of introducing errors in multiple places.</li>
+                <li><strong>Abstraction:</strong> Functions hide the internal implementation details of a task. Code that calls the function only needs to know what the function does (its interface: arguments and return value), not how it does it.</li>
+            </ul>
+
+            <h3>3.2 Syntax of Defining a Function</h3>
+            <p>Defining a function in Python involves a specific structure using the <code>def</code> keyword.</p>
+            <pre><code>def function_name(parameter1, parameter2,...):
+    &quot;&quot;&quot;Optional docstring explaining what the function does.&quot;&quot;&quot;
+    # Function body: indented block of statements
+    statement1
+    statement2
+    return optional_return_value # Optional return statement</code></pre>
+            <p>Let&#x27;s break down the components:</p>
+            <ol>
+                <li><strong><code>def</code> Keyword:</strong> Marks the beginning of a function definition.</li>
+                <li><strong><code>function_name</code>:</strong> A unique identifier for the function. It follows standard Python naming conventions (typically lowercase with underscores between words, e.g., <code>calculate_sum</code>). The name should be descriptive of the function&#x27;s purpose.</li>
+                <li><strong>Parentheses <code>()</code>:</strong> Required after the function name. They enclose the list of parameters the function accepts. If the function takes no input, the parentheses are still required but remain empty (e.g., <code>def greet():</code>).</li>
+                <li><strong>Parameters (Optional):</strong> Variables listed inside the parentheses, separated by commas (e.g., <code>parameter1, parameter2</code>). These act as placeholders for the input values (arguments) that will be passed to the function when it&#x27;s called. Parameters are local variables within the function&#x27;s scope.</li>
+                <li><strong>Colon <code>:</code>:</strong> Marks the end of the function header (the <code>def</code> line).</li>
+                <li><strong>Indented Function Body:</strong> The block of code statements that define what the function does. This block must be indented (typically four spaces) relative to the <code>def</code> line. Indentation defines the scope of the function body.</li>
+                <li><strong>Docstring (Optional but Recommended):</strong> A string literal enclosed in triple quotes (<code>&quot;&quot;&quot;Docstring goes here&quot;&quot;&quot;</code>) placed immediately after the function header. It describes the function&#x27;s purpose, arguments, and return value. While optional, docstrings are crucial for documentation and are considered good practice. Tools like <code>help()</code> can display docstrings.</li>
+                <li><strong><code>return</code> Statement (Optional):</strong> Used to send a value back from the function to the caller. If omitted, the function implicitly returns <code>None</code>.</li>
+            </ol>
+            <p>Example:</p>
+            <pre><code>def calculate_area(length, width):
+    &quot;&quot;&quot;Calculates the area of a rectangle.&quot;&quot;&quot;
+    area = length * width
+    return area</code></pre>
+
+            <h3>3.3 Calling a Function</h3>
+            <p>Defining a function only creates it; the code inside doesn&#x27;t run until the function is called (or invoked). To call a function, you use its name followed by parentheses <code>()</code>. If the function requires arguments, you provide the values inside the parentheses, corresponding to the parameters.</p>
+            <pre><code>def greet(name):
+    &quot;&quot;&quot;Prints a greeting message.&quot;&quot;&quot;
+    # this is formatted string if you do not know please ask you teacher
+    print(f&quot;Hello, {name}!&quot;)
+
+# Call the function
+greet(&quot;Class 12 Students&quot;) # Output: Hello, Class 12 Students!
+
+# Call the function defined earlier and store its return value
+rect_length = 10
+rect_width = 5
+calculated_area = calculate_area(rect_length, rect_width) # Calling calculate_area
+print(f&quot;The area is: {calculated_area}&quot;) # Output: The area is: 50</code></pre>
+            <p>When a function is called, the program&#x27;s execution transfers to the function&#x27;s body, executes its statements, and then (usually) returns to the point right after the call.</p>
+        </div><div>
+            <h2>4 Arguments and Parameters</h2>
+            <p>Although often used interchangeably in casual conversation, &quot;parameters&quot; and &quot;arguments&quot; have distinct meanings in the context of functions. Understanding this distinction is crucial for correctly defining and calling functions.</p>
+            <ul>
+                <li><strong>Parameters:</strong> These are the variable names listed inside the parentheses in a function&#x27;s definition (<code>def</code> statement). They act as placeholders for the inputs the function expects to receive. Parameters are essentially local variables within the function&#x27;s scope.
+                    <pre><code># num1 and num2 are PARAMETERS
+def add_numbers(num1, num2):
+    return num1 + num2</code></pre>
+                </li>
+                <li><strong>Arguments:</strong> These are the actual values that are passed to the function when it is called. These values are assigned to the corresponding parameters within the function.
+                    <pre><code># 5 and 3 are ARGUMENTS
+result = add_numbers(5, 3)
+print(result) # Output: 8</code></pre>
+                </li>
+            </ul>
+            <p>In this call, the argument <code>5</code> is passed to the parameter <code>num1</code>, and the argument <code>3</code> is passed to the parameter <code>num2</code>. Python offers several ways to pass arguments to functions, providing flexibility and clarity.</p>
+
+            <h3>4.1 Positional Arguments</h3>
+            <p>This is the most common and straightforward way to pass arguments. The arguments in the function call are matched to the parameters in the function definition based on their order (position). The first argument corresponds to the first parameter, the second argument to the second parameter, and so on.</p>
+            <ul>
+                <li><strong>Rule:</strong> The number of arguments in the call must match the number of parameters defined (unless default values are used).</li>
+                <li><strong>Rule:</strong> The order matters. Passing arguments in the wrong order can lead to logical errors or <code>TypeError</code> if the types don&#x27;t match the operations within the function.</li>
+            </ul>
+            <p>Example:</p>
+            <pre><code>def describe_pet(animal_type, pet_name):
+    &quot;&quot;&quot;Prints a description of a pet.&quot;&quot;&quot;
+    print(f&quot;I have a {animal_type} named {pet_name}.&quot;)
+
+# Correct usage:
+# &quot;dog&quot; maps to animal_type, &quot;Buddy&quot; to pet_name
+describe_pet(&quot;dog&quot;, &quot;Buddy&quot;)
+# Output: I have a dog named Buddy.
+
+# Incorrect order (logical error):
+# &quot;Buddy&quot; maps to animal_type, &quot;dog&quot; to pet_name
+describe_pet(&quot;Buddy&quot;, &quot;dog&quot;)
+# Output: I have a Buddy named dog.</code></pre>
+
+            <h3>4.2 Default Arguments</h3>
+            <p>You can assign a default value to a parameter directly in the function definition using the assignment operator (<code>=</code>).</p>
+            <ul>
+                <li><strong>Purpose:</strong> This makes the argument optional during the function call. If a value for that parameter is not provided in the call, the function uses the default value. If a value is provided, it overrides the default.</li>
+                <li><strong>Important Rule:</strong> Parameters with default values must come after any parameters without default values in the function definition.</li>
+            </ul>
+            <p>Example:</p>
+            <pre><code># exponent has a default value of 2
+def power(base, exponent=2):
+    &quot;&quot;&quot;Calculates base raised to the power of exponent.&quot;&quot;&quot;
+    return base ** exponent
+
+# Calling with only the required argument (base)
+# Uses default exponent = 2
+result1 = power(5)
+print(f&quot;5 to the power of 2 is: {result1}&quot;) # Output: 5 to the power of 2 is: 25
+
+# Calling with both arguments, overriding the default
+# Uses provided exponent = 3
+result2 = power(5, 3)
+print(f&quot;5 to the power of 3 is: {result2}&quot;) # Output: 5 to the power of 3 is: 125
+
+# Example of incorrect definition order:
+# ERROR: non-default argument follows default argument
+# def invalid_power(exponent=2, base):
+#     return base ** exponent</code></pre>
+
+            <h4>A Note on Mutable Default Arguments</h4>
+            <p>A common pitfall in Python involves using mutable objects (like lists or dictionaries) as default argument values. The default object is created only once when the function is defined, not each time it&#x27;s called. This means subsequent calls that rely on the default will modify the same object, leading to unexpected behavior.</p>
+            <p>Example (Incorrect):</p>
+            <pre><code># Incorrect: mutable default list
+def add_item(item, my_list=[]):
+    my_list.append(item)
+    return my_list
+
+print(add_item(1)) # Output: [1]
+print(add_item(2)) # Output: [1, 2] (Unexpected! Modifies the same list)
+print(add_item(3)) # Output: [1, 2, 3] (Keeps modifying the same list)</code></pre>
+            <p>To avoid this, the standard practice is to use <code>None</code> as the default and create a new mutable object inside the function if the argument is not provided:</p>
+            <p>Corrected example using None as default:</p>
+            <pre><code>def add_item_safe(item, my_list=None):
+    if my_list is None:
+        # Create a new list if none was provided
+        my_list = []
+    my_list.append(item)
+    return my_list
+
+print(add_item_safe(1)) # Output: [1]
+print(add_item_safe(2)) # Output: [2] (Correctly creates a new list)
+print(add_item_safe(3)) # Output: [3] (Correctly creates a new list)</code></pre>
+            <p>While this nuance might seem advanced, being aware of it early can prevent subtle bugs when working with default arguments.</p>
+
+            <h3>4.3 Keyword Arguments</h3>
+            <p>Keyword arguments allow you to pass arguments by explicitly specifying the parameter name followed by the value (<code>parameter_name=value</code>) in the function call.</p>
+            <ul>
+                <li><strong>Advantage:</strong> The order of keyword arguments in the function call does not matter, as Python matches them based on the parameter name.</li>
+                <li><strong>Advantage:</strong> They improve code readability, especially for functions with many parameters, as it&#x27;s clear which value corresponds to which parameter.</li>
+                <li><strong>Important Rule:</strong> Keyword arguments must follow any positional arguments in a function call. You cannot place a positional argument after a keyword argument.</li>
+            </ul>
+            <p>Example:</p>
+            <pre><code>def describe_pet(animal_type, pet_name):
+    &quot;&quot;&quot;Prints a description of a pet.&quot;&quot;&quot;
+    print(f&quot;I have a {animal_type} named {pet_name}.&quot;)
+
+# Using only keyword arguments (order doesn&#x27;t matter)
+describe_pet(pet_name=&quot;Buddy&quot;, animal_type=&quot;dog&quot;)
+# Output: I have a dog named Buddy.
+
+describe_pet(animal_type=&quot;cat&quot;, pet_name=&quot;Whiskers&quot;)
+# Output: I have a cat named Whiskers.
+
+# Mixing positional and keyword arguments (positional must come first)
+describe_pet(&quot;lizard&quot;, pet_name=&quot;Lizzy&quot;)
+# Output: I have a lizard named Lizzy.
+
+# Invalid call: positional argument after keyword argument
+# describe_pet(animal_type=&quot;bird&quot;, &quot;Polly&quot;) # SyntaxError
+# describe_pet(pet_name=&quot;Goldie&quot;, &quot;fish&quot;) # SyntaxError</code></pre>
+            <p>Understanding keyword arguments is essential for using default arguments effectively and for calling functions in a more flexible and readable way.</p>
+
+            <h3>4.4 Combining Argument Types</h3>
+            <p>You can define and call functions using a combination of positional, default, and keyword arguments, provided you follow the ordering rules:</p>
+            <ol>
+                <li><strong>Function Definition Order:</strong> Non-default (positional) parameters first, followed by default parameters.
+                    <pre><code>def example_func(pos1, pos2, def1=&quot;default_val1&quot;, def2=&quot;default_val2&quot;):
+    # Function body
+    pass</code></pre>
+                </li>
+                <li><strong>Function Call Order:</strong> Positional arguments first, followed by keyword arguments.
+                    <pre><code># Valid calls:
+example_func(1, 2) # Uses defaults for def1, def2
+example_func(1, 2, &quot;new_val1&quot;) # Uses default for def2
+example_func(1, 2, &quot;new_val1&quot;, &quot;new_val2&quot;) # No defaults used
+example_func(1, 2, def2=&quot;new_val2&quot;) # Uses default for def1, keyword for def2
+example_func(pos2=2, pos1=1, def1=&quot;new_val1&quot;) # All keyword arguments
+example_func(1, pos2=2, def1=&quot;new_val1&quot;) # Mixed positional and keyword</code></pre>
+                </li>
+            </ol>
+            <p>Note: While Python supports arbitrary argument lists (<code>*args</code> for positional and <code>**kwargs</code> for keyword) to handle an unknown number of arguments. (Out of Syllabus)</p>
+        </div><div>
+            <h2>5 The <code>return</code> Statement</h2>
+            <p>The <code>return</code> statement plays a critical role in functions by allowing them to send a result back to the part of the program that called them. It acts as the communication channel from the function&#x27;s isolated environment back to the main program flow.</p>
+
+            <h3>5.1 Purpose of <code>return</code></h3>
+            <ul>
+                <li><strong>Sending Values Back:</strong> The primary purpose of <code>return</code> is to output a value or object from the function. This value can then be stored in a variable, used in calculations, passed to another function, or printed.</li>
+                <li><strong>Terminating Function Execution:</strong> When a <code>return</code> statement is encountered, the execution of the current function stops immediately. Any code within the function that comes after the <code>return</code> statement will not be executed.</li>
+            </ul>
+            <p>A <code>return</code> statement consists of the <code>return</code> keyword, optionally followed by an expression or value(s) to be returned. It can only be used inside a function definition; using it elsewhere results in a <code>SyntaxError</code>.</p>
+
+            <h3>5.2 Returning a Single Value</h3>
+            <p>Functions often perform a calculation or operation and return a single result. This is achieved by placing the value or an expression evaluating to the value after the <code>return</code> keyword.</p>
+            <p>Example:</p>
+            <pre><code>def calculate_square(number):
+    &quot;&quot;&quot;Calculates the square of a number.&quot;&quot;&quot;
+    result = number * number
+    return result # Returns the single calculated value
+
+# Call the function and store the returned value
+num = 5
+square_of_num = calculate_square(num)
+print(f&quot;The square of {num} is {square_of_num}&quot;) # Output: The square of 5 is 25
+
+# The return value can be used directly in expressions
+print(f&quot;Square of 4 plus 10 is: {calculate_square(4) + 10}&quot;) # Output: Square of 4 plus 10 is: 26</code></pre>
+
+            <h3>5.3 Returning Multiple Values</h3>
+            <p>Python functions have the convenient ability to return multiple values simultaneously. This is done by listing the values after the <code>return</code> keyword, separated by commas. When multiple values are returned this way, Python automatically packs them into a tuple. A tuple is an ordered, immutable sequence.</p>
+            <p>Example:</p>
+            <pre><code>import math
+
+def circle_stats(radius):
+    &quot;&quot;&quot;Calculates the area and circumference of a circle.&quot;&quot;&quot;
+    area = math.pi * radius * radius
+    circumference = 2 * math.pi * radius
+    return area, circumference # Returning two values
+
+# Calling the function
+stats = circle_stats(10)
+
+# The returned value is a tuple
+print(stats) # Output: (314.1592653589793, 62.83185307179586)
+print(type(stats)) # Output: &lt;class &#x27;tuple&#x27;&gt;</code></pre>
+            <p>While tuples are the default, you can explicitly return other collection types like lists or dictionaries if needed by constructing them within the function. However, returning comma-separated values is the most common idiom for multiple return values, leveraging Python&#x27;s tuple packing and unpacking features.</p>
+
+            <h3>5.4 Functions Without an Explicit <code>return</code> (Implicit None Return)</h3>
+            <p>Not all functions need to return a specific value. Some functions are designed primarily to perform an action or cause a side effect, such as printing output to the screen. If a function definition does not include a <code>return</code> statement, or if it includes a <code>return</code> statement without any expression following it (a &quot;bare return&quot;), the function automatically returns a special Python value called <code>None</code> when it finishes executing. <code>None</code> is a unique object of type <code>NoneType</code> used to represent the absence of a value.</p>
+            <p>Example:</p>
+            <pre><code>def display_message(message):
+    &quot;&quot;&quot;Prints a message to the console.&quot;&quot;&quot;
+    print(message)
+    # No explicit return statement here
+
+# Call the function
+display_message(&quot;This function prints but doesn&#x27;t return a value.&quot;)
+# Output: This function prints but doesn&#x27;t return a value.
+
+# Assign the result of the call to a variable
+result = display_message(&quot;Checking the return value.&quot;)
+# Output: Checking the return value.
+
+print(f&quot;The return value is: {result}&quot;)
+# Output: The return value is: None
+
+print(f&quot;The type of the return value is: {type(result)}&quot;)
+# Output: The type of the return value is: &lt;class &#x27;NoneType&#x27;&gt;</code></pre>
+            <p>It&#x27;s important to distinguish between functions that compute and return a value (which can be used in expressions) and functions that perform actions (which implicitly return <code>None</code>). Trying to use the <code>None</code> returned by an action-performing function in a calculation will usually result in a <code>TypeError</code>. Understanding the <code>return</code> statement&#x27;s behavior, including the implicit <code>None</code>, is essential for correctly using and combining functions in your programs.</p>
+        </div><div>
+            <h2>6 Flow of Execution in Function Calls</h2>
+            <p>Understanding how Python executes code involving functions is crucial. The execution doesn&#x27;t always proceed strictly from top to bottom; function calls introduce detours in the program&#x27;s flow.</p>
+
+            <h3>6.1 Definition vs. Call</h3>
+            <p>First, it&#x27;s vital to distinguish between defining a function and calling it:</p>
+            <ul>
+                <li><strong>Function Definition (<code>def</code>...):</strong> When Python encounters a <code>def</code> statement, it creates a function object and associates it with the specified function name. However, the code inside the function&#x27;s body is not executed at this point. Python simply records the function&#x27;s existence and its code.</li>
+                <li><strong>Function Call (<code>function_name(...)</code>):</strong> The code inside the function body is executed only when the function is explicitly called using its name followed by parentheses.</li>
+            </ul>
+
+            <h3>6.2 Step-by-Step Execution Trace</h3>
+            <p>The flow of execution when a function is called follows these steps:</p>
+            <ol>
+                <li><strong>Sequential Execution:</strong> The program executes statements one by one from the top of the file downwards.</li>
+                <li><strong>Function Call Encountered:</strong> When the execution reaches a line containing a function call (e.g., <code>result = my_function(arg)</code>), the current flow is temporarily paused.</li>
+                <li><strong>Jump to Function:</strong> Control jumps from the point of the call to the first line inside the body of the called function (<code>my_function</code>).</li>
+                <li><strong>Argument Passing:</strong> The values provided as arguments in the call (e.g., <code>arg</code>) are assigned to the corresponding parameters defined in the function&#x27;s header.</li>
+                <li><strong>Function Body Execution:</strong> The statements within the function&#x27;s body are executed sequentially, from top to bottom. This might include calculations, printing, or even calling other functions.</li>
+                <li><strong>Return Encountered or End Reached:</strong> Execution within the function continues until either:
+                    <ul>
+                        <li>A <code>return</code> statement is executed.</li>
+                        <li>The end of the function&#x27;s indented body is reached (if there&#x27;s no explicit <code>return</code>).</li>
+                    </ul>
+                </li>
+                <li><strong>Jump Back:</strong> Control jumps back to the point in the code immediately following the original function call.</li>
+                <li><strong>Return Value Assignment (if any):</strong> If the function returned a value, that value effectively replaces the function call expression (e.g., the value returned by <code>my_function(arg)</code> is assigned to <code>result</code>). If the function returned <code>None</code> (explicitly or implicitly), <code>None</code> is used.</li>
+                <li><strong>Resume Execution:</strong> The program resumes executing the subsequent statements from where it left off.</li>
+            </ol>
+
+            <h3>6.3 Visualizing the Flow</h3>
+            <p>Consider this example involving one function calling another:</p>
+            <pre><code># Line 1: Define func_b
+def func_b(y):
+    # Line 2: Inside func_b
+    print(&quot; -&gt; Entering func_b&quot;)
+    result = y * 2
+    # Line 3: Return from func_b
+    print(&quot; &lt;- Leaving func_b&quot;)
+    return result
+
+# Line 4: Define func_a
+def func_a(x):
+    # Line 5: Inside func_a
+    print(&quot; -&gt; Entering func_a&quot;)
+    # Line 6: Call func_b
+    value_from_b = func_b(x)
+    # Line 7: Back in func_a
+    print(&quot; -&gt; Resumed func_a&quot;)
+    final_result = value_from_b + 1
+    # Line 8: Return from func_a
+    print(&quot; &lt;- Leaving func_a&quot;)
+    return final_result
+
+# Line 9: Start of main execution
+print(&quot;Starting Main Program&quot;)
+
+# Line 10: Call func_a
+main_result = func_a(5)
+
+# Line 11: Back in main execution
+print(&quot;Resumed Main Program&quot;)
+
+# Line 12: Print final result
+print(f&quot;Final Result: {main_result}&quot;)
+
+# Line 13: End of program
+print(&quot;End of Program&quot;)</code></pre>
+            <p>Execution Trace:</p>
+            <ol>
+                <li>Lines 1-3: <code>func_b</code> is defined.</li>
+                <li>Lines 4-8: <code>func_a</code> is defined.</li>
+                <li>Line 9: Prints &quot;Starting Main Program&quot;.</li>
+                <li>Line 10: <code>func_a(5)</code> is called. Execution pauses at Line 10.</li>
+                <li>Line 5 (Jump): Control jumps to <code>func_a</code>. <code>x</code> gets the value 5. Prints &quot; -&gt; Entering func_a&quot;.</li>
+                <li>Line 6: <code>func_b(x)</code> (which is <code>func_b(5)</code>) is called. Execution pauses at Line 6.</li>
+                <li>Line 2 (Jump): Control jumps to <code>func_b</code>. <code>y</code> gets the value 5. Prints &quot; -&gt; Entering func_b&quot;.</li>
+                <li>Line 3: <code>result</code> becomes 10. Prints &quot; &lt;- Leaving func_b&quot;. <code>return result</code> (10) is executed.</li>
+                <li>Line 6 (Return): Control returns to Line 6. The call <code>func_b(x)</code> evaluates to 10. <code>value_from_b</code> becomes 10.</li>
+                <li>Line 7: Prints &quot; -&gt; Resumed func_a&quot;.</li>
+                <li>Line 8: <code>final_result</code> becomes 11. Prints &quot; &lt;- Leaving func_a&quot;. <code>return final_result</code> (11) is executed.</li>
+                <li>Line 10 (Return): Control returns to Line 10. The call <code>func_a(5)</code> evaluates to 11. <code>main_result</code> becomes 11.</li>
+                <li>Line 11: Prints &quot;Resumed Main Program&quot;.</li>
+                <li>Line 12: Prints &quot;Final Result: 11&quot;.</li>
+                <li>Line 13: Prints &quot;End of Program&quot;.</li>
+            </ol>
+            <p>Python internally manages where to return after each function call (often using a structure called the call stack), ensuring that even with nested calls, execution resumes at the correct location. When reading code, it&#x27;s often necessary to follow this flow of execution rather than just reading top-to-bottom to understand the program&#x27;s behavior.</p>
+
+            <h2>7 Variable Scope</h2>
+            <p>Scope refers to the region or context within a program where a particular variable (name) can be accessed or is recognized. Not all variables are accessible from all parts of a program; their visibility is determined by where they are defined. Understanding scope is crucial for avoiding naming conflicts and managing data correctly within functions.</p>
+
+            <h3>7.1 Local Scope (Function Scope)</h3>
+            <ul>
+                <li><strong>Definition:</strong> Variables created inside a function definition have local scope. This includes the function&#x27;s parameters and any variables assigned a value within the function&#x27;s body.</li>
+                <li><strong>Accessibility:</strong> Local variables exist only within the function where they are defined. They cannot be accessed or referenced from outside that function.</li>
+                <li><strong>Lifetime:</strong> Local variables are created anew each time the function is called and are typically destroyed (and their memory reclaimed) when the function finishes execution (returns).</li>
+            </ul>
+            <p>Example:</p>
+            <pre><code>def my_local_scope_func():
+    # x is local to this function
+    x = 100
+    # y is local to this function
+    y = 200
+    print(f&quot;Inside function: x={x}, y={y}&quot;)
+
+# Call the function
+my_local_scope_func()
+# Output: Inside function: x=100, y=200
+
+# Trying to access local variables outside the function will cause an error:
+# print(x) # NameError: name &#x27;x&#x27; is not defined
+# print(y) # NameError: name &#x27;y&#x27; is not defined</code></pre>
+
+            <h3>7.2 Global Scope (Module Scope)</h3>
+            <ul>
+                <li><strong>Definition:</strong> Variables defined outside of all function definitions, typically at the top level of a script or module file, have global scope.</li>
+                <li><strong>Accessibility:</strong> Global variables can be accessed (read) from anywhere in the script both outside functions and inside any function defined within that script after they have been defined.</li>
+                <li><strong>Lifetime:</strong> Global variables exist for the entire duration of the program&#x27;s execution.</li>
+            </ul>
+            <p>Example:</p>
+            <pre><code># Defined at the top level
+global_message = &quot;This is a global variable.&quot;
+
+def access_global():
+    # Accessing the global variable from inside the function
+    print(f&quot;Inside function: {global_message}&quot;)
+
+# Accessing global variable outside the function
+print(f&quot;Outside function (before call): {global_message}&quot;)
+# Output: Outside function (before call): This is a global variable.
+
+# Calling the function that accesses the global variable
+access_global()
+# Output: Inside function: This is a global variable.
+
+# Accessing global variable outside again
+print(f&quot;Outside function (after call): {global_message}&quot;)
+# Output: Outside function (after call): This is a global variable.</code></pre>
+
+            <h3>7.3 Accessing vs. Modifying Global Variables from Local Scope</h3>
+            <p>A crucial distinction arises when dealing with global variables from within a function:</p>
+            <ul>
+                <li><strong>Accessing (Reading):</strong> Functions can directly read the value of a global variable without any special declaration. Python looks for the variable locally, doesn&#x27;t find it, and then looks in the global scope.</li>
+                <li><strong>Modifying (Writing/Assigning):</strong> If you try to assign a value to a variable inside a function, and that variable name happens to be the same as a global variable&#x27;s name, Python, by default, treats this as creating a new local variable within that function&#x27;s scope. This local variable &quot;shadows&quot; the global variable, meaning that within the function, the name refers to the local variable, while the global variable remains unaffected outside the function.</li>
+            </ul>
+            <p>Example (Shadowing):</p>
+            <pre><code># Global variable
+counter = 10
+
+def attempt_modify():
+    # This creates a NEW LOCAL variable named &#x27;counter&#x27;
+    counter = 0
+    counter = counter + 1
+    print(f&quot;Inside function (local counter): {counter}&quot;)
+
+# Accesses global counter
+print(f&quot;Global counter before call: {counter}&quot;)
+
+attempt_modify()
+
+# Accesses global counter (unchanged)
+print(f&quot;Global counter after call: {counter}&quot;)
+
+# Output:
+# Global counter before call: 10
+# Inside function (local counter): 1
+# Global counter after call: 10</code></pre>
+
+            <h3>7.4 The <code>global</code> Keyword</h3>
+            <p>To explicitly modify a global variable from within a function, you must use the <code>global</code> keyword before any assignment to that variable inside the function.</p>
+            <ul>
+                <li><strong>Syntax:</strong> <code>global variable_name</code></li>
+                <li><strong>Purpose:</strong> This tells Python that assignments to <code>variable_name</code> within this function should refer to the variable in the global scope, not create a new local one.</li>
+            </ul>
+            <p>Example (Using <code>global</code>):</p>
+            <pre><code># Global variable
+total_score = 0
+
+def add_points(points):
+    # Declare intent to modify the global
+    global total_score
+    total_score = total_score + points
+    print(f&quot;Inside function: Score updated to {total_score}&quot;)
+
+print(f&quot;Initial score: {total_score}&quot;)
+
+add_points(10)
+add_points(5)
+
+# The global variable has been modified
+print(f&quot;Final score: {total_score}&quot;)
+
+# Output:
+# Initial score: 0
+# Inside function: Score updated to 10
+# Inside function: Score updated to 15
+# Final score: 15</code></pre>
+
+            <h3>7.5 Table: Local vs. Global Scope</h3>
+            <div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Local Scope</th>
+                            <th>Global Scope</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Definition Location</td><td>Inside a function</td><td>Outside all functions (top-level of module)</td></tr>
+                        <tr><td>Accessibility</td><td>Only within the defining function</td><td>Anywhere in the module (after definition)</td></tr>
+                        <tr><td>Lifetime</td><td>During the function&#x27;s execution</td><td>Entire program execution</td></tr>
+                        <tr><td>Reading from Local Scope</td><td>N/A (can read its own locals)</td><td>Yes (can read globals)</td></tr>
+                        <tr><td>Modifying from Local Scope</td><td>Yes (modifies its own locals)</td><td>No (creates a new local variable by default)</td></tr>
+                        <tr><td>Keyword for Modification</td><td>N/A</td><td><code>global</code> keyword required inside the function</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>7.6 LEGB Rule Context</h3>
+            <p>Python follows a specific order when searching for a variable name, known as the LEGB rule:</p>
+            <ol>
+                <li><strong>Local:</strong> Searched first – the scope of the current function.</li>
+                <li><strong>Enclosing function locals:</strong> Searched if the name isn&#x27;t found locally – the scope of any enclosing functions (relevant for nested functions, which are less common in introductory material).</li>
+                <li><strong>Global:</strong> Searched if the name isn&#x27;t found in local or enclosing scopes – the top-level scope of the module.</li>
+                <li><strong>Built-in:</strong> Searched last – contains pre-defined Python names like <code>len()</code>, <code>print()</code>, <code>int()</code>, etc.</li>
+            </ol>
+            <p>Our primary focus is on understanding the interaction between the Local and Global scopes. The LEGB rule provides the underlying mechanism that explains why a function can read a global variable (it&#x27;s found in the &#x27;G&#x27; scope after failing in &#x27;L&#x27;) or use a built-in function (found in &#x27;B&#x27; after failing in &#x27;L&#x27;, &#x27;E&#x27;, and &#x27;G&#x27;). It also explains why assignment inside a function creates a local variable by default (assignments operate on the &#x27;L&#x27; scope unless <code>global</code> is used).</p>
+        </div><div>
+            <h2>8 Functions in Modules (<code>math</code>, <code>random</code>, <code>statistics</code>)</h2>
+            <p>Python&#x27;s power is greatly extended by its standard library, which contains numerous modules. A module is a file containing Python code — typically function definitions, variable assignments, and class definitions — that provides tools related to a specific domain. Using modules allows you to leverage pre-written, tested code without having to write it yourself.</p>
+
+            <h3>8.1 Importing Modules</h3>
+            <p>To use the functions or variables defined within a module, you must first import it into your program using the <code>import</code> statement. The most common way is:</p>
+            <pre><code>import module_name</code></pre>
+            <p>Once imported, you can access the functions or variables within that module using dot notation: <code>module_name.function_name()</code> or <code>module_name.variable_name</code>.</p>
+            <pre><code>import math
+
+# Accessing the sqrt function from the math module
+result = math.sqrt(25)
+print(result) # Output: 5.0
+
+# Accessing the pi constant from the math module
+print(math.pi) # Output: 3.141592653589793</code></pre>
+            <p>There are other ways to import (e.g., <code>from module_name import function_name</code>, <code>import module_name as alias</code>), but the basic <code>import module_name</code> followed by dot notation is fundamental.</p>
+
+            <h3>8.2 The <code>math</code> Module</h3>
+            <p>The <code>math</code> module provides access to standard mathematical functions and constants. Common <code>math</code> functions:</p>
+            <ul>
+                <li><code>math.sqrt(x)</code>: Returns the square root of x.
+                    <pre><code>import math
+print(math.sqrt(16)) # Output: 4.0</code></pre>
+                </li>
+                <li><code>math.pow(x, y)</code>: Returns x raised to the power of y. (Similar to the built-in <code>pow()</code> or <code>**</code> operator).
+                    <pre><code>import math
+print(math.pow(2, 5)) # Output: 32.0</code></pre>
+                </li>
+                <li><code>math.ceil(x)</code>: Returns the smallest integer greater than or equal to x (rounds up).
+                    <pre><code>import math
+print(math.ceil(4.2))  # Output: 5
+print(math.ceil(-4.8)) # Output: -4</code></pre>
+                </li>
+                <li><code>math.floor(x)</code>: Returns the largest integer less than or equal to x (rounds down).
+                    <pre><code>import math
+print(math.floor(4.8))  # Output: 4
+print(math.floor(-4.2)) # Output: -5</code></pre>
+                </li>
+                <li><code>math.sin(x)</code>, <code>math.cos(x)</code>, <code>math.tan(x)</code>: Return the sine, cosine, tangent of x (where x is in radians).
+                    <pre><code>import math
+angle_radians = math.pi / 2 # 90 degrees in radians
+print(math.sin(angle_radians)) # Output: 1.0
+print(math.cos(angle_radians)) # Output: 6.123233995736766e-17 (close to 0)</code></pre>
+                </li>
+                <li><code>math.fabs(x)</code>: Returns the absolute value of x as a float.
+                    <pre><code>import math
+print(math.fabs(-10.5)) # Output: 10.5</code></pre>
+                </li>
+            </ul>
+            <p>Common Constants: <code>math.pi</code> (π ≈ 3.14159...), <code>math.e</code> (e ≈ 2.71828...).</p>
+
+            <h3>8.3 The <code>random</code> Module</h3>
+            <p>The <code>random</code> module provides functions for generating pseudo-random numbers and performing random operations. &quot;Pseudo-random&quot; means the numbers appear random but are generated by a deterministic algorithm, often based on an initial &quot;seed&quot; value. Common <code>random</code> functions:</p>
+            <ul>
+                <li><code>random.random()</code>: Returns a random floating-point number in the range [0.0, 1.0) (0.0 inclusive, 1.0 exclusive).
+                    <pre><code>import random
+print(random.random()) # Output: (a random float between 0.0 and 1.0, e.g., 0.763...)</code></pre>
+                </li>
+                <li><code>random.randint(a, b)</code>: Returns a random integer N such that a ≤ N ≤ b (both endpoints inclusive).
+                    <pre><code>import random
+# Simulate a standard 6-sided die roll
+dice_roll = random.randint(1, 6)
+print(f&quot;Dice roll: {dice_roll}&quot;) # Output: Dice roll: (a random integer between 1 and 6)</code></pre>
+                </li>
+                <li><code>random.randrange(start, stop[, step])</code>: Returns a randomly selected element from <code>range(start, stop, step)</code>. <code>stop</code> is exclusive. If only one argument is given, it&#x27;s treated as <code>stop</code> (with <code>start=0</code>, <code>step=1</code>).
+                    <pre><code>import random
+# Random even number between 0 and 9 (exclusive of 10)
+print(random.randrange(0, 10, 2)) # Output: (0, 2, 4, 6, or 8)
+
+# Random number between 0 and 4 (exclusive of 5)
+print(random.randrange(5)) # Output: (0, 1, 2, 3, or 4)</code></pre>
+                </li>
+                <li><code>random.choice(sequence)</code>: Returns a random element from a non-empty sequence (like a list or tuple).
+                    <pre><code>import random
+colors = [&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;, &quot;yellow&quot;]
+print(random.choice(colors)) # Output: (a randomly chosen color from the list)</code></pre>
+                </li>
+                <li><code>random.shuffle(list)</code>: Shuffles the elements of a list in-place (modifies the original list, doesn&#x27;t return a new one).
+                    <pre><code>import random
+deck = [&quot;Ace&quot;, &quot;King&quot;, &quot;Queen&quot;, &quot;Jack&quot;]
+random.shuffle(deck)
+print(deck) # Output: (the list elements in a random order, e.g., [&#x27;Queen&#x27;, &#x27;Ace&#x27;, &#x27;Jack&#x27;, &#x27;King&#x27;])</code></pre>
+                </li>
+            </ul>
+
+            <h3>8.4 The <code>statistics</code> Module</h3>
+            <p>The <code>statistics</code> module provides functions for calculating basic statistics of numerical data. Common <code>statistics</code> functions:</p>
+            <ul>
+                <li><code>statistics.mean(data)</code>: Returns the arithmetic mean (average) of the data (a sequence or iterable).
+                    <pre><code>import statistics
+scores = [85, 92, 88, 92, 78]
+print(statistics.mean(scores)) # Output: 87  (435 / 5 = 87; an int here because the data are ints and the mean is exact)</code></pre>
+                </li>
+                <li><code>statistics.median(data)</code>: Returns the median (middle value) of the data.
+                    <pre><code>import statistics
+# Sorted: [78, 85, 88, 92, 92]
+scores = [85, 92, 88, 92, 78]
+print(statistics.median(scores)) # Output: 88  (odd count: the middle value itself is returned)
+
+# Sorted: [18, 20, 22, 25] -&gt; Median is (20+22)/2
+ages = [22, 18, 25, 20]
+print(statistics.median(ages)) # Output: 21.0  (even count: average of the two middle values)</code></pre>
+                </li>
+                <li><code>statistics.mode(data)</code>: Returns the mode (most frequent value) of the data. Raises <code>StatisticsError</code> for empty input. In Python 3.8 and later, tied modes return the first encountered value.
+                    <pre><code>import statistics
+scores = [85, 92, 88, 92, 78, 92]
+print(statistics.mode(scores)) # Output: 92</code></pre>
+                </li>
+            </ul>
+            <p>Using functions from modules like <code>math</code>, <code>random</code>, and <code>statistics</code> is a common practice in Python programming, allowing access to powerful tools with just a simple import statement.</p>
+        </div>

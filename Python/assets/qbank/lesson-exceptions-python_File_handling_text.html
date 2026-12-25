@@ -1,0 +1,56 @@
+<div>
+            <h2>7 Exception Handling in File Operations</h2>
+            <p>File operations can fail. Robust programs must manage these errors using <code>try-except-finally</code> blocks.</p>
+
+            <h3>7.1 The <code>try-except</code> Block</h3>
+            <ul>
+                <li><strong><code>try</code> Clause:</strong> Code that might raise an exception.</li>
+                <li><strong><code>except ExceptionType as e:</code> Clause:</strong> Code executed if a matching exception occurs. Multiple <code>except</code> blocks can handle different types. <code>as e</code> captures the exception object. A generic <code>except Exception:</code> or <code>except:</code> catches any exception but catching specific ones is better.</li>
+            </ul>
+
+            <h3>7.2 Common File-Related Exceptions</h3>
+            <ul>
+                <li><strong><code>FileNotFoundError</code>:</strong> Raised when a file to be opened (e.g., in <code>&#x27;r&#x27;</code> mode) doesn&#x27;t exist.</li>
+                <li><strong><code>PermissionError</code>:</strong> Raised if the program lacks OS permissions to access/modify the file.</li>
+                <li><strong><code>IOError</code> / <code>OSError</code>:</strong> <code>IOError</code> is a general I/O error. Many I/O errors, including <code>FileNotFoundError</code> and <code>PermissionError</code>, are subclasses of <code>OSError</code>. Catching <code>OSError</code> handles broader issues like &quot;disk full&quot;.</li>
+                <li><strong><code>FileExistsError</code>:</strong> Raised when using exclusive creation mode (<code>&#x27;x&#x27;</code>) if the file already exists.</li>
+                <li><strong><code>IsADirectoryError</code> / <code>NotADirectoryError</code>:</strong> Raised for operations on the wrong type (e.g., opening a directory as a file).</li>
+                <li><strong><code>ValueError</code>:</strong> Can be raised for an invalid mode string or operations on a closed file.</li>
+            </ul>
+
+            <h3>7.3 The <code>else</code> Block (Optional)</h3>
+            <p>Executed only if the <code>try</code> block completes successfully without exceptions. Must follow all <code>except</code> clauses.</p>
+
+            <h3>7.4 The <code>finally</code> Block (Optional)</h3>
+            <p>Always executed, regardless of exceptions. Used for cleanup actions like ensuring a file is closed.</p>
+
+            <h3>7.5 Syntax and Flow Example</h3>
+            <p>(Listing 15: Exception Handling Example)</p>
+            <pre><code>file_path = &quot;my_document.txt&quot;
+try:
+    print(f&quot;Attempting to open {file_path}...&quot;)
+    # The &#x27;with&#x27; statement is preferred.
+    with open(file_path, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:
+        print(f&quot;File &#x27;{f.name}&#x27; opened in &#x27;{f.mode}&#x27; mode.&quot;)
+        data = f.read()
+        # data_as_int = int(data) # This could raise ValueError
+        print(&quot;File content read.&quot;)
+except FileNotFoundError:
+    print(f&quot;Error: The file &#x27;{file_path}&#x27; was not found.&quot;)
+except PermissionError:
+    print(f&quot;Error: Permission denied to access &#x27;{file_path}&#x27;.&quot;)
+except IOError: # More general I/O error
+    print(f&quot;Error: An I/O error occurred accessing &#x27;{file_path}&#x27;.&quot;)
+except ValueError as ve:
+    print(f&quot;Error: Could not convert file data. {ve}&quot;)
+except Exception as e: # Catch any other unexpected exceptions.
+    print(f&quot;An unexpected error occurred: {e}&quot;)
+else:
+    # Executes if try block completes without exceptions
+    print(&quot;File operations completed successfully.&quot;)
+finally:
+    # Always executes
+    # If &#x27;f&#x27; was opened outside &#x27;with&#x27;, close it here.
+    print(f&quot;Exiting try-except-finally for &#x27;{file_path}&#x27;.&quot;)</code></pre>
+            <p>While both <code>finally</code> and <code>with</code> ensure files are closed, <code>with</code> is more concise for this. <code>try-except-finally</code> is a general error handling tool. Students should prefer <code>with</code> for opening/closing, but use <code>try-except</code> around or inside it for specific operational errors.</p>
+        </div>

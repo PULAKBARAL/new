@@ -1,0 +1,59 @@
+<p>A sports-day program must measure a circular track, draw a bib number and report typical race times. Python already provides tested operations for each job. A module gives those operations a shared name.</p>
+<h2>Import and call</h2>
+<p>A <strong>module</strong> groups reusable definitions such as functions and constants. The standard library is supplied with Python. Importing a module makes its definitions available to your program. A function call evaluates the arguments and returns a result that can be printed or used in another expression.</p>
+<table>
+<thead><tr><th scope="col">Statement</th><th scope="col">Name available afterwards</th><th scope="col">Example</th></tr></thead>
+<tbody>
+<tr><td><code>import math</code></td><td>The module name</td><td><code>math.sqrt(81)</code></td></tr>
+<tr><td><code>from math import sqrt</code></td><td>The selected function name</td><td><code>sqrt(81)</code></td></tr>
+<tr><td><code>from math import pi, ceil</code></td><td>Two selected names</td><td><code>ceil(pi)</code></td></tr>
+</tbody>
+</table>
+<p>A constant such as <code>math.pi</code> is a value. A function such as <code>math.sqrt</code> needs parentheses to perform a calculation. With the first form, an unqualified <code>sqrt(81)</code> has no binding unless it was separately defined or imported.</p>
+<h2>Measure and round with math</h2>
+<p>A circular badge has radius 3 cm. Its area is πr². If one sheet covers 10 square centimetres, any remaining fraction requires another sheet, so round the number of sheets upwards.</p>
+<pre><code class="language-python">import math
+area = math.pi * math.pow(3, 2)
+print(round(area, 2))
+print(math.ceil(area / 10))
+print(math.floor(-2.3), math.ceil(-2.3))</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>28.27
+3
+-3 -2</samp></div>
+<table>
+<thead><tr><th scope="col">Name in math</th><th scope="col">Meaning and detail</th></tr></thead>
+<tbody>
+<tr><td><code>pi</code> and <code>e</code></td><td>Approximations to π and the base of natural logarithms</td></tr>
+<tr><td><code>sqrt(x)</code> and <code>pow(x, y)</code></td><td>Real square root and floating-point power. A negative real input to sqrt raises ValueError.</td></tr>
+<tr><td><code>fabs(x)</code></td><td>Magnitude as a float. <code>math.fabs(-3)</code> gives 3.0.</td></tr>
+<tr><td><code>floor(x)</code> and <code>ceil(x)</code></td><td>Greatest integer at most x and smallest integer at least x. These directions also apply below zero.</td></tr>
+<tr><td><code>sin(x)</code>, <code>cos(x)</code>, <code>tan(x)</code></td><td>Trigonometric functions with angles in radians. For 30°, use <code>math.pi / 6</code>.</td></tr>
+</tbody>
+</table>
+<p>Floating-point results may be very close to an expected value without being exact. Round a displayed result when a stated precision is required. Keep the original value for later calculations.</p>
+<h2>Reason about random results</h2>
+<p>A pseudo-random generator supplies varying choices. For a die simulation, all six integers must be possible and neither 0 nor 7 belongs in the result. Describe the allowed values even when you cannot predict the exact next value.</p>
+<table>
+<thead><tr><th scope="col">Call after <code>import random</code></th><th scope="col">Possible results</th></tr></thead>
+<tbody>
+<tr><td><code>random.random()</code></td><td>A float from 0.0 inclusive to 1.0 exclusive</td></tr>
+<tr><td><code>random.randint(1, 6)</code></td><td>Integers from 1 through 6, both included</td></tr>
+<tr><td><code>random.randrange(1, 7)</code></td><td>One member of <code>range(1, 7)</code>, again 1 through 6</td></tr>
+<tr><td><code>random.randrange(2, 11, 2)</code></td><td>2, 4, 6, 8 or 10</td></tr>
+</tbody>
+</table>
+<pre><code class="language-python">import random
+die = random.randint(1, 6)
+print(1 &lt;= die &lt;= 6)</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>True</samp></div>
+<p>The roll varies, but the comparison always holds. With a list of length n, choose an index from 0 through n − 1 and make sure the list is non-empty.</p>
+<h2>Describe data with statistics</h2>
+<p>The <strong>mean</strong> shares the total equally. The <strong>median</strong> is the middle value after arranging the observations, or the mean of the middle two for an even count. A <strong>mode</strong> is a most frequent value. A single unusually slow race can pull the mean up without moving the median as much.</p>
+<pre><code class="language-python">from statistics import mean, median, mode
+times = [12, 11, 12, 13, 32]
+print(mean(times), median(times), mode(times))</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>16 12 12</samp></div>
+<p>The total is 80 for five runners. The ordered middle is 12, also the only repeated value. In current Python, <code>mode()</code> returns the first encountered among equally frequent modes. Empty data cannot supply these three statistics.</p>
+<aside class="learn-pitfall"><strong>Common mistake</strong><p><code>int(-2.3)</code> gives −2 because conversion truncates towards zero. Floor gives −3. For a random range, write out its possible members before choosing the stop value.</p></aside>
+<h2>Quick revision</h2>
+<ul class="learn-summary"><li>Match the call to the import form.</li><li>Distinguish constants from functions.</li><li>Check angle units, rounding direction and random endpoints.</li><li>Use a statistic that answers the actual question about the data.</li></ul>

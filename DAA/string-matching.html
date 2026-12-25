@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>try{document.documentElement.dataset.theme=localStorage.getItem('dsa-theme')==='dark'?'dark':'light'}catch(e){}</script><noscript><style>details.answer[hidden],[data-panel][hidden]{display:block!important}</style></noscript><title>String Matching | DAA | Pulak’s Study Hub</title><meta name="description" content="String matching: the naive method, the KMP prefix table, the KMP algorithm and Rabin-Karp, with traces, C programs and exam questions."><link rel="canonical" href="https://pulakbaral.github.io/home/DAA/string-matching.html"><meta property="og:title" content="String Matching | DAA | Pulak’s Study Hub"><meta property="og:description" content="String matching: the naive method, the KMP prefix table, the KMP algorithm and Rabin-Karp, with traces, C programs and exam questions."><meta property="og:url" content="https://pulakbaral.github.io/home/DAA/string-matching.html"><meta name="theme-color" content="#116657"><link rel="icon" href="../DSA/assets/icon.svg" type="image/svg+xml"><link rel="preload" href="../DSA/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../DSA/assets/app.css?v=2146fad9"><script src="../DSA/assets/trace.js?v=2146fad9" defer></script><script src="../DSA/assets/algo-strings.js?v=2146fad9" defer></script><script src="../DSA/assets/app.js?v=2146fad9" defer></script></head>
+<body data-chapter="strings" data-name="String Matching" data-path="DAA/string-matching.html"><a class="skip" href="#main">Skip to the page text</a><header class="topbar"><div class="topline"><a class="brand" href="daa.html">Pulak’s Study Hub</a><nav class="mainnav" aria-label="Main"><a href="../DSA/dsa.html">DSA</a><a href="daa.html" aria-current="true">DAA</a><a href="mixed-test.html">Mixed test</a><a href="../DSA/revision.html">My revision</a></nav><details class="menu"><summary>Menu</summary><div class="menu-panel"><button type="button" id="theme">Dark screen</button><h2>Chapters: DAA</h2><a href="analysis.html">Analysis and Recurrences</a><a href="divide-and-conquer.html">Divide and Conquer</a><a href="greedy.html">Greedy Algorithms</a><a href="dynamic-programming.html">Dynamic Programming</a><a href="backtracking.html">Backtracking and Branch and Bound</a><a href="string-matching.html" aria-current=page>String Matching</a><a href="graph-algorithms.html">Graph Algorithms</a><a href="network-flow.html">Network Flow</a><a href="np-completeness.html">P, NP and NP-completeness</a><a href="approximation-and-randomised.html">Approximation and Randomised Algorithms</a><h2>All chapters</h2><a href="../DSA/compare.html">Compare all algorithms</a><a href="../DSA/programs.html">All C programs</a><a href="../DSA/course.html">Topics in your course</a><h2>Site</h2><a href="../index.html">All subjects</a></div></details></div></header>
+<main class="wrap" id="main" tabindex="-1"><p class="crumb"><a href="daa.html">DAA home</a> / Chapter 6</p><h1>String Matching</h1><p class="meta">Brute force, KMP and its prefix table, Rabin-Karp</p><p class="meta"><span class="chapter-count">27 questions</span> · 2 C programs · <a href="#sheet">One-page summary</a></p><nav class="tabs" role="tablist" aria-label="Parts of this chapter"><button type="button" role="tab" id="tab-learn" data-tab="learn" aria-controls="learn" aria-selected="true">Learn</button><button type="button" role="tab" id="tab-trace" data-tab="trace" aria-controls="trace" aria-selected="false">Trace</button><button type="button" role="tab" id="tab-program" data-tab="program" aria-controls="program" aria-selected="false">C code</button><button type="button" role="tab" id="tab-practise" data-tab="practise" aria-controls="practise" aria-selected="false">Practise</button><button type="button" role="tab" id="tab-test" data-tab="test" aria-controls="test" aria-selected="false">Test</button></nav><section class="panel" id="learn" data-panel="learn" role=tabpanel aria-labelledby=tab-learn><div class="start"><h2 id="start-here">Start here</h2><p>After this chapter you can:</p>
+<ul>
+<li>find a pattern in a text with the naive method and count the comparisons</li>
+<li>build the prefix table (pi, also called failure function or LPS) by hand</li>
+<li>trace KMP and say why it never goes back in the text</li>
+<li>compute a rolling hash and explain a false alarm</li>
+</ul>
+<p><strong>You need before:</strong> strings in C (they end with <code>\0</code>) and Big-O. <strong>Time:</strong> about 80 minutes for the lesson, 50 minutes for the questions.</p>
+<div class="box"><b>What do Θ and O mean?</b><p><strong>Θ(1)</strong>: always the same few steps. <strong>Θ(n)</strong>: with two times more elements, about two times more steps. <strong>Θ(n<sup>2</sup>)</strong>: about four times more steps. <strong>O(n)</strong>: at most like Θ(n), perhaps fewer. <a href="../DSA/Introduction.html#big-o">More about it</a></p>
+</div>
+</div><details class="toc" open><summary>In this lesson</summary><ol><li><a href="#problem">The problem</a></li><li><a href="#naive">The naive method</a></li><li><a href="#prefix">Borders and the prefix table</a></li><li><a href="#kmp">The KMP algorithm</a></li><li><a href="#rabin-karp">Rabin-Karp</a></li><li><a href="#compare">Which one?</a></li></ol></details><h2 id="problem">The problem</h2>
+<p>You press Ctrl + F and type a word. The computer finds every place of this word in a long text. How?</p>
+<ul>
+<li>The <strong>text</strong> T has n letters: T[0], …, T[n - 1].</li>
+<li>The <strong>pattern</strong> P has m letters: P[0], …, P[m - 1], with m ≤ n.</li>
+<li>We look for every <strong>shift</strong> s where P fits: T[s + k] = P[k] for all k from 0 to m - 1.</li>
+</ul>
+<p>The possible shifts are 0, 1, …, n - m. That makes n - m + 1 shifts.</p>
+<p>Matches may overlap. AA is in AAAA three times: at 0, 1 and 2.</p>
+<h2 id="naive">The naive method</h2>
+<p>Try every shift. Compare from left to right and stop at the first difference.</p>
+<pre class="pseudo" tabindex="0">NAIVE-MATCH(T, n, P, m)
+  for s = 0 to n - m
+      k = 0
+      while k &lt; m and T[s + k] == P[k]
+          k = k + 1
+      if k == m
+          print "match at" s</pre>
+<p class="given"><b>Example.</b> Text T: ABAABABAABA; Pattern P: ABAB</p><p class="left-out">Some steps are left out here. You see all steps under <a href="#trace">Trace</a>.</p><ol class="steps"><li><p>Shift 0: 3 letters agree, then A ≠ B. Move the pattern one place. 4 comparisons so far.</p><div class="tv-tab tight" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">i</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row" class="">T</th><td class="done">A</td><td class="done">B</td><td class="done">A</td><td class="bad">A</td><td class="">B</td><td class="">A</td><td class="">B</td><td class="">A</td><td class="">A</td><td class="">B</td><td class="">A</td></tr><tr><th scope="row" class="">P</th><td class="done">A</td><td class="done">B</td><td class="done">A</td><td class="bad">B</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr></tbody></table></div></li><li><p>Shift 1: B ≠ A. Move the pattern one place. 5 comparisons so far.</p><div class="tv-tab tight" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">i</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row" class="">T</th><td class="">A</td><td class="bad">B</td><td class="">A</td><td class="">A</td><td class="">B</td><td class="">A</td><td class="">B</td><td class="">A</td><td class="">A</td><td class="">B</td><td class="">A</td></tr><tr><th scope="row" class="">P</th><td class="">&nbsp;</td><td class="bad">A</td><td class="">B</td><td class="">A</td><td class="">B</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr></tbody></table></div></li><li><p>Shift 2: 1 letter agrees, then A ≠ B. Move the pattern one place. 7 comparisons so far.</p><div class="tv-tab tight" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">i</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row" class="">T</th><td class="">A</td><td class="">B</td><td class="done">A</td><td class="bad">A</td><td class="">B</td><td class="">A</td><td class="">B</td><td class="">A</td><td class="">A</td><td class="">B</td><td class="">A</td></tr><tr><th scope="row" class="">P</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="done">A</td><td class="bad">B</td><td class="">A</td><td class="">B</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr></tbody></table></div></li><li><p>Shift 3: all 4 letters agree. Match at position 3. 11 comparisons so far.</p><div class="tv-tab tight" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">i</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row" class="">T</th><td class="">A</td><td class="">B</td><td class="">A</td><td class="done">A</td><td class="done">B</td><td class="done">A</td><td class="done">B</td><td class="">A</td><td class="">A</td><td class="">B</td><td class="">A</td></tr><tr><th scope="row" class="">P</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="done">A</td><td class="done">B</td><td class="done">A</td><td class="done">B</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr></tbody></table></div></li><li><p>Matches at 3. 19 comparisons.</p><div class="tv-tab tight" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">i</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row" class="">T</th><td class="">A</td><td class="">B</td><td class="">A</td><td class="done">A</td><td class="done">B</td><td class="done">A</td><td class="done">B</td><td class="">A</td><td class="">A</td><td class="">B</td><td class="">A</td></tr><tr><th scope="row" class="">P</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="done">A</td><td class="done">B</td><td class="done">A</td><td class="done">B</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr></tbody></table></div></li></ol>
+<p><strong>Time.</strong> Best case: the first letter differs at every shift: n - m + 1 comparisons. Worst case: every shift needs m comparisons, for example T = AAAA…A and P = AAA: (n - m + 1)·m comparisons, that is O(n·m). <strong>Extra space:</strong> O(1).</p>
+<p><strong>What is wasted?</strong> At shift 0 we learned that the text begins with ABA. The naive method forgets this and looks at the same letters again. KMP remembers.</p>
+<h2 id="prefix">Borders and the prefix table</h2>
+<p>A <strong>prefix</strong> is a beginning of a word. A <strong>suffix</strong> is an end of a word. A <strong>border</strong> is a word that is both, but not the whole word.</p>
+<p>Example: ABACABA. Its borders are A and ABA. The longest one has 3 letters.</p>
+<div class="box"><b>The prefix table</b><p>pi[q] = the length of the longest border of P[0..q].</p>
+</div>
+<p>The table depends only on the pattern. Some books call it <strong>failure function</strong> or <strong>LPS</strong> (longest proper prefix that is also a suffix).</p>
+<div class="box warn"><b>Look at the counting</b><p>Here positions begin at 0, as in C. Many books, also CLRS, count from 1. The values are the same, only the position numbers are shifted by one. Write at the top of your answer which one you use.</p>
+</div>
+<p><strong>How to build it.</strong> k is the length of the border so far. Look at the next letter P[q]:</p>
+<ul>
+<li>If P[k] = P[q], the border gets one letter longer: k = k + 1.</li>
+<li>If not, try the next shorter border: k = pi[k - 1], and compare again.</li>
+<li>If k = 0 and the letters differ, pi[q] = 0.</li>
+</ul>
+<pre class="pseudo" tabindex="0">PREFIX-TABLE(P, m)
+  pi[0] = 0
+  k = 0
+  for q = 1 to m - 1
+      while k &gt; 0 and P[k] != P[q]
+          k = pi[k - 1]
+      if P[k] == P[q]
+          k = k + 1
+      pi[q] = k</pre>
+<p class="given"><b>Example.</b> Pattern P: AABAABAAA</p><p class="left-out">Some steps are left out here. You see all steps under <a href="#trace">Trace</a>.</p><ol class="steps"><li><p>q = 1, letter A. The border before has length 0. P[0] = A agrees. pi[1] = 1.</p><div class="tv-tab tight" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">q</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th></tr></thead><tbody><tr><th scope="row" class="">P</th><td class="cmp">A</td><td class="cur">A</td><td class="">B</td><td class="">A</td><td class="">A</td><td class="">B</td><td class="">A</td><td class="">A</td><td class="">A</td></tr><tr><th scope="row" class="">pi</th><td class="">0</td><td class="cur">1</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr></tbody></table></div></li><li><p>q = 2, letter B. The border before has length 1. P[1] = A is different, so try the shorter border pi[0] = 0. P[0] = A is different. pi[2] = 0.</p><div class="tv-tab tight" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">q</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th></tr></thead><tbody><tr><th scope="row" class="">P</th><td class="cmp">A</td><td class="">A</td><td class="cur">B</td><td class="">A</td><td class="">A</td><td class="">B</td><td class="">A</td><td class="">A</td><td class="">A</td></tr><tr><th scope="row" class="">pi</th><td class="">0</td><td class="">1</td><td class="cur">0</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr></tbody></table></div></li><li><p>q = 3, letter A. The border before has length 0. P[0] = A agrees. pi[3] = 1.</p><div class="tv-tab tight" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">q</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th></tr></thead><tbody><tr><th scope="row" class="">P</th><td class="cmp">A</td><td class="">A</td><td class="">B</td><td class="cur">A</td><td class="">A</td><td class="">B</td><td class="">A</td><td class="">A</td><td class="">A</td></tr><tr><th scope="row" class="">pi</th><td class="">0</td><td class="">1</td><td class="">0</td><td class="cur">1</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr></tbody></table></div></li><li><p>q = 4, letter A. The border before has length 1. P[1] = A agrees. pi[4] = 2.</p><div class="tv-tab tight" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">q</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th></tr></thead><tbody><tr><th scope="row" class="">P</th><td class="">A</td><td class="cmp">A</td><td class="">B</td><td class="">A</td><td class="cur">A</td><td class="">B</td><td class="">A</td><td class="">A</td><td class="">A</td></tr><tr><th scope="row" class="">pi</th><td class="">0</td><td class="">1</td><td class="">0</td><td class="">1</td><td class="cur">2</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr></tbody></table></div></li><li><p>q = 8, letter A. The border before has length 5. P[5] = B is different, so try the shorter border pi[4] = 2. P[2] = B is different, so try the shorter border pi[1] = 1. P[1] = A agrees. pi[8] = 2.</p><div class="tv-tab tight" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">q</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th></tr></thead><tbody><tr><th scope="row" class="">P</th><td class="">A</td><td class="cmp">A</td><td class="">B</td><td class="">A</td><td class="">A</td><td class="">B</td><td class="">A</td><td class="">A</td><td class="cur">A</td></tr><tr><th scope="row" class="">pi</th><td class="">0</td><td class="">1</td><td class="">0</td><td class="">1</td><td class="">2</td><td class="">3</td><td class="">4</td><td class="">5</td><td class="cur">2</td></tr></tbody></table></div></li><li><p>The table is ready: 0 1 0 1 2 3 4 5 2.</p><div class="tv-tab tight" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">q</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th></tr></thead><tbody><tr><th scope="row" class="">P</th><td class="">A</td><td class="">A</td><td class="">B</td><td class="">A</td><td class="">A</td><td class="">B</td><td class="">A</td><td class="">A</td><td class="">A</td></tr><tr><th scope="row" class="">pi</th><td class="">0</td><td class="">1</td><td class="">0</td><td class="">1</td><td class="">2</td><td class="">3</td><td class="">4</td><td class="">5</td><td class="">2</td></tr></tbody></table></div></li></ol>
+<p><strong>Time:</strong> Θ(m). k grows by at most 1 in each round, and every round of the while loop makes k smaller. So the while loop runs less than m times in total.</p>
+<h2 id="kmp">The KMP algorithm</h2>
+<p>Knuth, Morris and Pratt used the table to search without going back in the text.</p>
+<p>q = the number of letters of the pattern that agree so far. Read the text from left to right:</p>
+<ul>
+<li>If the next letter agrees, q = q + 1.</li>
+<li>If not and q &gt; 0, set q = pi[q - 1] and compare the <strong>same</strong> text letter again. The pattern moves to the right. The first pi[q - 1] letters fit already.</li>
+<li>If not and q = 0, go to the next letter of the text.</li>
+<li>If q = m, there is a match. Set q = pi[m - 1] and go on, so overlapping matches are found too.</li>
+</ul>
+<pre class="pseudo" tabindex="0">KMP(T, n, P, m)
+  pi = PREFIX-TABLE(P, m)
+  q = 0
+  for i = 0 to n - 1
+      while q &gt; 0 and P[q] != T[i]
+          q = pi[q - 1]
+      if P[q] == T[i]
+          q = q + 1
+      if q == m
+          print "match at" i - m + 1
+          q = pi[q - 1]</pre>
+<ol class="steps"><li><p>First we make the prefix table of the pattern. Then we read the text once, from left to right. We never go back in the text.</p><div class="tv-tab tight" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">q</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th></tr></thead><tbody><tr><th scope="row" class="">P</th><td class="">A</td><td class="">B</td><td class="">A</td><td class="">C</td><td class="">A</td><td class="">B</td><td class="">A</td><td class="">D</td></tr><tr><th scope="row" class="">pi</th><td class="">0</td><td class="">0</td><td class="">1</td><td class="">0</td><td class="">1</td><td class="">2</td><td class="">3</td><td class="">0</td></tr></tbody></table></div></li><li><p>T[0] = C ≠ A = P[0]. No letter agrees. Go to the next letter of the text.</p><div class="tv-tab tight" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">i</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th><th scope="col">11</th><th scope="col">12</th></tr></thead><tbody><tr><th scope="row" class="">T</th><td class="bad">C</td><td class="">A</td><td class="">B</td><td class="">A</td><td class="">C</td><td class="">A</td><td class="">B</td><td class="">A</td><td class="">C</td><td class="">A</td><td class="">B</td><td class="">A</td><td class="">D</td></tr><tr><th scope="row" class="">P</th><td class="bad">A</td><td class="">B</td><td class="">A</td><td class="">C</td><td class="">A</td><td class="">B</td><td class="">A</td><td class="">D</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr></tbody></table></div><div class="tv-tab tight" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">q</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th></tr></thead><tbody><tr><th scope="row" class="">P</th><td class="">A</td><td class="">B</td><td class="">A</td><td class="">C</td><td class="">A</td><td class="">B</td><td class="">A</td><td class="">D</td></tr><tr><th scope="row" class="">pi</th><td class="">0</td><td class="">0</td><td class="">1</td><td class="">0</td><td class="">1</td><td class="">2</td><td class="">3</td><td class="">0</td></tr></tbody></table></div></li><li><p>7 letters agree, then T[8] = C ≠ D = P[7]. Use pi[6] = 3: move the pattern so that 3 letters fit already.</p><div class="tv-tab tight" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">i</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th><th scope="col">11</th><th scope="col">12</th></tr></thead><tbody><tr><th scope="row" class="">T</th><td class="">C</td><td class="done">A</td><td class="done">B</td><td class="done">A</td><td class="done">C</td><td class="done">A</td><td class="done">B</td><td class="done">A</td><td class="bad">C</td><td class="">A</td><td class="">B</td><td class="">A</td><td class="">D</td></tr><tr><th scope="row" class="">P</th><td class="">&nbsp;</td><td class="done">A</td><td class="done">B</td><td class="done">A</td><td class="done">C</td><td class="done">A</td><td class="done">B</td><td class="done">A</td><td class="bad">D</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr></tbody></table></div><div class="tv-tab tight" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">q</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th></tr></thead><tbody><tr><th scope="row" class="">P</th><td class="">A</td><td class="">B</td><td class="">A</td><td class="">C</td><td class="">A</td><td class="">B</td><td class="">A</td><td class="">D</td></tr><tr><th scope="row" class="">pi</th><td class="">0</td><td class="">0</td><td class="">1</td><td class="">0</td><td class="">1</td><td class="">2</td><td class="cur">3</td><td class="">0</td></tr></tbody></table></div></li><li><p>T[12] = D agrees. The whole pattern is found at position 5. Go on with q = pi[7] = 0.</p><div class="tv-tab tight" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">i</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th><th scope="col">11</th><th scope="col">12</th></tr></thead><tbody><tr><th scope="row" class="">T</th><td class="">C</td><td class="">A</td><td class="">B</td><td class="">A</td><td class="">C</td><td class="cmp">A</td><td class="cmp">B</td><td class="cmp">A</td><td class="done">C</td><td class="done">A</td><td class="done">B</td><td class="done">A</td><td class="done">D</td></tr><tr><th scope="row" class="">P</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="cmp">A</td><td class="cmp">B</td><td class="cmp">A</td><td class="done">C</td><td class="done">A</td><td class="done">B</td><td class="done">A</td><td class="done">D</td></tr></tbody></table></div><div class="tv-tab tight" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">q</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th></tr></thead><tbody><tr><th scope="row" class="">P</th><td class="">A</td><td class="">B</td><td class="">A</td><td class="">C</td><td class="">A</td><td class="">B</td><td class="">A</td><td class="">D</td></tr><tr><th scope="row" class="">pi</th><td class="">0</td><td class="">0</td><td class="">1</td><td class="">0</td><td class="">1</td><td class="">2</td><td class="">3</td><td class="cur">0</td></tr></tbody></table></div></li><li><p>Matches at 5. 14 comparisons with letters of the text. KMP never needs more than 2n = 26.</p><div class="tv-tab tight" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">q</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th></tr></thead><tbody><tr><th scope="row" class="">P</th><td class="">A</td><td class="">B</td><td class="">A</td><td class="">C</td><td class="">A</td><td class="">B</td><td class="">A</td><td class="">D</td></tr><tr><th scope="row" class="">pi</th><td class="">0</td><td class="">0</td><td class="">1</td><td class="">0</td><td class="">1</td><td class="">2</td><td class="">3</td><td class="">0</td></tr></tbody></table></div></li></ol>
+<p><strong>Why is no match lost?</strong> After q letters agree and the next one differs, the text ends with P[0..q-1]. A new start of the pattern inside these letters must be a border of P[0..q-1]. The table gives the <strong>longest</strong> border, so we take the smallest possible move.</p>
+<p><strong>Time:</strong> Θ(m) for the table and Θ(n) for the search: <strong>Θ(n + m)</strong>. The search makes at most 2n comparisons: each comparison either moves on in the text (n times) or moves the pattern to the right (at most n times). We count each pair T[i], P[q] only once: the <code>if</code> after the while loop looks at the same pair again. <strong>Extra space:</strong> Θ(m).</p>
+<h2 id="rabin-karp">Rabin-Karp</h2>
+<p>Compare <strong>numbers</strong> first, not letters. Turn the pattern into a number, its <strong>hash</strong>. Turn each piece of the text with m letters into a number too. If the numbers differ, the words differ. If they are equal, compare the letters.</p>
+<p>For digits: &quot;84&quot; is the number 84. Large numbers do not fit in an <code>int</code>, so we take everything <strong>mod q</strong>, for a prime number q.</p>
+<p><strong>The rolling hash.</strong> Going from shift s to s + 1, we do not compute a new number from the beginning. Take the first digit away, multiply by 10, add the new digit:</p>
+<p>h<sub>new</sub> = ((h<sub>old</sub> - first digit · 10<sup>m-1</sup>) · 10 + new digit) mod q</p>
+<p>(The result must be from 0 to q - 1. If it is negative, add q.) This takes a constant time.</p>
+<p>Example: P = 84 and q = 7. Here m = 2, so 10<sup>m-1</sup> = 10, and 10 mod 7 = 3. We use this 3 in every step instead of the large number.</p>
+<p class="left-out">Some steps are left out here. You see all steps under <a href="#trace">Trace</a>.</p><ol class="steps"><li><p>We read 84 as a number. Its hash is 84 mod 7 = 0. We compare hashes first, letters only if the hashes are equal.</p><div class="tv-tab tight" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">i</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead><tbody><tr><th scope="row" class="">T</th><td class="">7</td><td class="">3</td><td class="">0</td><td class="">6</td><td class="">2</td><td class="">8</td><td class="">4</td><td class="">5</td><td class="">1</td><td class="">9</td></tr><tr><th scope="row" class="">P</th><td class="">8</td><td class="">4</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr></tbody></table></div></li><li><p>Shift 0: 73 mod 7 = 3. Not 0, so no match here.</p><div class="tv-tab tight" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">i</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead><tbody><tr><th scope="row" class="">T</th><td class="">7</td><td class="">3</td><td class="">0</td><td class="">6</td><td class="">2</td><td class="">8</td><td class="">4</td><td class="">5</td><td class="">1</td><td class="">9</td></tr><tr><th scope="row" class="">P</th><td class="">8</td><td class="">4</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr></tbody></table></div></li><li><p>Shift 1: new hash = ((3 − 7·3)·10 + 0) mod 7 = 2. Not 0, so no match here.</p><div class="tv-tab tight" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">i</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead><tbody><tr><th scope="row" class="">T</th><td class="">7</td><td class="">3</td><td class="">0</td><td class="">6</td><td class="">2</td><td class="">8</td><td class="">4</td><td class="">5</td><td class="">1</td><td class="">9</td></tr><tr><th scope="row" class="">P</th><td class="">&nbsp;</td><td class="">8</td><td class="">4</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr></tbody></table></div></li><li><p>Shift 4: new hash = ((6 − 6·3)·10 + 8) mod 7 = 0. Equal hashes, but 28 is not 84. A false alarm (spurious hit).</p><div class="tv-tab tight" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">i</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead><tbody><tr><th scope="row" class="">T</th><td class="">7</td><td class="">3</td><td class="">0</td><td class="">6</td><td class="bad">2</td><td class="">8</td><td class="">4</td><td class="">5</td><td class="">1</td><td class="">9</td></tr><tr><th scope="row" class="">P</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="bad">8</td><td class="">4</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr></tbody></table></div></li><li><p>Shift 5: new hash = ((0 − 2·3)·10 + 4) mod 7 = 0. Equal hashes. The letters agree too: match at position 5.</p><div class="tv-tab tight" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">i</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead><tbody><tr><th scope="row" class="">T</th><td class="">7</td><td class="">3</td><td class="">0</td><td class="">6</td><td class="">2</td><td class="done">8</td><td class="done">4</td><td class="">5</td><td class="">1</td><td class="">9</td></tr><tr><th scope="row" class="">P</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="done">8</td><td class="done">4</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr></tbody></table></div></li><li><p>Matches at 5. False alarms: 1.</p><div class="tv-tab tight" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">i</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead><tbody><tr><th scope="row" class="">T</th><td class="">7</td><td class="">3</td><td class="">0</td><td class="">6</td><td class="">2</td><td class="done">8</td><td class="done">4</td><td class="">5</td><td class="">1</td><td class="">9</td></tr><tr><th scope="row" class="">P</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="done">8</td><td class="done">4</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr></tbody></table></div></li></ol>
+<p>At shift 4 the hashes are equal, but 28 is not 84: a <strong>false alarm</strong> (also called spurious hit). So the letters must always be checked.</p>
+<p><strong>Time:</strong> the hashes cost Θ(n + m). With a good q false alarms are rare: O(n + m) expected, if there are only a few matches. Worst case: every shift is a hit, O(n·m). <strong>Extra space:</strong> O(1). Rabin-Karp is useful for searching <strong>many</strong> patterns of the same length at once, and for finding copied text.</p>
+<h2 id="compare">Which one?</h2>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Before the search</th>
+<th>Search, worst case</th>
+<th>Extra space</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Naive</td>
+<td>nothing</td>
+<td>O(n·m)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>KMP</td>
+<td>Θ(m)</td>
+<td>Θ(n)</td>
+<td>Θ(m)</td>
+</tr>
+<tr>
+<td>Rabin-Karp</td>
+<td>Θ(m)</td>
+<td>O(n·m), expected O(n + m) for few matches</td>
+<td>O(1)</td>
+</tr>
+</tbody>
+</table></div>
+<p>For short patterns in normal texts the naive method is often fast enough, because the first letter usually differs. KMP gives a promise for every input. It is also good when the text comes from a stream, because it never goes back.</p>
+<details class="more"><summary>Going further</summary><ul>
+<li><strong>Z algorithm:</strong> z[i] = the length of the longest piece that begins at position i and agrees with the beginning of the word. Search in P + &quot;#&quot; + T. Time Θ(n + m).</li>
+<li><strong>Finite automaton:</strong> a table that tells the next q for each letter. The search is very simple, but the table needs (m + 1) × (number of letters) cells. (CLRS 4e, section 32.3.)</li>
+</ul>
+</details>
+<div class="box"><b>Next step</b><p>Go to <a href="#trace">Trace</a> and move through one example. Then try the <a href="#practise">questions</a>.</p></div></section><section class="panel" id="trace" data-panel="trace" role=tabpanel aria-labelledby=tab-trace><h2 id="trace-prefix">Trace: prefix table</h2><p>Build it on paper first. Then compare.</p><div class="tracer" data-trace="prefix" data-input='{&quot;p&quot;: &quot;AABAABAAA&quot;}'><p>pi[q] = length of the longest border of P[0..q]: a beginning that is also an end, but not the whole word. pi[0] = 0.</p><div class="tv-tab tight" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">q</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th></tr></thead><tbody><tr><th scope="row" class="">P</th><td class="">A</td><td class="">A</td><td class="">B</td><td class="">A</td><td class="">A</td><td class="">B</td><td class="">A</td><td class="">A</td><td class="">A</td></tr><tr><th scope="row" class="">pi</th><td class="cur">0</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr></tbody></table></div><p class="notice">Switch on JavaScript to move through the steps.</p></div>
+<h2 id="trace-kmp">Trace: KMP</h2><p>The text pointer never goes back. The dashed letters are known already.</p><div class="tracer" data-trace="kmp" data-input='{&quot;t&quot;: &quot;CABACABACABAD&quot;, &quot;p&quot;: &quot;ABACABAD&quot;}'><p>First we make the prefix table of the pattern. Then we read the text once, from left to right. We never go back in the text.</p><div class="tv-tab tight" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">q</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th></tr></thead><tbody><tr><th scope="row" class="">P</th><td class="">A</td><td class="">B</td><td class="">A</td><td class="">C</td><td class="">A</td><td class="">B</td><td class="">A</td><td class="">D</td></tr><tr><th scope="row" class="">pi</th><td class="">0</td><td class="">0</td><td class="">1</td><td class="">0</td><td class="">1</td><td class="">2</td><td class="">3</td><td class="">0</td></tr></tbody></table></div><p class="notice">Switch on JavaScript to move through the steps.</p></div>
+<h2 id="trace-naive">Trace: naive method</h2><p>Use the same words as for KMP and compare the number of comparisons.</p><div class="tracer" data-trace="naive" data-input='{&quot;t&quot;: &quot;ABAABABAABA&quot;, &quot;p&quot;: &quot;ABAB&quot;}'><p>We put the pattern below the text at shift 0 and compare from left to right. n = 11, m = 4.</p><div class="tv-tab tight" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">i</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row" class="">T</th><td class="">A</td><td class="">B</td><td class="">A</td><td class="">A</td><td class="">B</td><td class="">A</td><td class="">B</td><td class="">A</td><td class="">A</td><td class="">B</td><td class="">A</td></tr><tr><th scope="row" class="">P</th><td class="">A</td><td class="">B</td><td class="">A</td><td class="">B</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr></tbody></table></div><p class="notice">Switch on JavaScript to move through the steps.</p></div>
+<h2 id="trace-rabin-karp">Trace: Rabin-Karp</h2><p>Change q and count the false alarms.</p><div class="tracer" data-trace="rabin-karp" data-input='{&quot;t&quot;: &quot;7306284519&quot;, &quot;p&quot;: &quot;84&quot;, &quot;q&quot;: &quot;7&quot;}'><p>We read 84 as a number. Its hash is 84 mod 7 = 0. We compare hashes first, letters only if the hashes are equal.</p><div class="tv-tab tight" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">i</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead><tbody><tr><th scope="row" class="">T</th><td class="">7</td><td class="">3</td><td class="">0</td><td class="">6</td><td class="">2</td><td class="">8</td><td class="">4</td><td class="">5</td><td class="">1</td><td class="">9</td></tr><tr><th scope="row" class="">P</th><td class="">8</td><td class="">4</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr></tbody></table></div><p class="notice">Switch on JavaScript to move through the steps.</p></div>
+</section><section class="panel" id="program" data-panel="program" role=tabpanel aria-labelledby=tab-program><details class="more howto"><summary>How to run a program</summary><ol>
+<li>Save the program as a <code>.c</code> file, for example <code>naive_match.c</code>. Not <code>.cpp</code>: C++ has other rules, and some of the programs do not compile with it.</li>
+<li>Compile it. In a terminal, in the folder of the file: <code>gcc -std=c11 naive_match.c -o naive_match -lm</code></li>
+<li>Start it: <code>./naive_match</code> on Linux and Mac, <code>.\naive_match.exe</code> on Windows.</li>
+<li>Most programs do not ask a question. They wait. Type the numbers that stand at "Input" and press Enter.</li>
+</ol><p><b>Dev-C++ or Code::Blocks:</b> if you see the error "'for' loop initial declarations are only allowed in C99 mode", switch on C99 or C11 in the settings of the compiler (the "language standard"). Old versions use the C of 1989.</p><p><b>Large numbers:</b> each number that you type must fit into an <code>int</code>, from -2147483648 to 2147483647. The programs do not find a larger number, and the result is wrong.</p></details><details class="more"><summary>C words in these programs that may be new for you</summary><ul><li><code>static</code> before a function or a variable outside of functions: it is used only in this file. You can leave it out.</li><li><code>const</code>: a promise: this value is only read, not changed.</li><li><code>long long</code>: a whole number with at least 64 bits (printf: <code>%lld</code>).</li><li><code>unsigned</code>: a number that is never negative.</li></ul></details><section class="program"><h2 id="c-naive-match">Naive string matching</h2><p>Input: the text in the first line, the pattern in the second line. Spaces are allowed.</p><p class="no-print"><a class="action" href="code/naive_match.c" download>Download naive_match.c</a></p><div class="code-wrap"><button type=button class=copy>Copy</button><pre tabindex="0"><code><span class="cm">/* Naive string matching: finds every place of a pattern in a text. */</span>
+<span class="kw">#include &lt;stdio.h&gt;</span>
+<span class="kw">#include &lt;string.h&gt;</span>
+<span class="kw">#define MAX 1000</span>
+
+<span class="kw">static</span> <span class="kw">int</span> read_line(<span class="kw">char</span> s[], <span class="kw">int</span> size)
+{
+    <span class="kw">if</span> (fgets(s, size, stdin) == <span class="kw">NULL</span>)
+        <span class="kw">return</span> <span class="nu">0</span>;
+    s[strcspn(s, <span class="st">"\r\n"</span>)] = <span class="st">'\0'</span>;
+    <span class="kw">return</span> s[<span class="nu">0</span>] != <span class="st">'\0'</span>;
+}
+
+<span class="kw">int</span> main(<span class="kw">void</span>)
+{
+    <span class="kw">char</span> text[MAX + <span class="nu">2</span>], pattern[MAX + <span class="nu">2</span>];
+    <span class="kw">long</span> <span class="kw">long</span> comparisons = <span class="nu">0</span>;
+    <span class="kw">int</span> found = <span class="nu">0</span>;
+
+    <span class="kw">if</span> (!read_line(text, <span class="kw">sizeof</span> text)
+        || !read_line(pattern, <span class="kw">sizeof</span> pattern)) {
+        printf(<span class="st">"Wrong input: one line text, one line pattern\n"</span>);
+        <span class="kw">return</span> <span class="nu">1</span>;
+    }
+    <span class="kw">int</span> n = strlen(text), m = strlen(pattern);
+
+    <span class="kw">for</span> (<span class="kw">int</span> s = <span class="nu">0</span>; s &lt;= n - m; s++) {          <span class="cm">/* every shift */</span>
+        <span class="kw">int</span> k = <span class="nu">0</span>;
+        <span class="kw">while</span> (k &lt; m) {
+            comparisons++;
+            <span class="kw">if</span> (text[s + k] != pattern[k])
+                <span class="kw">break</span>;
+            k++;
+        }
+        <span class="kw">if</span> (k == m) {
+            printf(<span class="st">"Found at position %d\n"</span>, s);
+            found++;
+        }
+    }
+    printf(<span class="st">"Matches: %d, comparisons: %lld\n"</span>, found, comparisons);
+    <span class="kw">return</span> <span class="nu">0</span>;
+}</code></pre></div><h3>What it prints</h3><p>Input: <code>ABAABABAABA</code><br><code>ABAB</code></p><pre class="out" tabindex="0">Found at position 3
+Matches: 1, comparisons: 19
+</pre><h3>Test it</h3><div class="scroll" tabindex="0" role="group" aria-label="Test inputs"><table><thead><tr><th>Input</th><th>Output</th><th>What this tests</th></tr></thead><tbody><tr><td><code>she sells sea shells</code><br><code>se</code></td><td><code>Found at position 4</code><br><code>Found at position 10</code><br><code>Matches: 2, comparisons: 24</code></td><td>a text with spaces</td></tr><tr><td><code>AAAAAA</code><br><code>AAA</code></td><td><code>Found at position 0</code><br><code>Found at position 1</code><br><code>Found at position 2</code><br><code>Found at position 3</code><br><code>Matches: 4, comparisons: 12</code></td><td>matches that overlap; also the worst case: every shift needs m comparisons</td></tr><tr><td><code>ABC</code><br><code>ABC</code></td><td><code>Found at position 0</code><br><code>Matches: 1, comparisons: 3</code></td><td>text and pattern are equal</td></tr><tr><td><code>ABC</code><br><code>D</code></td><td><code>Matches: 0, comparisons: 3</code></td><td>no match</td></tr><tr><td><code>AB</code><br><code>ABC</code></td><td><code>Matches: 0, comparisons: 0</code></td><td>the pattern is longer than the text</td></tr><tr><td><code>ABC</code></td><td><code>Wrong input: one line text, one line pattern</code></td><td>wrong input: empty pattern</td></tr></tbody></table></div><h3>Common mistakes</h3><ul><li>Writing the loop as <code>s &lt; n - m</code>. The last shift is n - m, so the test must be <code>s &lt;= n - m</code>.</li><li>Jumping m places after a match. Then overlapping matches are lost.</li><li>Calling <code>strlen(text)</code> in the test of the loop. Each call walks through the whole text.</li></ul></section>
+<section class="program"><h2 id="c-rabin-karp">Rabin-Karp</h2><p>Input: the text in the first line, the pattern in the second line. A real program uses a much larger prime number than 101, so that false alarms are rare.</p><p class="no-print"><a class="action" href="code/rabin_karp.c" download>Download rabin_karp.c</a></p><div class="code-wrap"><button type=button class=copy>Copy</button><pre tabindex="0"><code><span class="cm">/* Rabin-Karp: compare hash values first, letters only if needed. */</span>
+<span class="kw">#include &lt;stdio.h&gt;</span>
+<span class="kw">#include &lt;string.h&gt;</span>
+<span class="kw">#define MAX 1000</span>
+<span class="kw">#define BASE 256                    /* a char is a digit 0 to 255 */</span>
+<span class="kw">#define Q 101                       /* a small prime number */</span>
+
+<span class="kw">static</span> <span class="kw">int</span> read_line(<span class="kw">char</span> s[], <span class="kw">int</span> size)
+{
+    <span class="kw">if</span> (fgets(s, size, stdin) == <span class="kw">NULL</span>)
+        <span class="kw">return</span> <span class="nu">0</span>;
+    s[strcspn(s, <span class="st">"\r\n"</span>)] = <span class="st">'\0'</span>;
+    <span class="kw">return</span> s[<span class="nu">0</span>] != <span class="st">'\0'</span>;
+}
+
+<span class="kw">int</span> main(<span class="kw">void</span>)
+{
+    <span class="kw">char</span> text[MAX + <span class="nu">2</span>], pattern[MAX + <span class="nu">2</span>];
+    <span class="kw">int</span> found = <span class="nu">0</span>, false_alarms = <span class="nu">0</span>;
+
+    <span class="kw">if</span> (!read_line(text, <span class="kw">sizeof</span> text)
+        || !read_line(pattern, <span class="kw">sizeof</span> pattern)) {
+        printf(<span class="st">"Wrong input: one line text, one line pattern\n"</span>);
+        <span class="kw">return</span> <span class="nu">1</span>;
+    }
+    <span class="kw">int</span> n = strlen(text), m = strlen(pattern);
+    <span class="kw">const</span> <span class="kw">unsigned</span> <span class="kw">char</span> *t = (<span class="kw">const</span> <span class="kw">unsigned</span> <span class="kw">char</span> *)text;
+    <span class="kw">const</span> <span class="kw">unsigned</span> <span class="kw">char</span> *p = (<span class="kw">const</span> <span class="kw">unsigned</span> <span class="kw">char</span> *)pattern;
+
+    <span class="kw">int</span> hash_p = <span class="nu">0</span>, hash_t = <span class="nu">0</span>, high = <span class="nu">1</span>;       <span class="cm">/* high = BASE^(m-1) */</span>
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; m &amp;&amp; m &lt;= n; i++) {
+        hash_p = (hash_p * BASE + p[i]) % Q;
+        hash_t = (hash_t * BASE + t[i]) % Q;
+        <span class="kw">if</span> (i &gt; <span class="nu">0</span>)
+            high = high * BASE % Q;
+    }
+    <span class="kw">for</span> (<span class="kw">int</span> s = <span class="nu">0</span>; s &lt;= n - m; s++) {
+        <span class="kw">if</span> (hash_p == hash_t) {
+            <span class="kw">if</span> (memcmp(t + s, p, m) == <span class="nu">0</span>) {
+                printf(<span class="st">"Found at position %d\n"</span>, s);
+                found++;
+            } <span class="kw">else</span> {
+                false_alarms++;
+            }
+        }
+        <span class="kw">if</span> (s &lt; n - m) {            <span class="cm">/* roll the hash one place on */</span>
+            hash_t = (hash_t - t[s] * high % Q + Q) % Q;
+            hash_t = (hash_t * BASE + t[s + m]) % Q;
+        }
+    }
+    printf(<span class="st">"Matches: %d, false alarms: %d\n"</span>, found, false_alarms);
+    <span class="kw">return</span> <span class="nu">0</span>;
+}</code></pre></div><h3>What it prints</h3><p>Input: <code>ABAABABAABA</code><br><code>ABAB</code></p><pre class="out" tabindex="0">Found at position 3
+Matches: 1, false alarms: 0
+</pre><h3>Test it</h3><div class="scroll" tabindex="0" role="group" aria-label="Test inputs"><table><thead><tr><th>Input</th><th>Output</th><th>What this tests</th></tr></thead><tbody><tr><td><code>the cat sat on the mat</code><br><code>at</code></td><td><code>Found at position 5</code><br><code>Found at position 9</code><br><code>Found at position 20</code><br><code>Matches: 3, false alarms: 0</code></td><td>three matches</td></tr><tr><td><code>AAAAAA</code><br><code>AAA</code></td><td><code>Found at position 0</code><br><code>Found at position 1</code><br><code>Found at position 2</code><br><code>Found at position 3</code><br><code>Matches: 4, false alarms: 0</code></td><td>matches that overlap</td></tr><tr><td><code>ABC</code><br><code>ABC</code></td><td><code>Found at position 0</code><br><code>Matches: 1, false alarms: 0</code></td><td>text and pattern are equal</td></tr><tr><td><code>aaab</code><br><code>b</code></td><td><code>Found at position 3</code><br><code>Matches: 1, false alarms: 0</code></td><td>a pattern of one letter</td></tr><tr><td><code>AB</code><br><code>ABC</code></td><td><code>Matches: 0, false alarms: 0</code></td><td>the pattern is longer than the text</td></tr><tr><td>(an empty line)</td><td><code>Wrong input: one line text, one line pattern</code></td><td>wrong input: empty text</td></tr></tbody></table></div><h3>Common mistakes</h3><ul><li>Printing a match when only the hashes are equal. Different words can have the same hash. Compare the letters too.</li><li>Forgetting <code>+ Q</code> in the subtraction. In C the result of <code>%</code> can be negative.</li><li>Computing BASE^(m-1) without <code>% Q</code> in each step. The number gets too large for <code>int</code>.</li></ul></section>
+</section><section class="panel" id="practise" data-panel="practise" role=tabpanel aria-labelledby=tab-practise><details class="more" id="model-answers"><summary>How to write a 5 mark and a 10 mark answer</summary><div class="box"><b>The marks here are a suggestion</b><p>Each university decides its own marks. The points are the ones that a teacher usually looks for.</p>
+</div>
+<p><strong>&quot;Build the prefix table&quot; (5 marks).</strong> Write the definition first. Then make a table with q, the letter, what is compared, and pi[q]. Write if you count from 0 or from 1. Look at <a href="#strings-q24">question 24</a>.</p>
+<p><strong>&quot;Trace KMP&quot; (10 marks).</strong> Table of the pattern (2–3), then one row for each text letter (4–5), then the time with a reason (2). Look at <a href="#strings-q26">question 26</a>.</p>
+<p><strong>The key sentence for the time:</strong> &quot;Each comparison either moves the text pointer forward or moves the pattern to the right. Each can happen at most n times. So there are at most 2n comparisons.&quot;</p>
+</details><h2 class="sr">Questions</h2><div class="filters no-print"><label for="f-kind">Type<select id="f-kind"><option value="">All types</option><option value="mcq">Multiple choice</option><option value="num">Numerical problem</option><option value="trace">Trace by hand</option><option value="output">Find the output</option><option value="error">Find the mistake</option><option value="e2">Exam question, 2 marks</option><option value="e5">Exam question, 5 marks</option><option value="e10">Exam question, 10 marks</option></select></label><label for="f-state">Show<select id="f-state"><option value="">All</option><option value="new">Not done</option><option value="wrong">To revise</option><option value="right">Right</option></select></label><span id="f-count" aria-live="polite"></span></div><p id="f-none" class="notice" hidden>No question fits. Choose "All".</p><article class="question" id="strings-q1" data-kind="fill" data-marks="2" data-group="num" data-key="15"><h3>Question 1 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>A text has 20 letters and the pattern has 6 letters. How many shifts are possible?</p>
+<form novalidate><div class="fill"><label for="strings-q1-in">Your answer</label><input id="strings-q1-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 15</b></p><div class=""><p>The shifts are 0, 1, …, 20 - 6 = 14. That makes 15.</p>
+</div><a class="ref" href="#problem">Read: The problem</a></details></article><article class="question" id="strings-q2" data-kind="fill" data-marks="2" data-group="num" data-key="3"><h3>Question 2 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>How many times does ABA occur in ABABABA? (Matches may overlap.)</p>
+<form novalidate><div class="fill"><label for="strings-q2-in">Your answer</label><input id="strings-q2-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 3</b></p><div class=""><p>At the positions 0, 2 and 4. That makes 3.</p>
+</div><a class="ref" href="#problem">Read: The problem</a></details></article><article class="question" id="strings-q3" data-kind="fill" data-marks="2" data-group="num" data-key="9"><h3>Question 3 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>How many comparisons does the naive method make for T = AAAAA and P = AAB?</p>
+<form novalidate><div class="fill"><label for="strings-q3-in">Your answer</label><input id="strings-q3-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 9</b></p><div class=""><p>Shifts 0, 1 and 2. At each shift A = A, A = A, A ≠ B: 3 comparisons. 3 × 3 = 9.</p>
+</div><a class="ref" href="#naive">Read: The naive method</a></details></article><article class="question" id="strings-q4" data-kind="fill" data-marks="2" data-group="num" data-key="13"><h3>Question 4 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>How many comparisons does the naive method make for T = ABCABCABD and P = ABD?</p>
+<form novalidate><div class="fill"><label for="strings-q4-in">Your answer</label><input id="strings-q4-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 13</b></p><div class=""><p>Shift 0: A, B agree, C ≠ D: 3. Shift 1: 1. Shift 2: 1. Shift 3: 3. Shift 4: 1. Shift 5: 1. Shift 6: 3 (match). Sum 13.</p>
+</div><a class="ref" href="#naive">Read: The naive method</a></details></article><article class="question" id="strings-q5" data-kind="mcq" data-marks="1" data-group="mcq" data-key="c"><h3>Question 5 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>When is the naive method slowest?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="strings-q5" value="a"><span>(a) the first letter of the pattern is not in the text</span></label><label class="opt"><input type="radio" name="strings-q5" value="b"><span>(b) the pattern has one letter</span></label><label class="opt"><input type="radio" name="strings-q5" value="c"><span>(c) the pattern nearly fits at every shift, for example AAAB in AAAA…A</span></label><label class="opt"><input type="radio" name="strings-q5" value="d"><span>(d) all letters of the text are different</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (c) the pattern nearly fits at every shift, for example AAAB in AAAA…A</b></p><div class=""><p>Then every shift needs about m comparisons: O(n·m) in total.</p>
+</div><a class="ref" href="#naive">Read: The naive method</a></details></article><article class="question" id="strings-q6" data-kind="mcq" data-marks="1" data-group="mcq" data-key="b"><h3>Question 6 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>What are the borders of ABCAB?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="strings-q6" value="a"><span>(a) ABCAB</span></label><label class="opt"><input type="radio" name="strings-q6" value="b"><span>(b) only AB</span></label><label class="opt"><input type="radio" name="strings-q6" value="c"><span>(c) A, B and AB</span></label><label class="opt"><input type="radio" name="strings-q6" value="d"><span>(d) A and AB</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (b) only AB</b></p><div class=""><p>AB is the beginning and the end. A is a beginning, but the word does not end with A. The whole word does not count.</p>
+</div><a class="ref" href="#prefix">Read: Borders and the prefix table</a></details></article><article class="question" id="strings-q7" data-kind="fill" data-marks="3" data-group="trace" data-key="0 0 1 2 0"><h3>Question 7 · Trace by hand · 3 marks <span class="q-state"></span></h3><p>Write the prefix table (positions from 0) of ABABD. Put commas between the numbers.</p>
+<form novalidate><div class="fill"><label for="strings-q7-in">Your answer</label><input id="strings-q7-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 0 0 1 2 0</b></p><div class=""><p>A: 0. AB: 0. ABA: border A, 1. ABAB: border AB, 2. ABABD: no border, 0.</p>
+</div><a class="ref" href="#prefix">Read: Borders and the prefix table</a></details></article><article class="question" id="strings-q8" data-kind="fill" data-marks="3" data-group="trace" data-key="0 1 2 3"><h3>Question 8 · Trace by hand · 3 marks <span class="q-state"></span></h3><p>Write the prefix table (positions from 0) of AAAA. Put commas between the numbers.</p>
+<form novalidate><div class="fill"><label for="strings-q8-in">Your answer</label><input id="strings-q8-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 0 1 2 3</b></p><div class=""><p>Each word A…A has a border that is one letter shorter.</p>
+</div><a class="ref" href="#prefix">Read: Borders and the prefix table</a></details></article><article class="question" id="strings-q9" data-kind="fill" data-marks="3" data-group="trace" data-key="0 0 0 1 2 3 0"><h3>Question 9 · Trace by hand · 3 marks <span class="q-state"></span></h3><p>Write the prefix table (positions from 0) of ABCABCD. Put commas between the numbers.</p>
+<form novalidate><div class="fill"><label for="strings-q9-in">Your answer</label><input id="strings-q9-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 0 0 0 1 2 3 0</b></p><div class=""><p>ABCA: A. ABCAB: AB. ABCABC: ABC. Then D breaks the border: 0.</p>
+</div><a class="ref" href="#prefix">Read: Borders and the prefix table</a></details></article><article class="question" id="strings-q10" data-kind="fill" data-marks="3" data-group="trace" data-key="0 1 0 1 2 0"><h3>Question 10 · Trace by hand · 3 marks <span class="q-state"></span></h3><p>Write the prefix table (positions from 0) of AABAAC. Put commas between the numbers.</p>
+<form novalidate><div class="fill"><label for="strings-q10-in">Your answer</label><input id="strings-q10-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 0 1 0 1 2 0</b></p><div class=""><p>AA: 1. AAB: 0. AABA: 1. AABAA: 2. AABAAC: C ≠ B, then C ≠ A, then C ≠ A: 0.</p>
+</div><a class="ref" href="#prefix">Read: Borders and the prefix table</a></details></article><article class="question" id="strings-q11" data-kind="mcq" data-marks="1" data-group="mcq" data-key="a"><h3>Question 11 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>pi[q] = 4. What does this mean?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="strings-q11" value="a"><span>(a) The first 4 letters of P are also the last 4 letters of P[0..q].</span></label><label class="opt"><input type="radio" name="strings-q11" value="b"><span>(b) The first 4 comparisons failed.</span></label><label class="opt"><input type="radio" name="strings-q11" value="c"><span>(c) The letter P[4] is equal to P[q].</span></label><label class="opt"><input type="radio" name="strings-q11" value="d"><span>(d) The pattern has 4 letters.</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (a) The first 4 letters of P are also the last 4 letters of P[0..q].</b></p><div class=""><p>This is the definition of a border of length 4.</p>
+</div><a class="ref" href="#prefix">Read: Borders and the prefix table</a></details></article><article class="question" id="strings-q12" data-kind="mcq" data-marks="1" data-group="mcq" data-key="d"><h3>Question 12 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>In KMP 5 letters agree and the next letter differs. pi[4] = 2. What happens?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="strings-q12" value="a"><span>(a) The text pointer goes back 2 places.</span></label><label class="opt"><input type="radio" name="strings-q12" value="b"><span>(b) The pattern starts again with q = 0.</span></label><label class="opt"><input type="radio" name="strings-q12" value="c"><span>(c) The pattern moves 2 places to the right.</span></label><label class="opt"><input type="radio" name="strings-q12" value="d"><span>(d) q becomes 2, and the same text letter is compared with P[2].</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (d) q becomes 2, and the same text letter is compared with P[2].</b></p><div class=""><p>The first 2 letters fit already. The pattern moves 5 - 2 = 3 places. The text pointer does not move.</p>
+</div><a class="ref" href="#kmp">Read: The KMP algorithm</a></details></article><article class="question" id="strings-q13" data-kind="mcq" data-marks="1" data-group="mcq" data-key="d"><h3>Question 13 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>What is the time of KMP with the table?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="strings-q13" value="a"><span>(a) Θ(m<sup>2</sup>)</span></label><label class="opt"><input type="radio" name="strings-q13" value="b"><span>(b) Θ(n·m)</span></label><label class="opt"><input type="radio" name="strings-q13" value="c"><span>(c) Θ(n log m)</span></label><label class="opt"><input type="radio" name="strings-q13" value="d"><span>(d) Θ(n + m)</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (d) Θ(n + m)</b></p><div class=""><p>Θ(m) for the table and Θ(n) for the search.</p>
+</div><a class="ref" href="#kmp">Read: The KMP algorithm</a></details></article><article class="question" id="strings-q14" data-kind="fill" data-marks="2" data-group="num" data-key="7"><h3>Question 14 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>KMP searches P = AAB in T = AAAAB. How many comparisons with letters of the text does the search make? Count the same pair T[i], P[q] only once. (The table is ready: 0 1 0.)</p>
+<form novalidate><div class="fill"><label for="strings-q14-in">Your answer</label><input id="strings-q14-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 7</b></p><div class=""><p>T[0] = A, T[1] = A agree: 2. T[2] = A ≠ B: 3, q = 1, A = A: 4. T[3] = A ≠ B: 5, q = 1, A = A: 6. T[4] = B = B: 7. Match at position 2.</p>
+</div><a class="ref" href="#kmp">Read: The KMP algorithm</a></details></article><article class="question" id="strings-q15" data-kind="mcq" data-marks="1" data-group="mcq" data-key="d"><h3>Question 15 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>After a complete match KMP sets q = pi[m - 1]. Why not q = 0?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="strings-q15" value="a"><span>(a) because the text would end</span></label><label class="opt"><input type="radio" name="strings-q15" value="b"><span>(b) because the table would be wrong</span></label><label class="opt"><input type="radio" name="strings-q15" value="c"><span>(c) because q = 0 is not allowed</span></label><label class="opt"><input type="radio" name="strings-q15" value="d"><span>(d) because the next match can overlap with this one</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (d) because the next match can overlap with this one</b></p><div class=""><p>In AAAA the pattern AA is found at 0, 1 and 2. With q = 0 the match at position 1 is lost.</p>
+</div><a class="ref" href="#kmp">Read: The KMP algorithm</a></details></article><article class="question" id="strings-q16" data-kind="fill" data-marks="2" data-group="num" data-key="2"><h3>Question 16 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>The pattern is 57 and q = 11. What is its hash 57 mod 11?</p>
+<form novalidate><div class="fill"><label for="strings-q16-in">Your answer</label><input id="strings-q16-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 2</b></p><div class=""><p>57 = 5 × 11 + 2.</p>
+</div><a class="ref" href="#rabin-karp">Read: Rabin-Karp</a></details></article><article class="question" id="strings-q17" data-kind="fill" data-marks="2" data-group="num" data-key="9"><h3>Question 17 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>Rolling hash with q = 13 and m = 3. The text begins with 4 8 1 5. The hash of 481 is 481 mod 13 = 0. What is the hash of 815?</p>
+<form novalidate><div class="fill"><label for="strings-q17-in">Your answer</label><input id="strings-q17-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 9</b></p><div class=""><p>10<sup>2</sup> mod 13 = 9. (0 - 4·9)·10 + 5 = -355. -355 mod 13 = 9, because -355 + 28·13 = 9. Check: 815 = 62·13 + 9.</p>
+</div><a class="ref" href="#rabin-karp">Read: Rabin-Karp</a></details></article><article class="question" id="strings-q18" data-kind="fill" data-marks="2" data-group="num" data-key="2"><h3>Question 18 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>Text 2 5 3 8 6 4, pattern 64, q = 11. How many false alarms are there?</p>
+<form novalidate><div class="fill"><label for="strings-q18-in">Your answer</label><input id="strings-q18-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 2</b></p><div class=""><p>64 mod 11 = 9. The pieces: 25 mod 11 = 3, 53 mod 11 = 9, 38 mod 11 = 5, 86 mod 11 = 9, 64 mod 11 = 9. 53 and 86 have the hash 9 too, but they are not 64: 2 false alarms. 64 is a real match.</p>
+</div><a class="ref" href="#rabin-karp">Read: Rabin-Karp</a></details></article><article class="question" id="strings-q19" data-kind="mcq" data-marks="1" data-group="mcq" data-key="b"><h3>Question 19 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>The hashes of the pattern and of a piece of the text are equal. What do we know?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="strings-q19" value="a"><span>(a) q is not a prime number.</span></label><label class="opt"><input type="radio" name="strings-q19" value="b"><span>(b) The words can be equal; we must compare the letters.</span></label><label class="opt"><input type="radio" name="strings-q19" value="c"><span>(c) The words are different.</span></label><label class="opt"><input type="radio" name="strings-q19" value="d"><span>(d) The words are equal.</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (b) The words can be equal; we must compare the letters.</b></p><div class=""><p>Different words can have the same hash. This is a false alarm.</p>
+</div><a class="ref" href="#rabin-karp">Read: Rabin-Karp</a></details></article><article class="question" id="strings-q20" data-kind="mcq" data-marks="1" data-group="mcq" data-key="d"><h3>Question 20 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>A text comes letter by letter from the network and cannot be read again. Which algorithm is best?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="strings-q20" value="a"><span>(a) binary search</span></label><label class="opt"><input type="radio" name="strings-q20" value="b"><span>(b) sort the text first</span></label><label class="opt"><input type="radio" name="strings-q20" value="c"><span>(c) naive method</span></label><label class="opt"><input type="radio" name="strings-q20" value="d"><span>(d) KMP</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (d) KMP</b></p><div class=""><p>KMP never goes back in the text. It needs only the table of the pattern.</p>
+</div><a class="ref" href="#compare">Read: Which one?</a></details></article><article class="question" id="strings-q21" data-kind="fill" data-marks="2" data-group="error"><h3>Question 21 · Find the mistake · 2 marks <span class="q-state"></span></h3><p>This function should build the prefix table. For AAAB it gives 0 1 2 1. The right table is 0 1 2 0. What is wrong?</p>
+<pre tabindex="0"><code><span class="kw">for</span> (<span class="kw">int</span> q = <span class="nu">1</span>; q &lt; m; q++) {
+    <span class="kw">if</span> (k &gt; <span class="nu">0</span> &amp;&amp; p[k] != p[q])
+        k = pi[k - <span class="nu">1</span>];
+    <span class="kw">if</span> (p[k] == p[q])
+        k++;
+    pi[q] = k;
+}</code></pre>
+<details class="answer"><summary>Show the answer</summary><div class=""><p>The first <code>if</code> must be a <code>while</code>. One step back is not always enough. At q = 3 the letter is B and k = 2. P[2] = A ≠ B, so k = pi[1] = 1. Now P[1] = A ≠ B again, and we must go back once more: k = pi[0] = 0. The program stops too early and stores the 1.</p>
+</div><a class="ref" href="#prefix">Read: Borders and the prefix table</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="strings-q22" data-kind="fill" data-marks="2" data-group="e2"><h3>Question 22 · Exam question, 2 marks <span class="q-state"></span></h3><p>What is a border of a word? Give all borders of ABAABA.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p>A border is a word that is a prefix and a suffix of the word, but not the whole word. <em>(1 mark)</em> Borders of ABAABA: A and ABA. <em>(1 mark)</em></p>
+</div><a class="ref" href="#prefix">Read: Borders and the prefix table</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="strings-q23" data-kind="fill" data-marks="2" data-group="e2"><h3>Question 23 · Exam question, 2 marks <span class="q-state"></span></h3><p>Why is KMP faster than the naive method for T = AAAA…A and P = AAAB?</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p>The naive method compares the same letters again at each shift: about 4 comparisons for each shift. <em>(1 mark)</em> KMP uses the table: after a difference 2 letters fit already, so it makes at most 2n comparisons for every pattern length. <em>(1 mark)</em></p>
+</div><a class="ref" href="#kmp">Read: The KMP algorithm</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="strings-q24" data-kind="fill" data-marks="5" data-group="e5"><h3>Question 24 · Exam question, 5 marks <span class="q-state"></span></h3><p>Build the prefix table for P = ABAABAB. Show each step.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p>pi[q] is the length of the longest border of P[0..q]: the longest part that is at the beginning and at the end, but not the whole text. Positions count from 0. <em>(1 mark)</em></p>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>q</th>
+<th>P[q]</th>
+<th>k before</th>
+<th>What happens</th>
+<th>pi[q]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>A</td>
+<td>–</td>
+<td>start</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>B</td>
+<td>0</td>
+<td>P[0] = A ≠ B</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A</td>
+<td>0</td>
+<td>P[0] = A agrees</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A</td>
+<td>1</td>
+<td>P[1] = B ≠ A, k = pi[0] = 0; P[0] = A agrees</td>
+<td>1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>B</td>
+<td>1</td>
+<td>P[1] = B agrees</td>
+<td>2</td>
+</tr>
+<tr>
+<td>5</td>
+<td>A</td>
+<td>2</td>
+<td>P[2] = A agrees</td>
+<td>3</td>
+</tr>
+<tr>
+<td>6</td>
+<td>B</td>
+<td>3</td>
+<td>P[3] = A ≠ B, k = pi[2] = 1; P[1] = B agrees</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>The table is 0 0 1 1 2 3 2. <em>(4 marks for the steps)</em></p>
+</div><a class="ref" href="#prefix">Read: Borders and the prefix table</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="strings-q25" data-kind="fill" data-marks="5" data-group="e5"><h3>Question 25 · Exam question, 5 marks <span class="q-state"></span></h3><p>Explain Rabin-Karp. Use T = 6 1 9 4 2 7, P = 42 and q = 11.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><ol>
+<li>Hash of the pattern: 42 mod 11 = 9. <em>(1 mark)</em></li>
+<li>Hash of each piece with two digits: 61 → 6, 19 → 8, 94 → 6, 42 → 9, 27 → 5. <em>(1 mark)</em></li>
+<li>Each hash is made from the one before: for example 19 from 61: ((6 - 6·10)·10 + 9) mod 11 = 8, because 10<sup>1</sup> mod 11 = 10. <em>(1 mark)</em></li>
+<li>Only at shift 3 are the hashes equal. Compare the letters: 42 = 42, match. <em>(1 mark)</em></li>
+<li>Equal hashes with different letters are a false alarm. Expected time O(n + m), worst case O(n·m). <em>(1 mark)</em></li>
+</ol>
+</div><a class="ref" href="#rabin-karp">Read: Rabin-Karp</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="strings-q26" data-kind="fill" data-marks="10" data-group="e10"><h3>Question 26 · Exam question, 10 marks <span class="q-state"></span></h3><p>Explain the KMP algorithm. Build the table for P = ABABC and search it in T = ABABABCAB. Compare with the naive method.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p><strong>Idea</strong> <em>(2 marks)</em>: after a difference the letters that agreed are known. The longest border tells how far the pattern can move without losing a match. The text pointer never goes back.</p>
+<p><strong>Table</strong> <em>(2 marks)</em>: P = A B A B C, pi = 0 0 1 2 0.</p>
+<p><strong>Search</strong> <em>(4 marks)</em>:</p>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>i</th>
+<th>T[i]</th>
+<th>q before</th>
+<th>What happens</th>
+<th>q after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>A</td>
+<td>0</td>
+<td>agrees</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>B</td>
+<td>1</td>
+<td>agrees</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A</td>
+<td>2</td>
+<td>agrees</td>
+<td>3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>B</td>
+<td>3</td>
+<td>agrees</td>
+<td>4</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A</td>
+<td>4</td>
+<td>P[4] = C ≠ A, q = pi[3] = 2; P[2] = A agrees</td>
+<td>3</td>
+</tr>
+<tr>
+<td>5</td>
+<td>B</td>
+<td>3</td>
+<td>agrees</td>
+<td>4</td>
+</tr>
+<tr>
+<td>6</td>
+<td>C</td>
+<td>4</td>
+<td>agrees, q = 5 = m: match at 6 - 5 + 1 = 2</td>
+<td>pi[4] = 0</td>
+</tr>
+<tr>
+<td>7</td>
+<td>A</td>
+<td>0</td>
+<td>agrees</td>
+<td>1</td>
+</tr>
+<tr>
+<td>8</td>
+<td>B</td>
+<td>1</td>
+<td>agrees</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Time</strong> <em>(2 marks)</em>: table Θ(m), search Θ(n), together Θ(n + m). The naive method needs O(n·m) in the worst case. In this example KMP makes 10 comparisons and the naive method 15.</p>
+</div><a class="ref" href="#kmp">Read: The KMP algorithm</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="strings-q27" data-kind="fill" data-marks="2" data-group="output" data-key="0 2 4"><h3>Question 27 · Find the output · 2 marks <span class="q-state"></span></h3><p>What does this program print?</p>
+<pre tabindex="0"><code><span class="kw">#include &lt;stdio.h&gt;</span>
+<span class="kw">#include &lt;string.h&gt;</span>
+<span class="cm">//main</span>
+<span class="kw">const</span> <span class="kw">char</span> *t = <span class="st">"BABABAB"</span>, *p = <span class="st">"BAB"</span>;
+<span class="kw">int</span> n = strlen(t), m = strlen(p);
+<span class="kw">for</span> (<span class="kw">int</span> s = <span class="nu">0</span>; s &lt;= n - m; s++)
+    <span class="kw">if</span> (strncmp(t + s, p, m) == <span class="nu">0</span>)
+        printf(<span class="st">"%d "</span>, s);</code></pre>
+<form novalidate><div class="fill"><label for="strings-q27-in">Your answer</label><input id="strings-q27-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 0 2 4</b></p><div class=""><p>BAB begins at the positions 0, 2 and 4. <code>strncmp(a, b, m)</code> is 0 when the first m letters agree.</p>
+</div><a class="ref" href="#naive">Read: The naive method</a></details></article></section><section class="panel" id="test" data-panel="test" role=tabpanel aria-labelledby=tab-test><h2 id="chapter-test">Chapter test</h2><p>10 questions. The site marks them. Your answers stay in this browser if you close the page.<noscript> JavaScript is switched off: the site cannot mark your answers. Open "Show the answer" below each question.</noscript> There is no time limit.</p><p class="test-bar"><span class="test-count">0 of 10 answered</span></p><div class="test-result" hidden></div><form novalidate><article class="question" id="strings-t1" data-kind="fill" data-marks="2" data-group="num" data-key="9"><h3>Question 1 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>A text has 12 letters and the pattern has 4 letters. How many shifts are possible?</p>
+<div class="fill"><label for="strings-t1-in">Your answer</label><input id="strings-t1-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 9</b></p><div class=""><p>12 - 4 + 1 = 9.</p>
+</div><a class="ref" href="#problem">Read: The problem</a></details></article><article class="question" id="strings-t2" data-kind="mcq" data-marks="1" data-group="mcq" data-key="b"><h3>Question 2 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>What is the worst case time of the naive method?</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="strings-t2" value="a"><span>(a) O(m<sup>2</sup>)</span></label><label class="opt"><input type="radio" name="strings-t2" value="b"><span>(b) O(n·m)</span></label><label class="opt"><input type="radio" name="strings-t2" value="c"><span>(c) O(log n)</span></label><label class="opt"><input type="radio" name="strings-t2" value="d"><span>(d) O(n + m)</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (b) O(n·m)</b></p><div class=""><p>n - m + 1 shifts, each with up to m comparisons.</p>
+</div><a class="ref" href="#naive">Read: The naive method</a></details></article><article class="question" id="strings-t3" data-kind="fill" data-marks="3" data-group="trace" data-key="0 0 0 1 2"><h3>Question 3 · Trace by hand · 3 marks <span class="q-state"></span></h3><p>Write the prefix table (positions from 0) of ABCAB. Put commas between the numbers.</p>
+<div class="fill"><label for="strings-t3-in">Your answer</label><input id="strings-t3-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 0 0 0 1 2</b></p><div class=""><p>ABCA has the border A, ABCAB has the border AB.</p>
+</div><a class="ref" href="#prefix">Read: Borders and the prefix table</a></details></article><article class="question" id="strings-t4" data-kind="fill" data-marks="3" data-group="trace" data-key="0 1 0 1"><h3>Question 4 · Trace by hand · 3 marks <span class="q-state"></span></h3><p>Write the prefix table (positions from 0) of AABA. Put commas between the numbers.</p>
+<div class="fill"><label for="strings-t4-in">Your answer</label><input id="strings-t4-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 0 1 0 1</b></p><div class=""><p>AA: 1. AAB: 0. AABA: 1.</p>
+</div><a class="ref" href="#prefix">Read: Borders and the prefix table</a></details></article><article class="question" id="strings-t5" data-kind="mcq" data-marks="1" data-group="mcq" data-key="c"><h3>Question 5 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>What does KMP never do?</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="strings-t5" value="a"><span>(a) use a table</span></label><label class="opt"><input type="radio" name="strings-t5" value="b"><span>(b) compare letters</span></label><label class="opt"><input type="radio" name="strings-t5" value="c"><span>(c) go back in the text</span></label><label class="opt"><input type="radio" name="strings-t5" value="d"><span>(d) move the pattern by more than one place</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (c) go back in the text</b></p><div class=""><p>The position i in the text only grows.</p>
+</div><a class="ref" href="#kmp">Read: The KMP algorithm</a></details></article><article class="question" id="strings-t6" data-kind="mcq" data-marks="1" data-group="mcq" data-key="a"><h3>Question 6 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>In KMP 6 letters agree and the next one differs. pi[5] = 3. How many places does the pattern move to the right?</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="strings-t6" value="a"><span>(a) 3</span></label><label class="opt"><input type="radio" name="strings-t6" value="b"><span>(b) 5</span></label><label class="opt"><input type="radio" name="strings-t6" value="c"><span>(c) 6</span></label><label class="opt"><input type="radio" name="strings-t6" value="d"><span>(d) 1</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (a) 3</b></p><div class=""><p>6 - 3 = 3 places. After the move 3 letters fit already.</p>
+</div><a class="ref" href="#kmp">Read: The KMP algorithm</a></details></article><article class="question" id="strings-t7" data-kind="fill" data-marks="2" data-group="num" data-key="2"><h3>Question 7 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>What is 93 mod 13?</p>
+<div class="fill"><label for="strings-t7-in">Your answer</label><input id="strings-t7-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 2</b></p><div class=""><p>93 = 7 × 13 + 2.</p>
+</div><a class="ref" href="#rabin-karp">Read: Rabin-Karp</a></details></article><article class="question" id="strings-t8" data-kind="mcq" data-marks="1" data-group="mcq" data-key="d"><h3>Question 8 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>What is a false alarm (spurious hit)?</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="strings-t8" value="a"><span>(a) different hashes, but equal words</span></label><label class="opt"><input type="radio" name="strings-t8" value="b"><span>(b) a match that overlaps with another one</span></label><label class="opt"><input type="radio" name="strings-t8" value="c"><span>(c) a hash that is negative</span></label><label class="opt"><input type="radio" name="strings-t8" value="d"><span>(d) equal hashes, but different words</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (d) equal hashes, but different words</b></p><div class=""><p>Equal words always have equal hashes. The other direction is not always true.</p>
+</div><a class="ref" href="#rabin-karp">Read: Rabin-Karp</a></details></article><article class="question" id="strings-t9" data-kind="mcq" data-marks="1" data-group="mcq" data-key="b"><h3>Question 9 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Which algorithm needs Θ(m) extra space for a table of the pattern?</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="strings-t9" value="a"><span>(a) Rabin-Karp</span></label><label class="opt"><input type="radio" name="strings-t9" value="b"><span>(b) KMP</span></label><label class="opt"><input type="radio" name="strings-t9" value="c"><span>(c) naive method</span></label><label class="opt"><input type="radio" name="strings-t9" value="d"><span>(d) none of them</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (b) KMP</b></p><div class=""><p>KMP stores pi[0..m-1].</p>
+</div><a class="ref" href="#compare">Read: Which one?</a></details></article><article class="question" id="strings-t10" data-kind="fill" data-marks="2" data-group="num" data-key="6"><h3>Question 10 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>How many comparisons does the naive method make for T = XXXY and P = XY?</p>
+<div class="fill"><label for="strings-t10-in">Your answer</label><input id="strings-t10-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 6</b></p><div class=""><p>Shift 0: 2, shift 1: 2, shift 2: 2 (match). Sum 6.</p>
+</div><a class="ref" href="#naive">Read: The naive method</a></details></article><p class="test-note notice" role="status" style="background:none;padding:0"></p><button type="submit" class="primary big test-end">Finish the test</button><button type="button" class="big test-again" hidden>Do the test again</button></form></section><section class="panel" id="sheet" data-panel="sheet" aria-label=Summary><p class="no-print"><button type="button" class="print primary">Print this page</button> <a class="action" href="#learn">Back to the lesson</a></p><h2 id="summary">String Matching: one-page summary</h2><p><strong>Text T with n letters, pattern P with m letters.</strong> Shifts 0 to n - m, that is n - m + 1 shifts. Matches may overlap.</p>
+<p><strong>Naive:</strong> try every shift. Worst case O(n·m), best case n - m + 1 comparisons.</p>
+<p><strong>Border:</strong> a prefix that is also a suffix, but not the whole word. <strong>pi[q]</strong> = length of the longest border of P[0..q] (positions from 0).</p>
+<p><strong>Build pi:</strong> pi[0] = 0, k = 0. For q = 1 to m - 1: while k &gt; 0 and P[k] ≠ P[q]: k = pi[k - 1]. If P[k] = P[q]: k = k + 1. pi[q] = k.</p>
+<p><strong>KMP:</strong> q = 0. For i = 0 to n - 1: while q &gt; 0 and P[q] ≠ T[i]: q = pi[q - 1]. If P[q] = T[i]: q = q + 1. If q = m: match at i - m + 1, q = pi[m - 1].</p>
+<p><strong>Examples:</strong> ABABD: 0 0 1 2 0. AAAA: 0 1 2 3. ABCABCD: 0 0 0 1 2 3 0. AABAABAAA: 0 1 0 1 2 3 4 5 2.</p>
+<p><strong>Rabin-Karp:</strong> compare hashes, then letters. h<sub>new</sub> = ((h<sub>old</sub> - first · 10<sup>m-1</sup>) · 10 + new) mod q.</p>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Preparation</th>
+<th>Search</th>
+<th>Space</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Naive</td>
+<td>–</td>
+<td>O(nm)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>KMP</td>
+<td>Θ(m)</td>
+<td>Θ(n)</td>
+<td>Θ(m)</td>
+</tr>
+<tr>
+<td>Rabin-Karp</td>
+<td>Θ(m)</td>
+<td>expected O(n + m) for few matches, worst O(nm)</td>
+<td>O(1)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box warn"><b>Traps</b><ul>
+<li>Count from 0 or from 1? Write it down.</li>
+<li>After a difference go to <strong>pi[q - 1]</strong>, not pi[q].</li>
+<li>Use <code>while</code>, not <code>if</code>, when you go to a shorter border.</li>
+<li>After a match go on with pi[m - 1], not with 0.</li>
+<li>Equal hashes are not yet a match.</li>
+</ul>
+</div>
+</section><nav class="pager" aria-label="Other chapters"><a href="backtracking.html">← Backtracking and Branch and Bound</a><a href="graph-algorithms.html">Graph Algorithms →</a></nav><p class="footer">Array positions are counted from 0, as in C. The theory follows Cormen, Leiserson, Rivest and Stein, <i>Introduction to Algorithms</i>, 4th edition (CLRS). The text here is original.</p></main></body></html>

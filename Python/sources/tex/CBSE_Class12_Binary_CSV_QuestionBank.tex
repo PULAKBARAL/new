@@ -1,0 +1,5112 @@
+%=====================================================================
+%  CBSE Class XII - Computer Science (083)
+%  FILE HANDLING - BINARY FILES AND CSV FILES
+%  Complete Board-Pattern Question Bank with Answers
+%=====================================================================
+\documentclass[11pt,a4paper,oneside]{report}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[scaled=0.90]{helvet}
+\usepackage{courier}
+\usepackage{microtype}
+\usepackage[a4paper,top=2.4cm,bottom=2.4cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{listings}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+
+\tcbuselibrary{skins,breakable}
+
+%---------------------------------------------------------------------
+\definecolor{cbseblue}{RGB}{20,70,130}
+\definecolor{cbsegrey}{RGB}{95,95,95}
+\definecolor{ansgreen}{RGB}{10,100,60}
+\definecolor{codebg}{RGB}{246,246,240}
+\definecolor{outbg}{RGB}{237,242,247}
+\definecolor{filebg}{RGB}{252,247,232}
+\definecolor{kwcol}{RGB}{150,20,110}
+\definecolor{strcol}{RGB}{160,60,20}
+\definecolor{comcol}{RGB}{100,110,100}
+\definecolor{rulecol}{RGB}{200,205,212}
+\definecolor{bad}{RGB}{150,35,35}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{cbseblue}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{18pt}{9pt}
+
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries\color{cbseblue!85!black}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{10pt}{4pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small\textcolor{cbsegrey}{Class XII CS (083) $\cdot$ Binary \& CSV Files}}
+\fancyhead[R]{\small\textcolor{cbsegrey}{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+
+%---------------------------------------------------------------------
+\lstdefinestyle{py}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{kwcol}\bfseries,
+  stringstyle=\color{strcol},
+  commentstyle=\color{comcol}\itshape,
+  showstringspaces=false,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  frame=leftline, framerule=1.1pt, rulecolor=\color{rulecol},
+  framexleftmargin=4pt, xleftmargin=10pt,
+  backgroundcolor=\color{codebg},
+  aboveskip=6pt, belowskip=6pt
+}
+\lstdefinestyle{outsty}{
+  basicstyle=\ttfamily\small, columns=fullflexible, keepspaces=true,
+  breaklines=true,
+  frame=leftline, framerule=1.1pt, rulecolor=\color{rulecol},
+  framexleftmargin=4pt, xleftmargin=10pt,
+  backgroundcolor=\color{outbg},
+  aboveskip=6pt, belowskip=6pt
+}
+\lstdefinestyle{filesty}{
+  basicstyle=\ttfamily\small, columns=fullflexible, keepspaces=true,
+  breaklines=true,
+  frame=leftline, framerule=1.1pt, rulecolor=\color{rulecol},
+  framexleftmargin=4pt, xleftmargin=10pt,
+  backgroundcolor=\color{filebg},
+  aboveskip=6pt, belowskip=6pt
+}
+
+\lstnewenvironment{code}{\lstset{style=py}}{}
+\lstnewenvironment{pyout}{\lstset{style=outsty}}{}
+\lstnewenvironment{filebox}{\lstset{style=filesty}}{}
+
+\newcommand{\py}[1]{\texttt{#1}}
+
+% typewriter spans never hyphenate, so give the paragraph builder room
+\setlength{\emergencystretch}{3em}
+\hbadness=10000
+\vbadness=10000
+
+%---------------------------------------------------------------------
+\newcounter{qnum}
+
+\newenvironment{question}[1][]
+  {\needspace{4\baselineskip}%
+   \refstepcounter{qnum}%
+   \par\medskip\noindent
+   \textbf{\textcolor{cbseblue}{Q\,\arabic{qnum}}}%
+   \ifx\relax#1\relax\else{\ \small\textcolor{cbsegrey}{[#1]}}\fi
+   \hspace{0.6em}\ignorespaces}
+  {\par}
+
+\newenvironment{answer}
+  {\par\smallskip\noindent
+   \textbf{\textcolor{ansgreen}{Ans.}}\hspace{0.6em}\ignorespaces}
+  {\par\smallskip
+   \noindent\textcolor{rulecol}{\rule{\linewidth}{0.4pt}}\par\smallskip}
+
+\newtcolorbox{scopebox}[1]{
+  enhanced, breakable, colback=cbseblue!4, colframe=cbseblue!55,
+  boxrule=0.6pt, arc=2pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+  fonttitle=\bfseries\small\color{cbseblue}, title={#1},
+  coltitle=cbseblue, colbacktitle=cbseblue!12
+}
+
+\newtcolorbox{pitfall}[1]{
+  enhanced, breakable, colback=bad!5, colframe=bad!55,
+  boxrule=0.6pt, arc=2pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+  fonttitle=\bfseries\small, title={#1},
+  coltitle=white, colbacktitle=bad!70
+}
+
+\setlist[enumerate]{itemsep=1pt,topsep=3pt,parsep=0pt}
+\setlist[itemize]{itemsep=1pt,topsep=3pt,parsep=0pt,leftmargin=1.4em}
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{1}
+
+%=====================================================================
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{2.0cm}
+{\Large\bfseries\color{cbsegrey} CENTRAL BOARD OF SECONDARY EDUCATION\par}
+\vspace{3mm}
+{\large\color{cbsegrey} Computer Science (083) $\cdot$ Class XII\par}
+\vspace{14mm}
+{\color{cbseblue}\rule{\linewidth}{1.6pt}}
+\vspace{7mm}
+
+{\Huge\bfseries\color{cbseblue} FILE HANDLING\par}
+\vspace{4mm}
+{\LARGE\bfseries Binary Files and CSV Files\par}
+\vspace{7mm}
+{\color{cbseblue}\rule{\linewidth}{1.6pt}}
+
+\vspace{13mm}
+{\LARGE\bfseries Complete Board-Pattern Question Bank\par}
+\vspace{3mm}
+{\Large with Answers\par}
+\vspace{6mm}
+{\large\itshape Every question type set in the board examination\par}
+
+\vspace{12mm}
+\begin{minipage}{0.86\linewidth}
+\centering\small
+Objective (MCQ) $\cdot$ Assertion--Reason $\cdot$ Very short answer $\cdot$
+Distinguish-between $\cdot$ Predict the output $\cdot$ Find the error
+$\cdot$ 2- and 3-mark programs $\cdot$ 5-mark and case-based questions\\[3mm]
+\textbf{Part I} covers binary files and the \py{pickle} module.
+\textbf{Part II} covers CSV files and the \py{csv} module.
+Text files are covered in the companion volume.\\[3mm]
+Every program in this book has been executed on CPython~3 against the
+sample files given overleaf, and every output shown --- including every
+error message --- is the actual output produced.
+\end{minipage}
+
+\vfill
+{\small\color{cbsegrey} A Revision Resource for Students and Teachers\par}
+\vspace{2mm}
+{\small\color{cbsegrey}\today\par}
+\end{titlepage}
+
+%---------------------------------------------------------------------
+\section{Syllabus Scope and How to Use This Book}
+\markboth{Syllabus Scope}{}
+
+\begin{scopebox}{Prescribed curriculum --- Unit II: Computational Thinking and Programming--2}
+\textbf{File handling:} need for a data file; types of file --- text file,
+binary file and CSV file.\\[2mm]
+\textbf{Binary file:} basic operations on a binary file --- open using
+\py{'rb'}, \py{'rb+'}, \py{'wb'}, \py{'wb+'}, \py{'ab'}, \py{'ab+'};
+close a binary file; import the \py{pickle} module; \py{dump()} and
+\py{load()} methods; read, write, search, append and update operations in a
+binary file.\\[2mm]
+\textbf{CSV file:} import the \py{csv} module; functions --- \py{open()} and
+\py{close()}; read from and write into a CSV file using \py{csv.reader()}
+and \py{csv.writer()}.
+\end{scopebox}
+
+\subsection*{The sample files used throughout}
+The same five students and four employees appear in both halves of this
+book, so that you can see exactly what changes when the \emph{same data} is
+stored in a different kind of file. Create these once and keep them beside
+your programs.
+
+\textbf{\py{STUDENT.DAT}} --- a binary file holding 5 records, each record
+a \textbf{list} \py{[RollNo, Name, Marks]} written with a separate
+\py{pickle.dump()} call:
+\begin{filebox}
+[1, 'Aarav', 78]
+[2, 'Diya', 92]
+[3, 'Kabir', 65]
+[4, 'Meera', 88]
+[5, 'Rohit', 45]
+\end{filebox}
+These are the \emph{objects} in the file, not its contents. The file itself
+is 139 bytes of unreadable binary data. The program that creates it is Q\,59
+in Part~I, Section~G.
+
+\textbf{\py{EMP.DAT}} --- a binary file holding 4 records, each record a
+\textbf{dictionary}:
+\begin{filebox}
+{'EmpID': 'E101', 'Name': 'Rahul', 'Dept': 'Sales', 'Salary': 45000}
+{'EmpID': 'E102', 'Name': 'Sneha', 'Dept': 'IT',    'Salary': 72000}
+{'EmpID': 'E103', 'Name': 'Amit',  'Dept': 'Sales', 'Salary': 51000}
+{'EmpID': 'E104', 'Name': 'Priya', 'Dept': 'HR',    'Salary': 38000}
+\end{filebox}
+
+\textbf{\py{STUDENT.CSV}} --- the same five students, as plain text:
+\begin{filebox}
+RollNo,Name,Marks
+1,Aarav,78
+2,Diya,92
+3,Kabir,65
+4,Meera,88
+5,Rohit,45
+\end{filebox}
+
+\textbf{\py{EMP.CSV}} --- the same four employees, as plain text:
+\begin{filebox}
+EmpID,Name,Dept,Salary
+E101,Rahul,Sales,45000
+E102,Sneha,IT,72000
+E103,Amit,Sales,51000
+E104,Priya,HR,38000
+\end{filebox}
+
+\begin{scopebox}{The one sentence that separates the two halves}
+A binary file stores \textbf{Python objects}, so a list comes back as a
+list and an integer comes back as an integer --- but only Python can read
+it. A CSV file stores \textbf{plain text}, so any spreadsheet can open it
+--- but every value comes back as a \emph{string}, and you must convert it
+yourself.
+\end{scopebox}
+
+\subsection*{Composition of this book}
+\begin{center}
+\small
+\begin{tabular}{@{}clccc@{}}
+\toprule
+\textbf{Section} & \textbf{Question type} & \textbf{Marks} &
+\textbf{Part I} & \textbf{Part II}\\
+ & & \textbf{each} & \textbf{Binary} & \textbf{CSV}\\
+\midrule
+A & Multiple choice / fill in the blank & 1    & 15 & 15\\
+B & Assertion--Reason                   & 1    & 6  & 6\\
+C & Very short answer                   & 1--2 & 12 & 12\\
+D & Distinguish between                 & 2    & 7  & 7\\
+E & Predict the output                  & 2--3 & 10 & 9\\
+F & Find and correct the errors         & 2--3 & 8  & 7\\
+G & Short programs                      & 2--3 & 16 & 15\\
+H & Long answer and case-based          & 4--5 & 8  & 8\\
+\midrule
+  & \textbf{Subtotal}                   &      & \textbf{82} & \textbf{79}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Part~III adds \textbf{14} mixed questions that compare text,
+binary and CSV files --- the form in which the board most often sets its
+1-mark and case-based questions once all three file types are taught.
+\textbf{Grand total: 182 questions, including the board paper pattern set.}
+
+\subsection*{How to work through it}
+Sections A to D are recall and are best done with the book closed. Sections
+E and F are where most marks are actually lost: do them on paper, write down
+what you think the output is, and only then look. Sections G and H are the
+3-, 4- and 5-mark programs --- learn the \emph{skeleton} rather than the
+individual question, because the board changes only the condition.
+
+\newpage
+\part*{\centerline{\color{cbseblue}PART I \ --- \ BINARY FILES}}
+\addcontentsline{toc}{part}{Part I --- Binary Files}
+\markboth{Part I --- Binary Files}{}
+
+\vspace{4mm}
+\begin{scopebox}{The two skeletons that answer most binary-file questions}
+Almost every 3-mark binary-file question is one of these two programs with
+the condition changed.
+\begin{code}
+import pickle
+
+def READ():                          # SKELETON 1 -- read / search / count
+    f = open("FILE.DAT", "rb")
+    c = 0
+    while True:
+        try:
+            rec = pickle.load(f)     # one record per call
+        except EOFError:             # the ONLY way to detect the end
+            break
+        if <condition on rec>:
+            print(rec)
+            c = c + 1
+    f.close()
+    if c == 0:
+        print("No records found")
+
+def WRITEBACK():                     # SKELETON 2 -- update / delete
+    f = open("FILE.DAT", "rb")
+    L = []
+    while True:
+        try:
+            L.append(pickle.load(f)) # step 1: read EVERYTHING into a list
+        except EOFError:
+            break
+    f.close()
+
+    for rec in L:                    # step 2: change the list in memory
+        if <condition on rec>:
+            rec[2] = <new value>
+
+    f = open("FILE.DAT", "wb")       # step 3: rewrite the WHOLE file
+    for rec in L:
+        pickle.dump(rec, f)
+    f.close()
+\end{code}
+\end{scopebox}
+
+\begin{pitfall}{The three facts that decide most binary-file marks}
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{\py{pickle.dump()} takes the object first and the file
+        second} --- \py{pickle.dump(rec, f)}. Writing \py{dump(f, rec)} is
+        the single most common slip, and it raises
+        \py{TypeError: file must have a 'write' attribute}.
+  \item \textbf{The only way to know a binary file has ended is to catch
+        \py{EOFError}.} There is no \py{readlines()} to loop over and no
+        empty string to test for. A loop without \py{try~\dots~except} will
+        always crash at the end.
+  \item \textbf{Updating means rewriting.} Read everything into a list,
+        change the list, then reopen in \py{'wb'} and dump it all back.
+        Writing over a record in place is unsafe unless the new record
+        pickles to \emph{exactly} the same number of bytes --- see Q\,78 and
+        Q\,79, where it is demonstrated breaking a file.
+\end{enumerate}
+\end{pitfall}
+
+\newpage
+\chapter{Section A --- Multiple Choice Questions}
+\markboth{Part I $\cdot$ Section A --- MCQ}{}
+
+\begin{question}[1]
+Which module must be imported to write Python objects into a binary file?
+\begin{enumerate}[label=(\alph*),itemsep=0pt]
+  \item \py{csv} \quad (b) \py{pickle} \quad (c) \py{binary} \quad
+        (d) \py{struct}
+\end{enumerate}
+\end{question}
+\begin{answer}
+\textbf{(b) \py{pickle}}. The \py{pickle} module converts a Python object
+into a stream of bytes (\emph{pickling} or \emph{serialisation}) and back
+again (\emph{unpickling}).
+\end{answer}
+
+\begin{question}[1]
+The correct statement to write the list \py{rec} into the open binary file
+object \py{f} is:
+\begin{enumerate}[label=(\alph*),itemsep=0pt]
+  \item \py{pickle.dump(f, rec)} \quad (b) \py{pickle.dump(rec, f)} \quad
+        (c) \py{pickle.write(rec, f)} \quad (d) \py{f.dump(rec)}
+\end{enumerate}
+\end{question}
+\begin{answer}
+\textbf{(b) \py{pickle.dump(rec, f)}} --- \emph{object first, file second}.
+Option (a) is the classic reversal and raises
+\py{TypeError: file must have a 'write' attribute}.
+\end{answer}
+
+\begin{question}[1]
+Which exception is raised when \py{pickle.load()} is called after the last
+record of a binary file has been read?
+\begin{enumerate}[label=(\alph*),itemsep=0pt]
+  \item \py{IOError} \quad (b) \py{ValueError} \quad (c) \py{EOFError}
+        \quad (d) \py{StopIteration}
+\end{enumerate}
+\end{question}
+\begin{answer}
+\textbf{(c) \py{EOFError}}, with the message \py{Ran out of input}.
+Catching it is the standard way to stop reading a binary file.
+\end{answer}
+
+\begin{question}[1]
+Which mode opens an existing binary file for reading \textbf{and} writing
+without erasing its contents?
+\begin{enumerate}[label=(\alph*),itemsep=0pt]
+  \item \py{'wb'} \quad (b) \py{'rb'} \quad (c) \py{'rb+'} \quad
+        (d) \py{'ab'}
+\end{enumerate}
+\end{question}
+\begin{answer}
+\textbf{(c) \py{'rb+'}}. \py{'wb'} truncates the file to zero bytes,
+\py{'rb'} is read-only, and \py{'ab'} can only add at the end.
+\end{answer}
+
+\begin{question}[1]
+A binary file \py{STUDENT.DAT} is opened in \py{'wb'} mode although it
+already contains five records. What happens to those records?
+\begin{enumerate}[label=(\alph*),itemsep=0pt]
+  \item They are kept and new data is added at the end
+  \item They are kept and new data overwrites from the beginning
+  \item They are deleted --- the file becomes empty
+  \item An error is raised because the file already exists
+\end{enumerate}
+\end{question}
+\begin{answer}
+\textbf{(c)}. Opening in \py{'wb'} truncates the file immediately, before a
+single byte is written. The 139-byte \py{STUDENT.DAT} becomes a 0-byte file
+the moment \py{open()} returns. This is verified in Q\,55.
+\end{answer}
+
+\begin{question}[1]
+Fill in the blank: the process of converting a Python object into a byte
+stream so that it can be stored in a file is called \underline{\hspace{3cm}}.
+\end{question}
+\begin{answer}
+\textbf{Pickling} (also called \emph{serialisation}). The reverse process is
+\textbf{unpickling} or \emph{deserialisation}.
+\end{answer}
+
+\begin{question}[1]
+How many objects does \py{pickle.load(f)} read in one call?
+\begin{enumerate}[label=(\alph*),itemsep=0pt]
+  \item The whole file \quad (b) One object \quad (c) One line \quad
+        (d) One byte
+\end{enumerate}
+\end{question}
+\begin{answer}
+\textbf{(b) one object} --- exactly one object, matching one earlier
+\py{dump()} call. Five \py{dump()} calls need five \py{load()} calls.
+\end{answer}
+
+\begin{question}[1]
+Which of the following is \textbf{not} an advantage of a binary file over a
+text file?
+\begin{enumerate}[label=(\alph*),itemsep=0pt]
+  \item Data types are preserved
+  \item No conversion is needed while reading
+  \item It can be opened and read in Notepad
+  \item It is usually faster to process
+\end{enumerate}
+\end{question}
+\begin{answer}
+\textbf{(c)}. A binary file is \emph{not} human-readable. Opening
+\py{STUDENT.DAT} in a text editor shows unintelligible symbols, and reading
+it in \py{'r'} mode raises a \py{UnicodeDecodeError}.
+\end{answer}
+
+\begin{question}[1]
+What is the file extension conventionally used for a binary data file in the
+CBSE curriculum?
+\begin{enumerate}[label=(\alph*),itemsep=0pt]
+  \item \py{.txt} \quad (b) \py{.csv} \quad (c) \py{.dat} \quad
+        (d) \py{.bin}
+\end{enumerate}
+\end{question}
+\begin{answer}
+\textbf{(c) \py{.dat}}. The extension has no effect on how Python treats the
+file --- the \textbf{mode letter \py{b}} is what makes it binary --- but
+\py{.dat} is the convention used in the textbook and in board papers.
+\end{answer}
+
+\begin{question}[1]
+\py{f.tell()} on a binary file returns:
+\begin{enumerate}[label=(\alph*),itemsep=0pt]
+  \item The number of records read
+  \item The current position of the file pointer, in bytes
+  \item The size of the file
+  \item The number of the current line
+\end{enumerate}
+\end{question}
+\begin{answer}
+\textbf{(b)}. It is always measured in \textbf{bytes} from the start of the
+file, and a record occupies as many bytes as it needs, so positions are not
+evenly spaced. Q\,45 shows the actual values.
+\end{answer}
+
+\begin{question}[1]
+Which statement moves the file pointer to the very beginning of an open
+binary file \py{f}?
+\begin{enumerate}[label=(\alph*),itemsep=0pt]
+  \item \py{f.seek(0)} \quad (b) \py{f.seek(0, 2)} \quad
+        (c) \py{f.tell(0)} \quad (d) \py{f.rewind()}
+\end{enumerate}
+\end{question}
+\begin{answer}
+\textbf{(a) \py{f.seek(0)}}. Option (b) moves to the \emph{end};
+\py{f.rewind()} does not exist in Python.
+\end{answer}
+
+\begin{question}[1]
+Assertion-free recall: \py{pickle.dump()} returns
+\begin{enumerate}[label=(\alph*),itemsep=0pt]
+  \item The number of bytes written \quad (b) \py{True} \quad
+        (c) \py{None} \quad (d) The pickled byte string
+\end{enumerate}
+\end{question}
+\begin{answer}
+\textbf{(c) \py{None}}. It writes to the file as a side effect. The function
+that \emph{returns} the byte string instead of writing it is
+\py{pickle.dumps()} --- note the \py{s}.
+\end{answer}
+
+\begin{question}[1]
+A binary file is opened with \py{open("DATA.DAT", "ab")} when the file does
+not yet exist. The result is:
+\begin{enumerate}[label=(\alph*),itemsep=0pt]
+  \item \py{FileNotFoundError}
+  \item The file is created, empty, ready for appending
+  \item \py{None} is returned
+  \item The file is created but cannot be written to
+\end{enumerate}
+\end{question}
+\begin{answer}
+\textbf{(b)}. Both \py{'ab'} and \py{'wb'} create the file if it is absent.
+Only \py{'rb'} and \py{'rb+'} require it to exist already --- otherwise they
+raise \py{FileNotFoundError}.
+\end{answer}
+
+\begin{question}[1]
+Which pair of statements correctly closes a binary file after use, in the
+form the board accepts?
+\begin{enumerate}[label=(\alph*),itemsep=0pt]
+  \item \py{f.close()} \quad (b) \py{close(f)} \quad
+        (c) \py{pickle.close(f)} \quad (d) \py{f.end()}
+\end{enumerate}
+\end{question}
+\begin{answer}
+\textbf{(a) \py{f.close()}}. Equivalently, opening with
+\py{with open("FILE.DAT", "rb") as f:} closes the file automatically when
+the block ends.
+\end{answer}
+
+\begin{question}[1]
+Five records are written to a binary file with five separate \py{dump()}
+calls, and the \emph{same} five records are written to a second file with a
+single \py{dump()} of one list. Which file is larger?
+\begin{enumerate}[label=(\alph*),itemsep=0pt]
+  \item The first \quad (b) The second \quad (c) They are identical \quad
+        (d) It depends on the operating system
+\end{enumerate}
+\end{question}
+\begin{answer}
+\textbf{(a) the first}. Each \py{dump()} writes its own protocol header and
+stop byte, so five dumps cost more than one. Measured on the sample data:
+\textbf{139 bytes} for five separate dumps against \textbf{95 bytes} for one
+dump of the whole list. The five-dump form is still preferred, because it
+lets you read one record at a time.
+\end{answer}
+
+\newpage
+\chapter{Section B --- Assertion and Reason}
+\markboth{Part I $\cdot$ Section B --- Assertion and Reason}{}
+
+\noindent In each question a statement of \textbf{Assertion (A)} is followed
+by a statement of \textbf{Reason (R)}. Choose the correct option:
+\begin{enumerate}[label=(\alph*),itemsep=0pt]
+  \item Both A and R are true, and R is the correct explanation of A
+  \item Both A and R are true, but R is \emph{not} the correct explanation of A
+  \item A is true but R is false
+  \item A is false but R is true
+\end{enumerate}
+
+\begin{question}[1]
+\textbf{A:} A binary file must be opened with the letter \py{b} in its mode
+string.\\
+\textbf{R:} The \py{pickle} module writes bytes, and a file opened in text
+mode accepts only strings.
+\end{question}
+\begin{answer}
+\textbf{(a)}. Both are true and R explains A. Opening in \py{'w'} and
+calling \py{dump()} raises
+\py{TypeError: write() argument must be str, not bytes}.
+\end{answer}
+
+\begin{question}[1]
+\textbf{A:} A \py{while True} loop reading a binary file must be written
+inside \py{try~\dots~except EOFError}.\\
+\textbf{R:} \py{pickle.load()} returns an empty string when the file ends.
+\end{question}
+\begin{answer}
+\textbf{(c)}. A is true but R is false. \py{pickle.load()} does not return
+anything at the end --- it \emph{raises} \py{EOFError}. The empty-string
+test belongs to text files, where \py{readline()} returns \py{''}.
+\end{answer}
+
+\begin{question}[1]
+\textbf{A:} To delete one record from a binary file, the whole file must be
+rewritten.\\
+\textbf{R:} There is no statement in Python that removes a given number of
+bytes from the middle of a file.
+\end{question}
+\begin{answer}
+\textbf{(a)}. Both true, and R explains A. A file is a flat sequence of
+bytes; shortening it in the middle would require shifting everything after
+the gap, which is exactly what rewriting does.
+\end{answer}
+
+\begin{question}[1]
+\textbf{A:} A record in a binary file can always be replaced in place using
+\py{seek()} followed by \py{dump()}.\\
+\textbf{R:} \py{seek()} can position the file pointer at the first byte of
+any record.
+\end{question}
+\begin{answer}
+\textbf{(d)}. A is false, R is true. \py{seek()} does position the pointer
+correctly, but the \emph{new} record may pickle to a different number of
+bytes. If it is longer it overruns the next record; if it is shorter it
+leaves fragments behind. Either way the file is corrupted --- demonstrated
+in Q\,79, where it raises
+\py{UnpicklingError: invalid load key}.
+\end{answer}
+
+\begin{question}[1]
+\textbf{A:} A binary file is faster to process than a text file holding the
+same data.\\
+\textbf{R:} No conversion between strings and numbers is needed, because the
+data is already stored in its internal form.
+\end{question}
+\begin{answer}
+\textbf{(a)}. Both true and R explains A. In a CSV file, \py{int(row[2])} is
+needed on every record; in a binary file \py{rec[2]} is already an integer.
+\end{answer}
+
+\begin{question}[1]
+\textbf{A:} Opening a binary file in \py{'ab'} mode positions the file
+pointer at the end of the file.\\
+\textbf{R:} \py{'ab'} mode erases the existing contents before writing.
+\end{question}
+\begin{answer}
+\textbf{(c)}. A is true but R is false. It is \py{'wb'} that erases. The
+whole purpose of \py{'ab'} is to preserve what is already there and add
+after it.
+\end{answer}
+
+\newpage
+\chapter{Section C --- Very Short Answer}
+\markboth{Part I $\cdot$ Section C --- Very Short Answer}{}
+
+\begin{question}[1]
+What is a binary file?
+\end{question}
+\begin{answer}
+A file that stores data in the same internal (byte) form that the computer
+uses, rather than as readable characters. It cannot be viewed meaningfully
+in a text editor and must be read by a program that knows its structure.
+\end{answer}
+
+\begin{question}[1]
+Name the two functions of the \py{pickle} module prescribed in the syllabus
+and state what each does.
+\end{question}
+\begin{answer}
+\py{dump(obj, f)} writes one Python object \py{obj} into the open binary
+file \py{f}. \py{load(f)} reads the next object back from \py{f} and
+returns it.
+\end{answer}
+
+\begin{question}[2]
+Write the statement to open a binary file \py{EMP.DAT} so that new records
+can be added without disturbing the existing ones.
+\end{question}
+\begin{answer}
+\begin{code}
+f = open("EMP.DAT", "ab")
+\end{code}
+\py{'ab'} keeps the existing records and places the file pointer at the end.
+\end{answer}
+
+\begin{question}[2]
+Why can a binary file not be read using a \py{for} loop over the file
+object, the way a text file can?
+\end{question}
+\begin{answer}
+Iterating over a file object yields \emph{lines}, split at the newline
+character. A binary file has no lines --- the byte \py{0x0A} may occur in
+the middle of a pickled number and means nothing there. Records are
+delimited by the pickle format itself, which only \py{pickle.load()} can
+interpret.
+\end{answer}
+
+\begin{question}[2]
+What is the difference between \py{pickle.dump()} and \py{pickle.dumps()}?
+\end{question}
+\begin{answer}
+\py{dump(obj, f)} writes the pickled bytes into the file \py{f} and returns
+\py{None}. \py{dumps(obj)} returns the pickled bytes as a \py{bytes} object
+without any file. \py{dumps()} is useful for measuring how many bytes a
+record will occupy --- used in Q\,78.
+\end{answer}
+
+\begin{question}[1]
+Which exception is raised if \py{open("DATA.DAT", "rb")} is used and the
+file does not exist?
+\end{question}
+\begin{answer}
+\py{FileNotFoundError}. It should be handled with
+\py{try~\dots~except FileNotFoundError}, as in Q\,77.
+\end{answer}
+
+\begin{question}[2]
+Give one advantage and one disadvantage of a binary file compared with a
+text file.
+\end{question}
+\begin{answer}
+\textbf{Advantage:} data types are preserved, so no conversion is needed and
+processing is faster. \textbf{Disadvantage:} the file is not human-readable
+and can only be read back by a Python program using \py{pickle}, so it
+cannot be exchanged with a spreadsheet or another language.
+\end{answer}
+
+\begin{question}[2]
+What will \py{f.tell()} return immediately after a binary file is opened in
+(i)~\py{'rb'} mode and (ii)~\py{'ab'} mode?
+\end{question}
+\begin{answer}
+(i) \py{0} --- the pointer is at the start.\\
+(ii) The size of the file in bytes --- the pointer is at the end, ready to
+append. For \py{STUDENT.DAT} that is \py{139}.
+\end{answer}
+
+\begin{question}[2]
+Write the statement that reads one record from an open binary file \py{f}
+into a variable \py{rec}.
+\end{question}
+\begin{answer}
+\begin{code}
+rec = pickle.load(f)
+\end{code}
+\end{answer}
+
+\begin{question}[2]
+A programmer writes \py{pickle.dump(f, rec)}. State the error and correct it.
+\end{question}
+\begin{answer}
+The arguments are reversed. It raises
+\py{TypeError: file must have a 'write' attribute}, because \py{pickle}
+tries to treat the list \py{rec} as the file. The correct call is
+\py{pickle.dump(rec, f)}.
+\end{answer}
+
+\begin{question}[2]
+What is meant by the statement ``a binary file has no end-of-line
+translation''?
+\end{question}
+\begin{answer}
+In text mode on Windows, Python converts \py{'\textbackslash n'} to
+\py{'\textbackslash r\textbackslash n'} when writing and back when reading.
+In binary mode no such conversion happens --- every byte is written and read
+exactly as it is. This is why pickled data survives intact.
+\end{answer}
+
+\begin{question}[2]
+Can a single binary file contain records of different structures --- for
+example a list, then a dictionary, then a string?
+\end{question}
+\begin{answer}
+Yes. Each \py{dump()} is independent, so any object can follow any other,
+and \py{load()} returns whatever was written at that point. It is legal but
+poor design, because the reading program then has to test the type of every
+record before using it. Q\,42 shows exactly this.
+\end{answer}
+
+\newpage
+\chapter{Section D --- Distinguish Between}
+\markboth{Part I $\cdot$ Section D --- Distinguish Between}{}
+
+\begin{question}[2]
+Distinguish between a \textbf{text file} and a \textbf{binary file}.
+\end{question}
+\begin{answer}
+\begin{center}\small
+\begin{tabular}{@{}p{0.45\linewidth}p{0.45\linewidth}@{}}
+\toprule
+\textbf{Text file} & \textbf{Binary file}\\
+\midrule
+Stores data as readable characters & Stores data in internal byte form\\
+Can be opened in any editor & Unreadable outside the program\\
+Every value is read back as a \py{str} & Objects keep their original type\\
+Has lines, ending in \py{'\textbackslash n'} & Has no concept of a line\\
+Needs \py{int()}/\py{float()} conversion & Needs no conversion\\
+Opened with \py{'r'}, \py{'w'}, \py{'a'} & Opened with \py{'rb'},
+\py{'wb'}, \py{'ab'}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{answer}
+
+\begin{question}[2]
+Distinguish between \py{dump()} and \py{load()}.
+\end{question}
+\begin{answer}
+\begin{center}\small
+\begin{tabular}{@{}p{0.45\linewidth}p{0.45\linewidth}@{}}
+\toprule
+\py{pickle.dump(obj, f)} & \py{pickle.load(f)}\\
+\midrule
+Writes one object into the file & Reads one object from the file\\
+Takes two arguments & Takes one argument\\
+Returns \py{None} & Returns the object read\\
+File must be open for writing & File must be open for reading\\
+Raises nothing at the end & Raises \py{EOFError} at the end\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{answer}
+
+\begin{question}[2]
+Distinguish between the modes \py{'wb'} and \py{'ab'}.
+\end{question}
+\begin{answer}
+\begin{center}\small
+\begin{tabular}{@{}p{0.45\linewidth}p{0.45\linewidth}@{}}
+\toprule
+\py{'wb'} & \py{'ab'}\\
+\midrule
+Erases the existing contents & Keeps the existing contents\\
+Pointer starts at byte 0 & Pointer starts at the end of the file\\
+Creates the file if absent & Creates the file if absent\\
+Used to create a file, or to rewrite it after an update or a delete &
+Used to add new records\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{answer}
+
+\begin{question}[2]
+Distinguish between \py{'rb'} and \py{'rb+'}.
+\end{question}
+\begin{answer}
+Both open an existing file without erasing it and both start at byte 0. In
+\py{'rb'} the file is read-only, so any \py{dump()} raises
+\py{io.UnsupportedOperation: write}. In \py{'rb+'} the file may also be
+written to, which is what makes an in-place update possible --- with the
+byte-size restriction described in Q\,78.
+\end{answer}
+
+\begin{question}[2]
+Distinguish between \py{seek()} and \py{tell()}.
+\end{question}
+\begin{answer}
+\py{tell()} \textbf{reports} the current byte position and takes no
+argument. \py{seek(offset, whence)} \textbf{moves} the pointer: \py{whence}
+is \py{0} for the start (the default), \py{1} for the current position and
+\py{2} for the end. In binary mode all three values of \py{whence} are
+allowed; in text mode only \py{seek(n)} from the start, \py{seek(0, 1)} and
+\py{seek(0, 2)} (to the end) are allowed.
+\end{answer}
+
+\begin{question}[2]
+Distinguish between \textbf{pickling} and \textbf{unpickling}.
+\end{question}
+\begin{answer}
+Pickling converts a Python object into a byte stream so that it can be
+stored or transmitted; it is performed by \py{dump()} or \py{dumps()}.
+Unpickling reconstructs the original object from that byte stream; it is
+performed by \py{load()} or \py{loads()}. The two are exact inverses --- a
+list pickled is a list unpickled.
+\end{answer}
+
+\begin{question}[2]
+Distinguish between \textbf{searching} and \textbf{updating} a record in a
+binary file, in terms of what each has to do to the file.
+\end{question}
+\begin{answer}
+\textbf{Searching} only reads. The file is opened in \py{'rb'}, records are
+loaded one by one until the wanted one is found, and the file is unchanged.\\
+\textbf{Updating} has to write. The safe method reads every record into a
+list, changes the list in memory, then reopens the file in \py{'wb'} and
+dumps all the records back --- so the whole file is replaced even if only
+one record changed.
+\end{answer}
+
+\newpage
+\chapter{Section E --- Predict the Output}
+\markboth{Part I $\cdot$ Section E --- Predict the Output}{}
+
+\noindent Write your answer on paper before reading on. Every output in this
+section is the actual output of the program as printed.
+
+\begin{question}[2]
+What will be the output of the following code?
+\begin{code}
+import pickle
+
+f = open("TEMP.DAT", "wb")
+L = [10, 20, 30]
+pickle.dump(L, f)
+f.close()
+
+f = open("TEMP.DAT", "rb")
+X = pickle.load(f)
+f.close()
+
+print(X)
+print(type(X))
+print(X[1] + 5)
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+[10, 20, 30]
+<class 'list'>
+25
+\end{pyout}
+The point of the question is the third line. \py{X[1]} is the
+\textbf{integer} \py{20}, not the string \py{'20'}, so \py{+ 5} is
+arithmetic and not concatenation. In a CSV file the same data would come
+back as \py{'20'} and the same expression would raise a \py{TypeError}.
+\end{answer}
+
+\begin{question}[3]
+Predict the output.
+\begin{code}
+import pickle
+
+f = open("TEMP.DAT", "wb")
+pickle.dump((1, 2, 3), f)
+pickle.dump([1, 2, 3], f)
+pickle.dump("hello", f)
+f.close()
+
+f = open("TEMP.DAT", "rb")
+for i in range(3):
+    obj = pickle.load(f)
+    print(obj, type(obj).__name__)
+f.close()
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+(1, 2, 3) tuple
+[1, 2, 3] list
+hello str
+\end{pyout}
+Three different kinds of object sit in one file and each returns with its
+type intact --- the tuple is still a tuple, not a list. Note also that
+printing a string read from a binary file shows \py{hello} without quotes,
+because \py{print()} is being used rather than the interactive echo.
+\end{answer}
+
+\begin{question}[2]
+\py{STUDENT.DAT} holds the five records given at the front of this book.
+What is the output?
+\begin{code}
+import pickle
+
+f = open("STUDENT.DAT", "rb")
+r1 = pickle.load(f)
+r2 = pickle.load(f)
+print(r1)
+print(r2[1])
+print(f.tell())
+f.close()
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+[1, 'Aarav', 78]
+Diya
+55
+\end{pyout}
+Each \py{load()} advances the pointer past exactly one record. After two
+loads the pointer stands at byte \py{55}, which is where the \emph{third}
+record begins.
+\end{answer}
+
+\begin{question}[2]
+What is the output?
+\begin{code}
+import pickle
+
+f = open("STUDENT.DAT", "rb")
+n = 0
+while True:
+    try:
+        rec = pickle.load(f)
+        n = n + 1
+    except EOFError:
+        break
+f.close()
+print("Records =", n)
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+Records = 5
+\end{pyout}
+This is the counting skeleton. The increment is placed \emph{inside} the
+\py{try}, immediately after the \py{load()}, so that the failed sixth load
+does not add one.
+\end{answer}
+
+\begin{question}[3]
+Predict the exact output, given that the five records occupy 139 bytes in
+total.
+\begin{code}
+import pickle
+
+f = open("STUDENT.DAT", "rb")
+while True:
+    p = f.tell()
+    try:
+        rec = pickle.load(f)
+    except EOFError:
+        break
+    print(p, rec[1])
+f.close()
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+0 Aarav
+28 Diya
+55 Kabir
+83 Meera
+111 Rohit
+\end{pyout}
+The positions are \textbf{not} evenly spaced: the gaps are 28, 27, 28, 28
+and 28 bytes. \py{'Diya'} is one character shorter than the other names, so
+its record is one byte smaller. This is the whole reason a record cannot be
+located by multiplying a record number by a fixed size, and the reason
+in-place updates are unsafe.
+\end{answer}
+
+\begin{question}[2]
+What is the output?
+\begin{code}
+import pickle
+
+f = open("EMP.DAT", "rb")
+d = pickle.load(f)
+f.close()
+
+print(d["Name"])
+print(len(d))
+print(list(d.keys()))
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+Rahul
+4
+['EmpID', 'Name', 'Dept', 'Salary']
+\end{pyout}
+\py{len()} of a dictionary is the number of \emph{keys}, not the number of
+records. Since Python~3.7 a dictionary preserves insertion order, so the
+keys come back in the order they were written.
+\end{answer}
+
+\begin{question}[3]
+Predict the output and explain it in one line.
+\begin{code}
+import pickle
+
+f = open("TEMP.DAT", "wb")
+pickle.dump([1, 2], f)
+f.close()
+
+f = open("TEMP.DAT", "wb")
+pickle.dump([9], f)
+f.close()
+
+f = open("TEMP.DAT", "rb")
+while True:
+    try:
+        print(pickle.load(f))
+    except EOFError:
+        break
+f.close()
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+[9]
+\end{pyout}
+Reopening in \py{'wb'} truncated the file, so \py{[1, 2]} was destroyed
+before \py{[9]} was written.
+\end{answer}
+
+\begin{question}[3]
+The same program as the previous question, with one letter changed. Predict
+the output.
+\begin{code}
+import pickle
+
+f = open("TEMP.DAT", "wb")
+pickle.dump([1, 2], f)
+f.close()
+
+f = open("TEMP.DAT", "ab")
+pickle.dump([9], f)
+f.close()
+
+f = open("TEMP.DAT", "rb")
+while True:
+    try:
+        print(pickle.load(f))
+    except EOFError:
+        break
+f.close()
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+[1, 2]
+[9]
+\end{pyout}
+\py{'ab'} preserved the first record and added the second after it. Compare
+this output with the previous one: the single letter \py{w} against \py{a}
+is the difference between losing data and keeping it.
+\end{answer}
+
+\begin{question}[3]
+Predict the output.
+\begin{code}
+import pickle
+
+L = [[1, "Aarav", 78], [2, "Diya", 92]]
+
+f = open("ONE.DAT", "wb")
+pickle.dump(L, f)
+f.close()
+
+f = open("ONE.DAT", "rb")
+X = pickle.load(f)
+f.close()
+
+print(len(X))
+print(X[1][2])
+print(X)
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+2
+92
+[[1, 'Aarav', 78], [2, 'Diya', 92]]
+\end{pyout}
+Here the \emph{whole list of records} was written with a single
+\py{dump()}, so a single \py{load()} brings all of it back and no
+\py{EOFError} loop is needed. The cost is that the entire file must be held
+in memory at once, and one record cannot be read on its own.
+\end{answer}
+
+\begin{question}[3]
+What does this print?
+\begin{code}
+import pickle
+
+f = open("STUDENT.DAT", "rb")
+t = 0
+while True:
+    try:
+        rec = pickle.load(f)
+    except EOFError:
+        break
+    if rec[2] > 70:
+        t = t + rec[2]
+f.close()
+print(t)
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+258
+\end{pyout}
+The qualifying marks are 78, 92 and 88, and $78 + 92 + 88 = 258$. Kabir
+(65) and Rohit (45) are excluded. Note that \py{rec[2] > 70} works directly
+because the value is already an integer --- the identical line on a CSV file
+would need \py{int(row[2]) > 70}.
+\end{answer}
+
+\newpage
+\chapter{Section F --- Find and Correct the Errors}
+\markboth{Part I $\cdot$ Section F --- Find and Correct the Errors}{}
+
+\noindent \textbf{Instruction, in the board's own wording:} \emph{Rewrite
+the following code after removing the error(s). Underline each correction
+done in the code.}
+
+\begin{question}[2]
+The following code has an error. Rewrite the correct code and underline each correction.
+\begin{code}
+import pickle
+f = open("STUDENT.DAT", "r")
+rec = pickle.load(f)
+print(rec)
+f.close()
+\end{code}
+\end{question}
+\begin{answer}
+The file is opened in \textbf{text} mode. Running it raises:
+\begin{pyout}
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x80 in position 0:
+invalid start byte
+\end{pyout}
+Corrected code:
+\begin{code}
+import pickle
+f = open("STUDENT.DAT", "rb")    # <-- "rb", not "r"
+rec = pickle.load(f)
+print(rec)
+f.close()
+\end{code}
+Byte \py{0x80} is the pickle protocol marker, and it is not valid UTF-8 ---
+which is exactly why binary data must never be opened in text mode.
+\end{answer}
+
+\begin{question}[2]
+The following code has an error. Rewrite the correct code and underline each correction.
+\begin{code}
+import pickle
+f = open("OUT.DAT", "wb")
+rec = [1, "Aarav", 78]
+pickle.dump(f, rec)
+f.close()
+\end{code}
+\end{question}
+\begin{answer}
+The arguments to \py{dump()} are reversed. It raises:
+\begin{pyout}
+TypeError: file must have a 'write' attribute
+\end{pyout}
+Corrected code:
+\begin{code}
+import pickle
+f = open("OUT.DAT", "wb")
+rec = [1, "Aarav", 78]
+pickle.dump(rec, f)              # <-- object first, file second
+f.close()
+\end{code}
+\end{answer}
+
+\begin{question}[2]
+The following code has an error. Rewrite the correct code and underline each correction.
+\begin{code}
+import pickle
+f = open("STUDENT.DAT", "rb")
+while True:
+    rec = pickle.load(f)
+    print(rec)
+f.close()
+\end{code}
+\end{question}
+\begin{answer}
+There is no way out of the loop. All five records print and then the program
+crashes:
+\begin{pyout}
+[1, 'Aarav', 78]
+[2, 'Diya', 92]
+[3, 'Kabir', 65]
+[4, 'Meera', 88]
+[5, 'Rohit', 45]
+EOFError: Ran out of input
+\end{pyout}
+Corrected code:
+\begin{code}
+import pickle
+f = open("STUDENT.DAT", "rb")
+while True:
+    try:                         # <-- added
+        rec = pickle.load(f)
+    except EOFError:             # <-- added
+        break                    # <-- added
+    print(rec)
+f.close()
+\end{code}
+Note that \py{f.close()} in the faulty version was never reached, because
+the exception left the program before it.
+\end{answer}
+
+\begin{question}[3]
+The following code has an error. Rewrite the correct code and underline each correction.
+\begin{code}
+import pickle
+f = open("STUDENT.DAT", "rb")
+for line in f.readlines():
+    print(line)
+f.close()
+\end{code}
+\end{question}
+\begin{answer}
+This is the most instructive error in the section, because \textbf{it does
+not crash}. It prints one long, meaningless \py{bytes} object:
+\begin{pyout}
+b'\x80\x04\x95\x11\x00\x00\x00\x00\x00\x00\x00]\x94(K\x01\x8c\x05Aarav
+\x94KNe.\x80\x04\x95\x10\x00\x00 ... \x8c\x05Rohit\x94K-e.'
+\end{pyout}
+A binary file has no lines, so \py{readlines()} splits on whatever \py{0x0A}
+bytes happen to occur --- here, none --- and hands back the raw bytes. The
+error is \textbf{logical}, not syntactic. Corrected code:
+\begin{code}
+import pickle
+f = open("STUDENT.DAT", "rb")
+while True:                      # <-- replaced the for loop
+    try:                         # <--
+        rec = pickle.load(f)     # <--
+    except EOFError:             # <--
+        break                    # <--
+    print(rec)
+f.close()
+\end{code}
+\end{answer}
+
+\begin{question}[3]
+The following code has an error. Rewrite the correct code and underline each correction.
+\begin{code}
+import pickle
+f = open("STUDENT.DAT", "wb")
+while True:
+    try:
+        print(pickle.load(f))
+    except EOFError:
+        break
+f.close()
+\end{code}
+\end{question}
+\begin{answer}
+The file is opened for \emph{writing} and then read. It raises:
+\begin{pyout}
+io.UnsupportedOperation: read
+\end{pyout}
+\textbf{And the damage is already done.} \py{'wb'} truncates on
+\py{open()}, so by the time the error appears \py{STUDENT.DAT} has gone from
+139 bytes to \textbf{0 bytes} --- all five records are lost. Corrected code:
+\begin{code}
+import pickle
+f = open("STUDENT.DAT", "rb")    # <-- "rb", not "wb"
+while True:
+    try:
+        print(pickle.load(f))
+    except EOFError:
+        break
+f.close()
+\end{code}
+\begin{pitfall}{Worth saying aloud in class}
+\py{'wb'} destroys the file \emph{before} any mistake in the rest of the
+program can be discovered. When experimenting on a data file you care
+about, keep a copy.
+\end{pitfall}
+\end{answer}
+
+\begin{question}[3]
+The following code has an error. Rewrite the correct code and underline each correction.
+\begin{code}
+import pickle
+f = open("TMP2.DAT", "wb")
+pickle.dump([1, "Aarav", 78], f)
+
+g = open("TMP2.DAT", "rb")
+print(pickle.load(g))
+g.close()
+f.close()
+\end{code}
+\end{question}
+\begin{answer}
+The file is read before it is closed. It raises:
+\begin{pyout}
+EOFError: Ran out of input
+\end{pyout}
+The record is still sitting in the output buffer and has not reached the
+disk, so the reader finds an empty file. Corrected code:
+\begin{code}
+import pickle
+f = open("TMP2.DAT", "wb")
+pickle.dump([1, "Aarav", 78], f)
+f.close()                        # <-- moved up: flush before reading
+
+g = open("TMP2.DAT", "rb")
+print(pickle.load(g))
+g.close()
+\end{code}
+\end{answer}
+
+\begin{question}[2]
+The following code has an error. Rewrite the correct code and underline each correction.
+\begin{code}
+import pickle
+f = open("STUDENT.DAT", "rb")
+c = 0
+while True:
+    try:
+        rec = pickle.load(f)
+    except EOFError:
+        break
+    if rec[2] > "70":
+        c = c + 1
+f.close()
+print(c)
+\end{code}
+\end{question}
+\begin{answer}
+The marks are compared against a \emph{string}. It raises:
+\begin{pyout}
+TypeError: '>' not supported between instances of 'int' and 'str'
+\end{pyout}
+Corrected code:
+\begin{code}
+import pickle
+f = open("STUDENT.DAT", "rb")
+c = 0
+while True:
+    try:
+        rec = pickle.load(f)
+    except EOFError:
+        break
+    if rec[2] > 70:              # <-- 70, not "70"
+        c = c + 1
+f.close()
+print(c)
+\end{code}
+This is the mirror image of the usual CSV mistake. In a binary file the
+value is already an \py{int}, so the quotes must come \emph{off}; in a CSV
+file the value is a \py{str}, so \py{int()} must go \emph{on}.
+\end{answer}
+
+\begin{question}[2]
+The following code has an error. Rewrite the correct code and underline each correction.
+\begin{code}
+import pickle
+f = open("STUDENT.DAT", "rb")
+rec = pickle.load()
+print(rec)
+f.close()
+\end{code}
+\end{question}
+\begin{answer}
+\py{load()} is called with no file object. It raises:
+\begin{pyout}
+TypeError: load() missing required argument 'file' (pos 1)
+\end{pyout}
+Corrected code:
+\begin{code}
+import pickle
+f = open("STUDENT.DAT", "rb")
+rec = pickle.load(f)             # <-- the file object is required
+print(rec)
+f.close()
+\end{code}
+\end{answer}
+
+\newpage
+\chapter{Section G --- Short Programs}
+\markboth{Part I $\cdot$ Section G --- Short Programs}{}
+
+\noindent These are the 2- and 3-mark questions. Learn the skeleton, not the
+individual question: the board changes the file name and the condition and
+keeps everything else.
+
+\begin{question}[3]
+Write a function \py{CREATE()} to create a binary file \py{NEW.DAT} and
+store three student records, each a list \py{[RollNo, Name, Marks]} entered
+by the user.
+\end{question}
+\begin{answer}
+\begin{code}
+import pickle
+
+def CREATE():
+    f = open("NEW.DAT", "wb")
+    for i in range(3):
+        r = int(input("Roll no: "))
+        n = input("Name: ")
+        m = int(input("Marks: "))
+        rec = [r, n, m]
+        pickle.dump(rec, f)
+    f.close()
+    print("File created")
+
+CREATE()
+\end{code}
+Sample run (typed values shown after each prompt):
+\begin{pyout}
+Roll no: 11
+Name: Asha
+Marks: 61
+Roll no: 12
+Name: Bimal
+Marks: 77
+Roll no: 13
+Name: Chitra
+Marks: 90
+File created
+\end{pyout}
+\py{int()} around the two numeric inputs is what makes this a genuine binary
+record --- without it the marks would be stored as strings and every later
+comparison would fail.
+\end{answer}
+
+\begin{question}[2]
+Write a function \py{DISPLAY()} to read and display all records from
+\py{STUDENT.DAT}.
+\end{question}
+\begin{answer}
+\begin{code}
+import pickle
+
+def DISPLAY():
+    f = open("STUDENT.DAT", "rb")
+    while True:
+        try:
+            rec = pickle.load(f)
+            print(rec[0], rec[1], rec[2])
+        except EOFError:
+            break
+    f.close()
+
+DISPLAY()
+\end{code}
+\begin{pyout}
+1 Aarav 78
+2 Diya 92
+3 Kabir 65
+4 Meera 88
+5 Rohit 45
+\end{pyout}
+\end{answer}
+
+\begin{question}[3]
+Write a function \py{SEARCH(r)} that displays the record whose roll number
+is \py{r}, and a suitable message if no such record exists.
+\end{question}
+\begin{answer}
+\begin{code}
+import pickle
+
+def SEARCH(r):
+    f = open("STUDENT.DAT", "rb")
+    found = 0
+    while True:
+        try:
+            rec = pickle.load(f)
+        except EOFError:
+            break
+        if rec[0] == r:
+            print("Record found:", rec)
+            found = 1
+    f.close()
+    if found == 0:
+        print("Record not found")
+
+SEARCH(4)
+SEARCH(9)
+\end{code}
+\begin{pyout}
+Record found: [4, 'Meera', 88]
+Record not found
+\end{pyout}
+The \py{found} flag must be tested \emph{after} the loop and the file must
+be closed first. A common slip is to put the \py{else} inside the loop,
+which then prints ``not found'' once for every record that fails to match.
+\end{answer}
+
+\begin{question}[2]
+Write a function to count how many students scored more than 75 marks.
+\end{question}
+\begin{answer}
+\begin{code}
+import pickle
+
+def COUNTHIGH():
+    f = open("STUDENT.DAT", "rb")
+    c = 0
+    while True:
+        try:
+            rec = pickle.load(f)
+        except EOFError:
+            break
+        if rec[2] > 75:
+            c = c + 1
+    f.close()
+    print("Students scoring above 75 :", c)
+
+COUNTHIGH()
+\end{code}
+\begin{pyout}
+Students scoring above 75 : 3
+\end{pyout}
+\end{answer}
+
+\begin{question}[3]
+Write a function \py{TOPPER()} that displays the name and marks of the
+student with the highest marks.
+\end{question}
+\begin{answer}
+\begin{code}
+import pickle
+
+def TOPPER():
+    f = open("STUDENT.DAT", "rb")
+    best = None
+    while True:
+        try:
+            rec = pickle.load(f)
+        except EOFError:
+            break
+        if best == None or rec[2] > best[2]:
+            best = rec
+    f.close()
+    if best == None:
+        print("File is empty")
+    else:
+        print("Topper:", best[1], "with", best[2], "marks")
+
+TOPPER()
+\end{code}
+\begin{pyout}
+Topper: Diya with 92 marks
+\end{pyout}
+Starting \py{best} at \py{None} rather than at \py{0} is deliberate: it also
+handles an empty file, and it works even if every mark is negative.
+\end{answer}
+
+\begin{question}[3]
+Write a function to calculate and display the average marks of all students
+in \py{STUDENT.DAT}.
+\end{question}
+\begin{answer}
+\begin{code}
+import pickle
+
+def AVERAGE():
+    f = open("STUDENT.DAT", "rb")
+    total = 0
+    n = 0
+    while True:
+        try:
+            rec = pickle.load(f)
+        except EOFError:
+            break
+        total = total + rec[2]
+        n = n + 1
+    f.close()
+    if n == 0:
+        print("No records")
+    else:
+        print("Average marks =", total / n)
+
+AVERAGE()
+\end{code}
+\begin{pyout}
+Average marks = 73.6
+\end{pyout}
+The \py{n == 0} test is not padding --- without it an empty file gives
+\py{ZeroDivisionError}.
+\end{answer}
+
+\begin{question}[3]
+Write a function \py{APPENDREC()} that adds one new record to
+\py{STUDENT.DAT} without disturbing the existing records.
+\end{question}
+\begin{answer}
+\begin{code}
+import pickle
+
+def APPENDREC(r, n, m):
+    f = open("STUDENT.DAT", "ab")
+    pickle.dump([r, n, m], f)
+    f.close()
+    print("Record appended")
+
+APPENDREC(6, "Sahil", 71)
+\end{code}
+Reading the file afterwards gives:
+\begin{pyout}
+[1, 'Aarav', 78]
+[2, 'Diya', 92]
+[3, 'Kabir', 65]
+[4, 'Meera', 88]
+[5, 'Rohit', 45]
+[6, 'Sahil', 71]
+\end{pyout}
+The whole answer is the letter \py{a} in the mode. Using \py{'wb'} here
+would leave the file with Sahil alone. Here the values come in as
+parameters. If the function must be \py{APPENDREC()} without parameters, read
+\py{r}, \py{n} and \py{m} with \py{input()} in its first lines.
+\end{answer}
+
+\begin{question}[3]
+Write a function \py{UPDATE(r, newm)} to change the marks of the student
+whose roll number is \py{r}.
+\end{question}
+\begin{answer}
+\begin{code}
+import pickle
+
+def UPDATE(r, newm):
+    f = open("STUDENT.DAT", "rb")
+    L = []
+    while True:
+        try:
+            L.append(pickle.load(f))
+        except EOFError:
+            break
+    f.close()
+
+    found = 0
+    for rec in L:
+        if rec[0] == r:
+            rec[2] = newm
+            found = 1
+
+    if found == 1:
+        f = open("STUDENT.DAT", "wb")
+        for rec in L:
+            pickle.dump(rec, f)
+        f.close()
+        print("Record updated")
+    else:
+        print("Record not found")
+
+UPDATE(3, 70)
+\end{code}
+\begin{pyout}
+Record updated
+\end{pyout}
+\begin{filebox}
+[1, 'Aarav', 78]
+[2, 'Diya', 92]
+[3, 'Kabir', 70]
+[4, 'Meera', 88]
+[5, 'Rohit', 45]
+\end{filebox}
+This is Skeleton~2: \textbf{read all $\rightarrow$ change in memory
+$\rightarrow$ rewrite all}. The file is reopened in \py{'wb'} only after the
+reading is finished and the file closed. Opening it for writing while the
+read loop is still running would destroy the records not yet read.
+\end{answer}
+
+\begin{question}[3]
+Write a function \py{DELETE(r)} that removes the record with roll number
+\py{r} from \py{STUDENT.DAT}.
+\end{question}
+\begin{answer}
+\begin{code}
+import pickle
+
+def DELETE(r):
+    f = open("STUDENT.DAT", "rb")
+    L = []
+    while True:
+        try:
+            L.append(pickle.load(f))
+        except EOFError:
+            break
+    f.close()
+
+    f = open("STUDENT.DAT", "wb")
+    c = 0
+    for rec in L:
+        if rec[0] != r:
+            pickle.dump(rec, f)
+        else:
+            c = c + 1
+    f.close()
+    print(c, "record(s) deleted")
+
+DELETE(2)
+\end{code}
+\begin{pyout}
+1 record(s) deleted
+\end{pyout}
+\begin{filebox}
+[1, 'Aarav', 78]
+[3, 'Kabir', 65]
+[4, 'Meera', 88]
+[5, 'Rohit', 45]
+\end{filebox}
+Deleting is the same skeleton as updating, with one change: the unwanted
+record is simply \emph{not} dumped back.
+\end{answer}
+
+\begin{question}[3]
+Write a function that copies every record with marks of 60 or more from
+\py{STUDENT.DAT} into a second binary file \py{PASS.DAT}.
+\end{question}
+\begin{answer}
+\begin{code}
+import pickle
+
+def COPYPASS():
+    f = open("STUDENT.DAT", "rb")
+    g = open("PASS.DAT", "wb")
+    c = 0
+    while True:
+        try:
+            rec = pickle.load(f)
+        except EOFError:
+            break
+        if rec[2] >= 60:
+            pickle.dump(rec, g)
+            c = c + 1
+    f.close()
+    g.close()
+    print(c, "record(s) copied to PASS.DAT")
+
+COPYPASS()
+\end{code}
+\begin{pyout}
+4 record(s) copied to PASS.DAT
+\end{pyout}
+\begin{filebox}
+[1, 'Aarav', 78]
+[2, 'Diya', 92]
+[3, 'Kabir', 65]
+[4, 'Meera', 88]
+\end{filebox}
+Two files are open at once --- the source in \py{'rb'} and the destination
+in \py{'wb'}. Both must be closed. Rohit (45) is the only record left out.
+\end{answer}
+
+\begin{question}[2]
+Write a function \py{COUNTREC()} that \emph{returns} the number of records
+in \py{STUDENT.DAT}.
+\end{question}
+\begin{answer}
+\begin{code}
+import pickle
+
+def COUNTREC():
+    f = open("STUDENT.DAT", "rb")
+    n = 0
+    while True:
+        try:
+            pickle.load(f)
+            n = n + 1
+        except EOFError:
+            break
+    f.close()
+    return n
+
+print("Total records =", COUNTREC())
+\end{code}
+\begin{pyout}
+Total records = 5
+\end{pyout}
+Note \py{return n}, not \py{print(n)} --- the question asks for a value back.
+The loaded record is not stored anywhere because it is not needed.
+\end{answer}
+
+\begin{question}[3]
+\py{EMP.DAT} stores dictionary records. Write a function to display the
+details of all employees of the Sales department.
+\end{question}
+\begin{answer}
+\begin{code}
+import pickle
+
+def SALESDEPT():
+    f = open("EMP.DAT", "rb")
+    while True:
+        try:
+            d = pickle.load(f)
+        except EOFError:
+            break
+        if d["Dept"] == "Sales":
+            print(d["EmpID"], d["Name"], d["Salary"])
+    f.close()
+
+SALESDEPT()
+\end{code}
+\begin{pyout}
+E101 Rahul 45000
+E103 Amit 51000
+\end{pyout}
+The only difference from the list version is \py{d["Dept"]} in place of
+\py{rec[2]}. A dictionary record is self-documenting, which is why the board
+uses it for employee and item files.
+\end{answer}
+
+\begin{question}[3]
+Increase by 10\% the salary of every employee in \py{EMP.DAT} earning less
+than 50000, and write the records back.
+\end{question}
+\begin{answer}
+\begin{code}
+import pickle
+
+def RAISE():
+    f = open("EMP.DAT", "rb")
+    L = []
+    while True:
+        try:
+            L.append(pickle.load(f))
+        except EOFError:
+            break
+    f.close()
+
+    for d in L:
+        if d["Salary"] < 50000:
+            d["Salary"] = d["Salary"] + d["Salary"] * 10 / 100
+
+    f = open("EMP.DAT", "wb")
+    for d in L:
+        pickle.dump(d, f)
+    f.close()
+
+    for d in L:
+        print(d["Name"], d["Salary"])
+
+RAISE()
+\end{code}
+\begin{pyout}
+Rahul 49500.0
+Sneha 72000
+Amit 51000
+Priya 41800.0
+\end{pyout}
+\begin{pitfall}{Read that output again}
+The two changed salaries are \py{49500.0} and \py{41800.0} --- \textbf{floats},
+because \py{/} always produces a float in Python~3, while the two unchanged
+salaries are still \py{int}. The file now holds a mixture of types. If the
+question says the salary must remain a whole number, write
+\py{d["Salary"] = int(d["Salary"] * 1.1)} instead.
+\end{pitfall}
+\end{answer}
+
+\begin{question}[3]
+Write a function that displays the number of Sales employees and their total
+salary.
+\end{question}
+\begin{answer}
+\begin{code}
+import pickle
+
+def DEPTTOTAL():
+    f = open("EMP.DAT", "rb")
+    total = 0
+    n = 0
+    while True:
+        try:
+            d = pickle.load(f)
+        except EOFError:
+            break
+        if d["Dept"] == "Sales":
+            total = total + d["Salary"]
+            n = n + 1
+    f.close()
+    print("Sales employees :", n)
+    print("Total salary    :", total)
+
+DEPTTOTAL()
+\end{code}
+\begin{pyout}
+Sales employees : 2
+Total salary    : 96000
+\end{pyout}
+\end{answer}
+
+\begin{question}[2]
+Write a function \py{SHOWFROM(k)} that displays the records from the
+\py{k}-th record onwards.
+\end{question}
+\begin{answer}
+\begin{code}
+import pickle
+
+def SHOWFROM(k):
+    f = open("STUDENT.DAT", "rb")
+    i = 0
+    while True:
+        try:
+            rec = pickle.load(f)
+        except EOFError:
+            break
+        i = i + 1
+        if i >= k:
+            print(rec)
+    f.close()
+
+SHOWFROM(4)
+\end{code}
+\begin{pyout}
+[4, 'Meera', 88]
+[5, 'Rohit', 45]
+\end{pyout}
+A counter is used rather than \py{seek()}, because records are of unequal
+length and the byte position of the \py{k}-th record cannot be calculated in
+advance.
+\end{answer}
+
+\begin{question}[3]
+Write a program that reads a list of student records and writes them to
+\py{DICT.DAT} as dictionaries with the keys \py{RollNo}, \py{Name} and
+\py{Marks}.
+\end{question}
+\begin{answer}
+\begin{code}
+import pickle
+
+def MAKEDICTFILE():
+    L = [[1, "Aarav", 78], [2, "Diya", 92], [3, "Kabir", 65]]
+    f = open("DICT.DAT", "wb")
+    for rec in L:
+        d = {"RollNo": rec[0], "Name": rec[1], "Marks": rec[2]}
+        pickle.dump(d, f)
+    f.close()
+
+MAKEDICTFILE()
+\end{code}
+Reading \py{DICT.DAT} back gives:
+\begin{pyout}
+{'RollNo': 1, 'Name': 'Aarav', 'Marks': 78}
+{'RollNo': 2, 'Name': 'Diya', 'Marks': 92}
+{'RollNo': 3, 'Name': 'Kabir', 'Marks': 65}
+\end{pyout}
+\end{answer}
+
+\newpage
+\chapter{Section H --- Long Answer and Case-Based}
+\markboth{Part I $\cdot$ Section H --- Long Answer and Case-Based}{}
+
+\begin{question}[5]
+A bookshop keeps its stock in a binary file \py{BOOK.DAT}, each record a
+list \py{[BookNo, Title, Price]}. Write three functions:
+(i)~\py{ADDBOOK()} to add a book, (ii)~\py{SHOWALL()} to display every
+book, and (iii)~\py{COSTLY()} to display the books priced above 500, with a
+message if there are none.
+\end{question}
+\begin{answer}
+\begin{code}
+import pickle
+
+def ADDBOOK(no, title, price):
+    f = open("BOOK.DAT", "ab")
+    pickle.dump([no, title, price], f)
+    f.close()
+
+def SHOWALL():
+    f = open("BOOK.DAT", "rb")
+    while True:
+        try:
+            b = pickle.load(f)
+        except EOFError:
+            break
+        print(b[0], b[1], b[2])
+    f.close()
+
+def COSTLY():
+    f = open("BOOK.DAT", "rb")
+    c = 0
+    while True:
+        try:
+            b = pickle.load(f)
+        except EOFError:
+            break
+        if b[2] > 500:
+            print(b[1], "costs", b[2])
+            c = c + 1
+    f.close()
+    if c == 0:
+        print("No book above 500")
+\end{code}
+With three books added --- 101 Python Basics 450, 102 Data Structures 680
+and 103 Networks 525:
+\begin{pyout}
+--- all books ---
+101 Python Basics 450
+102 Data Structures 680
+103 Networks 525
+--- above 500 ---
+Data Structures costs 680
+Networks costs 525
+\end{pyout}
+If the function must be \py{ADDBOOK()} without parameters, read the three
+values with \py{input()} inside the function.
+\end{answer}
+
+\begin{question}[5]
+A bank keeps accounts in \py{ACC.DAT}, each record a list
+\py{[AccNo, Name, Balance]}. Write a function \py{TRANSACT(acno, amt)} that
+adds \py{amt} to the balance --- where a negative \py{amt} is a withdrawal
+--- refusing any withdrawal that would make the balance negative, and
+reporting if the account does not exist.
+\end{question}
+\begin{answer}
+\begin{code}
+import pickle
+
+def TRANSACT(acno, amt):
+    f = open("ACC.DAT", "rb")
+    L = []
+    while True:
+        try:
+            L.append(pickle.load(f))
+        except EOFError:
+            break
+    f.close()
+
+    done = 0
+    found = 0
+    for a in L:
+        if a[0] == acno:
+            found = 1
+            if amt < 0 and a[2] + amt < 0:
+                print("Insufficient balance")
+            else:
+                a[2] = a[2] + amt
+                done = 1
+    if done == 1:
+        f = open("ACC.DAT", "wb")
+        for a in L:
+            pickle.dump(a, f)
+        f.close()
+        print("Transaction recorded")
+    elif found == 0:
+        print("Account not found")
+\end{code}
+Starting from \py{[501, 'Aarav', 2000]} and \py{[502, 'Diya', 800]}, the
+calls \py{TRANSACT(501, 1500)}, \py{TRANSACT(502, -1000)} and
+\py{TRANSACT(503, 100)} give:
+\begin{pyout}
+Transaction recorded
+Insufficient balance
+Account not found
+\end{pyout}
+The file now holds \py{[501, 'Aarav', 3500]} and \py{[502, 'Diya', 800]}.
+Note that the refused withdrawal leaves Diya's balance untouched and the
+file is not rewritten at all, because \py{done} stayed \py{0}.
+\end{answer}
+
+\begin{question}[4]
+Write a function that reads a binary file safely, handling both the case
+where the file does not exist and the normal end of file.
+\end{question}
+\begin{answer}
+\begin{code}
+import pickle
+
+def SAFEREAD():
+    try:
+        f = open("MISSING.DAT", "rb")
+    except FileNotFoundError:
+        print("File does not exist")
+        return
+
+    try:
+        while True:
+            print(pickle.load(f))
+    except EOFError:
+        print("End of file reached")
+    finally:
+        f.close()
+
+SAFEREAD()
+\end{code}
+\begin{pyout}
+File does not exist
+\end{pyout}
+Two different exceptions, two different places. \py{FileNotFoundError} can
+only come from \py{open()}, so it is caught around \py{open()} alone;
+\py{EOFError} can only come from \py{load()}. The \py{finally} block
+guarantees the file is closed however the loop ends.
+\end{answer}
+
+\begin{question}[5]
+Explain, with a program and its output, when a record in a binary file
+\emph{can} be rewritten in place using \py{seek()}, and show how to test for
+that condition.
+\end{question}
+\begin{answer}
+\begin{code}
+import pickle
+
+def INPLACE(r, newm):
+    f = open("STUDENT.DAT", "rb+")
+    while True:
+        pos = f.tell()
+        try:
+            rec = pickle.load(f)
+        except EOFError:
+            break
+        if rec[0] == r:
+            old = len(pickle.dumps(rec))
+            rec[2] = newm
+            new = len(pickle.dumps(rec))
+            print("record begins at byte", pos)
+            print("old size", old, "bytes, new size", new, "bytes")
+            if old == new:
+                f.seek(pos)
+                pickle.dump(rec, f)
+                print("rewritten in place")
+            else:
+                print("NOT rewritten -- sizes differ")
+            break
+    f.close()
+
+INPLACE(3, 70)
+\end{code}
+\begin{pyout}
+record begins at byte 55
+old size 28 bytes, new size 28 bytes
+rewritten in place
+\end{pyout}
+\begin{filebox}
+[1, 'Aarav', 78]
+[2, 'Diya', 92]
+[3, 'Kabir', 70]
+[4, 'Meera', 88]
+[5, 'Rohit', 45]
+\end{filebox}
+Three things make this work:
+\begin{enumerate}[label=\arabic*.]
+  \item \py{pos = f.tell()} is taken \textbf{before} the \py{load()}, so it
+        records where the record \emph{begins}, not where it ends.
+  \item The file is opened \py{'rb+'} --- readable and writable, and not
+        truncated.
+  \item \py{pickle.dumps()} measures the record without writing it, so the
+        sizes can be compared before any damage is done.
+\end{enumerate}
+Changing 65 to 70 happens to be safe because Python pickles any integer from
+0 to 255 in a single byte. The next question shows what happens when that
+is not true.
+\end{answer}
+
+\begin{question}[5]
+The following program changes Kabir's marks from 65 to 300 using
+\py{seek()}, without checking the record size. Predict and explain the
+result.
+\begin{code}
+import pickle
+
+f = open("STUDENT.DAT", "rb+")
+while True:
+    pos = f.tell()
+    try:
+        rec = pickle.load(f)
+    except EOFError:
+        break
+    if rec[0] == 3:
+        rec[2] = 300
+        f.seek(pos)
+        pickle.dump(rec, f)
+        break
+f.close()
+\end{code}
+\end{question}
+\begin{answer}
+Reading the file afterwards gives:
+\begin{pyout}
+[1, 'Aarav', 78]
+[2, 'Diya', 92]
+[3, 'Kabir', 300]
+Traceback (most recent call last):
+  ...  (the traceback names your own program file)
+_pickle.UnpicklingError: invalid load key, '\x04'.
+\end{pyout}
+\textbf{The file has been corrupted.} The first three records are readable
+and the last two are gone. The reason is one byte: pickle stores an integer
+below 256 in one byte and an integer of 300 in two, so the new record is
+\textbf{29} bytes where the old one was \textbf{28}. The extra byte overwrote
+the first byte of Meera's record, and \py{load()} then found a protocol
+marker it could not understand.
+
+\begin{pitfall}{What to teach instead}
+In-place updating is in the syllabus only as far as \py{seek()} and
+\py{tell()} go. For the ``update a record'' question, always write
+Skeleton~2 --- read everything, change the list, rewrite the whole file. It
+is always safe, it is what the marking scheme expects, and it is shorter.
+Keep \py{seek()} for \emph{reporting} positions, as in Q\,45.
+\end{pitfall}
+Changing the name instead of the marks fails the same way and sooner:
+\py{'Kabir'} pickles to 28 bytes and \py{'Kabirkumar'} to 33, so five bytes
+of the next record are destroyed.
+\end{answer}
+
+\begin{question}[5]
+Write a menu-driven program for a stock file \py{ITEM.DAT} holding records
+\py{[ItemCode, ItemName, Qty]}, with options to add an item, display all
+items, and exit.
+\end{question}
+\begin{answer}
+\begin{code}
+import pickle
+
+def MENU():
+    while True:
+        print("1-Add  2-Display  3-Exit")
+        ch = int(input("Choice: "))
+        if ch == 1:
+            i = int(input("Item code: "))
+            n = input("Item name: ")
+            q = int(input("Quantity: "))
+            f = open("ITEM.DAT", "ab")
+            pickle.dump([i, n, q], f)
+            f.close()
+            print("Added")
+        elif ch == 2:
+            f = open("ITEM.DAT", "rb")
+            while True:
+                try:
+                    print(pickle.load(f))
+                except EOFError:
+                    break
+            f.close()
+        elif ch == 3:
+            print("Bye")
+            break
+        else:
+            print("Wrong choice")
+
+MENU()
+\end{code}
+Sample run:
+\begin{pyout}
+1-Add  2-Display  3-Exit
+Choice: 1
+Item code: 201
+Item name: Pen
+Quantity: 50
+Added
+1-Add  2-Display  3-Exit
+Choice: 1
+Item code: 202
+Item name: Notebook
+Quantity: 30
+Added
+1-Add  2-Display  3-Exit
+Choice: 2
+[201, 'Pen', 50]
+[202, 'Notebook', 30]
+1-Add  2-Display  3-Exit
+Choice: 3
+Bye
+\end{pyout}
+The file is opened and closed \emph{inside} each option rather than once at
+the top, because the two options need different modes. This is the standard
+shape of the 5-mark menu question.
+\end{answer}
+
+\begin{question}[4]
+Continuing from the previous question, write a function that adds 100 to the
+quantity of every item whose quantity is below 40, and displays the updated
+records.
+\end{question}
+\begin{answer}
+\begin{code}
+import pickle
+
+def LOWSTOCK():
+    f = open("ITEM.DAT", "rb")
+    L = []
+    while True:
+        try:
+            L.append(pickle.load(f))
+        except EOFError:
+            break
+    f.close()
+
+    for rec in L:
+        if rec[2] < 40:
+            rec[2] = rec[2] + 100
+
+    f = open("ITEM.DAT", "wb")
+    for rec in L:
+        pickle.dump(rec, f)
+    f.close()
+
+    for rec in L:
+        print(rec)
+
+LOWSTOCK()
+\end{code}
+\begin{pyout}
+[201, 'Pen', 50]
+[202, 'Notebook', 130]
+\end{pyout}
+Only the Notebook qualified. Because \py{L} holds the same list objects that
+were written back, printing \py{L} at the end is a legitimate way to show
+the updated file without reading it again.
+\end{answer}
+
+\begin{question}[4]
+Write a function that reports how many records \py{STUDENT.DAT} contains,
+the total size of the file in bytes, and the average number of bytes per
+record. Explain why the average is not a whole number in general.
+\end{question}
+\begin{answer}
+\begin{code}
+import pickle
+
+def SIZEREPORT():
+    f = open("STUDENT.DAT", "rb")
+    n = 0
+    while True:
+        try:
+            pickle.load(f)
+        except EOFError:
+            break
+        n = n + 1
+    last = f.tell()
+    f.close()
+    print("Records       :", n)
+    print("File size     :", last, "bytes")
+    print("Average bytes :", last // n)
+
+SIZEREPORT()
+\end{code}
+\begin{pyout}
+Records       : 5
+File size     : 139 bytes
+Average bytes : 27
+\end{pyout}
+\py{f.tell()} after the loop gives the file size, because the pointer has
+reached the end. The average is $139 / 5 = 27.8$, shown as \py{27} by
+integer division. It is not a whole number because records differ in
+length --- a shorter name or a smaller number makes a smaller record, which
+is the same fact that Q\,45 and Q\,79 depend on.
+\end{answer}
+
+\newpage
+\part*{\centerline{\color{cbseblue}PART II \ --- \ CSV FILES}}
+\addcontentsline{toc}{part}{Part II --- CSV Files}
+\markboth{Part II --- CSV Files}{}
+
+\vspace{4mm}
+\begin{scopebox}{The three facts that decide most CSV marks}
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{\py{csv.reader()} always gives you strings.} A row comes
+        back as a \emph{list of strings}, so \py{row[2]} is \py{'78'}, not
+        \py{78}. Any arithmetic needs \py{int()} or \py{float()} first ---
+        the exact opposite of a binary file, where the value arrives as an
+        \py{int} already.
+  \item \textbf{Always open with \py{newline=''}} when writing. Leaving it
+        out inserts a blank line between every record on Windows.
+  \item \textbf{Skip the header} with \py{next(reader)} before processing
+        records --- otherwise \py{int(row[2])} meets the word \py{'Marks'}
+        and raises a \py{ValueError}.
+\end{enumerate}
+\end{scopebox}
+
+\begin{scopebox}{The template that answers most 3-mark questions}
+\begin{code}
+import csv
+
+def SEARCH():
+    f = open("FILE.CSV", "r", newline="")
+    r = csv.reader(f)
+    next(r)                          # skip the header row
+    count = 0
+    for row in r:
+        if <condition on row>:       # remember int() for numbers
+            print(row)
+            count += 1
+    if count == 0:
+        print("No records found")
+    f.close()
+\end{code}
+\end{scopebox}
+
+\newpage
+\chapter{Section A --- Multiple Choice Questions}
+\markboth{Part II $\cdot$ Section A --- Multiple Choice Questions}{}
+
+\begin{question}[1]
+Which module must be imported to work with CSV files in Python?
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{pickle} \item \py{csv} \item \py{os} \item \py{math}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+\textbf{(b) \py{csv}}. \py{pickle} is for binary files; the \py{csv} module
+supplies \py{reader()} and \py{writer()}.
+\end{answer}
+
+\begin{question}[1]
+What does CSV stand for?
+\begin{enumerate}[label=(\alph*)]
+  \item Comma Separated Values \item Character Separated Values
+  \item Column Separated Values \item Comma Signed Values
+\end{enumerate}
+\end{question}
+\begin{answer}
+\textbf{(a) Comma Separated Values}.
+\end{answer}
+
+\begin{question}[1]
+\py{csv.reader()} returns each row as a:
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item string \item list \item tuple \item dictionary
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+\textbf{(b) list} --- a list of strings, one per field.
+\end{answer}
+
+\begin{question}[1]
+Which method writes a \textbf{single} row to a CSV file?
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{write()} \item \py{writerow()}
+  \item \py{writerows()} \item \py{writeline()}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+\textbf{(b) \py{writerow()}}. \py{writerows()} writes many rows at once;
+\py{write()} belongs to ordinary text files and \py{writeline()} does not
+exist.
+\end{answer}
+
+\begin{question}[1]
+Why is a CSV file opened with \py{newline=''} while writing?
+\begin{enumerate}[label=(\alph*)]
+  \item To make the file smaller
+  \item To avoid extra blank lines between records
+  \item To allow reading and writing together
+  \item It is compulsory in every mode
+\end{enumerate}
+\end{question}
+\begin{answer}
+\textbf{(b) To avoid extra blank lines between records.} The reason is
+explained in full in Section C.
+\end{answer}
+
+\begin{question}[1]
+The default delimiter used by the \py{csv} module is:
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item semicolon \item tab \item comma \item pipe
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+\textbf{(c) comma}. Another character may be requested with the
+\py{delimiter} argument --- for example \py{delimiter='|'} for a pipe.
+\end{answer}
+
+\begin{question}[1]
+A CSV file is a type of:
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item binary file \item text file
+  \item executable file \item compressed file
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+\textbf{(b) text file}. A CSV file can be opened and read in any editor;
+the \py{csv} module simply adds convenient splitting and joining of fields.
+\end{answer}
+
+\begin{question}[1]
+Which statement correctly creates a reader object?
+\begin{enumerate}[label=(\alph*)]
+  \item \py{r = csv.reader("FILE.CSV")}
+  \item \py{r = csv.reader(f)} where \py{f} is an open file object
+  \item \py{r = reader.csv(f)}
+  \item \py{r = csv.read(f)}
+\end{enumerate}
+\end{question}
+\begin{answer}
+\textbf{(b)}. \py{csv.reader()} takes a \emph{file object}, not a file
+name. The file must be opened first with \py{open()}.
+\end{answer}
+
+\begin{question}[1]
+To add records to an existing CSV file without erasing it, the file must be
+opened in mode:
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{'w'} \item \py{'r'} \item \py{'a'} \item \py{'w+'}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+\textbf{(c) \py{'a'}}. Mode \py{'w'} and \py{'w+'} both truncate the file
+the moment it is opened.
+\end{answer}
+
+\begin{question}[1]
+\py{next(reader)} is generally used to:
+\begin{enumerate}[label=(\alph*)]
+  \item move to the last row \item skip the header row
+  \item close the file \item count the rows
+\end{enumerate}
+\end{question}
+\begin{answer}
+\textbf{(b) skip the header row}. It reads and discards one row, advancing
+the reader to the first data record.
+\end{answer}
+
+\begin{question}[1]
+If \py{row = ['2','Diya','92']}, what is the type and value of \py{row[2]}?
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item int, 92 \item str, \py{'92'}
+  \item float, 92.0 \item list, \py{['92']}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+\textbf{(b) str, \py{'92'}}. This is the single most important fact about
+\py{csv.reader()} --- everything comes back as a string.
+\end{answer}
+
+\begin{question}[1]
+Which of these will raise an error?
+\begin{enumerate}[label=(\alph*)]
+  \item \py{int(row[2]) + 10} \item \py{row[2] + '10'}
+  \item \py{row[2] + 10} \item \py{float(row[2]) * 2}
+\end{enumerate}
+\end{question}
+\begin{answer}
+\textbf{(c) \py{row[2] + 10}} raises a \py{TypeError} --- only a string
+may be concatenated to a string. Option (b) is
+legal but performs \emph{concatenation}, giving \py{'9210'} --- a logical
+error rather than a crash.
+\end{answer}
+
+\begin{question}[1]
+The \py{csv} module writes rows ending with the line terminator
+\rule{2cm}{0.4pt} by default.
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{\textbackslash n} \item \py{\textbackslash r\textbackslash n}
+  \item \py{\textbackslash r} \item nothing
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+\textbf{(b) \py{\textbackslash r\textbackslash n}}. This is exactly why
+\py{newline=''} matters --- see Section C.
+\end{answer}
+
+\begin{question}[1]
+Which statement writes several rows at once from a list of lists \py{L}?
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{w.writerow(L)} \item \py{w.writerows(L)}
+  \item \py{w.write(L)} \item \py{w.writeall(L)}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+\textbf{(b) \py{w.writerows(L)}}. Passing a list of lists to
+\py{writerow()} instead produces one strange row in which each list is
+written as text --- see Section E.
+\end{answer}
+
+\newpage
+\begin{question}[1]
+A student's name is stored as \py{Rao, Aarav} --- it contains a comma. When
+this field is written with \py{csv.writer()}, what appears in the file?
+\begin{enumerate}[label=(\alph*),itemsep=0pt]
+  \item \py{Rao, Aarav} --- and the record gains an extra field
+  \item \py{"Rao, Aarav"} --- the field is enclosed in double quotes
+  \item \py{Rao; Aarav} --- the comma is replaced by a semicolon
+  \item An error is raised
+\end{enumerate}
+\end{question}
+\begin{answer}
+\textbf{(b)}. The \py{csv} module quotes any field containing the delimiter,
+a quote character or a newline, and \py{csv.reader()} removes the quotes
+again on the way back. This is the main reason to use the module rather than
+splitting lines on commas by hand. Q\,130 shows it happening.
+\end{answer}
+
+\chapter{Section B --- Assertion and Reason}
+\markboth{Part II $\cdot$ Section B --- Assertion and Reason}{}
+
+\noindent
+In each question two statements are given --- Assertion (A) and Reason (R).
+Choose the correct option:
+\begin{enumerate}[label=(\alph*)]
+  \item Both A and R are true, and R is the correct explanation of A.
+  \item Both A and R are true, but R is not the correct explanation of A.
+  \item A is true but R is false.
+  \item A is false but R is true.
+\end{enumerate}
+
+\begin{question}[1]
+\textbf{(A):} While writing to a CSV file the file should be opened with
+\py{newline=''}.\\
+\textbf{(R):} The \py{csv} module already writes \py{\textbackslash
+r\textbackslash n} at the end of every row.
+\end{question}
+\begin{answer}
+\textbf{(a)} --- both true and R explains A. Without \py{newline=''},
+Windows text mode translates the \py{\textbackslash n} again, producing
+\py{\textbackslash r\textbackslash r\textbackslash n} and a blank line
+between records.
+\end{answer}
+
+\begin{question}[1]
+\textbf{(A):} \py{int()} must be applied before doing arithmetic on a field
+read from a CSV file.\\
+\textbf{(R):} \py{csv.reader()} returns every field as a string.
+\end{question}
+\begin{answer}
+\textbf{(a)} --- both true and R is the correct explanation of A.
+\end{answer}
+
+\begin{question}[1]
+\textbf{(A):} A CSV file can be opened and read in Notepad.\\
+\textbf{(R):} A CSV file is stored in binary form.
+\end{question}
+\begin{answer}
+\textbf{(c)} --- A is true but R is false. A CSV file is a \emph{text} file,
+which is precisely why an editor can display it.
+\end{answer}
+
+\begin{question}[1]
+\textbf{(A):} \py{csv.writer()} can be given a file name directly.\\
+\textbf{(R):} \py{open()} returns a file object that the \py{csv} functions
+operate on.
+\end{question}
+\begin{answer}
+\textbf{(d)} --- A is false but R is true. Both \py{csv.reader()} and
+\py{csv.writer()} require a \emph{file object}; passing a file name raises
+an error.
+\end{answer}
+
+\begin{question}[1]
+\textbf{(A):} Opening an existing CSV file in \py{'w'} mode destroys its
+contents.\\
+\textbf{(R):} Mode \py{'w'} truncates the file at the moment \py{open()} is
+executed.
+\end{question}
+\begin{answer}
+\textbf{(a)} --- both true and R explains A. The data is lost at
+\emph{open} time, before any \py{writerow()} is reached.
+\end{answer}
+\newpage
+\begin{question}[1]
+\textbf{(A):} A field whose value already contains a comma can still be
+stored safely in a CSV file.\\
+\textbf{(R):} \py{csv.writer()} automatically encloses such a field in
+double quotes, and \py{csv.reader()} strips them when reading.
+\end{question}
+\begin{answer}
+\textbf{(a)}. Both are true and R is the correct explanation of A. Writing
+the same field with \py{f.write(name + ",")} would \emph{not} be safe --- the
+embedded comma would be read back as a field separator.
+\end{answer}
+
+\chapter{Section C --- Very Short Answer}
+\markboth{Part II $\cdot$ Section C --- Very Short Answer}{}
+
+\begin{question}[2]
+What is a CSV file? State two advantages of using one.
+\end{question}
+\begin{answer}
+A CSV (Comma Separated Values) file is a plain \textbf{text} file that
+stores tabular data. Each line is one record, and the fields of a record are
+separated by commas.
+
+\textbf{Advantages:}
+\begin{enumerate}[label=(\arabic*)]
+  \item It is simple and human-readable, and can be opened in any text
+        editor or spreadsheet program.
+  \item It is a universal exchange format --- almost every spreadsheet,
+        database and programming language can import and export it.
+\end{enumerate}
+\end{answer}
+
+\begin{question}[2]
+Why must a CSV file be opened with \py{newline=''} while writing? Explain
+what happens if it is omitted.
+\end{question}
+\begin{answer}
+The \py{csv} module ends every row it writes with
+\py{\textbackslash r\textbackslash n}. If the file is opened \emph{without}
+\py{newline=''}, Windows text mode then translates that
+\py{\textbackslash n} into \py{\textbackslash r\textbackslash n} as well,
+so the file actually receives
+\py{\textbackslash r\textbackslash r\textbackslash n}.
+
+The result is a \textbf{blank line between every pair of records}, and a
+reader then returns an empty list \py{[]} for each of those blank lines:
+\begin{pyout}
+rows read from such a file:
+   ['A', '1']
+   []
+   ['B', '2']
+   []
+\end{pyout}
+Opening with \py{newline=''} switches the translation off and the file is
+written correctly.
+
+\textbf{Note:} on Linux and macOS there is no such translation, so the fault
+does not appear there --- but the habit must still be formed, because board
+answers and real deployments assume Windows.
+\end{answer}
+
+\begin{question}[1]
+Write the statement to import the module required for CSV handling.
+\end{question}
+\begin{answer}
+\py{import csv}
+\end{answer}
+
+\begin{question}[2]
+Write the statements to open \py{STUDENT.CSV} for reading and create a
+reader object.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+f = open("STUDENT.CSV", "r", newline="")
+r = csv.reader(f)
+\end{code}
+The file object \py{f} comes first; \py{csv.reader()} is then wrapped around
+it. Remember \py{f.close()} at the end, or use a \py{with} block.
+\end{answer}
+
+\begin{question}[1]
+What does \py{next(r)} do when \py{r} is a reader object?
+\end{question}
+\begin{answer}
+It reads and returns the \textbf{next single row}, advancing the reader by
+one. Its usual purpose is to skip the header row before processing records.
+\end{answer}
+
+\begin{question}[2]
+What is a delimiter? How do you read a CSV file in which fields are
+separated by a pipe character?
+\end{question}
+\begin{answer}
+A delimiter is the character that separates one field from the next. The
+default is the comma.
+
+\begin{code}
+r = csv.reader(f, delimiter="|")
+\end{code}
+If the delimiter is not stated, the whole line is treated as one field:
+\begin{pyout}
+with delimiter="|" :  ['X', '10']
+with the default   :  ['X|10']
+\end{pyout}
+\end{answer}
+
+\begin{question}[1]
+Which mode is used to add records to an existing CSV file without erasing
+it?
+\end{question}
+\begin{answer}
+Mode \py{'a'} (append). \py{'w'} would destroy the existing contents.
+\end{answer}
+
+\begin{question}[2]
+Why is it necessary to close a CSV file after writing?
+\end{question}
+\begin{answer}
+Data written to a file is first held in a memory buffer. \py{close()}
+\textbf{flushes} that buffer to the disk, so without it the last records may
+never actually be saved. Closing also releases the operating-system
+resources and the lock on the file. Using a \py{with} block closes the file
+automatically, even if an error occurs.
+\end{answer}
+
+\begin{question}[2]
+A CSV file has a header row. Why must it be skipped before processing, and
+what error occurs if it is not?
+\end{question}
+\begin{answer}
+The header row contains field \emph{names}, not data. For
+\py{STUDENT.CSV} it is the list of the three column titles. If it is
+processed
+like a record, \py{int(row[2])} attempts \py{int('Marks')} and raises
+\py{ValueError: invalid literal for int() with base 10: 'Marks'}.
+
+It is skipped with \py{next(r)} immediately after creating the reader.
+\end{answer}
+
+\begin{question}[2]
+Write a statement to write the single record
+\py{['6','Sneha','81']} into an already-open writer object \py{w}, and a
+statement to write a list \py{L} of several such records.
+\end{question}
+\begin{answer}
+\begin{code}
+w.writerow(['6', 'Sneha', '81'])    # one record
+w.writerows(L)                      # many records at once
+\end{code}
+\end{answer}
+
+\newpage
+\begin{question}[2]
+A data value itself contains a comma. Explain how the \py{csv} module stores
+it, and why writing the file with ordinary \py{write()} statements would be
+wrong.
+\end{question}
+\begin{answer}
+\py{csv.writer()} encloses the value in double quotes ---
+\py{1,"Rao, Aarav",78} --- and \py{csv.reader()} removes them, returning
+\py{'Rao, Aarav'} as a single field. Building the line by hand with
+\py{write()} would produce \py{1,Rao, Aarav,78}, which reads back as
+\textbf{four} fields instead of three, silently corrupting every later
+calculation. If the value contains a double quote, the module doubles it
+(\py{""}) as well.
+\end{answer}
+
+\begin{question}[2]
+What does \py{csv.reader()} return for a completely blank line in a CSV
+file, and why does this matter?
+\end{question}
+\begin{answer}
+It returns an \textbf{empty list} \py{[]}, whose length is \py{0}. It
+matters because \py{row[0]} on such a row raises \py{IndexError}. A file
+written without \py{newline=''} on Windows has a blank line after
+\emph{every} record, so the error appears on the second row and the cause
+looks unrelated to the mode. The defensive line is:
+\begin{code}
+for row in r:
+    if len(row) == 0:
+        continue
+\end{code}
+\end{answer}
+
+\chapter{Section D --- Distinguish Between}
+\markboth{Part II $\cdot$ Section D --- Distinguish Between}{}
+
+\begin{question}[2]
+Differentiate between a text file and a CSV file.
+\end{question}
+\begin{answer}
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.18\linewidth}p{0.36\linewidth}p{0.36\linewidth}@{}}
+\toprule
+\textbf{Basis} & \textbf{Text file} & \textbf{CSV file}\\
+\midrule
+Structure & Free-form lines of text, no fixed fields &
+Tabular: every line is a record divided into fields\\
+Separator & None required & A delimiter, normally a comma\\
+Reading & \py{read()}, \py{readline()} &
+\py{csv.reader()}, which splits each line into a list\\
+Extension & \py{.txt} & \py{.csv}\\
+\bottomrule
+\end{tabular}
+\end{center}
+A CSV file \emph{is} a text file --- one that follows an agreed layout.
+\end{answer}
+
+\begin{question}[2]
+Differentiate between \py{writerow()} and \py{writerows()}.
+\end{question}
+\begin{answer}
+\py{writerow(seq)} writes \textbf{one} record; \py{seq} is a list of field
+values.
+
+\py{writerows(list\_of\_seq)} writes \textbf{many} records in a single call;
+its argument is a list of lists.
+
+\begin{code}
+w.writerow(["a","b"])                  # -> a,b
+w.writerows([["c","d"], ["e","f"]])    # -> c,d  then  e,f
+\end{code}
+\begin{pyout}
+a,b
+c,d
+e,f
+\end{pyout}
+\end{answer}
+
+\begin{question}[2]
+Differentiate between \py{csv.reader()} and \py{csv.writer()}.
+\end{question}
+\begin{answer}
+\py{csv.reader(f)} returns a \textbf{reader object} that can be iterated to
+obtain each row as a list of strings. The file must be open in a reading
+mode (\py{'r'}).
+
+\py{csv.writer(f)} returns a \textbf{writer object} with the methods
+\py{writerow()} and \py{writerows()}. The file must be open in a writing
+mode (\py{'w'} or \py{'a'}), and should carry \py{newline=''}.
+\end{answer}
+
+\begin{question}[2]
+Differentiate between opening a CSV file in \py{'w'} mode and in \py{'a'}
+mode.
+\end{question}
+\begin{answer}
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.24\linewidth}p{0.34\linewidth}p{0.34\linewidth}@{}}
+\toprule
+\textbf{Basis} & \py{'w'} & \py{'a'}\\
+\midrule
+Existing contents & Erased at \py{open()} & Preserved\\
+Writing position & Start of the empty file & End of the existing data\\
+Typical use & Creating a fresh file, or rewriting after an update &
+Adding new records to a register\\
+\bottomrule
+\end{tabular}
+\end{center}
+A frequent mistake is using \py{'w'} to add a record and destroying the
+whole file.
+\end{answer}
+
+\begin{question}[2]
+Differentiate between a CSV file and a binary file.
+\end{question}
+\begin{answer}
+A \textbf{CSV file} stores data as readable characters, can be examined in
+any editor, is portable between programs, but is larger and slower for
+numeric data and stores everything as text.
+
+A \textbf{binary file} stores data as raw bytes exactly as held in memory.
+It is compact and fast, and preserves the original data types through
+\py{pickle} --- but it is unreadable in an editor and tied to the program
+that wrote it.
+\end{answer}
+
+\begin{question}[2]
+Differentiate between \py{next(r)} and a \py{for} loop over \py{r}.
+\end{question}
+\begin{answer}
+\py{next(r)} fetches \textbf{exactly one} row and advances the reader by one
+position. It raises \py{StopIteration} if there are no rows left.
+
+A \py{for} loop iterates over \textbf{all remaining} rows, from the current
+position to the end of the file.
+
+They are usually combined: \py{next(r)} to discard the header, then a
+\py{for} loop for the records.
+\end{answer}
+
+\newpage
+\begin{question}[2]
+Differentiate between these two ways of reading a CSV file:
+\begin{code}
+r = csv.reader(f)            #  (i)
+parts = f.read().split(",")  # (ii)
+\end{code}
+\end{question}
+\begin{answer}
+\begin{center}\small
+\begin{tabular}{@{}p{0.45\linewidth}p{0.45\linewidth}@{}}
+\toprule
+\py{csv.reader(f)} & \py{f.read().split(",")}\\
+\midrule
+Gives one list per record & Gives one flat list for the whole file\\
+Keeps record boundaries & Loses them --- the newline sticks to a field\\
+Handles quoted fields containing commas & Splits inside such a field and
+corrupts the record\\
+Handles a different delimiter via \py{delimiter=} & Must be rewritten\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second form appears to work on tidy data and fails on the first awkward
+value, which is why the syllabus prescribes the module.
+\end{answer}
+
+\chapter{Section E --- Predict the Output}
+\markboth{Part II $\cdot$ Section E --- Predict the Output}{}
+
+\noindent
+All questions in this section use the sample files printed at the front.
+
+\begin{question}[2]
+Predict the output:
+\begin{code}
+import csv
+f = open("STUDENT.CSV", "r")
+r = csv.reader(f)
+for row in r:
+    print(row)
+f.close()
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+['RollNo', 'Name', 'Marks']
+['1', 'Aarav', '78']
+['2', 'Diya', '92']
+['3', 'Kabir', '65']
+['4', 'Meera', '88']
+['5', 'Rohit', '45']
+\end{pyout}
+Note that the header is printed too --- \py{next(r)} was not used --- and
+that \textbf{every field is a string}, shown by the quotes.
+\end{answer}
+
+\begin{question}[3]
+Predict the output:
+\begin{code}
+import csv
+with open("STUDENT.CSV") as f:
+    r = csv.reader(f)
+    next(r)
+    row = next(r)
+    print(row, type(row))
+    print(row[2], type(row[2]))
+    print(int(row[2]) + 10)
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+['1', 'Aarav', '78'] <class 'list'>
+78 <class 'str'>
+88
+\end{pyout}
+The first \py{next(r)} discards the header, so the second returns the first
+record. Note the contrast in line 2: \py{print} displays \py{78} without
+quotes, but the type is \py{str}. Only after \py{int()} can arithmetic be
+done.
+\end{answer}
+
+\begin{question}[2]
+Predict the output:
+\begin{code}
+import csv
+with open("STUDENT.CSV") as f:
+    rows = list(csv.reader(f))
+print(len(rows))
+print(len(rows) - 1)
+print(len(rows[0]))
+print(rows[2][1])
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+6
+5
+3
+Diya
+\end{pyout}
+\py{len(rows)} counts \textbf{all} lines including the header, so the number
+of \emph{records} is one less. \py{len(rows[0])} is the number of columns.
+\py{rows[2]} is the second record (index 0 is the header), and \py{[1]}
+selects the Name field.
+\end{answer}
+
+\begin{question}[3]
+Predict the output:
+\begin{code}
+import csv
+with open("EMP.CSV") as f:
+    r = csv.reader(f)
+    next(r)
+    c = 0
+    t = 0
+    for row in r:
+        if int(row[3]) > 50000:
+            c += 1
+            t += int(row[3])
+print(c, t)
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+2 123000
+\end{pyout}
+Only Sneha (72000) and Amit (51000) exceed 50000. Rahul earns 45000 and
+Priya 38000, so both are skipped. $72000 + 51000 = 123000$.
+\end{answer}
+
+\begin{question}[3]
+Predict the exact contents of \py{W2.CSV}:
+\begin{code}
+import csv
+with open("W2.CSV", "w", newline="") as f:
+    csv.writer(f).writerow([["p","q"], ["r","s"]])
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+"['p', 'q']","['r', 's']"
+\end{pyout}
+\textbf{Explanation.} \py{writerow()} expects a list of \emph{field values}
+and was given a list of \emph{lists}. It therefore treats each inner list as
+a single field and converts it to its string form, quoting it because it
+contains commas. The intended statement was \py{writerows()}, which would
+have produced two clean rows \py{p,q} and \py{r,s}.
+\end{answer}
+
+\begin{question}[2]
+Predict the output:
+\begin{code}
+import csv
+with open("PIPE.CSV", "w", newline="") as f:
+    csv.writer(f, delimiter="|").writerows([["X","10"], ["Y","20"]])
+
+with open("PIPE.CSV") as f:
+    for row in csv.reader(f):
+        print(row)
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+['X|10']
+['Y|20']
+\end{pyout}
+The file was \emph{written} with a pipe delimiter but \emph{read} with the
+default comma. Since no comma appears anywhere, each line is returned as a
+single field. Reading with \py{csv.reader(f, delimiter="|")} would correctly
+give \py{['X','10']} and \py{['Y','20']}.
+\end{answer}
+
+\begin{question}[2]
+Predict the output:
+\begin{code}
+import csv
+with open("STUDENT.CSV") as f:
+    r = csv.reader(f)
+    next(r)
+    for row in r:
+        if row[2] > "70":
+            print(row[1], end=" ")
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+Aarav Diya Meera 
+\end{pyout}
+\textbf{Careful --- this works by accident.} The comparison
+\py{row[2] > "70"} compares \emph{strings}, character by character, not
+numbers. It happens to give the right answer for these two-digit marks, but
+it would fail badly elsewhere: the string \py{"100"} is \emph{less than}
+\py{"70"}, because \py{'1'} comes before \py{'7'}. Always convert with
+\py{int()} before comparing.
+\end{answer}
+
+\newpage
+\begin{question}[3]
+Predict the exact contents of \py{Q.CSV} and the output.
+\begin{code}
+import csv
+
+f = open("Q.CSV", "w", newline="")
+w = csv.writer(f)
+w.writerow(["1", "Rao, Aarav", "78"])
+w.writerow(["2", 'She said "hi"', "92"])
+f.close()
+
+print("--- raw file ---")
+g = open("Q.CSV", "r")
+print(g.read(), end="")
+g.close()
+
+print("--- through csv.reader ---")
+g = open("Q.CSV", "r", newline="")
+for row in csv.reader(g):
+    print(row)
+g.close()
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+--- raw file ---
+1,"Rao, Aarav",78
+2,"She said ""hi""",92
+--- through csv.reader ---
+['1', 'Rao, Aarav', '78']
+['2', 'She said "hi"', '92']
+\end{pyout}
+Two separate conventions are on display. A field holding the delimiter is
+wrapped in quotes; a field holding a quote has that quote \textbf{doubled}.
+Both are undone exactly on reading, so the values that come back are the
+values that went in.
+\end{answer}
+
+\begin{question}[2]
+Predict the output.
+\begin{code}
+import csv
+
+f = open("B.CSV", "w", newline="")
+w = csv.writer(f)
+w.writerow(["A", "B"])
+w.writerow([])
+w.writerow(["1", "2"])
+f.close()
+
+g = open("B.CSV", "r", newline="")
+for row in csv.reader(g):
+    print(row, len(row))
+g.close()
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+['A', 'B'] 2
+[] 0
+['1', '2'] 2
+\end{pyout}
+The empty row survives the round trip as an empty list. Any program that
+goes straight to \py{row[0]} would stop here with \py{IndexError}.
+\end{answer}
+
+\chapter{Section F --- Find and Correct the Errors}
+\markboth{Part II $\cdot$ Section F --- Find and Correct the Errors}{}
+
+\noindent \textbf{Instruction, in the board's own wording:} \emph{Rewrite
+the following code after removing the error(s). Underline each correction
+done in the code.}
+
+\begin{question}[2]
+The following code should print the total of all marks but raises an error.
+Identify it and correct the code.
+\begin{code}
+import csv
+with open("STUDENT.CSV") as f:
+    r = csv.reader(f)
+    next(r)
+    tot = 0
+    for row in r:
+        tot = tot + row[2]
+print(tot)
+\end{code}
+\end{question}
+\begin{answer}
+\textbf{Error:} \py{TypeError: unsupported operand type(s) for +: 'int' and
+'str'} --- a runtime error. \py{row[2]} is the \emph{string} \py{'78'}, and
+an integer cannot be added to a string.
+
+\textbf{Correction:}
+\begin{code}
+        tot = tot + int(row[2])
+\end{code}
+The corrected program prints \py{368}.
+\end{answer}
+
+\begin{question}[2]
+Identify and correct the errors:
+\begin{code}
+import csv
+f = open("STUDENT.CSV","r")
+r = csv.reader("STUDENT.CSV")
+for row in r
+    print(row)
+f.Close()
+\end{code}
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+f = open("STUDENT.CSV", "r")
+r = csv.reader(f)         # pass the FILE OBJECT, not the file name
+for row in r:             # colon added
+    print(row)
+f.close()                 # method names are case sensitive
+\end{code}
+\textbf{Errors:} (1) \py{csv.reader()} was given a file \emph{name} instead
+of the open file object; (2) the colon after the \py{for} header was
+missing --- a syntax error; (3) \py{f.Close()} raises an
+\py{AttributeError}, since the method is \py{close()}.
+\end{answer}
+
+\begin{question}[3]
+This code should add one record to an existing file, but the file ends up
+containing only that record. Find the error and correct it.
+\begin{code}
+import csv
+with open("EMP.CSV", "w", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["E105","Nikhil","IT","60000"])
+\end{code}
+\end{question}
+\begin{answer}
+\textbf{Error type: logical error.} Mode \py{'w'} \textbf{truncates} the
+file the moment \py{open()} executes --- every existing record is destroyed
+before the new one is written.
+
+\textbf{Correction:} use append mode.
+\begin{code}
+import csv
+with open("EMP.CSV", "a", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["E105","Nikhil","IT","60000"])
+\end{code}
+\end{answer}
+
+\begin{question}[2]
+Identify the error:
+\begin{code}
+import csv
+f = open("STUDENT.CSV")
+r = csv.reader(f)
+f.close()
+for row in r:
+    print(row)
+\end{code}
+\end{question}
+\begin{answer}
+\textbf{Error:} \py{ValueError: I/O operation on closed file.}
+
+A reader object does not hold a copy of the data --- it reads from the file
+\emph{as the loop runs}. Closing the file before iterating leaves nothing to
+read from. The \py{f.close()} must come \textbf{after} the loop, or a
+\py{with} block should be used so that closing happens automatically at the
+right moment.
+\end{answer}
+
+\begin{question}[3]
+The following program should print the name of every student scoring more
+than 75, but it crashes on the very first row. Explain and correct it.
+\begin{code}
+import csv
+with open("STUDENT.CSV") as f:
+    r = csv.reader(f)
+    for row in r:
+        if int(row[2]) > 75:
+            print(row[1])
+\end{code}
+\end{question}
+\begin{answer}
+\textbf{Error:} \py{ValueError: invalid literal for int() with base 10:
+'Marks'}.
+
+The \textbf{header row} was not skipped, so the first row handed to the
+loop holds the column titles, and \py{int('Marks')} fails immediately.
+
+\textbf{Correction} --- add one line:
+\begin{code}
+import csv
+with open("STUDENT.CSV") as f:
+    r = csv.reader(f)
+    next(r)                    # skip the header row
+    for row in r:
+        if int(row[2]) > 75:
+            print(row[1])
+\end{code}
+\begin{pyout}
+Aarav
+Diya
+Meera
+\end{pyout}
+\end{answer}
+\newpage
+\begin{question}[2]
+This program should write the single name \py{Diya} as one field. Explain
+what it actually produces, and correct it.
+\begin{code}
+import csv
+f = open("OUT.CSV", "w", newline="")
+w = csv.writer(f)
+w.writerow("Diya")
+f.close()
+\end{code}
+\end{question}
+\begin{answer}
+It runs without error and writes:
+\begin{pyout}
+D,i,y,a
+\end{pyout}
+\py{writerow()} expects a \textbf{sequence of fields}. A string is itself a
+sequence --- of characters --- so each letter becomes a field. Corrected
+code:
+\begin{code}
+import csv
+f = open("OUT.CSV", "w", newline="")
+w = csv.writer(f)
+w.writerow(["Diya"])             # <-- a LIST of one field
+f.close()
+\end{code}
+\end{answer}
+
+\begin{question}[2]
+The following code has an error. Rewrite the correct code and underline each correction.
+\begin{code}
+import csv
+f = open("STUDENT.CSV", "w", newline="")
+r = csv.reader(f)
+for row in r:
+    print(row)
+f.close()
+\end{code}
+\end{question}
+\begin{answer}
+The file is opened for \emph{writing} and then read. It raises:
+\begin{pyout}
+io.UnsupportedOperation: not readable
+\end{pyout}
+And, as with the binary version of this mistake, \py{'w'} has already
+emptied \py{STUDENT.CSV} before the error appears. Corrected code:
+\begin{code}
+import csv
+f = open("STUDENT.CSV", "r", newline="")   # <-- "r", not "w"
+r = csv.reader(f)
+for row in r:
+    print(row)
+f.close()
+\end{code}
+\end{answer}
+
+\chapter{Section G --- Short Programs}
+\markboth{Part II $\cdot$ Section G --- Short Programs}{}
+
+\noindent
+These are the 2- and 3-mark functions the board sets. Learn the shape ---
+open, reader, skip header, loop, test, act, close --- and the condition can
+be anything.
+
+\begin{question}[2]
+Write a program to create \py{ITEM.CSV} containing a header row and two
+records.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+data = [["Code", "Item", "Qty"],
+        ["P1", "Pen",  "100"],
+        ["P2", "Book", "50"]]
+
+with open("ITEM.CSV", "w", newline="") as f:
+    w = csv.writer(f)
+    w.writerows(data)
+print("File created")
+\end{code}
+\begin{pyout}
+File created
+\end{pyout}
+\begin{filebox}
+Code,Item,Qty
+P1,Pen,100
+P2,Book,50
+\end{filebox}
+\end{answer}
+
+\begin{question}[2]
+Write a function to display all the records of \py{STUDENT.CSV}.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+def ShowAll():
+    f = open("STUDENT.CSV", "r", newline="")
+    r = csv.reader(f)
+    for row in r:
+        print(row)
+    f.close()
+\end{code}
+\begin{pyout}
+['RollNo', 'Name', 'Marks']
+['1', 'Aarav', '78']
+['2', 'Diya', '92']
+['3', 'Kabir', '65']
+['4', 'Meera', '88']
+['5', 'Rohit', '45']
+\end{pyout}
+\end{answer}
+
+\begin{question}[3]
+Write a function \py{CountRec()} to count and display the number of records
+in \py{STUDENT.CSV}, excluding the header.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+def CountRec():
+    f = open("STUDENT.CSV", "r", newline="")
+    r = csv.reader(f)
+    next(r)                       # skip the header
+    count = 0
+    for row in r:
+        count += 1
+    f.close()
+    print("Number of records =", count)
+\end{code}
+\begin{pyout}
+Number of records = 5
+\end{pyout}
+\textbf{Note.} A one-line alternative is
+\py{count = len(list(csv.reader(f))) - 1}, where the $-1$ removes the
+header.
+\end{answer}
+
+\begin{question}[3]
+Write a function to display the details of all students who scored more than
+75 marks, and count them.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+def HighScorers():
+    f = open("STUDENT.CSV", "r", newline="")
+    r = csv.reader(f)
+    next(r)
+    n = 0
+    for row in r:
+        if int(row[2]) > 75:      # int() is essential
+            print(row[1], row[2])
+            n += 1
+    if n == 0:
+        print("No such record")
+    f.close()
+    print("Count =", n)
+\end{code}
+\begin{pyout}
+Aarav 78
+Diya 92
+Meera 88
+Count = 3
+\end{pyout}
+\end{answer}
+
+\begin{question}[3]
+Write a function to compute and display the total and the average marks of
+all students.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+def Average():
+    f = open("STUDENT.CSV", "r", newline="")
+    r = csv.reader(f)
+    next(r)
+    total = 0
+    count = 0
+    for row in r:
+        total += int(row[2])
+        count += 1
+    f.close()
+    if count == 0:
+        print("No records")
+    else:
+        print("Total   =", total)
+        print("Average =", round(total / count, 2))
+\end{code}
+\begin{pyout}
+Total   = 368
+Average = 73.6
+\end{pyout}
+\end{answer}
+
+\begin{question}[3]
+Write a function to display the name and marks of the student who scored the
+highest.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+def Topper():
+    f = open("STUDENT.CSV", "r", newline="")
+    r = csv.reader(f)
+    next(r)
+    top = None
+    for row in r:
+        if top is None or int(row[2]) > int(top[2]):
+            top = row
+    f.close()
+    if top is None:
+        print("No records")
+    else:
+        print("Topper:", top[1], top[2])
+\end{code}
+\begin{pyout}
+Topper: Diya 92
+\end{pyout}
+\textbf{Note.} \py{top = None} before the loop handles the empty-file case
+and removes the need to read the first record separately.
+\end{answer}
+
+\begin{question}[3]
+Write a function \py{Search(roll)} to display the record of a given roll
+number, or a suitable message if it is absent.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+def Search(roll):
+    f = open("STUDENT.CSV", "r", newline="")
+    r = csv.reader(f)
+    next(r)
+    found = False
+    for row in r:
+        if row[0] == str(roll):    # both sides must be strings
+            print(row)
+            found = True
+            break
+    f.close()
+    if not found:
+        print("Record not found")
+\end{code}
+\begin{pyout}
+>>> Search(3)
+['3', 'Kabir', '65']
+>>> Search(9)
+Record not found
+\end{pyout}
+\textbf{Note.} \py{row[0]} is a string, so compare it with \py{str(roll)} ---
+or convert the other way with \py{int(row[0]) == roll}. Comparing a string
+with an integer is always \py{False} and the search silently fails.
+\end{answer}
+
+\begin{question}[3]
+Write a function to add a new student record to \py{STUDENT.CSV} without
+disturbing the existing records.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+def AddRecord(roll, name, marks):
+    f = open("STUDENT.CSV", "a", newline="")   # 'a' preserves the file
+    w = csv.writer(f)
+    w.writerow([roll, name, marks])
+    f.close()
+    print("Record added")
+\end{code}
+\begin{pyout}
+>>> AddRecord(6, "Sneha", 81)
+Record added
+\end{pyout}
+\textbf{Note.} Mode \py{'a'} is essential. With \py{'w'} the whole file would
+be erased before the new record was written.
+\end{answer}
+
+\begin{question}[3]
+Write a function to display all employees of the Sales department from
+\py{EMP.CSV}.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+def SalesStaff():
+    f = open("EMP.CSV", "r", newline="")
+    r = csv.reader(f)
+    next(r)
+    for row in r:
+        if row[2] == "Sales":
+            print(row[0], row[1], row[3])
+    f.close()
+\end{code}
+\begin{pyout}
+E101 Rahul 45000
+E103 Amit 51000
+\end{pyout}
+\textbf{Note.} The department is text, so no \py{int()} is needed here ---
+but the comparison is case sensitive. Use \py{row[2].upper() == "SALES"} if
+the data may be inconsistent.
+\end{answer}
+
+\begin{question}[3]
+Write a function to display the employees earning the highest and the lowest
+salary.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+def HighLow():
+    f = open("EMP.CSV", "r", newline="")
+    r = csv.reader(f)
+    next(r)
+    hi = lo = None
+    for row in r:
+        s = int(row[3])
+        if hi is None or s > int(hi[3]):
+            hi = row
+        if lo is None or s < int(lo[3]):
+            lo = row
+    f.close()
+    print("Highest:", hi[1], hi[3])
+    print("Lowest :", lo[1], lo[3])
+\end{code}
+\begin{pyout}
+Highest: Sneha 72000
+Lowest : Priya 38000
+\end{pyout}
+\end{answer}
+
+\begin{question}[3]
+Write a function to copy all records of employees earning more than 50000
+from \py{EMP.CSV} into a new file \py{HIGH.CSV}, keeping the header.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+def CopyHigh():
+    f = open("EMP.CSV", "r", newline="")
+    g = open("HIGH.CSV", "w", newline="")
+    r = csv.reader(f)
+    w = csv.writer(g)
+
+    header = next(r)
+    w.writerow(header)            # carry the header across
+    n = 0
+    for row in r:
+        if int(row[3]) > 50000:
+            w.writerow(row)
+            n += 1
+    f.close()
+    g.close()
+    print(n, "records copied")
+\end{code}
+\begin{pyout}
+2 records copied
+
+HIGH.CSV now contains:
+EmpID,Name,Dept,Salary
+E102,Sneha,IT,72000
+E103,Amit,Sales,51000
+\end{pyout}
+\textbf{Note.} \textbf{Both} files must be closed. The source is opened in
+\py{'r'} and the destination in \py{'w'}; using \py{'a'} for the destination
+would keep appending on every run.
+\end{answer}
+
+\begin{question}[3]
+Write a function to count how many employees work in each of the departments
+Sales, IT and HR.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+def DeptCount():
+    f = open("EMP.CSV", "r", newline="")
+    r = csv.reader(f)
+    next(r)
+    d = {}
+    for row in r:
+        dept = row[2]
+        d[dept] = d.get(dept, 0) + 1
+    f.close()
+    for k in d:
+        print(k, ":", d[k])
+\end{code}
+\begin{pyout}
+Sales : 2
+IT : 1
+HR : 1
+\end{pyout}
+\textbf{Note.} \py{d.get(dept, 0) + 1} is the standard frequency idiom --- it
+supplies 0 the first time a department is seen, so no \py{KeyError} can
+occur.
+\end{answer}
+
+\begin{question}[3]
+Write a function to read a CSV file whose fields are separated by a pipe
+\py{|} instead of a comma.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+def ReadPipe():
+    f = open("PIPE.CSV", "r", newline="")
+    r = csv.reader(f, delimiter="|")     # state the delimiter
+    for row in r:
+        print(row)
+    f.close()
+\end{code}
+\begin{pyout}
+['X', '10']
+['Y', '20']
+\end{pyout}
+Without \py{delimiter="|"} each whole line would be returned as one field:
+\py{['X|10']}.
+\end{answer}
+
+\begin{question}[3]
+Write a function to display the records of \py{STUDENT.CSV} in a neat
+tabular form with headings.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+def Table():
+    f = open("STUDENT.CSV", "r", newline="")
+    r = csv.reader(f)
+    head = next(r)
+    print("%-8s %-12s %-6s" % (head[0], head[1], head[2]))
+    print("-" * 28)
+    for row in r:
+        print("%-8s %-12s %-6s" % (row[0], row[1], row[2]))
+    f.close()
+\end{code}
+\begin{pyout}
+RollNo   Name         Marks 
+----------------------------
+1        Aarav        78    
+2        Diya         92    
+3        Kabir        65    
+4        Meera        88    
+5        Rohit        45    
+\end{pyout}
+\textbf{Note.} \py{next(r)} returns the header, which is then reused as the
+column headings instead of being discarded.
+\end{answer}
+
+\newpage
+\begin{question}[3]
+Write a function that creates \py{NEWSTU.CSV} from a header list and a list
+of records, using a single call to write all the records.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+def BUILD():
+    H = ["RollNo", "Name", "Marks"]
+    L = [[6, "Sneha", 81], [7, "Imran", 54], [8, "Tara", 67]]
+    f = open("NEWSTU.CSV", "w", newline="")
+    w = csv.writer(f)
+    w.writerow(H)
+    w.writerows(L)
+    f.close()
+    print("File written")
+
+BUILD()
+\end{code}
+\begin{pyout}
+File written
+\end{pyout}
+The file then contains:
+\begin{filebox}
+RollNo,Name,Marks
+6,Sneha,81
+7,Imran,54
+8,Tara,67
+\end{filebox}
+\py{writerow()} for the one header, \py{writerows()} for the list of lists.
+Note that the integers were converted to text automatically on the way out
+--- but they will come back as strings, so \py{int()} is still needed when
+the file is read.
+\end{answer}
+
+\chapter{Section H --- Long Answer and Case-Based}
+\markboth{Part II $\cdot$ Section H --- Long Answer and Case-Based}{}
+
+\begin{question}[5]
+Write a menu-driven program offering the options:
+(1) add a record, (2) display all records, (3) search by roll number,
+(4) display the class average.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+def AddRec():
+    roll  = input("Roll number: ")
+    name  = input("Name: ")
+    marks = input("Marks: ")
+    f = open("STUDENT.CSV", "a", newline="")
+    csv.writer(f).writerow([roll, name, marks])
+    f.close()
+    print("Record added")
+
+def ShowAll():
+    f = open("STUDENT.CSV", "r", newline="")
+    for row in csv.reader(f):
+        print(row)
+    f.close()
+
+def Search():
+    key = input("Roll number to search: ")
+    f = open("STUDENT.CSV", "r", newline="")
+    r = csv.reader(f)
+    next(r)
+    found = False
+    for row in r:
+        if row[0] == key:
+            print("Found:", row)
+            found = True
+            break
+    f.close()
+    if not found:
+        print("Record not found")
+
+def Average():
+    f = open("STUDENT.CSV", "r", newline="")
+    r = csv.reader(f)
+    next(r)
+    total = count = 0
+    for row in r:
+        total += int(row[2])
+        count += 1
+    f.close()
+    if count > 0:
+        print("Average =", round(total / count, 2))
+    else:
+        print("No records")
+
+# ---------------- main menu ----------------
+print("1. Add   2. Display   3. Search   4. Average")
+ch = int(input("Enter your choice (1-4): "))
+if   ch == 1: AddRec()
+elif ch == 2: ShowAll()
+elif ch == 3: Search()
+elif ch == 4: Average()
+else:         print("Invalid choice")
+\end{code}
+\textbf{Design point.} Each operation opens and closes the file itself, so
+the functions are independent and can be called in any order. The
+\py{else} branch is what makes the menu robust against an invalid entry.
+\end{answer}
+
+\begin{question}[5]
+Write a program to increase the marks of the student with roll number 5 by
+5, and save the change back to \py{STUDENT.CSV}.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+def UpdateMarks(roll, extra):
+    # STEP 1: read the whole file into memory, then close it
+    f = open("STUDENT.CSV", "r", newline="")
+    rows = list(csv.reader(f))
+    f.close()
+
+    # STEP 2: modify in memory
+    found = False
+    for i in range(1, len(rows)):          # skip index 0, the header
+        if rows[i][0] == str(roll):
+            rows[i][2] = str(int(rows[i][2]) + extra)
+            found = True
+
+    # STEP 3: reopen in 'w' and write everything back
+    f = open("STUDENT.CSV", "w", newline="")
+    csv.writer(f).writerows(rows)
+    f.close()
+    print("Updated" if found else "Roll number not found")
+\end{code}
+\begin{pyout}
+>>> UpdateMarks(5, 5)
+Updated
+
+RollNo,Name,Marks
+1,Aarav,78
+2,Diya,92
+3,Kabir,65
+4,Meera,88
+5,Rohit,50
+\end{pyout}
+\begin{pitfall}{The essential ordering}
+A CSV file cannot be edited in place. The whole content must be read into
+memory and the file \textbf{closed} \emph{before} it is reopened in
+\py{'w'} mode --- because that \py{open()} erases it. Reversing these two
+steps destroys the data irrecoverably.
+\end{pitfall}
+\end{answer}
+
+\begin{question}[5]
+\textbf{Case study.} A school stores results in \py{STUDENT.CSV} as
+\py{RollNo, Name, Marks}. Write functions to
+(a) display all students who have failed (marks below 50),
+(b) count students in each grade band (A: 80 and above, B: 60--79,
+C: below 60), and
+(c) write the failing students into \py{FAIL.CSV}.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+def Failures():                                   # (a)
+    f = open("STUDENT.CSV", "r", newline="")
+    r = csv.reader(f)
+    next(r)
+    n = 0
+    for row in r:
+        if int(row[2]) < 50:
+            print(row[0], row[1], row[2])
+            n += 1
+    f.close()
+    if n == 0:
+        print("No student has failed")
+
+def GradeBands():                                 # (b)
+    f = open("STUDENT.CSV", "r", newline="")
+    r = csv.reader(f)
+    next(r)
+    a = b = c = 0
+    for row in r:
+        m = int(row[2])
+        if m >= 80:   a += 1
+        elif m >= 60: b += 1
+        else:         c += 1
+    f.close()
+    print("Grade A :", a)
+    print("Grade B :", b)
+    print("Grade C :", c)
+
+def WriteFail():                                  # (c)
+    f = open("STUDENT.CSV", "r", newline="")
+    g = open("FAIL.CSV", "w", newline="")
+    r = csv.reader(f)
+    w = csv.writer(g)
+    w.writerow(next(r))            # copy the header
+    for row in r:
+        if int(row[2]) < 50:
+            w.writerow(row)
+    f.close()
+    g.close()
+    print("FAIL.CSV created")
+\end{code}
+\begin{pyout}
+>>> Failures()
+5 Rohit 45
+
+>>> GradeBands()
+Grade A : 2
+Grade B : 2
+Grade C : 1
+
+>>> WriteFail()
+FAIL.CSV created
+\end{pyout}
+\textbf{Note.} In \py{GradeBands} the bands are tested in \emph{descending}
+order with an \py{if-elif-else} ladder, so each condition needs only a lower
+bound.
+\end{answer}
+
+\begin{question}[4]
+Write a program to merge two CSV files with the same structure into a third
+file, keeping only one header.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+def Merge(f1, f2, out):
+    o = open(out, "w", newline="")
+    w = csv.writer(o)
+
+    a = open(f1, "r", newline="")
+    ra = csv.reader(a)
+    w.writerow(next(ra))           # header from the FIRST file only
+    for row in ra:
+        w.writerow(row)
+    a.close()
+
+    b = open(f2, "r", newline="")
+    rb = csv.reader(b)
+    next(rb)                       # DISCARD the second header
+    for row in rb:
+        w.writerow(row)
+    b.close()
+
+    o.close()
+    print("Merged into", out)
+\end{code}
+\textbf{The point of the question} is the single \py{next(rb)} with no
+\py{writerow} beside it --- the second file's header must be read past and
+thrown away, or it would appear as a data record in the middle of the merged
+file.
+\end{answer}
+
+\begin{question}[4]
+Explain, with an example, why a CSV file cannot be modified in place, and
+describe the standard technique for updating one.
+\end{question}
+\begin{answer}
+\textbf{Why in-place editing fails.} The records of a CSV file sit one after
+another with no gaps. Replacing \py{45} by \py{50} is harmless because both
+are two characters, but replacing \py{45} by \py{100} needs one extra
+character --- and there is no room for it. It would overwrite the start of
+the next record. There is no operation that inserts or deletes bytes in the
+middle of a file.
+
+\textbf{The standard three-step technique:}
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Read} the whole file into a list of lists, and
+        \textbf{close} it.
+  \item \textbf{Modify} that list in memory.
+  \item \textbf{Reopen} in \py{'w'} mode, which truncates the file, and
+        \textbf{write} everything back with \py{writerows()}.
+\end{enumerate}
+A safer variant used in practice writes to a temporary file and renames it
+afterwards, so that a crash midway does not destroy the original.
+\end{answer}
+
+\begin{question}[4]
+\textbf{Case study.} A shop keeps \py{SALES.CSV} with fields
+\py{BillNo, Customer, Amount}. Write functions to (a) display the total
+sales, and (b) display the bill numbers of all bills above 2000.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv
+
+def TotalSales():
+    f = open("SALES.CSV", "r", newline="")
+    r = csv.reader(f)
+    next(r)
+    total = 0
+    for row in r:
+        total += float(row[2])       # float: amounts may have paise
+    f.close()
+    print("Total sales =", total)
+
+def BigBills():
+    f = open("SALES.CSV", "r", newline="")
+    r = csv.reader(f)
+    next(r)
+    found = False
+    for row in r:
+        if float(row[2]) > 2000:
+            print("Bill No:", row[0], "Customer:", row[1])
+            found = True
+    f.close()
+    if not found:
+        print("No bill above 2000")
+\end{code}
+\textbf{Note.} \py{float()} rather than \py{int()} is used because money
+may carry decimals; \py{int("1500.50")} would raise a \py{ValueError}. The
+program skips the first row as a heading. If the file has no heading row, leave
+out \py{next(r)}.
+\end{answer}
+
+\begin{question}[5]
+Compare text files, CSV files and binary files, and state when each should
+be used.
+\end{question}
+\begin{answer}
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.16\linewidth}p{0.25\linewidth}p{0.25\linewidth}p{0.25\linewidth}@{}}
+\toprule
+\textbf{Basis} & \textbf{Text file} & \textbf{CSV file} & \textbf{Binary file}\\
+\midrule
+Stored as & Characters & Characters, comma separated & Raw bytes\\
+Readable & Yes & Yes & No\\
+Structure & Free-form & Tabular (records and fields) & Any Python object\\
+Module & None needed & \py{csv} & \py{pickle}\\
+Data types & All text & All text & Preserved exactly\\
+Size / speed & Moderate & Moderate & Compact and fast\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{When to use which:}
+\begin{itemize}
+  \item \textbf{Text file} --- notes, logs, reports; anything without a
+        fixed record structure.
+  \item \textbf{CSV file} --- tabular data that must be exchanged with
+        spreadsheets or other programs.
+  \item \textbf{Binary file} --- storing Python objects such as lists and
+        dictionaries with their types intact, where speed and size matter
+        and the file is read only by your own program.
+\end{itemize}
+\end{answer}
+
+\newpage
+\begin{question}[5]
+A school has its results in \py{STUDENT.CSV} but wants them in a binary file
+so that the marks can be used in arithmetic without conversion. Write a
+function \py{CSV2DAT()} that converts the file, and a function
+\py{SHOWDAT()} that displays the binary records with the type of the marks
+field, to prove the conversion worked.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv, pickle
+
+def CSV2DAT():
+    f = open("STUDENT.CSV", "r", newline="")
+    r = csv.reader(f)
+    next(r)                          # the header is not a record
+    g = open("FROMCSV.DAT", "wb")
+    n = 0
+    for row in r:
+        rec = [int(row[0]), row[1], int(row[2])]
+        pickle.dump(rec, g)
+        n = n + 1
+    f.close()
+    g.close()
+    print(n, "records converted")
+
+def SHOWDAT():
+    g = open("FROMCSV.DAT", "rb")
+    while True:
+        try:
+            rec = pickle.load(g)
+        except EOFError:
+            break
+        print(rec, type(rec[2]).__name__)
+    g.close()
+
+CSV2DAT()
+SHOWDAT()
+\end{code}
+\begin{pyout}
+5 records converted
+[1, 'Aarav', 78] int
+[2, 'Diya', 92] int
+[3, 'Kabir', 65] int
+[4, 'Meera', 88] int
+[5, 'Rohit', 45] int
+\end{pyout}
+The whole conversion is the single line
+\py{rec = [int(row[0]), row[1], int(row[2])]}. Everything the CSV file knew
+as text is now stored as the object it represents --- which is exactly what
+the two file types differ by. Converting back would mean
+\py{w.writerow(rec)}, and the types would be lost again.
+\end{answer}
+
+\part*{\centerline{\color{cbseblue}PART III \ --- \ ALL THREE FILE TYPES}}
+\addcontentsline{toc}{part}{Part III --- All Three File Types}
+\markboth{Part III --- All Three File Types}{}
+
+\vspace{4mm}
+\noindent Once all three file types have been taught, the board stops asking
+about them one at a time. The 1-mark questions become ``which file type
+would you use'', and the case-based questions ask for a conversion. The
+fourteen questions here are of that kind.
+
+\begin{scopebox}{The comparison, in one table}
+\begin{center}\small
+\begin{tabular}{@{}p{0.20\linewidth}p{0.24\linewidth}p{0.24\linewidth}p{0.24\linewidth}@{}}
+\toprule
+ & \textbf{Text file} & \textbf{CSV file} & \textbf{Binary file}\\
+\midrule
+Stores & characters & characters & Python objects\\
+Readable by a person & yes & yes & no\\
+Extension & \py{.txt} & \py{.csv} & \py{.dat}\\
+Module needed & none & \py{csv} & \py{pickle}\\
+Open modes & \py{'r' 'w' 'a'} & \py{'r' 'w' 'a'} &
+\py{'rb' 'wb' 'ab'}\\
+Read one unit & \py{readline()} & \py{next(r)} & \py{pickle.load(f)}\\
+End detected by & empty string & the \py{for} loop ends &
+\py{EOFError}\\
+Types preserved & no & no & \textbf{yes}\\
+Conversion needed & \py{int()}, \py{split()} & \py{int()} & none\\
+Opens in Excel & no & \textbf{yes} & no\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{scopebox}
+
+\newpage
+\chapter{Part III --- Mixed and Comparative Questions}
+\markboth{Part III --- Mixed and Comparative Questions}{}
+
+\begin{question}[1]
+A company must send its sales figures to an accountant who works only in
+Excel. Which file type should be used?
+\begin{enumerate}[label=(\alph*),itemsep=0pt]
+  \item Text \quad (b) CSV \quad (c) Binary \quad (d) Any of them
+\end{enumerate}
+\end{question}
+\begin{answer}
+\textbf{(b) CSV}. It is the only one of the three that a spreadsheet opens
+directly, and it is the reason the format exists. A binary file would be
+unreadable outside Python.
+\end{answer}
+
+\begin{question}[1]
+A program must store a nested structure --- a dictionary whose values are
+lists --- and read it back unchanged. Which file type is suitable?
+\begin{enumerate}[label=(\alph*),itemsep=0pt]
+  \item Text \quad (b) CSV \quad (c) Binary \quad (d) None
+\end{enumerate}
+\end{question}
+\begin{answer}
+\textbf{(c) Binary}. CSV is flat --- it has rows and columns and nothing
+else, so a nested value would have to be flattened into text and rebuilt by
+hand. \py{pickle} stores the structure as it is.
+\end{answer}
+
+\begin{question}[1]
+Which of these statements is \textbf{false}?
+\begin{enumerate}[label=(\alph*),itemsep=0pt]
+  \item A CSV file is a kind of text file
+  \item A binary file always occupies less space than the equivalent CSV file
+  \item A text file can be read without importing any module
+  \item \py{EOFError} is raised only when reading a binary file
+\end{enumerate}
+\end{question}
+\begin{answer}
+\textbf{(b) is false}: the five student records take 78 bytes in
+\py{STUDENT.CSV} but 139 bytes in \py{STUDENT.DAT}. Statement (d) is true when we
+compare the three types of file; \py{input()} can also raise \py{EOFError}.
+Statement (a) is worth remembering: a CSV file is plain text, opened with \py{'r'} and \py{'w'},
+not \py{'rb'} and \py{'wb'}.
+\end{answer}
+
+\begin{question}[3]
+\noindent Differentiate between the binary file modes \py{rb+}, \py{wb+} and \py{ab+}. State what happens to the existing records in each mode.\par
+\end{question}
+\begin{answer}\sloppy
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.41\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}}
+\toprule
+\textbf{Mode} & \textbf{Meaning} & \textbf{Existing records} & \textbf{Pointer after opening}\\
+\midrule
+\py{rb+} & Read and write & Kept. The file must exist. & At the beginning\\
+\py{wb+} & Write and read & Erased. A new file is created if needed. & At the beginning\\
+\py{ab+} & Append and read & Kept. New records go to the end. & At the end\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent In \py{ab+} mode, call \py{f.seek(0)} before reading the records from the beginning.\par
+\noindent {\small\textbf{Marks:} 1 mark for each mode.}\par
+\end{answer}
+
+\begin{question}[3]
+The record with roll number 1, name Aarav and marks 78 is the first record in each of three files: a text file \py{CMP.TXT}, a CSV file \py{CMP.CSV} and a binary file \py{CMP.DAT} (written with \py{pickle.dump()} as a list). Predict the output.
+\begin{code}
+import csv, pickle
+
+f = open("CMP.TXT", "r")
+first = f.readline().strip().split(",")
+f.close()
+print("text  :", first, type(first[2]).__name__)
+
+f = open("CMP.CSV", "r", newline="")
+first = next(csv.reader(f))
+f.close()
+print("csv   :", first, type(first[2]).__name__)
+
+f = open("CMP.DAT", "rb")
+first = pickle.load(f)
+f.close()
+print("binary:", first, type(first[2]).__name__)
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+text  : ['1', 'Aarav', '78'] str
+csv   : ['1', 'Aarav', '78'] str
+binary: [1, 'Aarav', 78] int
+\end{pyout}
+This is the single most important comparison in the chapter. The text and
+CSV versions are \emph{identical in what they return} --- lists of strings;
+the \py{csv} module saves you the \py{split()} and handles awkward values,
+but it does not convert types. Only the binary file returns the roll number
+and the marks as integers, which is why it needs no \py{int()} anywhere.
+\end{answer}
+
+\begin{question}[4]
+Write a function \py{DAT2CSV()} that exports every record of
+\py{STUDENT.DAT} to \py{BACK.CSV} with a header row.
+\end{question}
+\begin{answer}
+\begin{code}
+import csv, pickle
+
+def DAT2CSV():
+    f = open("STUDENT.DAT", "rb")
+    g = open("BACK.CSV", "w", newline="")
+    w = csv.writer(g)
+    w.writerow(["RollNo", "Name", "Marks"])
+    n = 0
+    while True:
+        try:
+            rec = pickle.load(f)
+        except EOFError:
+            break
+        w.writerow(rec)
+        n = n + 1
+    f.close()
+    g.close()
+    print(n, "records exported")
+
+DAT2CSV()
+\end{code}
+\begin{pyout}
+5 records exported
+\end{pyout}
+\py{BACK.CSV} then contains:
+\begin{filebox}
+RollNo,Name,Marks
+1,Aarav,78
+2,Diya,92
+3,Kabir,65
+4,Meera,88
+5,Rohit,45
+\end{filebox}
+Both idioms appear in one loop: the \py{EOFError} test belongs to the binary
+file being read, the header row and \py{newline=''} to the CSV file being
+written. The reverse conversion is Q\,161.
+\end{answer}
+
+\begin{question}[2]
+State one situation in which a plain text file is a better choice than a CSV
+file.
+\end{question}
+\begin{answer}
+When the data is not tabular. A log of messages, a paragraph of prose, a
+configuration note or an essay has no fields and no fixed number of columns,
+so the \py{csv} module adds nothing. A CSV file only pays for itself when
+every record has the same fields in the same order.
+\end{answer}
+
+\begin{question}[2]
+Why does a CSV file not need \py{EOFError} handling when a binary file does?
+\end{question}
+\begin{answer}
+A CSV file is text, so the reader object is \emph{iterable} --- a \py{for}
+loop simply ends when there are no more rows. A binary file has no such
+structure: \py{pickle.load()} cannot report ``no more objects'' by returning
+a value, because any value it returned could legitimately be the contents of
+a record. It signals the end by raising an exception instead.
+\end{answer}
+
+\begin{question}[2]
+Arrange these three statements in the order the file pointer meets them, and
+say which file type each belongs to: \py{next(r)}, \py{pickle.load(f)},
+\py{f.readline()}.
+\end{question}
+\begin{answer}
+All three do the \textbf{same job} --- read exactly one unit and advance the
+pointer --- in their own file type:
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Statement} & \textbf{File type} & \textbf{Reads}\\
+\midrule
+\py{f.readline()}   & text   & one line, as a string\\
+\py{next(r)}        & CSV    & one row, as a list of strings\\
+\py{pickle.load(f)} & binary & one object, with its type\\
+\bottomrule
+\end{tabular}
+\end{center}
+There is no fixed order between them: each one reads the next unit of the file
+that its program has opened. Recognising that they are the \emph{same idea} in three
+forms is what the question is testing.
+\end{answer}
+
+\begin{question}[2]
+A file is opened with \py{open("DATA.CSV", "rb")}. Is this correct? Give a
+reason.
+\end{question}
+\begin{answer}
+No. A CSV file is a \textbf{text} file and must be opened with \py{'r'},
+\py{'w'} or \py{'a'}. Opening it in binary mode gives \py{bytes} objects,
+and passing that file to \py{csv.reader()} raises an error about iterating
+over bytes. The \py{b} is for binary files, such as files written with
+\py{pickle}.
+\end{answer}
+
+\begin{question}[2]
+Which of the three file types requires its data to be converted before
+arithmetic, and why is this not a defect?
+\end{question}
+\begin{answer}
+Both text and CSV files do, because both store characters. It is not a
+defect but the price of being readable: any program, in any language, and
+any spreadsheet can read those characters, which is precisely what a binary
+file gives up. The conversion is one \py{int()} per field.
+\end{answer}
+
+\begin{question}[5]
+\textbf{Case study.} A school keeps attendance in \py{ATT.CSV} with fields
+\py{RollNo, Name, DaysPresent}, and the examination office needs the same
+data in a binary file so that the totals can be computed quickly. Describe
+what has to happen at each step of the conversion, and state the one line
+that does the real work.
+\end{question}
+\begin{answer}
+\begin{enumerate}[label=\arabic*.]
+  \item Open \py{ATT.CSV} with \py{'r'} and \py{newline=''}, and create a
+        reader.
+  \item Call \py{next(r)} once to consume the header --- the binary file
+        has no header, because a binary file has no column names.
+  \item Open the destination with \py{'wb'}.
+  \item For each row, convert the fields that are numeric and dump the
+        record.
+  \item Close both files.
+\end{enumerate}
+The line that does the real work is the conversion:
+\begin{code}
+rec = [int(row[0]), row[1], int(row[2])]
+\end{code}
+Everything else is bookkeeping. Note what is lost and gained: the header row
+and the ability to open the file in Excel are lost; the types and the speed
+of later processing are gained. The complete program is Q\,161.
+\end{answer}
+
+\begin{question}[4]
+Three programs each fail. For each, name the file type, the mistake and the
+exception.
+\begin{enumerate}[label=(\roman*),itemsep=2pt]
+  \item \py{pickle.load(f)} where \py{f = open("S.DAT", "r")}
+  \item \py{int(row[2])} on the first row returned by \py{csv.reader()}
+  \item \py{tot = tot + row[2]} where \py{tot} is \py{0}
+\end{enumerate}
+\end{question}
+\begin{answer}
+\begin{center}\small
+\begin{tabular}{@{}cllp{0.30\linewidth}@{}}
+\toprule
+ & \textbf{Type} & \textbf{Mistake} & \textbf{Exception}\\
+\midrule
+(i)   & binary & text mode instead of \py{'rb'} &
+\py{UnicodeDecodeError} (or \py{TypeError} on many Windows computers)\\
+(ii)  & CSV    & the header row was not skipped &
+\py{ValueError: invalid literal for int() with base 10: 'Marks'}\\
+(iii) & CSV    & the field is still a string &
+\py{TypeError: unsupported operand type(s) for +: 'int' and 'str'}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Mistakes (ii) and (iii) are the two halves of the same misunderstanding ---
+that a CSV reader returns numbers. It returns strings, always.
+\end{answer}
+
+\begin{question}[5]
+Write a short note comparing the three file types under the headings
+\emph{structure}, \emph{readability}, \emph{type preservation} and
+\emph{typical use}, and name the module and the end-of-file test for each.
+\end{question}
+\begin{answer}
+\textbf{Text file.} No fixed structure --- a sequence of lines. Fully
+readable. No types are preserved; everything read is a string, and
+\py{split()} is usually needed. No module. The end is detected by
+\py{readline()} returning the empty string \py{''}. Used for logs, notes and
+prose.
+
+\textbf{CSV file.} Tabular --- every record has the same fields, separated
+by a delimiter, usually with a header row. Fully readable, and openable by
+any spreadsheet. No types are preserved: every field comes back as a string.
+Module \py{csv}. The end is detected by the \py{for} loop over the reader
+simply ending. Used for exchanging tabular data between programs and
+organisations --- the most common of the three in practice.
+
+\textbf{Binary file.} Structured as a sequence of pickled objects, each
+read back exactly as it was written. Not readable outside the program.
+Types \textbf{are} preserved, including nested lists and dictionaries.
+Module \py{pickle}. The end is detected by catching \py{EOFError}. Used when
+only the program itself needs the data and speed or structure matters.
+
+\textbf{Choosing between them:} if a human or a spreadsheet must read it,
+CSV; if only your program must read it and it has structure, binary; if it
+is not tabular at all, text.
+\end{answer}
+
+\newpage
+
+%=====================================================================
+\chapter{Board Paper Pattern --- CBSE Sample Paper 2026--27}
+\begin{scopebox}{How to use this section}
+These questions are \textbf{new}, written in the same format, marks and difficulty as the questions of the official \textbf{CBSE Sample Question Paper 2026--27} (Computer Science, 083) that test this chapter. None is copied from that paper. Every output shown was produced by running the code. After practising them, attempt the official paper and check it against CBSE's marking scheme:\\
+\url{https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/ComputerScience-SQP.pdf}\\ (marking scheme on the same site, cbseacademic.nic.in).
+\end{scopebox}
+\begin{center}\small\begin{tabular}{@{}clp{0.7\linewidth}@{}}\toprule
+\textbf{SQP Q} & \textbf{Marks} & \textbf{What that question asks for}\\\midrule
+20 & 1 & Assertion--reason on binary files\\
+33 & 4 & CSV: one function appends rows entered by the user, another reads them and computes a total\\
+36 & 5 & Binary file: (I) append records entered by the user [2], (II) update matching records [3]\\
+\bottomrule\end{tabular}\end{center}
+\begin{question}[1]
+\textit{\small (Pattern of SQP Q20)}\par\noindent
+\textbf{A:} Data written with \py{pickle.dump()} can be read back with \py{pickle.load()}.\\
+\textbf{R:} A binary file stores data in a form that can be read and edited easily in a text editor.\\[2pt]
+{\small Choose: (a) Both A and R are true, and R is the correct explanation of A; (b) Both A and R are true, but R is not the correct explanation of A; (c) A is true but R is false; (d) A is false but R is true.}
+\end{question}
+\begin{answer}\sloppy
+\textbf{(c)}. A is true; R is false. Binary files hold bytes that are not human-readable, which is why the \py{pickle} module is needed to read them.
+\end{answer}
+
+\begin{question}[5]
+\textit{\small (Pattern of SQP Q36)}\par\noindent
+A binary file \py{BOOKS.DAT} stores records as lists [BookNo, Title, Price].
+\begin{enumerate}[label=(\Roman*)]
+\item Write a function \py{AddBook()} that reads details of some books from the user and appends them to the file. \hfill[2]
+\item Write a function \py{IncreasePrice(limit)} that increases by 10\% (whole rupees) the price of every book priced below \py{limit}, and displays how many records were changed. \hfill[3]
+\end{enumerate}
+\end{question}
+\begin{answer}\sloppy
+\begin{code}
+import pickle
+
+def AddBook():
+    f = open('BOOKS.DAT', 'ab')
+    n = int(input('How many books? '))
+    for i in range(n):
+        bno = int(input('Book number: '))
+        title = input('Title: ')
+        price = int(input('Price: '))
+        pickle.dump([bno, title, price], f)
+    f.close()
+
+def IncreasePrice(limit):
+    f = open('BOOKS.DAT', 'rb')
+    records = []
+    try:
+        while True:
+            records.append(pickle.load(f))
+    except EOFError:
+        f.close()
+    count = 0
+    for r in records:
+        if r[2] < limit:
+            r[2] = r[2] + r[2] // 10
+            count += 1
+    f = open('BOOKS.DAT', 'wb')
+    for r in records:
+        pickle.dump(r, f)
+    f.close()
+    print(count, 'record(s) updated')
+\end{code}
+Test: the file first held books 101 (450), 102 (820) and 103 (390). \py{AddBook()} was run, then \py{IncreasePrice(500)}, then the whole file was printed:
+\begin{pyout}
+How many books? 1
+Book number: 104
+Title: SQL Guide
+Price: 300
+3 record(s) updated
+[101, 'Python Basics', 495]
+[102, 'Data Science', 820]
+[103, 'Networks', 429]
+[104, 'SQL Guide', 330]
+\end{pyout}
+The whole file is read into a list, changed, and written back with mode \py{\textquotesingle{}wb\textquotesingle{}}.
+\end{answer}
+
+\begin{question}[4]
+\textit{\small (Pattern of SQP Q33)}\par\noindent
+A CSV file \py{stock.csv} stores records [ItemCode, Name, Quantity], without a heading row.
+\begin{enumerate}[label=(\Roman*)]
+\item Write a function \py{AddItem()} that reads item details from the user and appends them to the file.
+\item Write a function \py{TotalQty()} that reads the file and returns the total quantity of all items.
+\end{enumerate}
+\end{question}
+\begin{answer}\sloppy
+\begin{code}
+import csv
+
+def AddItem():
+    f = open('stock.csv', 'a', newline='')
+    w = csv.writer(f)
+    n = int(input('How many items? '))
+    for i in range(n):
+        code = input('Item code: ')
+        name = input('Name: ')
+        qty = int(input('Quantity: '))
+        w.writerow([code, name, qty])
+    f.close()
+
+def TotalQty():
+    f = open('stock.csv', 'r', newline='')
+    total = 0
+    for row in csv.reader(f):
+        total += int(row[2])
+    f.close()
+    return total
+\end{code}
+Test: the file first held one row, \py{E05,Eraser,60}. Two items were added, then the total and the file were printed:
+\begin{pyout}
+How many items? 2
+Item code: P01
+Name: Pen
+Quantity: 120
+Item code: N02
+Name: Notebook
+Quantity: 45
+Total quantity: 225
+E05,Eraser,60
+P01,Pen,120
+N02,Notebook,45
+\end{pyout}
+\py{newline=\textquotesingle{}\textquotesingle{}} stops \py{csv.writer} from leaving blank rows on Windows.
+\end{answer}
+
+\begin{question}[4]
+\textit{\small (Pattern of SQP Q33)}\par\noindent
+Write two functions for a CSV file \py{marks.csv} with a heading row Roll, Name, Marks:
+\begin{enumerate}[label=(\Roman*)]
+\item \py{SaveMarks()}: write the heading row, then rows entered by the user.
+\item \py{Average()}: read the file and return the average marks.
+\end{enumerate}
+\end{question}
+\begin{answer}\sloppy
+\begin{code}
+import csv
+
+def SaveMarks():
+    f = open('marks.csv', 'w', newline='')
+    w = csv.writer(f)
+    w.writerow(['Roll', 'Name', 'Marks'])
+    n = int(input('How many students? '))
+    for i in range(n):
+        roll = int(input('Roll: '))
+        name = input('Name: ')
+        marks = int(input('Marks: '))
+        w.writerow([roll, name, marks])
+    f.close()
+
+def Average():
+    f = open('marks.csv', 'r', newline='')
+    r = csv.reader(f)
+    next(r)                      # skip the heading row
+    total = count = 0
+    for row in r:
+        total += int(row[2])
+        count += 1
+    f.close()
+    return total / count
+
+SaveMarks()
+print('Average marks:', Average())
+\end{code}
+Sample run:
+\begin{pyout}
+How many students? 3
+Roll: 1
+Name: Aarav
+Marks: 92
+Roll: 2
+Name: Diya
+Marks: 78
+Roll: 3
+Name: Kabir
+Marks: 65
+Average marks: 78.33333333333333
+\end{pyout}
+\py{next(r)} skips the heading row, so \py{int(\textquotesingle{}Marks\textquotesingle{})} is never attempted.
+\end{answer}
+
+\needspace{8\baselineskip}
+\begin{question}[5]
+\textit{\small (Pattern of SQP Q36)}\par\noindent
+\noindent A clinic stores the records of its patients in a binary file \py{PATIENT.DAT}. Each record is a list of the form [PID, PName, Fees].\par
+\noindent (I) Write a function \py{AddPatient()} to input the details of one patient and append the record to the file.\par
+\noindent (II) Write a function \py{ReduceFees()} to reduce the fees by 100 for every patient whose fees are above 1000, and display the number of records changed.\par
+\end{question}
+\begin{answer}\sloppy
+\noindent (I)\par
+\begin{code}
+import pickle
+
+def AddPatient():
+    pid = int(input("Patient ID: "))
+    name = input("Name: ")
+    fees = int(input("Fees: "))
+    f = open("PATIENT.DAT", "ab")
+    pickle.dump([pid, name, fees], f)
+    f.close()
+\end{code}
+\noindent {\small\textbf{Marks:} Input ½. Opening in append mode ½. Writing the record with \py{dump()} 1.}\par
+\noindent (II)\par
+\begin{code}
+def ReduceFees():
+    records = []
+    f = open("PATIENT.DAT", "rb")
+    try:
+        while True:
+            records.append(pickle.load(f))
+    except EOFError:
+        f.close()
+    count = 0
+    f = open("PATIENT.DAT", "wb")
+    for rec in records:
+        if rec[2] > 1000:
+            rec[2] = rec[2] - 100
+            count = count + 1
+        pickle.dump(rec, f)
+    f.close()
+    print("Records changed:", count)
+
+ReduceFees()
+\end{code}
+\noindent If the file contains [1, “Asha”, 1500], [2, “Bimal”, 1000] and [3, “Chitra”, 2400], the output is:\par
+\begin{pyout}
+Records changed: 2
+\end{pyout}
+\noindent {\small\textbf{Marks:} Header and opening the file 1. Loading all records with \py{try} and \py{except} 1. Checking, updating and writing back 1.}\par
+\end{answer}
+
+\needspace{8\baselineskip}
+\begin{question}[1]
+\noindent \textbf{Assertion (A):} A binary file opened in \py{ab+} mode can be read after calling \py{f.seek(0)}.\par
+\noindent \textbf{Reason (R):} The \py{+} sign in a file mode allows both reading and writing.\par
+\begin{enumerate}[label=(\alph*)]
+  \item Both A and R are true and R is the correct explanation of A.
+  \item Both A and R are true but R is not the correct explanation of A.
+  \item A is true but R is false.
+  \item A is false but R is true.
+\end{enumerate}
+\end{question}
+\begin{answer}\sloppy
+\noindent (a) Both A and R are true and R is the correct explanation of A.\par
+\noindent Without \py{seek(0)} the pointer is at the end of the file, so \py{load()} would raise \py{EOFError}.\par
+\end{answer}
+
+\needspace{8\baselineskip}
+\begin{question}[2]
+\noindent Predict the output of the following code:\par
+\begin{code}
+import pickle
+f = open("NUM.DAT", "wb+")
+for x in [4, 9, 16]:
+    pickle.dump([x, x + 1], f)
+f.seek(0)
+a = pickle.load(f)
+b = pickle.load(f)
+print(a[1] + b[0])
+print(pickle.load(f))
+f.close()
+\end{code}
+\end{question}
+\begin{answer}\sloppy
+\begin{pyout}
+14
+[16, 17]
+\end{pyout}
+\noindent Each \py{load()} reads the next record. \py{a} is \py{[4, 5]} and \py{b} is \py{[9, 10]}, so the first line is 5 + 9.\par
+\noindent {\small\textbf{Marks:} 1 mark for each correct line of output.}\par
+\end{answer}
+
+
+\newpage
+\chapter{Appendix --- Quick Revision Reference}
+\markboth{Appendix --- Quick Revision}{}
+
+\section{A.1 \ The four skeletons}
+Two for each half of the book. Everything else is a change of condition.
+
+\begin{code}
+# BINARY -- read, search, count
+f = open("FILE.DAT", "rb")
+while True:
+    try:
+        rec = pickle.load(f)
+    except EOFError:
+        break
+    if <condition>:
+        print(rec)
+f.close()
+
+# BINARY -- update or delete
+f = open("FILE.DAT", "rb")
+L = []
+while True:
+    try:
+        L.append(pickle.load(f))
+    except EOFError:
+        break
+f.close()
+for rec in L:
+    if <condition>:
+        rec[i] = <new value>          # omit the dump below to DELETE
+f = open("FILE.DAT", "wb")
+for rec in L:
+    pickle.dump(rec, f)
+f.close()
+
+# CSV -- read, search, count
+f = open("FILE.CSV", "r", newline="")
+r = csv.reader(f)
+next(r)                               # skip the header
+for row in r:
+    if <condition on int(row[i])>:
+        print(row)
+f.close()
+
+# CSV -- create or append
+f = open("FILE.CSV", "a", newline="")  # "w" to create, "a" to add
+w = csv.writer(f)
+w.writerow([f1, f2, f3])               # writerows(L) for a list of lists
+f.close()
+\end{code}
+
+\section{A.2 \ Functions at a glance}
+\begin{center}\small
+\begin{tabular}{@{}llp{0.42\linewidth}@{}}
+\toprule
+\textbf{Call} & \textbf{Returns} & \textbf{Note}\\
+\midrule
+\py{pickle.dump(obj, f)}  & \py{None}      & object first, file second\\
+\py{pickle.load(f)}       & the object     & raises \py{EOFError} at the end\\
+\py{pickle.dumps(obj)}    & \py{bytes}     & no file; used to measure size\\
+\py{csv.reader(f)}        & reader object  & iterate it; rows are lists of
+\py{str}\\
+\py{csv.writer(f)}        & writer object  & needs \py{newline=''}\\
+\py{w.writerow(seq)}      & \py{None}      & one record; a \emph{list}, not
+a string\\
+\py{w.writerows(L)}       & \py{None}      & a list of lists\\
+\py{next(r)}              & one row        & used to skip the header\\
+\py{f.tell()}             & \py{int}       & byte position\\
+\py{f.seek(n)}            & \py{int}       & move to byte \py{n}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{A.3 \ Mode reminder}
+\begin{center}\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Need} & \textbf{Binary} & \textbf{CSV / text} &
+\textbf{Erases?} & \textbf{Pointer starts}\\
+\midrule
+Read only          & \py{'rb'}  & \py{'r'}  & no  & start\\
+Create / overwrite & \py{'wb'}  & \py{'w'}  & \textbf{yes} & start\\
+Add records        & \py{'ab'}  & \py{'a'}  & no  & end\\
+Read and write     & \py{'rb+'} & \py{'r+'} & no  & start\\
+\bottomrule
+\end{tabular}
+\end{center}
+\py{'rb'} and \py{'r'} raise \py{FileNotFoundError} if the file is absent.
+The other three create it.
+
+\section{A.4 \ Which error means what}
+\begin{center}\small
+\begin{tabular}{@{}p{0.40\linewidth}p{0.54\linewidth}@{}}
+\toprule
+\textbf{Message} & \textbf{Almost always means}\\
+\midrule
+\py{EOFError: Ran out of input} &
+A binary read loop without \py{try~\dots~except} --- or a file read before
+it was closed\\
+\py{TypeError: file must have a 'write' attribute} &
+\py{pickle.dump(f, rec)} --- arguments reversed\\
+\py{UnicodeDecodeError: ... byte 0x80} &
+A \py{.dat} file opened in text mode\\
+\py{io.UnsupportedOperation: read} &
+Reading a file opened with \py{'wb'} --- and the file is now empty\\
+\py{io.UnsupportedOperation: not readable} &
+The same mistake on a CSV file\\
+\py{ValueError: invalid literal for int() ... 'Marks'} &
+\py{next(r)} missing --- the header reached the arithmetic\\
+\py{TypeError: ... '+': 'int' and 'str'} &
+\py{int()} missing around a CSV field\\
+\py{TypeError: '>' not supported between 'int' and 'str'} &
+Quotes left on a number read from a \textbf{binary} file\\
+\py{IndexError: list index out of range} &
+A blank row in a CSV file --- usually from a missing \py{newline=''}\\
+\py{UnpicklingError: invalid load key} &
+A binary file corrupted by an in-place \py{seek()} write\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{A.5 \ Sixteen mistakes that cost marks}
+\begin{enumerate}[label=\arabic*.]
+  \item Writing \py{pickle.dump(f, rec)} instead of
+        \py{pickle.dump(rec, f)}.
+  \item Reading a binary file without \py{try~\dots~except EOFError}.
+  \item Opening a \py{.dat} file in \py{'r'} rather than \py{'rb'}, or a
+        \py{.csv} file in \py{'rb'} rather than \py{'r'}.
+  \item Using \py{'wb'} or \py{'w'} where \py{'ab'} or \py{'a'} was meant
+        --- which destroys the file before the error can be noticed.
+  \item Reopening a file for writing \emph{inside} the loop that is still
+        reading it.
+  \item Forgetting \py{f.close()}, then reading the file and finding it
+        empty.
+  \item Testing the ``not found'' flag inside the loop instead of after it.
+  \item Forgetting \py{int()} on a CSV field before arithmetic or
+        comparison.
+  \item Leaving quotes around a number read from a \emph{binary} file ---
+        the opposite mistake.
+  \item Forgetting \py{next(r)}, so the header row reaches \py{int()}.
+  \item Omitting \py{newline=''} when writing a CSV file, which adds a
+        blank row between records on Windows.
+  \item Passing a file \emph{name} to \py{csv.reader()} instead of the open
+        file object.
+  \item Calling \py{w.writerow("Diya")}, which writes four fields
+        \py{D,i,y,a}.
+  \item Using \py{writerow()} where \py{writerows()} was needed, or the
+        reverse.
+  \item Overwriting a binary record in place with \py{seek()} when the new
+        record is a different size.
+  \item Dividing with \py{/} when a whole number was wanted --- the salary
+        becomes \py{49500.0}.
+\end{enumerate}
+
+\section{A.6 \ A note on \texttt{DictReader} and \texttt{DictWriter}}
+These two classes read and write CSV rows as \emph{dictionaries} keyed by
+the header row, which removes the need for \py{next(r)} and for numeric
+indices:
+\begin{code}
+r = csv.DictReader(f)
+for row in r:
+    print(row["Name"], int(row["Marks"]))
+\end{code}
+They are convenient, but \textbf{they are not in the prescribed syllabus} ---
+it names \py{csv.reader()} and \py{csv.writer()} only. Use them in project
+work; use \py{reader} and \py{writer} in the examination, because that is
+what the marking scheme is written against.
+
+\section{A.7 \ The last check before handing in the paper}
+\begin{enumerate}[label=\arabic*.]
+  \item Is the module imported --- \py{pickle} for \py{.dat}, \py{csv} for
+        \py{.csv}?
+  \item Does every mode letter match the file type, and is \py{b} present
+        for binary and absent for CSV?
+  \item Is the binary read loop inside \py{try~\dots~except EOFError}?
+  \item Is \py{next(r)} there before the CSV loop?
+  \item Is \py{int()} on every CSV field used in arithmetic, and off every
+        binary one?
+  \item Is \py{newline=''} present on every CSV file opened for writing?
+  \item Is every file closed --- including the second file, in questions
+        that use two?
+  \item Does the question say \emph{display} or \emph{return}? A function
+        asked to return a count must end in \py{return}, not \py{print}.
+\end{enumerate}
+
+\end{document}

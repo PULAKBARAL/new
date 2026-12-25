@@ -1,0 +1,259 @@
+<div>
+            <h2>1 Introduction to CSV Files</h2>
+            <p>CSV (Comma Separated Values) files are a common and widely used format for storing tabular data. Tabular data refers to data organized in rows and columns, like what you would see in spreadsheets or databases. In a CSV file, each line typically represents a data record, and within each record, individual values (or fields) are separated by a specific character, most commonly a comma (,). While the comma is the default and most popular delimiter, modern implementations of CSV files are flexible and allow you to choose a different delimiter character. Other popular delimiters include the tab (<code>\t</code>), colon (<code>:</code>), pipe (<code>|</code>), and semi-colon (<code>;</code>) characters. The separator character used in a CSV file is generally referred to as a delimiter.</p>
+            <p>Since CSV files are essentially text files, you could technically apply standard text file procedures to them (reading lines and then splitting values using the <code>split()</code> function). However, Python offers a much more robust and convenient way to handle CSV files through its built-in <code>csv</code> module. This module provides specialized functionalities to read and write tabular data in CSV format, abstracting away the complexities of parsing delimiters and handling various data types. The <code>csv</code> module simplifies working with delimited sequences as records in a CSV file by providing two specific types of objects:</p>
+            <ul>
+                <li><strong>Reader objects:</strong> Used for reading data from CSV files.</li>
+                <li><strong>Writer objects:</strong> Used for writing data to CSV files.</li>
+            </ul>
+            <p>To use the <code>csv</code> module in your Python program, you must first import it:</p>
+            <pre><code>import csv</code></pre>
+            <p>CSV files are popular for several reasons:</p>
+            <ul>
+                <li>They are easy to create and understand.</li>
+                <li>They are a preferred export and import format for databases and spreadsheets due to their simple, universal structure.</li>
+                <li>They are capable of storing large amounts of data efficiently.</li>
+            </ul>
+        </div><div><h2>2 Opening and closing CSV files</h2><p>CSV is text. Use <code>newline=&quot;&quot;</code> with csv.reader and csv.writer so the CSV module handles record endings and quoted embedded newlines. Use an explicit encoding such as UTF-8. A field containing a comma is quoted, so split(&quot;,&quot;) is not a general CSV parser.</p><pre><code>import csv
+with open(&quot;marks.csv&quot;, &quot;w&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:
+    csv.writer(f).writerows([[&quot;Name&quot;, &quot;Marks&quot;], [&quot;Sen, Riya&quot;, 91]])
+with open(&quot;marks.csv&quot;, &quot;r&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:
+    for row in csv.reader(f):
+        print(row)</code></pre><pre><code>[&#x27;Name&#x27;, &#x27;Marks&#x27;]
+[&#x27;Sen, Riya&#x27;, &#x27;91&#x27;]</code></pre><p>Modes r/r+ require an existing file; w/w+ create or truncate; a/a+ create or append. The with block closes the file even if an exception leaves the block. CSV rows use CRLF by default; Python&#x27;s extra newline translation on Windows can create blank rows if newline=&quot;&quot; is omitted. Modern macOS and Unix conventionally use LF; CR alone is a historical classic Mac convention, not the modern default.</p></div><div>
+            <h2>3 Writing in CSV Files</h2>
+            <p>Writing data into CSV files involves converting your Python data (typically in the form of lists or tuples) into a delimited string format suitable for the CSV structure, and then storing it in the file. The <code>csv</code> module provides specialized functions for this purpose. The three primary functions used for writing to CSV files are:</p>
+            <ul>
+                <li><strong><code>csv.writer()</code>:</strong> This function returns a writer object. This object is responsible for converting the user&#x27;s data into the CSV-writable, delimited string form according to the CSV settings (e.g., delimiter character).</li>
+                <li><strong><code>writerobject.writerow()</code>:</strong> This method writes one row of data (a sequence like a list or tuple) onto the writer object. The writer object then handles the conversion and writes the delimited string to the linked CSV file on disk.</li>
+                <li><strong><code>writerobject.writerows()</code>:</strong> This method writes multiple rows of data (a nested sequence, like a list of lists or a list of tuples) onto the writer object in one go. Each inner sequence is treated as a separate row.</li>
+            </ul>
+            <p>Figure 1: Role of the csv.writer object (textual description)</p>
+            <ul>
+                <li>User Data: Input from the user (e.g., via keyboard) or existing Python data.</li>
+                <li><code>csv.writerow()</code> / <code>csv.writerows()</code>: This function is used to write the user data (as a Python sequence) to the <code>csv.writer</code> object.</li>
+                <li><code>csv.writer</code> object (in Memory): This object is the key intermediary. It takes the Python sequence, converts it into the CSV-writable delimited string format (e.g., by inserting commas between values), as per the CSV settings (like the chosen delimiter).</li>
+                <li>Delimited Data: The converted, delimited data is then streamed out.</li>
+                <li>CSV file on storage disk: The delimited data is written to the actual CSV file on the disk.</li>
+            </ul>
+            <p>Steps to Write onto a CSV File:</p>
+            <ol>
+                <li><strong>Import <code>csv</code> module:</strong> <code>import csv</code></li>
+                <li><strong>Open CSV file:</strong> Open the CSV file in a write mode (<code>&quot;w&quot;</code>, <code>&quot;a&quot;</code>, etc.) using a file handle. For optimal behavior, it&#x27;s highly recommended to use <code>newline=&quot;&quot;</code> here (e.g., <code>fh = open(&quot;student.csv&quot;, &quot;w&quot;, newline=&quot;&quot;)</code>).</li>
+                <li><strong>Create the writer object:</strong> Use <code>csv.writer()</code> to create a writer object, linking it to your file handle.
+                    <p>Syntax: <code>name_of_writer_object = csv.writer(file_handle, [delimiter = &#x27;delimiter_character&#x27;])</code><br>
+                    If you omit the <code>delimiter</code> argument, the default delimiter (comma) will be used.<br>
+                    Example (default delimiter): <code>stuwriter = csv.writer(fh)</code><br>
+                    Example (custom delimiter): <code>stuwriter = csv.writer(fh, delimiter=&#x27;|&#x27;)</code> (This will create a file with pipe <code>|</code> as the delimiter).</p>
+                </li>
+                <li><strong>Prepare user data:</strong> Obtain user data and organize it into a Python sequence (typically a list or a tuple) that represents a single row.
+                    <p>Example: <code>sturec = [11, &quot;Neelam&quot;, 79.0]</code></p>
+                </li>
+                <li><strong>Write the data:</strong> Use <code>writerow()</code> for single rows or <code>writerows()</code> for multiple rows.
+                    <ul>
+                        <li><code>writerow()</code>: <code>stuwriter.writerow(sturec)</code></li>
+                        <li><code>writerows()</code>: This function takes a nested sequence (e.g., a list of lists) where each inner list is a row.
+                            <p>Example: <code>Sturec_multiple = [[11, &quot;Nistha&quot;, 79.0], [12, &quot;Rudy&quot;, 89.0]]</code><br>
+                            <code>stuwriter.writerows(Sturec_multiple)</code></p>
+                        </li>
+                    </ul>
+                    You can also write column headings (header rows) in the same way as any other row: <code>stuwriter.writerow([&#x27;Rollno&#x27;, &#x27;Name&#x27;, &#x27;Marks&#x27;])</code>
+                </li>
+                <li><strong>Close the file:</strong> After writing all data, close the file using <code>fh.close()</code>.</li>
+            </ol>
+            <p>You only need to write data to the writer object; the writer object itself handles the conversion to delimited form and writing to the linked CSV file.</p>
+
+            <p>Example 1: Creating a CSV file (Student.csv) and writing 5 student records</p>
+            <p>This program demonstrates writing a header row and then iteratively collecting student data from the user to write 5 records into <code>Student.csv</code> using <code>writerow()</code>.</p>
+            <p>(Listing 1: Writing 5 Student Records to Student.csv)</p>
+            <pre><code>import csv
+
+# Open the CSV file in write mode.
+# For this example, newline=&quot;&quot; is omitted to demonstrate EOL translation issues later.
+fh = open(&quot;Student.csv&quot;, &quot;w&quot;)
+
+# Create a writer object linked to the file handle
+stuwriter = csv.writer(fh)
+
+# Write the header row
+stuwriter.writerow([&#x27;Rollno&#x27;, &#x27;Name&#x27;, &#x27;Marks&#x27;])
+
+# Loop to get and write 5 student records
+for i in range(5):
+    print(f&quot;Student record {i+1}&quot;)
+    rollno = int(input(&quot;Enter rollno: &quot;))
+    name = input(&quot;Enter name: &quot;)
+    marks = float(input(&quot;Enter marks: &quot;))
+    # Create a list representing the current student record
+    sturec = [rollno, name, marks]
+    # Write the student record to the CSV file
+    stuwriter.writerow(sturec)
+
+# Close the file
+fh.close()
+print(&quot;Student.csv created.&quot;)</code></pre>
+            <p>Sample Run Output:</p>
+            <pre><code>Student record 1
+Enter rollno:11
+Enter name: Nistha
+Enter marks:79
+Student record 2
+Enter rollno:12
+Enter name: Rudy
+Enter marks:89
+... (3 more records) ...
+Student.csv created.</code></pre>
+            <p>After running this program, a file named <code>Student.csv</code> will be created. If you open it with a text editor, it will look like this:</p>
+            <pre><code>Rollno,Name,Marks
+11,Nistha,79.0
+12,Rudy,89.0
+13,Rustom,75.0
+14,Gurjot,89.0
+15,Sadaf,85.0</code></pre>
+
+            <p>Example 2: Writing multiple rows using <code>writerows()</code></p>
+            <p>This program demonstrates writing a complete set of data to <code>compresult.csv</code> using <code>writerows()</code>.</p>
+            <p>(Listing 2: Writing Multiple Rows with writerows())</p>
+            <pre><code>import csv
+
+# Open the CSV file in write mode (newline=&quot;&quot; omitted for demo)
+fh = open(&quot;compresult.csv&quot;, &quot;w&quot;)
+cwriter = csv.writer(fh)
+
+# Data for the competitive programming competition, including header
+compdata = [
+    [&#x27;Name&#x27;, &#x27;Points&#x27;, &#x27;Rank&#x27;],
+    [&#x27;Shradha&#x27;, 4500, 23],
+    [&#x27;Nishchay&#x27;, 4800, 31],
+    [&#x27;Ali&#x27;, 4500, 25],
+    [&#x27;Adi&#x27;, 5100, 14]
+]
+
+# Write all rows from the nested list to the CSV file
+cwriter.writerows(compdata)
+
+# Close the file
+fh.close()
+print(&quot;compresult.csv created.&quot;)</code></pre>
+            <p>After running this program, <code>compresult.csv</code> will contain:</p>
+            <pre><code>Name,Points,Rank
+Shradha,4500,23
+Nishchay,4800,31
+Ali,4500,25
+Adi,5100,14</code></pre>
+        </div><div><h2>4 Reading and processing CSV records</h2><p>csv.reader returns an iterator: it produces one row at a time, not an eagerly loaded list of all rows. With the default dialect, each row is a list of strings. Convert numeric fields explicitly. A header is a normal row; skip it only when the file is specified to contain one.</p>
+<p>Assume marks.csv has columns Name,Marks with a header, followed by well-formed rows with integer marks. This function returns the average, or None when no data records exist.</p><pre><code>import csv
+
+def average_marks(filename):
+    total = count = 0
+    with open(filename, &quot;r&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:
+        reader = csv.reader(f)
+        next(reader, None)
+        for row in reader:
+            if row:
+                total += int(row[1])
+                count += 1
+    if count == 0:
+        return None
+    return total / count
+
+print(average_marks(&quot;marks.csv&quot;))</code></pre><p>For the marks.csv created in section 2, the output is <code>91.0</code>. Empty or header-only files return None. A malformed numeric field raises ValueError.</p><p>Opening a previously malformed CSV with a different newline argument does not reliably repair it. Regenerate it with newline=&quot;&quot;; skip empty rows only if they do not represent meaningful records.</p></div><div>
+        <h2>5 DictWriter &amp; DictReader <span>Beyond CBSE syllabus</span></h2>
+        <p>The standard <code>csv.writer</code> / <code>csv.reader</code> work with plain lists. Python also provides <strong>dictionary-based</strong> variants that use field names (column headers) as keys, making the code more readable and less error-prone.</p>
+
+        
+        <table>
+            <thead><tr>
+                <th>Feature</th>
+                <th>writer / reader</th>
+                <th>DictWriter / DictReader</th>
+            </tr></thead>
+            <tbody>
+                <tr><td>Row format</td><td>List / tuple</td><td>Dictionary (keys = field names)</td></tr>
+                <tr><td>Header row</td><td>Must write manually as a list</td><td><code>writeheader()</code> writes it automatically</td></tr>
+                <tr><td>Reading output</td><td>Each row is a list</td><td>Each row is a dict (col name → value)</td></tr>
+                <tr><td>Best for</td><td>Simple structured data</td><td>Named columns, self-documenting code</td></tr>
+            </tbody>
+        </table>
+
+        <h3>5.1 csv.DictWriter — Writing with Field Names</h3>
+        <p>You provide a list of <code>fieldnames</code> (column headers) to the constructor, then use <code>writeheader()</code> to write the header row and <code>writerow(dict)</code> / <code>writerows(list_of_dicts)</code> to write data.</p>
+        <pre><code>import csv
+
+fieldnames = [&#x27;Name&#x27;, &#x27;Class&#x27;, &#x27;Marks&#x27;]
+students = [
+    {&#x27;Name&#x27;: &#x27;Aryan&#x27;, &#x27;Class&#x27;: 12, &#x27;Marks&#x27;: 92},
+    {&#x27;Name&#x27;: &#x27;Priya&#x27;, &#x27;Class&#x27;: 12, &#x27;Marks&#x27;: 88},
+    {&#x27;Name&#x27;: &#x27;Rohit&#x27;, &#x27;Class&#x27;: 11, &#x27;Marks&#x27;: 75},
+]
+
+with open(&#x27;students.csv&#x27;, &#x27;w&#x27;, newline=&#x27;&#x27;) as f:
+    writer = csv.DictWriter(f, fieldnames=fieldnames)
+
+    writer.writeheader()       # writes: Name,Class,Marks
+    writer.writerows(students) # writes all 3 records
+
+print(&quot;students.csv written successfully.&quot;)</code></pre>
+        <p>Contents of students.csv:</p>
+        <pre><code>Name,Class,Marks
+Aryan,12,92
+Priya,12,88
+Rohit,11,75</code></pre>
+
+        <h3>5.2 csv.DictReader — Reading into Dictionaries</h3>
+        <p><code>DictReader</code> reads the header row automatically and uses it as keys. Each subsequent row is returned as an <code>OrderedDict</code> (Python 3.8+: regular dict). This lets you access fields by name instead of index.</p>
+        <pre><code>import csv
+
+with open(&#x27;students.csv&#x27;, &#x27;r&#x27;, newline=&#x27;&#x27;) as f:
+    reader = csv.DictReader(f)
+
+    print(&quot;Fieldnames:&quot;, reader.fieldnames)
+    # Fieldnames: [&#x27;Name&#x27;, &#x27;Class&#x27;, &#x27;Marks&#x27;]
+
+    for row in reader:
+        # Each row is a dictionary
+        print(f&quot;Name: {row[&#x27;Name&#x27;]}, Marks: {row[&#x27;Marks&#x27;]}&quot;)</code></pre>
+        <p>Output:</p>
+        <pre><code>Fieldnames: [&#x27;Name&#x27;, &#x27;Class&#x27;, &#x27;Marks&#x27;]
+Name: Aryan, Marks: 92
+Name: Priya, Marks: 88
+Name: Rohit, Marks: 75</code></pre>
+
+        <h3>5.3 Practical Example: Find Highest Scorer</h3>
+        <pre><code>import csv
+
+def highest_scorer(filename):
+    top_name = &quot;&quot;
+    top_marks = -1
+    with open(filename, &#x27;r&#x27;, newline=&#x27;&#x27;) as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            marks = int(row[&#x27;Marks&#x27;])
+            if marks &gt; top_marks:
+                top_marks = marks
+                top_name = row[&#x27;Name&#x27;]
+    print(f&quot;Highest scorer: {top_name} with {top_marks} marks&quot;)
+
+highest_scorer(&#x27;students.csv&#x27;)
+# Output: Highest scorer: Aryan with 92 marks</code></pre>
+
+        <h3>5.4 DictWriter — Key Methods</h3>
+        <table>
+            <thead><tr>
+                <th>Method</th><th>Description</th>
+            </tr></thead>
+            <tbody>
+                <tr><td><code>DictWriter(f, fieldnames)</code></td><td>Creates a writer object. <code>fieldnames</code> is a list of column headers.</td></tr>
+                <tr><td><code>writeheader()</code></td><td>Writes the header row using the fieldnames list.</td></tr>
+                <tr><td><code>writerow(dict)</code></td><td>Writes a single row from a dictionary.</td></tr>
+                <tr><td><code>writerows(list_of_dicts)</code></td><td>Writes multiple rows from a list of dictionaries.</td></tr>
+                <tr><td><code>DictReader(f)</code></td><td>Creates a reader that returns each row as a dict. Auto-reads the header.</td></tr>
+                <tr><td><code>reader.fieldnames</code></td><td>Returns the list of field names (from the header row).</td></tr>
+            </tbody>
+        </table>
+
+        <div>
+            <h4>CBSE Board Exam Tip</h4>
+            <p>Board questions often ask you to write a program that reads a CSV and searches/updates a record. <code>DictReader</code> makes this cleaner because you access columns by name (<code>row[&#x27;Marks&#x27;]</code>) instead of position (<code>row[2]</code>). Learn <strong>both</strong> the list-based and dict-based APIs.</p>
+        </div>
+    </div>

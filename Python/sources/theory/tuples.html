@@ -1,0 +1,152 @@
+<article class="old-theory theory-side theory-single"><div class="theory-body">
+<section class="theory-section theory-basics" id="learn-basic-partii-sec4" tabindex="-1"><div class="question-block">
+                    <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-6 text-white">4. Lists and Tuples</h2>
+                    <div class="space-y-4">
+                        <p>Python offers powerful data structures for grouping and organizing data. The two most fundamental sequence types are lists and tuples. Both can store an ordered collection of items, but they have one critical difference that defines their use.</p>
+                        
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Lists (<code>list</code>)</h3>
+                        <p>A <strong>list</strong> is an ordered collection of items enclosed in square brackets <code>[]</code>. Lists are <strong>mutable</strong>, which means you can change their content after they are created—you can add, remove, or change items.</p>
+                        
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Creating a List:</h4>
+<pre><code>empty_list = []
+student_marks = [88, 92, 75, 99, 85]
+mixed_list = ["Ravi", 11, "A", 95.5]</code></pre>
+
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Accessing Elements (Indexing and Slicing):</h4>
+                        <p>You access elements using their index, starting from 0. Slicing works just like with strings to get a sub-list.</p>
+<pre><code>marks = [88, 92, 75, 99, 85]
+print(marks[0])       # Output: 88 (first item)
+print(marks[-1])      # Output: 85 (last item)
+print(marks[1:4])     # Output: [92, 75, 99] (items from index 1 to 3)</code></pre>
+
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Modifying a List:</h4>
+                        <p>Because lists are mutable, you can change them directly.</p>
+<pre><code>marks = [88, 92, 75, 99, 85]
+marks[2] = 80 # Change the value at index 2
+print(marks)  # Output: [88, 92, 80, 99, 85]</code></pre>
+
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Common List Methods:</h4>
+                        <div class="overflow-x-auto">
+                           <table>
+                                <thead>
+                                    <tr><th>Function/Method</th><th>Description</th><th>Example</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>append()</code></td><td>Adds a single element to the end of the list.</td><td><code>my_list = [1, 2, 3] <br> my_list.append(4) <br> print(my_list) -> [1, 2, 3, 4]</code></td></tr>
+                                    <tr><td><code>extend()</code></td><td>Adds all elements from an iterable (like another list) to the end of the list.</td><td><code>my_list = [1, 2, 3] <br> my_list.extend([4, 5]) <br> print(my_list) -> [1, 2, 3, 4, 5]</code></td></tr>
+                                    <tr><td><code>insert()</code></td><td>Inserts an element at a specified index.</td><td><code>my_list = [1, 2, 3] <br> my_list.insert(1, 'a') <br> print(my_list) -> [1, 'a', 2, 3]</code></td></tr>
+                                    <tr><td><code>remove()</code></td><td>Removes the first item from the list that has the specified value.</td><td><code>my_list = [1, 2, 3, 2] <br> my_list.remove(2) <br> print(my_list) -> [1, 3, 2]</code></td></tr>
+                                    <tr><td><code>pop()</code></td><td>Removes and returns the element at the specified index. If no index is specified, it removes and returns the last element.</td><td><code>my_list = [1, 2, 3] <br> item = my_list.pop(1) <br> print(item) -> 2 <br> print(my_list) -> [1, 3]</code></td></tr>
+                                    <tr><td><code>clear()</code></td><td>Removes all elements from the list.</td><td><code>my_list = [1, 2, 3] <br> my_list.clear() <br> print(my_list) -> []</code></td></tr>
+                                    <tr><td><code>index()</code></td><td>Returns the index of the first element with the specified value.</td><td><code>my_list = [1, 2, 3, 2] <br> idx = my_list.index(2) <br> print(idx) -> 1</code></td></tr>
+                                    <tr><td><code>count()</code></td><td>Returns the number of elements with the specified value.</td><td><code>my_list = [1, 2, 3, 2] <br> num = my_list.count(2) <br> print(num) -> 2</code></td></tr>
+                                    <tr><td><code>sort()</code></td><td>Sorts the list in place (modifies the original list).</td><td><code>my_list = [3, 1, 2] <br> my_list.sort() <br> print(my_list) -> [1, 2, 3]</code></td></tr>
+                                    <tr><td><code>sorted()</code></td><td>Returns a new sorted list from the items in an iterable, leaving the original list unchanged.</td><td><code>my_list = [3, 1, 2] <br> new_list = sorted(my_list) <br> print(new_list) -> [1, 2, 3] <br> print(my_list) -> [3, 1, 2]</code></td></tr>
+                                    <tr><td><code>reverse()</code></td><td>Reverses the order of the elements in the list in place.</td><td><code>my_list = [1, 2, 3] <br> my_list.reverse() <br> print(my_list) -> [3, 2, 1]</code></td></tr>
+                                    <tr><td><code>copy()</code></td><td>Returns a shallow copy of the list.</td><td><code>my_list = [1, 2, 3] <br> new_list = my_list.copy() <br> print(new_list) -> [1, 2, 3]</code></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+<pre><code>scores = [90, 80, 95, 80]
+scores.append(85)      # scores is now [90, 80, 95, 80, 85]
+scores.sort()          # scores is now [80, 80, 85, 90, 95]
+scores.remove(80)      # scores is now [80, 85, 90, 95] (only the first 80 is removed)</code></pre>
+
+                        
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">List Comprehensions <span class="text-xs text-yellow-300 font-bold bg-yellow-900/30 px-2 py-0.5 rounded ml-2">Beyond CBSE syllabus</span></h3>
+                        <p>A <strong>list comprehension</strong> is a concise, readable way to create a new list by applying an expression to each item in an existing iterable, optionally filtering items with a condition.</p>
+                        <p class="mt-1"><strong>Syntax:</strong> <code>[expression for item in iterable if condition]</code></p>
+                        <div class="overflow-x-auto mt-2">
+                        <table>
+                            <thead><tr><th>Regular loop approach</th><th>List comprehension (equivalent)</th><th>Result</th></tr></thead>
+                            <tbody>
+                                <tr>
+                                    <td><pre style="margin:0;padding:0.4rem;font-size:0.78rem;"><code>sq = []
+for x in range(1,6):
+    sq.append(x**2)</code></pre></td>
+                                    <td><code>[x**2 for x in range(1,6)]</code></td>
+                                    <td><code>[1, 4, 9, 16, 25]</code></td>
+                                </tr>
+                                <tr>
+                                    <td><pre style="margin:0;padding:0.4rem;font-size:0.78rem;"><code>ev = []
+for x in range(1,11):
+    if x%2==0:
+        ev.append(x)</code></pre></td>
+                                    <td><code>[x for x in range(1,11) if x%2==0]</code></td>
+                                    <td><code>[2, 4, 6, 8, 10]</code></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        </div>
+<pre><code># Examples of list comprehensions
+
+# 1. Squares of numbers 1 to 5
+squares = [x**2 for x in range(1, 6)]
+print(squares)       # [1, 4, 9, 16, 25]
+
+# 2. Even numbers from 1 to 10
+evens = [x for x in range(1, 11) if x % 2 == 0]
+print(evens)         # [2, 4, 6, 8, 10]
+
+# 3. Uppercase version of each word
+words = ["hello", "world", "python"]
+upper = [w.upper() for w in words]
+print(upper)         # ['HELLO', 'WORLD', 'PYTHON']
+
+# 4. Flatten nested list
+matrix = [[1,2],[3,4],[5,6]]
+flat = [num for row in matrix for num in row]
+print(flat)          # [1, 2, 3, 4, 5, 6]</code></pre>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Tuples (<code>tuple</code>)</h3>
+                        <p>A <strong>tuple</strong> is an ordered collection of items enclosed in parentheses <code>()</code>. Tuples are <strong>immutable</strong>, meaning once a tuple is created, you cannot change its content.</p>
+                        
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Creating a Tuple:</h4>
+<pre><code>empty_tuple = ()
+point = (10, 20) # Represents an (x, y) coordinate
+student_data = ("Ravi", 11, "A", 95.5)
+# Parentheses are optional for creation
+another_tuple = 1, 2, 3</code></pre>
+                        <p>To create a tuple with a single element, you must include a trailing comma: <code>single_item_tuple = (50,)</code>. Without the comma, Python would think <code>(50)</code> is just the number 50.</p>
+
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Accessing Elements:</h4>
+                        <p>Indexing and slicing work exactly the same for tuples as they do for lists.</p>
+<pre><code>student_data = ("Ravi", 11, "A", 95.5)
+print(student_data[0])   # Output: Ravi
+print(student_data[1:3]) # Output: (11, 'A')</code></pre>
+
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Immutability in Action:</h4>
+                        <p>If you try to change an element in a tuple, Python will raise a TypeError.</p>
+<pre><code>point = (10, 20)
+# point[0] = 15  # This will cause a TypeError!</code></pre>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">List vs. Tuple: A Detailed Comparison</h3>
+                        <p>The choice between a list and a tuple is a key design decision in Python. While they seem similar, their difference in mutability leads to different use cases, performance characteristics, and capabilities.</p>
+                        <div class="overflow-x-auto">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Feature</th>
+                                        <th>List</th>
+                                        <th>Tuple</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Mutability</td><td>Mutable: Can be changed after creation.</td><td>Immutable: Cannot be changed after creation.</td></tr>
+                                    <tr><td>Syntax</td><td><code>[1, 2, 3]</code> (Square brackets)</td><td><code>(1, 2, 3)</code> (Parentheses)</td></tr>
+                                    <tr><td>Performance</td><td>Supports resizing; do not infer a universal speed comparison.</td><td>Performance depends on the operation and Python implementation; immutability is the key distinction.</td></tr>
+                                    <tr><td>Memory Usage</td><td>Consumes more memory to allow for resizing.</td><td>More memory-efficient as it's stored in a single block of memory.</td></tr>
+                                    <tr><td>Methods</td><td>Rich set of methods for modification (append, sort, etc.).</td><td>Fewer methods; only non-modifying ones like count and index.</td></tr>
+                                    <tr><td>Primary Use Case</td><td>For collections of items that need to be modified, like a list of scores or a to-do list. Typically used for <strong>homogeneous</strong> data (items of the same type).</td><td>For fixed collections of data that should not change, like coordinates or database records. Provides <strong>data integrity</strong>. Often used for <strong>heterogeneous</strong> data (items of different types representing a single entity).</td></tr>
+                                    <tr><td>Can be a Dictionary Key?</td><td>No, because they are mutable.</td><td>Only when every element is hashable; a tuple containing a list is not hashable.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">When to Use a List vs. When to Use a Tuple:</h4>
+                        <ul class="list-disc list-inside ml-4 space-y-2">
+                            <li><strong>Use a LIST when:</strong> You have a collection of similar items (e.g., a list of student names). You expect the collection to grow, shrink, or have its items change over time.</li>
+                            <li><strong>Use a TUPLE when:</strong> You want to store a collection of items that represents a single, fixed record (e.g., <code>student = ("Aditya Sharma", 12345, "XI-B")</code>). You want to ensure that the data cannot be accidentally changed. You need a slight performance boost or need to use the collection as a key in a dictionary.</li>
+                        </ul>
+                    </div>
+                </div></section>
+</div></article>

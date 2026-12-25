@@ -1,0 +1,1123 @@
+\documentclass[11pt,a4paper]{book}
+\usepackage[margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}\usepackage[scaled=0.92]{helvet}\usepackage{courier}
+\usepackage{xcolor,tcolorbox,listings,enumitem,titlesec,booktabs,array,longtable,needspace,amssymb,tikz}
+\usetikzlibrary{positioning}
+\tcbuselibrary{breakable,skins}
+\definecolor{cbseblue}{HTML}{1F3864}\definecolor{cbsegrey}{HTML}{6B6B6B}
+\definecolor{ansgreen}{HTML}{E8F3EA}\definecolor{ansedge}{HTML}{2E7D32}
+\definecolor{outbg}{HTML}{F4F4F4}\definecolor{scopebg}{HTML}{EAF0FA}
+\titleformat{\chapter}[display]{\bfseries\Huge\color{cbseblue}}{}{0pt}{}
+\titleformat{\section}{\Large\bfseries\color{cbseblue}}{}{0pt}{}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\lstdefinestyle{py}{language=Python,basicstyle=\ttfamily\small,keywordstyle=\color{cbseblue}\bfseries,
+  commentstyle=\color{cbsegrey}\itshape,stringstyle=\color{ansedge},showstringspaces=false,
+  columns=fullflexible,keepspaces=true,upquote=true,breaklines=true,frame=single,rulecolor=\color{cbsegrey!40},
+  backgroundcolor=\color{white},xleftmargin=4pt,xrightmargin=4pt,literate={`}{\textasciigrave}1}
+\lstdefinestyle{sql}{language=SQL,basicstyle=\ttfamily\small,keywordstyle=\color{cbseblue}\bfseries,
+  morekeywords={DESCRIBE,DESC,SHOW,USE,DATABASES,TABLES,NATURAL,JOIN,ALTER,MODIFY,ADD,COLUMN,DROP,LIKE,BETWEEN,IN,IS,NULL,DISTINCT,HAVING,GROUP,ORDER,BY,COUNT,MAX,MIN,AVG,SUM,PRIMARY,KEY,FOREIGN,REFERENCES,UNIQUE,DEFAULT,CHECK,VARCHAR,CHAR,INT,FLOAT,DATE,DECIMAL},
+  showstringspaces=false,columns=fullflexible,keepspaces=true,upquote=true,breaklines=true,frame=single,
+  rulecolor=\color{cbsegrey!40},xleftmargin=4pt,xrightmargin=4pt}
+\lstnewenvironment{code}{\lstset{style=py}}{}
+\lstnewenvironment{sqlcode}{\lstset{style=sql}}{}
+\newtcolorbox{qbox}[1]{breakable,enhanced,colback=white,colframe=cbseblue,boxrule=0.6pt,arc=1pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,title={#1},fonttitle=\bfseries\small,coltitle=white,colbacktitle=cbseblue}
+\newtcolorbox{abox}{breakable,enhanced,colback=ansgreen,colframe=ansedge,boxrule=0.5pt,arc=1pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,title={Answer},fonttitle=\bfseries\small,coltitle=white,colbacktitle=ansedge}
+\newtcolorbox{scopebox}[1]{breakable,colback=scopebg,colframe=cbseblue!60,boxrule=0.5pt,arc=1pt,
+  title={#1},fonttitle=\bfseries\small,coltitle=white,colbacktitle=cbseblue!80}
+\newtcolorbox{outbox}{breakable,colback=outbg,colframe=cbsegrey!50,boxrule=0.4pt,arc=0pt,left=4pt,right=4pt,top=2pt,bottom=2pt}
+\newcommand{\py}[1]{\texttt{#1}}
+\usepackage{xurl}\usepackage[hidelinks]{hyperref}
+\newtcolorbox{corrected}{breakable,enhanced,colback=white,colframe=black!35,boxrule=0.4pt,arc=0pt,left=6pt,right=4pt,top=3pt,bottom=3pt,fontupper=\small}
+\usepackage{multicol}
+\lstdefinestyle{plainout}{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,upquote=true,breaklines=true,frame=single,rulecolor=\color{cbsegrey!40},backgroundcolor=\color{outbg},xleftmargin=4pt,xrightmargin=4pt}
+\lstnewenvironment{pyout}{\lstset{style=plainout}}{}
+\lstnewenvironment{filebox}{\lstset{style=plainout}}{}
+\begin{document}
+
+\begin{titlepage}\centering\vspace*{3cm}
+{\Huge\bfseries\color{cbseblue} Python--MySQL Connectivity\par}\vspace{0.6cm}
+{\Large connect, cursor, execute, commit, fetchone, fetchall, rowcount\par}\vspace{0.4cm}
+{\large CBSE Class XII Computer Science (083) \textbullet{} Session 2026--27\par}
+\vfill{\large Board-pattern question bank with fully worked answers\par}\vspace{1cm}
+\end{titlepage}
+\chapter*{How to use this book}
+\addcontentsline{toc}{chapter}{How to use this book}
+\begin{scopebox}{Syllabus scope --- Unit III: Interface of Python with an SQL database}
+Connecting SQL with Python; performing insert, update and delete queries using the cursor; displaying data using
+\py{connect()}, \py{cursor()}, \py{execute()}, \py{commit()}, \py{fetchone()}, \py{fetchall()} and \py{rowcount};
+creating database connectivity applications; use of \py{\%s} format specifier or \py{format()} to perform queries.
+\end{scopebox}
+
+\textbf{Sections.} A --- multiple choice; B --- assertion and reason; C --- very short answer; D --- distinguish
+between; E --- predict the output; F --- find and correct the errors; G --- complete the code; H --- write programs.
+
+\textbf{Every output is real.} Each program in this book was run with Python~3 and \py{mysql-connector-python}
+against MySQL-compatible MariaDB~10.11. Before every run the table below was restored to exactly these rows, so each
+output starts from the same data. All programs connect with the details used in CBSE sample papers:
+host \py{localhost}, user \py{root}, password \py{tiger}, database \py{school}.
+
+\section*{Sample table used throughout}
+\textbf{Database: school \quad Table: STUDENT}\par
+{\small\begin{tabular}{|l|l|l|l|l|l|}\hline
+\textbf{RollNo} & \textbf{Name} & \textbf{Class} & \textbf{Stream} & \textbf{Marks} & \textbf{City} \\ \hline
+1 & Aarav & 12A & Science & 92 & Kolkata \\
+2 & Diya & 12B & Commerce & 78 & Howrah \\
+3 & Kabir & 12A & Science & 65 & Kolkata \\
+4 & Meera & 12C & Humanities & 88 & Durgapur \\
+5 & Rohan & 12B & Commerce & NULL & Howrah \\
+6 & Sneha & 12A & Science & 74 & Siliguri \\
+7 & Arjun & 12C & Humanities & 59 & Kolkata \\
+8 & Ananya & 12B & Commerce & 81 & Durgapur \\
+\hline\end{tabular}}
+
+\medskip
+\textbf{The standard pattern.} Almost every board question is a variation of these six steps:
+\begin{code}
+import mysql.connector as mysql                # 1. import the connector
+con = mysql.connect(host='localhost', user='root',
+                    passwd='tiger', database='school')  # 2. connect
+cur = con.cursor()                             # 3. create a cursor
+cur.execute("SELECT * FROM STUDENT")           # 4. run a query
+data = cur.fetchall()                          # 5a. read the result (SELECT)
+# con.commit()                                 # 5b. or save changes (INSERT/UPDATE/DELETE)
+con.close()                                    # 6. close the connection
+\end{code}
+
+\clearpage
+
+\tableofcontents\clearpage
+\section*{Section A --- Multiple Choice Questions}\markboth{Python--MySQL Connectivity}{Section A --- Multiple Choice Questions}
+\addcontentsline{toc}{section}{Section A --- Multiple Choice Questions}
+\textit{1 mark each. Choose the correct option.}
+
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q1 \hfill [1 mark]}
+Which package is imported to connect a Python program with a MySQL database?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item \mbox{\texttt{mysql}}\item \mbox{\texttt{mysql.connector}}\item \mbox{\texttt{sqlconnect}}\item \mbox{\texttt{pymysql.connect}}\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) \mbox{\texttt{mysql.connector}}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q2 \hfill [1 mark]}
+Which function establishes the connection between Python and MySQL?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item \mbox{\texttt{cursor()}}\item \mbox{\texttt{execute()}}\item \mbox{\texttt{connect()}}\item \mbox{\texttt{commit()}}\end{enumerate}
+\end{qbox}
+\begin{abox}
+(c) \mbox{\texttt{connect()}}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q3 \hfill [1 mark]}
+Which method of the connection object returns a cursor object?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item \mbox{\texttt{cursor()}}\item \mbox{\texttt{getcursor()}}\item \mbox{\texttt{open()}}\item \mbox{\texttt{execute()}}\end{enumerate}
+\end{qbox}
+\begin{abox}
+(a) \mbox{\texttt{cursor()}}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q4 \hfill [1 mark]}
+Which method must be called to make the changes made by an \mbox{\texttt{INSERT}}, \mbox{\texttt{UPDATE}} or \mbox{\texttt{DELETE}} query permanent?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item \mbox{\texttt{cur.save()}}\item \mbox{\texttt{con.commit()}}\item \mbox{\texttt{cur.fetchall()}}\item \mbox{\texttt{con.close()}}\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) \mbox{\texttt{con.commit()}}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q5 \hfill [1 mark]}
+\mbox{\texttt{fetchone()}} returns
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item a list of all rows\item one row as a tuple, or \mbox{\texttt{None}} if no row is left\item the number of rows\item one row as a list\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) one row as a tuple, or \mbox{\texttt{None}} if no row is left
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q6 \hfill [1 mark]}
+\mbox{\texttt{fetchall()}} returns the remaining rows of the result set as
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item a tuple of lists\item a dictionary\item a list of tuples\item a string\end{enumerate}
+\end{qbox}
+\begin{abox}
+(c) a list of tuples
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q7 \hfill [1 mark]}
+Which cursor attribute gives the number of rows affected by the last \mbox{\texttt{UPDATE}}?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item \mbox{\texttt{cur.count}}\item \mbox{\texttt{cur.rowcount}}\item \mbox{\texttt{cur.rows}}\item \mbox{\texttt{len(cur)}}\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) \mbox{\texttt{cur.rowcount}}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q8 \hfill [1 mark]}
+Which keyword argument of \mbox{\texttt{connect()}} names the database to be used?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item \mbox{\texttt{db\_name}}\item \mbox{\texttt{use}}\item \mbox{\texttt{database}}\item \mbox{\texttt{schema\_name}}\end{enumerate}
+\end{qbox}
+\begin{abox}
+(c) \mbox{\texttt{database}}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q9 \hfill [1 mark]}
+Which placeholder is used in the query string when values are supplied as a tuple in \texttt{cur.execute(query, values)}?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item \mbox{\texttt{\{\}}}\item \mbox{\texttt{\%d}}\item \mbox{\texttt{\%s}}\item \mbox{\texttt{?}}\end{enumerate}
+\end{qbox}
+\begin{abox}
+(c) \mbox{\texttt{\%s}}
+
+mysql.connector always uses \mbox{\texttt{\%s}}, whatever the data type of the value.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q10 \hfill [1 mark]}
+Which method checks whether the connection to MySQL is open?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item \mbox{\texttt{con.is\_open()}}\item \mbox{\texttt{con.is\_connected()}}\item \mbox{\texttt{con.status()}}\item \mbox{\texttt{con.ping\_ok()}}\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) \mbox{\texttt{con.is\_connected()}}
+\end{abox}
+\vspace{4pt}
+
+\section*{Section B --- Assertion and Reason}\markboth{Python--MySQL Connectivity}{Section B --- Assertion and Reason}
+\addcontentsline{toc}{section}{Section B --- Assertion and Reason}
+\textit{1 mark each. Choose the correct option.}
+
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q11 \hfill [1 mark]}
+\textbf{Assertion (A):} Records inserted by a Python program are not saved in the table if \mbox{\texttt{commit()}} is not called.\\
+\textbf{Reason (R):} \mbox{\texttt{commit()}} makes the changes of the current transaction permanent.
+
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Both A and R are true and R is the correct explanation of A.\item Both A and R are true but R is not the correct explanation of A.\item A is true but R is false.\item A is false but R is true.\end{enumerate}
+\end{qbox}
+\begin{abox}
+(a) Both A and R are true and R is the correct explanation of A.
+
+Without \mbox{\texttt{commit()}}, the inserts are rolled back when the connection closes.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q12 \hfill [1 mark]}
+\textbf{Assertion (A):} After \mbox{\texttt{fetchall()}} has been called, a following \mbox{\texttt{fetchone()}} returns \mbox{\texttt{None}}.\\
+\textbf{Reason (R):} \mbox{\texttt{fetchall()}} reads all the remaining rows of the result set.
+
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Both A and R are true and R is the correct explanation of A.\item Both A and R are true but R is not the correct explanation of A.\item A is true but R is false.\item A is false but R is true.\end{enumerate}
+\end{qbox}
+\begin{abox}
+(a) Both A and R are true and R is the correct explanation of A.
+
+Running it prints \mbox{\texttt{None}}: no row is left for \mbox{\texttt{fetchone()}} to return.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q13 \hfill [1 mark]}
+\textbf{Assertion (A):} For a \mbox{\texttt{SELECT}} query, \mbox{\texttt{rowcount}} gives the number of rows fetched so far.\\
+\textbf{Reason (R):} \mbox{\texttt{rowcount}} always gives the total number of rows in the table.
+
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Both A and R are true and R is the correct explanation of A.\item Both A and R are true but R is not the correct explanation of A.\item A is true but R is false.\item A is false but R is true.\end{enumerate}
+\end{qbox}
+\begin{abox}
+(c) A is true but R is false.
+
+With 3 Science students, \mbox{\texttt{rowcount}} is 1 after one \mbox{\texttt{fetchone()}} and 3 after \mbox{\texttt{fetchall()}}. It never reports the size of the whole table.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q14 \hfill [1 mark]}
+\textbf{Assertion (A):} \mbox{\texttt{cur.execute()}} can be used to run a \mbox{\texttt{CREATE TABLE}} command.\\
+\textbf{Reason (R):} \mbox{\texttt{execute()}} sends any SQL statement, given as a string, to the server.
+
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Both A and R are true and R is the correct explanation of A.\item Both A and R are true but R is not the correct explanation of A.\item A is true but R is false.\item A is false but R is true.\end{enumerate}
+\end{qbox}
+\begin{abox}
+(a) Both A and R are true and R is the correct explanation of A.
+
+DDL commands such as \mbox{\texttt{CREATE TABLE}} are run with \mbox{\texttt{execute()}} exactly like queries; Q in Section H creates the table PRODUCT this way.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q15 \hfill [1 mark]}
+\textbf{Assertion (A):} A \mbox{\texttt{SELECT}} query must be followed by \mbox{\texttt{commit()}} to see its result.\\
+\textbf{Reason (R):} \mbox{\texttt{commit()}} is needed only for statements that change data.
+
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Both A and R are true and R is the correct explanation of A.\item Both A and R are true but R is not the correct explanation of A.\item A is true but R is false.\item A is false but R is true.\end{enumerate}
+\end{qbox}
+\begin{abox}
+(d) A is false but R is true.
+
+A \mbox{\texttt{SELECT}} changes nothing, so its rows are read with \mbox{\texttt{fetchone()}} or \mbox{\texttt{fetchall()}} without any commit.
+\end{abox}
+\vspace{4pt}
+
+\section*{Section C --- Very Short Answer Questions}\markboth{Python--MySQL Connectivity}{Section C --- Very Short Answer Questions}
+\addcontentsline{toc}{section}{Section C --- Very Short Answer Questions}
+\textit{1 or 2 marks each.}
+
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q16 \hfill [1 mark]}
+Write the statement to connect to a MySQL database named \textbf{library} on the local machine, with user name \textbf{admin} and password \textbf{lib123}. Assume \mbox{\texttt{mysql.connector}} has been imported as \mbox{\texttt{mysql}}.
+\end{qbox}
+\begin{abox}
+\begin{code}
+con = mysql.connect(host='localhost', user='admin', passwd='lib123', database='library')
+\end{code}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q17 \hfill [2 marks]}
+What is a \textbf{cursor}? Write the statement to create one.
+\end{qbox}
+\begin{abox}
+A cursor is an object, created from the connection, that sends SQL statements to the server and holds the rows returned by a query so that the program can read them one by one or all together.
+\begin{code}
+cur = con.cursor()
+\end{code}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q18 \hfill [1 mark]}
+What is a \textbf{result set}?
+\end{qbox}
+\begin{abox}
+The set of rows returned by a \mbox{\texttt{SELECT}} query. It is held by the cursor and read with \mbox{\texttt{fetchone()}} or \mbox{\texttt{fetchall()}}.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q19 \hfill [2 marks]}
+Why is \mbox{\texttt{con.commit()}} needed after an \mbox{\texttt{UPDATE}} query but not after a \mbox{\texttt{SELECT}} query?
+\end{qbox}
+\begin{abox}
+\mbox{\texttt{UPDATE}} changes the data. The change stays in the current transaction until \mbox{\texttt{commit()}} makes it permanent; without it the change is lost. \mbox{\texttt{SELECT}} only reads data, so there is nothing to save.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q20 \hfill [2 marks]}
+Name the two ways of putting the value of a Python variable into an SQL query. Give one example of each for the variable \mbox{\texttt{city}}.
+\end{qbox}
+\begin{abox}
+(i) \mbox{\texttt{format()}}:
+\begin{code}
+q = "SELECT * FROM STUDENT WHERE City = '{}'".format(city)
+cur.execute(q)
+\end{code}
+(ii) The \mbox{\texttt{\%s}} placeholder with a tuple of values:
+\begin{code}
+q = "SELECT * FROM STUDENT WHERE City = %s"
+cur.execute(q, (city,))
+\end{code}
+With \mbox{\texttt{\%s}} the connector adds the quotes itself, so they are not written in the query.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q21 \hfill [1 mark]}
+What does \mbox{\texttt{con.is\_connected()}} return?
+\end{qbox}
+\begin{abox}
+\mbox{\texttt{True}} if the connection to the MySQL server is open, otherwise \mbox{\texttt{False}}.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q22 \hfill [1 mark]}
+Write the statements to close the cursor \mbox{\texttt{cur}} and the connection \mbox{\texttt{con}}.
+\end{qbox}
+\begin{abox}
+\begin{code}
+cur.close()
+con.close()
+\end{code}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q23 \hfill [1 mark]}
+A program runs \texttt{cur.execute(\textquotedbl{}DELETE FROM STUDENT WHERE Marks < 60\textquotedbl{})} on the sample table. What will \mbox{\texttt{cur.rowcount}} be after this statement?
+\end{qbox}
+\begin{abox}
+It will be 1. Only Arjun (59) has marks below 60; Rohan's NULL mark does not satisfy the condition.
+\end{abox}
+\vspace{4pt}
+
+\section*{Section D --- Distinguish Between}\markboth{Python--MySQL Connectivity}{Section D --- Distinguish Between}
+\addcontentsline{toc}{section}{Section D --- Distinguish Between}
+\textit{2 marks each.}
+
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q24 \hfill [2 marks]}
+Differentiate between \mbox{\texttt{fetchone()}} and \mbox{\texttt{fetchall()}}.
+\end{qbox}
+\begin{abox}
+\begin{tabular}{|p{0.45\linewidth}|p{0.45\linewidth}|}\hline \textbf{\mbox{\texttt{fetchone()}}} & \textbf{\mbox{\texttt{fetchall()}}} \\ \hline Returns the next single row as a tuple. & Returns all the remaining rows as a list of tuples. \\ \hline Returns \mbox{\texttt{None}} when no row is left. & Returns an empty list \mbox{\texttt{[]}} when no row is left. \\ \hline \end{tabular}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q25 \hfill [2 marks]}
+Differentiate between \mbox{\texttt{execute()}} and \mbox{\texttt{commit()}}.
+\end{qbox}
+\begin{abox}
+\begin{tabular}{|p{0.45\linewidth}|p{0.45\linewidth}|}\hline \textbf{\mbox{\texttt{execute()}}} & \textbf{\mbox{\texttt{commit()}}} \\ \hline Method of the cursor object. & Method of the connection object. \\ \hline Sends one SQL statement to the server. & Makes permanent all changes made since the last commit. \\ \hline \end{tabular}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q26 \hfill [2 marks]}
+Differentiate between \mbox{\texttt{connect()}} and \mbox{\texttt{cursor()}}.
+\end{qbox}
+\begin{abox}
+\begin{tabular}{|p{0.45\linewidth}|p{0.45\linewidth}|}\hline \textbf{\mbox{\texttt{connect()}}} & \textbf{\mbox{\texttt{cursor()}}} \\ \hline Function of \mbox{\texttt{mysql.connector}}; opens a link to the MySQL server. & Method of the connection object; creates a cursor on an open connection. \\ \hline Returns a connection object. & Returns a cursor object used to run queries and read results. \\ \hline \end{tabular}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q27 \hfill [2 marks]}
+Differentiate between building a query with \mbox{\texttt{format()}} and with the \mbox{\texttt{\%s}} placeholder.
+\end{qbox}
+\begin{abox}
+\begin{tabular}{|p{0.45\linewidth}|p{0.45\linewidth}|}\hline \textbf{\mbox{\texttt{format()}}} & \textbf{\mbox{\texttt{\%s}} placeholder} \\ \hline Python inserts the values into the string before it is sent; text values need quotes written in the query. & Values are passed separately as a tuple to \mbox{\texttt{execute()}} and the connector adds the quotes. \\ \hline Example: \texttt{\textquotedbl{}... WHERE City = \textquotesingle{}\{\}\textquotesingle{}\textquotedbl{}.format(c)} & Example: \texttt{cur.execute(\textquotedbl{}... WHERE City = \%s\textquotedbl{}, (c,))} \\ \hline \end{tabular}
+\end{abox}
+\vspace{4pt}
+
+\section*{Section E --- Predict the Output}\markboth{Python--MySQL Connectivity}{Section E --- Predict the Output}
+\addcontentsline{toc}{section}{Section E --- Predict the Output}
+\textit{2 or 3 marks each. Assume the sample table at the start of every program.}
+
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q28 \hfill [2 marks]}
+Write the output of the following program:
+\begin{code}
+import mysql.connector as mysql
+con = mysql.connect(host='localhost', user='root',
+                    passwd='tiger', database='school')
+cur = con.cursor()
+cur.execute("SELECT Name, Marks FROM STUDENT WHERE Stream = 'Science'")
+r = cur.fetchone()
+print(r)
+r = cur.fetchone()
+print(r[0], r[1])
+print(cur.rowcount)
+cur.fetchall()
+con.close()
+\end{code}
+
+\end{qbox}
+\begin{abox}
+\begin{outbox}\mbox{}\texttt{(\textquotesingle{}Aarav\textquotesingle{},\ 92)}\\\mbox{}\texttt{Kabir\ 65}\\\mbox{}\texttt{2}\end{outbox}
+Each \mbox{\texttt{fetchone()}} moves forward one row; after two rows have been read, \mbox{\texttt{rowcount}} is 2.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q29 \hfill [2 marks]}
+Write the output of the following program:
+\begin{code}
+import mysql.connector as mysql
+con = mysql.connect(host='localhost', user='root',
+                    passwd='tiger', database='school')
+cur = con.cursor()
+cur.execute("SELECT RollNo, Name FROM STUDENT WHERE City = 'Kolkata'")
+data = cur.fetchall()
+for row in data:
+    print(row[0], '#', row[1])
+print('Total:', cur.rowcount)
+con.close()
+\end{code}
+
+\end{qbox}
+\begin{abox}
+\begin{outbox}\mbox{}\texttt{1\ \#\ Aarav}\\\mbox{}\texttt{3\ \#\ Kabir}\\\mbox{}\texttt{7\ \#\ Arjun}\\\mbox{}\texttt{Total:\ 3}\end{outbox}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q30 \hfill [3 marks]}
+Write the output of the following program:
+\begin{code}
+import mysql.connector as mysql
+con = mysql.connect(host='localhost', user='root',
+                    passwd='tiger', database='school')
+cur = con.cursor()
+cur.execute("UPDATE STUDENT SET Marks = Marks + 5 WHERE Marks < 75")
+print(cur.rowcount, 'rows updated')
+con.commit()
+cur.execute("SELECT Name, Marks FROM STUDENT WHERE Marks < 75")
+print(cur.fetchall())
+con.close()
+\end{code}
+
+\end{qbox}
+\begin{abox}
+\begin{outbox}\mbox{}\texttt{3\ rows\ updated}\\\mbox{}\texttt{[(\textquotesingle{}Kabir\textquotesingle{},\ 70),\ (\textquotesingle{}Arjun\textquotesingle{},\ 64)]}\end{outbox}
+Kabir (65), Sneha (74) and Arjun (59) are updated to 70, 79 and 64. Afterwards only Kabir and Arjun are still below 75. Rohan's NULL mark is not changed, because \mbox{\texttt{NULL < 75}} is not true.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q31 \hfill [2 marks]}
+Write the output of the following program:
+\begin{code}
+import mysql.connector as mysql
+con = mysql.connect(host='localhost', user='root',
+                    passwd='tiger', database='school')
+cur = con.cursor()
+q = "SELECT Name FROM STUDENT WHERE City = %s AND Marks > %s"
+cur.execute(q, ('Durgapur', 80))
+print(cur.fetchall())
+cur.execute(q, ('Howrah', 70))
+print(cur.fetchone())
+print(cur.fetchone())
+con.close()
+\end{code}
+
+\end{qbox}
+\begin{abox}
+\begin{outbox}\mbox{}\texttt{[(\textquotesingle{}Meera\textquotesingle{},),\ (\textquotesingle{}Ananya\textquotesingle{},)]}\\\mbox{}\texttt{(\textquotesingle{}Diya\textquotesingle{},)}\\\mbox{}\texttt{None}\end{outbox}
+Each name comes back as a one-element tuple, such as \mbox{\texttt{(\textquotesingle{}Meera\textquotesingle{},)}}. Howrah has only one student with marks above 70, so the second \mbox{\texttt{fetchone()}} returns \mbox{\texttt{None}}.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q32 \hfill [3 marks]}
+Write the output of the following program:
+\begin{code}
+import mysql.connector as mysql
+con = mysql.connect(host='localhost', user='root',
+                    passwd='tiger', database='school')
+cur = con.cursor()
+s = 'Commerce'
+cur.execute("SELECT COUNT(*), MAX(Marks) FROM STUDENT WHERE Stream = '{}'".format(s))
+r = cur.fetchone()
+print(s, r)
+cur.execute("SELECT Name FROM STUDENT WHERE Name LIKE 'A%'")
+names = cur.fetchall()
+print(len(names), names[-1][0])
+con.close()
+\end{code}
+
+\end{qbox}
+\begin{abox}
+\begin{outbox}\mbox{}\texttt{Commerce\ (3,\ 81)}\\\mbox{}\texttt{3\ Ananya}\end{outbox}
+\mbox{\texttt{COUNT(*)}} counts all three Commerce rows, including Rohan's NULL mark.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q33 \hfill [2 marks]}
+Write the output of the following program:
+\begin{code}
+import mysql.connector as mysql
+con = mysql.connect(host='localhost', user='root',
+                    passwd='tiger', database='school')
+cur = con.cursor()
+cur.execute("SELECT Marks FROM STUDENT WHERE Class = '12A'")
+total = 0
+for (m,) in cur.fetchall():
+    total = total + m
+print('Sum =', total)
+cur.execute("DELETE FROM STUDENT WHERE Class = '12A'")
+print(cur.rowcount)
+con.close()
+\end{code}
+
+\end{qbox}
+\begin{abox}
+\begin{outbox}\mbox{}\texttt{Sum\ =\ 231}\\\mbox{}\texttt{3}\end{outbox}
+The delete is not committed, so it is undone when the connection closes: the table still has its 8 rows afterwards.
+\end{abox}
+\vspace{4pt}
+
+\section*{Section F --- Find and Correct the Errors}\markboth{Python--MySQL Connectivity}{Section F --- Find and Correct the Errors}
+\addcontentsline{toc}{section}{Section F --- Find and Correct the Errors}
+\textit{2 or 3 marks each. Rewrite the code after removing the error(s). Underline each correction done in the code.}
+
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q34 \hfill [2 marks]}
+Rewrite the following code after removing the error(s). Underline each correction done in the code.
+\begin{code}
+import mysql.connector as mysql
+con = mysql.connect(host='localhost', user='root',
+                    passwd='tiger', database='school')
+cur = con.cursor
+cur.execute("SELECT * FROM STUDENT")
+for row in cur.fetchall:
+    print(row)
+\end{code}
+
+\end{qbox}
+\begin{abox}
+\begin{outbox}\mbox{}\texttt{import\ mysql.connector\ as\ mysql}\\\mbox{}\texttt{con\ =\ mysql.connect(host=\textquotesingle{}localhost\textquotesingle{},\ user=\textquotesingle{}root\textquotesingle{},}\\\mbox{}\texttt{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ passwd=\textquotesingle{}tiger\textquotesingle{},\ database=\textquotesingle{}school\textquotesingle{})}\\\mbox{}\texttt{cur\ =\ con.cursor\underline{()}}\\\mbox{}\texttt{cur.execute(\textquotedbl{}SELECT\ *\ FROM\ STUDENT\textquotedbl{})}\\\mbox{}\texttt{for\ row\ in\ cur.fetchall\underline{()}:}\\\mbox{}\texttt{\ \ \ \ print(row)}\end{outbox}
+Both \mbox{\texttt{cursor}} and \mbox{\texttt{fetchall}} are methods and must be called with \mbox{\texttt{()}}.
+
+The corrected program was run on the sample data; it runs without error and prints:
+\begin{outbox}\mbox{}\texttt{(1,\ \textquotesingle{}Aarav\textquotesingle{},\ \textquotesingle{}12A\textquotesingle{},\ \textquotesingle{}Science\textquotesingle{},\ 92,\ \textquotesingle{}Kolkata\textquotesingle{})}\\\mbox{}\texttt{(2,\ \textquotesingle{}Diya\textquotesingle{},\ \textquotesingle{}12B\textquotesingle{},\ \textquotesingle{}Commerce\textquotesingle{},\ 78,\ \textquotesingle{}Howrah\textquotesingle{})}\\\mbox{}\texttt{(3,\ \textquotesingle{}Kabir\textquotesingle{},\ \textquotesingle{}12A\textquotesingle{},\ \textquotesingle{}Science\textquotesingle{},\ 65,\ \textquotesingle{}Kolkata\textquotesingle{})}\\\mbox{}\texttt{(4,\ \textquotesingle{}Meera\textquotesingle{},\ \textquotesingle{}12C\textquotesingle{},\ \textquotesingle{}Humanities\textquotesingle{},\ 88,\ \textquotesingle{}Durgapur\textquotesingle{})}\\\mbox{}\texttt{(5,\ \textquotesingle{}Rohan\textquotesingle{},\ \textquotesingle{}12B\textquotesingle{},\ \textquotesingle{}Commerce\textquotesingle{},\ None,\ \textquotesingle{}Howrah\textquotesingle{})}\\\mbox{}\texttt{(6,\ \textquotesingle{}Sneha\textquotesingle{},\ \textquotesingle{}12A\textquotesingle{},\ \textquotesingle{}Science\textquotesingle{},\ 74,\ \textquotesingle{}Siliguri\textquotesingle{})}\\\mbox{}\texttt{(7,\ \textquotesingle{}Arjun\textquotesingle{},\ \textquotesingle{}12C\textquotesingle{},\ \textquotesingle{}Humanities\textquotesingle{},\ 59,\ \textquotesingle{}Kolkata\textquotesingle{})}\\\mbox{}\texttt{(8,\ \textquotesingle{}Ananya\textquotesingle{},\ \textquotesingle{}12B\textquotesingle{},\ \textquotesingle{}Commerce\textquotesingle{},\ 81,\ \textquotesingle{}Durgapur\textquotesingle{})}\end{outbox}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q35 \hfill [2 marks]}
+Rewrite the following code after removing the error(s). Underline each correction done in the code.
+\begin{code}
+import mysql.connector as mysql
+con = mysql.connect(host='localhost', user='root',
+                    passwd='tiger', database='school')
+cur = con.cursor()
+cur.execute("INSERT INTO STUDENT VALUES (9, 'Isha', '12C', 'Science', 77, 'Kolkata'")
+cur.commit()
+\end{code}
+
+\end{qbox}
+\begin{abox}
+\begin{outbox}\mbox{}\texttt{import\ mysql.connector\ as\ mysql}\\\mbox{}\texttt{con\ =\ mysql.connect(host=\textquotesingle{}localhost\textquotesingle{},\ user=\textquotesingle{}root\textquotesingle{},}\\\mbox{}\texttt{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ passwd=\textquotesingle{}tiger\textquotesingle{},\ database=\textquotesingle{}school\textquotesingle{})}\\\mbox{}\texttt{cur\ =\ con.cursor()}\\\mbox{}\texttt{cur.execute(\textquotedbl{}INSERT\ INTO\ STUDENT\ VALUES\ (9,\ \textquotesingle{}Isha\textquotesingle{},\ \textquotesingle{}12C\textquotesingle{},\ \textquotesingle{}Science\textquotesingle{},\ 77,\ \textquotesingle{}Kolkata\textquotesingle{}\underline{)}\textquotedbl{})}\\\mbox{}\texttt{\underline{con}.commit()}\end{outbox}
+The SQL statement is missing its closing bracket, and \mbox{\texttt{commit()}} belongs to the connection, not the cursor.
+
+The corrected program was run on the sample data; it runs without error and prints:
+\begin{outbox}\mbox{}\texttt{(no\ output)}\end{outbox}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q36 \hfill [3 marks]}
+Rewrite the following code after removing the error(s). Underline each correction done in the code.
+\begin{code}
+import mysql.connector as mysql
+con = mysql.connect(host='localhost', user='root',
+                    passwd='tiger', database='school')
+cur = con.cursor()
+r = input('Roll number: ')
+cur.execute("SELECT Name FROM STUDENT WHERE RollNo = {}".format[r])
+print(cur.fetchone)
+\end{code}
+
+\end{qbox}
+\begin{abox}
+\begin{outbox}\mbox{}\texttt{import\ mysql.connector\ as\ mysql}\\\mbox{}\texttt{con\ =\ mysql.connect(host=\textquotesingle{}localhost\textquotesingle{},\ user=\textquotesingle{}root\textquotesingle{},}\\\mbox{}\texttt{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ passwd=\textquotesingle{}tiger\textquotesingle{},\ database=\textquotesingle{}school\textquotesingle{})}\\\mbox{}\texttt{cur\ =\ con.cursor()}\\\mbox{}\texttt{r\ =\ input(\textquotesingle{}Roll\ number:\ \textquotesingle{})}\\\mbox{}\texttt{cur.execute(\textquotedbl{}SELECT\ Name\ FROM\ STUDENT\ WHERE\ RollNo\ =\ \{\}\textquotedbl{}.format\underline{(}r\underline{)})}\\\mbox{}\texttt{print(cur.fetchone\underline{()})}\end{outbox}
+\mbox{\texttt{format}} and \mbox{\texttt{fetchone}} are methods; they are called with round brackets.
+
+The corrected program was run on the sample data; it runs without error and prints:
+\begin{outbox}\mbox{}\texttt{Roll\ number:\ 3}\\\mbox{}\texttt{(\textquotesingle{}Kabir\textquotesingle{},)}\end{outbox}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q37 \hfill [2 marks]}
+Rewrite the following code after removing the error(s). Underline each correction done in the code.
+\begin{code}
+import mysql.connector as mysql
+con = mysql.connect(host='localhost', user='root',
+                    passwd='tiger', database='school')
+cur = con.cursor()
+city = 'Howrah'
+cur.execute("UPDATE STUDENT SET Marks = 70 WHERE City = %s", city)
+con.commit()
+print(cur.rowcount, "updated")
+\end{code}
+
+\end{qbox}
+\begin{abox}
+\begin{outbox}\mbox{}\texttt{import\ mysql.connector\ as\ mysql}\\\mbox{}\texttt{con\ =\ mysql.connect(host=\textquotesingle{}localhost\textquotesingle{},\ user=\textquotesingle{}root\textquotesingle{},}\\\mbox{}\texttt{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ passwd=\textquotesingle{}tiger\textquotesingle{},\ database=\textquotesingle{}school\textquotesingle{})}\\\mbox{}\texttt{cur\ =\ con.cursor()}\\\mbox{}\texttt{city\ =\ \textquotesingle{}Howrah\textquotesingle{}}\\\mbox{}\texttt{cur.execute(\textquotedbl{}UPDATE\ STUDENT\ SET\ Marks\ =\ 70\ WHERE\ City\ =\ \%s\textquotedbl{},\ \underline{(}city\underline{,)})}\\\mbox{}\texttt{con.commit()}\\\mbox{}\texttt{print(cur.rowcount,\ \textquotedbl{}updated\textquotedbl{})}\end{outbox}
+The values for \mbox{\texttt{\%s}} must be passed as a tuple. A one-element tuple needs the comma: \mbox{\texttt{(city,)}}.
+
+The corrected program was run on the sample data; it runs without error and prints:
+\begin{outbox}\mbox{}\texttt{2\ updated}\end{outbox}
+
+\end{abox}
+\vspace{4pt}
+
+\section*{Section G --- Complete the Code}\markboth{Python--MySQL Connectivity}{Section G --- Complete the Code}
+\addcontentsline{toc}{section}{Section G --- Complete the Code}
+\textit{3 or 4 marks each. Write the missing statements.}
+
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q38 \hfill [3 marks]}
+Rahul wants to delete the record of a student whose roll number is entered by the user. Help him complete the code.
+\begin{code}
+import mysql.connector as mysql
+con = mysql.connect(host='localhost', user='root',
+                    passwd='tiger', database='school')
+cur = ______________________        # Statement 1: create the cursor
+r = int(input('Roll number: '))
+q = "DELETE FROM STUDENT WHERE RollNo = {}".format(r)
+______________________              # Statement 2: run the query
+______________________              # Statement 3: make the deletion permanent
+print(cur.rowcount, 'record(s) deleted')
+\end{code}
+
+\end{qbox}
+\begin{abox}
+\begin{enumerate}[label=Statement \arabic*:,leftmargin=6.5em,nosep]\item \mbox{\texttt{con.cursor()}}\item \mbox{\texttt{cur.execute(q)}}\item \mbox{\texttt{con.commit()}}\end{enumerate}
+Complete program:
+\begin{code}
+import mysql.connector as mysql
+con = mysql.connect(host='localhost', user='root',
+                    passwd='tiger', database='school')
+cur = con.cursor()
+r = int(input('Roll number: '))
+q = "DELETE FROM STUDENT WHERE RollNo = {}".format(r)
+cur.execute(q)
+con.commit()
+print(cur.rowcount, 'record(s) deleted')
+\end{code}
+Sample run (input 4):
+\begin{outbox}\mbox{}\texttt{Roll\ number:\ 4}\\\mbox{}\texttt{1\ record(s)\ deleted}\end{outbox}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q39 \hfill [3 marks]}
+Priya wants to display the names and marks of all students of a stream entered by the user. Complete her code.
+\begin{code}
+import ______________________         # Statement 1: import the module as mysql
+con = mysql.connect(host='localhost', user='root',
+                    passwd='tiger', database='school')
+cur = con.cursor()
+s = input('Stream: ')
+cur.execute("SELECT Name, Marks FROM STUDENT WHERE Stream = %s", ______)   # Statement 2
+data = ______________________        # Statement 3: read all the rows
+for name, marks in data:
+    print(name, marks)
+\end{code}
+
+\end{qbox}
+\begin{abox}
+\begin{enumerate}[label=Statement \arabic*:,leftmargin=6.5em,nosep]\item \mbox{\texttt{mysql.connector as mysql}}\item \mbox{\texttt{(s,)}}\item \mbox{\texttt{cur.fetchall()}}\end{enumerate}
+Complete program:
+\begin{code}
+import mysql.connector as mysql
+con = mysql.connect(host='localhost', user='root',
+                    passwd='tiger', database='school')
+cur = con.cursor()
+s = input('Stream: ')
+cur.execute("SELECT Name, Marks FROM STUDENT WHERE Stream = %s", (s,))
+data = cur.fetchall()
+for name, marks in data:
+    print(name, marks)
+\end{code}
+Sample run (input Humanities):
+\begin{outbox}\mbox{}\texttt{Stream:\ Humanities}\\\mbox{}\texttt{Meera\ 88}\\\mbox{}\texttt{Arjun\ 59}\end{outbox}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q40 \hfill [3 marks]}
+Aman wants to add a new student whose details are entered by the user. Complete his code.
+\begin{code}
+import mysql.connector as mysql
+con = mysql.connect(host='localhost', user='root',
+                    passwd='tiger', database='school')
+cur = con.cursor()
+rno = int(input('Roll number: '))
+name = input('Name: ')
+marks = int(input('Marks: '))
+q = "INSERT INTO STUDENT (RollNo, Name, Marks) VALUES ({}, '{}', {})".format(______________)  # Statement 1
+cur.execute(q)
+______________________              # Statement 2: save the record
+cur.execute("SELECT COUNT(*) FROM STUDENT")
+print('Students now:', ______________________[0])    # Statement 3: read the single row
+\end{code}
+
+\end{qbox}
+\begin{abox}
+\begin{enumerate}[label=Statement \arabic*:,leftmargin=6.5em,nosep]\item \mbox{\texttt{rno, name, marks}}\item \mbox{\texttt{con.commit()}}\item \mbox{\texttt{cur.fetchone()}}\end{enumerate}
+Complete program:
+\begin{code}
+import mysql.connector as mysql
+con = mysql.connect(host='localhost', user='root',
+                    passwd='tiger', database='school')
+cur = con.cursor()
+rno = int(input('Roll number: '))
+name = input('Name: ')
+marks = int(input('Marks: '))
+q = "INSERT INTO STUDENT (RollNo, Name, Marks) VALUES ({}, '{}', {})".format(rno, name, marks)
+cur.execute(q)
+con.commit()
+cur.execute("SELECT COUNT(*) FROM STUDENT")
+print('Students now:', cur.fetchone()[0])
+\end{code}
+Sample run (input 9, Isha, 77):
+\begin{outbox}\mbox{}\texttt{Roll\ number:\ 9}\\\mbox{}\texttt{Name:\ Isha}\\\mbox{}\texttt{Marks:\ 77}\\\mbox{}\texttt{Students\ now:\ 9}\end{outbox}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q41 \hfill [3 marks]}
+Complete the code so that it prints the number of students whose marks are above a value entered by the user, followed by their names.
+\begin{code}
+import mysql.connector as mysql
+con = mysql.connect(host='localhost', user='root',
+                    passwd='tiger', database='school')
+cur = con.cursor()
+m = int(input('Marks above: '))
+cur.execute("SELECT Name FROM STUDENT WHERE Marks > %s", (m,))
+rows = cur.fetchall()
+print(______________________, 'students')     # Statement 1: use rowcount
+for ______________________ in rows:           # Statement 2
+    print(r[0])
+______________________                        # Statement 3: close the connection
+\end{code}
+
+\end{qbox}
+\begin{abox}
+\begin{enumerate}[label=Statement \arabic*:,leftmargin=6.5em,nosep]\item \mbox{\texttt{cur.rowcount}}\item \mbox{\texttt{r}}\item \mbox{\texttt{con.close()}}\end{enumerate}
+Complete program:
+\begin{code}
+import mysql.connector as mysql
+con = mysql.connect(host='localhost', user='root',
+                    passwd='tiger', database='school')
+cur = con.cursor()
+m = int(input('Marks above: '))
+cur.execute("SELECT Name FROM STUDENT WHERE Marks > %s", (m,))
+rows = cur.fetchall()
+print(cur.rowcount, 'students')
+for r in rows:
+    print(r[0])
+con.close()
+\end{code}
+Sample run (input 80):
+\begin{outbox}\mbox{}\texttt{Marks\ above:\ 80}\\\mbox{}\texttt{3\ students}\\\mbox{}\texttt{Aarav}\\\mbox{}\texttt{Meera}\\\mbox{}\texttt{Ananya}\end{outbox}
+
+\end{abox}
+\vspace{4pt}
+
+\section*{Section H --- Write Programs}\markboth{Python--MySQL Connectivity}{Section H --- Write Programs}
+\addcontentsline{toc}{section}{Section H --- Write Programs}
+\textit{4 or 5 marks each. Each program was run on the sample table; a sample run is shown.}
+
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q42 \hfill [4 marks]}
+Write a program that displays the roll number, name and marks of all students whose marks are more than a value entered by the user, in descending order of marks.
+\end{qbox}
+\begin{abox}
+\begin{code}
+import mysql.connector as mysql
+
+con = mysql.connect(host='localhost', user='root',
+                    passwd='tiger', database='school')
+cur = con.cursor()
+m = int(input('Enter minimum marks: '))
+q = "SELECT RollNo, Name, Marks FROM STUDENT WHERE Marks > {} ORDER BY Marks DESC".format(m)
+cur.execute(q)
+data = cur.fetchall()
+for row in data:
+    print(row[0], row[1], row[2], sep='\t')
+print('Number of students:', cur.rowcount)
+con.close()
+\end{code}
+Sample run (input 75):
+\begin{outbox}\mbox{}\texttt{Enter\ minimum\ marks:\ 75}\\\mbox{}\texttt{1	Aarav	92}\\\mbox{}\texttt{4	Meera	88}\\\mbox{}\texttt{8	Ananya	81}\\\mbox{}\texttt{2	Diya	78}\\\mbox{}\texttt{Number\ of\ students:\ 4}\end{outbox}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q43 \hfill [5 marks]}
+Write a function \texttt{AddStudent()} that reads the roll number, name, class, stream, marks and city of a student from the user, inserts the record into STUDENT and then displays all students of that city.
+\end{qbox}
+\begin{abox}
+\begin{code}
+import mysql.connector as mysql
+
+def AddStudent():
+    con = mysql.connect(host='localhost', user='root',
+                        passwd='tiger', database='school')
+    cur = con.cursor()
+    rno = int(input('Roll number: '))
+    name = input('Name: ')
+    cls = input('Class: ')
+    stream = input('Stream: ')
+    marks = int(input('Marks: '))
+    city = input('City: ')
+    q = "INSERT INTO STUDENT VALUES (%s, %s, %s, %s, %s, %s)"
+    cur.execute(q, (rno, name, cls, stream, marks, city))
+    con.commit()
+    print('Record added.')
+    cur.execute("SELECT * FROM STUDENT WHERE City = %s", (city,))
+    for row in cur.fetchall():
+        print(row)
+    con.close()
+
+AddStudent()
+\end{code}
+Sample run (input 9, Isha, 12C, Science, 77, Howrah):
+\begin{outbox}\mbox{}\texttt{Roll\ number:\ 9}\\\mbox{}\texttt{Name:\ Isha}\\\mbox{}\texttt{Class:\ 12C}\\\mbox{}\texttt{Stream:\ Science}\\\mbox{}\texttt{Marks:\ 77}\\\mbox{}\texttt{City:\ Howrah}\\\mbox{}\texttt{Record\ added.}\\\mbox{}\texttt{(2,\ \textquotesingle{}Diya\textquotesingle{},\ \textquotesingle{}12B\textquotesingle{},\ \textquotesingle{}Commerce\textquotesingle{},\ 78,\ \textquotesingle{}Howrah\textquotesingle{})}\\\mbox{}\texttt{(5,\ \textquotesingle{}Rohan\textquotesingle{},\ \textquotesingle{}12B\textquotesingle{},\ \textquotesingle{}Commerce\textquotesingle{},\ None,\ \textquotesingle{}Howrah\textquotesingle{})}\\\mbox{}\texttt{(9,\ \textquotesingle{}Isha\textquotesingle{},\ \textquotesingle{}12C\textquotesingle{},\ \textquotesingle{}Science\textquotesingle{},\ 77,\ \textquotesingle{}Howrah\textquotesingle{})}\end{outbox}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q44 \hfill [4 marks]}
+Write a program that increases the marks of a student by 5. The roll number is entered by the user. Display ``Marks updated'' if the record exists, otherwise ``No such student''.
+\end{qbox}
+\begin{abox}
+\begin{code}
+import mysql.connector as mysql
+
+con = mysql.connect(host='localhost', user='root',
+                    passwd='tiger', database='school')
+cur = con.cursor()
+r = int(input('Roll number: '))
+cur.execute("SELECT * FROM STUDENT WHERE RollNo = %s", (r,))
+if cur.fetchall() == []:
+    print('No such student')
+else:
+    cur.execute("UPDATE STUDENT SET Marks = Marks + 5 WHERE RollNo = %s", (r,))
+    con.commit()
+    print('Marks updated')
+    cur.execute("SELECT Name, Marks FROM STUDENT WHERE RollNo = %s", (r,))
+    print(cur.fetchone())
+con.close()
+\end{code}
+Two sample runs (roll numbers 4 and 12):
+\begin{outbox}\mbox{}\texttt{Roll\ number:\ 4}\\\mbox{}\texttt{Marks\ updated}\\\mbox{}\texttt{(\textquotesingle{}Meera\textquotesingle{},\ 93)}\\\mbox{}\texttt{}\\\mbox{}\texttt{(second\ run)}\\\mbox{}\texttt{Roll\ number:\ 12}\\\mbox{}\texttt{No\ such\ student}\end{outbox}
+The program looks for the roll number first. Testing \texttt{cur.rowcount == 0} after the UPDATE is not enough: Rohan (roll number 5) has NULL marks, NULL + 5 is still NULL, so \texttt{rowcount} is 0 although his record exists.
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q45 \hfill [5 marks]}
+Write a menu-driven program with the options: 1.~Display all students 2.~Delete a student 3.~Exit. For option 2, read the roll number and report how many records were deleted.
+\end{qbox}
+\begin{abox}
+\begin{code}
+import mysql.connector as mysql
+
+con = mysql.connect(host='localhost', user='root',
+                    passwd='tiger', database='school')
+cur = con.cursor()
+while True:
+    print('1. Display  2. Delete  3. Exit')
+    ch = int(input('Choice: '))
+    if ch == 1:
+        cur.execute("SELECT RollNo, Name, Marks FROM STUDENT")
+        for row in cur.fetchall():
+            print(row)
+    elif ch == 2:
+        r = int(input('Roll number to delete: '))
+        cur.execute("DELETE FROM STUDENT WHERE RollNo = {}".format(r))
+        con.commit()
+        print(cur.rowcount, 'record(s) deleted')
+    elif ch == 3:
+        break
+    else:
+        print('Invalid choice')
+con.close()
+\end{code}
+Sample run (input 2, 7, 1, 3):
+\begin{outbox}\mbox{}\texttt{1.\ Display\ \ 2.\ Delete\ \ 3.\ Exit}\\\mbox{}\texttt{Choice:\ 2}\\\mbox{}\texttt{Roll\ number\ to\ delete:\ 7}\\\mbox{}\texttt{1\ record(s)\ deleted}\\\mbox{}\texttt{1.\ Display\ \ 2.\ Delete\ \ 3.\ Exit}\\\mbox{}\texttt{Choice:\ 1}\\\mbox{}\texttt{(1,\ \textquotesingle{}Aarav\textquotesingle{},\ 92)}\\\mbox{}\texttt{(2,\ \textquotesingle{}Diya\textquotesingle{},\ 78)}\\\mbox{}\texttt{(3,\ \textquotesingle{}Kabir\textquotesingle{},\ 65)}\\\mbox{}\texttt{(4,\ \textquotesingle{}Meera\textquotesingle{},\ 88)}\\\mbox{}\texttt{(5,\ \textquotesingle{}Rohan\textquotesingle{},\ None)}\\\mbox{}\texttt{(6,\ \textquotesingle{}Sneha\textquotesingle{},\ 74)}\\\mbox{}\texttt{(8,\ \textquotesingle{}Ananya\textquotesingle{},\ 81)}\\\mbox{}\texttt{1.\ Display\ \ 2.\ Delete\ \ 3.\ Exit}\\\mbox{}\texttt{Choice:\ 3}\end{outbox}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q46 \hfill [4 marks]}
+Write a program that creates a table PRODUCT(PID integer primary key, PName varchar(20), Price integer) in the database \textbf{school}, inserts three products entered by the user and then displays the costliest product.
+\end{qbox}
+\begin{abox}
+\begin{code}
+import mysql.connector as mysql
+
+con = mysql.connect(host='localhost', user='root',
+                    passwd='tiger', database='school')
+cur = con.cursor()
+cur.execute("DROP TABLE IF EXISTS PRODUCT")
+cur.execute("CREATE TABLE PRODUCT (PID INT PRIMARY KEY, PName VARCHAR(20), Price INT)")
+for i in range(3):
+    pid = int(input('PID: '))
+    pname = input('Name: ')
+    price = int(input('Price: '))
+    cur.execute("INSERT INTO PRODUCT VALUES (%s, %s, %s)", (pid, pname, price))
+con.commit()
+cur.execute("SELECT * FROM PRODUCT ORDER BY Price DESC")
+print('Costliest:', cur.fetchone())
+cur.fetchall()
+con.close()
+\end{code}
+Sample run (input 1, Pen, 15, 2, Bag, 650, 3, Lamp, 420):
+\begin{outbox}\mbox{}\texttt{PID:\ 1}\\\mbox{}\texttt{Name:\ Pen}\\\mbox{}\texttt{Price:\ 15}\\\mbox{}\texttt{PID:\ 2}\\\mbox{}\texttt{Name:\ Bag}\\\mbox{}\texttt{Price:\ 650}\\\mbox{}\texttt{PID:\ 3}\\\mbox{}\texttt{Name:\ Lamp}\\\mbox{}\texttt{Price:\ 420}\\\mbox{}\texttt{Costliest:\ (2,\ \textquotesingle{}Bag\textquotesingle{},\ 650)}\end{outbox}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q47 \hfill [4 marks]}
+Write a program that displays, for each stream, the number of students and their average marks, using a single SQL query. Show the average rounded to one decimal place.
+\end{qbox}
+\begin{abox}
+\begin{code}
+import mysql.connector as mysql
+
+con = mysql.connect(host='localhost', user='root',
+                    passwd='tiger', database='school')
+cur = con.cursor()
+cur.execute("SELECT Stream, COUNT(*), AVG(Marks) FROM STUDENT GROUP BY Stream")
+for stream, n, avg in cur.fetchall():
+    print(stream, n, round(float(avg), 1))
+con.close()
+\end{code}
+Sample run:
+\begin{outbox}\mbox{}\texttt{Commerce\ 3\ 79.5}\\\mbox{}\texttt{Humanities\ 2\ 73.5}\\\mbox{}\texttt{Science\ 3\ 77.0}\end{outbox}
+\mbox{\texttt{AVG()}} returns a \mbox{\texttt{Decimal}} value, so it is converted with \mbox{\texttt{float()}} before rounding. Commerce averages 78 and 81 only, since Rohan's mark is NULL.
+\end{abox}
+\vspace{4pt}
+
+\section*{Section I --- Board Paper Pattern (CBSE Sample Paper 2026--27)}\markboth{Python--MySQL Connectivity}{Section I --- Board Paper Pattern (CBSE Sample Paper 2026--27)}
+\addcontentsline{toc}{section}{Section I --- Board Paper Pattern (CBSE Sample Paper 2026--27)}
+\textit{Fresh questions written in the same format, marks and difficulty as the questions of the official CBSE Sample Question Paper 2026--27 that test this chapter. They are not copies of the paper.}
+
+
+\textbf{Where this chapter appears in the sample paper}\par{\small\begin{tabular}{|c|c|p{0.68\linewidth}|}\hline\textbf{SQP Q} & \textbf{Marks} & \textbf{What that question asks for} \\ \hline 35 & 4 & Write a program that connects to a database with given details, updates one record identified by its ID, and commits the change \\ \hline \end{tabular}}\par\smallskip After practising this section, attempt the official paper and check it against CBSE\textquotesingle s marking scheme. Paper: \url{https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/ComputerScience-SQP.pdf} (marking scheme on the same site, cbseacademic.nic.in).\par\medskip
+\needspace{6\baselineskip}
+\begin{qbox}{Q48 \hfill [4 marks]}
+\textit{(Pattern of SQP Q35)}\par Kavya has created the table STUDENT in the database \textbf{school} (sample table at the start of this book). The connection details are: host localhost, user root, password tiger. Write a program that reads a roll number and a new city from the user and changes the City of that student. Make the change permanent.
+\end{qbox}
+\begin{abox}
+\begin{code}
+import mysql.connector as mysql
+
+con = mysql.connect(host='localhost', user='root',
+                    passwd='tiger', database='school')
+cur = con.cursor()
+rno = int(input('Roll number: '))
+city = input('New city: ')
+cur.execute("UPDATE STUDENT SET City = %s WHERE RollNo = %s", (city, rno))
+con.commit()
+print(cur.rowcount, 'record updated')
+con.close()
+\end{code}
+Sample run (input 6, Asansol):
+\begin{outbox}\mbox{}\texttt{Roll\ number:\ 6}\\\mbox{}\texttt{New\ city:\ Asansol}\\\mbox{}\texttt{1\ record\ updated}\end{outbox}
+Checked in the table afterwards with \texttt{SELECT RollNo, Name, City FROM STUDENT WHERE RollNo = 6}:\par{\small\begin{tabular}{|l|l|l|}\hline
+\textbf{RollNo} & \textbf{Name} & \textbf{City} \\ \hline
+6 & Sneha & Asansol \\
+\hline\end{tabular}}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q49 \hfill [4 marks]}
+\textit{(Pattern of SQP Q35)}\par Write a program that connects to the database \textbf{school} (host localhost, user root, password tiger) and sets the Marks of the student with roll number 5 to 72, since that student\textquotesingle s marks were never entered. Commit the change and then display that student\textquotesingle s name and marks.
+\end{qbox}
+\begin{abox}
+\begin{code}
+import mysql.connector as mysql
+
+con = mysql.connect(host='localhost', user='root',
+                    passwd='tiger', database='school')
+cur = con.cursor()
+cur.execute("UPDATE STUDENT SET Marks = 72 WHERE RollNo = 5")
+con.commit()
+cur.execute("SELECT Name, Marks FROM STUDENT WHERE RollNo = 5")
+print(cur.fetchone())
+con.close()
+\end{code}
+Output:
+\begin{outbox}\mbox{}\texttt{(\textquotesingle{}Rohan\textquotesingle{},\ 72)}\end{outbox}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q50 \hfill [4 marks]}
+\textit{(Pattern of SQP Q35)}\par Write a function \texttt{Promote(stream)} that connects to the database \textbf{school} (host localhost, user root, password tiger) and adds 2 grace marks to every student of the given stream who has scored below 70. It should commit the change and print how many records were changed. Call it for Humanities.
+\end{qbox}
+\begin{abox}
+\begin{code}
+import mysql.connector as mysql
+
+def Promote(stream):
+    con = mysql.connect(host='localhost', user='root',
+                        passwd='tiger', database='school')
+    cur = con.cursor()
+    q = "UPDATE STUDENT SET Marks = Marks + 2 WHERE Stream = '{}' AND Marks < 70".format(stream)
+    cur.execute(q)
+    con.commit()
+    print(cur.rowcount, 'record(s) updated')
+    con.close()
+
+Promote('Humanities')
+\end{code}
+Output:
+\begin{outbox}\mbox{}\texttt{1\ record(s)\ updated}\end{outbox}
+Checked in the table afterwards with \texttt{SELECT Name, Marks FROM STUDENT WHERE Stream = \textquotesingle{}Humanities\textquotesingle{}}:\par{\small\begin{tabular}{|l|l|}\hline
+\textbf{Name} & \textbf{Marks} \\ \hline
+Meera & 88 \\
+Arjun & 61 \\
+\hline\end{tabular}}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{8\baselineskip}
+\begin{qbox}{Q51 \hfill [4 marks]}
+\textit{(Pattern of SQP Q35)}\par \noindent The table STUDENT is stored in the database \py{school}. The connection details are host \py{localhost}, user \py{root} and password \py{tiger}. Write a function \py{ChangeCity(roll, city)} that changes the city of the student with the given roll number and displays the number of records changed. Call it to change the city of roll number 3 to Durgapur.\par
+\end{qbox}
+\begin{abox}
+\begin{code}
+import mysql.connector as mysql
+
+def ChangeCity(roll, city):
+    con = mysql.connect(host='localhost', user='root',
+                        passwd='tiger', database='school')
+    cur = con.cursor()
+    query = "UPDATE STUDENT SET City = %s WHERE RollNo = %s"
+    cur.execute(query, (city, roll))
+    con.commit()
+    print(cur.rowcount, "record(s) changed")
+    cur.close()
+    con.close()
+
+ChangeCity(3, "Durgapur")
+\end{code}
+\begin{pyout}
+1 record(s) changed
+\end{pyout}
+\noindent {\small\textbf{Marks:} Import ½. Connection ½. Cursor ½. Query 1. \py{execute()} and \py{commit()} 1. Closing ½.}\par
+\end{abox}
+\vspace{4pt}
+\vspace{4pt}
+
+\end{document}

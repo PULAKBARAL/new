@@ -1,0 +1,114 @@
+<article class="old-theory theory-tabs theory-single"><div class="theory-body">
+<section class="theory-section theory-files" id="learn-function-modules" tabindex="-1"><div class="pt-4">
+            <h2 class="text-3xl text-slate-50 font-semibold mt-6 mb-4 content-title">8 Functions in Modules (<code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">random</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">statistics</code>)</h2>
+            <p class="mb-4 text-gray-300 leading-relaxed">Python's power is greatly extended by its standard library, which contains numerous modules. A module is a file containing Python code — typically function definitions, variable assignments, and class definitions — that provides tools related to a specific domain. Using modules allows you to leverage pre-written, tested code without having to write it yourself.</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">8.1 Importing Modules</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">To use the functions or variables defined within a module, you must first import it into your program using the <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">import</code> statement. The most common way is:</p>
+            <pre class="code-block"><code>import module_name</code></pre>
+            <p class="mb-4 text-gray-300 leading-relaxed">Once imported, you can access the functions or variables within that module using dot notation: <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">module_name.function_name()</code> or <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">module_name.variable_name</code>.</p>
+            <pre class="code-block"><code>import math
+
+# Accessing the sqrt function from the math module
+result = math.sqrt(25)
+print(result) # Output: 5.0
+
+# Accessing the pi constant from the math module
+print(math.pi) # Output: 3.141592653589793</code></pre>
+            <p class="mb-4 text-gray-300 leading-relaxed">There are other ways to import (e.g., <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">from module_name import function_name</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">import module_name as alias</code>), but the basic <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">import module_name</code> followed by dot notation is fundamental.</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">8.2 The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math</code> Module</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math</code> module provides access to standard mathematical functions and constants. Common <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math</code> functions:</p>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math.sqrt(x)</code>: Returns the square root of x.
+                    <pre class="code-block"><code>import math
+print(math.sqrt(16)) # Output: 4.0</code></pre>
+                </li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math.pow(x, y)</code>: Returns x raised to the power of y. (Similar to the built-in <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">pow()</code> or <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">**</code> operator).
+                    <pre class="code-block"><code>import math
+print(math.pow(2, 5)) # Output: 32.0</code></pre>
+                </li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math.ceil(x)</code>: Returns the smallest integer greater than or equal to x (rounds up).
+                    <pre class="code-block"><code>import math
+print(math.ceil(4.2))  # Output: 5
+print(math.ceil(-4.8)) # Output: -4</code></pre>
+                </li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math.floor(x)</code>: Returns the largest integer less than or equal to x (rounds down).
+                    <pre class="code-block"><code>import math
+print(math.floor(4.8))  # Output: 4
+print(math.floor(-4.2)) # Output: -5</code></pre>
+                </li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math.sin(x)</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math.cos(x)</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math.tan(x)</code>: Return the sine, cosine, tangent of x (where x is in radians).
+                    <pre class="code-block"><code>import math
+angle_radians = math.pi / 2 # 90 degrees in radians
+print(math.sin(angle_radians)) # Output: 1.0
+print(math.cos(angle_radians)) # Output: 6.123233995736766e-17 (close to 0)</code></pre>
+                </li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math.fabs(x)</code>: Returns the absolute value of x as a float.
+                    <pre class="code-block"><code>import math
+print(math.fabs(-10.5)) # Output: 10.5</code></pre>
+                </li>
+            </ul>
+            <p class="mb-4 text-gray-300 leading-relaxed">Common Constants: <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math.pi</code> (π ≈ 3.14159...), <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math.e</code> (e ≈ 2.71828...).</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">8.3 The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">random</code> Module</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">random</code> module provides functions for generating pseudo-random numbers and performing random operations. "Pseudo-random" means the numbers appear random but are generated by a deterministic algorithm, often based on an initial "seed" value. Common <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">random</code> functions:</p>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">random.random()</code>: Returns a random floating-point number in the range [0.0, 1.0) (0.0 inclusive, 1.0 exclusive).
+                    <pre class="code-block"><code>import random
+print(random.random()) # Output: (a random float between 0.0 and 1.0, e.g., 0.763...)</code></pre>
+                </li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">random.randint(a, b)</code>: Returns a random integer N such that a ≤ N ≤ b (both endpoints inclusive).
+                    <pre class="code-block"><code>import random
+# Simulate a standard 6-sided die roll
+dice_roll = random.randint(1, 6)
+print(f"Dice roll: {dice_roll}") # Output: Dice roll: (a random integer between 1 and 6)</code></pre>
+                </li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">random.randrange(start, stop[, step])</code>: Returns a randomly selected element from <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">range(start, stop, step)</code>. <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">stop</code> is exclusive. If only one argument is given, it's treated as <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">stop</code> (with <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">start=0</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">step=1</code>).
+                    <pre class="code-block"><code>import random
+# Random even number between 0 and 9 (exclusive of 10)
+print(random.randrange(0, 10, 2)) # Output: (0, 2, 4, 6, or 8)
+
+# Random number between 0 and 4 (exclusive of 5)
+print(random.randrange(5)) # Output: (0, 1, 2, 3, or 4)</code></pre>
+                </li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">random.choice(sequence)</code>: Returns a random element from a non-empty sequence (like a list or tuple).
+                    <pre class="code-block"><code>import random
+colors = ["red", "green", "blue", "yellow"]
+print(random.choice(colors)) # Output: (a randomly chosen color from the list)</code></pre>
+                </li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">random.shuffle(list)</code>: Shuffles the elements of a list in-place (modifies the original list, doesn't return a new one).
+                    <pre class="code-block"><code>import random
+deck = ["Ace", "King", "Queen", "Jack"]
+random.shuffle(deck)
+print(deck) # Output: (the list elements in a random order, e.g., ['Queen', 'Ace', 'Jack', 'King'])</code></pre>
+                </li>
+            </ul>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">8.4 The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">statistics</code> Module</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">statistics</code> module provides functions for calculating basic statistics of numerical data. Common <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">statistics</code> functions:</p>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">statistics.mean(data)</code>: Returns the arithmetic mean (average) of the data (a sequence or iterable).
+                    <pre class="code-block"><code>import statistics
+scores = [85, 92, 88, 92, 78]
+print(statistics.mean(scores)) # Output: 87  (435 / 5 = 87; an int here because the data are ints and the mean is exact)</code></pre>
+                </li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">statistics.median(data)</code>: Returns the median (middle value) of the data.
+                    <pre class="code-block"><code>import statistics
+# Sorted: [78, 85, 88, 92, 92]
+scores = [85, 92, 88, 92, 78]
+print(statistics.median(scores)) # Output: 88  (odd count: the middle value itself is returned)
+
+# Sorted: [18, 20, 22, 25] -> Median is (20+22)/2
+ages = [22, 18, 25, 20]
+print(statistics.median(ages)) # Output: 21.0  (even count: average of the two middle values)</code></pre>
+                </li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">statistics.mode(data)</code>: Returns the mode (most frequent value) of the data. Raises <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">StatisticsError</code> for empty input. In Python 3.8 and later, tied modes return the first encountered value.
+                    <pre class="code-block"><code>import statistics
+scores = [85, 92, 88, 92, 78, 92]
+print(statistics.mode(scores)) # Output: 92</code></pre>
+                </li>
+            </ul>
+            <p class="mb-4 text-gray-300 leading-relaxed">Using functions from modules like <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">random</code>, and <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">statistics</code> is a common practice in Python programming, allowing access to powerful tools with just a simple import statement.</p>
+        </div></section>
+</div></article>

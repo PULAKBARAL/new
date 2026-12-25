@@ -1,0 +1,348 @@
+<div>
+            <h2>1 Introduction to Binary Files and Serialization (Pickling)</h2>
+            <p>In Python, you&#x27;ve learned to write lines/strings and lists to files. However, when you need to store and retrieve more complex Python objects such as dictionaries, tuples, lists (especially nested ones), or even custom class objects simply writing them as plain text can lead to a loss of their inherent structure or hierarchy. To ensure that these objects retain their original structure and relationships when stored and retrieved, they are often serialized and then saved into binary files.</p>
+            <p>Pickling, a Python-specific form of serialization, is the process of converting a Python object hierarchy into a byte stream. This byte stream is a sequence of bytes that represents the object in a way that can be written to a file. The primary advantage of pickling is its ability to transform a complex object into a compact, storable format from which it can be reconstructed as supported Python objects with the stored values and structure at a later time.</p>
+            <p>Unpickling is the inverse operation of Pickling. It involves reading a byte stream from a binary file and converting it back into the original Python object hierarchy. The unpickling process aims to produce an exact replica of the original object that was pickled. Python provides the <code>pickle</code> module to achieve this serialization and de-serialization. As per Python&#x27;s documentation, &quot;The <code>pickle</code> module implements a fundamental, but powerful algorithm for serializing and de-serializing a Python object structure.&quot;</p>
+            <p>General Process for Working with Binary Files using the <code>pickle</code> module:</p>
+            <ol>
+                <li><strong>Import <code>pickle</code> module:</strong> You must include the statement <code>import pickle</code> at the beginning of your Python program to use its functionalities.</li>
+                <li><strong>Open binary file:</strong> Open the file in the appropriate binary file mode. This typically involves adding &quot;b&quot; to the standard file modes (e.g., <code>&#x27;rb&#x27;</code> for read binary, <code>&#x27;wb&#x27;</code> for write binary, <code>&#x27;ab&#x27;</code> for append binary).</li>
+                <li><strong>Process binary file:</strong> Perform operations like writing objects using <code>pickle.dump()</code> or reading objects using <code>pickle.load()</code>.</li>
+                <li><strong>Close the file:</strong> After all operations are completed, it is crucial to close the file using the <code>close()</code> method to release system resources and ensure data integrity.</li>
+            </ol>
+        </div><div>
+            <h2>2 Creating, Opening, and Closing Binary Files</h2>
+            <p>Opening a binary file in Python follows a similar pattern to opening text files, but with a critical distinction: you must explicitly specify &quot;b&quot; with the file mode to indicate that the file is being handled in binary mode.</p>
+            <p>Syntax for Opening a Binary File: <code>file_handle = open(&quot;filename&quot;, &quot;modeb&quot;)</code></p>
+            <p>Here, <code>modeb</code> represents a binary file mode such as <code>&#x27;wb&#x27;</code>, <code>&#x27;rb&#x27;</code>, <code>&#x27;ab&#x27;</code>, <code>&#x27;wb+&#x27;</code>, <code>&#x27;rb+&#x27;</code>, or <code>&#x27;ab+&#x27;</code>.</p>
+            <p>Examples:</p>
+            <ul>
+                <li><code>Dfile = open(&quot;stu.dat&quot;, &quot;wb+&quot;)</code>
+                    <p>This statement opens a binary file named <code>stu.dat</code> in write binary mode with read/write access (<code>&#x27;wb+&#x27;</code>). If <code>stu.dat</code> does not exist, it will be created. If <code>stu.dat</code> already exists, its existing contents will be truncated (emptied) from the beginning before any new data is written. The <code>+</code> sign allows both writing and reading operations on the file.</p>
+                </li>
+                <li><code>Filel = open(&quot;stu.dat&quot;, &quot;rb&quot;)</code>
+                    <p>This statement opens <code>stu.dat</code> in read binary mode (<code>&#x27;rb&#x27;</code>). If <code>stu.dat</code> does not exist, a <code>FileNotFoundError</code> exception will be raised, as this mode expects the file to already exist for reading.</p>
+                </li>
+            </ul>
+            <p>Important Notes on File Modes for Binary Files:</p>
+            <ul>
+                <li>Similar to text files, a binary file will be automatically created if it does not exist and is opened in an output-oriented mode (<code>&#x27;wb&#x27;</code>, <code>&#x27;wb+&#x27;</code>, <code>&#x27;ab&#x27;</code>, <code>&#x27;ab+&#x27;</code>).</li>
+                <li>If the file already exists:
+                    <ul>
+                        <li>The <code>&#x27;w&#x27;</code> and <code>&#x27;w+&#x27;</code> modes will overwrite the file&#x27;s existing contents, effectively starting with an empty file.</li>
+                        <li>The <code>&#x27;a&#x27;</code> and <code>&#x27;a+&#x27;</code> modes will retain the existing contents and position the file pointer at the end of the file, allowing new data to be appended without affecting previous data.</li>
+                    </ul>
+                </li>
+            </ul>
+            <p>Closing Binary Files:</p>
+            <p>An open binary file must be closed using the <code>close()</code> method associated with its file handle. This action is vital for releasing system resources and ensuring that all buffered data is written from memory to the disk. Example: <code>Dfile.close()</code></p>
+            <p>Exception Handling for Reading Binary Files:</p>
+            <p>When opening a binary file in read mode (<code>&#x27;rb&#x27;</code> or <code>&#x27;rb+&#x27;</code>), the file must exist. If it does not, a <code>FileNotFoundError</code> will be raised. Furthermore, when reading multiple records from an existing file using <code>pickle.load()</code>, attempting to read beyond the actual end of the file (EOF) will result in an <code>EOFError</code> exception. Proper exception handling is therefore crucial to prevent your program from crashing. Handle these exceptions by enclosing your file reading logic within <code>try...except</code> blocks. (The <code>with</code> statement closes the file automatically, but it does not catch these exceptions by itself.)</p>
+        </div><div>
+            <h2>3 Writing onto a Binary File (Pickling)</h2>
+            <p>To write a Python object (such as a dictionary, list, tuple, or custom object) onto a binary file that has been opened in a write-compatible mode (<code>&#x27;wb&#x27;</code>, <code>&#x27;ab&#x27;</code>, <code>&#x27;wb+&#x27;</code>, <code>&#x27;ab+&#x27;</code>), you use the <code>dump()</code> function from the <code>pickle</code> module.</p>
+            <p>Syntax of <code>pickle.dump()</code>: <code>pickle.dump(object_to_be_written, file_handle_of_open_file)</code></p>
+            <p>The <code>dump()</code> function takes two arguments: the Python object you wish to serialize and the file handle of the open binary file where the object will be written. Python&#x27;s <code>pickle</code> module is capable of pickling a wide variety of Python data types, including:</p>
+            <ul>
+                <li>Booleans (<code>True</code>, <code>False</code>)</li>
+                <li>Integers (<code>int</code>)</li>
+                <li>Floating-point numbers (<code>float</code>)</li>
+                <li>Complex numbers (<code>complex</code>)</li>
+                <li>Strings (<code>str</code>)</li>
+                <li>Tuples (<code>tuple</code>)</li>
+                <li>Lists (<code>list</code>)</li>
+                <li>Sets (<code>set</code>)</li>
+                <li>Dictionaries (<code>dict</code>), provided they contain picklable elements</li>
+                <li>Custom class objects</li>
+            </ul>
+            <p>Example 1: Getting student data from the user and writing it to a binary file (Stu.dat)</p>
+            <p>This program interactively collects student details (roll number, name, and marks) from the user and stores each student&#x27;s data as a dictionary in a binary file named <code>Stu.dat</code>. The program continues to prompt for more records until the user chooses to stop.</p>
+            <p>(Listing 1: Writing Student Data to Stu.dat)</p>
+            <pre><code>import pickle
+
+stu = {} # Initialize an empty dictionary to temporarily hold each student&#x27;s data
+
+# Open the binary file &#x27;Stu.dat&#x27; in write binary mode (&#x27;wb&#x27;)
+stufile = open(&#x27;Stu.dat&#x27;, &#x27;wb&#x27;)
+
+ans = &#x27;y&#x27; # Initialize a control variable for the loop
+while ans.lower() == &#x27;y&#x27;: # Make comparison case insensitive
+    rno = int(input(&quot;Enter roll number: &quot;))
+    name = input(&quot;Enter name:&quot;)
+    marks = float(input(&quot;Enter marks: &quot;))
+
+    # Populate the &#x27;stu&#x27; dictionary with the collected data
+    stu[&#x27;Rollno&#x27;] = rno
+    stu[&#x27;Name&#x27;] = name
+    stu[&#x27;Marks&#x27;] = marks
+
+    # Write the current &#x27;stu&#x27; dictionary (record) into the binary file
+    pickle.dump(stu, stufile)
+
+    # Ask the user if they want to enter more records
+    ans = input(&quot;Want to enter more records? (y/n)...&quot;)
+
+# Close the file after all records have been entered
+stufile.close()
+print(&quot;Student data written to Stu.dat&quot;)</code></pre>
+            <p>Sample Run Output:</p>
+            <pre><code>Enter roll number: 11
+Enter name: Sia
+Enter marks: 83.5
+Want to enter more records? (y/n)...y
+Enter roll number: 12
+Enter name: Guneet
+Enter marks: 80.5
+Want to enter more records? (y/n)...y
+Enter roll number: 13
+Enter name: James
+Enter marks: 81
+Want to enter more records? (y/n)...n
+Student data written to Stu.dat</code></pre>
+            <p>This program successfully creates <code>Stu.dat</code> and populates it with multiple student records, each stored as a pickled dictionary.</p>
+        </div><div>
+            <h2>4 Appending Records in Binary Files</h2>
+            <p>Appending records to an existing binary file means adding new data to the end of the file without overwriting its current contents. This operation is very similar to writing, but it requires opening the file in a specific append mode. To append records, you must open the file in append binary mode (<code>&quot;ab&quot;</code>) or append binary read-write mode (<code>&quot;ab+&quot;</code>). When a file is opened in append mode, the file pointer is automatically positioned at the end of the file, ensuring that any new data written will be added after the existing records. The <code>pickle.dump()</code> function is used for appending, just as it is for initial writing.</p>
+            <p>Example: Appending student records to Stu.dat</p>
+            <p>This program demonstrates how to add new student records to the <code>Stu.dat</code> file by prompting the user for additional data.</p>
+            <p>(Listing 2: Appending Records to Stu.dat)</p>
+            <pre><code>import pickle
+
+stu = {} # Initialize an empty dictionary for new student data
+# Open the binary file &#x27;Stu.dat&#x27; in append binary mode (&#x27;ab&#x27;)
+# This mode ensures existing data is preserved and new data is added at the end.
+stufile = open(&#x27;Stu.dat&#x27;, &#x27;ab&#x27;)
+
+ans = &#x27;y&#x27; # Control variable for the loop
+while ans.lower() == &#x27;y&#x27;:
+    rno = int(input(&quot;Enter roll number: &quot;))
+    name = input(&quot;Enter name:&quot;)
+    marks = float(input(&quot;Enter marks: &quot;))
+
+    # Populate the &#x27;stu&#x27; dictionary with the new data
+    stu[&#x27;Rollno&#x27;] = rno
+    stu[&#x27;Name&#x27;] = name
+    stu[&#x27;Marks&#x27;] = marks
+
+    # Write the new dictionary (record) into the file.
+    # Since the file is in &#x27;ab&#x27; mode, this will append the record.
+    pickle.dump(stu, stufile)
+
+    # Ask the user if they want to append more records
+    ans = input(&quot;Want to append more records? (y/n)...&quot;)
+
+# Close the file after all records have been appended
+stufile.close()
+print(&quot;Student data appended to Stu.dat&quot;)</code></pre>
+            <p>Sample Run Output:</p>
+            <pre><code>Enter roll number: 14
+Enter name: Ali
+Enter marks: 80.5
+Want to append more records? (y/n)...n
+Student data appended to Stu.dat</code></pre>
+            <p>After executing this program, the <code>Stu.dat</code> file will contain the initial three student records followed by the newly appended record for Ali.</p>
+        </div><div>
+            <h2>5 Reading from a Binary File (Unpickling)</h2>
+            <p>Once Python objects have been serialized and written to a binary file using <code>pickle.dump()</code>, they can be read back (unpickled) into Python objects using the <code>load()</code> function from the <code>pickle</code> module.</p>
+            <p>Syntax of <code>pickle.load()</code>: <code>object = pickle.load(file_handle)</code></p>
+            <p>The <code>load()</code> function reads one pickled object from the file at a time, moving the file pointer forward after each successful read.</p>
+            <p>Important: Handling EOFError</p>
+            <p>A critical point to remember when reading from binary files is that the <code>pickle.load()</code> function will raise an <code>EOFError</code> (End Of File Error) when it attempts to read beyond the actual end of the file. This is a common runtime exception, especially when reading multiple records in a loop, and it must be handled properly to prevent your program from crashing.</p>
+            <p>There are two primary and recommended methods to handle <code>EOFError</code> during binary file reading:</p>
+            <h4>1. Method 1: Using <code>try</code> and <code>except</code> blocks</h4>
+            <p>This method involves placing the <code>pickle.load()</code> statement (and any subsequent processing of the loaded object) within a <code>try</code> block. If an <code>EOFError</code> occurs, the program&#x27;s control will immediately jump to the <code>except EOFError</code> block, where you can define actions to be taken, typically closing the file.</p>
+            <p>General Syntax with <code>try...except</code> (Listing 3: try-except for EOFError):</p>
+            <pre><code># file_handle = open(&quot;filename&quot;, &quot;readmode binary&quot;)
+# try:
+#     while True: # Loop indefinitely; it will be exited by EOFError
+#         obj = pickle.load(file_handle) # Attempt to read an object
+#         # Process the &#x27;obj&#x27; here (e.g., print its contents)
+# except EOFError:
+#     # This block executes when the end of the file is reached
+#     file_handle.close() # Crucially, close the file here
+#     print(&quot;End of file reached.&quot;)</code></pre>
+            <p>Example 2: Reading and displaying student records from Stu.dat</p>
+            <p>This program reads and displays all student records stored in the <code>Stu.dat</code> file, including any records that were appended.</p>
+            <p>(Listing 4: Reading All Records from Stu.dat)</p>
+            <pre><code>import pickle
+
+stu = {} # Initialize an empty dictionary for holding read records
+
+# Open the binary file &#x27;Stu.dat&#x27; in read binary mode (&#x27;rb&#x27;)
+fin = open(&#x27;Stu.dat&#x27;, &#x27;rb&#x27;)
+print(&quot;File Stu.dat stores these records:&quot;)
+try:
+    while True: # Loop to continuously read records
+        stu = pickle.load(fin) # Read the next record into &#x27;stu&#x27;
+        print(stu) # Print the read record
+except EOFError:
+    # Upon reaching the end of the file, close it
+    print(&quot;--- End of Records ---&quot;)
+    fin.close()</code></pre>
+            <p>Output (assuming initial 3 records + 1 appended):</p>
+            <pre><code>File Stu.dat stores these records:
+{&#x27;Rollno&#x27;: 11, &#x27;Name&#x27;: &#x27;Sia&#x27;, &#x27;Marks&#x27;: 83.5}
+{&#x27;Rollno&#x27;: 12, &#x27;Name&#x27;: &#x27;Guneet&#x27;, &#x27;Marks&#x27;: 80.5}
+{&#x27;Rollno&#x27;: 13, &#x27;Name&#x27;: &#x27;James&#x27;, &#x27;Marks&#x27;: 81.0}
+{&#x27;Rollno&#x27;: 14, &#x27;Name&#x27;: &#x27;Ali&#x27;, &#x27;Marks&#x27;: 80.5}
+--- End of Records ---</code></pre>
+            <p>Notice that the appended record for Ali is also successfully displayed.</p>
+
+            <h4>2. Method 2: Using the <code>with</code> statement</h4>
+            <p>The <code>with</code> statement is the preferred and more Pythonic way to handle file operations. It acts as a context manager, guaranteeing that the file is automatically closed when the code block within the <code>with</code> statement is exited, regardless of whether exceptions occur or not. This simplifies resource management and makes code cleaner. When using <code>pickle.load()</code> within a <code>with</code> statement loop, you typically still use a <code>try...except EOFError</code> block to catch the end-of-file condition, but you don&#x27;t need to explicitly call <code>close()</code> in the <code>except</code> block, as <code>with</code> handles it.</p>
+            <p>General Syntax with <code>with</code> statement (Listing 5: with statement and EOFError):</p>
+            <pre><code># with open(&quot;filename&quot;, &quot;modeb&quot;) as file_handle:
+#     try:
+#         while True:
+#             obj = pickle.load(file_handle)
+#             # Process the object
+#     except EOFError:
+#         pass # The &#x27;with&#x27; statement will automatically close the file
+#     print(&quot;End of file reached with &#x27;with&#x27; statement.&quot;)
+# # File is automatically closed when execution leaves this &#x27;with&#x27; block</code></pre>
+            <p>Notice that you do not explicitly need to mention any exception handling for file closing with the <code>with</code> statement, as it&#x27;s built-in.</p>
+            <p>Example 1: Creating a binary file and writing a string using <code>with</code> statement</p>
+            <p>(Listing 6: Writing with &#x27;with&#x27; statement)</p>
+            <pre><code>import pickle
+string_data = &quot;This is my first line. This is the second line.&quot;
+# Open file &quot;myfile.info&quot; in write binary mode (&#x27;wb&#x27;) using the with statement
+with open(&quot;myfile.info&quot;, &quot;wb&quot;) as fh:
+    pickle.dump(string_data, fh) # Write the string object to the file
+print(&quot;File successfully created: myfile.info&quot;)</code></pre>
+            <p>This program creates <code>myfile.info</code> and stores the given string in its binary format.</p>
+            <p>Example 2: Reading from <code>myfile.info</code> and displaying part of the string using <code>with</code> statement</p>
+            <p>This program reads the string object from <code>myfile.info</code> and displays the text until the first occurrence of the letter &#x27;o&#x27;.</p>
+            <p>(Listing 7: Reading with &#x27;with&#x27; and String Manipulation)</p>
+            <pre><code>import pickle
+st = &quot;&quot; # Initialize an empty string variable
+# Open file &quot;myfile.info&quot; in read binary mode (&#x27;rb&#x27;) using the with statement
+try:
+    with open(&quot;myfile.info&quot;, &quot;rb&quot;) as fh:
+        st = pickle.load(fh) # Read the entire string object from the file
+        lst = st.split(&#x27;o&#x27;) # Split string where &#x27;o&#x27; appears
+        print(lst[0]) # Print part before the first &#x27;o&#x27;
+except FileNotFoundError:
+    print(&quot;Error: myfile.info not found.&quot;)
+except Exception as e:
+    print(f&quot;An error occurred: {e}&quot;)</code></pre>
+            <p>Output:</p>
+            <pre><code>This is my first line. This is the sec</code></pre>
+            <p>This output correctly shows the portion of the string before the first &#x27;o&#x27;.</p>
+        </div><div>
+            <h2>6 Searching in a Binary File</h2>
+            <p>Searching for a specific value or record within a binary file typically involves a sequential search approach. This means you read records (objects) from the file one by one and check if each read record matches your search criteria.</p>
+            <p>Steps for Sequential Search in a Binary File:</p>
+            <ol>
+                <li><strong>Open the file:</strong> Open the binary file in read binary mode (<code>&#x27;rb&#x27;</code>).</li>
+                <li><strong>Read records iteratively:</strong> Use a loop (e.g., <code>while True</code> with <code>try...except EOFError</code>) to read the file contents record by record (object by object) using <code>pickle.load()</code>.</li>
+                <li><strong>Apply search condition:</strong> For each record that is read, apply your desired search condition (e.g., check a specific field&#x27;s value).</li>
+                <li><strong>Process if found:</strong> If the search key is found within a record, perform the desired action (e.g., display the record, extract data).</li>
+                <li><strong>Continue or report not found:</strong> If the current record does not match, continue to the next record. If the loop completes (i.e., <code>EOFError</code> is encountered) and the search key was never found, report that no such value exists in the file.</li>
+                <li><strong>Handle <code>EOFError</code>:</strong> Always wrap your <code>pickle.load()</code> call in a <code>try...except EOFError</code> block to gracefully handle the end of the file.</li>
+            </ol>
+
+            <p>Example 1: Searching for records with specific roll numbers (12 or 14) in Stu.dat</p>
+            <p>This program reads through the <code>Stu.dat</code> file and displays any student records where the &#x27;Rollno&#x27; field is either 12 or 14.</p>
+            <p>(Listing 8: Searching by Roll Numbers)</p>
+            <pre><code>import pickle
+
+stu = {} # Initialize an empty dictionary to hold each read record
+found = False # Boolean flag to track if any matching record is found
+
+# Open the binary file &#x27;Stu.dat&#x27; in read binary mode (&#x27;rb&#x27;)
+fin = open(&#x27;Stu.dat&#x27;, &#x27;rb&#x27;)
+searchkeys = [12, 14] # A list of roll numbers to search for
+print(&quot;Searching in File Stu.dat...&quot;)
+try:
+    while True: # Loop to read records until EOF
+        stu = pickle.load(fin) # Read the next record into &#x27;stu&#x27;
+        # Check if the &#x27;Rollno&#x27; of the current record is in our list of search keys
+        if stu[&#x27;Rollno&#x27;] in searchkeys:
+            print(stu) # If a match is found, print the entire record
+            found = True # Set the flag to True
+except EOFError:
+    # This block executes when the end of the file is reached
+    if not found: # If found is still False
+        print(&quot;No such records found in the file.&quot;)
+    else:
+        print(&quot;Search successful.&quot;) # Message if at least one record was found
+    fin.close() # Close the file</code></pre>
+            <p>Output:</p>
+            <pre><code>Searching in File Stu.dat...
+{&#x27;Rollno&#x27;: 12, &#x27;Name&#x27;: &#x27;Guneet&#x27;, &#x27;Marks&#x27;: 80.5}
+{&#x27;Rollno&#x27;: 14, &#x27;Name&#x27;: &#x27;Ali&#x27;, &#x27;Marks&#x27;: 80.5}
+Search successful.</code></pre>
+
+            <p>Example 2: Searching for records with marks greater than 81 in Stu.dat (using <code>with</code> statement)</p>
+            <p>This program demonstrates searching using the <code>with</code> statement for file handling, looking for students with marks above 81.</p>
+            <p>(Listing 9: Searching by Marks using &#x27;with&#x27;)</p>
+            <pre><code>import pickle
+
+stu = {} # Initialize an empty dictionary
+found = False # Flag to indicate if any record matches
+print(&quot;Searching in file Stu.dat for Marks &gt; 81...&quot;)
+
+# Open &#x27;Stu.dat&#x27; in read binary mode (&#x27;rb&#x27;) using &#x27;with&#x27;
+try:
+    with open(&#x27;Stu.dat&#x27;, &#x27;rb&#x27;) as fin:
+        try:
+            while True:
+                stu = pickle.load(fin) # Read the next record
+                if stu[&#x27;Marks&#x27;] &gt; 81: # Check the condition
+                    print(stu) # Print record if condition met
+                    found = True # Set flag to True
+        except EOFError:
+            pass # Loop ends, &#x27;with&#x27; closes file
+    if not found:
+        print(&quot;No records with Marks &gt; 81 found.&quot;)
+    else:
+        print(&quot;Search successful.&quot;)
+except FileNotFoundError:
+    print(&quot;Error: Stu.dat not found.&quot;)
+except Exception as e:
+    print(f&quot;An unexpected error occurred: {e}&quot;)</code></pre>
+            <p>Output:</p>
+            <pre><code>Searching in file Stu.dat for Marks &gt; 81...
+{&#x27;Rollno&#x27;: 11, &#x27;Name&#x27;: &#x27;Sia&#x27;, &#x27;Marks&#x27;: 83.5}
+Search successful.</code></pre>
+        </div><div><h2>7 Updating records: read, modify, rewrite</h2>
+<p>A pickle record has a variable serialized length. Even changing an integer to another integer or a string to another string can change that length. Seeking back and dumping a longer record can overwrite the next record; a shorter replacement can leave unwanted bytes. For general board solutions, read all records, change the required fields, and rewrite every record in order.</p>
+<p>The following function updates matching roll numbers and returns whether a match was found. It preserves non-matching records and works when the name grows or shrinks. Assume a valid, trusted file small enough to fit in memory.</p><pre><code>import pickle
+
+def update_name(filename, roll, new_name):
+    records = []
+    found = False
+    with open(filename, &quot;rb&quot;) as source:
+        try:
+            while True:
+                record = pickle.load(source)
+                if record[&quot;Rollno&quot;] == roll:
+                    record[&quot;Name&quot;] = new_name
+                    found = True
+                records.append(record)
+        except EOFError:
+            pass
+    if found:
+        with open(filename, &quot;wb&quot;) as target:
+            for record in records:
+                pickle.dump(record, target)
+    return found
+
+# Assume Stu.dat exists and contains valid separately pickled dictionaries.
+print(update_name(&quot;Stu.dat&quot;, 12, &quot;Gurnam Singh&quot;))</code></pre><p>For a file with roll number 12 the displayed result is <code>True</code>; otherwise it is <code>False</code> and the file is unchanged. An empty file also returns False. Reading a missing file raises FileNotFoundError.</p>
+<h3>Byte positions and text positions</h3><p>In binary mode, tell() returns a byte offset. seek(offset, 0) uses the beginning, seek(offset, 1) the current position, and seek(offset, 2) the end; the resulting position cannot be negative. In text mode, tell() returns an opaque position. Use seek(0), seek(saved_position), seek(0, 1), or seek(0, 2); nonzero current/end-relative seeks are unsupported.</p>
+<p>For real applications, write a temporary file and replace the original only after successful writing. The simple rewrite above is an examination solution, not a guarantee against disk failure.</p></div><div><h2>8 Record integrity and trusted data</h2><p>Do not assume that retaining a field&#x27;s Python type retains its pickled size. In-place overwriting is appropriate only for a deliberately fixed-size representation with a verified identical replacement length; arbitrary pickle records do not provide that guarantee.</p><p>Unpickle only files you created or trust. Unpickling can execute code. Serialization is not encryption or compression and does not preserve the object&#x27;s original memory address.</p><p>For the board-level loop, EOFError means there is no next object in an otherwise valid file. A truncated file can also raise EOFError; catching it does not validate file integrity.</p></div><div>
+            <h2>9 Exceptions in <code>pickle</code> Module</h2>
+            <p>Two common exceptions:</p>
+            <ul>
+                <li><strong><code>pickle.PicklingError</code>:</strong> Raised when an unpicklable object is encountered during <code>pickle.dump()</code>. Example: trying to pickle a lambda function, <code>pickle.dump(lambda x: x, file_handle)</code>. (Some other objects, such as open file handles, cannot be pickled either; for those Python raises a <code>TypeError</code> instead.)</li>
+                <li><strong><code>pickle.UnpicklingError</code>:</strong> Raised during <code>pickle.load()</code> if there&#x27;s a problem reconstructing the object. Reasons include:
+                    <ul>
+                        <li><strong>Data Corruption:</strong> Damaged, partial, or incomplete file contents.</li>
+                        <li><strong>Version Mismatch:</strong> Data pickled with an incompatible Python/pickle protocol version.</li>
+                        <li><strong>Incorrect Data Type Modification:</strong> In-place updates changing byte size can corrupt structure.</li>
+                    </ul>
+                </li>
+            </ul>
+            <p>Understanding these helps implement robust <code>try...except</code> blocks.</p>
+        </div>

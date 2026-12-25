@@ -1,0 +1,67 @@
+<h3>Appendix — Quick Revision Reference</h3>
+
+<h3>A.1  File modes at a glance</h3>
+<div class="book-note">
+<div class="table-scroll"><table><tbody><tr><td><strong>Mode</strong></td><td><strong>Meaning</strong></td><td><strong>Read</strong></td><td><strong>Write</strong></td><td><strong>Erases?</strong></td><td><strong>Pointer / if absent</strong></td></tr><tr><td><code>&#x27;r&#x27;</code></td><td>Read only</td><td>Yes</td><td>No</td><td>No</td><td>Start; error if absent</td></tr><tr><td><code>&#x27;r+&#x27;</code></td><td>Read and write</td><td>Yes</td><td>Yes</td><td>No</td><td>Start; error if absent</td></tr><tr><td><code>&#x27;w&#x27;</code></td><td>Write only</td><td>No</td><td>Yes</td><td>Yes</td><td>Start; created</td></tr><tr><td><code>&#x27;w+&#x27;</code></td><td>Write and read</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Start; created</td></tr><tr><td><code>&#x27;a&#x27;</code></td><td>Append only</td><td>No</td><td>Yes</td><td>No</td><td>End; created</td></tr><tr><td><code>&#x27;a+&#x27;</code></td><td>Append and read</td><td>Yes</td><td>Yes</td><td>No</td><td>End; created</td></tr></tbody></table></div>
+</div>
+Add <code>&#x27;b&#x27;</code> for binary (<code>&#x27;rb&#x27;</code>, <code>&#x27;wb&#x27;</code>); the default is text mode,
+which may also be written <code>&#x27;t&#x27;</code>.
+
+<h3>A.2  Methods at a glance</h3>
+<div class="book-note">
+<div class="table-scroll"><table><tbody><tr><td><strong>Method</strong></td><td><strong>Returns</strong></td><td><strong>Action</strong></td></tr><tr><td><code>read()</code></td><td>str</td><td>Whole remaining file as one string</td></tr><tr><td><code>read(n)</code></td><td>str</td><td>At most <code>n</code> characters</td></tr><tr><td><code>readline()</code></td><td>str</td><td>One line with its <code>\n</code>;
+<code>&#x27;&#x27;</code> at end of file</td></tr><tr><td><code>readline(n)</code></td><td>str</td><td>One line, or <code>n</code> characters, whichever first</td></tr><tr><td><code>readlines()</code></td><td>list</td><td>All remaining lines as a list of strings</td></tr><tr><td><code>write(s)</code></td><td>int</td><td>Writes one string; returns characters written</td></tr><tr><td><code>writelines(L)</code></td><td>None</td><td>Writes a sequence of strings; adds no newlines</td></tr><tr><td><code>seek(off, w)</code></td><td>int</td><td>Moves the pointer; <code>w</code> = 0 start, 1 current,
+2 end</td></tr><tr><td><code>tell()</code></td><td>int</td><td>Current position in bytes from the start</td></tr><tr><td><code>flush()</code></td><td>None</td><td>Forces the buffer out to disk</td></tr><tr><td><code>close()</code></td><td>None</td><td>Flushes and closes the file</td></tr></tbody></table></div>
+</div>
+
+<h3>A.3  The four solution skeletons</h3>
+Almost every 3-mark question is one of these four shapes.
+<pre><code class="language-python"># 1. COUNT something, line by line
+f = open(&quot;FILE.TXT&quot;, &quot;r&quot;)
+count = 0
+for line in f:
+    if &lt;condition on line&gt;:
+        count = count + 1
+f.close()
+print(count)
+
+# 2. COUNT something, character by character
+f = open(&quot;FILE.TXT&quot;, &quot;r&quot;)
+data = f.read()
+f.close()
+count = 0
+for ch in data:
+    if &lt;condition on ch&gt;:
+        count = count + 1
+
+# 3. COPY selected lines to another file
+f = open(&quot;IN.TXT&quot;, &quot;r&quot;)
+g = open(&quot;OUT.TXT&quot;, &quot;w&quot;)
+for line in f:
+    if &lt;condition&gt;:
+        g.write(line)
+f.close()
+g.close()
+
+# 4. UPDATE a file (read, close, modify, reopen, write)
+f = open(&quot;FILE.TXT&quot;, &quot;r&quot;)
+lines = f.readlines()
+f.close()
+&lt;modify the list &#x27;lines&#x27;&gt;
+f = open(&quot;FILE.TXT&quot;, &quot;w&quot;)
+f.writelines(lines)
+f.close()</code></pre>
+
+<h3>A.4  Twelve mistakes that cost marks</h3>
+<ol><li>Forgetting <code>f.close()</code> — or forgetting to close the
+        <em>second</em> file in a copy program.</li><li>Calling <code>f.read()</code> and then looping over <code>f</code>; the pointer is
+        already at the end, so the loop body never runs.</li><li>Opening in <code>&#x27;w&#x27;</code> mode when the data must be preserved — it is
+        erased at <code>open()</code>, before any <code>write()</code>.</li><li>Expecting <code>write()</code> or <code>writelines()</code> to add a
+        <code>\n</code>. Neither does.</li><li>Passing a list to <code>write()</code> instead of <code>writelines()</code>.</li><li>Forgetting <code>strip()</code> before testing the last character of a line
+        — it is <code>\n</code>, not the visible character.</li><li>Forgetting <code>end=&quot;&quot;</code> in <code>print(line)</code>, which double-spaces the
+        output.</li><li>Forgetting <code>int()</code> when a number read from a file is to be
+        compared or added; everything read is a string.</li><li>Using <code>data.count(&quot;the&quot;)</code> when the question asks for the
+        <em>word</em> “the”; substring counting also matches “there”.</li><li>Using <code>line[0]</code> without checking for a blank line, giving an
+        <code>IndexError</code>.</li><li>Attempting <code>f.seek(-5, 2)</code> in text mode — only <code>seek(0,1)</code>
+        and <code>seek(0,2)</code> are permitted with a non-zero reference point.</li><li>Trying to edit a text file in place instead of using the
+        read–close–modify–rewrite pattern.</li></ol>

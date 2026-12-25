@@ -1,0 +1,219 @@
+{
+  "networks-q54": [
+    {
+      "src": "image/books/networks-q54-1.png",
+      "pdf": "CBSE_Class12_Computer_Networks.pdf",
+      "page": 17,
+      "rect_points": [
+        160,
+        543,
+        275,
+        74
+      ],
+      "dpi": 216,
+      "width": 825,
+      "height": 222,
+      "alt": "Bus topology: four PCs share a backbone with a terminator at each end."
+    },
+    {
+      "src": "image/books/networks-q54-2.png",
+      "pdf": "CBSE_Class12_Computer_Networks.pdf",
+      "page": 17,
+      "rect_points": [
+        210,
+        650,
+        175,
+        97
+      ],
+      "dpi": 216,
+      "width": 525,
+      "height": 291,
+      "alt": "Star topology: five PCs connect directly to a central switch."
+    },
+    {
+      "src": "image/books/networks-q54-3.png",
+      "pdf": "CBSE_Class12_Computer_Networks.pdf",
+      "page": 18,
+      "rect_points": [
+        163,
+        60,
+        268,
+        94
+      ],
+      "dpi": 216,
+      "width": 804,
+      "height": 282,
+      "alt": "Tree topology: a switch connects two hubs, each connecting three PCs."
+    }
+  ],
+  "networks-q60": [
+    {
+      "src": "image/books/networks-q60-1.png",
+      "pdf": "CBSE_Class12_Computer_Networks.pdf",
+      "page": 19,
+      "rect_points": [
+        183,
+        618,
+        253,
+        124
+      ],
+      "dpi": 216,
+      "width": 759,
+      "height": 372,
+      "alt": "Sunrise University: ENGG server (120 PCs) connects ADMIN (30 PCs, 120 m, repeater), SCIENCE (45 PCs, 70 m) and LIBRARY (20 PCs, 80 m)."
+    }
+  ],
+  "networks-q61": [
+    {
+      "src": "image/books/networks-q61-1.png",
+      "pdf": "CBSE_Class12_Computer_Networks.pdf",
+      "page": 20,
+      "rect_points": [
+        182,
+        495,
+        255,
+        110
+      ],
+      "dpi": 216,
+      "width": 765,
+      "height": 330,
+      "alt": "GreenLeaf Pharma: OFFICE server (60 PCs) connects PRODUCTION (25 PCs, 140 m, repeater) and STORES (10 PCs, 70 m)."
+    }
+  ],
+  "networks-q62": [
+    {
+      "src": "image/books/networks-q62-1.png",
+      "pdf": "CBSE_Class12_Computer_Networks.pdf",
+      "page": 21,
+      "rect_points": [
+        183,
+        435,
+        253,
+        124
+      ],
+      "dpi": 216,
+      "width": 759,
+      "height": 372,
+      "alt": "Vidya Public School: LAB server (80 PCs) connects JUNIOR (15 PCs, 85 m), SENIOR (25 PCs, 60 m) and ADMIN (10 PCs, 110 m, repeater)."
+    }
+  ],
+  "networks-q63": [
+    {
+      "src": "image/books/networks-q63-1.png",
+      "pdf": "CBSE_Class12_Computer_Networks.pdf",
+      "page": 22,
+      "rect_points": [
+        182,
+        402,
+        257,
+        124
+      ],
+      "dpi": 216,
+      "width": 771,
+      "height": 372,
+      "alt": "NorthStar Bank: SERVER ROOM (40 PCs) connects CASH (20 PCs, 55 m), LOANS (15 PCs, 105 m, repeater) and MANAGER (5 PCs, 60 m)."
+    }
+  ],
+  "networks-q64": [
+    {
+      "src": "image/books/networks-q64-1.png",
+      "pdf": "CBSE_Class12_Computer_Networks.pdf",
+      "page": 23,
+      "rect_points": [
+        183,
+        370,
+        253,
+        122
+      ],
+      "dpi": 216,
+      "width": 759,
+      "height": 366,
+      "alt": "TechWave Software: DEV server (150 PCs) connects TEST (60 PCs, 80 m), HR (20 PCs, 130 m, repeater) and SUPPORT (45 PCs, 115 m, repeater)."
+    }
+  ],
+  "networks-q65": [
+    {
+      "src": "image/books/networks-q65-1.png",
+      "pdf": "CBSE_Class12_Computer_Networks.pdf",
+      "page": 24,
+      "rect_points": [
+        183,
+        256,
+        253,
+        109
+      ],
+      "dpi": 216,
+      "width": 759,
+      "height": 327,
+      "alt": "City Municipal Office: TAX server (50 PCs) connects WATER (35 PCs, 75 m) and RECORDS (20 PCs, 120 m, repeater)."
+    }
+  ],
+  "networks-q70": [
+    {
+      "src": "image/books/networks-q70-1.png",
+      "pdf": "CBSE_Class12_Computer_Networks.pdf",
+      "page": 26,
+      "rect_points": [
+        183,
+        469,
+        253,
+        124
+      ],
+      "dpi": 216,
+      "width": 759,
+      "height": 372,
+      "alt": "Himgiri Hospital: ADMIN server (70 PCs) connects OPD (40 PCs, 75 m), WARDS (25 PCs, 115 m, repeater) and LAB (15 PCs, 90 m)."
+    }
+  ],
+  "networks-q71": [
+    {
+      "src": "image/books/networks-q71-1.png",
+      "pdf": "CBSE_Class12_Computer_Networks.pdf",
+      "page": 27,
+      "rect_points": [
+        183,
+        480,
+        253,
+        125
+      ],
+      "dpi": 216,
+      "width": 759,
+      "height": 375,
+      "alt": "Shiksha Kendra: SERVER (110 PCs) connects STUDIO (30 PCs, 120 m, repeater), EDIT (45 PCs, 70 m) and SALES (25 PCs, 95 m)."
+    }
+  ],
+  "class11-q3.8": [
+    {
+      "src": "image/books/class11-q3.8-1.png",
+      "pdf": "CBSE_Class11_CS_QuestionBank.pdf",
+      "page": 15,
+      "rect_points": [
+        201,
+        98,
+        189,
+        229
+      ],
+      "dpi": 216,
+      "width": 567,
+      "height": 687,
+      "alt": "Even-or-odd flowchart: Start, read N, test N % 2 == 0; Yes prints Even, No prints Odd; both paths stop."
+    }
+  ],
+  "class11-q3.19": [
+    {
+      "src": "image/books/class11-q3.19-1.png",
+      "pdf": "CBSE_Class11_CS_QuestionBank.pdf",
+      "page": 18,
+      "rect_points": [
+        153,
+        209,
+        289,
+        234
+      ],
+      "dpi": 216,
+      "width": 867,
+      "height": 702,
+      "alt": "Sum flowchart: Start, read N, initialise sum to 0 and i to 1; while i <= N add i to sum and increment i, then return to the test; otherwise print sum and stop."
+    }
+  ]
+}

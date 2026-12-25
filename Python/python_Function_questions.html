@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Questions on Python functions with answers, for CBSE Class 12 Computer Science.">
+    <title>Python Function Exercises</title>
+    
+
+    <link rel="stylesheet" href="assets/legacy-base.css"><style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .solution {
+            display: none;
+            background-color: #2d3748;
+            border-left: 4px solid #63b3ed;
+            padding: 0.75rem 1rem;
+            margin-top: 0.75rem;
+            border-radius: 0.375rem;
+            color: #e2e8f0;
+        }
+        .solution strong {
+            color: #63b3ed;
+        }
+        code {
+            background-color: #4a5568;
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        pre {
+             background-color: #1f2937;
+             padding: 1rem;
+             border-radius: 0.5rem;
+             overflow-x: auto;
+             line-height: 1.5;
+        }
+        pre > code {
+            background-color: transparent;
+            padding: 0;
+            border-radius: 0;
+        }
+        .toggle-solution-btn {
+            display: inline-block;
+            margin-top: 0.75rem;
+            background-color: #3b82f6;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.375rem;
+            transition: background-color 0.2s;
+        }
+        .toggle-solution-btn:hover {
+            background-color: #2563eb;
+        }
+        .tab-link {
+            display: block;
+            padding: 0.75rem 1.5rem;
+            margin-bottom: 0.5rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.3s, color 0.3s;
+            cursor: pointer;
+        }
+        .tab-link:hover {
+            background-color: #4a5568;
+        }
+        .tab-link.active {
+            background-color: #3b82f6;
+            color: white;
+            font-weight: 600;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .sidebar-sticky {
+            position: -webkit-sticky; /* For Safari */
+            position: sticky;
+            top: 2rem; /* Adjust this value as needed */
+        }
+        #progress-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background-color: #3b82f6;
+            width: 0%;
+            border-top-left-radius: 0.5rem;
+            border-top-right-radius: 0.5rem;
+            transition: width 0.1s linear;
+        }
+        /* Copy button on pre blocks */
+        .pre-wrap { position: relative; }
+        .copy-btn {
+            position: absolute; top: 0.4rem; right: 0.4rem;
+            background: #374151; color: #9ca3af;
+            border: none; padding: 2px 8px; border-radius: 4px;
+            font-size: 0.7rem; cursor: pointer; font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+        }
+        .copy-btn:hover { background: #4b5563; color: white; }
+        /* Score tracker */
+        #score-tracker { position: fixed; bottom: 1.5rem; right: 1.5rem; background: #1f2937; border: 1px solid #374151; border-radius: 0.75rem; padding: 0.6rem 1rem; font-size: 0.78rem; color: #9ca3af; z-index: 50; box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
+        #score-tracker span { color: #60a5fa; font-weight: 700; font-size: 1rem; }
+    </style>
+    <!-- Study Hub theme: light/dark look, progress tracking, interactive MCQs (assets/study.css, assets/study.js) -->
+    <script>(function(){var t="light";try{t=localStorage.getItem("sh-theme")||"light"}catch(e){}document.documentElement.setAttribute("data-theme",t)})();</script>
+
+
+
+    <link rel="stylesheet" href="assets/study.css">
+    <script src="assets/study.js" defer></script>
+    <link rel="stylesheet" href="assets/topics.css">
+    <script src="assets/topics.js" defer></script>
+    <script>window.PAGE_TOPICS = {"topics": [["basics", "Function Basics", [["types", "Types of Functions & Modules"], ["define", "Defining & Calling a Function"], ["flow", "Flow of Execution & __main__"]]], ["args", "Parameters & Arguments", [["terms", "Parameters vs Arguments"], ["kinds", "Positional, Default & Keyword Arguments"], ["valid", "Valid / Invalid Headers & Calls, Error Correction"]]], ["ret", "Returning Values", [["none", "Void Functions & None"], ["multi", "Returning Multiple Values"], ["out", "Output Questions on return"]]], ["scope", "Scope of Variables", [["lg", "Local vs Global Variables"], ["globalkw", "The global Statement"], ["legb", "Name Resolution (LEGB Rule)"]]], ["mut", "Mutable & Immutable Arguments", [["pass", "Passing Lists, Strings & Numbers"]]], ["prog", "Programs using Functions", [["list", "List / Tuple / Dictionary Programs"], ["string", "String Programs"], ["num", "Number Programs"]]], ["extra", "Revision & Beyond Syllabus", [["rev", "Revision: Strings & Lists"], ["rec", "Recursion (beyond CBSE syllabus)"]]]], "map": {"q-fnq-1": ["ret", "none"], "q-fnq-2": ["basics", "define"], "q-fnq-3": ["basics", "define"], "q-fnq-4": ["basics", "flow"], "q-fnq-5": ["ret", "none"], "q-fnq-6": ["args", "valid"], "q-fnq-7": ["args", "kinds"], "q-fnq-8": ["args", "kinds"], "q-fnq-9": ["scope", "globalkw"], "q-fnq-10": ["args", "valid"], "q-fnq-11": ["args", "valid"], "q-fnq-12": ["args", "valid"], "q-fnq-13": ["scope", "lg"], "q-fnq-14": ["scope", "lg"], "q-fnq-15": ["basics", "define"], "q-fnq-16": ["basics", "define"], "q-fnq-17": ["scope", "legb"], "q-fnq-18": ["args", "kinds"], "q-fnq-19": ["basics", "define"], "q-fnq-20": ["basics", "flow"], "q-fnq-21": ["basics", "flow"], "q-fnq-22": ["args", "terms"], "q-fnq-23": ["args", "terms"], "q-fnq-24": ["args", "kinds"], "q-fnq-25": ["args", "kinds"], "q-fnq-26": ["args", "kinds"], "q-fnq-27": ["ret", "none"], "q-fnq-28": ["basics", "flow"], "q-fnq-29": ["basics", "flow"], "q-fnq-30": ["args", "kinds"], "q-fnq-31": ["args", "kinds"], "q-fnq-32": ["args", "kinds"], "q-fnq-33": ["args", "kinds"], "q-fnq-34": ["basics", "define"], "q-fnq-35": ["args", "terms"], "q-fnq-36": ["basics", "flow"], "q-fnq-37": ["args", "kinds"], "q-fnq-38": ["args", "kinds"], "q-fnq-39": ["ret", "multi"], "q-fnq-40": ["ret", "none"], "q-fnq-41": ["scope", "globalkw"], "q-fnq-42": ["scope", "lg"], "q-fnq-43": ["basics", "define"], "q-fnq-44": ["args", "kinds"], "q-fnq-45": ["args", "kinds"], "q-fnq-46": ["args", "kinds"], "q-fnq-47": ["scope", "lg"], "q-fnq-48": ["scope", "legb"], "q-fnq-49": ["args", "kinds"], "q-fnq-50": ["scope", "lg"], "q-fnq-51": ["args", "kinds"], "q-fnq-52": ["basics", "types"], "q-fnq-53": ["ret", "out"], "q-fnq-54": ["ret", "out"], "q-fnq-55": ["ret", "multi"], "q-fnq-56": ["args", "kinds"], "q-fnq-57": ["scope", "globalkw"], "q-fnq-58": ["mut", "pass"], "q-fnq-59": ["extra", "rev"], "q-fnq-60": ["prog", "list"], "q-fnq-61": ["prog", "list"], "q-fnq-62": ["prog", "list"], "q-fnq-63": ["prog", "list"], "q-fnq-64": ["prog", "list"], "q-fnq-65": ["prog", "num"], "q-fnq-66": ["extra", "rec"], "q-fnq-67": ["prog", "num"], "q-fnq-68": ["prog", "string"], "q-fnq-69": ["prog", "string"], "q-fnq-70": ["prog", "list"], "q-fnq-71": ["prog", "list"], "q-fnq-72": ["prog", "string"], "q-fnq-73": ["prog", "num"], "q-fnq-74": ["args", "valid"], "q-fnq-75": ["args", "valid"], "q-fnq-76": ["basics", "types"], "q-fnq-77": ["args", "kinds"], "q-fnq-78": ["scope", "lg"], "q-fnq-79": ["basics", "types"], "q-fnq-80": ["ret", "multi"], "q-fnq-81": ["mut", "pass"], "q-fnq-82": ["basics", "types"], "q-fnq-83": ["scope", "globalkw"], "q-fnq-84": ["basics", "flow"], "q-fnq-85": ["mut", "pass"], "q-fnq-86": ["mut", "pass"], "q-fnq-87": ["ret", "multi"], "q-fnq-88": ["args", "kinds"], "q-fnq-89": ["prog", "string"], "q-fnq-90": ["scope", "lg"], "q-fnq-91": ["mut", "pass"], "q-fnq-92": ["ret", "multi"], "q-fnq-93": ["scope", "globalkw"], "q-fnq-94": ["scope", "lg"], "q-fnq-95": ["args", "terms"], "q-fnq-96": ["basics", "types"], "q-fnq-97": ["args", "valid"], "q-fnq-98": ["args", "valid"], "q-fnq-99": ["prog", "string"], "q-fnq-100": ["prog", "list"], "q-fnq-101": ["prog", "list"], "q-fnq-102": ["prog", "list"], "q-fnq-103": ["ret", "multi"], "q-fnq-104": ["prog", "list"], "q-fnq-105": ["prog", "num"]}, "isNew": ["q-fnq-76", "q-fnq-77", "q-fnq-78", "q-fnq-79", "q-fnq-80", "q-fnq-81", "q-fnq-82", "q-fnq-83", "q-fnq-84", "q-fnq-85", "q-fnq-86", "q-fnq-87", "q-fnq-88", "q-fnq-89", "q-fnq-90", "q-fnq-91", "q-fnq-92", "q-fnq-93", "q-fnq-94", "q-fnq-95", "q-fnq-96", "q-fnq-97", "q-fnq-98", "q-fnq-99", "q-fnq-100", "q-fnq-101", "q-fnq-102", "q-fnq-103", "q-fnq-104", "q-fnq-105"], "board": ["q-fnq-1", "q-fnq-6", "q-fnq-7", "q-fnq-8", "q-fnq-9", "q-fnq-12", "q-fnq-17", "q-fnq-18", "q-fnq-22", "q-fnq-23", "q-fnq-39", "q-fnq-41", "q-fnq-42", "q-fnq-45", "q-fnq-47", "q-fnq-48", "q-fnq-53", "q-fnq-54", "q-fnq-55", "q-fnq-56", "q-fnq-57", "q-fnq-58", "q-fnq-74", "q-fnq-75", "q-fnq-76", "q-fnq-78", "q-fnq-79", "q-fnq-81", "q-fnq-83", "q-fnq-85", "q-fnq-86", "q-fnq-88", "q-fnq-89", "q-fnq-90", "q-fnq-91", "q-fnq-94", "q-fnq-95", "q-fnq-96", "q-fnq-97", "q-fnq-99", "q-fnq-100", "q-fnq-101", "q-fnq-102", "q-fnq-103", "q-fnq-104", "q-fnq-105"]};</script>
+<link rel="stylesheet" href="assets/clean.css">
+<script src="assets/clean.js" defer></script>
+<link rel="stylesheet" href="assets/legacy-tailwind.css"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"></head>
+<body class="bg-gray-900 text-gray-300">
+
+    <!-- Score Tracker -->
+    <div id="score-tracker">Revealed: <span id="score-num">0</span> answers</div>
+
+    <div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-7xl">
+         <a href="python.html" class="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-lg bg-gray-700 hover:bg-blue-600 text-white font-semibold shadow transition-colors duration-200">
+            &larr; Python Home
+        </a>
+        <header class="text-center mb-10">
+            <h1 class="text-3xl sm:text-4xl font-bold text-white">Python Function Exercises</h1>
+            <p class="text-lg text-gray-400 mt-2">Test your knowledge on Python functions.</p>
+        </header>
+
+        <div class="flex flex-col md:flex-row gap-8">
+            <!-- Sidebar Navigation -->
+            <aside class="w-full md:w-1/4 self-start sidebar-sticky">
+                <div class="bg-gray-800 p-6 rounded-xl shadow-2xl relative">
+                     <div id="progress-bar"></div>
+                     <h2 class="text-xl font-bold mb-4 text-white pt-2">Question Types</h2>
+                     <nav id="sidebar-nav">
+                        <a class="tab-link active" data-target="mcqs">Multiple Choice Questions</a>
+                        <a class="tab-link" data-target="fill-in-the-blanks">Fill in the Blanks</a>
+                        <a class="tab-link" data-target="true-false">True/False</a>
+                        <a class="tab-link" data-target="assertions-reasons">Assertion and Reasoning</a>
+                        <a class="tab-link" data-target="output-based">Output-Based Questions</a>
+                        <a class="tab-link" data-target="programming">Programming Questions</a>
+                        <a class="tab-link" data-target="syntactical">Syntactical & Conceptual</a>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="w-full md:w-3/4">
+                <!-- MCQ Section -->
+                <section id="mcqs" class="content-section active bg-gray-800 p-6 sm:p-8 rounded-xl shadow-2xl space-y-12">
+                     <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-6 text-white">Multiple Choice Questions</h2>
+                     <ol class="list-decimal list-inside space-y-6">
+                        <li id="q-fnq-1">What is the default return value for a function that does not return any value explicitly? <ul class="list-disc list-inside ml-6 mt-2 text-gray-400"><li>(a) None</li><li>(b) int</li><li>(c) double</li><li>(d) null</li></ul> <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Solution:</strong> (a) None</div> </li>
+                        <li id="q-fnq-2">Which of the following items are present in the function header? <ul class="list-disc list-inside ml-6 mt-2 text-gray-400"><li>(a) function name only</li><li>(b) both function name and parameter list</li><li>(c) parameter list only</li><li>(d) return value</li></ul> <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Solution:</strong> (b) both function name and parameter list</div> </li>
+                        <li id="q-fnq-3">Which of the following keywords marks the beginning of the function block? <ul class="list-disc list-inside ml-6 mt-2 text-gray-400"><li>(a) func</li><li>(b) define</li><li>(c) def</li><li>(d) function</li></ul> <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Solution:</strong> (c) def</div> </li>
+                        <li id="q-fnq-4">What is the name given to that area of memory, where the system stores the parameters and local variables of a function call? <ul class="list-disc list-inside ml-6 mt-2 text-gray-400"><li>(a) a heap</li><li>(b) storage area</li><li>(c) a stack</li><li>(d) an array</li></ul> <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Solution:</strong> (c) a stack</div> </li>
+                        <li id="q-fnq-5">Which indented function body makes this script print exactly <code>5</code>?<pre><code class="language-python">def f(number):
+    # Insert one statement here
+    pass
+print(f(5))</code></pre><ul class="opts"><li>(a) return "number"</li><li>(b) print(number)</li><li>(c) print("number")</li><li>(d) return number</li></ul><button class="toggle-solution-btn">Show Answer</button><div class="solution"><strong>Answer: (d)</strong> Replace <code>pass</code> with <code>return number</code>. Printing inside the function would also leave the outer print to display None.</div></li>
+                        <li id="q-fnq-6">Which of the following function headers is correct? <ul class="list-disc list-inside ml-6 mt-2 text-gray-400"><li>(a) def f(a=1,b):</li><li>(b) def f(a=1,b,c=2):</li><li>(c) def f(a=1, b=1, c=2):</li><li>(d) def f(a=1, b=1, c=2,d);</li></ul> <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Solution:</strong> (c) def f(a=1, b=1, c=2):</div> </li>
+                        <li id="q-fnq-7">Which of the following statements is not true for parameter passing to functions? <ul class="list-disc list-inside ml-6 mt-2 text-gray-400"><li>(a) You can pass positional arguments in any order.</li><li>(b) You can pass keyword arguments in any order.</li><li>(c) You can call a function with positional and keyword arguments.</li><li>(d) Positional arguments must be before keyword arguments in a function call.</li></ul> <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Solution:</strong> (a) You can pass positional arguments in any order.</div> </li>
+                        <li id="q-fnq-8">Which of the following is not correct in the context of Positional and Default parameters in Python functions? <ul class="list-disc list-inside ml-6 mt-2 text-gray-400"><li>(a) Default parameters must occur to the right of Positional parameters.</li><li>(b) Positional parameters must occur to the right of Default parameters.</li><li>(c) Positional parameters must occur to the left of Default parameters.</li><li>(d) All parameters to the right of a Default parameter must also have Default values.</li></ul> <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Solution:</strong> (b) Positional parameters must occur to the right of Default parameters.</div> </li>
+                        <li id="q-fnq-9">Which of the following is not correct in the context of the scope of variables? <ul class="list-disc list-inside ml-6 mt-2 text-gray-400"><li>(a) Global keyword is used to change the value of a global variable in a local scope.</li><li>(b) Local keyword is used to change the value of a local variable in a global scope.</li><li>(c) Global variables can be accessed without using the global keyword in a local scope.</li><li>(d) Local variables cannot be used outside its scope.</li></ul> <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Solution:</strong> (b) Local keyword is used to change the value of a local variable in a global scope.</div> </li>
+                        <li id="q-fnq-10">Which of the following function calls can be used to invoke the following function header? <code>def test(a,b,c,d):</code> (Select all that apply.) <ul class="list-disc list-inside ml-6 mt-2 text-gray-400"><li>(a) test(1,2,3,4)</li><li>(b) test(a=1,2,3,4)</li><li>(c) test(a = 1, b = 2, c=3, 4)</li><li>(d) test(a = 1, b = 2, c = 3, d = 4)</li></ul> <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Solution:</strong> (a) test(1,2,3,4) and (d) test(a = 1, b = 2, c = 3, d = 4)</div> </li>
+                        <li id="q-fnq-11">Which of the following function calls will cause an Error while invoking the following function header? <code>def test(a,b,c,d):</code> (Select all that apply.) <ul class="list-disc list-inside ml-6 mt-2 text-gray-400"><li>(a) test(1,2,3,4)</li><li>(b) test(a=1,2,3,4)</li><li>(c) test(a = 1, b = 2, c=3, 4)</li><li>(d) test(a=1,b=2, c=3, d=4)</li></ul> <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Solution:</strong> (b) test(a=1,2,3,4) and (c) test(a = 1, b = 2, c=3, 4) (Positional argument cannot follow keyword argument)</div> </li>
+                        <li id="q-fnq-12">For a function header as follows: <code>def calc(X, Y=20):</code> Which of the following function calls will give an error? <ul class="list-disc list-inside ml-6 mt-2 text-gray-400"><li>(a) calc(15,25)</li><li>(b) calc(X=15,Y=25)</li><li>(c) calc(Y=25)</li><li>(d) calc(X=25)</li></ul> <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Solution:</strong> (c) calc(Y=25) (Missing required positional argument 'X')</div> </li>
+                        <li id="q-fnq-13">What is a variable defined outside all the functions referred to as? <ul class="list-disc list-inside ml-6 mt-2 text-gray-400"><li>(a) A static variable</li><li>(b) A global variable</li><li>(c) A local variable</li><li>(d) An automatic variable</li></ul> <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Solution:</strong> (b) A global variable</div> </li>
+                        <li id="q-fnq-14">What is a variable defined inside a function referred to as? <ul class="list-disc list-inside ml-6 mt-2 text-gray-400"><li>(a) A static variable</li><li>(b) A global variable</li><li>(c) A local variable</li><li>(d) An automatic variable</li></ul> <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Solution:</strong> (c) A local variable</div> </li>
+                        <li id="q-fnq-15">Carefully observe the code and give the answer. <pre><code>def function1(a):
+a=a+'1'
+a=a*2
+
+function1("hello")</code></pre> <ul class="list-disc list-inside ml-6 mt-2 text-gray-400"><li>(a) indentation Error</li><li>(b) cannot perform mathematical operation on strings</li><li>(c) hello2</li><li>(d) hello2hello2</li></ul> <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Solution:</strong> (a) indentation Error. The body of <code>function1</code> is not indented, so Python raises <code>IndentationError: expected an indented block</code>. If the body is indented, the code runs but prints nothing (there is no <code>return</code> or <code>print</code>). If you also add <code>return a</code> and call <code>print(function1("hello"))</code>, the output is <code>hello1hello1</code>.</div> </li>
+                        <li id="q-fnq-16">What is the result of this code? <pre><code>def print_double(x):
+    print(2**x)
+
+print_double(3)</code></pre> <ul class="list-disc list-inside ml-6 mt-2 text-gray-400"><li>(a) 8</li><li>(b) 6</li><li>(c) 4</li><li>(d) 10</li></ul> <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Solution:</strong> (a) 8</div> </li>
+                        <li id="q-fnq-17">What is the order of resolving the scope of a name in a Python program? (L: Local namespace, E: Enclosing namespace, B: Built-In Namespace, G: Global namespace) <ul class="list-disc list-inside ml-6 mt-2 text-gray-400"><li>(a) BGEL</li><li>(b) LEGB</li><li>(c) GEBL</li><li>(d) LBEG</li></ul> <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Solution:</strong> (b) LEGB</div> </li>
+                        <li id="q-fnq-18">Which of the given argument types can be skipped from a function call? <ul class="list-disc list-inside ml-6 mt-2 text-gray-400"><li>(a) positional arguments</li><li>(b) keyword arguments</li><li>(c) named arguments</li><li>(d) default arguments</li></ul> <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Solution:</strong> (d) default arguments</div> </li>
+                        <li id="q-fnq-76">Which of the following is a function defined in a module, and therefore needs an <code>import</code> statement before use? <ul class="list-disc list-inside ml-6 mt-2 text-gray-400"><li>(a) len()</li><li>(b) print()</li><li>(c) math.sqrt()</li><li>(d) input()</li></ul> <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Answer: (c)</strong> <code>sqrt()</code> belongs to the <code>math</code> module. <code>len()</code>, <code>print()</code> and <code>input()</code> are built-in functions that are always available.</div> </li>
+                        <li id="q-fnq-77">What is the output of the following code? <pre><code>def f(x, y=2):
+    return x ** y
+print(f(3), f(2, 3))</code></pre> <ul class="list-disc list-inside ml-6 mt-2 text-gray-400"><li>(a) 9 8</li><li>(b) 6 8</li><li>(c) 9 6</li><li>(d) Error</li></ul> <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Answer: (a)</strong> <code>f(3)</code> uses the default <code>y=2</code>: 3**2 = 9. <code>f(2, 3)</code> gives 2**3 = 8.</div> </li>
+                        <li id="q-fnq-78">What happens when the following code is run? <pre><code>x = 5
+def show():
+    print(x)
+    x = 10
+show()</code></pre> <ul class="list-disc list-inside ml-6 mt-2 text-gray-400"><li>(a) 5 is printed</li><li>(b) 10 is printed</li><li>(c) UnboundLocalError is raised</li><li>(d) None is printed</li></ul> <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Answer: (c)</strong> Because <code>x</code> is assigned inside <code>show()</code>, Python treats <code>x</code> as local in the whole function. <code>print(x)</code> runs before the local <code>x</code> gets a value, so <code>UnboundLocalError</code> is raised. Writing <code>global x</code> as the first line of the function would remove the error.</div> </li>
+                        <li id="q-fnq-79">Study the following code. Which of the outputs (a)–(d) is possible? <pre><code>import random
+AR = [20, 30, 40, 50, 60, 70]
+FROM = random.randint(1, 3)
+TO = random.randint(2, 4)
+for K in range(FROM, TO + 1):
+    print(AR[K], end=&quot;#&quot;)</code></pre> <ul class="list-disc list-inside ml-6 mt-2 text-gray-400"><li>(a) 10#40#70#</li><li>(b) 30#40#50#</li><li>(c) 50#60#70#</li><li>(d) 40#50#70#</li></ul> <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Answer: (b)</strong> FROM can be 1, 2 or 3 and TO can be 2, 3 or 4, so K can only take values from 1 to 4 and the printed values come from AR[1]..AR[4] = 30, 40, 50, 60 in order. 30#40#50# (FROM=1, TO=3) is possible. 10 is not in AR, 70 is AR[5] which K can never reach, and 40#50#70# skips 60.</div> </li>
+                        <li id="q-fnq-80">What is the output of the following code? <pre><code>def f():
+    return 1, 2, 3
+x = f()
+print(type(x))</code></pre> <ul class="list-disc list-inside ml-6 mt-2 text-gray-400"><li>(a) &lt;class 'list'&gt;</li><li>(b) &lt;class 'int'&gt;</li><li>(c) &lt;class 'tuple'&gt;</li><li>(d) Error: a function can return only one value</li></ul> <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Answer: (c)</strong> Comma-separated values after <code>return</code> are packed into a tuple, so <code>x</code> is <code>(1, 2, 3)</code>.</div> </li>
+                        <li id="q-fnq-81">What is the output of the following code? <pre><code>def modify(L):
+    L.append(4)
+    L = [9]
+    L.append(5)
+A = [1, 2]
+modify(A)
+print(A)</code></pre> <ul class="list-disc list-inside ml-6 mt-2 text-gray-400"><li>(a) [1, 2]</li><li>(b) [1, 2, 4]</li><li>(c) [9, 5]</li><li>(d) [1, 2, 4, 9, 5]</li></ul> <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Answer: (b)</strong> <code>L.append(4)</code> changes the same list object that <code>A</code> refers to. <code>L = [9]</code> only makes the local name <code>L</code> point to a new list, so later changes do not affect <code>A</code>.</div> </li>
+                     </ol>
+                </section>
+                
+                <section id="fill-in-the-blanks" class="content-section bg-gray-800 p-6 sm:p-8 rounded-xl shadow-2xl space-y-12">
+                     <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-6 text-white">Fill in the Blanks</h2>
+                     <ol class="list-decimal list-inside space-y-4">
+                        <li id="q-fnq-19">A _______________ is a subprogram that acts on data and often returns a value. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Answer:</strong> function</div> </li>
+                        <li id="q-fnq-20">Python names the top-level segment (main program) as _______________ segment. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Answer:</strong> __main__</div> </li>
+                        <li id="q-fnq-21">In Python, program execution begins with the first statement of the _______________ segment. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Answer:</strong> __main__</div> </li>
+                        <li id="q-fnq-22">The values being passed through a function-call statement are called _______________. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Answer:</strong> arguments</div> </li>
+                        <li id="q-fnq-23">The values received in the function definition/header are called _______________. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Answer:</strong> parameters</div> </li>
+                        <li id="q-fnq-24">A parameter having a default value in the function header is known as a _______________. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Answer:</strong> default parameter</div> </li>
+                        <li id="q-fnq-25">A _______________ argument can be skipped in the function call statement. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Answer:</strong> default</div> </li>
+                        <li id="q-fnq-26">_______________ arguments are the named arguments with assigned values being passed in the function call statement. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Answer:</strong> Keyword</div> </li>
+                        <li id="q-fnq-27">A void function also returns a _______________ value to its caller. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Answer:</strong> None</div> </li>
+                        <li id="q-fnq-28">By default, Python names the segment with top-level statements (main program) as _______________. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Answer:</strong> __main__</div> </li>
+                        <li id="q-fnq-29">The _______________ refers to the order in which statements are executed during a program run. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Answer:</strong> flow of execution</div> </li>
+                        <li id="q-fnq-30">The default value for a parameter is defined in the function _______________. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Answer:</strong> header</div> </li>
+                        <li id="q-fnq-82">Functions such as <code>len()</code>, <code>input()</code> and <code>print()</code>, which can be used without importing any module, are called _______________ functions. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Answer:</strong> built-in</div> </li>
+                        <li id="q-fnq-83">The _______________ statement is written inside a function to rebind a global variable name defined at module level. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Answer:</strong> global</div> </li>
+                     </ol>
+                </section>
+
+                <section id="true-false" class="content-section bg-gray-800 p-6 sm:p-8 rounded-xl shadow-2xl space-y-12">
+                     <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-6 text-white">True/False Questions</h2>
+                     <ol class="list-decimal list-inside space-y-4">
+                        <li id="q-fnq-31">Non-default arguments can be placed before or after a default argument in a function definition. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Answer:</strong> False</div> </li>
+                        <li id="q-fnq-32">A parameter having a default value in the function header is known as a default parameter. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Answer:</strong> True</div> </li>
+                        <li id="q-fnq-33">While defining a function in Python, the positional parameters in the function header must always be written after the default parameters. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Answer:</strong> False</div> </li>
+                        <li id="q-fnq-34">The first line of a function definition that begins with the keyword def and ends with a colon (:), is also known as the function header. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Answer:</strong> True</div> </li>
+                        <li id="q-fnq-35">Variables that are listed within the parentheses of a function header are called function variables. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Answer:</strong> False (They are called parameters or formal arguments)</div> </li>
+                        <li id="q-fnq-36">In Python, program execution begins with the first statement of the __main__ segment. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Answer:</strong> True</div> </li>
+                        <li id="q-fnq-37">Default parameters cannot be skipped in a function call. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Answer:</strong> False</div> </li>
+                        <li id="q-fnq-38">The default values for parameters are considered only if no value is provided for that parameter in the function call statement. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Answer:</strong> True</div> </li>
+                        <li id="q-fnq-39">A python function may return multiple values. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Answer:</strong> True</div> </li>
+                        <li id="q-fnq-40">A void function also returns a value, i.e., None, to its caller. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Answer:</strong> True</div> </li>
+                        <li id="q-fnq-41">Variables defined inside functions can have a global scope. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Answer:</strong> True, if the global keyword is used</div> </li>
+                        <li id="q-fnq-42">A local variable having the same name as that of a global variable hides the global variable in its function. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Answer:</strong> True</div> </li>
+                        <li id="q-fnq-84">In a Python script, a function can be called before its name has been bound by executing its <code>def</code> statement, assuming no earlier binding of that name. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Answer:</strong> False — Python runs a script from top to bottom. A function exists only after its <code>def</code> statement has been executed, so calling it earlier raises <code>NameError</code>.</div> </li>
+                        <li id="q-fnq-85">Changes made to a list (for example with <code>append()</code>) inside a function are visible in the calling program. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Answer:</strong> True — A list is mutable and the parameter refers to the same list object. (Assigning a new list to the parameter, however, does not change the caller's list.)</div> </li>
+                     </ol>
+                </section>
+
+                <section id="assertions-reasons" class="content-section bg-gray-800 p-6 sm:p-8 rounded-xl shadow-2xl space-y-12">
+                     <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-6 text-white">Assertion and Reasoning</h2>
+                     <ol class="list-decimal list-inside space-y-6">
+                        <li id="q-fnq-43"><strong>Assertion:</strong> A function is a subprogram. <br> <strong>Reason:</strong> A function exists within a program and works within it when called. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Solution:</strong> (a) Both A and R are true and R is the correct explanation of A.</div> </li>
+                        <li id="q-fnq-44"><strong>Assertion:</strong> In an ordinary call, a positional argument cannot follow a keyword argument.<br><strong>Reason:</strong> Python matches keyword arguments to parameter names.<button class="toggle-solution-btn">Show Answer</button><div class="solution"><strong>Answer: (b)</strong> Both are true, but name matching does not itself explain the syntax restriction.</div></li>
+                        <li id="q-fnq-45"><strong>Assertion:</strong> A parameter having a default in the function header becomes optional in the function call. <br> <strong>Reason:</strong> A function call may or may not have values for default arguments. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Solution:</strong> (a) Both A and R are true and R is the correct explanation of A.</div> </li>
+                        <li id="q-fnq-46"><strong>Assertion (A):</strong> Positional arguments in Python functions must be passed in the exact order in which they are defined in the function signature. <br> <strong>Reasoning (R):</strong> This is because Python functions automatically assign default values to positional arguments. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Solution:</strong> (c) A is true but R is false. (Python does not automatically assign default values to positional arguments; they are required.)</div> </li>
+                        <li id="q-fnq-47"><strong>Assertion:</strong> A variable declared inside a function cannot be used outside it. <br> <strong>Reason:</strong> A variable created inside a function has a function scope. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Solution:</strong> (a) Both A and R are true and R is the correct explanation of A.</div> </li>
+                        <li id="q-fnq-48"><strong>Assertion:</strong> A variable not declared inside a function can still be used inside the function if it is declared at a higher scope level. <br> <strong>Reason:</strong> Python resolves a name using the LEGB rule where it checks in Local, Enclosing, Global, and Built-in scopes, in the given order. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Solution:</strong> (a) Both A and R are true and R is the correct explanation of A.</div> </li>
+                        <li id="q-fnq-49"><strong>Assertion:</strong> A parameter having a default value in the function header is known as a default parameter. <br> <strong>Reason:</strong> The default values for parameters are considered only if no value is provided for that parameter in the function call statement. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Solution:</strong> (a) Both A and R are true and R is the correct explanation of A.</div> </li>
+                        <li id="q-fnq-50"><strong>Assertion:</strong> A function declaring a variable having the same name as a global variable cannot use that global variable. <br> <strong>Reason:</strong> A local variable having the same name as a global variable hides the global variable in its function. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Solution:</strong> (a) Both A and R are true and R is the correct explanation of A.</div> </li>
+                        <li id="q-fnq-51"><strong>Assertion:</strong> If the arguments in a function call statement match the number and order of arguments as defined in the function definition, such arguments are called positional arguments. <br> <strong>Reasoning:</strong> During a function call, the argument list first contains default argument(s) followed by positional argument(s). <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Solution:</strong> (c) A is true but R is false. (The reasoning is incorrect; positional arguments must come before any keyword/default arguments in a function call).</div> </li>
+                        <li id="q-fnq-52"><strong>Assertion (A):</strong> To use a function from a particular module, we need to import the module. <br> <strong>Reason (R):</strong> An import statement can be written anywhere in the program before using a function from that module. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Solution:</strong> (b) Both A and R are true but R is not the correct explanation of A. (While both statements are true, the reason doesn't fully explain the assertion. The assertion is true because importing brings the module's definitions into the current namespace.)</div> </li>
+                        <li id="q-fnq-86"><strong>Assertion (A):</strong> If an integer variable is passed to a function and the function adds 10 to its parameter, the value of the variable in the calling program does not change. <br> <strong>Reason (R):</strong> Integers are immutable; the assignment inside the function makes the local parameter refer to a new integer object. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Solution:</strong> (a) Both A and R are true and R is the correct explanation of A.</div> </li>
+                        <li id="q-fnq-87"><strong>Assertion (A):</strong> A function with the statement <code>return a, b</code> returns a tuple. <br> <strong>Reason (R):</strong> Python packs comma-separated values into a tuple. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Solution:</strong> (a) Both A and R are true and R is the correct explanation of A.</div> </li>
+                     </ol>
+                </section>
+                
+                <section id="output-based" class="content-section bg-gray-800 p-6 sm:p-8 rounded-xl shadow-2xl space-y-12">
+                     <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-6 text-white">Output-Based Questions</h2>
+                     <ol class="list-decimal list-inside space-y-6">
+                        <li id="q-fnq-53">Find the output of the following function: <pre><code>def f1(a,b):
+    c=min(a,b)
+    d=a>c
+    return d
+#main
+x=f1(5,2.)
+y=f1(4,7)
+print(x+y)</code></pre> <button class="toggle-solution-btn">Show Solution</button> <div class="solution">x = f1(5, 2.): c becomes 2.0. d becomes True. x is True.<br>y = f1(4, 7): c becomes 4. d becomes False. y is False.<br>print(x + y) is True + False or 1 + 0.<br><strong>Output:</strong> 1</div> </li>
+                        <li id="q-fnq-54">Find the output of the following function: <pre><code>def f2(a,b):
+    if a==b:
+       return a+b
+    else:
+       return a-b
+    return 2*(a+b)
+#main
+x=f2(2*2,3+1)
+y=f2(4+2,5*2)
+print(x-y)</code></pre> <button class="toggle-solution-btn">Show Solution</button> <div class="solution">x = f2(4, 4): a==b is true, returns 4+4=8.<br>y = f2(6, 10): a==b is false, returns 6-10=-4.<br>print(x-y) is 8 - (-4).<br><strong>Output:</strong> 12</div> </li>
+                        <li id="q-fnq-55">Find the output of the following function: <pre><code>def f3(a,b):
+    k=1
+    p=2
+    return k>a, p>b
+#main
+t1=f3(2,-2)
+t2=f3(3,-3)
+print(t1[1]+t2[0])</code></pre> <button class="toggle-solution-btn">Show Solution</button> <div class="solution">t1 = f3(2, -2) returns (False, True).<br>t2 = f3(3, -3) returns (False, True).<br>print(t1[1] + t2[0]) is True + False or 1 + 0.<br><strong>Output:</strong> 1</div></li>
+                        <li id="q-fnq-56">Find the output of the function calls: <pre><code>def f(w, x=2, y=10, z=5):
+    v = w * (x + y) * z // 3
+    return v
+print(f(2, 4))
+print(f(y=2, z=1, w=2, x=1))
+print(f(1, y=1, x=3))</code></pre> <button class="toggle-solution-btn">Show Solution</button> <div class="solution">print(f(2, 4)): v = 2 * (4 + 10) * 5 // 3 -> 140 // 3. <strong>Output: 46</strong><br>print(f(y=2, z=1, w=2, x=1)): v = 2 * (1 + 2) * 1 // 3 -> 6 // 3. <strong>Output: 2</strong><br>print(f(1, y=1, x=3)): v = 1 * (3 + 1) * 5 // 3 -> 20 // 3. <strong>Output: 6</strong></div> </li>
+                        <li id="q-fnq-57">Find the output of the following code: <pre><code>def fx1():
+    global a
+    b=8
+    a=2*a+b
+    b=a+b
+    print(a,b)
+#main
+a=4
+b=3
+fx1()
+print(a,b)</code></pre> <button class="toggle-solution-btn">Show Solution</button> <div class="solution">The first print (inside fx1) is 16 24.<br>The second print (in main) is 16 3.<br><strong>Output:</strong><pre><code>16 24
+16 3</code></pre></div></li>
+                        <li id="q-fnq-58">Find the output of the following code: <pre><code>def fx2(T):
+    T[1]=3
+    T.extend([2,1])
+    T.remove(1)
+    Z=T.pop()
+#main
+X=[1,4]
+fx2(X)
+print(X)</code></pre> <button class="toggle-solution-btn">Show Solution</button> <div class="solution">X starts as [1,4]. After fx2(X) is called, X is modified to [3, 2].<br><strong>Output:</strong> [3, 2]</div></li>
+                        <li id="q-fnq-59">Find the output of the following: <pre><code>print('cataclysmic'.split('c'))
+print([2, 7, 4, 9, 3, 2, 8, 5][1:6:2])</code></pre> <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><strong>Output:</strong> ['', 'ata', 'lysmi', '']<br>[7, 9, 2]</div></li>
+                        <li id="q-fnq-88">Find the output of the following code: <pre><code>def Change(P, Q=30):
+    P = P + Q
+    Q = P - Q
+    print(P, &quot;#&quot;, Q)
+    return P
+
+R = 150
+S = 100
+R = Change(R, S)
+print(R, &quot;#&quot;, S)
+S = Change(S)</code></pre> <button class="toggle-solution-btn">Show Solution</button> <div class="solution">Change(150, 100): P = 250, Q = 250 - 100 = 150 → prints 250 # 150 and returns 250, so R = 250.<br>print(R, "#", S) → 250 # 100.<br>Change(100) uses the default Q = 30: P = 130, Q = 130 - 30 = 100 → prints 130 # 100.<br><strong>Output:</strong><pre><code>250 # 150
+250 # 100
+130 # 100</code></pre></div> </li>
+                        <li id="q-fnq-89">Find the output of the following code: <pre><code>def fun(s):
+    k = len(s)
+    m = &quot;&quot;
+    for i in range(0, k):
+        if s[i].isupper():
+            m = m + s[i].lower()
+        elif s[i].isalpha():
+            m = m + s[i].upper()
+        else:
+            m = m + &quot;bb&quot;
+    print(m)
+
+fun(&quot;school2@com&quot;)</code></pre> <button class="toggle-solution-btn">Show Solution</button> <div class="solution">Lowercase letters become uppercase. The two non-letters '2' and '@' are each replaced by "bb", giving SCHOOL + bbbb + COM.<br><strong>Output:</strong><pre><code>SCHOOLbbbbCOM</code></pre></div> </li>
+                        <li id="q-fnq-90">Find the output of the following code: <pre><code>def func():
+    a = 20
+    print(&quot;Inside:&quot;, a)
+
+a = 10
+func()
+print(&quot;Outside:&quot;, a)</code></pre> <button class="toggle-solution-btn">Show Solution</button> <div class="solution">The <code>a = 20</code> inside <code>func()</code> creates a new local variable that hides the global <code>a</code> only inside the function. The global <code>a</code> stays 10.<br><strong>Output:</strong><pre><code>Inside: 20
+Outside: 10</code></pre></div> </li>
+                        <li id="q-fnq-91">Find the output of the following code: <pre><code>def update(n, L):
+    n = n + 10
+    L[0] = L[0] + 10
+
+num = 5
+lst = [5, 6]
+update(num, lst)
+print(num, lst)</code></pre> <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><code>n = n + 10</code> rebinds the local name only (integers are immutable), so <code>num</code> stays 5. <code>L[0] = ...</code> changes the list object itself, which <code>lst</code> also refers to.<br><strong>Output:</strong><pre><code>5 [15, 6]</code></pre></div> </li>
+                        <li id="q-fnq-92">Find the output of the following code: <pre><code>def calc(a, b=5):
+    s = a + b
+    d = a - b
+    return s, d
+
+x, y = calc(10)
+print(x, y)
+t = calc(b=2, a=7)
+print(t)</code></pre> <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><code>calc(10)</code> uses b = 5 and returns (15, 5), which is unpacked into x and y. <code>calc(b=2, a=7)</code> uses keyword arguments and the returned tuple (9, 5) is printed as a tuple.<br><strong>Output:</strong><pre><code>15 5
+(9, 5)</code></pre></div> </li>
+                        <li id="q-fnq-93">Find the output of the following code: <pre><code>count = 0
+def increment(step=1):
+    global count
+    count = count + step
+    return count
+
+increment()
+increment(5)
+print(increment(), count)</code></pre> <button class="toggle-solution-btn">Show Solution</button> <div class="solution">Because of <code>global count</code>, every call changes the global variable: 0 → 1 → 6 → 7. The last call returns 7 and count is also 7.<br><strong>Output:</strong><pre><code>7 7</code></pre></div> </li>
+                     </ol>
+                </section>
+
+                <section id="programming" class="content-section bg-gray-800 p-6 sm:p-8 rounded-xl shadow-2xl space-y-12">
+                     <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-6 text-white">Programming Questions</h2>
+                     <ol class="list-decimal list-inside space-y-6">
+                        <li id="q-fnq-60">Write a program to input n numbers in a list. Remove the duplicate values and print a fresh list. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><pre><code>def remove_duplicate(lst):
+    fresh = []
+    for item in lst:
+        if item not in fresh:      # keep only the first occurrence
+            fresh.append(item)
+    return fresh
+
+n = int(input("How many numbers? "))
+lst = []
+for i in range(n):
+    lst.append(int(input("Enter number: ")))
+
+print("Original list =", lst)
+print("Fresh list    =", remove_duplicate(lst))
+
+# Sample run with 1, 2, 2, 3, 4, 5, 6, 4, 1:
+# Original list = [1, 2, 2, 3, 4, 5, 6, 4, 1]
+# Fresh list    = [1, 2, 3, 4, 5, 6]</code></pre></div> </li>
+                        <li id="q-fnq-61">Write a Python function to count the number of strings from a given list of strings. The string length is 2 or more and the first and last characters are the same. <br>Sample List: ['abc', 'xyz', 'aba', '1221'] -> Expected Result: 2 <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><pre><code>def count_matching_strings(string_list):
+    count = 0
+    for s in string_list:
+        if len(s) >= 2 and s[0] == s[-1]:
+            count += 1
+    return count
+
+sample_list = ['abc', 'xyz', 'aba', '1221']
+result = count_matching_strings(sample_list)
+print(f"Sample List: {sample_list}")
+print(f"Expected Result: {result}")</code></pre></div> </li>
+                        <li id="q-fnq-62">Write a Python function to get a list, sorted in increasing order by the last element in each tuple from a given list of non-empty tuples. <br>Sample List: [(2, 5), (1, 2), (4, 4), (2, 3), (2, 1)] -> Expected Result: [(2, 1), (1, 2), (2, 3), (4, 4), (2, 5)] <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><pre><code>def sorted_lst(lst):
+    for i in range(len(lst)-1):
+        for j in range(len(lst)-1):
+            if lst[j][-1] > lst[j+1][-1]:
+                lst[j], lst[j+1] = lst[j+1], lst[j]
+
+lst = [(2, 5), (1, 2), (4, 4), (2, 3), (2, 1)]
+sorted_lst(lst)
+print(lst)</code></pre></div></li>
+                        <li id="q-fnq-63">Write a Python program to find the list of words that are longer than n from a given list of words. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><pre><code>def find_long_words(word_list, n):
+    long_words = []
+    for word in word_list:
+        if len(word) > n:
+            long_words.append(word)
+    return long_words
+
+words = ["apple", "banana", "kiwi", "strawberry", "orange"]
+n = 5
+result = find_long_words(words, n)
+print(f"Words longer than {n}: {result}")</code></pre></div></li>
+                        <li id="q-fnq-64">Write a Python program to print a specified list after removing the 0th, 4th, and 5th elements. <br>Sample List: ['Red', 'Green', 'White', 'Black', 'Pink', 'Yellow'] -> Expected Output: ['Green', 'White', 'Black'] <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><pre><code>my_list = ['Red', 'Green', 'White', 'Black', 'Pink', 'Yellow']
+filtered_list = []
+for i in range(len(my_list)):
+    if i != 0 and i != 4 and i != 5:
+        filtered_list.append(my_list[i])
+print("Updated list:", filtered_list)</code></pre></div></li>
+                        <li id="q-fnq-65">Write a Python program to check if each number is prime in a given list of numbers. Return True if all numbers are prime otherwise False. <br>Sample Data: ([0, 3, 4, 7, 9]) -> False, ([3, 5, 7, 13]) -> True, ([1, 5, 3]) -> False <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><pre><code>def is_prime(n):
+    if n <= 1:
+        return False
+    for i in range(2, int(n**0.5) + 1):
+        if n % i == 0:
+            return False
+    return True
+
+def all_are_prime(num_list):
+    for i in num_list:
+        if not is_prime(i):
+            return False
+    return True
+
+print(f"([0, 3, 4, 7, 9]) -> {all_are_prime([0, 3, 4, 7, 9])}")
+print(f"([3, 5, 7, 13]) -> {all_are_prime([3, 5, 7, 13])}")
+print(f"([1, 5, 3]) -> {all_are_prime([1, 5, 3])}")</code></pre></div></li>
+
+                        <li id="q-fnq-66">Write a Python function <code>factorial(n)</code> to return the factorial of a given non-negative integer <code>n</code> using recursion. <br>Sample: factorial(5) -> 120, factorial(0) -> 1 <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><pre><code>def factorial(n):
+    if n == 0 or n == 1:
+        return 1
+    return n * factorial(n - 1)
+
+print(factorial(5))   # 120
+print(factorial(0))   # 1
+print(factorial(6))   # 720</code></pre></div></li>
+
+                        <li id="q-fnq-67">Write a Python function to print the first <code>n</code> terms of the Fibonacci series. <br>Sample: fibonacci(7) -> 0 1 1 2 3 5 8 <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><pre><code>def fibonacci(n):
+    a, b = 0, 1
+    for i in range(n):
+        print(a, end=" ")
+        a, b = b, a + b
+
+fibonacci(7)   # 0 1 1 2 3 5 8</code></pre></div></li>
+
+                        <li id="q-fnq-68">Write a Python function to check whether a given string is a palindrome or not. (Do not use string slicing.) <br>Sample: isPalindrome("madam") -> True, isPalindrome("python") -> False <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><pre><code>def isPalindrome(s):
+    s = s.lower()
+    left, right = 0, len(s) - 1
+    while left < right:
+        if s[left] != s[right]:
+            return False
+        left += 1
+        right -= 1
+    return True
+
+print(isPalindrome("madam"))   # True
+print(isPalindrome("Racecar")) # True
+print(isPalindrome("python"))  # False</code></pre></div></li>
+
+                        <li id="q-fnq-69">Write a Python function that counts and returns the number of vowels and consonants in a given string. <br>Sample: count_vc("Hello World") -> Vowels: 3, Consonants: 7 <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><pre><code>def count_vc(s):
+    vowels = 0
+    consonants = 0
+    for ch in s.lower():
+        if ch.isalpha():
+            if ch in 'aeiou':
+                vowels += 1
+            else:
+                consonants += 1
+    return vowels, consonants
+
+v, c = count_vc("Hello World")
+print(f"Vowels: {v}, Consonants: {c}")   # Vowels: 3, Consonants: 7</code></pre></div></li>
+
+                        <li id="q-fnq-70">Write a Python function to find the second largest element in a list. <br>Sample: second_largest([10, 20, 4, 45, 99]) -> 45 <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><pre><code>def second_largest(lst):
+    first = second = None
+    for num in lst:
+        if first is None or num > first:
+            second = first
+            first = num
+        elif num != first and (second is None or num > second):
+            second = num
+    return second
+
+print(second_largest([10, 20, 4, 45, 99]))  # 45
+print(second_largest([3, 3, 3, 5]))         # 3</code></pre></div></li>
+
+                        <li id="q-fnq-71">Write a Python function to perform a <strong>linear search</strong> on a list. The function should return the index of the element if found, otherwise return -1. <br>Sample: linear_search([5, 3, 8, 1, 9], 8) -> 2, linear_search([5, 3, 8], 7) -> -1 <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><pre><code>def linear_search(lst, target):
+    for i in range(len(lst)):
+        if lst[i] == target:
+            return i
+    return -1
+
+print(linear_search([5, 3, 8, 1, 9], 8))   # 2
+print(linear_search([5, 3, 8, 1, 9], 7))   # -1</code></pre></div></li>
+
+                        <li id="q-fnq-72">Write a Python function to check whether two given strings are anagrams of each other. <br>Sample: is_anagram("listen", "silent") -> True, is_anagram("hello", "world") -> False <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><pre><code>def is_anagram(s1, s2):
+    s1 = s1.lower().replace(" ", "")
+    s2 = s2.lower().replace(" ", "")
+    if len(s1) != len(s2):
+        return False
+    freq = {}
+    for ch in s1:
+        freq[ch] = freq.get(ch, 0) + 1
+    for ch in s2:
+        if ch not in freq or freq[ch] == 0:
+            return False
+        freq[ch] -= 1
+    return True
+
+print(is_anagram("listen", "silent"))   # True
+print(is_anagram("hello", "world"))     # False</code></pre></div></li>
+
+                        <li id="q-fnq-73">Write a Python function to find the GCD (Greatest Common Divisor) of two positive integers without using any built-in function. <br>Sample: gcd(48, 18) -> 6, gcd(100, 75) -> 25 <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><pre><code>def gcd(a, b):
+    while b != 0:
+        a, b = b, a % b
+    return a
+
+print(gcd(48, 18))    # 6
+print(gcd(100, 75))   # 25</code></pre></div></li>
+
+                        <li id="q-fnq-99">Write a function <code>LenWords(STRING)</code> that takes a string as an argument and returns a tuple containing the length of each word of the string.<br>Example: if STRING is "Come let us have some fun", the tuple returned is (4, 3, 2, 4, 4, 3). <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><pre><code>def LenWords(STRING):
+    L = []
+    for word in STRING.split():
+        L.append(len(word))
+    return tuple(L)
+
+print(LenWords(&quot;Come let us have some fun&quot;))</code></pre><strong>Output:</strong><pre><code>(4, 3, 2, 4, 4, 3)</code></pre></div> </li>
+                        <li id="q-fnq-100">Write a function <code>INDEX_LIST(L)</code>, where L is a list of integers, that returns a new list containing the indices of all the non-zero elements of L.<br>Example: if L = [12, 4, 0, 11, 0, 56], the function returns [0, 1, 3, 5]. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><pre><code>def INDEX_LIST(L):
+    indexList = []
+    for i in range(len(L)):
+        if L[i] != 0:
+            indexList.append(i)
+    return indexList
+
+print(INDEX_LIST([12, 4, 0, 11, 0, 56]))</code></pre><strong>Output:</strong><pre><code>[0, 1, 3, 5]</code></pre></div> </li>
+                        <li id="q-fnq-101">Write a function <code>showGrades(S)</code> that takes a dictionary S with names of students as keys and a list of their marks in three subjects as values. For each student display the name and grade: 'A' if the average is 90 or more, 'B' if the average is 60 or more (but less than 90), otherwise 'C'.<br>Example: S = {"AMIT": [92, 86, 64], "NAGMA": [65, 42, 43], "DAVID": [92, 90, 88]} <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><pre><code>def showGrades(S):
+    for name in S:
+        avg = sum(S[name]) / 3
+        if avg &gt;= 90:
+            grade = &quot;A&quot;
+        elif avg &gt;= 60:
+            grade = &quot;B&quot;
+        else:
+            grade = &quot;C&quot;
+        print(name, &quot;-&quot;, grade)
+
+S = {&quot;AMIT&quot;: [92, 86, 64], &quot;NAGMA&quot;: [65, 42, 43], &quot;DAVID&quot;: [92, 90, 88]}
+showGrades(S)</code></pre><strong>Output:</strong><pre><code>AMIT - B
+NAGMA - C
+DAVID - A</code></pre><p class="mt-2">Averages: AMIT 80.67 → B, NAGMA 50 → C, DAVID 90 → A.</p></div> </li>
+                        <li id="q-fnq-102">Write a function <code>LeftShift(Num, n)</code> that shifts the elements of the list Num to the left by n positions (elements removed from the front go to the end) and returns the list.<br>Example: Num = [10, 20, 30, 40, 12, 11], n = 2 → [30, 40, 12, 11, 10, 20] <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><pre><code>def LeftShift(Num, n):
+    for i in range(n):
+        first = Num.pop(0)     # remove the first element
+        Num.append(first)      # add it at the end
+    return Num
+
+print(LeftShift([10, 20, 30, 40, 12, 11], 2))</code></pre><strong>Output:</strong><pre><code>[30, 40, 12, 11, 10, 20]</code></pre></div> </li>
+                        <li id="q-fnq-103">Write a function <code>MinMax(T)</code> that accepts a tuple of numbers and returns both the smallest and the largest number (without using <code>min()</code> and <code>max()</code>). Show how the two returned values are received. <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><pre><code>def MinMax(T):
+    small = large = T[0]
+    for x in T:
+        if x &lt; small:
+            small = x
+        if x &gt; large:
+            large = x
+    return small, large          # returns two values (as a tuple)
+
+lo, hi = MinMax((34, 7, 91, 12, 56))
+print(&quot;Smallest:&quot;, lo)
+print(&quot;Largest:&quot;, hi)</code></pre><strong>Output:</strong><pre><code>Smallest: 7
+Largest: 91</code></pre></div> </li>
+                        <li id="q-fnq-104">Write a function <code>EOReplace(L)</code> that accepts a list of integers and replaces every even number with half of its value and every odd number with double its value. Display the modified list from the main program (the function should not return anything).<br>Example: [10, 7, 12, 3, 5] → [5, 14, 6, 6, 10] <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><pre><code>def EOReplace(L):
+    for i in range(len(L)):
+        if L[i] % 2 == 0:
+            L[i] = L[i] // 2
+        else:
+            L[i] = L[i] * 2
+
+A = [10, 7, 12, 3, 5]
+EOReplace(A)          # the list is changed in place
+print(A)</code></pre><strong>Output:</strong><pre><code>[5, 14, 6, 6, 10]</code></pre><p class="mt-2">No return is needed because a list is mutable: the changes made through L are seen through A.</p></div> </li>
+                        <li id="q-fnq-105">Write a function <code>Count_Div(N, d)</code> that returns how many of the numbers from 1 to N are divisible by d (assume integer N &gt;= 0 and nonzero integer d), and another function <code>Is_Armstrong(n)</code> that returns True if a 3-digit number n is an Armstrong number (sum of cubes of its digits equals the number). <button class="toggle-solution-btn">Show Solution</button> <div class="solution"><pre><code>def Count_Div(N, d):
+    c = 0
+    for i in range(1, N + 1):
+        if i % d == 0:
+            c = c + 1
+    return c
+
+def Is_Armstrong(n):
+    s = 0
+    t = n
+    while t &gt; 0:
+        digit = t % 10
+        s = s + digit ** 3
+        t = t // 10
+    return s == n
+
+print(Count_Div(20, 3))
+print(Is_Armstrong(153), Is_Armstrong(154))</code></pre><strong>Output:</strong><pre><code>6
+True False</code></pre></div> </li>
+                     </ol>
+                </section>
+
+                <section id="syntactical" class="content-section bg-gray-800 p-6 sm:p-8 rounded-xl shadow-2xl space-y-12">
+                     <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-6 text-white">Syntactical & Conceptual Questions</h2>
+                     <ol class="list-decimal list-inside space-y-6">
+                        <li id="q-fnq-74">State with proper reasoning which of the following are syntactically correct and which are syntactically incorrect function headers:
+                            <ul class="list-disc list-inside ml-6 mt-4 space-y-2">
+                                <li><code>def ELSE(s=2, 7):</code></li>
+                                <li><code>def else(a=2, b=3):</code></li>
+                                <li><code>def Else(j=2, k):</code></li>
+                            </ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">
+                                <p><strong>def ELSE(s=2, 7):</strong><br><strong>Verdict:</strong> Syntactically Incorrect.<br><strong>Reasoning:</strong> 7 is a numeric literal, not a valid parameter name. Ordinary parameters must be identifiers; required positional parameters must also precede defaulted ones.</p>
+                                <p class="mt-2"><strong>def else(a=2, b=3):</strong><br><strong>Verdict:</strong> Syntactically Incorrect.<br><strong>Reasoning:</strong> else is a reserved keyword in Python.</p>
+                                <p class="mt-2"><strong>def Else(j=2, k):</strong><br><strong>Verdict:</strong> Syntactically Incorrect.<br><strong>Reasoning:</strong> A positional parameter (k) cannot follow a default argument (j=2).</p>
+                            </div>
+                        </li>
+                        <li id="q-fnq-75">State with proper reasoning which of the following function calls for the function fnc are correct and which are incorrect:
+                            <pre><code>def fnc(bat, hat, vat=2, mat=4):
+    return bat-vat+hat*mat</code></pre>
+                             <ul class="list-disc list-inside ml-6 mt-4 space-y-2">
+                                <li><code>print(fnc(2, 5))</code></li>
+                                <li><code>print(fnc(2, 4, 1, bat=4, mat=1))</code></li>
+                                <li><code>print(fnc(vat=1, 3, 7))</code></li>
+                            </ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">
+                                <p><strong>print(fnc(2, 5)):</strong><br><strong>Verdict:</strong> Correct.<br><strong>Reasoning:</strong> Positional arguments are passed correctly, and vat, mat use default values.</p>
+                                <p class="mt-2"><strong>print(fnc(2, 4, 1, bat=4, mat=1)):</strong><br><strong>Verdict:</strong> Incorrect.<br><strong>Reasoning:</strong> bat gets a value twice, which causes a TypeError.</p>
+                                <p class="mt-2"><strong>print(fnc(vat=1, 3, 7)):</strong><br><strong>Verdict:</strong> Incorrect.<br><strong>Reasoning:</strong> Positional arguments (3, 7) cannot follow a keyword argument (vat=1).</p>
+                            </div>
+                        </li>
+                        <li id="q-fnq-94">Differentiate between a local variable and a global variable with the help of an example.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><p><strong>Local variable:</strong> created inside a function (including its parameters). Its name belongs to the function scope (and may be visible in nested functions). Objects created there may survive the call if references to them remain.</p>
+<p class="mt-2"><strong>Global variable:</strong> created in the main program, outside all functions. It can be read inside a function unless shadowed by a local binding. Use <code>global</code> to rebind that module-level name inside the function. Mutating a referenced object, for example <code>items.append(1)</code>, does not require <code>global</code>.</p>
+<pre><code>total = 100          # global variable
+
+def show():
+    bonus = 20       # local variable
+    print(total + bonus)
+
+show()               # 120
+print(total)         # 100
+# print(bonus)       # NameError: bonus is local to show()</code></pre></div> </li>
+                        <li id="q-fnq-95">Differentiate between actual parameters (arguments) and formal parameters with an example.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><p><strong>Formal parameters</strong> are the variable names written in the function header. They receive values when the function is called.</p>
+<p class="mt-2"><strong>Actual parameters (arguments)</strong> are the values or variables written in the function call statement. They are passed to the function.</p>
+<pre><code>def area(length, breadth):     # length, breadth -> formal parameters
+    return length * breadth
+
+l = 5
+print(area(l, 3))              # l, 3 -> actual parameters (arguments); prints 15</code></pre></div> </li>
+                        <li id="q-fnq-96">What are the different types of functions in Python? Give one example of each. Also write the difference between <code>import math</code> and <code>from math import sqrt</code>.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><p><strong>1. Built-in functions:</strong> always available, no import needed. Examples: <code>len()</code>, <code>type()</code>, <code>int()</code>, <code>print()</code>.</p>
+<p class="mt-2"><strong>2. Functions defined in modules:</strong> available after importing the module. Examples: <code>math.sqrt()</code>, <code>random.randint()</code>, <code>statistics.mean()</code>.</p>
+<p class="mt-2"><strong>3. User-defined functions:</strong> written by the programmer using <code>def</code>. Example: <code>def area(r): return 3.14 * r * r</code>.</p>
+<p class="mt-2"><code>import math</code> imports the whole module; its functions are called with the module name: <code>math.sqrt(16)</code>.<br><code>from math import sqrt</code> loads the module if needed and binds the name <code>sqrt</code> in the current namespace, so it is called directly: <code>sqrt(16)</code> (writing <code>math.sqrt</code> would give NameError because the name <code>math</code> is not imported).</p></div> </li>
+                        <li id="q-fnq-97">Rewrite the following code after removing the syntax errors. Underline each correction.<pre><code>def Tot(Number)
+    Sum = 0
+    for C in Range(1, Number + 1):
+        Sum += C
+    RETURN Sum
+print(Tot[3])</code></pre>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>def Tot(Number):                     # 1. colon added
+    Sum = 0
+    for C in range(1, Number + 1):   # 2. Range -> range
+        Sum += C
+    return Sum                       # 3. RETURN -> return
+print(Tot(3))                        # 4. Tot[3] -> Tot(3)</code></pre>
+<p class="mt-2">Errors: missing colon after the function header; <code>Range</code> must be <code>range</code> (Python is case-sensitive); <code>RETURN</code> must be <code>return</code>; a function is called with round brackets, not square brackets. The corrected program prints <code>6</code>.</p></div> </li>
+                        <li id="q-fnq-98">The following code has errors. Identify them and write the corrected code. What will the corrected code print?<pre><code>DEF calc(x, y=10, z):
+    r = x * y + z
+return r
+print(calc(2, z=3))</code></pre>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><p>Errors:</p>
+<ul class="list-disc list-inside ml-4">
+<li><code>DEF</code> should be <code>def</code> (the keyword is spelled <code>def</code>; Python is case-sensitive).</li>
+<li>A non-default parameter <code>z</code> cannot follow the default parameter <code>y=10</code>. In the ordinary positional parameter list used here, required parameters must precede defaulted parameters.</li>
+<li><code>return r</code> must be indented inside the function body (a <code>return</code> outside a function is a SyntaxError).</li>
+</ul>
+<pre><code>def calc(x, z, y=10):
+    r = x * y + z
+    return r
+print(calc(2, z=3))</code></pre>
+<p class="mt-2">Output: <code>23</code> (x = 2, z = 3, y = 10 → 2 * 10 + 3).</p></div> </li>
+                     </ol>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.tab-link');
+            const contentSections = document.querySelectorAll('.content-section');
+            const progressBar = document.getElementById('progress-bar');
+
+            // Tab switching logic
+            tabs.forEach(tab => {
+                tab.addEventListener('click', (e) => {
+                    e.preventDefault();
+
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+
+                    const targetId = tab.dataset.target;
+
+                    contentSections.forEach(section => {
+                        if (section.id === targetId) {
+                            section.classList.add('active');
+                        } else {
+                            section.classList.remove('active');
+                        }
+                    });
+                     window.scrollTo(0, 0); // Scroll to top when tab changes
+                });
+            });
+
+            // Solution toggle logic
+            const toggleButtons = document.querySelectorAll('.toggle-solution-btn');
+            toggleButtons.forEach(button => {
+                button.addEventListener('click', (event) => {
+                    const clickedButton = event.currentTarget;
+                    const solutionDiv = clickedButton.nextElementSibling;
+                    
+                    if (solutionDiv && solutionDiv.classList.contains('solution')) {
+                        const isVisible = solutionDiv.style.display === 'block';
+                        
+                        if (isVisible) {
+                            solutionDiv.style.display = 'none';
+                            clickedButton.textContent = 'Show Solution';
+                        } else {
+                            solutionDiv.style.display = 'block';
+                            clickedButton.textContent = 'Hide Solution';
+                        }
+                    }
+                });
+            });
+
+            // Scroll progress bar logic
+            const updateProgressBar = () => {
+                const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
+                if (scrollHeight - clientHeight <= 0) {
+                     progressBar.style.width = '0%';
+                     return;
+                }
+                const scrollPercent = (scrollTop / (scrollHeight - clientHeight)) * 100;
+                progressBar.style.width = `${scrollPercent}%`;
+            };
+
+            window.addEventListener('scroll', updateProgressBar);
+            tabs.forEach(tab => tab.addEventListener('click', () => setTimeout(updateProgressBar, 0)));
+
+            /* ── Copy-code buttons ── */
+            document.querySelectorAll('pre').forEach(pre => {
+                const wrap = document.createElement('div');
+                wrap.className = 'pre-wrap';
+                pre.parentNode.insertBefore(wrap, pre);
+                wrap.appendChild(pre);
+                const btn = document.createElement('button');
+                btn.className = 'copy-btn';
+                btn.textContent = 'Copy';
+                btn.addEventListener('click', () => {
+                    const code = pre.querySelector('code');
+                    navigator.clipboard.writeText(code ? code.textContent : pre.textContent).then(() => {
+                        btn.textContent = 'Copied!';
+                        btn.style.color = '#86efac';
+                        setTimeout(() => { btn.textContent = 'Copy'; btn.style.color = ''; }, 1800);
+                    });
+                });
+                wrap.appendChild(btn);
+            });
+
+            /* ── Score tracker ── */
+            const revealedQuestions = new Set();
+            const scoreEl = document.getElementById('score-num');
+            document.querySelectorAll('.toggle-solution-btn, .btn-solution').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const next = btn.nextElementSibling;
+                    if (next && (next.classList.contains('solution-content') || next.classList.contains('solution'))) {
+                        if (next.style.display === 'block') { revealedQuestions.add(btn.closest('[id^="q-"]').id); scoreEl.textContent = revealedQuestions.size; }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

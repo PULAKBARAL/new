@@ -1,0 +1,154 @@
+<article class="old-theory theory-side"><nav class="theory-nav" aria-label="Lesson sections"><a href="#learn-basic-partii-sec2">2. Conditional Statements</a><a href="#learn-basic-partii-sec3">3. Loops</a></nav><div class="theory-body">
+<section class="theory-section theory-basics" id="learn-basic-partii-sec2" tabindex="-1"><div class="question-block">
+                    <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-6 text-white">2. Conditional Statements (if, if-else, if-elif)</h2>
+                    <div class="space-y-4">
+                        <p>So far, our programs have executed in a straight line, from top to bottom. This is called <strong>sequential flow</strong>. But to write truly useful programs, we need to be able to make decisions and execute different code based on certain conditions. This is called <strong>conditional flow</strong>. A key aspect of their syntax is <strong>indentation</strong>: the block of code to be executed under a condition must be indented.</p>
+                        
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">The <code>if</code> Statement</h3>
+                        <p>The <code>if</code> statement is the simplest form of decision-making. It executes a block of code only if a given condition is <code>True</code>.</p>
+                        <p><strong>Syntax:</strong></p>
+<pre><code>if condition:
+    # This block of code runs only if the condition is True
+    statement_1
+    statement_2</code></pre>
+                        <p><strong>Example:</strong></p>
+<pre><code>num = int(input("Enter a number: "))
+if num > 0:
+    print("The number is positive.")
+print("This line will always execute.")</code></pre>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">The <code>if-else</code> Statement</h3>
+                        <p>The <code>if-else</code> statement provides an alternative path. If the condition is <code>True</code>, the <code>if</code> block runs. If it's <code>False</code>, the <code>else</code> block runs.</p>
+                        <p><strong>Syntax:</strong></p>
+<pre><code>if condition:
+    # Runs if condition is True
+    block_A
+else:
+    # Runs if condition is False
+    block_B</code></pre>
+                        <p><strong>Example:</strong></p>
+<pre><code>num = int(input("Enter an integer: "))
+if num % 2 == 0:
+    print(num, "is an even number.")
+else:
+    print(num, "is an odd number.")</code></pre>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">The <code>if-elif-else</code> Chain</h3>
+                        <p>When you have more than two possibilities, you can use the <code>if-elif-else</code> chain. <code>elif</code> is short for "else if". Python checks the conditions from top to bottom and executes the <strong>first</strong> block where the condition is <code>True</code>. If no conditions are true, the final <code>else</code> block is executed (if it exists).</p>
+                        <p><strong>Clarifying <code>elif</code> vs. multiple <code>if</code>s:</strong></p>
+                        <p>Using <code>elif</code> is crucial for checking mutually exclusive conditions. Consider assigning a grade based on marks.</p>
+                        <p><strong>Incorrect way (using multiple ifs):</strong></p>
+<pre><code>marks = 95
+if marks >= 90:
+    print("Grade A") # This will print
+if marks >= 80:
+    print("Grade B") # This will also print!
+if marks >= 70:
+    print("Grade C") # This will also print!</code></pre>
+                        <p>This is logically incorrect because a student with 95 marks gets all three grades.</p>
+                        <p><strong>Correct way (using if-elif-else):</strong></p>
+<pre><code>marks = 95
+if marks >= 90:
+    print("Grade A") # This prints, and the chain stops.
+elif marks >= 80:
+    print("Grade B")
+elif marks >= 70:
+    print("Grade C")
+else:
+    print("Grade D")</code></pre>
+                    </div>
+                </div></section>
+<section class="theory-section theory-basics" id="learn-basic-partii-sec3" tabindex="-1"><div class="question-block">
+                    <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-6 text-white">3. Loops (for, while)</h2>
+                    <div class="space-y-4">
+                        <p>Loops are used to execute a block of code repeatedly. This process is called <strong>iteration</strong>. Python provides two main types of loops: the for loop and the while loop.</p>
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Which Loop Should I Use?</h3>
+                        <ul class="list-disc list-inside ml-4 space-y-2">
+                            <li>Use a <strong><code>for</code> loop</strong> when you know how many times you want to iterate or when you want to iterate over every item in a sequence.</li>
+                            <li>Use a <strong><code>while</code> loop</strong> when you want to loop as long as a certain condition is true, especially when you don't know the exact number of iterations.</li>
+                        </ul>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">The <code>while</code> Loop</h3>
+                        <p>A <code>while</code> loop repeats a block of code as long as its condition remains <code>True</code>.</p>
+<pre><code>count = 1
+while count <= 5:
+    print(count)
+    count = count + 1 # Important: Update the loop variable!
+# Output (each number on a new line):
+# 1
+# 2
+# 3
+# 4
+# 5</code></pre>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">The <code>for</code> Loop and <code>range()</code></h3>
+                        <p>A <code>for</code> loop is used for iterating over a sequence. The <code>range()</code> function is often used to generate a sequence of numbers for the loop.</p>
+                        <ul class="list-disc list-inside ml-4 space-y-2">
+                            <li><code>range(stop)</code>: Generates numbers from 0 up to (but not including) stop.</li>
+                            <li><code>range(start, stop)</code>: Generates numbers from start up to (but not including) stop. <code>range(2, 6)</code> → 2, 3, 4, 5</li>
+                            <li><code>range(start, stop, step)</code>: Generates numbers from start up to (but not including) stop, changing by step each time. <code>range(1, 10, 3)</code> → 1, 4, 7</li>
+                        </ul>
+<pre><code># Iterate over a string
+for character in "Python":
+    print(character, end=' ')
+# Output: P y t h o n 
+
+# Using range()
+for i in range(1, 6): # Generates numbers 1, 2, 3, 4, 5
+    print(i)</code></pre>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Loop Control Statements</h3>
+                        <div class="overflow-x-auto">
+                        <table>
+                            <thead><tr><th>Statement</th><th>Effect</th><th>When to use</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>break</code></td><td>Immediately terminates the enclosing loop</td><td>When you've found what you were looking for</td></tr>
+                                <tr><td><code>continue</code></td><td>Skips the rest of the current iteration; moves to the next</td><td>When a particular value should be skipped</td></tr>
+                                <tr><td><code>pass</code></td><td>Does nothing — it's a no-op placeholder</td><td>When syntax requires a block but you have nothing to write yet</td></tr>
+                            </tbody>
+                        </table>
+                        </div>
+<pre><code># break — stop at first number divisible by 7
+for num in range(1, 21):
+    if num % 5 == 0:
+        continue  # Skip multiples of 5
+    if num % 7 == 0:
+        print("Found:", num)
+        break     # Exit the loop
+
+# pass — placeholder (nothing happens in else branch yet)
+x = 10
+if x > 5:
+    print("x is greater than 5")
+else:
+    pass   # TODO: handle this case later
+
+# pass in an empty loop body
+for i in range(5):
+    pass   # loop runs but does nothing (useful as a skeleton)</code></pre>
+
+                        <div class="mt-4 bg-blue-900/20 border border-blue-700/40 rounded-lg p-4">
+                            <h4 class="font-semibold text-blue-300 mb-1">The <code>else</code> Clause on Loops <span class="text-xs text-yellow-300 font-bold bg-yellow-900/30 px-2 py-0.5 rounded ml-2">CBSE Class 11</span></h4>
+                            <p class="text-sm text-gray-300">Python allows an <code>else</code> block after a <code>for</code> or <code>while</code> loop. The <code>else</code> block runs <strong>only if the loop completed normally</strong> (i.e., was NOT terminated by a <code>break</code>).</p>
+<pre><code># Example: check if a number is prime
+n = 17
+for i in range(2, n):
+    if n % i == 0:
+        print(n, "is NOT prime")
+        break
+else:
+    # Runs only if the loop did not hit break
+    print(n, "is prime")
+# Output: 17 is prime</code></pre>
+                        </div>
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Nested Loops</h3>
+                        <p>You can place one loop inside another. This is called a <strong>nested loop</strong>. It's commonly used for working with 2D data structures or for printing patterns.</p>
+<pre><code># Outer loop controls the number of rows
+for i in range(1, 6):
+    # Inner loop controls the number of stars in each row
+    for j in range(i):
+        print("*", end="")
+    print() # Move to the next line after each row</code></pre>
+                    </div>
+                </div></section>
+</div></article>

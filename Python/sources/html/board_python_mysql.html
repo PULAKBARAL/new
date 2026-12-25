@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interface of Python with MySQL — Board Practice | Pulak's Study Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .solution { display: none; background-color: #2d3748; border-left: 4px solid #63b3ed; padding: 0.75rem 1rem; margin-top: 0.75rem; border-radius: 0.375rem; color: #e2e8f0; }
+        .solution strong { color: #63b3ed; }
+        code { background-color: #4a5568; padding: 2px 4px; border-radius: 4px; font-family: 'JetBrains Mono', 'Courier New', monospace; }
+        pre { background-color: #1f2937; padding: 1rem; border-radius: 0.5rem; overflow-x: auto; line-height: 1.5; margin: 0.6rem 0; }
+        pre > code { background-color: transparent; padding: 0; border-radius: 0; }
+        .toggle-solution-btn { display: inline-block; margin-top: 0.75rem; background-color: #3b82f6; color: white; font-size: 0.75rem; font-weight: bold; padding: 0.25rem 0.75rem; border-radius: 0.375rem; transition: background-color 0.2s; }
+        .toggle-solution-btn:hover { background-color: #2563eb; }
+        .tab-link { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: 0.7rem 1.1rem; margin-bottom: 0.4rem; border-radius: 0.5rem; transition: background-color 0.3s, color 0.3s; cursor: pointer; }
+        .tab-link:hover { background-color: #4a5568; }
+        .tab-link.active { background-color: #3b82f6; color: white; font-weight: 600; }
+        .tab-link .cnt { font-size: .72rem; opacity: .75; font-variant-numeric: tabular-nums; }
+        .content-section { display: none; }
+        .content-section.active { display: block; }
+        .content-section h2 { font-size: 1.5rem; font-weight: 600; color: #fff; border-bottom: 2px solid #374151; padding-bottom: .75rem; margin-bottom: 1.25rem; }
+        .tab-intro { font-size: .88rem; color: #9ca3af; margin-bottom: 1.25rem; }
+        .sidebar-sticky { position: sticky; top: 2rem; }
+        ol.qlist { list-style: decimal; padding-left: 1.6rem; }
+        ol.qlist > li { margin-bottom: 1.9rem; padding-left: .3rem; line-height: 1.65; }
+        ol.qlist > li::marker { font-weight: 700; color: #60a5fa; }
+        ul.opts, ul.opts-plain { list-style: none; margin: .5rem 0 0 .25rem; color: #9ca3af; }
+        ul.opts li, ul.opts-plain li { margin: .2rem 0; }
+        .sol-label { margin-top: .6rem; font-weight: 600; color: #93c5fd; font-size: .85rem; }
+        .sol-note { margin-top: .5rem; font-size: .9rem; }
+        .out-box { background: #0b2239 !important; border-left: 3px solid #60a5fa !important; }
+        .badge { display: inline-block; font-size: .72rem; font-weight: 700; padding: 2px 10px; border-radius: 9999px; background: #5b21b6; color: #ddd6fe; }
+        table.sqlt { border-collapse: collapse; margin: .5rem 0; font-size: .85rem; }
+        table.sqlt th, table.sqlt td { border: 1px solid #4b5563; padding: 4px 10px; text-align: left; }
+        table.sqlt th { background: #374151; color: #fff; }
+        pre code.language-sql { white-space: pre-wrap !important; word-break: break-word; }
+        .tbl-title { font-weight: 600; color: #93c5fd; margin-top: .9rem; }
+    </style>
+    <!-- Study Hub theme: light/dark look, progress tracking, interactive MCQs (assets/study.css, assets/study.js) -->
+    <script>(function(){var t="light";try{t=localStorage.getItem("sh-theme")||"light"}catch(e){}document.documentElement.setAttribute("data-theme",t)})();</script>
+
+
+
+    <link rel="stylesheet" href="assets/study.css">
+    <script src="assets/study.js" defer></script>
+<link rel="stylesheet" href="assets/clean.css">
+<script src="assets/clean.js" defer></script>
+</head>
+<body class="bg-gray-900 text-gray-300">
+    <div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-7xl">
+        <div class="flex flex-wrap gap-3 mb-6">
+            <a href="python.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-700 hover:bg-blue-600 text-white font-semibold shadow transition-colors duration-200">&larr; Python Home</a>
+            <a href="question_bank.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-700 hover:bg-blue-600 text-white font-semibold shadow transition-colors duration-200">Question Bank</a>
+        </div>
+        <header class="text-center mb-10">
+            <span class="badge">Class 12 · Unit 3</span>
+            <h1 class="text-3xl sm:text-4xl font-bold text-white mt-3">Interface of Python with MySQL — Board Practice Set</h1>
+            <p class="text-lg text-gray-400 mt-2">Board-level questions on connecting Python to MySQL and running SQL commands from a program.</p>
+            <p class="text-sm text-gray-500 mt-2">51 questions with answers · Topics: mysql.connector · connect() · cursor · execute() · fetchone / fetchmany / fetchall · rowcount · commit / rollback · %s parameters</p>
+            <p class="text-xs text-gray-500 mt-2">Outputs were checked by running each program against a test copy of the tables, using only the features that behave the same way in MySQL.</p>
+        </header>
+
+        <div class="flex flex-col md:flex-row gap-8">
+            <aside class="w-full md:w-1/4 self-start sidebar-sticky">
+                <div class="bg-gray-800 p-6 rounded-xl shadow-2xl">
+                    <h2 class="text-xl font-bold mb-4 text-white">Question Types</h2>
+                    <nav id="sidebar-nav">
+<a class="tab-link active" data-target="mcq">MCQs <span class="cnt">12</span></a>
+<a class="tab-link" data-target="fill">Fill in the Blanks <span class="cnt">8</span></a>
+<a class="tab-link" data-target="tf">True / False <span class="cnt">8</span></a>
+<a class="tab-link" data-target="ar">Assertion & Reason <span class="cnt">5</span></a>
+<a class="tab-link" data-target="error">Error Identification <span class="cnt">6</span></a>
+<a class="tab-link" data-target="output">Output-Based <span class="cnt">6</span></a>
+<a class="tab-link" data-target="programming">Programming <span class="cnt">6</span></a>
+                    </nav>
+                </div>
+            </aside>
+
+            <main class="w-full md:w-3/4 bg-gray-800 p-6 sm:p-8 rounded-xl shadow-2xl">
+<section id="mcq" class="content-section active">
+<h2>Multiple Choice Questions</h2>
+<p class="tab-intro">Questions refer to the STUDENT and ITEMS tables below. Click an option to check your answer.</p><p class="tbl-title">Table: STUDENT (database: school)</p><table class="sqlt"><tr><th>RollNo</th><th>Name</th><th>Class</th><th>Marks</th></tr><tr><td>1</td><td>Aman</td><td>12</td><td>78</td></tr><tr><td>2</td><td>Bina</td><td>11</td><td>91</td></tr><tr><td>3</td><td>Chirag</td><td>12</td><td>64</td></tr><tr><td>4</td><td>Divya</td><td>12</td><td>88</td></tr><tr><td>5</td><td>Esha</td><td>11</td><td>72</td></tr></table><p class="tbl-title">Table: ITEMS</p><table class="sqlt"><tr><th>Ino</th><th>Iname</th><th>Price</th><th>Qty</th></tr><tr><td>101</td><td>Pen</td><td>20</td><td>150</td></tr><tr><td>102</td><td>Bag</td><td>850</td><td>12</td></tr><tr><td>103</td><td>Shoes</td><td>1500</td><td>8</td></tr><tr><td>104</td><td>Notebook</td><td>60</td><td>300</td></tr></table><p class="tab-intro">All programs connect with host="localhost", user="root", password="tiger", database="school".</p><ol class="qlist">
+<li id="q-bpys-1">Which module must be imported to connect Python with MySQL (as in the CBSE syllabus)?
+<ul class="opts"><li>(a) <code>mysql.connect</code></li><li>(b) <code>mysql.connector</code></li><li>(c) <code>sqlconnector</code></li><li>(d) <code>pymysql.cursor</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) <code>mysql.connector</code></strong></div></li>
+<li id="q-bpys-2">Which object is used to execute SQL queries from Python?
+<ul class="opts"><li>(a) connection object</li><li>(b) cursor object</li><li>(c) result object</li><li>(d) database object</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) cursor object</strong></div></li>
+<li id="q-bpys-3">Which method returns <em>all</em> the remaining rows of a query result as a list of tuples?
+<ul class="opts"><li>(a) <code>fetchone()</code></li><li>(b) <code>fetchmany()</code></li><li>(c) <code>fetchall()</code></li><li>(d) <code>fetchrows()</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (c) <code>fetchall()</code></strong></div></li>
+<li id="q-bpys-4">What does <code>fetchone()</code> return when no more rows are left?
+<ul class="opts"><li>(a) An empty tuple</li><li>(b) <code>None</code></li><li>(c) 0</li><li>(d) It raises an error</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) <code>None</code></strong></div></li>
+<li id="q-bpys-5">After <code>cur.execute("SELECT * FROM STUDENT")</code> and <code>cur.fetchmany(3)</code>, what is <code>cur.rowcount</code>?
+<ul class="opts"><li>(a) 5</li><li>(b) 3</li><li>(c) 1</li><li>(d) 0</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) 3</strong> — For a SELECT, rowcount gives the number of rows fetched so far.</div></li>
+<li id="q-bpys-6">Which method makes the changes of an INSERT, UPDATE or DELETE permanent?
+<ul class="opts"><li>(a) <code>cur.save()</code></li><li>(b) <code>con.commit()</code></li><li>(c) <code>cur.commit()</code></li><li>(d) <code>con.update()</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) <code>con.commit()</code></strong> — <code>commit()</code> is a method of the <em>connection</em> object.</div></li>
+<li id="q-bpys-7">Which placeholder is used for values in a parameterised query with mysql.connector?
+<ul class="opts"><li>(a) <code>?</code></li><li>(b) <code>%d</code> only</li><li>(c) <code>%s</code></li><li>(d) <code>{}</code> only</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (c) <code>%s</code></strong> — <code>%s</code> is used for every data type; the values are passed as a tuple in <code>execute()</code>.</div></li>
+<li id="q-bpys-8"><code>fetchmany()</code> called without an argument returns:
+<ul class="opts"><li>(a) all rows</li><li>(b) one row (in a list)</li><li>(c) two rows</li><li>(d) no rows</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) one row (in a list)</strong> — The default size is 1, so it returns a list containing one row.</div></li>
+<li id="q-bpys-9">Which method checks whether the connection to MySQL has been established?
+<ul class="opts"><li>(a) <code>is_connected()</code></li><li>(b) <code>connected()</code></li><li>(c) <code>check()</code></li><li>(d) <code>ping_ok()</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (a) <code>is_connected()</code></strong></div></li>
+<li id="q-bpys-10">Which method undoes the changes made since the last commit?
+<ul class="opts"><li>(a) <code>undo()</code></li><li>(b) <code>rollback()</code></li><li>(c) <code>revert()</code></li><li>(d) <code>cancel()</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) <code>rollback()</code></strong></div></li>
+<li id="q-bpys-11">Each row returned by <code>fetchall()</code> is a:
+<ul class="opts"><li>(a) list</li><li>(b) tuple</li><li>(c) dictionary</li><li>(d) string</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) tuple</strong></div></li>
+<li id="q-bpys-12">After <code>cur.execute("UPDATE STUDENT SET Marks = Marks + 5 WHERE Class = 12")</code>, the value of <code>cur.rowcount</code> for the STUDENT table shown is:
+<ul class="opts"><li>(a) 5</li><li>(b) 3</li><li>(c) 2</li><li>(d) 0</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) 3</strong> — Three students (Aman, Chirag, Divya) are in Class 12, so 3 rows are affected.</div></li>
+</ol>
+</section>
+<section id="fill" class="content-section">
+<h2>Fill in the Blanks</h2>
+<ol class="qlist">
+<li id="q-bpys-13">The function ______ of mysql.connector establishes a connection with the MySQL server.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>connect()</strong></div></li>
+<li id="q-bpys-14">A ______ is a control structure that lets a Python program send SQL statements and walk through the result rows.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>cursor</strong></div></li>
+<li id="q-bpys-15">The set of rows returned by a SELECT query is called the ______.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>result set</strong></div></li>
+<li id="q-bpys-16"><code>cur.fetchmany(2)</code> returns a ______ containing two ______.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>list</strong>; <strong>tuples</strong> (rows)</div></li>
+<li id="q-bpys-17">The attribute ______ of the cursor gives the number of rows affected by the last INSERT, UPDATE or DELETE.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>rowcount</strong></div></li>
+<li id="q-bpys-18">In <code>cur.execute("SELECT * FROM STUDENT WHERE RollNo = %s", (r,))</code>, the comma after <code>r</code> makes the parameter a ______.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>tuple</strong></div></li>
+<li id="q-bpys-19">The connection and cursor should be ______ at the end of the program to free resources.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>closed</strong> (<code>close()</code>)</div></li>
+<li id="q-bpys-20">The four common arguments of <code>connect()</code> are host, user, password and ______.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>database</strong></div></li>
+</ol>
+</section>
+<section id="tf" class="content-section">
+<h2>True / False</h2>
+<ol class="qlist">
+<li id="q-bpys-21">A SELECT query does not need <code>commit()</code>.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>True</strong> — It does not change the data.</div></li>
+<li id="q-bpys-22"><code>commit()</code> is a method of the cursor object.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>False</strong> — It is a method of the connection object.</div></li>
+<li id="q-bpys-23"><code>fetchone()</code> returns a list of all rows.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>False</strong> — It returns one row as a tuple (or None).</div></li>
+<li id="q-bpys-24">Using <code>%s</code> placeholders with a tuple of values is safer than joining user input into the query string.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>True</strong> — It prevents SQL injection and handles quotes correctly.</div></li>
+<li id="q-bpys-25">Rows fetched with <code>fetchone()</code> are not returned again by a later <code>fetchall()</code> on the same result.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>True</strong></div></li>
+<li id="q-bpys-26">If the program closes the connection without calling <code>commit()</code>, an INSERT is still saved permanently.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>False</strong> — mysql.connector does not autocommit by default; the change is lost.</div></li>
+<li id="q-bpys-27"><code>cur.execute()</code> can run any SQL command, including CREATE TABLE.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>True</strong></div></li>
+<li id="q-bpys-28">Values fetched from an INT column are returned as Python integers.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>True</strong></div></li>
+</ol>
+</section>
+<section id="ar" class="content-section">
+<h2>Assertion & Reason</h2>
+<p class="tab-intro">(a) Both A and R are true and R is the correct explanation of A. (b) Both A and R are true but R is not the correct explanation of A. (c) A is true but R is false. (d) A is false but R is true.</p><ol class="qlist">
+<li id="q-bpys-29"><strong>Assertion (A):</strong> After inserting records from Python, <code>con.commit()</code> must be called.<br><strong>Reason (R):</strong> By default, mysql.connector does not automatically commit transactions.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (a)</strong> Both A and R are true and R is the correct explanation of A.</div></li>
+<li id="q-bpys-30"><strong>Assertion (A):</strong> <code>fetchall()</code> after <code>fetchone()</code> returns all the rows of the result set.<br><strong>Reason (R):</strong> fetchall() returns the rows that have not yet been fetched.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (d)</strong> A is false but R is true. It returns only the remaining rows, not the one already fetched.</div></li>
+<li id="q-bpys-31"><strong>Assertion (A):</strong> A parameterised query passes values separately from the SQL text.<br><strong>Reason (R):</strong> This protects the database from SQL injection.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (a)</strong> Both A and R are true and R is the correct explanation of A.</div></li>
+<li id="q-bpys-32"><strong>Assertion (A):</strong> <code>cur.rowcount</code> can be used to check whether a DELETE removed any record.<br><strong>Reason (R):</strong> rowcount gives the number of rows affected by a DML statement.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (a)</strong> Both A and R are true and R is the correct explanation of A.</div></li>
+<li id="q-bpys-33"><strong>Assertion (A):</strong> The cursor object is created from the connection object.<br><strong>Reason (R):</strong> <code>con.cursor()</code> returns a new cursor object.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (a)</strong> Both A and R are true and R is the correct explanation of A.</div></li>
+</ol>
+</section>
+<section id="error" class="content-section">
+<h2>Error Identification</h2>
+<p class="tab-intro">Find the error, say what kind it is and rewrite the correct code.</p><p class="tbl-title">Table: STUDENT (database: school)</p><table class="sqlt"><tr><th>RollNo</th><th>Name</th><th>Class</th><th>Marks</th></tr><tr><td>1</td><td>Aman</td><td>12</td><td>78</td></tr><tr><td>2</td><td>Bina</td><td>11</td><td>91</td></tr><tr><td>3</td><td>Chirag</td><td>12</td><td>64</td></tr><tr><td>4</td><td>Divya</td><td>12</td><td>88</td></tr><tr><td>5</td><td>Esha</td><td>11</td><td>72</td></tr></table><p class="tbl-title">Table: ITEMS</p><table class="sqlt"><tr><th>Ino</th><th>Iname</th><th>Price</th><th>Qty</th></tr><tr><td>101</td><td>Pen</td><td>20</td><td>150</td></tr><tr><td>102</td><td>Bag</td><td>850</td><td>12</td></tr><tr><td>103</td><td>Shoes</td><td>1500</td><td>8</td></tr><tr><td>104</td><td>Notebook</td><td>60</td><td>300</td></tr></table><p class="tab-intro">All programs connect with host="localhost", user="root", password="tiger", database="school".</p><ol class="qlist">
+<li id="q-bpys-34">The record is not found in the table when checked later. Find the logical error.
+<pre><code class="language-python">import mysql.connector
+con = mysql.connector.connect(host="localhost", user="root",
+                              password="tiger", database="school")
+cur = con.cursor()
+cur.execute("INSERT INTO STUDENT VALUES (6, 'Farah', 12, 81)")
+con.close()
+
+# checking again with a new connection
+con = mysql.connector.connect(host="localhost", user="root", password="tiger", database="school")
+cur = con.cursor()
+cur.execute("SELECT COUNT(*) FROM STUDENT")
+print(cur.fetchone()[0])</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Logical error:</strong> <code>con.commit()</code> is missing, so the INSERT is not saved (the count is still 5).<p class="sol-label">Corrected code:</p><pre><code class="language-python">import mysql.connector
+con = mysql.connector.connect(host="localhost", user="root",
+                              password="tiger", database="school")
+cur = con.cursor()
+cur.execute("INSERT INTO STUDENT VALUES (6, 'Farah', 12, 81)")
+con.commit()
+con.close()
+
+# checking again with a new connection
+con = mysql.connector.connect(host="localhost", user="root", password="tiger", database="school")
+cur = con.cursor()
+cur.execute("SELECT COUNT(*) FROM STUDENT")
+print(cur.fetchone()[0])</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">6</code></pre></div></li>
+<li id="q-bpys-35">Find the error.
+<pre><code class="language-python">import mysql.connector
+con = mysql.connector.connect(host="localhost", user="root",
+                              password="tiger", database="school")
+cur = con.cursor()
+r = 3
+cur.execute("SELECT Name FROM STUDENT WHERE RollNo = %s", r)
+print(cur.fetchone())</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> <code>ProgrammingError</code> — The parameters must be a tuple (or list). <code>r</code> alone is an integer; write <code>(r,)</code>.<p class="sol-label">Corrected code:</p><pre><code class="language-python">import mysql.connector
+con = mysql.connector.connect(host="localhost", user="root",
+                              password="tiger", database="school")
+cur = con.cursor()
+r = 3
+cur.execute("SELECT Name FROM STUDENT WHERE RollNo = %s", (r,))
+print(cur.fetchone())</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">('Chirag',)</code></pre></div></li>
+<li id="q-bpys-36">Identify the error.
+<pre><code class="language-python">import mysql.connector
+con = mysql.connector.connect(host="localhost", user="root",
+                              password="tiger", database="school")
+cur = con.cursor()
+cur.execute("SELECT * FROM STUDENT WHERE Class = 11 ORDER BY RollNo")
+data = cur.fetchall
+for row in data:
+    print(row)</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> <code>TypeError</code> — <code>fetchall</code> is written without parentheses, so <code>data</code> is the method itself, which cannot be iterated.<p class="sol-label">Corrected code:</p><pre><code class="language-python">import mysql.connector
+con = mysql.connector.connect(host="localhost", user="root",
+                              password="tiger", database="school")
+cur = con.cursor()
+cur.execute("SELECT * FROM STUDENT WHERE Class = 11 ORDER BY RollNo")
+data = cur.fetchall()
+for row in data:
+    print(row)</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">(2, 'Bina', 11, 91)
+(5, 'Esha', 11, 72)</code></pre></div></li>
+<li id="q-bpys-37">Find the error in the SQL statement.
+<pre><code class="language-python">import mysql.connector
+con = mysql.connector.connect(host="localhost", user="root",
+                              password="tiger", database="school")
+cur = con.cursor()
+cur.execute("SELECT Name Marks FROM STUDENT WHERE Marks &gt; 80 ORDER BY RollNo")
+print(cur.fetchall())</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Logical error:</strong> A comma is missing between the column names: <code>Name Marks</code> makes <em>Marks</em> an alias (new heading) for Name, so only names are fetched instead of names and marks.<p class="sol-label">Corrected code:</p><pre><code class="language-python">import mysql.connector
+con = mysql.connector.connect(host="localhost", user="root",
+                              password="tiger", database="school")
+cur = con.cursor()
+cur.execute("SELECT Name, Marks FROM STUDENT WHERE Marks &gt; 80 ORDER BY RollNo")
+print(cur.fetchall())</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">[('Bina', 91), ('Divya', 88)]</code></pre></div></li>
+<li id="q-bpys-38">Identify the error. Assume the user enters Bina.
+<pre><code class="language-python">import mysql.connector
+con = mysql.connector.connect(host="localhost", user="root",
+                              password="tiger", database="school")
+cur = con.cursor()
+name = input("Name: ")
+cur.execute("SELECT * FROM STUDENT WHERE Name = %s" % name)
+print(cur.fetchall())</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> <code>ProgrammingError</code> — Using <code>%</code> joins the name into the SQL text without quotes (<code>WHERE Name = Bina</code>), so MySQL treats Bina as a column name. Pass the value as a parameter tuple instead.<p class="sol-label">Corrected code:</p><pre><code class="language-python">import mysql.connector
+con = mysql.connector.connect(host="localhost", user="root",
+                              password="tiger", database="school")
+cur = con.cursor()
+name = input("Name: ")
+cur.execute("SELECT * FROM STUDENT WHERE Name = %s", (name,))
+print(cur.fetchall())</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">Name: Bina
+[(2, 'Bina', 11, 91)]</code></pre></div></li>
+<li id="q-bpys-39">The program should display the number of deleted records. Find the error.
+<pre><code class="language-python">import mysql.connector
+con = mysql.connector.connect(host="localhost", user="root",
+                              password="tiger", database="school")
+cur = con.cursor()
+cur.execute("DELETE FROM STUDENT WHERE Marks &lt; 70")
+con.commit()
+print(rowcount, "record(s) deleted")</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> <code>NameError</code> — <code>rowcount</code> is an attribute of the cursor and must be written as <code>cur.rowcount</code>.<p class="sol-label">Corrected code:</p><pre><code class="language-python">import mysql.connector
+con = mysql.connector.connect(host="localhost", user="root",
+                              password="tiger", database="school")
+cur = con.cursor()
+cur.execute("DELETE FROM STUDENT WHERE Marks &lt; 70")
+con.commit()
+print(cur.rowcount, "record(s) deleted")</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">1 record(s) deleted</code></pre></div></li>
+</ol>
+</section>
+<section id="output" class="content-section">
+<h2>Output-Based Questions</h2>
+<p class="tbl-title">Table: STUDENT (database: school)</p><table class="sqlt"><tr><th>RollNo</th><th>Name</th><th>Class</th><th>Marks</th></tr><tr><td>1</td><td>Aman</td><td>12</td><td>78</td></tr><tr><td>2</td><td>Bina</td><td>11</td><td>91</td></tr><tr><td>3</td><td>Chirag</td><td>12</td><td>64</td></tr><tr><td>4</td><td>Divya</td><td>12</td><td>88</td></tr><tr><td>5</td><td>Esha</td><td>11</td><td>72</td></tr></table><p class="tbl-title">Table: ITEMS</p><table class="sqlt"><tr><th>Ino</th><th>Iname</th><th>Price</th><th>Qty</th></tr><tr><td>101</td><td>Pen</td><td>20</td><td>150</td></tr><tr><td>102</td><td>Bag</td><td>850</td><td>12</td></tr><tr><td>103</td><td>Shoes</td><td>1500</td><td>8</td></tr><tr><td>104</td><td>Notebook</td><td>60</td><td>300</td></tr></table><p class="tab-intro">All programs connect with host="localhost", user="root", password="tiger", database="school".</p><ol class="qlist">
+<li id="q-bpys-40">What is the output?
+<pre><code class="language-python">import mysql.connector
+con = mysql.connector.connect(host="localhost", user="root",
+                              password="tiger", database="school")
+cur = con.cursor()
+cur.execute("SELECT Name, Marks FROM STUDENT WHERE Class = 12 ORDER BY Marks")
+r = cur.fetchone()
+print(r)
+print(r[0], cur.rowcount)
+rest = cur.fetchall()
+print(rest, cur.rowcount)</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">('Chirag', 64)
+Chirag 1
+[('Aman', 78), ('Divya', 88)] 3</code></pre><p class="sol-note">rowcount counts the rows fetched so far: 1 after fetchone(), 3 after fetchall().</p></div></li>
+<li id="q-bpys-41">Predict the output.
+<pre><code class="language-python">import mysql.connector
+con = mysql.connector.connect(host="localhost", user="root",
+                              password="tiger", database="school")
+cur = con.cursor()
+cur.execute("SELECT * FROM ITEMS ORDER BY Price DESC")
+a = cur.fetchmany(2)
+b = cur.fetchone()
+print(a)
+print(b)
+print(len(cur.fetchall()), cur.rowcount)</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">[(103, 'Shoes', 1500, 8), (102, 'Bag', 850, 12)]
+(104, 'Notebook', 60, 300)
+1 4</code></pre></div></li>
+<li id="q-bpys-42">What is the output?
+<pre><code class="language-python">import mysql.connector
+con = mysql.connector.connect(host="localhost", user="root",
+                              password="tiger", database="school")
+cur = con.cursor()
+cur.execute("UPDATE ITEMS SET Price = Price + 10 WHERE Qty &gt; 100")
+print(cur.rowcount)
+con.commit()
+cur.execute("SELECT Iname, Price FROM ITEMS WHERE Qty &gt; 100")
+for name, price in cur.fetchall():
+    print(name, price)</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">2
+Pen 30
+Notebook 70</code></pre></div></li>
+<li id="q-bpys-43">Predict the output.
+<pre><code class="language-python">import mysql.connector
+con = mysql.connector.connect(host="localhost", user="root",
+                              password="tiger", database="school")
+cur = con.cursor()
+cur.execute("SELECT Name FROM STUDENT WHERE Marks BETWEEN 70 AND 90 ORDER BY Name")
+names = [row[0] for row in cur.fetchall()]
+print(names)
+print(len(names))</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">['Aman', 'Divya', 'Esha']
+3</code></pre></div></li>
+<li id="q-bpys-44">What is the output?
+<pre><code class="language-python">import mysql.connector
+con = mysql.connector.connect(host="localhost", user="root",
+                              password="tiger", database="school")
+cur = con.cursor()
+cur.execute("SELECT COUNT(*), MAX(Marks) FROM STUDENT WHERE Class = 11")
+data = cur.fetchone()
+print(data)
+print("Students:", data[0], "Top:", data[1])</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">(2, 91)
+Students: 2 Top: 91</code></pre></div></li>
+<li id="q-bpys-45">Predict the output.
+<pre><code class="language-python">import mysql.connector
+con = mysql.connector.connect(host="localhost", user="root",
+                              password="tiger", database="school")
+cur = con.cursor()
+cur.execute("SELECT RollNo FROM STUDENT ORDER BY RollNo")
+while True:
+    row = cur.fetchone()
+    if row is None:
+        break
+    if row[0] % 2 == 0:
+        print(row[0], end=" ")
+print()
+print(cur.rowcount)</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">2 4
+5</code></pre><p class="sol-note">The loop fetches all 5 rows (printing only even roll numbers), so rowcount is 5.</p></div></li>
+</ol>
+</section>
+<section id="programming" class="content-section">
+<h2>Programming Questions</h2>
+<p class="tbl-title">Table: STUDENT (database: school)</p><table class="sqlt"><tr><th>RollNo</th><th>Name</th><th>Class</th><th>Marks</th></tr><tr><td>1</td><td>Aman</td><td>12</td><td>78</td></tr><tr><td>2</td><td>Bina</td><td>11</td><td>91</td></tr><tr><td>3</td><td>Chirag</td><td>12</td><td>64</td></tr><tr><td>4</td><td>Divya</td><td>12</td><td>88</td></tr><tr><td>5</td><td>Esha</td><td>11</td><td>72</td></tr></table><p class="tbl-title">Table: ITEMS</p><table class="sqlt"><tr><th>Ino</th><th>Iname</th><th>Price</th><th>Qty</th></tr><tr><td>101</td><td>Pen</td><td>20</td><td>150</td></tr><tr><td>102</td><td>Bag</td><td>850</td><td>12</td></tr><tr><td>103</td><td>Shoes</td><td>1500</td><td>8</td></tr><tr><td>104</td><td>Notebook</td><td>60</td><td>300</td></tr></table><p class="tab-intro">All programs connect with host="localhost", user="root", password="tiger", database="school".</p><ol class="qlist">
+<li id="q-bpys-46">Write a function <code>AddStudent()</code> that inputs the details of a student and inserts them into the STUDENT table, then displays all students of that class.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">import mysql.connector
+con = mysql.connector.connect(host="localhost", user="root",
+                              password="tiger", database="school")
+cur = con.cursor()
+def AddStudent():
+    r = int(input("RollNo: "))
+    n = input("Name: ")
+    c = int(input("Class: "))
+    m = int(input("Marks: "))
+    cur.execute("INSERT INTO STUDENT VALUES (%s, %s, %s, %s)", (r, n, c, m))
+    con.commit()
+    cur.execute("SELECT * FROM STUDENT WHERE Class = %s ORDER BY RollNo", (c,))
+    for row in cur.fetchall():
+        print(row)
+
+AddStudent()
+con.close()</code></pre><p class="sol-label">Sample output, with the typed values:</p><pre class="out-box"><code class="language-plaintext">RollNo: 6
+Name: Gauri
+Class: 11
+Marks: 84
+(2, 'Bina', 11, 91)
+(5, 'Esha', 11, 72)
+(6, 'Gauri', 11, 84)</code></pre><p class="sol-note">Sample input: 6, Gauri, 11, 84.</p></div></li>
+<li id="q-bpys-47">Write a function <code>ShowTop(n)</code> that displays the name and marks of the <code>n</code> highest scorers, one per line.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">import mysql.connector
+con = mysql.connector.connect(host="localhost", user="root",
+                              password="tiger", database="school")
+cur = con.cursor()
+def ShowTop(n):
+    cur.execute("SELECT Name, Marks FROM STUDENT ORDER BY Marks DESC")
+    for name, marks in cur.fetchmany(n):
+        print(name, marks)
+    cur.fetchall()          # read the remaining rows before the next query
+
+ShowTop(3)
+con.close()</code></pre><p class="sol-label">Sample output:</p><pre class="out-box"><code class="language-plaintext">Bina 91
+Divya 88
+Aman 78</code></pre><p class="sol-note">The unread rows are fetched before returning, because mysql.connector does not allow a new query on a cursor that still has unread results.</p></div></li>
+<li id="q-bpys-48">Write a function <code>IncreaseMarks(cls, bonus)</code> that adds <code>bonus</code> marks to every student of class <code>cls</code>, saves the change and displays how many records were updated.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">import mysql.connector
+con = mysql.connector.connect(host="localhost", user="root",
+                              password="tiger", database="school")
+cur = con.cursor()
+def IncreaseMarks(cls, bonus):
+    cur.execute("UPDATE STUDENT SET Marks = Marks + %s WHERE Class = %s", (bonus, cls))
+    con.commit()
+    print(cur.rowcount, "record(s) updated")
+
+IncreaseMarks(12, 2)
+cur.execute("SELECT Marks FROM STUDENT WHERE Class = 12 ORDER BY RollNo")
+print(cur.fetchall())
+con.close()</code></pre><p class="sol-label">Sample output:</p><pre class="out-box"><code class="language-plaintext">3 record(s) updated
+[(80,), (66,), (90,)]</code></pre></div></li>
+<li id="q-bpys-49">Write a function <code>DeleteItem()</code> that asks for an item number and deletes it from ITEMS, displaying "Item deleted" or "No such item".
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">import mysql.connector
+con = mysql.connector.connect(host="localhost", user="root",
+                              password="tiger", database="school")
+cur = con.cursor()
+def DeleteItem():
+    ino = int(input("Item number: "))
+    cur.execute("DELETE FROM ITEMS WHERE Ino = %s", (ino,))
+    if cur.rowcount == 0:
+        print("No such item")
+    else:
+        con.commit()
+        print("Item deleted")
+
+DeleteItem()
+DeleteItem()
+con.close()</code></pre><p class="sol-label">Sample output, with the typed values:</p><pre class="out-box"><code class="language-plaintext">Item number: 999
+No such item
+Item number: 102
+Item deleted</code></pre><p class="sol-note">Sample input: 999 (not present), then 102.</p></div></li>
+<li id="q-bpys-50">Write a program that displays the total stock value (Price × Qty) of every item in ITEMS, and the grand total.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">import mysql.connector
+con = mysql.connector.connect(host="localhost", user="root",
+                              password="tiger", database="school")
+cur = con.cursor()
+cur.execute("SELECT Iname, Price, Qty FROM ITEMS ORDER BY Ino")
+grand = 0
+for name, price, qty in cur.fetchall():
+    value = price * qty
+    grand += value
+    print(name, value)
+print("Grand total:", grand)
+con.close()</code></pre><p class="sol-label">Sample output:</p><pre class="out-box"><code class="language-plaintext">Pen 3000
+Bag 10200
+Shoes 12000
+Notebook 18000
+Grand total: 43200</code></pre></div></li>
+<li id="q-bpys-51">Write a function <code>Search(name)</code> that displays the record of the student with that name, or "Not found".
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">import mysql.connector
+con = mysql.connector.connect(host="localhost", user="root",
+                              password="tiger", database="school")
+cur = con.cursor()
+def Search(name):
+    cur.execute("SELECT * FROM STUDENT WHERE Name = %s", (name,))
+    rows = cur.fetchall()
+    if len(rows) == 0:
+        print("Not found")
+    else:
+        for r in rows:
+            print(r)
+
+Search("Divya")
+Search("Zoya")
+con.close()</code></pre><p class="sol-label">Sample output:</p><pre class="out-box"><code class="language-plaintext">(4, 'Divya', 12, 88)
+Not found</code></pre></div></li>
+</ol>
+</section>
+            </main>
+        </div>
+        <footer class="text-center mt-12 text-sm text-gray-500">
+            <p>CBSE Class 12 Computer Science (083) · Board Practice Set · Every program and output on this page was run and checked in Python 3.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var tabs = document.querySelectorAll('.tab-link');
+            var sections = document.querySelectorAll('.content-section');
+            tabs.forEach(function (tab) {
+                tab.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    tabs.forEach(function (t) { t.classList.remove('active'); });
+                    sections.forEach(function (s) { s.classList.remove('active'); });
+                    tab.classList.add('active');
+                    document.getElementById(tab.dataset.target).classList.add('active');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+            document.querySelectorAll('.toggle-solution-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var sol = btn.nextElementSibling;
+                    if (!sol || !sol.classList.contains('solution')) return;
+                    var open = sol.style.display === 'block';
+                    sol.style.display = open ? 'none' : 'block';
+                    btn.textContent = open ? 'Show Answer' : 'Hide Answer';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

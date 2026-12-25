@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Working with Functions — Board Practice | Pulak's Study Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .solution { display: none; background-color: #2d3748; border-left: 4px solid #63b3ed; padding: 0.75rem 1rem; margin-top: 0.75rem; border-radius: 0.375rem; color: #e2e8f0; }
+        .solution strong { color: #63b3ed; }
+        code { background-color: #4a5568; padding: 2px 4px; border-radius: 4px; font-family: 'JetBrains Mono', 'Courier New', monospace; }
+        pre { background-color: #1f2937; padding: 1rem; border-radius: 0.5rem; overflow-x: auto; line-height: 1.5; margin: 0.6rem 0; }
+        pre > code { background-color: transparent; padding: 0; border-radius: 0; }
+        .toggle-solution-btn { display: inline-block; margin-top: 0.75rem; background-color: #3b82f6; color: white; font-size: 0.75rem; font-weight: bold; padding: 0.25rem 0.75rem; border-radius: 0.375rem; transition: background-color 0.2s; }
+        .toggle-solution-btn:hover { background-color: #2563eb; }
+        .tab-link { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: 0.7rem 1.1rem; margin-bottom: 0.4rem; border-radius: 0.5rem; transition: background-color 0.3s, color 0.3s; cursor: pointer; }
+        .tab-link:hover { background-color: #4a5568; }
+        .tab-link.active { background-color: #3b82f6; color: white; font-weight: 600; }
+        .tab-link .cnt { font-size: .72rem; opacity: .75; font-variant-numeric: tabular-nums; }
+        .content-section { display: none; }
+        .content-section.active { display: block; }
+        .content-section h2 { font-size: 1.5rem; font-weight: 600; color: #fff; border-bottom: 2px solid #374151; padding-bottom: .75rem; margin-bottom: 1.25rem; }
+        .tab-intro { font-size: .88rem; color: #9ca3af; margin-bottom: 1.25rem; }
+        .sidebar-sticky { position: sticky; top: 2rem; }
+        ol.qlist { list-style: decimal; padding-left: 1.6rem; }
+        ol.qlist > li { margin-bottom: 1.9rem; padding-left: .3rem; line-height: 1.65; }
+        ol.qlist > li::marker { font-weight: 700; color: #60a5fa; }
+        ul.opts, ul.opts-plain { list-style: none; margin: .5rem 0 0 .25rem; color: #9ca3af; }
+        ul.opts li, ul.opts-plain li { margin: .2rem 0; }
+        .sol-label { margin-top: .6rem; font-weight: 600; color: #93c5fd; font-size: .85rem; }
+        .sol-note { margin-top: .5rem; font-size: .9rem; }
+        .out-box { background: #0b2239 !important; border-left: 3px solid #60a5fa !important; }
+        .badge { display: inline-block; font-size: .72rem; font-weight: 700; padding: 2px 10px; border-radius: 9999px; background: #5b21b6; color: #ddd6fe; }
+        table.sqlt { border-collapse: collapse; margin: .5rem 0; font-size: .85rem; }
+        table.sqlt th, table.sqlt td { border: 1px solid #4b5563; padding: 4px 10px; text-align: left; }
+        table.sqlt th { background: #374151; color: #fff; }
+        pre code.language-sql { white-space: pre-wrap !important; word-break: break-word; }
+        .tbl-title { font-weight: 600; color: #93c5fd; margin-top: .9rem; }
+    </style>
+    <!-- Study Hub theme: light/dark look, progress tracking, interactive MCQs (assets/study.css, assets/study.js) -->
+    <script>(function(){var t="light";try{t=localStorage.getItem("sh-theme")||"light"}catch(e){}document.documentElement.setAttribute("data-theme",t)})();</script>
+
+
+
+    <link rel="stylesheet" href="assets/study.css">
+    <script src="assets/study.js" defer></script>
+<link rel="stylesheet" href="assets/clean.css">
+<script src="assets/clean.js" defer></script>
+</head>
+<body class="bg-gray-900 text-gray-300">
+    <div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-7xl">
+        <div class="flex flex-wrap gap-3 mb-6">
+            <a href="python.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-700 hover:bg-blue-600 text-white font-semibold shadow transition-colors duration-200">&larr; Python Home</a>
+            <a href="question_bank.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-700 hover:bg-blue-600 text-white font-semibold shadow transition-colors duration-200">Question Bank</a>
+        </div>
+        <header class="text-center mb-10">
+            <span class="badge">Class 12 · Unit 1</span>
+            <h1 class="text-3xl sm:text-4xl font-bold text-white mt-3">Working with Functions — Board Practice Set</h1>
+            <p class="text-lg text-gray-400 mt-2">Board-level questions on user-defined functions, arguments, return values, scope and library modules.</p>
+            <p class="text-sm text-gray-500 mt-2">70 questions with answers · Topics: types of functions · parameters & arguments · default / keyword / positional arguments · returning values · flow of execution · local & global scope · math & random</p>
+            
+        </header>
+
+        <div class="flex flex-col md:flex-row gap-8">
+            <aside class="w-full md:w-1/4 self-start sidebar-sticky">
+                <div class="bg-gray-800 p-6 rounded-xl shadow-2xl">
+                    <h2 class="text-xl font-bold mb-4 text-white">Question Types</h2>
+                    <nav id="sidebar-nav">
+<a class="tab-link active" data-target="mcq">MCQs <span class="cnt">14</span></a>
+<a class="tab-link" data-target="fill">Fill in the Blanks <span class="cnt">8</span></a>
+<a class="tab-link" data-target="tf">True / False <span class="cnt">8</span></a>
+<a class="tab-link" data-target="ar">Assertion & Reason <span class="cnt">6</span></a>
+<a class="tab-link" data-target="error">Error Identification <span class="cnt">10</span></a>
+<a class="tab-link" data-target="output">Output-Based <span class="cnt">14</span></a>
+<a class="tab-link" data-target="programming">Programming <span class="cnt">10</span></a>
+                    </nav>
+                </div>
+            </aside>
+
+            <main class="w-full md:w-3/4 bg-gray-800 p-6 sm:p-8 rounded-xl shadow-2xl">
+<section id="mcq" class="content-section active">
+<h2>Multiple Choice Questions</h2>
+<p class="tab-intro">Click an option to check your answer.</p><ol class="qlist">
+<li id="q-bfn-1">Which of the following is a <em>user-defined</em> function call?
+<ul class="opts"><li>(a) <code>len(L)</code></li><li>(b) <code>math.floor(x)</code></li><li>(c) <code>calc_total(L)</code> where <code>calc_total</code> is created with <code>def</code></li><li>(d) <code>input()</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (c) <code>calc_total(L)</code> where <code>calc_total</code> is created with <code>def</code></strong> — <code>len()</code> and <code>input()</code> are built-in; <code>floor()</code> belongs to the <code>math</code> module.</div></li>
+<li id="q-bfn-2">What will be printed?<pre><code class="language-python">def double(n):
+    n = n * 2
+print(double(5))</code></pre>
+<ul class="opts"><li>(a) <code>5</code></li><li>(b) <code>None</code></li><li>(c) <code>10</code></li><li>(d) Error</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) <code>None</code></strong> — <code>double()</code> has no <code>return</code>, so it returns <code>None</code>, which is printed.</div></li>
+<li id="q-bfn-3">Which function header is <strong>valid</strong>?
+<ul class="opts"><li>(a) <code>def area(l=5, b):</code></li><li>(b) <code>def area(l, b=5, h):</code></li><li>(c) <code>def area(l, b=5, h=2):</code></li><li>(d) <code>def area(l=5, b, h=2):</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (c) <code>def area(l, b=5, h=2):</code></strong> — For these ordinary positional-or-keyword parameters, a required parameter cannot follow one with a default.</div></li>
+<li id="q-bfn-4">For <code>def show(a, b=2, c=3):</code>, which call is <strong>invalid</strong>?
+<ul class="opts"><li>(a) <code>show(1)</code></li><li>(b) <code>show(1, c=5)</code></li><li>(c) <code>show(b=4, a=1)</code></li><li>(d) <code>show(c=5, 1)</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (d) <code>show(c=5, 1)</code></strong> — A positional argument cannot follow a keyword argument (SyntaxError).</div></li>
+<li id="q-bfn-5">What is the output?<pre><code class="language-python">def f(a, b):
+    return b, a
+print(f(7, 3))</code></pre>
+<ul class="opts"><li>(a) <code>(3, 7)</code></li><li>(b) <code>3 7</code></li><li>(c) <code>[3, 7]</code></li><li>(d) <code>10</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (a) <code>(3, 7)</code></strong> — A function that returns two values returns them as one tuple.</div></li>
+<li id="q-bfn-6">Which statement about a local variable is correct?
+<ul class="opts"><li>(a) It can be used anywhere in the program</li><li>(b) Its name is local to that function call; it cannot be accessed as a local name from the caller</li><li>(c) It must be declared with the keyword <code>local</code></li><li>(d) It keeps its value between two calls of the function</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) Its name is local to that function call; it cannot be accessed as a local name from the caller</strong></div></li>
+<li id="q-bfn-7">What is the output?<pre><code class="language-python">x = 10
+def f():
+    x = 20
+    print(x, end=" ")
+f()
+print(x)</code></pre>
+<ul class="opts"><li>(a) <code>10 10</code></li><li>(b) <code>20 10</code></li><li>(c) <code>20 20</code></li><li>(d) <code>10 20</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) <code>20 10</code></strong> — The assignment inside <code>f()</code> creates a new local <code>x</code>; the global <code>x</code> stays 10.</div></li>
+<li id="q-bfn-8">Which keyword is needed so that a function can <em>assign</em> a new value to a global variable?
+<ul class="opts"><li>(a) <code>nonlocal</code></li><li>(b) <code>global</code></li><li>(c) <code>static</code></li><li>(d) No keyword is needed</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) <code>global</code></strong></div></li>
+<li id="q-bfn-9">What is the output?<pre><code class="language-python">def add(L):
+    L.append(5)
+data = [1, 2]
+add(data)
+print(data)</code></pre>
+<ul class="opts"><li>(a) <code>[1, 2]</code></li><li>(b) <code>[1, 2, 5]</code></li><li>(c) <code>[5]</code></li><li>(d) Error</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) <code>[1, 2, 5]</code></strong> — A list is mutable; <code>L</code> and <code>data</code> refer to the same list, so <code>append()</code> changes it.</div></li>
+<li id="q-bfn-10">Which of the following can NEVER be the output of <code>random.randint(3, 6)</code>?
+<ul class="opts"><li>(a) 3</li><li>(b) 5</li><li>(c) 6</li><li>(d) 7</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (d) 7</strong> — <code>randint(a, b)</code> returns an integer N with a ≤ N ≤ b, so both 3 and 6 are possible but 7 is not.</div></li>
+<li id="q-bfn-11">What is the output?<pre><code class="language-python">import math
+print(math.floor(4.5), math.ceil(4.5))</code></pre>
+<ul class="opts"><li>(a) <code>4 5</code></li><li>(b) <code>5 4</code></li><li>(c) <code>4 4</code></li><li>(d) <code>5 5</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (a) <code>4 5</code></strong> — <code>floor(4.5)</code> rounds down to 4 and <code>ceil(4.5)</code> rounds up to 5; both return integers.</div></li>
+<li id="q-bfn-12">At module level, an undefined function name is called before its def statement executes. Which error occurs?
+<ul class="opts"><li>(a) <code>SyntaxError</code></li><li>(b) <code>NameError</code></li><li>(c) <code>TypeError</code></li><li>(d) No error</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) <code>NameError</code></strong> — Python executes top to bottom; at the time of the call the name of the function is not yet defined.</div></li>
+<li id="q-bfn-13">What is the output?<pre><code class="language-python">def power(x, y=2):
+    return x ** y
+print(power(y=2, x=3))</code></pre>
+<ul class="opts"><li>(a) <code>8</code></li><li>(b) <code>9</code></li><li>(c) <code>6</code></li><li>(d) Error</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) <code>9</code></strong> — Keyword arguments are matched by name: x=3, y=2, so 3 ** 2 = 9.</div></li>
+<li id="q-bfn-14">Arguments that are matched to parameters by their position in the function call are called:
+<ul class="opts"><li>(a) keyword arguments</li><li>(b) default arguments</li><li>(c) positional arguments</li><li>(d) variable arguments</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (c) positional arguments</strong></div></li>
+</ol>
+</section>
+<section id="fill" class="content-section">
+<h2>Fill in the Blanks</h2>
+<ol class="qlist">
+<li id="q-bfn-15">The first line of a function definition, which starts with <code>def</code> and ends with a colon, is called the function ______.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>header</strong></div></li>
+<li id="q-bfn-16">A function that does not return any value is called a ______ function (it returns ______).
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>void</strong> (non-fruitful); <strong>None</strong></div></li>
+<li id="q-bfn-17">Variables that receive values in the function definition are called ______ parameters, and the values passed in the call are called ______ arguments.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>formal</strong>; <strong>actual</strong></div></li>
+<li id="q-bfn-18">The order in which statements are executed during a program run is called the flow of ______.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>execution</strong></div></li>
+<li id="q-bfn-19">A variable created in the main program, outside all functions, has ______ scope.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>global</strong></div></li>
+<li id="q-bfn-20">When a function returns more than one value, the values are packed into a ______.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>tuple</strong></div></li>
+<li id="q-bfn-21"><code>random.random()</code> returns a floating-point number in the range ______ (including 0 but excluding 1).
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>0.0 to 1.0</strong> — i.e. 0.0 ≤ N &lt; 1.0</div></li>
+<li id="q-bfn-22">In <code>def interest(p, r, t=1):</code>, the parameter <code>t</code> is a ______ parameter.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>default</strong></div></li>
+</ol>
+</section>
+<section id="tf" class="content-section">
+<h2>True / False</h2>
+<ol class="qlist">
+<li id="q-bfn-23">A function can be called any number of times once it is defined.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>True</strong></div></li>
+<li id="q-bfn-24">The <code>return</code> statement can appear only once in a function.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>False</strong> — A function may have several <code>return</code> statements (e.g. in an if-else); the first one executed ends the function.</div></li>
+<li id="q-bfn-25">Statements written after a <code>return</code> statement in the same block are never executed.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>True</strong></div></li>
+<li id="q-bfn-26">A global variable can be <em>read</em> inside a function without using the <code>global</code> keyword.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>True</strong> — <code>global</code> is needed only to assign a new value to it.</div></li>
+<li id="q-bfn-27">The names of the formal parameters must be the same as the names of the variables passed as actual arguments.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>False</strong> — The names can be different; only the values are passed.</div></li>
+<li id="q-bfn-28">In a function call, keyword arguments can be given in any order.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>True</strong></div></li>
+<li id="q-bfn-29"><code>math.sqrt(25)</code> returns the integer 5.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>False</strong> — It returns the float <code>5.0</code>.</div></li>
+<li id="q-bfn-30">If a string is passed to a function and the function assigns a new value to the parameter, the original string in the caller is also changed.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>False</strong> — Strings are immutable; the assignment only rebinds the local name.</div></li>
+</ol>
+</section>
+<section id="ar" class="content-section">
+<h2>Assertion & Reason</h2>
+<p class="tab-intro">(a) Both A and R are true and R is the correct explanation of A. (b) Both A and R are true but R is not the correct explanation of A. (c) A is true but R is false. (d) A is false but R is true.</p><ol class="qlist">
+<li id="q-bfn-31"><strong>Assertion (A):</strong> <code>def total(a, b=10, c):</code> gives a SyntaxError.<br><strong>Reason (R):</strong> A non-default parameter cannot come after a default parameter.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (a)</strong> Both A and R are true and R is the correct explanation of A.</div></li>
+<li id="q-bfn-32"><strong>Assertion (A):</strong> A function can return the sum and the product of two numbers together.<br><strong>Reason (R):</strong> The <code>return</code> statement can return several values, separated by commas, as a tuple.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (a)</strong> Both A and R are true and R is the correct explanation of A.</div></li>
+<li id="q-bfn-33"><strong>Assertion (A):</strong> A variable defined inside a function can be printed in the main program after the function is called.<br><strong>Reason (R):</strong> A name local to a function is not automatically made a global name.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (d)</strong> A is false but R is true.</div></li>
+<li id="q-bfn-34"><strong>Assertion (A):</strong> In-place changes to the list object passed to a function are visible in the caller.<br><strong>Reason (R):</strong> Lists are passed to functions by making a copy of them.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (c)</strong> A is true but R is false. R is false: no copy is made — the parameter refers to the same list object, which is why the change is visible.</div></li>
+<li id="q-bfn-35"><strong>Assertion (A):</strong> <code>print(len("CBSE"))</code> displays 4.<br><strong>Reason (R):</strong> <code>len()</code> is a function of the <code>math</code> module.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (c)</strong> A is true but R is false. <code>len()</code> is a built-in function; no module needs to be imported.</div></li>
+<li id="q-bfn-36"><strong>Assertion (A):</strong> Using functions makes a program easier to debug.<br><strong>Reason (R):</strong> A function divides a large program into smaller, independent units that can be tested separately.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (a)</strong> Both A and R are true and R is the correct explanation of A.</div></li>
+</ol>
+</section>
+<section id="error" class="content-section">
+<h2>Error Identification</h2>
+<p class="tab-intro">Find the error, say what kind it is (syntax, runtime or logical) and rewrite the correct code.</p><ol class="qlist">
+<li id="q-bfn-37">Identify the error and rewrite the code correctly.
+<pre><code class="language-python">def greet(name):
+    print("Hello", name)
+
+greet()</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> <code>TypeError</code> — <code>greet()</code> requires one argument (<code>name</code>) but none was passed.<p class="sol-label">Corrected code:</p><pre><code class="language-python">def greet(name):
+    print("Hello", name)
+
+greet("Asha")</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">Hello Asha</code></pre></div></li>
+<li id="q-bfn-38">The function should count the even numbers in a list, but it raises an error. Correct it.
+<pre><code class="language-python">count = 0
+def count_even(L):
+    for x in L:
+        if x % 2 == 0:
+            count = count + 1
+    return count
+
+print(count_even([2, 5, 8]))</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> <code>UnboundLocalError</code> — <code>count</code> is assigned inside the function, so Python treats it as a local variable; it is used (<code>count + 1</code>) before it gets a value. The simplest fix is to make the counter local to the function.<p class="sol-label">Corrected code:</p><pre><code class="language-python">def count_even(L):
+    count = 0
+    for x in L:
+        if x % 2 == 0:
+            count = count + 1
+    return count
+
+print(count_even([2, 5, 8]))</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">2</code></pre></div></li>
+<li id="q-bfn-39">Find the error in the following code.
+<pre><code class="language-python">def area(r):
+    return 3.14 * r * r
+
+a = area(2)
+print("Area =" + a)</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> <code>TypeError</code> — <code>area()</code> returns a float; a string and a float cannot be joined with <code>+</code>.<p class="sol-label">Corrected code:</p><pre><code class="language-python">def area(r):
+    return 3.14 * r * r
+
+a = area(2)
+print("Area =", a)</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">Area = 12.56</code></pre></div></li>
+<li id="q-bfn-40">This code is meant to print the larger of two numbers but prints <code>None</code>. Find and correct the error.
+<pre><code class="language-python">def larger(a, b):
+    if a &gt; b:
+        print(a)
+    else:
+        print(b)
+
+result = larger(4, 9)
+print(result)</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Logical error:</strong> The function <em>prints</em> the larger value but does not <em>return</em> it, so <code>result</code> is <code>None</code> (the program prints 9 and then None).<p class="sol-label">Corrected code:</p><pre><code class="language-python">def larger(a, b):
+    if a &gt; b:
+        return a
+    else:
+        return b
+
+result = larger(4, 9)
+print(result)</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">9</code></pre></div></li>
+<li id="q-bfn-41">Identify the error.
+<pre><code class="language-python">def calc(a, b):
+    return a * b
+
+print(calc(a=2, 3))</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> <code>SyntaxError</code> — A positional argument (<code>3</code>) cannot follow a keyword argument (<code>a=2</code>).<p class="sol-label">Corrected code:</p><pre><code class="language-python">def calc(a, b):
+    return a * b
+
+print(calc(2, b=3))</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">6</code></pre></div></li>
+<li id="q-bfn-42">Rewrite the code after removing the errors. Underline each correction.
+<pre><code class="language-python">def Sum(L)
+    s = 0
+    for i in L:
+        s += i
+    return s
+print(Sum([1, 2, 3]))</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> <code>SyntaxError</code> — The function header must end with a colon: <code>def Sum(L):</code>.<p class="sol-label">Corrected code:</p><pre><code class="language-python">def Sum(L):
+    s = 0
+    for i in L:
+        s += i
+    return s
+print(Sum([1, 2, 3]))</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">6</code></pre></div></li>
+<li id="q-bfn-43">The function should return the factorial of <code>n</code>, but <code>fact(4)</code> returns 1. Find the logical error.
+<pre><code class="language-python">def fact(n):
+    f = 1
+    for i in range(1, n + 1):
+        f = f * i
+        return f
+
+print(fact(4))</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Logical error:</strong> The <code>return</code> statement is inside the loop, so the function ends during the first iteration (when f = 1).<p class="sol-label">Corrected code:</p><pre><code class="language-python">def fact(n):
+    f = 1
+    for i in range(1, n + 1):
+        f = f * i
+    return f
+
+print(fact(4))</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">24</code></pre></div></li>
+<li id="q-bfn-44">Find the error.
+<pre><code class="language-python">def square(n):
+    return n * n
+
+num = input("Enter a number: ")
+print(square(num))</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> <code>TypeError</code> — <code>input()</code> returns a string, and a string cannot be multiplied by a string. Convert it to a number first.<p class="sol-label">Corrected code:</p><pre><code class="language-python">def square(n):
+    return n * n
+
+num = int(input("Enter a number: "))
+print(square(num))</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">Enter a number: 7
+49</code></pre></div></li>
+<li id="q-bfn-45">Find the error and correct it.
+<pre><code class="language-python">import math
+def hyp(a, b):
+    return sqrt(a * a + b * b)
+
+print(hyp(3, 4))</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> <code>NameError</code> — Only the module was imported, so <code>sqrt</code> must be written as <code>math.sqrt</code>.<p class="sol-label">Corrected code:</p><pre><code class="language-python">import math
+def hyp(a, b):
+    return math.sqrt(a * a + b * b)
+
+print(hyp(3, 4))</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">5.0</code></pre></div></li>
+<li id="q-bfn-46">The program should display <code>Total: 30</code>. Identify the error.
+<pre><code class="language-python">def add(x, y):
+    total = x + y
+
+add(10, 20)
+print("Total:", total)</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> <code>NameError</code> — <code>total</code> is a local variable of <code>add()</code>; it does not exist in the main program. Return the value and store it.<p class="sol-label">Corrected code:</p><pre><code class="language-python">def add(x, y):
+    total = x + y
+    return total
+
+total = add(10, 20)
+print("Total:", total)</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">Total: 30</code></pre></div></li>
+</ol>
+</section>
+<section id="output" class="content-section">
+<h2>Output-Based Questions</h2>
+<p class="tab-intro">Trace the code carefully: which value is returned, where it is stored, when a default is used, and whether a change is local or global.</p><ol class="qlist">
+<li id="q-bfn-47">Predict the output.
+<pre><code class="language-python">def Change(P, Q=30):
+    P = P + Q
+    Q = P - Q
+    print(P, "#", Q)
+    return P
+
+R = 150
+S = 100
+R = Change(R, S)
+print(R, "#", S)
+S = Change(S)
+print(R, "#", S)</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">250 # 150
+250 # 100
+130 # 100
+250 # 130</code></pre><p class="sol-note">Call 1: P = 150 + 100 = 250, Q = 250 − 100 = 150; R becomes 250. Call 2 uses the default Q = 30: P = 100 + 30 = 130, Q = 100; S becomes 130.</p></div></li>
+<li id="q-bfn-48">What is the output?
+<pre><code class="language-python">def calc(a, b=3):
+    a = a * b
+    b = a + b
+    return a, b
+
+m, n = calc(2)
+print(m, n)
+m, n = calc(n, m)
+print(m, n)</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">6 9
+54 60</code></pre><p class="sol-note">calc(2): a = 2 × 3 = 6, b = 6 + 3 = 9. calc(9, 6): a = 9 × 6 = 54, b = 54 + 6 = 60.</p></div></li>
+<li id="q-bfn-49">Predict the output.
+<pre><code class="language-python">g = 5
+def outer():
+    global g
+    g = g * 2
+    inner()
+
+def inner():
+    print("inner:", g)
+
+outer()
+print("main:", g)</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">inner: 10
+main: 10</code></pre><p class="sol-note"><code>outer()</code> doubles the global <code>g</code>; <code>inner()</code> only reads it, so it sees 10.</p></div></li>
+<li id="q-bfn-50">What is the output?
+<pre><code class="language-python">def update(L, x):
+    x = x + 10
+    L[0] = L[0] + 10
+    print(L, x)
+
+nums = [1, 2]
+val = 5
+update(nums, val)
+print(nums, val)</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">[11, 2] 15
+[11, 2] 5</code></pre><p class="sol-note">The list is changed in place (mutable), but <code>x = x + 10</code> only rebinds the local name (int is immutable).</p></div></li>
+<li id="q-bfn-51">Predict the output.
+<pre><code class="language-python">def display(s, n=2):
+    r = ""
+    for ch in s:
+        if ch.isupper():
+            r = r + ch * n
+        else:
+            r = r + ch
+    return r
+
+print(display("CbSe"))
+print(display("Py", 3))</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">CCbSSe
+PPPy</code></pre></div></li>
+<li id="q-bfn-52">What is the output?
+<pre><code class="language-python">def f(x):
+    if x &gt; 5:
+        return "big"
+    elif x &gt; 0:
+        return "small"
+    return "none"
+
+for v in [8, 3, -1]:
+    print(f(v), end=" ")</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">big small none</code></pre></div></li>
+<li id="q-bfn-53">Predict the output.
+<pre><code class="language-python">a = 10
+def test(b):
+    a = b + 5
+    b = a * 2
+    print(a, b)
+
+test(a)
+print(a)</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">15 30
+10</code></pre></div></li>
+<li id="q-bfn-54">What is the output? (Function calls inside an expression.)
+<pre><code class="language-python">def inc(x):
+    return x + 1
+
+def dbl(x):
+    return x * 2
+
+print(inc(dbl(3)), dbl(inc(3)), inc(inc(dbl(1))))</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">7 8 4</code></pre></div></li>
+<li id="q-bfn-55">Predict the output.
+<pre><code class="language-python">def modify(d):
+    for k in d:
+        d[k] = d[k] * 2
+    d["new"] = 0
+
+marks = {"A": 10, "B": 20}
+modify(marks)
+print(marks)</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">{'A': 20, 'B': 40, 'new': 0}</code></pre></div></li>
+<li id="q-bfn-56">What is the output?
+<pre><code class="language-python">def pattern(n, ch="*"):
+    for i in range(1, n + 1):
+        print(ch * i)
+
+pattern(3)
+pattern(2, "#")</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">*
+**
+***
+#
+##</code></pre></div></li>
+<li id="q-bfn-57">Predict the output.
+<pre><code class="language-python">def Execute(M):
+    if M % 3 == 0:
+        return M * 3
+    else:
+        return M + 10
+
+def Output(B=2):
+    for T in range(0, B):
+        print(Execute(T), "*", end="")
+    print()
+
+Output(4)
+Output()
+Output(3)</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">0 *11 *12 *9 *
+0 *11 *
+0 *11 *12 *</code></pre><p class="sol-note">T = 0 → 0 (0 % 3 == 0, so 0 × 3); T = 1 → 11; T = 2 → 12; T = 3 → 9. <code>print(…, end="")</code> keeps everything on one line until the final <code>print()</code>.</p></div></li>
+<li id="q-bfn-58">What is the output?
+<pre><code class="language-python">import math
+print(math.pow(2, 4), 2 ** 4)
+print(math.fabs(-3), abs(-3))
+print(math.floor(-2.3), math.ceil(-2.3))</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">16.0 16
+3.0 3
+-3 -2</code></pre><p class="sol-note"><code>math.pow()</code> and <code>math.fabs()</code> always return floats; <code>**</code> and <code>abs()</code> on integers return integers.</p></div></li>
+<li id="q-bfn-59">What are the possible outputs of the following code? Also give the minimum and maximum value that <code>L</code> can take.
+<pre><code class="language-python">import random
+COLORS = ["RED", "BLUE", "GREEN", "PINK", "GREY"]
+L = random.randint(1, 3)
+for i in range(L, 5):
+    print(COLORS[i], end="&amp;")</code></pre>
+<ul class="opts-plain"><li>(a) <code>BLUE&amp;GREEN&amp;PINK&amp;GREY&amp;</code></li><li>(b) <code>RED&amp;BLUE&amp;GREEN&amp;PINK&amp;GREY&amp;</code></li><li>(c) <code>PINK&amp;GREY&amp;</code></li><li>(d) <code>GREEN&amp;PINK&amp;GREY&amp;</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Possible output(s): (a), (c), (d)</strong><p class="sol-note">L can be 1, 2 or 3 (minimum 1, maximum 3), and the loop always runs up to index 4. L = 1 gives (a), L = 3 gives (c), L = 2 gives (d). (b) needs index 0 (RED), which is impossible.</p></div></li>
+<li id="q-bfn-60">Which of the following outputs are possible?
+<pre><code class="language-python">import random
+N = [10, 20, 30, 40, 50]
+start = random.randint(0, 2)
+stop = random.randint(start + 1, 4)
+for i in range(start, stop):
+    print(N[i], end=" ")</code></pre>
+<ul class="opts-plain"><li>(a) <code>10 20 30</code></li><li>(b) <code>30 40 50</code></li><li>(c) <code>20</code></li><li>(d) <code>20 30 40</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Possible output(s): (a), (c), (d)</strong><p class="sol-note"><code>stop</code> is at most 4, so index 4 (50) is never printed — (b) is impossible. (a): start 0, stop 3; (c): start 1, stop 2; (d): start 1, stop 4.</p></div></li>
+</ol>
+</section>
+<section id="programming" class="content-section">
+<h2>Programming Questions</h2>
+<p class="tab-intro">Write the function and a short main program that calls it, as expected in the board exam.</p><ol class="qlist">
+<li id="q-bfn-61">Write a function <code>Count_Upper(S)</code> that returns the number of uppercase letters in the string <code>S</code>.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">def Count_Upper(S):
+    count = 0
+    for ch in S:
+        if ch.isupper():
+            count += 1
+    return count
+
+print(Count_Upper("India Is My Country"))</code></pre><p class="sol-label">Sample output:</p><pre class="out-box"><code class="language-plaintext">4</code></pre></div></li>
+<li id="q-bfn-62">Write a function <code>Interest(P, R=10, T=2)</code> that returns the simple interest. Call it with: only P; P and R; and all three values.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">def Interest(P, R=10, T=2):
+    return P * R * T / 100
+
+print(Interest(1000))
+print(Interest(1000, 5))
+print(Interest(1000, 5, 3))</code></pre><p class="sol-label">Sample output:</p><pre class="out-box"><code class="language-plaintext">200.0
+100.0
+150.0</code></pre></div></li>
+<li id="q-bfn-63">Write a function <code>MinMax(L)</code> that returns both the smallest and the largest number of a list <em>without</em> using <code>min()</code> or <code>max()</code>.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">def MinMax(L):
+    small = large = L[0]
+    for x in L:
+        if x &lt; small:
+            small = x
+        if x &gt; large:
+            large = x
+    return small, large
+
+lo, hi = MinMax([34, 7, 89, 12])
+print("Smallest:", lo, "Largest:", hi)</code></pre><p class="sol-label">Sample output:</p><pre class="out-box"><code class="language-plaintext">Smallest: 7 Largest: 89</code></pre></div></li>
+<li id="q-bfn-64">Write a function <code>Shift(L)</code> that changes the list in place by doubling the elements at even indices and halving (integer division) the elements at odd indices.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">def Shift(L):
+    for i in range(len(L)):
+        if i % 2 == 0:
+            L[i] = L[i] * 2
+        else:
+            L[i] = L[i] // 2
+
+data = [10, 20, 30, 40, 50]
+Shift(data)
+print(data)</code></pre><p class="sol-label">Sample output:</p><pre class="out-box"><code class="language-plaintext">[20, 10, 60, 20, 100]</code></pre></div></li>
+<li id="q-bfn-65">Write a function <code>is_palindrome(s)</code> that returns <code>True</code> if the string reads the same backwards (ignoring case), otherwise <code>False</code>.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">def is_palindrome(s):
+    s = s.lower()
+    return s == s[::-1]
+
+print(is_palindrome("Madam"))
+print(is_palindrome("Python"))</code></pre><p class="sol-label">Sample output:</p><pre class="out-box"><code class="language-plaintext">True
+False</code></pre></div></li>
+<li id="q-bfn-66">Write a function <code>LongWords(sentence, n)</code> that returns a list of the words in <code>sentence</code> that have more than <code>n</code> characters.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">def LongWords(sentence, n):
+    result = []
+    for w in sentence.split():
+        if len(w) &gt; n:
+            result.append(w)
+    return result
+
+print(LongWords("Python is an easy and powerful language", 4))</code></pre><p class="sol-label">Sample output:</p><pre class="out-box"><code class="language-plaintext">['Python', 'powerful', 'language']</code></pre></div></li>
+<li id="q-bfn-67">Write a function <code>Freq(L)</code> that accepts a list of integers and returns a dictionary with each element as key and its frequency as value.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">def Freq(L):
+    d = {}
+    for x in L:
+        if x in d:
+            d[x] += 1
+        else:
+            d[x] = 1
+    return d
+
+print(Freq([3, 1, 3, 2, 1, 3]))</code></pre><p class="sol-label">Sample output:</p><pre class="out-box"><code class="language-plaintext">{3: 3, 1: 2, 2: 1}</code></pre></div></li>
+<li id="q-bfn-68">A dictionary <code>stock</code> has item names as keys and quantities as values. Write a function <code>Reorder(stock, limit=10)</code> that displays the names of the items whose quantity is less than <code>limit</code> and returns how many such items there are.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">def Reorder(stock, limit=10):
+    count = 0
+    for item in stock:
+        if stock[item] &lt; limit:
+            print(item)
+            count += 1
+    return count
+
+stock = {"Pen": 25, "Pencil": 6, "Eraser": 3, "Ruler": 12}
+n = Reorder(stock)
+print("Items to reorder:", n)</code></pre><p class="sol-label">Sample output:</p><pre class="out-box"><code class="language-plaintext">Pencil
+Eraser
+Items to reorder: 2</code></pre></div></li>
+<li id="q-bfn-69">Write a function <code>Dice(n)</code> that uses the <code>random</code> module to simulate <code>n</code> throws of a die and returns the list of results. Show that every value is between 1 and 6.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">import random
+
+def Dice(n):
+    throws = []
+    for i in range(n):
+        throws.append(random.randint(1, 6))
+    return throws
+
+result = Dice(5)
+print(len(result), all(1 &lt;= x &lt;= 6 for x in result))</code></pre><p class="sol-label">Sample output:</p><pre class="out-box"><code class="language-plaintext">5 True</code></pre><p class="sol-note">The actual numbers may differ between runs; the program prints how many values were generated and checks that each one lies between 1 and 6.</p></div></li>
+<li id="q-bfn-70">Write a program with a global variable <code>balance = 1000</code> and two functions <code>deposit(amt)</code> and <code>withdraw(amt)</code> that update it. Assume <code>amt</code> is positive. <code>withdraw()</code> should print "Insufficient balance" if <code>amt</code> is more than the balance.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">balance = 1000
+
+def deposit(amt):
+    global balance
+    balance = balance + amt
+
+def withdraw(amt):
+    global balance
+    if amt &gt; balance:
+        print("Insufficient balance")
+    else:
+        balance = balance - amt
+
+deposit(500)
+withdraw(2000)
+withdraw(300)
+print("Balance:", balance)</code></pre><p class="sol-label">Sample output:</p><pre class="out-box"><code class="language-plaintext">Insufficient balance
+Balance: 1200</code></pre></div></li>
+</ol>
+</section>
+            </main>
+        </div>
+        <footer class="text-center mt-12 text-sm text-gray-500">
+            <p>CBSE Class 12 Computer Science (083) · Board Practice Set · Every program and output on this page was run and checked in Python 3.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var tabs = document.querySelectorAll('.tab-link');
+            var sections = document.querySelectorAll('.content-section');
+            tabs.forEach(function (tab) {
+                tab.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    tabs.forEach(function (t) { t.classList.remove('active'); });
+                    sections.forEach(function (s) { s.classList.remove('active'); });
+                    tab.classList.add('active');
+                    document.getElementById(tab.dataset.target).classList.add('active');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+            document.querySelectorAll('.toggle-solution-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var sol = btn.nextElementSibling;
+                    if (!sol || !sol.classList.contains('solution')) return;
+                    var open = sol.style.display === 'block';
+                    sol.style.display = open ? 'none' : 'block';
+                    btn.textContent = open ? 'Show Answer' : 'Hide Answer';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

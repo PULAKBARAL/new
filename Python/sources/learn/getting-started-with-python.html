@@ -1,0 +1,67 @@
+<p>A program for the school canteen must add two numbers. A student types 12 and 3. The answer can be 15, but it can also be the text 123. It depends on the <strong>type</strong> of the values: number or text. In this lesson you learn the difference.</p>
+<h2>Write and run a program</h2>
+<p>Python is a <strong>high-level language</strong>. This means that its words are close to English, so the code is easy to read. Python has a large <strong>standard library</strong>: ready-made code that comes with it. It works on several operating systems, for example Windows and Linux. The software that runs a Python program is called the <strong>interpreter</strong>. In Python the value has a type, not the name. So the same name can hold a number now and a text later.</p>
+<p>You can work in two ways. In <strong>interactive mode</strong> you type one statement at the prompt <code>&gt;&gt;&gt;</code> and see the result at once. In <strong>script mode</strong> you save many statements in a file and run them together. The file name ends in <code>.py</code>. A script shows a result only if you write a statement for it, such as <code>print()</code>. Do not write the sign <code>&gt;&gt;&gt;</code> in the saved file.</p>
+<pre><code class="language-python"># The greeting is a string literal.
+print("Hello, world!")</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>Hello, world!</samp></div>
+<p>The first line is a comment, a note for people. Python does not run it. The second line shows the text. A text in quotes is called a <strong>string</strong>. The quotes are not shown.</p>
+<h3>Characters, tokens and names</h3>
+<p>A program is written with characters: letters, digits, whitespace, special symbols and other Unicode characters. <strong>Whitespace</strong> means spaces, tabs and new lines. <strong>Unicode</strong> has the letters and signs of many languages. A <strong>token</strong> is the smallest part of a program that has a meaning for Python. Look at <code>total = price * 3</code>. The names <code>total</code> and <code>price</code> refer to values. The operators <code>=</code> and <code>*</code> tell Python what to do. The literal <code>3</code> is a fixed value.</p>
+<table>
+<thead><tr><th scope="col">Token</th><th scope="col">Example</th><th scope="col">How to recognise it</th></tr></thead>
+<tbody>
+<tr><td>Keyword</td><td><code>if</code>, <code>while</code>, <code>True</code></td><td>A word that Python keeps for itself. It has a fixed meaning.</td></tr>
+<tr><td>Identifier</td><td><code>item_count</code></td><td>A name that you choose. It starts with a letter or an underscore (_). After that it can also have digits.</td></tr>
+<tr><td>Literal</td><td><code>25</code>, <code>3.5</code>, <code>"tea"</code></td><td>A value that you write directly in the program</td></tr>
+<tr><td>Operator</td><td><code>+</code>, <code>==</code></td><td>A sign for an operation on values</td></tr>
+<tr><td>Punctuator</td><td>Parentheses, commas, colon</td><td>A sign that groups or separates the parts of a statement</td></tr>
+</tbody>
+</table>
+<p>Names are <strong>case-sensitive</strong>: capital and small letters are different. So <code>Price</code> and <code>price</code> are two different names. A name cannot have a space or a hyphen (-) in it. The sign <code>#</code> starts a comment. The comment ends at the end of the line. A <code>#</code> inside a string does not start a comment. Write a comment when the code alone does not show why you did something.</p>
+<h2>Assignment and types</h2>
+<p>An <strong>expression</strong> gives a value, for example <code>2 + 3</code>. A <strong>statement</strong> does something, for example <code>count = 5</code>. This statement is an <strong>assignment</strong>: it gives a value to a name. In <code>count = count + 1</code> Python first works out the right side with the old value of count. Then it stores the result in count. So count must already have a value before this line. The left side, which gets the value, is often called the <strong>l-value</strong>. The value from the right side is called the <strong>r-value</strong>.</p>
+<table>
+<thead><tr><th scope="col">Kind</th><th scope="col">Examples</th><th scope="col">What it is</th></tr></thead>
+<tbody>
+<tr><td>Numbers</td><td><code>42</code>, <code>2.5</code>, <code>3+4j</code></td><td>Integer (whole number), float (number with a decimal point) and complex number</td></tr>
+<tr><td>Boolean</td><td><code>True</code>, <code>False</code></td><td>True or false, for example the result of a comparison</td></tr>
+<tr><td>Sequences</td><td><code>"AB"</code>, <code>[4, 5]</code>, <code>(4, 5)</code></td><td>String, list and tuple. Their items stay in order.</td></tr>
+<tr><td>Mapping</td><td><code>{"pen": 5}</code></td><td>A dictionary. It connects a key (pen) with a value (5).</td></tr>
+<tr><td>None type</td><td><code>None</code></td><td>No value. It is not the same as zero or an empty string.</td></tr>
+</tbody>
+</table>
+<p>A value in the memory of the computer is also called an <strong>object</strong>. <strong>Mutable</strong> means that the object can change. Lists and dictionaries are mutable. <strong>Immutable</strong> means that the object cannot change. Numbers, strings and tuples are immutable. You can still give a new string to an old name. Then the name refers to the new string. The old string itself did not change.</p>
+<h2>Choose the operation</h2>
+<table>
+<thead><tr><th scope="col">Family</th><th scope="col">Meaning and example</th></tr></thead>
+<tbody>
+<tr><td>Arithmetic</td><td><code>+</code> adds, <code>-</code> subtracts, <code>*</code> multiplies and <code>**</code> raises to a power. <code>2 ** 3</code> is 8.</td></tr>
+<tr><td>Division</td><td><code>17 / 5</code> is 3.4. <code>17 // 5</code> is 3, a whole number. <code>17 % 5</code> is 2, the remainder. The operator <code>//</code> (floor division) always rounds down. So <code>-7 // 3</code> is −3.</td></tr>
+<tr><td>Comparison</td><td><code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> and <code>&gt;=</code> compare two values. The result is True or False. <code>2 &lt;= 3 &lt; 5</code> is True.</td></tr>
+<tr><td>Logical</td><td><code>not</code> changes true to false and false to true. <code>and</code> needs both conditions to be true. <code>or</code> needs at least one. Python stops as soon as it knows the result.</td></tr>
+<tr><td>Assignment</td><td><code>=</code> gives a value to a name. <code>x += 2</code> adds 2 to x. Other forms are <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>//=</code>, <code>%=</code> and <code>**=</code>.</td></tr>
+<tr><td>Membership</td><td><code>in</code> and <code>not in</code> test if something is inside. It can be an item of a list, a part of a string or a key of a dictionary.</td></tr>
+<tr><td>Identity</td><td><code>is</code> and <code>is not</code> test if two names refer to the same object. Use <code>is None</code> to test for a missing result.</td></tr>
+</tbody>
+</table>
+<p>A long expression can have many operators. Python works them out in a fixed order. This order is called <strong>precedence</strong>. Parentheses come first. Then comes <code>**</code>. Then come <code>*</code>, <code>/</code>, <code>//</code> and <code>%</code>. Then come <code>+</code> and <code>-</code>. After them come the comparisons, then <code>not</code>, then <code>and</code>, then <code>or</code>.</p>
+<p>Arithmetic operators of the same level usually work from left to right: <code>10 - 4 - 3</code> is 3. But <code>**</code> works from right to left. So <code>2 ** 3 ** 2</code> means 2 to the power 9. In <code>-2 ** 2</code> the power comes first and the minus sign comes after it. So the result is −4.</p>
+<h2>Bring in data and display results</h2>
+<p><code>input()</code> reads what the user types. It always gives text, even if the user types a number. <code>int()</code> makes a whole number from text. <code>float()</code> makes a decimal number from text. <code>str()</code> makes text. If you add an integer and a float, Python changes the integer to a float by itself. This is called <strong>implicit conversion</strong>. But Python does not change the text <code>"12"</code> to a number when you add. You must do it.</p>
+<p>In the next program, the two strings take the place of two calls to <code>input()</code>. So the output is always the same. The first line of the output joins the two texts. For the second line, <code>int()</code> changes both strings to numbers before Python adds them.</p>
+<pre><code class="language-python">a, b = "12", "3"
+print(a + b)
+total = int(a) + int(b)
+print("Items", total, sep=" = ")
+print("Cost", total * 2.5, end=" INR\n")</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>123
+Items = 15
+Cost 37.5 INR</samp></div>
+<p><code>sep</code> is the text between the values that <code>print()</code> shows. Here it is an equal sign with spaces. <code>end</code> is the text after the last value. Normally it is a new line. Here it is INR and then a new line, <code>\n</code>.</p>
+<p><code>int(3.9)</code> is 3, because <code>int()</code> cuts off the decimal part. <code>int(-3.9)</code> is −3. But <code>int("3.9")</code> gives an error, because the text 3.9 is not a whole number.</p>
+<h2>Locate errors</h2>
+<p>A <strong>syntax error</strong> breaks a rule of the language. For example, a closing quote is missing. A <strong>runtime error</strong> comes while the program runs. The statement is written correctly, but Python cannot do it. For example, it cannot divide by zero. With a <strong>logical error</strong> the program can run to the end, but the answer is wrong. For example, the average of two numbers is <code>(a + b) / 2</code>. In <code>a + b / 2</code> only b is divided by 2.</p>
+<aside class="learn-pitfall"><strong>Common mistake</strong><p>Two lists can have the same values and still be two different objects. Use <code>==</code> to compare the values. A single <code>=</code> does not compare anything. It gives a value to a name.</p></aside>
+<h2>Quick revision</h2>
+<ul class="learn-summary"><li>A name, an object and a type are three different things.</li><li>Python works out the right side first. Then the name gets the result.</li><li>Change the text from <code>input()</code> to a number before you calculate.</li><li>If the answer is wrong, check the type and value of each name step by step. Do not look only at the last print.</li></ul>

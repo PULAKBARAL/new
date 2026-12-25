@@ -1,0 +1,44 @@
+<h3>Appendix — Quick Revision</h3>
+
+<h3>A.1  The five-step template</h3>
+<pre><code class="language-python">def PUSH(collection):
+    st = []                        # 1. empty stack
+    for item in collection:        # 2. traverse
+        if &lt;condition&gt;:            # 3. test
+            st.append(item)        # 4. push
+    if len(st) == 0:               # 5. the compulsory empty check
+        print(&quot;Empty Stack&quot;)
+    else:
+        print(st)</code></pre>
+Only line 3 changes between questions. Memorise the other four.
+
+<h3>A.2  Conditions the board has used</h3>
+<div class="book-note">
+<div class="table-scroll"><table><tbody><tr><td><strong>Question says</strong></td><td><strong>Condition to write</strong></td></tr><tr><td>divisible by 5</td><td><code>x % 5 == 0</code></td></tr><tr><td>odd / even</td><td><code>x % 2 != 0</code>  /  <code>x % 2 == 0</code></td></tr><tr><td>ends with the digit 7</td><td><code>x % 10 == 7</code></td></tr><tr><td>a negative number</td><td><code>x &lt; 0</code></td></tr><tr><td>marks above 75 (dict)</td><td><code>D[k] &gt; 75</code>, push <code>k</code></td></tr><tr><td>salary above 50000 (tuple)</td><td><code>rec[1] &gt; 50000</code>, push <code>rec[0]</code></td></tr><tr><td>word longer than 5</td><td><code>len(w) &gt; 5</code></td></tr><tr><td>a vowel</td><td><code>ch.lower() in &#x27;aeiou&#x27;</code></td></tr><tr><td>a palindrome number</td><td><code>str(x) == str(x)[::-1]</code></td></tr></tbody></table></div>
+</div>
+
+<h3>A.3  Operations at a glance</h3>
+<div class="book-note">
+<div class="table-scroll"><table><tbody><tr><td><strong>Operation</strong></td><td><strong>Python</strong></td><td><strong>Returns</strong></td><td><strong>Time</strong></td></tr><tr><td>push</td><td><code>st.append(x)</code></td><td><code>None</code></td><td>O(1)</td></tr><tr><td>pop</td><td><code>st.pop()</code></td><td>the top element</td><td>O(1)</td></tr><tr><td>peek/top</td><td><code>st[-1]</code></td><td>the top element</td><td>O(1)</td></tr><tr><td>isEmpty</td><td><code>len(st) == 0</code></td><td><code>True</code>/<code>False</code></td><td>O(1)</td></tr><tr><td>size</td><td><code>len(st)</code></td><td>an integer</td><td>O(1)</td></tr></tbody></table></div>
+</div>
+
+<h3>A.4  Ten mistakes that cost marks</h3>
+<ol><li>Omitting the final <code>if len(st) == 0: print(&quot;Empty Stack&quot;)</code> —
+        the question asks for it explicitly and it carries a mark.</li><li>Using <code>insert(0, x)</code> for push and <code>pop(0)</code> for pop. It
+        “works” but inverts the convention and is O(n).</li><li>Popping without an underflow check, giving
+        <code>IndexError: pop from empty list</code>.</li><li>Printing the pushed order when the question asks for the popped
+        order (or the reverse).</li><li>In dictionary questions, pushing the value when the name (the key)
+        was wanted.</li><li>In tuple-record questions, using the wrong index — pushing
+        <code>rec[1]</code> instead of <code>rec[0]</code>.</li><li>Destroying the stack by popping when the question said “without
+        removing” or “display the stack”.</li><li>Writing <code>st.pop(-1)</code> or <code>st.pop(len(st)-1)</code> — correct but
+        needlessly complicated; plain <code>st.pop()</code> is expected.</li><li>Confusing <code>peek</code> with <code>pop</code> — <code>peek</code> must leave the size
+        unchanged.</li><li>Forgetting to <code>return</code> the stack from a function when the next
+        part of the question needs it.</li></ol>
+
+<h3>A.5  How to attempt the 3-mark question in the exam</h3>
+<ol><li>Read the <strong>collection type</strong> first — list of numbers, list of
+        tuples, or dictionary. That decides how you traverse.</li><li>Read what must be <strong>pushed</strong> — the whole item, or one field
+        of it.</li><li>Read the <strong>condition</strong>.</li><li>Read whether the output is the <strong>stack</strong> or the <strong>popped
+        sequence</strong>.</li><li>Write the template, fill in the three blanks, and add the empty
+        check.</li></ol>
+

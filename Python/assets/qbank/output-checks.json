@@ -1,0 +1,1448 @@
+[
+  {
+    "id": "class11-q4.9",
+    "block": 1,
+    "status": "pass",
+    "expected": "3 2\n-4 3\n3.4\n512\n3.0 <class 'float'>",
+    "actual": "3 2\n-4 3\n3.4\n512\n3.0 <class 'float'>\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q4.12",
+    "block": 1,
+    "status": "pass",
+    "expected": "True False\nTrue True",
+    "actual": "True False\nTrue True\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q4.13",
+    "block": 1,
+    "status": "pass",
+    "expected": "True False\nTrue False\nTrue False",
+    "actual": "True False\nTrue False\nTrue False\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q4.14",
+    "block": 1,
+    "status": "pass",
+    "expected": "11\n9 45 7.0\n7.0 <class 'float'>\n256",
+    "actual": "11\n9 45 7.0\n7.0 <class 'float'>\n256\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q4.15",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "class11-q4.16",
+    "block": 1,
+    "status": "pass",
+    "expected": "48.0\nFalse\n6",
+    "actual": "48.0\nFalse\n6\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q4.17",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Intentionally erroneous or incomplete code"
+  },
+  {
+    "id": "class11-q4.18",
+    "block": 1,
+    "status": "pass",
+    "expected": "1-2-3\nA*B*",
+    "actual": "1-2-3\nA*B*\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q4.19",
+    "block": 1,
+    "status": "pass",
+    "expected": "7 14\nFalse True True",
+    "actual": "7 14\nFalse True True\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q5.4",
+    "block": 1,
+    "status": "pass",
+    "expected": "95 A\n72 B\n45 C\n20 D",
+    "actual": "95 A\n72 B\n45 C\n20 D\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q5.5",
+    "block": 1,
+    "status": "pass",
+    "expected": "[0, 1, 2, 3, 4]\n[2, 3, 4, 5, 6, 7, 8]\n[1, 4, 7]\n[10, 8, 6, 4, 2]\n[]",
+    "actual": "[0, 1, 2, 3, 4]\n[2, 3, 4, 5, 6, 7, 8]\n[1, 4, 7]\n[10, 8, 6, 4, 2]\n[]\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q5.6",
+    "block": 1,
+    "status": "pass",
+    "expected": "1 1  2 4  3 9  4 16  5 25  \nO",
+    "actual": "1 1  2 4  3 9  4 16  5 25  \nO",
+    "error": ""
+  },
+  {
+    "id": "class11-q5.7",
+    "block": 1,
+    "status": "pass",
+    "expected": "120 1",
+    "actual": "120 1\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q5.8",
+    "block": 1,
+    "status": "pass",
+    "expected": "9 ",
+    "actual": "9 ",
+    "error": ""
+  },
+  {
+    "id": "class11-q5.10",
+    "block": 1,
+    "status": "pass",
+    "expected": "1 2 3 \n1 3 5 7 ",
+    "actual": "1 2 3 \n1 3 5 7 ",
+    "error": ""
+  },
+  {
+    "id": "class11-q5.11",
+    "block": 1,
+    "status": "pass",
+    "expected": "count = 19",
+    "actual": "count = 19\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q5.13",
+    "block": 1,
+    "status": "pass",
+    "expected": "1 \n1 2 \n1 2 3 \n1 2 3 4 ",
+    "actual": "1 \n1 2 \n1 2 3 \n1 2 3 4 \n",
+    "error": ""
+  },
+  {
+    "id": "class11-q5.18",
+    "block": 1,
+    "status": "pass",
+    "expected": "20 15 10 ",
+    "actual": "20 15 10 ",
+    "error": ""
+  },
+  {
+    "id": "class11-q5.19",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Intentionally erroneous or incomplete code"
+  },
+  {
+    "id": "class11-q6.3",
+    "block": 1,
+    "status": "pass",
+    "expected": "MPUT\nCOMP UTER\nCMUE\nRETUPMOC\nPUT\n\nMPUTER",
+    "actual": "MPUT\nCOMP UTER\nCMUE\nRETUPMOC\nPUT\n\nMPUTER\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q6.4",
+    "block": 1,
+    "status": "pass",
+    "expected": "AbAbAb\nAbcd\n1020 1010\nTrue False",
+    "actual": "AbAbAb\nAbcd\n1020 1010\nTrue False\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q6.6",
+    "block": 1,
+    "status": "pass",
+    "expected": "26\n4 2\n3 -1\n18",
+    "actual": "26\n4 2\n3 -1\n18\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q6.7",
+    "block": 1,
+    "status": "pass",
+    "expected": "HELLO WORLD\nHello World\nHello world\nHELLO wORLD\nhello World",
+    "actual": "HELLO WORLD\nHello World\nHello world\nHELLO wORLD\nhello World\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q6.8",
+    "block": 1,
+    "status": "pass",
+    "expected": "[Python Rocks]\n[Python Rocks   ]\n[   Python Rocks]\nbonono\nbonona",
+    "actual": "[Python Rocks]\n[Python Rocks   ]\n[   Python Rocks]\nbonono\nbonona\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q6.9",
+    "block": 1,
+    "status": "pass",
+    "expected": "['Delhi', 'Mumbai', 'Chennai']\n['A', 'B', 'C']\nx-y-z\n('Delhi', ',', 'Mumbai,Chennai')",
+    "actual": "['Delhi', 'Mumbai', 'Chennai']\n['A', 'B', 'C']\nx-y-z\n('Delhi', ',', 'Mumbai,Chennai')\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q6.10",
+    "block": 1,
+    "status": "pass",
+    "expected": "True False\nTrue True True\nTrue True\nFalse",
+    "actual": "True False\nTrue True True\nTrue True\nFalse\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q6.11",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Answer has no explicit output block; requires manual comparison"
+  },
+  {
+    "id": "class11-q6.12",
+    "block": 1,
+    "status": "pass",
+    "expected": "Science 16\n2 1\n3\n['Computer', 'Science']\necneicS",
+    "actual": "Science 16\n2 1\n3\n['Computer', 'Science']\necneicS\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q6.13",
+    "block": 1,
+    "status": "pass",
+    "expected": "True True\n2 -1\nUCCE\n4",
+    "actual": "True True\n2 -1\nUCCE\n4\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q6.19",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "class11-q7.2",
+    "block": 1,
+    "status": "pass",
+    "expected": "10 60 30\n[20, 30, 40]\n[10, 20, 30] [40, 50, 60]\n[10, 30, 50] [60, 50, 40, 30, 20, 10]\n[30, 40, 50]",
+    "actual": "10 60 30\n[20, 30, 40]\n[10, 20, 30] [40, 50, 60]\n[10, 30, 50] [60, 50, 40, 30, 20, 10]\n[30, 40, 50]\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q7.3",
+    "block": 1,
+    "status": "pass",
+    "expected": "[1, 2, 3, 4]\n[1, 2, 1, 2, 1, 2]\nTrue False",
+    "actual": "[1, 2, 3, 4]\n[1, 2, 1, 2, 1, 2]\nTrue False\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q7.4",
+    "block": 1,
+    "status": "pass",
+    "expected": "[1, 2, 3, [4, 5]] 4\n[1, 2, 3, 4, 5] 5\n[1, 99, 2, 3]",
+    "actual": "[1, 2, 3, [4, 5]] 4\n[1, 2, 3, 4, 5] 5\n[1, 99, 2, 3]\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q7.5",
+    "block": 1,
+    "status": "pass",
+    "expected": "[10, 30, 20, 40]\n40 [10, 30, 20]\n[30, 20]",
+    "actual": "[10, 30, 20, 40]\n40 [10, 30, 20]\n[30, 20]\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q7.6",
+    "block": 1,
+    "status": "pass",
+    "expected": "[10, 20, 30, 40] [30, 10, 40, 20]\n[10, 20, 30, 40]\n[40, 30, 20, 10]\n[10, 20, 30, 40]",
+    "actual": "[10, 20, 30, 40] [30, 10, 40, 20]\n[10, 20, 30, 40]\n[40, 30, 20, 10]\n[10, 20, 30, 40]\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q7.7",
+    "block": 1,
+    "status": "pass",
+    "expected": "3\n[2, 3] 2\n6",
+    "actual": "3\n[2, 3] 2\n6\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q7.8",
+    "block": 1,
+    "status": "pass",
+    "expected": "[1, 2, 3, 4]\n[1, 2, 3, 4]\n[1, 2, 3, 5]",
+    "actual": "[1, 2, 3, 4]\n[1, 2, 3, 4]\n[1, 2, 3, 5]\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q7.9",
+    "block": 1,
+    "status": "pass",
+    "expected": "3 1 3\n9 3 31 6",
+    "actual": "3 1 3\n9 3 31 6\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q7.10",
+    "block": 1,
+    "status": "pass",
+    "expected": "[1, 20, 30, 40, 4, 5]\n[1, 20, 4, 5]",
+    "actual": "[1, 20, 30, 40, 4, 5]\n[1, 20, 4, 5]\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q7.18",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Answer has no explicit output block; requires manual comparison"
+  },
+  {
+    "id": "class11-q7.19",
+    "block": 1,
+    "status": "pass",
+    "expected": "['Apple', 'banana', 'cherry']\nNone\n[5, 10, 20]",
+    "actual": "['Apple', 'banana', 'cherry']\nNone\n[5, 10, 20]\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q8.2",
+    "block": 1,
+    "status": "pass",
+    "expected": "<class 'int'> <class 'tuple'> <class 'tuple'>",
+    "actual": "<class 'int'> <class 'tuple'> <class 'tuple'>\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q8.3",
+    "block": 1,
+    "status": "pass",
+    "expected": "10 40\n(20, 30, 40)\n(50, 40, 30, 20, 10) (10, 30, 50)\n()",
+    "actual": "10 40\n(20, 30, 40)\n(50, 40, 30, 20, 10) (10, 30, 50)\n()\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q8.4",
+    "block": 1,
+    "status": "pass",
+    "expected": "(1, 2, 3, 4)\n(1, 2, 1, 2)\nFalse True",
+    "actual": "(1, 2, 3, 4)\n(1, 2, 1, 2)\nFalse True\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q8.5",
+    "block": 1,
+    "status": "pass",
+    "expected": "(1, 2, 3, 4)\n(1, [2, 3, 4])",
+    "actual": "(1, 2, 3, 4)\n(1, [2, 3, 4])\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q8.6",
+    "block": 1,
+    "status": "pass",
+    "expected": "(10, 20, 30)\n10 20 30",
+    "actual": "(10, 20, 30)\n10 20 30\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q8.9",
+    "block": 1,
+    "status": "pass",
+    "expected": "3 0 2\n6 9 1 29",
+    "actual": "3 0 2\n6 9 1 29\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q8.10",
+    "block": 1,
+    "status": "pass",
+    "expected": "[1, 4, 4, 7, 9]\n<class 'list'>\n(1, 4, 4, 7, 9)",
+    "actual": "[1, 4, 4, 7, 9]\n<class 'list'>\n(1, 4, 4, 7, 9)\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q8.11",
+    "block": 1,
+    "status": "pass",
+    "expected": "(1, 2, 3)\n('H', 'i')\n[1, 2, 3]\n(1, 2, 3, 4, 5)",
+    "actual": "(1, 2, 3)\n('H', 'i')\n[1, 2, 3]\n(1, 2, 3, 4, 5)\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q8.12",
+    "block": 1,
+    "status": "pass",
+    "expected": "3\n3 5\n1 | (2, 3) | (4, (5, 6)) | ",
+    "actual": "3\n3 5\n1 | (2, 3) | (4, (5, 6)) | ",
+    "error": ""
+  },
+  {
+    "id": "class11-q8.13",
+    "block": 1,
+    "status": "pass",
+    "expected": "('b', 'c', 'd', 'a')\nTrue False\n4\n8",
+    "actual": "('b', 'c', 'd', 'a')\nTrue False\n4\n8\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q8.14",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Answer has no explicit output block; requires manual comparison"
+  },
+  {
+    "id": "class11-q9.2",
+    "block": 1,
+    "note": "Output prefix and exception type match; message wording may vary by Python version.",
+    "status": "pass",
+    "expected": "92\n78\nNone\n0\nKeyError: 'Gita'",
+    "actual": "92\n78\nNone\n0\n",
+    "error": "KeyError: 'Gita'"
+  },
+  {
+    "id": "class11-q9.3",
+    "block": 1,
+    "status": "pass",
+    "expected": "{'a': 1, 'b': 2, 'c': 3}\n{'a': 10, 'b': 2, 'c': 3}\n{'a': 10, 'c': 3}",
+    "actual": "{'a': 1, 'b': 2, 'c': 3}\n{'a': 10, 'b': 2, 'c': 3}\n{'a': 10, 'c': 3}\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q9.4",
+    "block": 1,
+    "status": "pass",
+    "expected": "3 {'a': 10}\n{'a': 99, 'p': 7}\n{}",
+    "actual": "3 {'a': 10}\n{'a': 99, 'p': 7}\n{}\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q9.5",
+    "block": 1,
+    "status": "pass",
+    "expected": "dict_keys([1, 2, 3])\ndict_values(['one', 'two', 'three'])\ndict_items([(1, 'one'), (2, 'two'), (3, 'three')])\n3",
+    "actual": "dict_keys([1, 2, 3])\ndict_values(['one', 'two', 'three'])\ndict_items([(1, 'one'), (2, 'two'), (3, 'three')])\n3\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q9.7",
+    "block": 1,
+    "status": "pass",
+    "expected": "True False\nTrue",
+    "actual": "True False\nTrue\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q9.8",
+    "block": 1,
+    "status": "pass",
+    "expected": "{'a': 3, 'b': 2} 2",
+    "actual": "{'a': 3, 'b': 2} 2\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q9.9",
+    "block": 1,
+    "note": "Output prefix and exception type match; message wording may vary by Python version.",
+    "status": "pass",
+    "expected": "{(1, 2): 'tuple key', 7: 'int key', 's': 'str key'}\nTypeError: unhashable type: 'list'",
+    "actual": "{(1, 2): 'tuple key', 7: 'int key', 's': 'str key'}\n",
+    "error": "TypeError: unhashable type: 'list'"
+  },
+  {
+    "id": "class11-q9.10",
+    "block": 1,
+    "status": "pass",
+    "expected": "1 100\n55",
+    "actual": "1 100\n55\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q9.11",
+    "block": 1,
+    "status": "pass",
+    "expected": "['a', 'b', 'c']\n[1, 2, 5]\na 5  b 2  c 1  ",
+    "actual": "['a', 'b', 'c']\n[1, 2, 5]\na 5  b 2  c 1  ",
+    "error": ""
+  },
+  {
+    "id": "class11-q9.12",
+    "block": 1,
+    "status": "pass",
+    "expected": "270 95 85\n3",
+    "actual": "270 95 85\n3\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q9.18",
+    "block": 1,
+    "status": "pass",
+    "expected": "40\n2 2",
+    "actual": "40\n2 2\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q9.19",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Answer has no explicit output block; requires manual comparison"
+  },
+  {
+    "id": "class11-q10.3",
+    "block": 1,
+    "status": "pass",
+    "expected": "3.141592653589793\n2.718281828459045\n9.0 1.4142135623730951",
+    "actual": "3.141592653589793\n2.718281828459045\n9.0 1.4142135623730951\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q10.4",
+    "block": 1,
+    "status": "pass",
+    "expected": "5 -4 7\n4 -5",
+    "actual": "5 -4 7\n4 -5\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q10.5",
+    "block": 1,
+    "status": "pass",
+    "expected": "32.0 32\n7.0 7",
+    "actual": "32.0 32\n7.0 7\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q10.6",
+    "block": 1,
+    "status": "pass",
+    "expected": "1.0\n1.0\n1.0\n0.5",
+    "actual": "1.0\n1.0\n1.0\n0.5\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q10.10",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "class11-q10.11",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "class11-q10.14",
+    "block": 1,
+    "status": "pass",
+    "expected": "15.142857142857142\n15\n15",
+    "actual": "15.142857142857142\n15\n15\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q10.15",
+    "block": 1,
+    "status": "pass",
+    "expected": "11.5\n10.75",
+    "actual": "11.5\n10.75\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q10.18",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "class11-q10.19",
+    "block": 1,
+    "status": "pass",
+    "expected": "-4 -3 -3\n0.0 2\n8",
+    "actual": "-4 -3 -3\n0.0 2\n8\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q12.1",
+    "block": 1,
+    "status": "pass",
+    "expected": "5 [1, 2]",
+    "actual": "5 [1, 2]\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q12.2",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Answer has no explicit output block; requires manual comparison"
+  },
+  {
+    "id": "class11-q12.4",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Answer has no explicit output block; requires manual comparison"
+  },
+  {
+    "id": "class11-q12.5",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "class11-q12.6",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Answer has no explicit output block; requires manual comparison"
+  },
+  {
+    "id": "class11-q12.7",
+    "block": 1,
+    "status": "pass",
+    "expected": "4",
+    "actual": "4\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q12.8",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Answer has no explicit output block; requires manual comparison"
+  },
+  {
+    "id": "class11-q12.9",
+    "block": 1,
+    "status": "pass",
+    "expected": "OPT RUO",
+    "actual": "OPT RUO\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q12.10",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Intentionally erroneous or incomplete code"
+  },
+  {
+    "id": "class11-q12.11",
+    "block": 1,
+    "status": "pass",
+    "expected": "2 EXAM False",
+    "actual": "2 EXAM False\n",
+    "error": ""
+  },
+  {
+    "id": "class11-q12.12",
+    "block": 1,
+    "status": "pass",
+    "expected": "['p', 6, 'H', 'N']",
+    "actual": "['p', 6, 'H', 'N']\n",
+    "error": ""
+  },
+  {
+    "id": "functions-q6",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Answer has no explicit output block; requires manual comparison"
+  },
+  {
+    "id": "functions-q11",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Answer has no explicit output block; requires manual comparison"
+  },
+  {
+    "id": "functions-q13",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Answer has no explicit output block; requires manual comparison"
+  },
+  {
+    "id": "functions-q14",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Answer has no explicit output block; requires manual comparison"
+  },
+  {
+    "id": "functions-q15",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Answer has no explicit output block; requires manual comparison"
+  },
+  {
+    "id": "functions-q41",
+    "block": 1,
+    "status": "pass",
+    "expected": "250 # 150\n250 # 100\n130 # 100\n250 # 130",
+    "actual": "250 # 150\n250 # 100\n130 # 100\n250 # 130\n",
+    "error": ""
+  },
+  {
+    "id": "functions-q42",
+    "block": 1,
+    "status": "pass",
+    "expected": "300 @ 200\n300 @ 100\n120 @ 100\n300 @ 120",
+    "actual": "300 @ 200\n300 @ 100\n120 @ 100\n300 @ 120\n",
+    "error": ""
+  },
+  {
+    "id": "functions-q43",
+    "block": 1,
+    "status": "pass",
+    "expected": "300 * 200\n120 * 100\n30 * 10",
+    "actual": "300 * 200\n120 * 100\n30 * 10\n",
+    "error": ""
+  },
+  {
+    "id": "functions-q44",
+    "block": 1,
+    "status": "pass",
+    "expected": "25\n25\n35\n35",
+    "actual": "25\n25\n35\n35\n",
+    "error": ""
+  },
+  {
+    "id": "functions-q45",
+    "block": 1,
+    "status": "pass",
+    "expected": "10\n6",
+    "actual": "10\n6\n",
+    "error": ""
+  },
+  {
+    "id": "functions-q46",
+    "block": 1,
+    "status": "pass",
+    "expected": "hELLO*wORLD***",
+    "actual": "hELLO*wORLD***\n",
+    "error": ""
+  },
+  {
+    "id": "functions-q47",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "functions-q48",
+    "block": 1,
+    "status": "pass",
+    "expected": "inside: 20\noutside: 10",
+    "actual": "inside: 20\noutside: 10\n",
+    "error": ""
+  },
+  {
+    "id": "functions-q49",
+    "block": 1,
+    "status": "pass",
+    "expected": "inside: 20\noutside: 20",
+    "actual": "inside: 20\noutside: 20\n",
+    "error": ""
+  },
+  {
+    "id": "functions-q50",
+    "block": 1,
+    "status": "pass",
+    "expected": "16\n13\n6\n20",
+    "actual": "16\n13\n6\n20\n",
+    "error": ""
+  },
+  {
+    "id": "functions-q51",
+    "block": 1,
+    "status": "pass",
+    "expected": "[1, 2, 100]\n[0]",
+    "actual": "[1, 2, 100]\n[0]\n",
+    "error": ""
+  },
+  {
+    "id": "functions-q52",
+    "block": 1,
+    "status": "pass",
+    "expected": "[1, 2, 3, 4]\n[1, 2, 3]",
+    "actual": "[1, 2, 3, 4]\n[1, 2, 3]\n",
+    "error": ""
+  },
+  {
+    "id": "functions-q53",
+    "block": 1,
+    "status": "pass",
+    "expected": "10\nNone <class 'NoneType'>",
+    "actual": "10\nNone <class 'NoneType'>\n",
+    "error": ""
+  },
+  {
+    "id": "functions-q54",
+    "block": 1,
+    "status": "pass",
+    "expected": "Main start\nIn A start\nIn B\nIn A end\nMain end",
+    "actual": "Main start\nIn A start\nIn B\nIn A end\nMain end\n",
+    "error": ""
+  },
+  {
+    "id": "functions-q55",
+    "block": 1,
+    "status": "pass",
+    "expected": "Positive\nNot positive",
+    "actual": "Positive\nNot positive\n",
+    "error": ""
+  },
+  {
+    "id": "functions-q56",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Answer has no explicit output block; requires manual comparison"
+  },
+  {
+    "id": "functions-q57",
+    "block": 1,
+    "status": "pass",
+    "expected": "[6, 7, 8] 4\n[8, 10, 12] 5",
+    "actual": "[6, 7, 8] 4\n[8, 10, 12] 5\n",
+    "error": ""
+  },
+  {
+    "id": "functions-q86",
+    "block": 1,
+    "status": "pass",
+    "expected": "outer\ninner\n11",
+    "actual": "outer\ninner\n11\n",
+    "error": ""
+  },
+  {
+    "id": "functions-q88",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Answer has no explicit output block; requires manual comparison"
+  },
+  {
+    "id": "functions-q89",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Answer has no explicit output block; requires manual comparison"
+  },
+  {
+    "id": "functions-q93",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "functions-q94",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Answer has no explicit output block; requires manual comparison"
+  },
+  {
+    "id": "functions-q96",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Answer has no explicit output block; requires manual comparison"
+  },
+  {
+    "id": "functions-q97",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Answer has no explicit output block; requires manual comparison"
+  },
+  {
+    "id": "functions-q98",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Answer has no explicit output block; requires manual comparison"
+  },
+  {
+    "id": "functions-q101",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Answer has no explicit output block; requires manual comparison"
+  },
+  {
+    "id": "functions-q102",
+    "block": 1,
+    "status": "pass",
+    "expected": "6\nBoard Exam Ready",
+    "actual": "6\nBoard Exam Ready\n",
+    "error": ""
+  },
+  {
+    "id": "functions-q103",
+    "block": 1,
+    "status": "pass",
+    "expected": "eXAM-38",
+    "actual": "eXAM-38\n",
+    "error": ""
+  },
+  {
+    "id": "functions-q104",
+    "block": 1,
+    "status": "pass",
+    "expected": "[2, 2, 6, 4, 10]\n[6, 2, 6, 12, 10]",
+    "actual": "[2, 2, 6, 4, 10]\n[6, 2, 6, 12, 10]\n",
+    "error": ""
+  },
+  {
+    "id": "functions-q105",
+    "block": 1,
+    "status": "pass",
+    "expected": "21*14*42",
+    "actual": "21*14*42\n",
+    "error": ""
+  },
+  {
+    "id": "functions-q106",
+    "block": 1,
+    "status": "pass",
+    "expected": "{3: 3, 5: 2, 8: 1}\n3 8",
+    "actual": "{3: 3, 5: 2, 8: 1}\n3 8\n",
+    "error": ""
+  },
+  {
+    "id": "text-files-q42",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "text-files-q43",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "text-files-q44",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "text-files-q45",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "text-files-q46",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "text-files-q47",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "text-files-q48",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "text-files-q49",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "text-files-q78",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "text-files-q83",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "binary-csv-q41",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "binary-csv-q42",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "binary-csv-q43",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "binary-csv-q44",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "binary-csv-q45",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "binary-csv-q46",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "binary-csv-q47",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "binary-csv-q48",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "binary-csv-q49",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "binary-csv-q50",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "binary-csv-q79",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "binary-csv-q122",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Answer has no explicit output block; requires manual comparison"
+  },
+  {
+    "id": "binary-csv-q123",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "binary-csv-q124",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "binary-csv-q125",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "binary-csv-q126",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "binary-csv-q127",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "binary-csv-q128",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "binary-csv-q129",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "binary-csv-q130",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "binary-csv-q131",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "binary-csv-q166",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "binary-csv-q182",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "csv-q36",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "csv-q37",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "csv-q38",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "csv-q39",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "csv-q40",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "csv-q41",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "csv-q42",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "stack-q21",
+    "block": 1,
+    "status": "pass",
+    "expected": "20\n40\n[10, 30]\n2",
+    "actual": "20\n40\n[10, 30]\n2\n",
+    "error": ""
+  },
+  {
+    "id": "stack-q22",
+    "block": 1,
+    "status": "pass",
+    "expected": "[1, 4, 9, 16, 25]\n25 1\n[1, 4, 9]",
+    "actual": "[1, 4, 9, 16, 25]\n25 1\n[1, 4, 9]\n",
+    "error": ""
+  },
+  {
+    "id": "stack-q23",
+    "block": 1,
+    "note": "Output prefix and exception type match; message wording may vary by Python version.",
+    "status": "pass",
+    "expected": "5\nIndexError: pop from empty list",
+    "actual": "5\n",
+    "error": "IndexError: pop from empty list"
+  },
+  {
+    "id": "stack-q24",
+    "block": 1,
+    "status": "pass",
+    "expected": "[8]",
+    "actual": "[8]\n",
+    "error": ""
+  },
+  {
+    "id": "stack-q25",
+    "block": 1,
+    "status": "pass",
+    "expected": "['S', 'T', 'A']\nSTA",
+    "actual": "['S', 'T', 'A']\nSTA\n",
+    "error": ""
+  },
+  {
+    "id": "stack-q26",
+    "block": 1,
+    "status": "pass",
+    "expected": "['A', 'B', 'D']\nD*B*A*",
+    "actual": "['A', 'B', 'D']\nD*B*A*\n",
+    "error": ""
+  },
+  {
+    "id": "stack-q47",
+    "block": 1,
+    "status": "pass",
+    "expected": "[24, 27]\n27 1",
+    "actual": "[24, 27]\n27 1\n",
+    "error": ""
+  },
+  {
+    "id": "python-mysql-q28",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "python-mysql-q29",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "python-mysql-q30",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "python-mysql-q31",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "python-mysql-q32",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "python-mysql-q33",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "python-mysql-q38",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "python-mysql-q39",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "python-mysql-q40",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "python-mysql-q41",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "exceptions-q31",
+    "block": 1,
+    "status": "pass",
+    "expected": "B\nC",
+    "actual": "B\nC\n",
+    "error": ""
+  },
+  {
+    "id": "exceptions-q32",
+    "block": 1,
+    "status": "pass",
+    "expected": "50\nDone",
+    "actual": "50\nDone\n",
+    "error": ""
+  },
+  {
+    "id": "exceptions-q33",
+    "block": 1,
+    "status": "pass",
+    "expected": "10\nnot a number\nzero\n20",
+    "actual": "10\nnot a number\nzero\n20\n",
+    "error": ""
+  },
+  {
+    "id": "exceptions-q34",
+    "block": 1,
+    "status": "pass",
+    "expected": "f called\n3\nf called\n-1",
+    "actual": "f called\n3\nf called\n-1\n",
+    "error": ""
+  },
+  {
+    "id": "exceptions-q35",
+    "block": 1,
+    "note": "Output prefix and exception type match; message wording may vary by Python version.",
+    "status": "pass",
+    "expected": "1\nF\nKeyError: 'z'",
+    "actual": "1\nF\n",
+    "error": "KeyError: 'z'"
+  },
+  {
+    "id": "exceptions-q36",
+    "block": 1,
+    "status": "pass",
+    "expected": "Age 16\nError: Age cannot be negative",
+    "actual": "Age 16\nError: Age cannot be negative\n",
+    "error": ""
+  },
+  {
+    "id": "exceptions-q37",
+    "block": 1,
+    "status": "pass",
+    "expected": "IndexError\n15",
+    "actual": "IndexError\n15\n",
+    "error": ""
+  },
+  {
+    "id": "exceptions-q38",
+    "block": 1,
+    "status": "pass",
+    "expected": "skip 6\nskip None\n7.5",
+    "actual": "skip 6\nskip None\n7.5\n",
+    "error": ""
+  },
+  {
+    "id": "exceptions-q39",
+    "block": 1,
+    "status": "pass",
+    "expected": "in try\nin finally\nreturned",
+    "actual": "in try\nin finally\nreturned\n",
+    "error": ""
+  },
+  {
+    "id": "exceptions-q40",
+    "block": 1,
+    "status": "pass",
+    "expected": "Start\nName problem\nEnd",
+    "actual": "Start\nName problem\nEnd\n",
+    "error": ""
+  },
+  {
+    "id": "exceptions-q51",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "exceptions-q52",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "exceptions-q53",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "exceptions-q54",
+    "block": 1,
+    "status": "pass",
+    "expected": "6 2.0\nOver\n3 Zero\nOver\n0 Index\nOver",
+    "actual": "6 2.0\nOver\n3 Zero\nOver\n0 Index\nOver\n",
+    "error": ""
+  },
+  {
+    "id": "board-pattern-q1",
+    "block": 1,
+    "status": "pass",
+    "expected": "5 [1, 2]",
+    "actual": "5 [1, 2]\n",
+    "error": ""
+  },
+  {
+    "id": "board-pattern-q2",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Answer has no explicit output block; requires manual comparison"
+  },
+  {
+    "id": "board-pattern-q4",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Answer has no explicit output block; requires manual comparison"
+  },
+  {
+    "id": "board-pattern-q5",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Input, files, random output or dependency requires a dedicated fixture"
+  },
+  {
+    "id": "board-pattern-q6",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Answer has no explicit output block; requires manual comparison"
+  },
+  {
+    "id": "board-pattern-q7",
+    "block": 1,
+    "status": "pass",
+    "expected": "4",
+    "actual": "4\n",
+    "error": ""
+  },
+  {
+    "id": "board-pattern-q8",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Answer has no explicit output block; requires manual comparison"
+  },
+  {
+    "id": "board-pattern-q9",
+    "block": 1,
+    "status": "pass",
+    "expected": "OPT RUO",
+    "actual": "OPT RUO\n",
+    "error": ""
+  },
+  {
+    "id": "board-pattern-q11",
+    "block": 1,
+    "status": "pass",
+    "expected": "2 EXAM False",
+    "actual": "2 EXAM False\n",
+    "error": ""
+  },
+  {
+    "id": "board-pattern-q12",
+    "block": 1,
+    "status": "pass",
+    "expected": "['p', 6, 'H', 'N']",
+    "actual": "['p', 6, 'H', 'N']\n",
+    "error": ""
+  },
+  {
+    "id": "board-pattern-q13",
+    "block": 1,
+    "status": "skipped",
+    "reason": "Answer has no explicit output block; requires manual comparison"
+  }
+]

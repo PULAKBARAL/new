@@ -1,0 +1,618 @@
+\documentclass[11pt,a4paper]{book}
+\usepackage[margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}\usepackage[scaled=0.92]{helvet}\usepackage{courier}
+\usepackage{xcolor,tcolorbox,listings,enumitem,titlesec,booktabs,array,longtable,needspace,amssymb,tikz}
+\usetikzlibrary{positioning}
+\tcbuselibrary{breakable,skins}
+\definecolor{cbseblue}{HTML}{1F3864}\definecolor{cbsegrey}{HTML}{6B6B6B}
+\definecolor{ansgreen}{HTML}{E8F3EA}\definecolor{ansedge}{HTML}{2E7D32}
+\definecolor{outbg}{HTML}{F4F4F4}\definecolor{scopebg}{HTML}{EAF0FA}
+\titleformat{\chapter}[display]{\bfseries\Huge\color{cbseblue}}{}{0pt}{}
+\titleformat{\section}{\Large\bfseries\color{cbseblue}}{}{0pt}{}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\lstdefinestyle{py}{language=Python,basicstyle=\ttfamily\small,keywordstyle=\color{cbseblue}\bfseries,
+  commentstyle=\color{cbsegrey}\itshape,stringstyle=\color{ansedge},showstringspaces=false,
+  columns=fullflexible,keepspaces=true,upquote=true,breaklines=true,frame=single,rulecolor=\color{cbsegrey!40},
+  backgroundcolor=\color{white},xleftmargin=4pt,xrightmargin=4pt,literate={`}{\textasciigrave}1}
+\lstdefinestyle{sql}{language=SQL,basicstyle=\ttfamily\small,keywordstyle=\color{cbseblue}\bfseries,
+  morekeywords={DESCRIBE,DESC,SHOW,USE,DATABASES,TABLES,NATURAL,JOIN,ALTER,MODIFY,ADD,COLUMN,DROP,LIKE,BETWEEN,IN,IS,NULL,DISTINCT,HAVING,GROUP,ORDER,BY,COUNT,MAX,MIN,AVG,SUM,PRIMARY,KEY,FOREIGN,REFERENCES,UNIQUE,DEFAULT,CHECK,VARCHAR,CHAR,INT,FLOAT,DATE,DECIMAL},
+  showstringspaces=false,columns=fullflexible,keepspaces=true,upquote=true,breaklines=true,frame=single,
+  rulecolor=\color{cbsegrey!40},xleftmargin=4pt,xrightmargin=4pt}
+\lstnewenvironment{code}{\lstset{style=py}}{}
+\lstnewenvironment{sqlcode}{\lstset{style=sql}}{}
+\newtcolorbox{qbox}[1]{breakable,enhanced,colback=white,colframe=cbseblue,boxrule=0.6pt,arc=1pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,title={#1},fonttitle=\bfseries\small,coltitle=white,colbacktitle=cbseblue}
+\newtcolorbox{abox}{breakable,enhanced,colback=ansgreen,colframe=ansedge,boxrule=0.5pt,arc=1pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,title={Answer},fonttitle=\bfseries\small,coltitle=white,colbacktitle=ansedge}
+\newtcolorbox{scopebox}[1]{breakable,colback=scopebg,colframe=cbseblue!60,boxrule=0.5pt,arc=1pt,
+  title={#1},fonttitle=\bfseries\small,coltitle=white,colbacktitle=cbseblue!80}
+\newtcolorbox{outbox}{breakable,colback=outbg,colframe=cbsegrey!50,boxrule=0.4pt,arc=0pt,left=4pt,right=4pt,top=2pt,bottom=2pt}
+\newcommand{\py}[1]{\texttt{#1}}
+\usepackage{xurl}\usepackage[hidelinks]{hyperref}
+\newtcolorbox{corrected}{breakable,enhanced,colback=white,colframe=black!35,boxrule=0.4pt,arc=0pt,left=6pt,right=4pt,top=3pt,bottom=3pt,fontupper=\small}
+\usepackage{multicol}
+\lstdefinestyle{plainout}{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,upquote=true,breaklines=true,frame=single,rulecolor=\color{cbsegrey!40},backgroundcolor=\color{outbg},xleftmargin=4pt,xrightmargin=4pt}
+\lstnewenvironment{pyout}{\lstset{style=plainout}}{}
+\lstnewenvironment{filebox}{\lstset{style=plainout}}{}
+\begin{document}
+
+\begin{titlepage}\centering\vspace*{3cm}
+{\Huge\bfseries\color{cbseblue} Board Paper Pattern: Python Chapters\par}\vspace{0.6cm}
+{\Large Practice in the format of the CBSE Sample Question Paper 2026--27\par}\vspace{0.4cm}
+{\large CBSE Class XII Computer Science (083) \textbullet{} Session 2026--27\par}
+\vfill{\large Board-pattern question bank with fully worked answers\par}\vspace{1cm}
+\end{titlepage}
+\chapter*{How to use this book}
+\addcontentsline{toc}{chapter}{How to use this book}
+This book collects board-pattern practice for the Python chapters, to go with the chapter question banks you already
+use. Every question here is new, written in the same format, marks and difficulty as a question of the official
+\textbf{CBSE Sample Question Paper 2026--27} (Computer Science, 083); none is copied from that paper.
+The other chapters' sample-paper questions are covered by their own books (SQL, Python--MySQL connectivity,
+computer networks, exception handling).
+
+\textbf{Every output is real.} Each program was run with Python 3.13.18, and file
+questions were run on the sample files shown with them.
+
+\section*{Sample-paper questions covered here}
+{\small\begin{tabular}{|c|c|p{0.62\linewidth}|c|}\hline\textbf{SQP Q} & \textbf{Marks} & \textbf{What that question asks for} & \textbf{Section} \\ \hline
+1 & 1 & Predict output: list operations & A \\ \hline 2 & 1 & MCQ: string \mbox{\texttt{split()}} & A \\ \hline 3 & 1 & MCQ: mutable and immutable types & A \\ \hline 5 & 1 & MCQ: tuples & A \\ \hline 6 & 1 & MCQ: possible outputs of code using \mbox{\texttt{random}} with a dictionary & A \\ \hline 7 & 1 & MCQ: dictionaries & A \\ \hline 10 & 1 & Predict output: operator precedence & A \\ \hline 11 & 1 & MCQ: integer division and remainder & A \\ \hline 16 & 1 & Predict output: local and global scope & B \\ \hline 18 & 1 & Predict output: string slicing & A \\ \hline 20 & 1 & Assertion--reason on binary files & D \\ \hline 22 & 2 & Either explain global and local variables, or explain two file-pointer methods & B, C \\ \hline 23 & 2 & Rewrite a short loop program after correcting its errors, underlining corrections & A \\ \hline 24 & 2 & Write a function on a list (two alternatives) & B \\ \hline 25 & 2 & Either write statements using built-in string/list methods, or predict their output & A \\ \hline 26 & 2 & Predict the final list built by a while loop over a string & A \\ \hline 29 & 3 & Write a function that reads a text file (two alternatives) & C \\ \hline 30 & 3 & Stack of tuples: push the items meeting a condition, pop and display until empty & F \\ \hline 31 & 3 & Write a function on a list or a tuple of pairs (two alternatives) & B \\ \hline 33 & 4 & CSV file: one function to append rows, one to read them and compute a total & E \\ \hline 36 & 5 & Binary file: (I) append records entered by the user, (II) update matching records & D \\ \hline \end{tabular}}
+
+After practising, attempt the official paper and check it against CBSE's marking scheme:
+\url{https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/ComputerScience-SQP.pdf} (marking scheme on the same site, cbseacademic.nic.in).
+\clearpage
+
+\tableofcontents\clearpage
+\section*{Section A --- Python Revision (Class XI topics)}\markboth{Board Paper Pattern: Python Chapters}{Section A --- Python Revision (Class XI topics)}
+\addcontentsline{toc}{section}{Section A --- Python Revision (Class XI topics)}
+\textit{SQP questions 1--3, 5--7, 10, 11, 18, 23, 25, 26.}
+
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q1 \hfill [1 mark]}
+\textit{(Pattern of SQP Q1)}\par Write the output of the following code:
+\begin{code}
+L = [3, 6, 9]
+L.append([1, 2])
+L.extend([4])
+print(len(L), L[3])
+\end{code}
+
+\end{qbox}
+\begin{abox}
+\begin{outbox}\mbox{}\texttt{5\ [1,\ 2]}\end{outbox}
+\mbox{\texttt{append}} adds the list as one element; \mbox{\texttt{extend}} adds each element.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q2 \hfill [1 mark]}
+\textit{(Pattern of SQP Q2)}\par What is the output of the following code?
+\begin{code}
+s = 'red,green,,blue'
+print(s.split(','))
+\end{code}
+
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item \mbox{\texttt{[\textquotesingle{}red\textquotesingle{}, \textquotesingle{}green\textquotesingle{}, \textquotesingle{}blue\textquotesingle{}]}}\item \texttt{[\textquotesingle{}red\textquotesingle{}, \textquotesingle{}green\textquotesingle{}, \textquotesingle{}\textquotesingle{}, \textquotesingle{}blue\textquotesingle{}]}\item \mbox{\texttt{[\textquotesingle{}red,green,{},blue\textquotesingle{}]}}\item \texttt{[\textquotesingle{}red\textquotesingle{}, \textquotesingle{}green\textquotesingle{}, \textquotesingle{} \textquotesingle{}, \textquotesingle{}blue\textquotesingle{}]}\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) \texttt{[\textquotesingle{}red\textquotesingle{}, \textquotesingle{}green\textquotesingle{}, \textquotesingle{}\textquotesingle{}, \textquotesingle{}blue\textquotesingle{}]}
+
+Running the code prints \texttt{[\textquotesingle{}red\textquotesingle{}, \textquotesingle{}green\textquotesingle{}, \textquotesingle{}\textquotesingle{}, \textquotesingle{}blue\textquotesingle{}]}. Two commas next to each other leave an empty string between them.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q3 \hfill [1 mark]}
+\textit{(Pattern of SQP Q3)}\par For \mbox{\texttt{T = (4, 8, 12)}}, which statement causes an error?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item \mbox{\texttt{print(T[1])}}\item \mbox{\texttt{T[0] = 5}}\item \mbox{\texttt{print(T + (16,))}}\item \mbox{\texttt{print(len(T))}}\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) \mbox{\texttt{T[0] = 5}}
+
+A tuple is immutable, so an element cannot be assigned: running it raises \mbox{\texttt{TypeError}}.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q4 \hfill [1 mark]}
+\textit{(Pattern of SQP Q5)}\par What is the output of the following code?
+\begin{code}
+t = (5,)
+u = (1, 2) * 2
+print(type(t).__name__, u)
+\end{code}
+
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item \mbox{\texttt{int (1, 2, 1, 2)}}\item \mbox{\texttt{tuple (1, 2, 1, 2)}}\item \mbox{\texttt{tuple (2, 4)}}\item \mbox{\texttt{int (2, 4)}}\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) \mbox{\texttt{tuple (1, 2, 1, 2)}}
+
+Running the code prints \mbox{\texttt{tuple (1, 2, 1, 2)}}. The trailing comma makes \mbox{\texttt{(5,)}} a tuple; \mbox{\texttt{*}} repeats a tuple.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q5 \hfill [1 mark]}
+\textit{(Pattern of SQP Q6)}\par Which of the following is a possible output of this code?
+\begin{code}
+import random
+colours = {1: 'Red', 2: 'Green', 3: 'Blue', 4: 'White'}
+start = random.randint(1, 2)
+stop = random.randint(3, 4)
+for k in range(start, stop):
+    print(colours[k], end='#')
+\end{code}
+
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item \mbox{\texttt{Red\#Green\#Blue\#White\#}}\item \mbox{\texttt{Blue\#White\#}}\item \mbox{\texttt{Green\#Blue\#}}\item \mbox{\texttt{White\#}}\end{enumerate}
+\end{qbox}
+\begin{abox}
+(c) \mbox{\texttt{Green\#Blue\#}}
+
+\texttt{start} is 1 or 2 and \texttt{stop} is 3 or 4, and \mbox{\texttt{range}} stops before \mbox{\texttt{stop}}. Trying all four combinations gives only these outputs: \mbox{\texttt{Green\#}}, \mbox{\texttt{Green\#Blue\#}}, \mbox{\texttt{Red\#Green\#}}, \mbox{\texttt{Red\#Green\#Blue\#}}.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q6 \hfill [1 mark]}
+\textit{(Pattern of SQP Q7)}\par What is the output of the following code?
+\begin{code}
+d = {'a': 1, 'b': 2}
+d['c'] = d.get('a', 0) + d.get('z', 5)
+print(d)
+\end{code}
+
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item \mbox{\texttt{\{\textquotesingle{}a\textquotesingle{}: 1, \textquotesingle{}b\textquotesingle{}: 2, \textquotesingle{}c\textquotesingle{}: 6\}}}\item \mbox{\texttt{\{\textquotesingle{}a\textquotesingle{}: 1, \textquotesingle{}b\textquotesingle{}: 2, \textquotesingle{}c\textquotesingle{}: 1\}}}\item \mbox{\texttt{KeyError}}\item \mbox{\texttt{\{\textquotesingle{}a\textquotesingle{}: 1, \textquotesingle{}b\textquotesingle{}: 2, \textquotesingle{}c\textquotesingle{}: 5\}}}\end{enumerate}
+\end{qbox}
+\begin{abox}
+(a) \mbox{\texttt{\{\textquotesingle{}a\textquotesingle{}: 1, \textquotesingle{}b\textquotesingle{}: 2, \textquotesingle{}c\textquotesingle{}: 6\}}}
+
+Running the code prints \mbox{\texttt{\{\textquotesingle{}a\textquotesingle{}: 1, \textquotesingle{}b\textquotesingle{}: 2, \textquotesingle{}c\textquotesingle{}: 6\}}}. \mbox{\texttt{get()}} returns the default value when the key is absent, so there is no KeyError.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q7 \hfill [1 mark]}
+\textit{(Pattern of SQP Q10)}\par Write the output of the following code:
+\begin{code}
+print(2 + 3 * 4 ** 2 // 5 % 7)
+\end{code}
+
+\end{qbox}
+\begin{abox}
+\begin{outbox}\mbox{}\texttt{4}\end{outbox}
+\mbox{\texttt{**}} first ($4^2=16$), then \mbox{\texttt{*}}, \mbox{\texttt{//}} and \mbox{\texttt{\%}} left to right: $3\times16=48$, $48//5=9$, $9\%7=2$, and finally $2+2=4$.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q8 \hfill [1 mark]}
+\textit{(Pattern of SQP Q11)}\par What is the output of the following code?
+\begin{code}
+print(-17 // 5, 17 % -5)
+\end{code}
+
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item \mbox{\texttt{-3 2}}\item \mbox{\texttt{-4 -3}}\item \mbox{\texttt{-4 3}}\item \mbox{\texttt{-3 -2}}\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) \mbox{\texttt{-4 -3}}
+
+Running the code prints \mbox{\texttt{-4 -3}}. \mbox{\texttt{//}} rounds down (towards minus infinity), and the remainder takes the sign of the divisor.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q9 \hfill [1 mark]}
+\textit{(Pattern of SQP Q18)}\par Write the output of the following code:
+\begin{code}
+s = 'COMPUTER'
+print(s[1:7:2], s[::-3])
+\end{code}
+
+\end{qbox}
+\begin{abox}
+\begin{outbox}\mbox{}\texttt{OPT\ RUO}\end{outbox}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q10 \hfill [2 marks]}
+\textit{(Pattern of SQP Q23)}\par The following program should read \texttt{n} numbers and print the sum of the even ones. Rewrite it after removing all the errors, underlining each correction.
+\begin{code}
+n = int(input('How many numbers? '))
+total = 0
+for i in range(1, n)
+    num = int(input('Number: '))
+    if num % 2 = 0:
+        total += num
+print('Sum of even numbers:', Total)
+\end{code}
+
+\end{qbox}
+\begin{abox}
+\begin{outbox}\mbox{}\texttt{n\ =\ int(input(\textquotesingle{}How\ many\ numbers?\ \textquotesingle{}))}\\\mbox{}\texttt{total\ =\ 0}\\\mbox{}\texttt{for\ i\ in\ range(\underline{n})\underline{:}}\\\mbox{}\texttt{\ \ \ \ num\ =\ int(input(\textquotesingle{}Number:\ \textquotesingle{}))}\\\mbox{}\texttt{\ \ \ \ if\ num\ \%\ 2\ \underline{==}\ 0:}\\\mbox{}\texttt{\ \ \ \ \ \ \ \ total\ +=\ num}\\\mbox{}\texttt{print(\textquotesingle{}Sum\ of\ even\ numbers:\textquotesingle{},\ \underline{total})}\end{outbox}
+Corrections: the missing colon; \mbox{\texttt{==}} for comparison; \mbox{\texttt{Total}} was never defined (Python names are case sensitive); and \mbox{\texttt{range(1, n)}} runs only $n-1$ times, so it is changed to \mbox{\texttt{range(n)}}.
+
+Run with inputs 4, 3, 8, 5, 10:
+\begin{outbox}\mbox{}\texttt{How\ many\ numbers?\ 4}\\\mbox{}\texttt{Number:\ 3}\\\mbox{}\texttt{Number:\ 8}\\\mbox{}\texttt{Number:\ 5}\\\mbox{}\texttt{Number:\ 10}\\\mbox{}\texttt{Sum\ of\ even\ numbers:\ 18}\end{outbox}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q11 \hfill [2 marks]}
+\textit{(Pattern of SQP Q25)}\par (A) For a string \texttt{S} and a list \texttt{L}, write one statement each to (i) count how many times the letter \textit{a} occurs in \texttt{S} (ii) insert 50 at index 2 of \texttt{L}.\\ \textbf{OR}\\ (B) Write the output of:
+\begin{code}
+S = 'Board Exam 2027'
+print(S.lower().count('a'), S.split()[1].upper(), S.isalnum())
+\end{code}
+
+\end{qbox}
+\begin{abox}
+(A) (i) \mbox{\texttt{S.count(\textquotesingle{}a\textquotesingle{})}} (ii) \mbox{\texttt{L.insert(2, 50)}}
+
+(B)
+\begin{outbox}\mbox{}\texttt{2\ EXAM\ False}\end{outbox}
+\mbox{\texttt{isalnum()}} is False because the string contains spaces.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q12 \hfill [2 marks]}
+\textit{(Pattern of SQP Q26)}\par Write the output of the following code:
+\begin{code}
+s = 'Py3th0n!'
+res = []
+i = 0
+while i < len(s):
+    if s[i].isdigit():
+        res.append(int(s[i]) * 2)
+    elif s[i].isupper():
+        res.append(s[i].lower())
+    elif s[i].isalpha():
+        res.append(s[i].upper())
+    else:
+        res.append('*')
+    i += 2
+print(res)
+\end{code}
+
+\end{qbox}
+\begin{abox}
+\begin{outbox}\mbox{}\texttt{[\textquotesingle{}p\textquotesingle{},\ 6,\ \textquotesingle{}H\textquotesingle{},\ \textquotesingle{}N\textquotesingle{}]}\end{outbox}
+The index goes up by 2, so only the characters at positions 0, 2, 4 and 6 (P, 3, h, n) are examined.
+\end{abox}
+\vspace{4pt}
+
+\section*{Section B --- Functions}\markboth{Board Paper Pattern: Python Chapters}{Section B --- Functions}
+\addcontentsline{toc}{section}{Section B --- Functions}
+\textit{SQP questions 16, 22 (A), 24, 31.}
+
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q13 \hfill [1 mark]}
+\textit{\small (Pattern of SQP Q16)}\par\noindent
+\noindent What will be the output of the following code?\par
+\begin{code}
+x = 10
+def change():
+    global x
+    x = x + 5
+    y = x * 2
+    return y
+
+print(change(), x)
+\end{code}
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{20 10}
+  \item \py{30 15}
+  \item \py{30 10}
+  \item An error
+\end{enumerate}
+\end{multicols}
+\end{qbox}
+\begin{abox}
+\noindent (b) \py{30 15}\par
+\noindent Python evaluates \py{change()} first. It makes the global \py{x} equal to 15 and returns 30. The second value printed is therefore 15.\par
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q14 \hfill [2 marks]}
+\textit{\small (Pattern of SQP Q22)}\par\noindent
+\noindent What are a global variable and a local variable? Explain with the help of one example.\par
+\end{qbox}
+\begin{abox}
+\noindent A \textbf{global variable} is created outside all functions and can be used throughout the program. A \textbf{local variable} is created inside a function and can be used only in that function.\par
+\begin{code}
+count = 0                       # global variable
+def visit(name):
+    global count
+    msg = "Welcome " + name     # local variable
+    count = count + 1
+    print(msg, count)
+
+visit("Riya")
+visit("Kabir")
+print(count)
+\end{code}
+\begin{pyout}
+Welcome Riya 1
+Welcome Kabir 2
+2
+\end{pyout}
+\noindent {\small\textbf{Marks:} Each definition ½. Example showing both 1.}\par
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q15 \hfill [2 marks]}
+\textit{(Pattern of SQP Q24)}\par (A) Write a function \texttt{LongWords(L)} that takes a list of words and returns a new list containing the words longer than four letters, in capitals.\\ \textbf{OR}\\ (B) Write a function \texttt{CountOdd(L)} that returns how many odd numbers the list \texttt{L} contains.
+\end{qbox}
+\begin{abox}
+(A)
+\begin{code}
+def LongWords(L):
+    result = []
+    for w in L:
+        if len(w) > 4:
+            result.append(w.upper())
+    return result
+
+print(LongWords(['tree', 'river', 'sky', 'mountain']))
+\end{code}
+Output: \begin{outbox}\mbox{}\texttt{[\textquotesingle{}RIVER\textquotesingle{},\ \textquotesingle{}MOUNTAIN\textquotesingle{}]}\end{outbox}
+(B)
+\begin{code}
+def CountOdd(L):
+    count = 0
+    for n in L:
+        if n % 2 != 0:
+            count += 1
+    return count
+
+print(CountOdd([4, 7, 9, 12, 15, 20]))
+\end{code}
+Output: \begin{outbox}\mbox{}\texttt{3}\end{outbox}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q16 \hfill [3 marks]}
+\textit{(Pattern of SQP Q31)}\par (A) Write a function \texttt{MostVowels(L)} that returns the word of the list \texttt{L} that contains the most vowels. If two words tie, return the first.\\ \textbf{OR}\\ (B) Write a function \texttt{CountRising(T)} that takes a tuple of pairs of numbers and returns how many pairs have the first number smaller than the second.
+\end{qbox}
+\begin{abox}
+(A)
+\begin{code}
+def MostVowels(L):
+    best = ''
+    most = -1
+    for w in L:
+        v = 0
+        for ch in w.lower():
+            if ch in 'aeiou':
+                v += 1
+        if v > most:
+            most = v
+            best = w
+    return best
+
+print(MostVowels(['sky', 'banana', 'tree', 'education']))
+\end{code}
+Output: \begin{outbox}\mbox{}\texttt{education}\end{outbox}
+(B)
+\begin{code}
+def CountRising(T):
+    count = 0
+    for a, b in T:
+        if a < b:
+            count += 1
+    return count
+
+print(CountRising(((2, 5), (9, 3), (4, 4), (1, 8))))
+\end{code}
+Output: \begin{outbox}\mbox{}\texttt{2}\end{outbox}
+In (B) the pair \mbox{\texttt{(4, 4)}} is not counted because 4 is not smaller than 4.
+\end{abox}
+\vspace{4pt}
+
+\section*{Section C --- Text Files}\markboth{Board Paper Pattern: Python Chapters}{Section C --- Text Files}
+\addcontentsline{toc}{section}{Section C --- Text Files}
+\textit{SQP questions 22 (B), 29.}
+
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q17 \hfill [2 marks]}
+\textit{(Pattern of SQP Q22)}\par Differentiate between \texttt{seek()} and \texttt{tell()} with an example.
+\end{qbox}
+\begin{abox}
+\mbox{\texttt{tell()}} returns the current position of the file pointer, counted in bytes from the start of the file. \mbox{\texttt{seek(n)}} moves the file pointer to position $n$, so the next read or write starts there.
+\begin{code}
+f = open('story.txt', 'r')
+print(f.read(7))
+print(f.tell())
+f.seek(12)
+print(f.read(7))
+f.close()
+\end{code}
+With the file \mbox{\texttt{story.txt}} shown in Q18, the output is:
+\begin{outbox}\mbox{}\texttt{The\ mon}\\\mbox{}\texttt{7}\\\mbox{}\texttt{reached}\end{outbox}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q18 \hfill [3 marks]}
+\textit{(Pattern of SQP Q29)}\par A text file \texttt{story.txt} contains:
+\begin{outbox}\mbox{}\texttt{The\ monsoon\ reached\ Kolkata\ early\ this\ year.}\\\mbox{}\texttt{Streets\ filled\ with\ water\ in\ minutes.}\\\mbox{}\texttt{the\ children\ made\ paper\ boats\ and\ sailed\ them\ in\ the\ lanes.}\\\mbox{}\texttt{The\ city\ slowed\ down\ but\ did\ not\ stop.}\end{outbox}
+(A) Write a function \texttt{ShowLong()} that displays the lines of the file that contain more than 7 words.\\ \textbf{OR}\\ (B) Write a function \texttt{CountThe()} that counts how many times the word \textit{the} occurs in the file, in any case, as a separate word.
+\end{qbox}
+\begin{abox}
+(A)
+\begin{code}
+def ShowLong():
+    f = open('story.txt', 'r')
+    for line in f:
+        if len(line.split()) > 7:
+            print(line, end='')
+    f.close()
+
+ShowLong()
+\end{code}
+Output:
+\begin{outbox}\mbox{}\texttt{the\ children\ made\ paper\ boats\ and\ sailed\ them\ in\ the\ lanes.}\\\mbox{}\texttt{The\ city\ slowed\ down\ but\ did\ not\ stop.}\end{outbox}
+(B)
+\begin{code}
+def CountThe():
+    f = open('story.txt', 'r')
+    count = 0
+    for word in f.read().split():
+        if word.lower() == 'the':
+            count += 1
+    f.close()
+    return count
+
+print(CountThe())
+\end{code}
+Output:
+\begin{outbox}\mbox{}\texttt{4}\end{outbox}
+In (B), comparing whole words means \textit{there} or \textit{them} are not counted.
+\end{abox}
+\vspace{4pt}
+
+\section*{Section D --- Binary Files}\markboth{Board Paper Pattern: Python Chapters}{Section D --- Binary Files}
+\addcontentsline{toc}{section}{Section D --- Binary Files}
+\textit{SQP questions 20, 36.}
+
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q19 \hfill [1 mark]}
+\textit{(Pattern of SQP Q20)}\par \textbf{Assertion (A):} The data written by \mbox{\texttt{pickle.dump()}} can be read back with \mbox{\texttt{pickle.load()}}.\\
+\textbf{Reason (R):} A binary file stores data in a form that can be read and edited easily in a text editor.
+
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Both A and R are true and R is the correct explanation of A.\item Both A and R are true but R is not the correct explanation of A.\item A is true but R is false.\item A is false but R is true.\end{enumerate}
+\end{qbox}
+\begin{abox}
+(c) A is true but R is false.
+
+Binary files store data as bytes that are not human-readable; that is why the \mbox{\texttt{pickle}} module is needed to read them.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q20 \hfill [5 marks]}
+\textit{(Pattern of SQP Q36)}\par A binary file \texttt{BOOKS.DAT} stores records as lists [BookNo, Title, Price].\par(I) Write a function \texttt{AddBook()} that reads details of some books from the user and appends them to the file. \hfill [2]\par (II) Write a function \texttt{IncreasePrice(limit)} that increases by 10\% (whole rupees) the price of every book priced below \texttt{limit}, and displays how many records were changed. \hfill [3]
+\end{qbox}
+\begin{abox}
+\begin{code}
+import pickle
+
+def AddBook():
+    f = open('BOOKS.DAT', 'ab')
+    n = int(input('How many books? '))
+    for i in range(n):
+        bno = int(input('Book number: '))
+        title = input('Title: ')
+        price = int(input('Price: '))
+        pickle.dump([bno, title, price], f)
+    f.close()
+
+def IncreasePrice(limit):
+    f = open('BOOKS.DAT', 'rb')
+    records = []
+    try:
+        while True:
+            records.append(pickle.load(f))
+    except EOFError:
+        f.close()
+    count = 0
+    for r in records:
+        if r[2] < limit:
+            r[2] = r[2] + r[2] // 10
+            count += 1
+    f = open('BOOKS.DAT', 'wb')
+    for r in records:
+        pickle.dump(r, f)
+    f.close()
+    print(count, 'record(s) updated')
+\end{code}
+Test: the file first held books 101 (450), 102 (820) and 103 (390). \mbox{\texttt{AddBook()}} was run, then \mbox{\texttt{IncreasePrice(500)}}, then the file was printed:
+\begin{outbox}\mbox{}\texttt{How\ many\ books?\ 1}\\\mbox{}\texttt{Book\ number:\ 104}\\\mbox{}\texttt{Title:\ SQL\ Guide}\\\mbox{}\texttt{Price:\ 300}\\\mbox{}\texttt{3\ record(s)\ updated}\\\mbox{}\texttt{[101,\ \textquotesingle{}Python\ Basics\textquotesingle{},\ 495]}\\\mbox{}\texttt{[102,\ \textquotesingle{}Data\ Science\textquotesingle{},\ 820]}\\\mbox{}\texttt{[103,\ \textquotesingle{}Networks\textquotesingle{},\ 429]}\\\mbox{}\texttt{[104,\ \textquotesingle{}SQL\ Guide\textquotesingle{},\ 330]}\end{outbox}
+The whole file is read into a list, changed, and written back with mode \mbox{\texttt{\textquotesingle{}wb\textquotesingle{}}}.
+\end{abox}
+\vspace{4pt}
+
+\section*{Section E --- CSV Files}\markboth{Board Paper Pattern: Python Chapters}{Section E --- CSV Files}
+\addcontentsline{toc}{section}{Section E --- CSV Files}
+\textit{SQP question 33.}
+
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q21 \hfill [4 marks]}
+\textit{(Pattern of SQP Q33)}\par A CSV file \texttt{stock.csv} stores records of the form [ItemCode, Name, Quantity], without a heading row.\par (I) Write a function \texttt{AddItem()} that reads item details from the user and appends them to the file.\par (II) Write a function \texttt{TotalQty()} that reads the file and returns the total quantity of all items.
+\end{qbox}
+\begin{abox}
+\begin{code}
+import csv
+
+def AddItem():
+    f = open('stock.csv', 'a', newline='')
+    w = csv.writer(f)
+    n = int(input('How many items? '))
+    for i in range(n):
+        code = input('Item code: ')
+        name = input('Name: ')
+        qty = int(input('Quantity: '))
+        w.writerow([code, name, qty])
+    f.close()
+
+def TotalQty():
+    f = open('stock.csv', 'r', newline='')
+    total = 0
+    for row in csv.reader(f):
+        total += int(row[2])
+    f.close()
+    return total
+\end{code}
+Test: the file first held one row, \mbox{\texttt{E05,Eraser,60}}. After adding two items, the total and the file contents were printed:
+\begin{outbox}\mbox{}\texttt{How\ many\ items?\ 2}\\\mbox{}\texttt{Item\ code:\ P01}\\\mbox{}\texttt{Name:\ Pen}\\\mbox{}\texttt{Quantity:\ 120}\\\mbox{}\texttt{Item\ code:\ N02}\\\mbox{}\texttt{Name:\ Notebook}\\\mbox{}\texttt{Quantity:\ 45}\\\mbox{}\texttt{Total\ quantity:\ 225}\\\mbox{}\texttt{E05,Eraser,60}\\\mbox{}\texttt{P01,Pen,120}\\\mbox{}\texttt{N02,Notebook,45}\end{outbox}
+\mbox{\texttt{newline=\textquotesingle{}\textquotesingle{}}} stops \mbox{\texttt{csv.writer}} from adding blank lines on Windows.
+\end{abox}
+\vspace{4pt}
+
+\section*{Section F --- Stack}\markboth{Board Paper Pattern: Python Chapters}{Section F --- Stack}
+\addcontentsline{toc}{section}{Section F --- Stack}
+\textit{SQP question 30.}
+
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q22 \hfill [3 marks]}
+\textit{(Pattern of SQP Q30)}\par A list \texttt{items} holds tuples (name, price). Write the functions:\par(I) \texttt{PushCostly(items, stack)}: push every tuple whose price is more than 500 onto the stack.\par(II) \texttt{PopCostly(stack)}: pop and display the tuples one by one, and display ``Stack is empty'' when nothing is left.
+\end{qbox}
+\begin{abox}
+\begin{code}
+def PushCostly(items, stack):
+    for name, price in items:
+        if price > 500:
+            stack.append((name, price))
+
+def PopCostly(stack):
+    while stack:
+        print(stack.pop())
+    print('Stack is empty')
+
+items = [('Bag', 650), ('Pen', 40), ('Lamp', 899), ('Mug', 250), ('Shoes', 1200)]
+S = []
+PushCostly(items, S)
+PopCostly(S)
+\end{code}
+Output:
+\begin{outbox}\mbox{}\texttt{(\textquotesingle{}Shoes\textquotesingle{},\ 1200)}\\\mbox{}\texttt{(\textquotesingle{}Lamp\textquotesingle{},\ 899)}\\\mbox{}\texttt{(\textquotesingle{}Bag\textquotesingle{},\ 650)}\\\mbox{}\texttt{Stack\ is\ empty}\end{outbox}
+The tuples come out in the reverse of the order they were pushed (last in, first out).
+\end{abox}
+\vspace{4pt}
+
+\end{document}

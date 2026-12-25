@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Questions on file handling in Python with answers, topic by topic, for CBSE Class 12 Computer Science.">
+    <title>Python File Handling Exercises</title>
+    
+
+    <link rel="stylesheet" href="assets/legacy-base.css"><style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .solution {
+            display: none;
+            background-color: #374151; /* bg-gray-700 */
+            border-left: 4px solid #4ade80; /* A bright green border for contrast */
+            padding: 1rem 1.5rem;
+            margin-top: 1.5rem;
+            border-radius: 0.5rem;
+        }
+        .solution-content {
+            display: none;
+            white-space: pre-wrap; /* Preserve line breaks and spaces */
+            background-color: #2d3748; /* Darker gray for solution background */
+            border: 1px solid #4a5568; /* Medium gray border */
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        .question-container, .solution-container {
+            margin-bottom: 20px;
+        }
+        .code-block {
+            background-color: #1a202c; /* Even darker for code blocks */
+            color: #e2e8f0; /* Light gray text for code */
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9em;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #2d3748;
+        }
+        .sidebar-nav-container {
+            max-height: calc(100vh - 220px); /* Adjust based on header/footer/padding */
+            overflow-y: auto;
+            padding-right: 8px; /* For scrollbar spacing */
+        }
+        .sidebar-item {
+            cursor: pointer;
+            padding: 10px 15px;
+            border-radius: 6px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .sidebar-item:hover, .sidebar-item.active {
+            background-color: #4a5568; /* Medium gray for hover/active */
+            color: #e2e8f0; /* Light gray text */
+        }
+        .content-title {
+            border-bottom: 2px solid #7c3aed; /* Brighter Purple underline */
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+        }
+        .btn-solution {
+            background-color: #6d28d9; /* Darker Purple button */
+        }
+        .question-text, .solution-text-intro {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .tab-button {
+            background-color: #6d28d9;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            border: none;
+            font-weight: 500;
+        }
+        .tab-button.active {
+            background-color: #5b21b6;
+        }
+        code {
+            background-color: #4a5568;
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        /* ---- topic-wise navigation (long questions) ---- */
+        .fq-toolbar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:18px; }
+        .fq-toolbar input[type=search] { flex:1 1 260px; min-width:0; padding:9px 14px; border-radius:10px; border:1px solid var(--sh-border,#4a5568); background:var(--sh-surface,#1f2937); color:var(--sh-text,#e5e7eb); }
+        .fq-chips { display:flex; flex-wrap:wrap; gap:6px; }
+        .fq-chip { padding:5px 12px; border-radius:999px; border:1px solid var(--sh-border,#4a5568); background:var(--sh-surface,#1f2937); color:var(--sh-text-2,#cbd5e1); font-size:.85rem; cursor:pointer; }
+        .fq-chip.on { background:var(--sh-brand,#6d28d9); border-color:transparent; color:#fff; }
+        .fq-toggle { font-size:.88rem; color:var(--sh-text-2,#cbd5e1); display:flex; gap:6px; align-items:center; cursor:pointer; }
+        .fq-group { margin-bottom:6px; }
+        .fq-group > summary { list-style:none; cursor:pointer; padding:9px 10px; border-radius:8px; font-weight:600; color:var(--sh-text,#e5e7eb); display:flex; justify-content:space-between; gap:8px; align-items:center; }
+        .fq-group > summary::-webkit-details-marker { display:none; }
+        .fq-group > summary::before { content:'▸'; color:var(--sh-text-2,#94a3b8); transition:transform .15s; }
+        .fq-group[open] > summary::before { transform:rotate(90deg); }
+        .fq-group > summary span.fq-name { flex:1; }
+        .fq-group > summary:hover { background:var(--sh-surface-2,#273244); }
+        .fq-count { font-size:.75rem; font-weight:600; padding:1px 8px; border-radius:999px; background:var(--sh-brand-soft,rgba(99,102,241,.18)); color:var(--sh-brand,#a5b4fc); }
+        .fq-sub { font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; color:var(--sh-text-2,#94a3b8); margin:10px 0 4px 26px; font-weight:600; }
+        #sidebar-nav .sidebar-item { display:flex; gap:8px; align-items:baseline; padding:6px 10px 6px 22px; font-size:.9rem; line-height:1.3; text-decoration:none; }
+        .fq-num { flex:none; font-size:.72rem; font-weight:700; color:var(--sh-text-2,#94a3b8); min-width:2.2em; }
+        .fq-new { font-size:.62rem; font-weight:700; color:#059669; border:1px solid currentColor; border-radius:4px; padding:0 4px; margin-left:4px; }
+        .fq-badges { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 14px; }
+        .fq-badge { font-size:.75rem; font-weight:600; padding:2px 10px; border-radius:999px; border:1px solid var(--sh-border,#4a5568); color:var(--sh-text-2,#cbd5e1); }
+        .fq-badge.board { color:#b45309; border-color:#f59e0b; }
+        .fq-badge.new { color:#059669; border-color:#10b981; }
+        .fq-crumb { font-size:.85rem; color:var(--sh-text-2,#94a3b8); }
+        .fq-muted { color:var(--sh-text-2,#94a3b8); font-size:.9rem; padding:8px; }
+        .fq-pager { display:flex; justify-content:space-between; gap:10px; margin-top:24px; }
+        .fq-pager button { padding:8px 14px; border-radius:8px; border:1px solid var(--sh-border,#4a5568); background:var(--sh-surface,#1f2937); color:var(--sh-text,#e5e7eb); cursor:pointer; max-width:48%; text-align:left; font-size:.9rem; }
+        .fq-pager button:last-child { text-align:right; margin-left:auto; }
+        .fq-pager button:disabled { opacity:.4; cursor:default; }
+        .fq-cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:12px; margin-top:16px; }
+        .fq-card { text-align:left; padding:14px 16px; border-radius:12px; border:1px solid var(--sh-border,#4a5568); background:var(--sh-surface-2,#273244); color:var(--sh-text,#e5e7eb); cursor:pointer; }
+        .fq-card:hover { border-color:var(--sh-brand,#7c3aed); }
+        .fq-card b { display:block; margin-bottom:4px; }
+        .fq-card small { color:var(--sh-text-2,#94a3b8); display:block; line-height:1.5; }
+        .solution-content strong { color:var(--sh-text,#e5e7eb); }
+        @media (max-width:767px) { .sidebar-nav-container { max-height:45vh; } }
+    </style>
+    <!-- Study Hub theme: light/dark look, progress tracking, interactive MCQs (assets/study.css, assets/study.js) -->
+    <script>(function(){var t="light";try{t=localStorage.getItem("sh-theme")||"light"}catch(e){}document.documentElement.setAttribute("data-theme",t)})();</script>
+
+
+
+    <link rel="stylesheet" href="assets/study.css">
+    <script src="assets/study.js" defer></script>
+<link rel="stylesheet" href="assets/clean.css">
+<script src="assets/clean.js" defer></script>
+<link rel="stylesheet" href="assets/legacy-tailwind.css"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"></head>
+<body class="bg-gray-900 text-gray-200 p-4">
+
+    <div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-6xl">
+        <a href="python.html" class="inline-flex items-center gap-2 px-5 py-2.5 mb-6 rounded-lg bg-purple-700 hover:bg-purple-800 text-white font-semibold shadow-md transition-all duration-200">
+            Python Home
+        </a>
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-bold text-purple-400">Python File Handling Exercises</h1>
+            <p class="text-lg text-gray-400 mt-2">CBSE Class 12 Computer Science</p>
+        </header>
+
+        <div class="text-center mb-8 space-x-4">
+            <button id="long-question-btn" class="tab-button active">Long Questions</button>
+            <button id="mcq-btn" class="tab-button">MCQ</button>
+        </div>
+
+        <div id="mcq-content" class="hidden bg-gray-800 rounded-2xl shadow-xl p-8 text-center">
+            <div class="max-w-lg mx-auto">
+                <div class="text-5xl mb-4">📋</div>
+                <h2 class="text-2xl font-bold text-purple-300 mb-3">Comprehensive MCQ Bank</h2>
+                <p class="text-gray-400 mb-2">The MCQ bank has been upgraded to a dedicated page with <strong class="text-white">90+ questions</strong> covering:</p>
+                <ul class="text-gray-300 text-left inline-block mb-6 space-y-1">
+                    <li>✅ 35 Multiple Choice Questions</li>
+                    <li>✅ 20 Fill in the Blanks</li>
+                    <li>✅ 15 True / False</li>
+                    <li>✅ 10 Assertion &amp; Reason (CBSE Board pattern)</li>
+                    <li>✅ 10 Output-Based Questions</li>
+                </ul>
+                <a href="python_File_handling_MCQ.html"
+                   class="inline-block bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-8 rounded-xl shadow-lg transition-all text-lg">
+                    Open MCQ Question Bank &rarr;
+                </a>
+            </div>
+        </div>
+
+        <div id="long-question-content">
+            <div class="fq-toolbar">
+                <input id="fq-search" type="search" placeholder="Search questions (e.g. seek, pickle, vowels)…" aria-label="Search questions">
+                <div class="fq-chips" id="fq-types" role="group" aria-label="Filter by question type"></div>
+                <label class="fq-toggle"><input type="checkbox" id="fq-board"> Board pattern only</label>
+            </div>
+            <div class="flex flex-col md:flex-row gap-8">
+                <aside class="md:w-1/3 lg:w-1/4 bg-gray-800 p-4 rounded-lg shadow-2xl fq-aside">
+                    <h2 class="text-xl font-semibold mb-3 text-purple-400 content-title">Topics</h2>
+                    <div class="sidebar-nav-container">
+                        <nav id="sidebar-nav"></nav>
+                        <p id="fq-empty" class="fq-muted" hidden>No questions match the filter.</p>
+                    </div>
+                </aside>
+
+                <main class="md:w-2/3 lg:w-3/4 bg-gray-800 p-6 rounded-lg shadow-2xl">
+                    <div id="main-content"></div>
+                </main>
+            </div>
+        </div>
+
+        <footer class="text-center mt-12 py-6 border-t border-gray-700">
+            <p class="text-gray-500">&copy; Python Q&A Platform</p>
+        </footer>
+    </div>
+
+    <script>
+        // --- Tab Switching Logic ---
+        const mcqBtn = document.getElementById('mcq-btn');
+        const longQuestionBtn = document.getElementById('long-question-btn');
+        const mcqContent = document.getElementById('mcq-content');
+        const longQuestionContent = document.getElementById('long-question-content');
+
+        mcqBtn.addEventListener('click', () => {
+            mcqContent.classList.remove('hidden');
+            longQuestionContent.classList.add('hidden');
+            mcqBtn.classList.add('active');
+            longQuestionBtn.classList.remove('active');
+        });
+
+        longQuestionBtn.addEventListener('click', () => {
+            mcqContent.classList.add('hidden');
+            longQuestionContent.classList.remove('hidden');
+            mcqBtn.classList.remove('active');
+            longQuestionBtn.classList.add('active');
+        });
+        
+        // --- Long Question Logic ---
+        const qaData = [
+  {
+    "id": 1,
+    "question": "What is the difference between a text file and a binary file?",
+    "solution": "Text-mode I/O decodes/encodes characters and may translate newlines; binary-mode I/O reads/writes bytes without those translations. Both kinds of file are stored as bytes on disk. A text file may have no final newline. CSV is a text format; pickle is a serialization protocol normally used with binary files.",
+    "topic": "basics",
+    "sub": "types",
+    "type": "Theory",
+    "title": "Text file vs binary file"
+  },
+  {
+    "id": 2,
+    "question": "What is the difference between read() and readlines() function?",
+    "solution": "For a text file, read() returns all remaining characters as one string; readlines() returns all remaining lines as a list of strings. Both start at the current position. At EOF they return an empty string and an empty list respectively.",
+    "topic": "read",
+    "sub": "methods",
+    "type": "Theory",
+    "title": "read() vs readlines()"
+  },
+  {
+    "id": 3,
+    "question": "Differentiate between the following:\n(i) f = open('diary.txt', 'r')\n(ii) f = open('diary.txt', 'w')",
+    "solution": "(i) The text file diary.txt has been opened in read mode with file handle f. This means the program can only read from the file. If the file does not exist, a FileNotFoundError will be raised.\n\n(ii) The text file diary.txt has been opened in write mode with file handle f. This means the program can write to the file. If the file exists, its contents will be truncated (overwritten). If the file does not exist, a new empty file will be created.",
+    "topic": "basics",
+    "sub": "modes",
+    "type": "Theory",
+    "title": "open() in 'r' vs 'w' mode",
+    "board": true
+  },
+  {
+    "id": 4,
+    "question": "What is the difference between readline() and readlines() function?",
+    "solution": "The readline() function reads from a file in read mode and returns the next line in the file or a blank string ('') if there are no more lines. The returned data is of string type.\n\nThe readlines() function, also reads from a file in read mode and returns a list of all lines in the file. The returned data is of list type.",
+    "topic": "read",
+    "sub": "methods",
+    "type": "Theory",
+    "title": "readline() vs readlines()"
+  },
+  {
+    "id": 5,
+    "question": "What is the difference between write() and writelines() functions?",
+    "solution": "Both write() and writelines() functions are used to write data to text files.\n\nThe write() function takes an argument of string type and writes it to the file. It does not automatically add a newline character (\\n) after the string.\n\nThe writelines() function, on the other hand, takes an iterable (such as a list or tuple of strings, or even a string itself) as an argument and writes all its elements to the file. Like write(), it does not automatically add newline characters; each string in the iterable should typically include \\n if separate lines are desired.",
+    "topic": "write",
+    "sub": "methods",
+    "type": "Theory",
+    "title": "write() vs writelines()"
+  },
+  {
+    "id": 6,
+    "question": "Write a single loop to display all the contents of a text file poem.txt after removing leading and trailing whitespaces.",
+    "solution": "```python\n# Assume poem.txt exists with some content\n# For example:\n#   \"  This is a line.  \\n\"\n#   \"Another line. \\n\"\n#   \"  Last one.  \"\nfor line in open(\"poem.txt\"):\n    print(line.strip())\n```\n**Explanation:**\nThe open(\"poem.txt\") directly returns an iterable file object. The for loop iterates through each line of the file. For each line, line.strip() removes any leading and trailing whitespace characters (including newlines) before print() displays it.",
+    "topic": "tprog",
+    "sub": "line",
+    "type": "Program",
+    "title": "Display lines without extra spaces"
+  },
+  {
+    "id": 7,
+    "question": "Write a function stats() that accepts a filename and reports the file's longest line.",
+    "solution": "```python\ndef stats(filename):\n    longest = \"\" # Initialize with an empty string\n    \n    # Open the file for reading\n    # Using 'with' statement is generally preferred for file handling\n    with open(filename, \"r\") as file_handle:\n        for line in file_handle: # Iterate through each line in the file\n            if len(line) > len(longest): # Compare current line's length with longest found so far\n                longest = line # Update longest if current line is longer\n    \n    print(\"Longest line's length =\", len(longest))\n    print(longest)\n\n# Example usage (assuming 'poem.txt' exists with some lines)\n# stats(\"poem.txt\")\n```\n**Explanation:**\nThe function initializes longest as an empty string. It then iterates through each line in the specified filename. In each iteration, it compares the len() of the current line with the len() of longest. If the current line is longer, it updates longest to that line. Finally, it prints the length and content of the longest line found.",
+    "topic": "tprog",
+    "sub": "line",
+    "type": "Program",
+    "title": "stats(): longest line"
+  },
+  {
+    "id": 8,
+    "question": "Run this as a script. What is printed, and what value does the final expression return?\nout = open(\"output.txt\", \"w\")\nout.write(\"Hello, world!\\n\")\nout.write(\"How are you?\")\nout.close()\nopen(\"output.txt\").read()",
+    "solution": "Nothing is printed in script mode: there is no print() call. The final read() returns 'Hello, world!\\nHow are you?'. In an interactive shell the expression result is displayed; in a script it is discarded.",
+    "topic": "write",
+    "sub": "output",
+    "type": "Output",
+    "title": "Value returned by read() after writing"
+  },
+  {
+    "id": 9,
+    "question": "Write a function remove_lowercase() that accepts two filenames, and copies all lines that do not start with a lowercase letter from the first file into the second.",
+    "solution": "```python\ndef remove_lowercase(infile, outfile):\n    # Open the output file in write mode\n    with open(outfile, \"w\") as output_file:\n        # Open the input file in read mode\n        with open(infile, \"r\") as input_file:\n            for line in input_file: # Iterate through each line in the input file\n                # Check if the line is not empty and its first character is not a lowercase letter\n                if line and not ('a' <= line[0] <= 'z'):\n                    output_file.write(line) # Write the line to the output file\n\n# Example usage:\n# Create a dummy input file for testing\n# with open(\"input.txt\", \"w\") as f:\n#     f.write(\"Hello World\\n\")\n#     f.write(\"apple pie\\n\")\n#     f.write(\"123 Numbers\\n\")\n#     f.write(\"Zebra\\n\")\n#     f.write(\"another line\\n\")\n# remove_lowercase(\"input.txt\", \"output_filtered.txt\")\n\n# To verify the output_filtered.txt:\n# with open(\"output_filtered.txt\", \"r\") as f:\n#     print(f.read())\n# Expected output_filtered.txt:\n# Hello World\n# 123 Numbers\n# Zebra\n```\n**Explanation:**\nThe function opens both input and output files. It iterates through each line of the infile. For each line, it checks if the line is not empty and if its first character (line[0]) is NOT within the range of lowercase letters ('a' to 'z'). If the condition is true, the line is written to the outfile.",
+    "topic": "tprog",
+    "sub": "copy",
+    "type": "Program",
+    "title": "remove_lowercase(): copy selected lines"
+  },
+  {
+    "id": 10,
+    "question": "Assume the first line of poem.txt is exactly \"  WHY?\\n\". What value is returned by the following expression (not printed in script mode)?\nopen(\"poem.txt\").readline().split()",
+    "solution": "['WHY?']\nThe expression must be passed to print() to display it in a script.",
+    "topic": "read",
+    "sub": "output",
+    "type": "Output",
+    "title": "readline().split()"
+  },
+  {
+    "id": 11,
+    "question": "Assume the first line of poem.txt is exactly \"  WHY?\\n\". What value is returned by the following expression (not printed in script mode)?\nopen(\"poem.txt\").readline()",
+    "solution": "'  WHY?\\n'\nThe expression must be passed to print() to display it in a script.",
+    "topic": "read",
+    "sub": "output",
+    "type": "Output",
+    "title": "readline() keeps spaces and \\n"
+  },
+  {
+    "id": 12,
+    "question": "What is the output of following code?\nfh = open(\"poem.txt\",\"r\")\nsize = len(fh.read())\nprint(fh.read(5))",
+    "solution": "A blank line is printed. read() consumes the file; the next read(5) returns \"\". print(\"\") still writes a newline. In text mode the size counts characters, not bytes.",
+    "topic": "read",
+    "sub": "output",
+    "type": "Output",
+    "title": "read() after reaching EOF"
+  },
+  {
+    "id": 13,
+    "question": "Write a program to display all the records in a file along with line/record number.",
+    "solution": "```python\n# Assume Result.txt exists with some content, e.g.:\n# Line 1 content\n# Line 2 content\n# Line 3 content\nfh = open(\"Result.txt\", \"r\")\ncount = 0 # Initialize line/record number\nwhile True:\n    rec = fh.readline() # Read one line at a time\n    if rec == \"\": # If readline() returns an empty string, it means EOF is reached\n        break\n    count = count + 1 # Increment line/record number\n    print(count, rec, end = '') # Print line number and record. end='' suppresses extra newline.\nfh.close()\n```\n**Example Output (for a sample Result.txt):**\n1 Line 1 content\n2 Line 2 content\n3 Line 3 content\n\n**Explanation:**\nThe program opens Result.txt in read mode. It uses a while True loop to continuously read lines using readline(). An empty string returned by readline() indicates the end of the file, at which point the loop breaks. For each valid line, a counter is incremented, and the counter along with the line content is printed. end='' is used in print() because readline() includes the newline character from the file, and print() adds its own newline by default, which would result in double spacing.",
+    "topic": "tprog",
+    "sub": "line",
+    "type": "Program",
+    "title": "Display lines with line numbers"
+  },
+  {
+    "id": 14,
+    "question": "What is the output produced by following code?\nobj = open(\"New.txt\",\"w\")\nobj.write(\"A poem by Paramhansa Yogananda\")\nobj.write(\"Better than Heaven or Arcadia\")\nobj.write(\"I love thee, O my India!\")\nobj.write(\"And thy love I shall give\")\nobj.write(\"To every brother nation that lives.\")\nobj.close()\nobj1 = open(\"New.txt\",\"r\")\ns1 = obj1.read(48)\nprint(s1)\nobj1.close()",
+    "solution": "The output produced by above code will be:\nA poem by Paramhansa YoganandaBetter than Heaven\n\n**Explanation:**\n1. The first block of code opens New.txt in write mode (\"w\"), which truncates the file if it exists. It then writes several strings consecutively without any newline characters (\\n). This means all text will be on a single very long line in the file.\nThe content of New.txt will be: \"A poem by Paramhansa YoganandaBetter than Heaven or ArcadiaI love thee, O my India!And thy love I shall giveTo every brother nation that lives.\"\n2. obj1 = open(\"New.txt\",\"r\"): Opens the New.txt file in read mode. The file pointer is at the beginning.\n3. s1 = obj1.read(48): Reads the first 48 characters from the file.\nCounting 48 characters from the beginning:\n\"A poem by Paramhansa YoganandaBetter than Heaven\"\n(48 characters)\n4. print(s1): Prints the extracted 48 characters.",
+    "topic": "write",
+    "sub": "output",
+    "type": "Output",
+    "title": "write() without \\n, then read(48)"
+  },
+  {
+    "id": 15,
+    "question": "The file \"New.txt\" contains the following:\nBetter than Heaven or Arcadia\nI love thee, O my India!\nAnd thy love I shall give\nTo every brother nation that lives.\n\nConsidering the given file, what output will be produced by the following code?\nobj1=open(\"New.txt\",\"r\")\ns1=obj1.readline()\ns2=obj1.readline()\ns3=obj1.readline()\ns4=obj1.read(15)\nprint(s4)\nobj1.close()",
+    "solution": "The output produced by above code is:\nTo every brothe\n\n**Explanation:**\n1. obj1=open(\"New.txt\",\"r\"): Opens New.txt in read mode. File pointer is at the beginning.\n2. s1=obj1.readline(): Reads the first line (\"Better than Heaven or Arcadia\\n\"). File pointer moves to the start of the second line.\n3. s2=obj1.readline(): Reads the second line (\"I love thee, O my India!\\n\"). File pointer moves to the start of the third line.\n4. s3=obj1.readline(): Reads the third line (\"And thy love I shall give\\n\"). File pointer moves to the start of the fourth line.\n5. s4=obj1.read(15): Reads the next 15 characters from the current file pointer position, which is the beginning of the fourth line. The fourth line is \"To every brother nation that lives.\". The first 15 characters are \"To every brothe\".\n6. print(s4): Prints \"To every brothe\".",
+    "topic": "read",
+    "sub": "output",
+    "type": "Output",
+    "title": "readline() three times, then read(15)"
+  },
+  {
+    "id": 16,
+    "question": "Two files (p1.txt and p2.txt) were created by the following two codes (carefully go through the two codes given below).\n(a)\nobj = open(\"p1.txt\",\"w\")\nobj.write(\"Better than Heaven or Arcadia\")\nobj.write(\"I love thee, O my India!\")\nobj.write(\"And thy love I shall give\")\nobj.write(\"To every brother nation that lives.\")\nobj.close()\n\n(b)\nobj = open(\"p2.txt\",\"w\")\nobj.write(\"Better than Heaven or Arcadia\\n\")\nobj.write(\"I love thee, O my India!\\n\")\nobj.write(\"And thy love I shall give\\n\")\nobj.write(\"To every brother nation that lives.\\n\")\nobj.close()\n\nWhat would be the output produced if each file is read and printed with the following code? (Use p1.txt for (a) and p2.txt for (b).)\nobj1 = open(\"p1.txt\",\"r\")\nprint(obj1.read())\nobj1.close()",
+    "solution": "Output for (a) (p1.txt):\nBetter than Heaven or ArcadiaI love thee, O my India!And thy love I shall giveTo every brother nation that lives.\n\nExplanation for (a):\np1.txt was written without any newline characters, so all four strings are joined one after another on a single line. read() returns this one long line and print() displays it.\n\nOutput for (b) (p2.txt):\nBetter than Heaven or Arcadia\nI love thee, O my India!\nAnd thy love I shall give\nTo every brother nation that lives.\n\nExplanation for (b):\nEach string in p2.txt ends with \\n, so the file has four separate lines and they are printed on four lines. (print() then adds one more newline at the end, which shows up as a blank line.)",
+    "topic": "write",
+    "sub": "output",
+    "type": "Output",
+    "title": "Writing with and without \\n"
+  },
+  {
+    "id": 17,
+    "question": "Considering the two files p1.txt and p2.txt created in previous question, what output will be produced by following code fragments?\n(a)\nobj1=open(\"p1.txt\",\"r\")\ns1=obj1.readline()\ns2=obj1.read(15)\nprint(s2)\nobj1.close()\n\n(b)\nobj1=open(\"p2.txt\",\"r\")\ns1=obj1.readline()\ns2=obj1.read(15)\nprint(s2)\nobj1.close()",
+    "solution": "For code (a), the output produced will be:\nOne blank line is printed by code (a).\n\n**Explanation for (a):**\n1. obj1=open(\"p1.txt\",\"r\"): Opens p1.txt (which contains all text on one line: \"Better than Heaven or ArcadiaI love thee, O my India!And thy love I shall giveTo every brother nation that lives.\") in read mode. File pointer is at the beginning.\n2. s1=obj1.readline(): Reads the entire content of p1.txt as a single line since there are no \\n characters. File pointer moves to the end of the file.\n3. s2=obj1.read(15): Attempts to read 15 characters from the current file pointer position. Since the file pointer is already at the EOF, read(15) returns an empty string.\n4. print(s2): s2 is an empty string, but print() still outputs a newline, so one blank line appears.\n\nFor code (b), the output produced will be:\nI love thee, O \n\n**Explanation for (b):**\n1. obj1=open(\"p2.txt\",\"r\"): Opens p2.txt (which has lines separated by \\n) in read mode. File pointer is at the beginning.\n2. s1=obj1.readline(): Reads the first line: \"Better than Heaven or Arcadia\\n\". File pointer moves to the beginning of the second line.\n3. s2=obj1.read(15): Reads the next 15 characters from the current file pointer position (beginning of the second line). The second line is \"I love thee, O my India!\\n\". The first 15 characters are \"I love thee, O \".\n4. print(s2): Prints \"I love thee, O \".",
+    "topic": "read",
+    "sub": "output",
+    "type": "Output",
+    "title": "readline() then read(15) on p1/p2"
+  },
+  {
+    "id": 18,
+    "question": "Consider the file p2.txt created above. Now predict the output of the following code that works with p2.txt. Explain the reason behind this output.\nfp1 = open(\"p2.txt\",\"r\")\nprint(fp1.readline(20))\ns1 = fp1.readline(30)\nprint(s1)\nprint(fp1.readline(25))",
+    "solution": "Output:\nBetter than Heaven o\nr Arcadia\n\nI love thee, O my India!\n\n\nExplanation:\np2.txt contains:\nBetter than Heaven or Arcadia\\n\nI love thee, O my India!\\n\nAnd thy love I shall give\\n\nTo every brother nation that lives.\\n\n\nreadline(n) reads at most n characters, but never goes past the end of the current line.\n1. fp1.readline(20) reads only the first 20 characters of line 1: \"Better than Heaven o\" (no \\n yet, because the line is longer than 20). print() displays it and adds a newline.\n2. fp1.readline(30) continues from where reading stopped and reads up to the end of that line: \"r Arcadia\\n\" (only 10 characters were left). print(s1) displays it; the \\n inside s1 plus print()'s own newline produce a blank line.\n3. fp1.readline(25) reads line 2: \"I love thee, O my India!\\n\" (25 characters including \\n, so the whole line fits). Again the \\n plus print()'s newline give a blank line after it.",
+    "topic": "read",
+    "sub": "output",
+    "type": "Output",
+    "title": "readline(n) with a size limit"
+  },
+  {
+    "id": 19,
+    "question": "A text file contains alphanumeric text (say an.txt). Write a program that reads this text file and prints only the numbers or digits from the file.",
+    "solution": "```python\n# Assume an.txt contains:\n# \"This file has 123 numbers and 45 symbols.\"\n# \"Another line with 678 and 9.\"\nF = open(\"an.txt\", \"r\")\nfor line in F: # Iterate through each line in the file\n    for char in line: # Iterate through each character in the line\n        if char.isdigit(): # Check if the character is a digit\n            print(char, end='') # Print the digit without a newline\nprint() # Print a final newline after all digits\nF.close()\n```\n**Example Output (for sample an.txt):**\n123456789\n\n**Explanation:**\nThe program opens an.txt in read mode. It iterates through each line in the file, and then through each char in that line. It uses the isdigit() string method to check if a character is a digit. If it is, the character is printed without a newline (end='') to keep all digits on a single line. A final print() is added to ensure the next output starts on a new line.",
+    "topic": "tprog",
+    "sub": "char",
+    "type": "Program",
+    "title": "Print only the digits in a file"
+  },
+  {
+    "id": 20,
+    "question": "fh = open(\"main.txt\", \"w\")\nfh.write(\"Bye\")\nfh.close()\nIf the file contains \"GOOD\" before execution, what will be the contents of the file after execution of this code?",
+    "solution": "The file would now contain \"Bye\" only.\n\n**Explanation:**\nWhen an existing file is opened in write mode (\"w\"), it truncates (empties) the existing data in the file before any new data is written. So, the original content \"GOOD\" is removed, and then \"Bye\" is written.",
+    "topic": "write",
+    "sub": "output",
+    "type": "Output",
+    "title": "'w' mode erases old contents"
+  },
+  {
+    "id": 21,
+    "question": "Write a function in Python to count the number of lines in a text file 'STORY.TXT' which is starting with an alphabet 'A'. Count both uppercase A and lowercase a.",
+    "solution": "```python\ndef COUNTLINES():\n    file = open('STORY.TXT','r')\n    lines = file.readlines() # Read all lines into a list\n    count = 0 # Initialize counter\n    for w in lines: # Iterate through each line in the list\n        if w and (w[0] == 'A' or w[0] == 'a'): # Check if line starts with 'A' or 'a'\n            count = count + 1\n    print(\"Total lines started with 'A' or 'a'\", count)\n    file.close()\n\n# Example usage (assuming STORY.TXT exists)\n# COUNTLINES()\n```\n**Explanation:**\nThe function opens STORY.TXT and reads all its lines into a list called lines. It then iterates through this list. For each line w, it checks if the line is not empty (w) and if its first character (w[0]) is either 'A' or 'a'. If the condition is true, the count is incremented. Finally, the total count is printed, and the file is closed.",
+    "topic": "tprog",
+    "sub": "line",
+    "type": "Program",
+    "title": "Count lines starting with 'A'/'a'",
+    "board": true
+  },
+  {
+    "id": 22,
+    "question": "Write a function in Python that counts the number of \"Me\" or \"My\" words present in a text file \"STORY.TXT\". Count whitespace-separated words case-insensitively.\nIf the \"STORY.TXT\" contents are as follows:\nMy first book was Me and My Family. It gave me chance to be Known to the world.\nThe output of the function should be:\nCount of Me/My in file : 4",
+    "solution": "```python\ndef displayMeMy():\n    num = 0\n    f = open(\"STORY.TXT\", \"r\")\n    words = f.read().split()          # list of all words in the file\n    for x in words:\n        if x.lower() == \"me\" or x.lower() == \"my\":\n            num = num + 1\n    f.close()\n    print(\"Count of Me/My in file :\", num)\n\ndisplayMeMy()\n```\nExplanation:\nThe file is read completely and split() breaks it into words. Each word is converted to lowercase before comparing, so \"My\", \"Me\", \"My\" and \"me\" are all counted, giving 4 (for the case-insensitive rule stated in this question). If only the exact words \"Me\" and \"My\" were to be counted (case-sensitive), the answer would be 3.",
+    "topic": "tprog",
+    "sub": "word",
+    "type": "Program",
+    "title": "Count the words \"Me\"/\"My\"",
+    "board": true
+  },
+  {
+    "id": 23,
+    "question": "A given text file \"data.txt\" contains the following six lines (lines 2 and 5 are empty):\nLine 1\n\nLine 3\nLine 4\n\nLine 6\nWhat would be the output of the following code?\nfh = open(\"data.txt\", \"r\")\nlst = fh.readlines()\nprint(lst[0], end = '')\nprint(lst[2], end = '')\nprint(lst[5], end = '')\nprint(lst[1], end = '')\nprint(lst[4], end = '')\nprint(lst[3])",
+    "solution": "Output:\nLine 1\nLine 3\nLine 6\n\n\nLine 4\n\n\nExplanation:\nreadlines() returns a list of all lines, each ending with \\n:\nlst = ['Line 1\\n', '\\n', 'Line 3\\n', 'Line 4\\n', '\\n', 'Line 6\\n']\n1. print(lst[0], end='') prints \"Line 1\\n\".\n2. print(lst[2], end='') prints \"Line 3\\n\".\n3. print(lst[5], end='') prints \"Line 6\\n\".\n4. print(lst[1], end='') prints \"\\n\", giving a blank line.\n5. print(lst[4], end='') prints \"\\n\", giving a second blank line.\n6. print(lst[3]) prints \"Line 4\\n\" and then print()'s own newline, giving one more blank line at the end.",
+    "topic": "read",
+    "sub": "output",
+    "type": "Output",
+    "title": "readlines() list indexing"
+  },
+  {
+    "id": 24,
+    "question": "Write code to print the last line of data.txt; print \"Empty file\" if it has no lines.",
+    "solution": "```python\nwith open(\"data.txt\", encoding=\"utf-8\") as f:\n    last = None\n    for line in f:\n        last = line\nif last is None:\n    print(\"Empty file\")\nelse:\n    print(last, end=\"\")\n```",
+    "topic": "tprog",
+    "sub": "line",
+    "type": "Program",
+    "title": "Print the last line of a file"
+  },
+  {
+    "id": 25,
+    "question": "Write a program that copies a text file \"source.txt\" onto \"target.txt\" barring the lines starting with a \"@\" sign.",
+    "solution": "```python\ndef filter(oldfile, newfile):\n    fin = open(oldfile, \"r\") # Open source file for reading\n    fout = open(newfile, \"w\") # Open target file for writing (will create/overwrite)\n    while True:\n        text = fin.readline() # Read one line at a time\n        if len(text) == 0: # Check for End Of File (EOF)\n            break\n        if text[0] == '@': # Check if the line starts with '@'\n            continue # If it does, skip to the next iteration (don't write this line)\n        fout.write(text) # If not starting with '@', write the line to the output file\n    fin.close()\n    fout.close()\n\n# Example usage:\n# Create a dummy source.txt\n# with open(\"source.txt\", \"w\") as f:\n#     f.write(\"Line 1\\n\")\n#     f.write(\"@This line should be skipped\\n\")\n#     f.write(\"Line 3\\n\")\n#     f.write(\"@Another skipped line\\n\")\n#     f.write(\"Line 5\\n\")\n#     f.write(\"Final line.\\n\")\n# filter(\"source.txt\", \"target.txt\")\n\n# To verify target.txt:\n# with open(\"target.txt\", \"r\") as f:\n#     print(f.read())\n# Expected target.txt:\n# Line 1\n# Line 3\n# Line 5\n# Final line.\n```\n**Explanation:**\nThe filter function takes two filenames. It opens the oldfile for reading and newfile for writing. It reads lines one by one using readline(). If readline() returns an empty string, it signifies EOF, and the loop breaks. It checks if the first character of the text is '@'. If it is, continue skips the rest of the current loop iteration, effectively not writing that line. Otherwise, the line is written to fout. Finally, both files are closed.",
+    "topic": "tprog",
+    "sub": "copy",
+    "type": "Program",
+    "title": "Copy lines not starting with '@'"
+  },
+  {
+    "id": 26,
+    "question": "Consider the following statement. In which file mode is the file opened? Justify your answer.\nwith open('poem.txt') as f:",
+    "solution": "The file is opened in read mode ('r').\n\n**Justification:**\nWhen the mode argument is not explicitly specified in the open() function, Python defaults to the read mode ('r'). This means the file is opened for reading existing content. If the file poem.txt does not exist, a FileNotFoundError would be raised.",
+    "topic": "basics",
+    "sub": "modes",
+    "type": "Theory",
+    "title": "Default mode of open()"
+  },
+  {
+    "id": 27,
+    "question": "What is pickling process? What is its need?",
+    "solution": "The pickling process (also known as serialization) is the method of converting a Python object hierarchy (which can be a single object or a complex structure like a nested list, dictionary, or custom class instance) into a byte stream. This byte stream is a flattened, machine-readable representation of the object.\n\n**Need for Pickling:**\nObjects in Python often have a specific structure, data types, and interrelationships (hierarchy). When storing these complex objects to a file, especially in binary files, it is crucial that their original structure and data integrity are maintained so that they can be perfectly reconstructed later. Pickling addresses this need by:\n- Preserving Object Structure: It ensures that the exact state and relationships of complex Python objects are saved, unlike simple text-based storage which might lose type information or nested structures.\n- Enabling Persistent Storage: It allows Python objects to be stored permanently in binary files on disk, so they can be retrieved and used in future program executions.\n- Facilitating Data Exchange: It enables the transfer of Python objects between different Python programs or even across a network.\nPython provides the pickle module specifically to handle this serialization and deserialization, ensuring that objects are converted into a byte stream that can be reliably de-serialized back into their original form.",
+    "topic": "bin",
+    "sub": "concepts",
+    "type": "Theory",
+    "title": "Pickling and its need",
+    "board": true
+  },
+  {
+    "id": 28,
+    "question": "What is unpickling?",
+    "solution": "Unpickling is the inverse operation of pickling (also known as deserialization). It is the process whereby a byte stream (which was previously created by pickling a Python object and is typically read from a binary file) is converted back into its original Python object hierarchy in memory. This process produces an exact replica of the object that was originally pickled, including its data, type, and internal structure.",
+    "topic": "bin",
+    "sub": "concepts",
+    "type": "Theory",
+    "title": "Unpickling"
+  },
+  {
+    "id": 29,
+    "question": "What is the difference between a regular text file and a delimited text file?",
+    "solution": "Regular Text Files are files that store textual information in the same form as it is typed, using standard character encodings like ASCII or Unicode. Each line in a regular text file is typically terminated by a platform-specific newline character (EOL). These files often have extensions like .txt and are easily readable and editable with any basic text editor. Text translations (like EOL conversion) occur when reading/writing these files across different operating systems.\n\nDelimited Text Files are a specific type of text file where a particular character (the delimiter) is used to separate individual data values (fields) within each record (line). This format is primarily used for storing tabular data. Common delimiters include commas (for CSV files), tabs (for TSV files), semicolons, or pipes. While they are still human-readable (though less so than regular text files without a proper viewer), their primary purpose is to organize data into a structured, tabular format for easier parsing by programs. Text translations still occur, but the csv module in Python helps manage the delimiters effectively.",
+    "topic": "csv",
+    "sub": "concepts",
+    "type": "Theory",
+    "title": "Regular vs delimited text file"
+  },
+  {
+    "id": 30,
+    "question": "What are CSV files?",
+    "solution": "CSV (Comma Separated Values) files are a type of delimited text file where values within each data record (line) are primarily separated by a comma (,). Each line in a CSV file typically represents a single data record, and the values within that record correspond to different fields or columns. While the comma is the default and most common delimiter, CSV files can also use other characters as delimiters (e.g., tab, semicolon, pipe), though this is less common. CSV files typically have the .csv extension. They are widely used for exchanging tabular data between different applications, such as spreadsheets and databases, due to their simple and universal structure.",
+    "topic": "csv",
+    "sub": "concepts",
+    "type": "Theory",
+    "title": "What are CSV files?"
+  },
+  {
+    "id": 31,
+    "question": "What is the significance of newline='' argument in file open() function?",
+    "solution": "The newline='' argument in the open() function is crucial for ensuring that no End-of-Line (EOL) translation takes place when reading from or writing to text files (including CSV files).\n\n**Significance:**\n- Prevents Extra Blank Lines: csv.writer ends every row with \\r\\n. Without newline='', Python on Windows changes \\n to \\r\\n once more, so each row ends with \\r\\r\\n. When the file is read, this looks like a blank line after every row. newline='' switches this change off.\n- Cross-Platform Compatibility: Different operating systems use different EOL sequences (\\n for Unix, \\r\\n for Windows, \\r for old Mac). If a file is written on one OS and read on another without newline='', the EOL characters might be misinterpreted, leading to issues like extra blank lines or incorrect parsing. newline='' ensures that the file is treated as raw lines without any platform-specific EOL conversions, making it truly portable.\n- Correct CSV Parsing: For CSV files, the csv module expects to handle newlines itself. By setting newline='', you prevent Python's default text mode from interfering with the csv module's newline handling, thus avoiding blank rows and ensuring accurate parsing of records.",
+    "topic": "csv",
+    "sub": "concepts",
+    "type": "Theory",
+    "title": "Significance of newline=''",
+    "board": true
+  },
+  {
+    "id": 32,
+    "question": "What does csv.writer object do?",
+    "solution": "The csv.writer object is a key component of Python's csv module used for writing data to CSV files. Its primary function is to add delimitation to the user data (which is typically provided as a Python sequence like a list or tuple) before storing that data in the CSV file on the storage disk.\n\nIn essence, it takes a Python sequence (e.g., ['School', 'Nickname', 'Sport']), converts it into a single delimited string (e.g., \"School,Nickname,Sport\" if the delimiter is a comma), and then writes this formatted string as a record (line) to the associated CSV file. It handles quoting rules and escaping special characters automatically, ensuring the data is correctly formatted for CSV standards.",
+    "topic": "csv",
+    "sub": "concepts",
+    "type": "Theory",
+    "title": "csv.writer object"
+  },
+  {
+    "id": 33,
+    "question": "What is the function of csv.reader object?",
+    "solution": "The csv.reader object, provided by Python's csv module, is used for reading data from CSV files. Its main function is to read data from a CSV file on the storage disk, parse it (i.e., remove the delimitation), and load the parsed data into a Python iterator.\n\nFrom this iterator, you can then fetch the data row by row, typically using a for loop. Each row fetched by the csv.reader object is returned as a list of strings, where each string represents a field from that row, with the delimiters automatically removed and quoting rules handled.",
+    "topic": "csv",
+    "sub": "concepts",
+    "type": "Theory",
+    "title": "csv.reader object"
+  },
+  {
+    "id": 34,
+    "question": "What will be stored in the file school.csv after the following code is executed?\ndata = [['DRS Delhi', 'Esha', 'Badminton'], ['BTS Patna', 'Abhi', 'Tennis']]\nimport csv\nwith open('school.csv', 'w', newline='') as csvfile: # Corrected filename from schoo;.csv to school.csv\n    writer = csv.writer(csvfile, delimiter = ',')\n    writer.writerow(['School', 'Nickname', 'Sport'])\n    writer.writerows(data)",
+    "solution": "The file school.csv will contain the following content:\nSchool,Nickname,Sport\nDRS Delhi,Esha,Badminton\nBTS Patna,Abhi,Tennis\n\n**Explanation:**\n1. open('school.csv', 'w', newline=''): Opens school.csv in write mode, truncating it if it exists, and ensures no EOL translation.\n2. writer = csv.writer(csvfile, delimiter = ','): Creates a CSV writer object with comma as the delimiter.\n3. writer.writerow(['School', 'Nickname', 'Sport']): Writes the header row to the file.\n4. writer.writerows(data): Writes the two records from the data list (which is a list of lists) to the file. Each inner list becomes a new row.\nThe with statement ensures the file is automatically closed.",
+    "topic": "csv",
+    "sub": "output",
+    "type": "Output",
+    "title": "Contents written by writerow()/writerows()",
+    "board": true
+  },
+  {
+    "id": 35,
+    "question": "A file Answer.txt contains the following text:\nLetter 'a' is a vowel.\nPython is fun.\nI like this book.\nWe study at school.\nTo be or not to be.\nWrite a program to remove all the lines that contain the character 'a' in this file and write the other lines into another file Answer2.txt.",
+    "solution": "```python\ninfile = open(\"Answer.txt\", \"r\")\noutfile = open(\"Answer2.txt\", \"w\")\nfor line in infile:\n    if 'a' not in line:          # keep only lines without 'a'\n        outfile.write(line)\ninfile.close()\noutfile.close()\n\nprint(\"Newly created file contains:\")\noutfile = open(\"Answer2.txt\", \"r\")\nprint(outfile.read())\noutfile.close()\n```\nOutput:\nNewly created file contains:\nPython is fun.\nI like this book.\nTo be or not to be.\n\nExplanation:\nEach line of Answer.txt is checked with the membership operator in. Lines containing 'a' (\"Letter 'a' is a vowel.\" and \"We study at school.\") are skipped; all other lines are written to Answer2.txt. The check is case-sensitive, so a line with only a capital 'A' would be kept.",
+    "topic": "tprog",
+    "sub": "copy",
+    "type": "Program",
+    "title": "Copy lines without 'a' to another file"
+  },
+  {
+    "id": 36,
+    "question": "Differentiate between the following:\n(i) f = open ('diary.txt', 'r')\n(ii) f = open ('diary.txt', 'w')",
+    "solution": "(i) The text file diary.txt is opened in read mode ('r'). This means the program can only read data from the file. If diary.txt does not exist, a FileNotFoundError will be raised. The file pointer is positioned at the beginning of the file.\n\n(ii) The text file diary.txt is opened in write mode ('w'). This means the program can write data to the file. If diary.txt exists, its contents will be truncated (emptied) before writing. If the file does not exist, a new empty file will be created. The file pointer is positioned at the beginning of the file.",
+    "topic": "basics",
+    "sub": "modes",
+    "type": "Theory",
+    "title": "open() in 'r' vs 'w' mode",
+    "dupOf": 3
+  },
+  {
+    "id": 37,
+    "question": "What will be displayed by the following code?\nimport pickle\nNames = ['First', 'second', 'third', 'fourth', 'Fifth']\nlst = []\nfor i in range(-1, -5, -1):\n    lst.append(Names[i])\nwith open('test.dat', 'wb') as fout:\n    pickle.dump(lst, fout)\nwith open('test.dat', 'rb') as fin:\n    nlist = pickle.load(fin)\n    print(nlist)",
+    "solution": "The output will be:\n['Fifth', 'fourth', 'third', 'second']\n\n**Explanation:**\n1. Names = ['First', 'second', 'third', 'fourth', 'Fifth']: A list of strings.\n2. lst = []: An empty list.\n3. for i in range(-1, -5, -1): This loop iterates with i taking values -1, -2, -3, -4.\n   - i = -1: lst.append(Names[-1]) -> lst becomes ['Fifth']\n   - i = -2: lst.append(Names[-2]) -> lst becomes ['Fifth', 'fourth']\n   - i = -3: lst.append(Names[-3]) -> lst becomes ['Fifth', 'fourth', 'third']\n   - i = -4: lst.append(Names[-4]) -> lst becomes ['Fifth', 'fourth', 'third', 'second']\n4. with open('test.dat', 'wb') as fout: pickle.dump(lst, fout): The list lst (which is ['Fifth', 'fourth', 'third', 'second']) is pickled and written to test.dat.\n5. with open('test.dat', 'rb') as fin: nlist = pickle.load(fin): The pickled list is read back from test.dat into nlist.\n6. print(nlist): The content of nlist is printed.",
+    "topic": "bin",
+    "sub": "output",
+    "type": "Output",
+    "title": "dump() and load() a list"
+  },
+  {
+    "id": 38,
+    "question": "An existing valid Stu.dat contains separately pickled dictionaries with Rollno, Name and Marks. Write a function to increase marks 92, 93 or 94 by 3. Preserve all records, even if the serialized sizes change.",
+    "solution": "```python\nimport pickle\ndef bonus():\n    records = []\n    with open(\"Stu.dat\", \"rb\") as f:\n        try:\n            while True:\n                rec = pickle.load(f)\n                if rec[\"Marks\"] in [92, 93, 94]:\n                    rec[\"Marks\"] += 3\n                records.append(rec)\n        except EOFError:\n            pass\n    with open(\"Stu.dat\", \"wb\") as f:\n        for rec in records:\n            pickle.dump(rec, f)\nbonus()\n```\nRead every record before opening the output in wb mode. An in-place dump is not a general update method for variable-length pickle records.",
+    "topic": "bin",
+    "sub": "update",
+    "type": "Program",
+    "title": "Increase marks in Stu.dat"
+  },
+  {
+    "id": 39,
+    "question": "Assume data2.dat exists. Identify the error in the following code:\n1. import pickle\n2. data = ['one', 2, [3, 4, 5]]\n3. with open('data2.dat', 'rb') as f:\n4.     pickle.dump(data, f)",
+    "solution": "The error is in Line 3.\n\n**Explanation:**\nThe file data2.dat is opened in read binary mode ('rb'). However, in Line 4, the pickle.dump() function is used, which attempts to write data to the file. A file opened in 'rb' mode does not allow writing. To write data, the file must be opened in a write-compatible binary mode, such as 'wb' (write binary) or 'ab' (append binary).\n\n**Corrected Line 3:**\n`with open('data2.dat', 'wb') as f:`",
+    "topic": "bin",
+    "sub": "output",
+    "type": "Error",
+    "title": "dump() on a file opened in 'rb'",
+    "board": true
+  },
+  {
+    "id": 40,
+    "question": "Assume /tmp/workfile exists and is writable on the target system. Identify the error in the following code.\n1. f = open(\"/tmp/workfile\",\"r+\")\n2. f.write('0123456789abcdef')\n3. f.write('xyz8466')\n4. f.close()\n5. f.seek(0)\n6. f.read()",
+    "solution": "The error is in Lines 5 and 6.\n\n**Explanation:**\nIn Line 4, f.close() is called, which closes the file. Once a file is closed, no further operations (like seek() or read()) can be performed on its file handle f. Attempting to do so will raise a ValueError (I/O operation on closed file).\n\n**Corrected Code (by moving f.close() to the end):**\n```python\nf = open(\"/tmp/workfile\",\"r+\")\nf.write('0123456789abcdef')\nf.write('xyz8466')\nf.seek(0) # Move file pointer to beginning to read\nprint(f.read()) # Add print to see output\nf.close() # Close file at the very end\n```",
+    "topic": "seek",
+    "sub": "output",
+    "type": "Error",
+    "title": "seek()/read() after close()"
+  },
+  {
+    "id": 41,
+    "question": "Identify the error in the following code.\n1. import csv\n2. line = [[1,2,3],[4,5,6]]\n3. with open(path, \"w\", newline ='') as csv_file:\n4.     writer = csv.writer(csv_file, delimiter ='|')\n5.     for line in data:\n6.         writer.writerow(line)",
+    "solution": "Errors:\n1. Line 3: the variable path is never defined, so Python raises NameError: name 'path' is not defined. A file name must be given, e.g. path = \"data.csv\".\n2. Line 5: the variable data is never defined (NameError). The nested list is stored in the variable line, so the loop should iterate over line. Reusing the same name line as the loop variable is also confusing, so use a different name.\n\nCorrected code:\n```python\nimport csv\nline = [[1,2,3],[4,5,6]]\npath = \"data.csv\"\nwith open(path, \"w\", newline='') as csv_file:\n    writer = csv.writer(csv_file, delimiter='|')\n    for row in line:\n        writer.writerow(row)\n```\nContents of data.csv:\n1|2|3\n4|5|6\n\nAlternatively, lines 5 and 6 can be replaced by a single writer.writerows(line), which writes all rows of the nested list at once and gives the same file.",
+    "topic": "csv",
+    "sub": "output",
+    "type": "Error",
+    "title": "Undefined names in a CSV program"
+  },
+  {
+    "id": 42,
+    "question": "Write a program to read a text file Answer.txt and display the count of lowercase and uppercase letters in the file.\nAnswer.txt contains:\nLetter 'a' is a vowel.\nPython is fun.\nI like this book.\nWe study at school.\nTo be or not to be.",
+    "solution": "```python\nf = open(\"Answer.txt\", \"r\")\nlcount = 0      # lowercase letters\nucount = 0      # uppercase letters\ncontent = f.read()\nfor ch in content:\n    if ch.islower():\n        lcount = lcount + 1\n    elif ch.isupper():\n        ucount = ucount + 1\nf.close()\nprint(\"Uppercase letters in the file:\", ucount)\nprint(\"Lowercase letters in the file:\", lcount)\n```\nOutput:\nUppercase letters in the file: 5\nLowercase letters in the file: 62\n\nExplanation:\nThe whole file is read into a string and each character is checked: islower() is True only for lowercase letters and isupper() only for uppercase letters, so spaces, punctuation and newlines are not counted. The uppercase letters are L, P, I, W and T.",
+    "topic": "tprog",
+    "sub": "char",
+    "type": "Program",
+    "title": "Count uppercase and lowercase letters"
+  },
+  {
+    "id": 43,
+    "question": "Your recipe uses some ingredients. Write a program to store the list of ingredients in a binary file.",
+    "solution": "```python\nimport pickle\ningredients = ['cucumber', 'pumpkin', 'carrot', 'peas']\n# Open the binary file 'recipe.dat' in write binary mode ('wb') using with statement\nwith open('recipe.dat', 'wb') as fout:\n    pickle.dump(ingredients, fout) # Pickle (serialize) the list and write it to the file\nprint(\"Ingredients list successfully stored in recipe.dat\")\n```\n**Explanation:**\nThe program imports the pickle module. It defines a list ingredients. It then opens recipe.dat in write binary mode (wb) using the with statement, which ensures the file is automatically closed. pickle.dump() is used to serialize the ingredients list into a byte stream and write it to the file.",
+    "topic": "bin",
+    "sub": "create",
+    "type": "Program",
+    "title": "Store a list in a binary file"
+  },
+  {
+    "id": 44,
+    "question": "Write a method in python to read the content from a text file story.txt line by line and display the same on screen.",
+    "solution": "```python\ndef read_file():\n    inFile = open('story.txt','r')\n    for line in inFile: # Iterate directly over the file object to read line by line\n        print(line, end='') # Print each line. Use end='' to avoid double spacing.\n    inFile.close()\n\n# Example usage (assuming story.txt exists)\n# read_file()\n```\n**Explanation:**\nThe function read_file() opens story.txt in read mode. It then uses a for loop to iterate directly over the inFile object. This is a Pythonic way to read a file line by line efficiently. For each line, print(line, end='') displays it. end='' is crucial because line already includes the newline character from the file, and print() adds its own newline by default. Finally, the file is closed.",
+    "topic": "tprog",
+    "sub": "line",
+    "type": "Program",
+    "title": "Read and display a file line by line",
+    "board": true
+  },
+  {
+    "id": 45,
+    "question": "Write a method in python to read lines from a text file INDIA.TXT, to find and display the occurrence of the word \"India\".\nINDIA.TXT\nIndia is the fastest growing economy.\nIndia is looking for more investments around the globe.\nThe whole world is looking at India as a great market.\nMost of the Indians can foresee the heights that India is capable of reaching.\nThe output should be 4",
+    "solution": "```python\ndef display1():\n    count = 0 # Initialize word counter\n    file_handle = open('INDIA.TXT','r') # Renamed variable\n    for LINE in file_handle: # Iterate through each line\n        Words = LINE.split() # Split the line into a list of words\n        for W in Words: # Iterate through each word in the line\n            if W == \"India\": # Check if the word is exactly \"India\"\n                count = count + 1 # Increment count if match found\n    print(count) # Print the final count\n    file_handle.close() # Close the file\n\n# Example usage (assuming INDIA.TXT content as given)\n# display1()\n```\n**Explanation:**\nThe function display1() opens INDIA.TXT. It iterates through each LINE in the file. For each line, it splits it into a list of Words. It then iterates through each W (word) in Words and checks if it is exactly \"India\". If it matches, the count is incremented. Finally, the total count is printed.",
+    "topic": "tprog",
+    "sub": "word",
+    "type": "Program",
+    "title": "Count the word \"India\"",
+    "board": true
+  },
+  {
+    "id": 46,
+    "question": "Write a method in python to read lines from a text file MYNOTES.TXT, and display those lines, which are starting with an alphabet 'K'.",
+    "solution": "```python\ndef display():\n    file_handle = open('MYNOTES.TXT','r') # Renamed variable\n    \n    # Read line by line using a while loop and readline()\n    line = file_handle.readline() # Read the first line\n    while line: # Loop continues as long as line is not an empty string (EOF)\n        if line and line[0] == 'K': # Check if line is not empty and starts with 'K'\n            print(line, end='') # Print the line. Use end='' as readline() includes '\\n'.\n        line = file_handle.readline() # Read the next line\n    \n    file_handle.close()\n\n# Example usage (assuming MYNOTES.TXT exists)\n# display()\n```\n**Explanation:**\nThe function display() opens MYNOTES.TXT. It reads lines one by one using readline() within a while loop. The loop continues as long as line is not an empty string (which signals EOF). Inside the loop, it checks if the line is not empty and if its first character (line[0]) is 'K'. If true, the line is printed. end='' is used to prevent extra newlines. The file is closed after the loop.",
+    "topic": "tprog",
+    "sub": "line",
+    "type": "Program",
+    "title": "Display lines starting with 'K'",
+    "board": true
+  },
+  {
+    "id": 47,
+    "question": "Considering the following definition of dictionary MULTIPLEX, write a method in python to search and display all the content in a pickled file CINEMA.DAT, where MTYPE key of the dictionary is matching with the value 'Comedy'.\nMULTIPLEX = {'MNO':_, 'MNAME':_, 'MTYPE':_}",
+    "solution": "```python\nimport pickle\ndef Search():\n    file_handle = open('CINEMA.DAT','rb') # Renamed variable\n    try:\n        while True: # Loop indefinitely until EOFError\n            MULTIPLEX = pickle.load(file_handle) # Unpickle (read) the next dictionary object\n            if MULTIPLEX['MTYPE'] == \"Comedy\": # Check if 'MTYPE' value is 'Comedy'\n                print(MULTIPLEX) # Print the entire dictionary if it matches\n    except EOFError:\n        file_handle.close() # Close the file when end of file is reached\n\n# Example usage:\n# First, create a dummy CINEMA.DAT for testing\n# dummy_data = [\n#     {'MNO': 1, 'MNAME': 'Movie A', 'MTYPE': 'Comedy'},\n#     {'MNO': 2, 'MNAME': 'Movie B', 'MTYPE': 'Action'},\n#     {'MNO': 3, 'MNAME': 'Movie C', 'MTYPE': 'Comedy'},\n#     {'MNO': 4, 'MNAME': 'Movie D', 'MTYPE': 'Drama'}\n# ]\n# with open('CINEMA.DAT', 'wb') as f:\n#     for movie in dummy_data:\n#         pickle.dump(movie, f)\n# Search()\n```\n**Explanation:**\nThe Search() function opens CINEMA.DAT in read binary mode ('rb'). It uses a try...except EOFError block with a while True loop to read records one by one using pickle.load(). For each MULTIPLEX dictionary read, it checks if the value associated with the 'MTYPE' key is \"Comedy\". If it matches, the entire MULTIPLEX dictionary is printed. The EOFError is caught to gracefully close the file when all records have been read.",
+    "topic": "bin",
+    "sub": "search",
+    "type": "Program",
+    "title": "Search CINEMA.DAT for 'Comedy'",
+    "board": true
+  },
+  {
+    "id": 48,
+    "question": "A binary file \"STUDENT.DAT\" has structure (admission_number, Name, Percentage). Write a function countrec() in Python that would read contents of the file \"STUDENT.DAT\" and display the details of those students whose percentage is above 75. Also display number of students scoring above 75%.",
+    "solution": "```python\nimport pickle\ndef countrec():\n    fobj = open(\"STUDENT.DAT\", \"rb\") # Open binary file in read binary mode\n    num = 0 # Initialize counter for students above 75%\n    try:\n        while True: # Loop indefinitely until EOFError\n            rec = pickle.load(fobj) # Read a student record (tuple)\n            # Assuming record is a tuple like (admission_number, Name, Percentage)\n            if rec[2] > 75: # Check if Percentage (at index 2) is above 75\n                print(rec[0], rec[1], rec[2], sep=\"\\t\") # Print details separated by tab\n                num = num + 1 # Increment count\n    except EOFError:\n        fobj.close() # Close file when EOF is reached\n        print(\"Number of students scoring above 75%:\", num)\n        return num # Return the total count\n\n# Example usage:\n# First, create a dummy STUDENT.DAT for testing\n# dummy_students = [\n#     (101, 'Alice', 80.5),\n#     (102, 'Bob', 72.0),\n#     (103, 'Charlie', 90.0),\n#     (104, 'David', 75.0),\n#     (105, 'Eve', 88.0)\n# ]\n# with open(\"STUDENT.DAT\", \"wb\") as f:\n#     for student_rec in dummy_students:\n#         pickle.dump(student_rec, f)\n# students_above_75 = countrec()\n# print(f\"Number of students scoring above 75%: {students_above_75}\")\n```\n**Explanation:**\nThe countrec() function opens STUDENT.DAT in read binary mode. It initializes num to 0. It reads records (assumed to be tuples) one by one using pickle.load() within a try...except EOFError block. It checks if the percentage (the third element, rec[2]) is greater than 75. If true, it prints the student's details separated by tabs and increments num. Once EOFError is caught, the file is closed, and the total num is returned.",
+    "topic": "bin",
+    "sub": "search",
+    "type": "Program",
+    "title": "countrec(): percentage above 75",
+    "board": true
+  },
+  {
+    "id": 49,
+    "question": "Write a function Show_words() in python to read the content of a text file 'NOTES.TXT' and display the entire content in capital letters.\nExample, if the file contains:\nThis is a test file\nThen the function should display the output as:\nTHIS IS A TEST FILE",
+    "solution": "```python\ndef Show_words():\n    file_handle = open('NOTES.TXT', 'r') # Renamed variable\n    Lines = file_handle.readlines() # Read all lines into a list\n    for L in Lines: # Iterate through each line in the list\n        print(L.upper(), end='') # Convert line to uppercase and print. Use end='' to avoid double newlines.\n    file_handle.close()\n\n# Example usage (assuming NOTES.TXT exists)\n# Show_words()\n```\n**Explanation:**\nThe Show_words() function opens NOTES.TXT in read mode. It reads all lines into a list called Lines. It then iterates through each L (line) in Lines. For each line, L.upper() converts the entire line to uppercase, and print(..., end='') displays it. end='' is used because each line read by readlines() already includes its newline character, and print() would add another by default. The file is closed after processing.",
+    "topic": "tprog",
+    "sub": "line",
+    "type": "Program",
+    "title": "Show_words(): display in capitals",
+    "board": true
+  },
+  {
+    "id": 50,
+    "question": "Write a program to increase the salary by Rs. 2000/- of the employee having empno as 1251 in the file empl.dat.",
+    "solution": "```python\nimport pickle\nrecords = []\nfound = False\nwith open(\"empl.dat\", \"rb\") as f:\n    try:\n        while True:\n            emp = pickle.load(f)\n            if emp[\"Empno\"] == 1251:\n                emp[\"Salary\"] += 2000\n                found = True\n            records.append(emp)\n    except EOFError:\n        pass\nif found:\n    with open(\"empl.dat\", \"wb\") as f:\n        for emp in records:\n            pickle.dump(emp, f)\n    print(\"Employee updated\")\nelse:\n    print(\"Employee not found\")\n```\nAssume an existing valid file of separately pickled dictionaries with Empno, Name and Salary. Read–modify–rewrite preserves other records when the serialized salary size changes. Empty files report not found.",
+    "topic": "bin",
+    "sub": "update",
+    "type": "Program",
+    "title": "Increase salary of empno 1251",
+    "board": true
+  },
+  {
+    "id": 51,
+    "question": "Take a sample text file and find the most commonly occurring word. Also, list the frequencies of words in the text file.",
+    "solution": "```python\n# Assume 'nanthem.txt' contains:\n# Jan gan man adhinayaka jaya he\n# Bharat bhagya vidhata\n# Panjab Sindh Gujarat Maratha\n# Dravid Utkal Banga\n# Vindhye Himachal Yamuna Ganga\n# Uchchal jaladhi tarang\n# Tava shubh name jage,\n# Tava shubh ashish mange,\n# Gahe tava jaya gatha.\n# Jan gan mangal dayak jaya he\n\nwith open(\"nanthem.txt\", \"r\") as fh:\n    contents = fh.read() # Read entire file content\n\n# Convert to lowercase and split into words\nwordlist = contents.lower().split()\n\nwordfreq = {} # Use a dictionary for efficient frequency counting\nhigh = 0\nmost_common_word = \"\"\n\nfor w in wordlist:\n    wordfreq[w] = wordfreq.get(w, 0) + 1 # Increment count for word w\n\n# Find the most common word and its frequency\nfor word, count in wordfreq.items():\n    if count > high:\n        high = count\n        most_common_word = word\n\nprint(f\"The word '{most_common_word}' occurs maximum number of times, {high} times.\")\nprint(\"\\nWords and their frequencies:\")\nfor word, count in sorted(wordfreq.items()): # Print sorted by word\n    print(f\"'{word}': {count}\")\n```\n**Example Output (for the sample nanthem.txt shown above):**\nThe word 'jaya' occurs maximum number of times, 3 times.\n\nWords and their frequencies:\n'adhinayaka': 1\n'ashish': 1\n'banga': 1\n'bhagya': 1\n'bharat': 1\n'dayak': 1\n'dravid': 1\n'gahe': 1\n'gan': 2\n'ganga': 1\n'gatha.': 1\n'gujarat': 1\n'he': 2\n'himachal': 1\n'jage,': 1\n'jaladhi': 1\n'jan': 2\n'jaya': 3\n'man': 1\n'mangal': 1\n'mange,': 1\n'maratha': 1\n'name': 1\n'panjab': 1\n'shubh': 2\n'sindh': 1\n'tarang': 1\n'tava': 3\n'uchchal': 1\n'utkal': 1\n'vidhata': 1\n'vindhye': 1\n'yamuna': 1\n\n**Explanation:**\nThe program opens nanthem.txt and reads its content. It converts the content to lowercase and splits it into a wordlist. It then uses a dictionary `wordfreq` to store the frequency of each word. It iterates through the wordlist, updating the counts in the dictionary. After counting, it iterates through the dictionary to find the word with the highest frequency. Finally, it prints the most common word and its count, followed by a list of all words and their frequencies, sorted alphabetically.\nNote: 'jaya' and 'tava' both occur 3 times. The program reports 'jaya' because it comes first in the dictionary and the comparison count > high only replaces the answer when a strictly larger count is found.\nThis approach using a dictionary is more efficient for counting word frequencies than using `list.count()` repeatedly in a loop, especially for larger files.",
+    "topic": "tprog",
+    "sub": "word",
+    "type": "Program",
+    "title": "Word frequencies and most common word"
+  },
+  {
+    "id": 52,
+    "question": "Write a program to read following details of sports' performance (sport, competitions, prizes-won) of your school and store into a csv file delimited with tab character.",
+    "solution": "```python\nimport csv\n\n# Open the CSV file 'Sport.csv' in write mode, specifying tab as delimiter and no EOL translation\nwith open(\"Sport.csv\", \"w\", newline='') as fh:\n    swriter = csv.writer(fh, delimiter='\\t') # Create writer object with tab delimiter\n    \n    # Write the header row\n    swriter.writerow(['Sport', 'Competitions', 'Prizes won'])\n    \n    ans = 'y' # Control variable for loop\n    i = 1 # Record counter\n    while ans.lower() == 'y':\n        print(f\"Record {i}\")\n        sport = input(\"Sport name: \")\n        while True:\n            try:\n                comp = int(input(\"No. of competitions participated: \"))\n                break\n            except ValueError:\n                print(\"Invalid input. Please enter a number for competitions.\")\n        while True:\n            try:\n                prizes = int(input(\"Prizes won: \"))\n                break\n            except ValueError:\n                print(\"Invalid input. Please enter a number for prizes.\")\n        \n        srec = [sport, comp, prizes] # Create a list for the current record\n        swriter.writerow(srec) # Write the record to the CSV file\n        \n        i = i + 1\n        ans = input(\"Want to enter more records? (y/n)... \")\n\nprint(\"Data written to Sport.csv successfully.\")\n```\n**Sample Run Output:**\nRecord 1\nSport name: Tennis\nNo. of competitions participated: 14\nPrizes won: 9\nWant to enter more records? (y/n)... y\nRecord 2\nSport name: Football\nNo. of competitions participated: 22\nPrizes won: 16\nWant to enter more records? (y/n)... y\nRecord 3\nSport name: Chess\nNo. of competitions participated: 25\nPrizes won: 15\nWant to enter more records? (y/n)... n\nData written to Sport.csv successfully.\n\n**Content of Sport.csv (if opened in Notepad or a spreadsheet program that recognizes tabs):**\nSport   Competitions    Prizes won\nTennis  14      9\nFootball        22      16\nChess   25      15\n\n**Explanation:**\nThe program opens Sport.csv in write mode, with `newline=''` to handle newlines correctly across platforms and `delimiter='\\t'` for tab separation. It writes a header row. Then, in a loop, it prompts the user for sport details. Input validation is added for numeric fields (competitions and prizes). Each record is created as a list and written to the file. The loop continues until the user enters 'n'.",
+    "topic": "csv",
+    "sub": "write",
+    "type": "Program",
+    "title": "Tab-delimited sports CSV"
+  },
+  {
+    "id": 53,
+    "question": "Write a program to get item details (code, description and price) for multiple items from the user and create a csv file by writing all the item details in one go.",
+    "solution": "```python\nimport csv\n\n# Initialize a nested list to store all item records, starting with the header row\nitemrec = [['Item_Name', 'Description', 'Price']]\n\nprint(\"Enter item details\")\nans = 'y' # Control variable for loop\nwhile ans.lower() == 'y':\n    iname = input(\"Enter Item code: \")\n    desc = input(\"Enter description : \")\n    while True:\n        try:\n            price = float(input(\"Enter price: \"))\n            break\n        except ValueError:\n            print(\"Invalid input. Please enter a numeric value for price.\")\n    \n    itemrec.append([iname, desc, price]) # Append the current item's data list to itemrec\n    ans = input(\"Want to enter more items? (y/n)... \")\n\n# Open the CSV file 'Items.csv' in write mode\n# It's good practice to include newline=''\nwith open(\"Items.csv\", \"w\", newline='') as fh: \n    iwriter = csv.writer(fh) # Create a writer object (default delimiter is comma)\n    iwriter.writerows(itemrec) # Write all collected item details in one go\n\nprint(\"Records written to Items.csv successfully.\")\n```\n**Sample Run Output:**\nEnter item details\nEnter Item code: E01\nEnter description: Eraser\nEnter price: 10\nWant to enter more items? (y/n)... y\nEnter Item code: P11\nEnter description: Pencil\nEnter price: 15\nWant to enter more items? (y/n)... y\nEnter Item code: R05\nEnter description : Ruler\nEnter price: 20\nWant to enter more items? (y/n)... n\nRecords written to Items.csv successfully.\n\n**Content of Items.csv (if opened in Notepad or a spreadsheet program):**\nItem_Name,Description,Price\nE01,Eraser,10.0\nP11,Pencil,15.0\nR05,Ruler,20.0\n\n**Explanation:**\nThe program initializes `itemrec` as a list containing the header row. In a `while` loop, it prompts the user for item details and appends each new record to `itemrec`. Input validation for the price is included. After the loop, it opens `Items.csv` in write mode (with `newline=''` for correct newline handling) and uses `iwriter.writerows(itemrec)` to write all collected records to the file at once.",
+    "topic": "csv",
+    "sub": "write",
+    "type": "Program",
+    "title": "Write all item records in one go"
+  },
+  {
+    "id": 54,
+    "question": "What is the difference between an absolute path and a relative path? Give one example of each.",
+    "solution": "An absolute path gives the complete location of a file starting from the root directory (or drive) of the file system. It does not depend on the current working directory.\nExample (Windows): C:\\Users\\Amit\\Documents\\notes.txt\nExample (Linux): /home/amit/documents/notes.txt\n\nA relative path gives the location of a file with respect to the current working directory (the folder from which the program is running).\nExample: data/notes.txt   (the folder data inside the current folder)\nExample: ..\\marks.txt   (.. means the parent folder; . means the current folder)\n\nIn Python both can be passed to open():\n```python\nf1 = open(r\"C:\\Users\\Amit\\Documents\\notes.txt\")   # absolute path\nf2 = open(\"data/notes.txt\")                           # relative path\n```\nThe prefix r makes it a raw string, so the backslashes in a Windows path are not treated as escape sequences (for example \\n would otherwise mean newline).",
+    "topic": "basics",
+    "sub": "paths",
+    "type": "Theory",
+    "title": "Absolute vs relative path",
+    "new": true
+  },
+  {
+    "id": 55,
+    "question": "Differentiate between a text file, a binary file and a CSV file. (3 marks)",
+    "solution": "Text file\n- Stores data as characters (ASCII / Unicode) in human-readable form.\n- Each line ends with an EOL (End of Line) character, '\\n' by default in Python.\n- Translations take place while reading/writing (for example '\\n' may be stored as '\\r\\n' on Windows).\n- Can be opened and edited in any text editor such as Notepad. Extension usually .txt\n- Read/written with read(), readline(), readlines(), write(), writelines().\n\nBinary file\n- Stores data as a stream of bytes, in the same form in which it is held in memory.\n- Not human-readable; opening it in Notepad shows unreadable symbols.\n- No EOL translation takes place, so reading and writing are faster.\n- Used for storing Python objects (lists, dictionaries etc.) using the pickle module: dump() and load(). Extension usually .dat or .bin\n- Opened with modes such as 'rb', 'wb', 'ab'.\n\nCSV file\n- A text file in which values are separated by commas (Comma Separated Values); each line is one record.\n- Human-readable and can be opened in a text editor as well as spreadsheet software like MS Excel.\n- Used for storing tabular data and exchanging it between applications.\n- Handled with the csv module: writer(), writerow(), writerows() and reader(). Extension .csv",
+    "topic": "basics",
+    "sub": "types",
+    "type": "Theory",
+    "title": "Text vs binary vs CSV file",
+    "new": true,
+    "board": true
+  },
+  {
+    "id": 56,
+    "question": "Explain the text file opening modes r, r+, w, w+, a and a+. What happens in each mode if the file does not exist?",
+    "solution": "Mode   Purpose                              If file exists                   If file does not exist     File pointer at\n'r'    Read only (default mode)             Contents kept                    FileNotFoundError          Beginning\n'r+'   Read and write                       Contents kept                    FileNotFoundError          Beginning\n'w'    Write only                           Contents erased (truncated)      New file created           Beginning\n'w+'   Write and read                       Contents erased (truncated)      New file created           Beginning\n'a'    Append (write at end)                Contents kept                    New file created           End\n'a+'   Append and read                      Contents kept                    New file created           End\n\nPoints to remember:\n- In 'a' and 'a+' modes every write() adds data at the end of the file, even if seek() has been used to move the pointer.\n- The binary modes are written by adding b: 'rb', 'rb+', 'wb', 'wb+', 'ab', 'ab+'.\n- If no mode is given, open() uses 'r' (read, text mode).",
+    "topic": "basics",
+    "sub": "modes",
+    "type": "Theory",
+    "title": "Text file modes r, r+, w, w+, a, a+",
+    "new": true,
+    "board": true
+  },
+  {
+    "id": 57,
+    "question": "What is the difference between 'w' and 'a' mode? Predict the output of the following code.\nf = open(\"log.txt\", \"w\")\nf.write(\"Hello\\n\")\nf.close()\nf = open(\"log.txt\", \"a\")\nf.write(\"World\\n\")\nf.close()\nf = open(\"log.txt\", \"w\")\nf.write(\"Python\\n\")\nf.close()\nf = open(\"log.txt\", \"a\")\nf.write(\"Rocks\\n\")\nf.close()\nf = open(\"log.txt\")\nprint(f.read())\nf.close()",
+    "solution": "'w' (write) mode erases the existing contents of the file (or creates a new file) and writes from the beginning.\n'a' (append) mode keeps the existing contents and adds new data at the end of the file (it also creates the file if it does not exist).\n\nOutput:\nPython\nRocks\n\nExplanation:\n1. \"w\" creates log.txt containing Hello.\n2. \"a\" adds World at the end: Hello, World.\n3. \"w\" again erases everything, so the file now has only Python.\n4. \"a\" adds Rocks: Python, Rocks.\nread() returns \"Python\\nRocks\\n\"; print() adds one more newline, so a blank line appears at the end.",
+    "topic": "basics",
+    "sub": "modes",
+    "type": "Output",
+    "title": "'w' mode vs 'a' mode",
+    "new": true,
+    "board": true
+  },
+  {
+    "id": 58,
+    "question": "Why should a file be closed after use? What is the advantage of opening a file using the with statement?",
+    "solution": "Need for close():\n- Data written to a file is first stored in a buffer in memory. close() flushes (writes) this buffered data to the file on disk; without it some data may never reach the file.\n- It releases the file and the system resources linked to it. An operating system allows only a limited number of files to be open at a time.\n- After close(), the file object can no longer be used for reading or writing (doing so raises ValueError: I/O operation on closed file).\n\nAdvantage of the with statement:\n```python\nwith open(\"notes.txt\", \"r\") as f:\n    data = f.read()\n# here the file is already closed\n```\n- The file is closed automatically as soon as the with block ends, so we never forget to call close().\n- The file is closed even if an error (exception) occurs inside the block.\n- The code becomes shorter and easier to read.",
+    "topic": "basics",
+    "sub": "modes",
+    "type": "Theory",
+    "title": "close() and the with statement",
+    "new": true,
+    "board": true
+  },
+  {
+    "id": 59,
+    "question": "The file story.txt contains the following three lines:\nHello World\nPython is fun\nKeep coding\nPredict the output of the following code.\nf = open(\"story.txt\", \"r\")\na = f.read(5)\nb = f.readline()\nc = f.readlines()\nprint(a)\nprint(b, end=\"\")\nprint(c)\nprint(len(c))\nf.close()",
+    "solution": "Output:\nHello\n World\n['Python is fun\\n', 'Keep coding\\n']\n2\n\nExplanation:\n1. read(5) reads the first 5 characters: a = \"Hello\". The file pointer stops just after \"Hello\".\n2. readline() reads from the current position to the end of that line: b = \" World\\n\" (note the leading space).\n3. readlines() reads all the remaining lines into a list: c = ['Python is fun\\n', 'Keep coding\\n'].\n4. len(c) is 2.\nEach read starts where the previous one stopped.",
+    "topic": "read",
+    "sub": "output",
+    "type": "Output",
+    "title": "read(n), readline() and readlines() together",
+    "new": true,
+    "board": true
+  },
+  {
+    "id": 60,
+    "question": "The file poem.txt contains:\nTwinkle twinkle little star\nHow I wonder what you are\nWhat will be the output of the following code?\nf = open(\"poem.txt\")\ndata = f.read()\nf.close()\nprint(len(data))\nprint(len(data.split()))\nprint(len(data.splitlines()))\nprint(data.count(\"w\"))",
+    "solution": "Output:\n54\n10\n2\n5\n\nExplanation:\n- Line 1 has 27 characters + '\\n' = 28; line 2 has 25 characters + '\\n' = 26. Total len(data) = 54 (newline characters are counted).\n- split() breaks the text at spaces and newlines: 4 + 6 = 10 words.\n- splitlines() gives the 2 lines.\n- count(\"w\") is case-sensitive and counts lowercase w only: Twinkle, twinkle, How, wonder and what have one each, so the answer is 5.",
+    "topic": "read",
+    "sub": "output",
+    "type": "Output",
+    "title": "Counting lines, words and characters",
+    "new": true
+  },
+  {
+    "id": 61,
+    "question": "Predict the output of the following code.\nf = open(\"fruits.txt\", \"w\")\nf.writelines([\"Apple\\n\", \"Mango\\n\"])\nf.close()\nf = open(\"fruits.txt\", \"a\")\nf.write(\"Banana\")\nf.close()\nf = open(\"fruits.txt\")\nprint(f.readlines())\nf.close()",
+    "solution": "Output:\n['Apple\\n', 'Mango\\n', 'Banana']\n\nExplanation:\nwritelines() writes each string of the list exactly as given (it adds no newline of its own, so the \\n inside the strings separates the lines). Append mode then adds \"Banana\" at the end without a newline. readlines() returns every line; the last one has no '\\n' because none was written.",
+    "topic": "write",
+    "sub": "output",
+    "type": "Output",
+    "title": "writelines() followed by append",
+    "new": true
+  },
+  {
+    "id": 62,
+    "question": "Write a function AddLines() that accepts lines of text from the user and appends them to the file diary.txt. Input should stop when the user types END. Finally display the complete contents of the file.",
+    "solution": "```python\ndef AddLines():\n    f = open(\"diary.txt\", \"a\")          # append mode keeps old contents\n    while True:\n        line = input(\"Enter a line (END to stop): \")\n        if line == \"END\":\n            break\n        f.write(line + \"\\n\")            # write() does not add a newline itself\n    f.close()\n\n    f = open(\"diary.txt\", \"r\")\n    print(f.read(), end=\"\")\n    f.close()\n```\n\nContents displayed at the end (diary.txt already contained the line \"Day 1: Started Python\"; the user entered two lines and then END):\nDay 1: Started Python\nLearnt file handling\nWrote my first program\n\nExplanation:\nMode \"a\" adds the new lines after the existing data (mode \"w\" would have erased \"Day 1: Started Python\"). \"\\n\" is added after each line because write() does not add a newline on its own.",
+    "topic": "write",
+    "sub": "methods",
+    "type": "Program",
+    "title": "Append user input to a file until END",
+    "new": true,
+    "board": true
+  },
+  {
+    "id": 63,
+    "question": "Explain the seek() and tell() methods with syntax and example.",
+    "solution": "tell()\nReturns the current position of the file pointer (the number of bytes from the beginning of the file).\nSyntax: file_object.tell()\n\nseek()\nMoves the file pointer to a given position.\nSyntax: file_object.seek(offset, reference_point)\n- offset: number of bytes to move.\n- reference_point (whence): 0 = beginning of the file (default), 1 = current position, 2 = end of the file.\n\n```python\nf = open(\"data.txt\", \"rb\")\nprint(f.tell())    # 0  - pointer at the beginning\nf.read(5)\nprint(f.tell())    # 5  - after reading 5 bytes\nf.seek(0)          # back to the beginning\nf.seek(3, 1)       # 3 bytes ahead of the current position\nf.seek(-2, 2)      # 2 bytes before the end of the file\nf.close()\n```\nNote: in text mode, a non-zero offset can only be used with reference point 0 (or a value returned by tell()). f.seek(3, 1) or f.seek(-2, 2) on a file opened in text mode raises io.UnsupportedOperation; such relative moves work in binary mode.",
+    "topic": "seek",
+    "sub": "concepts",
+    "type": "Theory",
+    "title": "seek() and tell()",
+    "new": true,
+    "board": true
+  },
+  {
+    "id": 64,
+    "question": "The file msg.txt contains the single line PYTHON PROGRAMMING (18 characters, no newline). Predict the output.\nf = open(\"msg.txt\", \"r\")\nprint(f.tell())\ns = f.read(6)\nprint(s)\nprint(f.tell())\nf.seek(0)\nprint(f.read(3))\nf.seek(7)\nprint(f.read())\nprint(f.tell())\nf.close()",
+    "solution": "Output:\n0\nPYTHON\n6\nPYT\nPROGRAMMING\n18\n\nExplanation:\n- Initially the pointer is at 0.\n- read(6) reads \"PYTHON\"; the pointer moves to 6.\n- seek(0) takes it back to the start, so read(3) gives \"PYT\".\n- seek(7) jumps over \"PYTHON \" (positions 0 to 6), so read() returns \"PROGRAMMING\" and the pointer reaches the end, 18.",
+    "topic": "seek",
+    "sub": "output",
+    "type": "Output",
+    "title": "seek() / tell() output (text file)",
+    "new": true,
+    "board": true
+  },
+  {
+    "id": 65,
+    "question": "Predict the output of the following code.\nf = open(\"data.bin\", \"wb\")\nf.write(b\"ABCDEFGHIJ\")\nf.close()\nf = open(\"data.bin\", \"rb\")\nf.seek(3)\nprint(f.read(2))\nprint(f.tell())\nf.seek(-3, 2)\nprint(f.read())\nf.seek(-4, 1)\nprint(f.read(2))\nf.close()",
+    "solution": "Output:\nb'DE'\n5\nb'HIJ'\nb'GH'\n\nExplanation (positions: A=0, B=1, ... J=9; the file is 10 bytes long):\n- seek(3) moves to D; read(2) returns b'DE' (bytes in binary mode); the pointer is now 5.\n- seek(-3, 2) moves 3 bytes back from the end, i.e. to position 7 (H); read() returns b'HIJ' and the pointer is at 10.\n- seek(-4, 1) moves 4 bytes back from the current position: 10 - 4 = 6 (G); read(2) returns b'GH'.\nRelative seeks (reference point 1 or 2 with a non-zero offset) are allowed only in binary mode.",
+    "topic": "seek",
+    "sub": "output",
+    "type": "Output",
+    "title": "seek() with reference point (binary file)",
+    "new": true
+  },
+  {
+    "id": 66,
+    "question": "Write a function COUNT_VC() that reads the text file STORY.TXT and displays the number of vowels and consonants in it.\nIf STORY.TXT contains:\nPython is easy.\nI love it!",
+    "solution": "```python\ndef COUNT_VC():\n    f = open(\"STORY.TXT\", \"r\")\n    data = f.read()\n    f.close()\n    v = c = 0\n    for ch in data:\n        if ch.isalpha():                 # ignore spaces, digits, punctuation\n            if ch in \"aeiouAEIOU\":\n                v = v + 1\n            else:\n                c = c + 1\n    print(\"Vowels:\", v)\n    print(\"Consonants:\", c)\n```\n\nOutput:\nVowels: 8\nConsonants: 11\n\nExplanation:\nOnly alphabets are checked (isalpha()), so spaces, '.', '!' and newlines are not counted as consonants.\nVowels: o, i, e, a (Python is easy) + I, o, e, i (I love it) = 8. Letters in total = 19 (y is a consonant here), so consonants = 19 - 8 = 11.",
+    "topic": "tprog",
+    "sub": "char",
+    "type": "Program",
+    "title": "Count vowels and consonants",
+    "new": true,
+    "board": true
+  },
+  {
+    "id": 67,
+    "question": "Write a function AMCount() in Python which reads the text file STORY.TXT and counts the characters 'A' or 'a' and 'M' or 'm' separately.\nIf STORY.TXT contains:\nUpdated information\nAs simplified by official websites.\nthe output should be:\nA or a: 4\nM or m: 2",
+    "solution": "```python\ndef AMCount():\n    f = open(\"STORY.TXT\", \"r\")\n    data = f.read()\n    f.close()\n    a = m = 0\n    for ch in data:\n        if ch in \"Aa\":\n            a = a + 1\n        elif ch in \"Mm\":\n            m = m + 1\n    print(\"A or a:\", a)\n    print(\"M or m:\", m)\n```\n\nOutput:\nA or a: 4\nM or m: 2\n\nExplanation:\n'a'/'A' appear in Updated, information, As, official = 4; 'm' appears in information and simplified = 2.",
+    "topic": "tprog",
+    "sub": "char",
+    "type": "Program",
+    "title": "AMCount(): count A/a and M/m",
+    "new": true,
+    "board": true
+  },
+  {
+    "id": 68,
+    "question": "Write a function DISPLAYWORDS() that reads the text file POEM.TXT and displays all the words having fewer than 4 characters.\nIf POEM.TXT contains:\nThe quick brown fox\njumps over the lazy dog",
+    "solution": "```python\ndef DISPLAYWORDS():\n    f = open(\"POEM.TXT\", \"r\")\n    words = f.read().split()\n    f.close()\n    for w in words:\n        if len(w) < 4:\n            print(w)\n```\n\nOutput:\nThe\nfox\nthe\ndog\n\nExplanation:\nread().split() gives a list of all the words in the file (split() removes spaces and newlines). Each word whose length is less than 4 is printed.",
+    "topic": "tprog",
+    "sub": "word",
+    "type": "Program",
+    "title": "Display words with fewer than 4 characters",
+    "new": true,
+    "board": true
+  },
+  {
+    "id": 69,
+    "question": "Write a function in Python that reads lines from a text file \"poem.txt\" and displays each word of every line followed by the # symbol.\nExample: If the file contains\nLike a joy on the heart of a sorrow,\nThe sunset hangs on a cloud;\nthe output should be:\nLike#a#joy#on#the#heart#of#a#sorrow,#\nThe#sunset#hangs#on#a#cloud;#",
+    "solution": "```python\ndef show_hash():\n    f = open(\"poem.txt\", \"r\")\n    for line in f:\n        for word in line.split():\n            print(word + \"#\", end=\"\")\n        print()                      # move to the next line after each line of the file\n    f.close()\n```\n\nOutput:\nLike#a#joy#on#the#heart#of#a#sorrow,#\nThe#sunset#hangs#on#a#cloud;#\n\nExplanation:\nEach line is split into words; every word is printed with \"#\" and end=\"\" keeps them on the same line. The empty print() starts a new output line after each file line.",
+    "topic": "tprog",
+    "sub": "word",
+    "type": "Program",
+    "title": "Display each word followed by '#'",
+    "new": true,
+    "board": true
+  },
+  {
+    "id": 70,
+    "question": "Write a function COUNT_T() that counts and displays the number of words in the file NOTES.TXT that start with 'T' or 't'.\nIf NOTES.TXT contains:\nThis is a test.\nTry to think twice.",
+    "solution": "```python\ndef COUNT_T():\n    f = open(\"NOTES.TXT\", \"r\")\n    count = 0\n    for line in f:\n        for word in line.split():\n            if word[0] in \"Tt\":\n                count = count + 1\n    f.close()\n    print(\"Words starting with T/t:\", count)\n```\n\nOutput:\nWords starting with T/t: 6\n\nExplanation:\nThe words are This, is, a, test., Try, to, think, twice. Of these, This, test., Try, to, think and twice start with T or t, so the count is 6.",
+    "topic": "tprog",
+    "sub": "word",
+    "type": "Program",
+    "title": "Count words starting with 'T' or 't'",
+    "new": true,
+    "board": true
+  },
+  {
+    "id": 71,
+    "question": "Write a function COUNT_WORDS() that displays the total number of words in the file ARTICLE.TXT and how many times the word \"the\" (in any case) appears in it.\nIf ARTICLE.TXT contains:\nThe sun rises in the east.\nTHE moon shines at night.\nThen the stars appear.",
+    "solution": "```python\ndef COUNT_WORDS():\n    f = open(\"ARTICLE.TXT\", \"r\")\n    words = f.read().split()\n    f.close()\n    the = 0\n    for w in words:\n        if w.lower() == \"the\":\n            the = the + 1\n    print(\"Total words:\", len(words))\n    print(\"Count of 'the':\", the)\n```\n\nOutput:\nTotal words: 15\nCount of 'the': 4\n\nExplanation:\nThe, the, THE and the (before \"stars\") match after lower(). \"Then\" is not counted because the whole word must equal \"the\"; \"east.\" is a separate word, so punctuation does not affect this count.",
+    "topic": "tprog",
+    "sub": "word",
+    "type": "Program",
+    "title": "Count total words and the word \"the\"",
+    "new": true,
+    "board": true
+  },
+  {
+    "id": 72,
+    "question": "Write a function COUNTLINES() that reads the file STORY.TXT and displays the number of lines that do NOT start with 'T' or 't'.\nIf STORY.TXT contains:\nThe rose is red.\nA girl is playing there.\nThere is a playground.\nAn aeroplane is in the sky.\nNumbers are not allowed in the password.",
+    "solution": "```python\ndef COUNTLINES():\n    f = open(\"STORY.TXT\", \"r\")\n    count = 0\n    for line in f:\n        if line[0] not in \"Tt\":\n            count = count + 1\n    f.close()\n    print(\"Lines not starting with T:\", count)\n```\n\nOutput:\nLines not starting with T: 3\n\nExplanation:\nLines 1 and 3 start with 'T'. The other three lines (starting with A, A and N) are counted.\n(If the file may contain blank lines, check line != \"\\n\" as well, so that empty lines are not counted.)",
+    "topic": "tprog",
+    "sub": "line",
+    "type": "Program",
+    "title": "Count lines not starting with 'T'",
+    "new": true,
+    "board": true
+  },
+  {
+    "id": 73,
+    "question": "Write a function REVERSE_LINES() that displays the lines of the file NOTES.TXT in reverse order (last line first).\nIf NOTES.TXT contains:\nFirst line\nSecond line\nThird line",
+    "solution": "```python\ndef REVERSE_LINES():\n    f = open(\"NOTES.TXT\", \"r\")\n    lines = f.readlines()           # list of all lines\n    f.close()\n    for line in lines[::-1]:        # traverse the list from the end\n        print(line, end=\"\")\n```\n\nOutput:\nThird line\nSecond line\nFirst line\n\nExplanation:\nreadlines() returns a list, so slicing with [::-1] gives the lines in reverse order. end=\"\" is used because each line already ends with '\\n'.\n(If the last line of the file has no '\\n', print(line.rstrip(\"\\n\")) can be used instead so that two lines are not joined.)",
+    "topic": "tprog",
+    "sub": "line",
+    "type": "Program",
+    "title": "Display lines in reverse order",
+    "new": true
+  },
+  {
+    "id": 74,
+    "question": "Write a function COPY_UPPER() that copies the contents of SOURCE.TXT into TARGET.TXT after converting every character to uppercase, and then displays the number of lines copied.\nIf SOURCE.TXT contains:\npython is fun\nfiles store data",
+    "solution": "```python\ndef COPY_UPPER():\n    fin = open(\"SOURCE.TXT\", \"r\")\n    fout = open(\"TARGET.TXT\", \"w\")\n    n = 0\n    for line in fin:\n        fout.write(line.upper())\n        n = n + 1\n    fin.close()\n    fout.close()\n    print(\"Lines copied:\", n)\n    print(open(\"TARGET.TXT\").read(), end=\"\")\n```\n\nOutput:\nLines copied: 2\nPYTHON IS FUN\nFILES STORE DATA\n\nExplanation:\nEach line is read from SOURCE.TXT, converted with upper() and written to TARGET.TXT (opened in \"w\" mode, so it is created or overwritten). The last two output lines show the contents of TARGET.TXT.",
+    "topic": "tprog",
+    "sub": "copy",
+    "type": "Program",
+    "title": "Copy file converting to uppercase",
+    "new": true
+  },
+  {
+    "id": 75,
+    "question": "Identify the error in the following code and correct it. The file notes.txt already exists.\n1. f = open(\"notes.txt\")\n2. f.write(\"Exam on Monday\\n\")\n3. f.close()",
+    "solution": "Error: Line 1 opens the file without a mode, so it opens in the default read mode 'r'. Line 2 then tries to write, which raises\nio.UnsupportedOperation: not writable\n\nCorrection (keep the old contents and add the new line at the end):\n```python\nf = open(\"notes.txt\", \"a\")\nf.write(\"Exam on Monday\\n\")\nf.close()\n```\nMode \"w\" would also remove the error, but it would erase the existing contents of notes.txt.",
+    "topic": "read",
+    "sub": "output",
+    "type": "Error",
+    "title": "Writing to a file opened in read mode",
+    "new": true
+  },
+  {
+    "id": 76,
+    "question": "Explain the use of pickle.dump() and pickle.load() with syntax. Why is EOFError handled while reading a binary file?",
+    "solution": "pickle.dump() writes (pickles) a Python object into a binary file.\nSyntax: pickle.dump(object, file_object)\nThe file must be opened in a binary write mode such as 'wb' or 'ab'.\n\npickle.load() reads (unpickles) ONE object from a binary file and returns it.\nSyntax: object = pickle.load(file_object)\nThe file must be opened in a binary read mode such as 'rb'.\n\n```python\nimport pickle\nrec = [1, \"Amit\", 92]\nwith open(\"stu.dat\", \"wb\") as f:\n    pickle.dump(rec, f)\nwith open(\"stu.dat\", \"rb\") as f:\n    r = pickle.load(f)\nprint(r)          # [1, 'Amit', 92]\n```\n\nWhy EOFError is handled:\nEvery call to load() reads only one object. When a file holds many records, load() is called in a loop. When there are no more objects left, load() raises EOFError (End Of File error). Writing the loop inside try ... except EOFError stops reading at the end of the file without the program crashing:\n```python\ntry:\n    while True:\n        rec = pickle.load(f)\n        print(rec)\nexcept EOFError:\n    f.close()\n```",
+    "topic": "bin",
+    "sub": "concepts",
+    "type": "Theory",
+    "title": "dump(), load() and EOFError",
+    "new": true,
+    "board": true
+  },
+  {
+    "id": 77,
+    "question": "Explain the binary file opening modes rb, wb, ab, rb+, wb+ and ab+.",
+    "solution": "Mode    Meaning                                   If file does not exist\n'rb'    Read only (binary)                        FileNotFoundError\n'wb'    Write only; erases old contents           New file created\n'ab'    Append; writes at the end                 New file created\n'rb+'   Read and write; keeps old contents        FileNotFoundError\n'wb+'   Write and read; erases old contents       New file created\n'ab+'   Append and read; writes at the end        New file created\n\nIn all binary modes data is read and written as bytes and no EOL translation takes place. With pickle, use 'wb'/'ab' for dump() and 'rb' for load().",
+    "topic": "bin",
+    "sub": "concepts",
+    "type": "Theory",
+    "title": "Binary file modes rb, wb, ab, rb+, wb+, ab+",
+    "new": true
+  },
+  {
+    "id": 78,
+    "question": "Predict the output of the following code.\nimport pickle\nf = open(\"mix.dat\", \"wb\")\npickle.dump(10, f)\npickle.dump([1, 2, 3], f)\npickle.dump({\"a\": 1}, f)\nf.close()\nf = open(\"mix.dat\", \"rb\")\nx = pickle.load(f)\ny = pickle.load(f)\nprint(x, y)\nprint(type(pickle.load(f)))\nf.close()",
+    "solution": "Output:\n10 [1, 2, 3]\n<class 'dict'>\n\nExplanation:\nObjects come back in the same order in which they were dumped, each with its original type. The first load() returns 10, the second the list, and the third the dictionary, whose type is printed. A fourth load() would raise EOFError.",
+    "topic": "bin",
+    "sub": "output",
+    "type": "Output",
+    "title": "Several objects in one binary file",
+    "new": true
+  },
+  {
+    "id": 79,
+    "question": "Identify the error in the following code and write the corrected code.\n1. import pickle\n2. rec = [1, \"Amit\", 90]\n3. f = open(\"stu.dat\", \"w\")\n4. pickle.dump(rec, f)\n5. f.close()",
+    "solution": "Error: Line 3 opens the file in text mode \"w\". pickle.dump() produces bytes, which cannot be written to a text-mode file, so line 4 raises\nTypeError: write() argument must be str, not bytes\n\nCorrected code (the file must be opened in binary mode):\n```python\nimport pickle\nrec = [1, \"Amit\", 90]\nf = open(\"stu.dat\", \"wb\")\npickle.dump(rec, f)\nf.close()\n```",
+    "topic": "bin",
+    "sub": "output",
+    "type": "Error",
+    "title": "pickle.dump() on a file opened in 'w' mode",
+    "new": true,
+    "board": true
+  },
+  {
+    "id": 80,
+    "question": "Write a function add_records() that accepts roll number, name and marks of students from the user and appends each record as a list [rollno, name, marks] to the binary file STUDENT.DAT. Also write a function show_all() to display all the records.",
+    "solution": "```python\nimport pickle\n\ndef add_records():\n    f = open(\"STUDENT.DAT\", \"ab\")      # append: old records are kept\n    ans = \"y\"\n    while ans.lower() == \"y\":\n        rno = int(input(\"Roll number: \"))\n        name = input(\"Name: \")\n        marks = float(input(\"Marks: \"))\n        pickle.dump([rno, name, marks], f)\n        ans = input(\"Add more (y/n)? \")\n    f.close()\n\ndef show_all():\n    f = open(\"STUDENT.DAT\", \"rb\")\n    try:\n        while True:\n            rec = pickle.load(f)\n            print(rec)\n    except EOFError:\n        f.close()\n```\n\nOutput of show_all() after entering two records (1, Amit, 92 and 2, Riya, 85) into an empty file:\n[1, 'Amit', 92.0]\n[2, 'Riya', 85.0]\n\nExplanation:\nMode \"ab\" creates the file if needed and adds every new record at the end. Each pickle.dump() stores one list. show_all() keeps calling load() until EOFError signals the end of the file.",
+    "topic": "bin",
+    "sub": "create",
+    "type": "Program",
+    "title": "Append student records to a binary file",
+    "new": true,
+    "board": true
+  },
+  {
+    "id": 81,
+    "question": "Write a function search(rno) that searches the binary file STUDENT.DAT (records stored as [rollno, name, marks]) for the given roll number and displays the record. Display \"Record not found\" if it does not exist.",
+    "solution": "```python\nimport pickle\n\ndef search(rno):\n    f = open(\"STUDENT.DAT\", \"rb\")\n    found = False\n    try:\n        while True:\n            rec = pickle.load(f)\n            if rec[0] == rno:\n                print(\"Roll no:\", rec[0], \"Name:\", rec[1], \"Marks:\", rec[2])\n                found = True\n                break\n    except EOFError:\n        pass\n    f.close()\n    if not found:\n        print(\"Record not found\")\n```\n\nOutput of search(2) followed by search(7) (the file has roll numbers 1, 2 and 3):\nRoll no: 2 Name: Riya Marks: 85.0\nRecord not found\n\nExplanation:\nRecords are loaded one by one. When the roll number matches, the record is displayed and the loop stops with break. If the whole file is read (EOFError) without a match, found stays False and the message is shown.",
+    "topic": "bin",
+    "sub": "search",
+    "type": "Program",
+    "title": "Search a record by roll number",
+    "new": true,
+    "board": true
+  },
+  {
+    "id": 82,
+    "question": "A binary file Book.dat has the structure [BookNo, Book_Name, Author, Price].\n(i) Write a user-defined function createFile() to input data for a record and add it to Book.dat.\n(ii) Write a function CountRec(Author) which accepts the author name as parameter and counts and returns the number of books by that author stored in Book.dat.",
+    "solution": "```python\nimport pickle\n\ndef createFile():\n    f = open(\"Book.dat\", \"ab\")\n    BookNo = int(input(\"Book number: \"))\n    Book_Name = input(\"Book name: \")\n    Author = input(\"Author: \")\n    Price = int(input(\"Price: \"))\n    pickle.dump([BookNo, Book_Name, Author, Price], f)\n    f.close()\n\ndef CountRec(Author):\n    f = open(\"Book.dat\", \"rb\")\n    num = 0\n    try:\n        while True:\n            rec = pickle.load(f)\n            if rec[2] == Author:\n                num = num + 1\n    except EOFError:\n        f.close()\n    return num\n```\n\nAfter three calls to createFile() (two books by Sumita, one by Reena), print(CountRec(\"Sumita\")) and print(CountRec(\"Arun\")) give:\n2\n0\n\nExplanation:\ncreateFile() appends one record per call. CountRec() reads every record and compares the author (index 2) with the parameter; the count is returned (not printed) as the question asks.",
+    "topic": "bin",
+    "sub": "search",
+    "type": "Program",
+    "title": "createFile() and CountRec(Author)",
+    "new": true,
+    "board": true
+  },
+  {
+    "id": 83,
+    "question": "Write a function delete_rec(rno) to delete the record of the student with the given roll number from the binary file STUDENT.DAT (records stored as [rollno, name, marks]).",
+    "solution": "```python\nimport pickle\n\ndef delete_rec(rno):\n    records = []\n    found = False\n    f = open(\"STUDENT.DAT\", \"rb\")\n    try:\n        while True:\n            rec = pickle.load(f)\n            if rec[0] == rno:\n                found = True           # skip this record\n            else:\n                records.append(rec)    # keep all other records\n    except EOFError:\n        f.close()\n    f = open(\"STUDENT.DAT\", \"wb\")      # rewrite the file\n    for rec in records:\n        pickle.dump(rec, f)\n    f.close()\n    if found:\n        print(\"Record deleted\")\n    else:\n        print(\"Record not found\")\n```\n\nOutput of delete_rec(2) followed by displaying the file (it had roll numbers 1, 2 and 3):\nRecord deleted\n[1, 'Amit', 92.0]\n[3, 'Kabir', 78.5]\n\nExplanation:\nRecords cannot be removed from the middle of a binary file directly. So every record except the one to be deleted is collected in a list, and the file is then rewritten in \"wb\" mode with only those records. (Another common method is to write the kept records to a temporary file, then use os.remove() and os.rename().)",
+    "topic": "bin",
+    "sub": "update",
+    "type": "Program",
+    "title": "Delete a record from a binary file",
+    "new": true,
+    "board": true
+  },
+  {
+    "id": 84,
+    "question": "A binary file EMP.DAT stores records as [EmpNo, Name, Salary]. Write a function copyData() that copies the records of employees earning more than 50000 into the binary file HIGHSAL.DAT and returns the number of records copied.",
+    "solution": "```python\nimport pickle\n\ndef copyData():\n    fin = open(\"EMP.DAT\", \"rb\")\n    fout = open(\"HIGHSAL.DAT\", \"wb\")\n    count = 0\n    try:\n        while True:\n            rec = pickle.load(fin)\n            if rec[2] > 50000:\n                pickle.dump(rec, fout)\n                count = count + 1\n    except EOFError:\n        fin.close()\n        fout.close()\n    return count\n```\n\nIf EMP.DAT contains [1, 'Neha', 62000], [2, 'Ravi', 45000], [3, 'Asha', 51000], [4, 'John', 50000], print(copyData()) displays:\n2\n\nExplanation:\nOnly Neha (62000) and Asha (51000) earn MORE than 50000; John's 50000 is not greater than 50000. Their records are dumped into HIGHSAL.DAT and 2 is returned.",
+    "topic": "bin",
+    "sub": "update",
+    "type": "Program",
+    "title": "Copy selected records to another file",
+    "new": true,
+    "board": true
+  },
+  {
+    "id": 85,
+    "question": "Differentiate between writerow() and writerows() of a csv.writer object with an example.",
+    "solution": "writerow(row) writes ONE record. Its argument is a single sequence (list/tuple) of values.\nwriterows(rows) writes MANY records at once. Its argument is a nested sequence (a list of lists/tuples); each inner list becomes one row.\n\n```python\nimport csv\nf = open(\"marks.csv\", \"w\", newline=\"\")\nw = csv.writer(f)\nw.writerow([\"Roll\", \"Name\", \"Marks\"])                 # one row\nw.writerows([[1, \"Amit\", 92], [2, \"Riya\", 85]])      # two rows at once\nf.close()\n```\nContents of marks.csv:\nRoll,Name,Marks\n1,Amit,92\n2,Riya,85",
+    "topic": "csv",
+    "sub": "concepts",
+    "type": "Theory",
+    "title": "writerow() vs writerows()",
+    "new": true,
+    "board": true
+  },
+  {
+    "id": 86,
+    "question": "What type of data does a csv.reader object return for each row? How can the header row of a CSV file be skipped while reading?",
+    "solution": "csv.reader() returns an iterable object. Each row it gives is a LIST OF STRINGS, even if the file contains numbers. So numbers must be converted using int() or float() before doing calculations.\n\nThe first row (header) can be skipped with next(), which reads and discards one row:\n```python\nimport csv\nf = open(\"marks.csv\", \"r\", newline=\"\")\nr = csv.reader(f)\nnext(r)                          # skip the header row\nfor row in r:\n    print(row[1], int(row[2]) + 5)\nf.close()\n```\nFor marks.csv shown in the previous question this prints:\nAmit 97\nRiya 90",
+    "topic": "csv",
+    "sub": "concepts",
+    "type": "Theory",
+    "title": "csv.reader returns strings; skipping the header",
+    "new": true,
+    "board": true
+  },
+  {
+    "id": 87,
+    "question": "The file items.csv contains:\nCode,Item,Price\nI1,Pen,10\nI2,Notebook,45\nPredict the output of the following code.\nimport csv\nwith open(\"items.csv\", newline=\"\") as f:\n    rows = list(csv.reader(f))\nprint(rows[0])\nprint(len(rows))\ntotal = 0\nfor r in rows[1:]:\n    total = total + int(r[2])\nprint(total)",
+    "solution": "Output:\n['Code', 'Item', 'Price']\n3\n55\n\nExplanation:\nEach row is a list of strings, so the header is printed as a list. rows has 3 rows including the header. rows[1:] skips the header, and int() converts '10' and '45' before adding them.",
+    "topic": "csv",
+    "sub": "output",
+    "type": "Output",
+    "title": "Output of csv.reader rows",
+    "new": true
+  },
+  {
+    "id": 88,
+    "question": "Aman is writing a program to store the names and phone numbers of his friends in a CSV file \"contacts.csv\" and then display them. Help him complete the code.\nimport _______                                    # Statement 1\ndef addContact(name, phone):\n    f = open(\"contacts.csv\", \"____\", newline=\"\")  # Statement 2 (keep old records)\n    w = csv._______(f)                           # Statement 3\n    w._______([name, phone])                     # Statement 4\n    f.close()\ndef showContacts():\n    with open(\"contacts.csv\", \"r\", newline=\"\") as f:\n        r = csv._______(f)                       # Statement 5\n        for row in _______:                      # Statement 6\n            print(row[0], \":\", row[1])\naddContact(\"Riya\", \"98100\")\naddContact(\"Kabir\", \"98200\")\nshowContacts()",
+    "solution": "Statement 1: csv\nStatement 2: \"a\"   (append mode keeps the existing contacts)\nStatement 3: writer\nStatement 4: writerow\nStatement 5: reader\nStatement 6: r\n\nCompleted program:\n```python\nimport csv\ndef addContact(name, phone):\n    f = open(\"contacts.csv\", \"a\", newline=\"\")\n    w = csv.writer(f)\n    w.writerow([name, phone])\n    f.close()\ndef showContacts():\n    with open(\"contacts.csv\", \"r\", newline=\"\") as f:\n        r = csv.reader(f)\n        for row in r:\n            print(row[0], \":\", row[1])\naddContact(\"Riya\", \"98100\")\naddContact(\"Kabir\", \"98200\")\nshowContacts()\n```\n\nOutput (when contacts.csv did not exist before):\nRiya : 98100\nKabir : 98200",
+    "topic": "csv",
+    "sub": "output",
+    "type": "Case-based",
+    "title": "Fill in the blanks: CSV program",
+    "new": true,
+    "board": true
+  },
+  {
+    "id": 89,
+    "question": "Write two functions for the CSV file record.csv, which stores the details of employees as [EmpId, Name, Mobile]:\n(i) ADD() to accept the details of an employee from the user and append them to record.csv.\n(ii) COUNTR() to count and display the number of records in record.csv.",
+    "solution": "```python\nimport csv\n\ndef ADD():\n    f = open(\"record.csv\", \"a\", newline=\"\")\n    w = csv.writer(f)\n    empid = input(\"Employee id: \")\n    name = input(\"Name: \")\n    mobile = input(\"Mobile: \")\n    w.writerow([empid, name, mobile])\n    f.close()\n\ndef COUNTR():\n    f = open(\"record.csv\", \"r\", newline=\"\")\n    r = csv.reader(f)\n    count = 0\n    for row in r:\n        count = count + 1\n    f.close()\n    print(\"Number of records:\", count)\n```\n\nAfter calling ADD() twice (record.csv was empty), COUNTR() displays:\nNumber of records: 2\n\nExplanation:\nADD() opens the file in \"a\" mode with newline=\"\" so that each call adds one row without blank lines in between. COUNTR() counts the rows returned by the reader. (If the file has a header row, subtract 1 or skip it with next(r).)",
+    "topic": "csv",
+    "sub": "write",
+    "type": "Program",
+    "title": "ADD() and COUNTR() for a CSV file",
+    "new": true,
+    "board": true
+  },
+  {
+    "id": 90,
+    "question": "The file student.csv has a header row and the columns Roll, Name, Marks:\nRoll,Name,Marks\n1,Amit,92\n2,Riya,68\n3,Kabir,81\n4,Sara,75\nWrite a function show_toppers() that displays the names and marks of the students who scored more than 75, and also the number of such students.",
+    "solution": "```python\nimport csv\n\ndef show_toppers():\n    f = open(\"student.csv\", \"r\", newline=\"\")\n    r = csv.reader(f)\n    next(r)                          # skip the header row\n    count = 0\n    for row in r:\n        if int(row[2]) > 75:         # values are strings, so convert\n            print(row[1], row[2])\n            count = count + 1\n    f.close()\n    print(\"Students above 75:\", count)\n```\n\nOutput:\nAmit 92\nKabir 81\nStudents above 75: 2\n\nExplanation:\nnext(r) skips the header. Marks are read as strings, so int() is used before comparing. Sara's 75 is not more than 75, so she is not displayed.",
+    "topic": "csv",
+    "sub": "read",
+    "type": "Program",
+    "title": "Display students scoring above 75 from a CSV",
+    "new": true,
+    "board": true
+  },
+  {
+    "id": 91,
+    "question": "The file items.csv contains (with a header row):\nCode,Item,Price\nI1,Pen,10\nI2,Notebook,45\nI3,Bag,750\nI4,Bottle,120\nWrite a program that (i) asks for an item code and displays its name and price (or \"Not found\"), and (ii) displays the costliest item.",
+    "solution": "```python\nimport csv\n\nwith open(\"items.csv\", \"r\", newline=\"\") as f:\n    r = csv.reader(f)\n    next(r)                          # skip header\n    data = list(r)                   # remaining rows as a list\n\ncode = input(\"Enter item code: \")\nfor row in data:\n    if row[0] == code:\n        print(row[1], row[2])\n        break\nelse:                                # runs only if the loop did not break\n    print(\"Not found\")\n\ncostliest = data[0]\nfor row in data:\n    if int(row[2]) > int(costliest[2]):\n        costliest = row\nprint(\"Costliest item:\", costliest[1], costliest[2])\n```\n\nOutput (the user enters I2 as the item code):\nNotebook 45\nCostliest item: Bag 750\n\nExplanation:\nThe rows are stored in a list so they can be traversed twice. The for ... else prints \"Not found\" only when no break happens. Prices are converted with int() before comparing. Comparing them as strings would be wrong: as strings '120' < '45', because '1' comes before '4'.",
+    "topic": "csv",
+    "sub": "read",
+    "type": "Program",
+    "title": "Search a CSV file and find the costliest item",
+    "new": true
+  }
+];
+
+        // --- Topic-wise organisation ---
+        const TOPICS = [["basics", "File Basics: Types, Paths & Modes", [["types", "Types of Files"], ["paths", "Absolute & Relative Paths"], ["modes", "Opening Modes & Closing Files"]]], ["read", "Text Files: Reading", [["methods", "read(), readline() & readlines()"], ["output", "Predict the Output / Find the Error"]]], ["write", "Text Files: Writing & Appending", [["methods", "write(), writelines() & Append"], ["output", "Predict the Output"]]], ["seek", "File Pointer: seek() & tell()", [["concepts", "Concepts"], ["output", "Output & Error Finding"]]], ["tprog", "Text File Programs", [["line", "Line-based Programs"], ["word", "Word-based Programs"], ["char", "Character-based Programs"], ["copy", "Copy / Filter into Another File"]]], ["bin", "Binary Files (pickle)", [["concepts", "pickle, dump() & load()"], ["output", "Output & Error Finding"], ["create", "Create & Append Records"], ["search", "Search & Display Records"], ["update", "Update, Delete & Copy Records"]]], ["csv", "CSV Files (csv module)", [["concepts", "Concepts"], ["output", "Output, Error & Case-based"], ["write", "Write / Append Records"], ["read", "Read & Search Records"]]]];
+        const TYPES = ['Theory', 'Output', 'Error', 'Program', 'Case-based'];
+        const byId = {};
+        qaData.forEach(q => { byId[q.id] = q; });
+
+        // Study order: topic -> subtopic -> id (duplicates are not listed separately)
+        const ordered = [];
+        TOPICS.forEach(([tk, , subs]) => subs.forEach(([sk]) => {
+            qaData.filter(q => q.topic === tk && q.sub === sk && !q.dupOf)
+                  .sort((a, b) => a.id - b.id).forEach(q => ordered.push(q));
+        }));
+
+        const sidebarNav = document.getElementById('sidebar-nav');
+        const mainContent = document.getElementById('main-content');
+        const searchBox = document.getElementById('fq-search');
+        const boardOnly = document.getElementById('fq-board');
+        const emptyMsg = document.getElementById('fq-empty');
+        let activeType = 'All';
+        let activeSidebarItem = null;
+        const itemFor = {};
+        const groupFor = {};
+
+        function el(tag, cls, text) {
+            const e = document.createElement(tag);
+            if (cls) e.className = cls;
+            if (text !== undefined) e.textContent = text;
+            return e;
+        }
+        function topicName(k) { return TOPICS.find(t => t[0] === k)[1]; }
+        function subName(tk, sk) { return TOPICS.find(t => t[0] === tk)[2].find(s => s[0] === sk)[1]; }
+
+        // plain text with **bold** segments, built without innerHTML
+        function richText(p, text) {
+            text.split(/(\*\*[^*\n]+?\*\*)/).forEach(seg => {
+                if (/^\*\*[^*\n]+\*\*$/.test(seg)) p.appendChild(el('strong', '', seg.slice(2, -2)));
+                else if (seg) p.appendChild(document.createTextNode(seg));
+            });
+        }
+
+        // ----- sidebar -----
+        TOPICS.forEach(([tk, tname, subs]) => {
+            const det = el('details', 'fq-group');
+            det.dataset.topic = tk;
+            const sum = el('summary');
+            sum.appendChild(el('span', 'fq-name', tname));
+            const cnt = el('span', 'fq-count');
+            sum.appendChild(cnt);
+            det.appendChild(sum);
+            subs.forEach(([sk, sname]) => {
+                const qs = ordered.filter(q => q.topic === tk && q.sub === sk);
+                if (!qs.length) return;
+                const head = el('div', 'fq-sub', sname);
+                det.appendChild(head);
+                qs.forEach(q => {
+                    const a = el('a', 'sidebar-item text-gray-300 hover:text-purple-300');
+                    a.href = '#fhq-' + q.id;
+                    a.dataset.qid = q.id;
+                    a.title = q.type + (q.board ? ' · Board pattern' : '');
+                    a.appendChild(el('span', 'fq-num', 'Q' + q.id));
+                    const t = el('span', '', q.title);
+                    if (q.new) t.appendChild(el('span', 'fq-new', 'NEW'));
+                    a.appendChild(t);
+                    a.addEventListener('click', e => { e.preventDefault(); openQuestion(q.id, true); });
+                    a._head = head;
+                    det.appendChild(a);
+                    itemFor[q.id] = a;
+                });
+            });
+            det._count = cnt;
+            groupFor[tk] = det;
+            sidebarNav.appendChild(det);
+        });
+
+        // ----- filters -----
+        const typeBox = document.getElementById('fq-types');
+        ['All'].concat(TYPES).forEach(t => {
+            const b = el('button', 'fq-chip' + (t === 'All' ? ' on' : ''), t);
+            b.type = 'button';
+            b.addEventListener('click', () => {
+                activeType = t;
+                typeBox.querySelectorAll('.fq-chip').forEach(c => c.classList.toggle('on', c === b));
+                applyFilter();
+            });
+            typeBox.appendChild(b);
+        });
+        function matches(q) {
+            if (activeType !== 'All' && q.type !== activeType) return false;
+            if (boardOnly.checked && !q.board) return false;
+            const s = searchBox.value.trim().toLowerCase();
+            if (!s) return true;
+            return (q.title + ' ' + q.question + ' Q' + q.id).toLowerCase().includes(s);
+        }
+        function filtering() { return activeType !== 'All' || boardOnly.checked || searchBox.value.trim() !== ''; }
+        function applyFilter() {
+            let total = 0;
+            TOPICS.forEach(([tk]) => {
+                const det = groupFor[tk];
+                let n = 0;
+                const headsShown = new Set();
+                det.querySelectorAll('.sidebar-item').forEach(a => {
+                    const ok = matches(byId[a.dataset.qid]);
+                    a.hidden = !ok;
+                    if (ok) { n++; headsShown.add(a._head); }
+                });
+                det.querySelectorAll('.fq-sub').forEach(h => { h.hidden = !headsShown.has(h); });
+                det.hidden = n === 0;
+                det._count.textContent = n;
+                if (filtering() && n) det.open = true;
+                total += n;
+            });
+            emptyMsg.hidden = total !== 0;
+        }
+        searchBox.addEventListener('input', applyFilter);
+        boardOnly.addEventListener('change', applyFilter);
+
+        // ----- overview (shown until a question is opened) -----
+        function showOverview() {
+            mainContent.innerHTML = '';
+            mainContent.appendChild(el('h2', 'text-2xl font-semibold text-purple-400 content-title', 'File Handling — Long Questions by Topic'));
+            const nNew = qaData.filter(q => q.new).length;
+            mainContent.appendChild(el('p', 'fq-muted', ordered.length + ' questions in 7 topics, arranged in study order. Questions marked NEW (' + nNew + ') were added to cover board-exam patterns that were missing. Pick a topic to begin, or use the search and filters above.'));
+            const grid = el('div', 'fq-cards');
+            TOPICS.forEach(([tk, tname, subs]) => {
+                const qs = ordered.filter(q => q.topic === tk);
+                const c = el('button', 'fq-card');
+                c.type = 'button';
+                c.appendChild(el('b', '', tname));
+                const counts = TYPES.map(t => [t, qs.filter(q => q.type === t).length]).filter(x => x[1]);
+                c.appendChild(el('small', '', qs.length + ' questions · ' + counts.map(x => x[1] + ' ' + x[0]).join(', ')));
+                c.appendChild(el('small', '', subs.map(s => s[1]).join(' • ')));
+                c.addEventListener('click', () => { groupFor[tk].open = true; openQuestion(qs[0].id, true); });
+                grid.appendChild(c);
+            });
+            mainContent.appendChild(grid);
+        }
+
+        // ----- question view -----
+        function openQuestion(id, scroll) {
+            let q = byId[id];
+            if (!q) return;
+            if (q.dupOf) q = byId[q.dupOf];
+            displayQA(q);
+            const a = itemFor[q.id];
+            if (activeSidebarItem) activeSidebarItem.classList.remove('active');
+            if (a) {
+                a.classList.add('active');
+                activeSidebarItem = a;
+                groupFor[q.topic].open = true;
+                const box = a.closest('.sidebar-nav-container');
+                if (box) box.scrollTop = a.offsetTop - box.offsetTop - box.clientHeight / 3;
+            }
+            const hash = '#fhq-' + q.id;
+            try { if (location.hash !== hash) history[scroll ? 'pushState' : 'replaceState'](null, '', hash); } catch (e) {}
+            if (scroll && window.innerWidth < 768) mainContent.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function displayQA(qaItem) {
+            mainContent.innerHTML = '';
+
+            const questionContainer = el('div', 'question-container mb-6');
+            questionContainer.appendChild(el('div', 'fq-crumb', topicName(qaItem.topic) + '  ›  ' + subName(qaItem.topic, qaItem.sub)));
+            questionContainer.appendChild(el('h3', 'text-2xl font-semibold text-purple-400 mt-1 content-title', 'Q' + qaItem.id + ' · ' + qaItem.title));
+            const badges = el('div', 'fq-badges');
+            badges.appendChild(el('span', 'fq-badge', qaItem.type));
+            if (qaItem.board) badges.appendChild(el('span', 'fq-badge board', 'Board pattern'));
+            if (qaItem.new) badges.appendChild(el('span', 'fq-badge new', 'New'));
+            questionContainer.appendChild(badges);
+            questionContainer.appendChild(el('p', 'text-gray-300 leading-relaxed question-text', qaItem.question));
+            mainContent.appendChild(questionContainer);
+
+            const solutionContainer = el('div', 'solution-container');
+            const toggleButton = el('button', 'btn-solution mb-3 text-white py-2 px-4 rounded-md', 'Show Solution');
+            solutionContainer.appendChild(toggleButton);
+            const solutionContent = el('div', 'solution-content text-gray-300 leading-relaxed');
+
+            const parts = qaItem.solution.split(/(```python\n[\s\S]*?```|`[^`]*?`)/);
+            parts.forEach(part => {
+                if (part.startsWith('```python')) {
+                    const pre = el('pre', 'code-block');
+                    const code = el('code', '', part.replace(/```python\n|```/g, '').trim());
+                    pre.appendChild(code);
+                    solutionContent.appendChild(pre);
+                } else if (part.startsWith('`')) {
+                    solutionContent.appendChild(el('code', '', part.replace(/`/g, '')));
+                } else if (part.trim()) {
+                    const p = el('p', 'solution-text-intro');
+                    richText(p, part.trim());
+                    solutionContent.appendChild(p);
+                }
+            });
+            solutionContainer.appendChild(solutionContent);
+            mainContent.appendChild(solutionContainer);
+
+            toggleButton.addEventListener('click', () => {
+                const isVisible = solutionContent.style.display === 'block';
+                solutionContent.style.display = isVisible ? 'none' : 'block';
+                toggleButton.textContent = isVisible ? 'Show Solution' : 'Hide Solution';
+            });
+
+            // previous / next in study order
+            const i = ordered.indexOf(qaItem);
+            const pager = el('div', 'fq-pager');
+            [[ordered[i - 1], '← '], [ordered[i + 1], '']].forEach(([q, arrow], k) => {
+                const b = el('button', '', q ? (k ? 'Q' + q.id + ' ' + q.title + ' →' : arrow + 'Q' + q.id + ' ' + q.title) : (k ? 'End of list' : 'Start of list'));
+                b.type = 'button';
+                b.disabled = !q;
+                if (q) b.addEventListener('click', () => { const a = itemFor[q.id]; if (a) a.click(); else openQuestion(q.id, true); mainContent.scrollIntoView({ block: 'start' }); });
+                pager.appendChild(b);
+            });
+            mainContent.appendChild(pager);
+        }
+
+        applyFilter();
+        showOverview();
+
+        window.fhqOpen = openQuestion;   // used by assets/study.js for #fhq-N deep links
+        window.addEventListener('popstate', () => { if (!location.hash) { if (activeSidebarItem) activeSidebarItem.classList.remove('active'); showOverview(); } });
+
+    </script>
+</body>
+</html>

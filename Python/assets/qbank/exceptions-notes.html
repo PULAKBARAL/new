@@ -1,0 +1,7 @@
+<h3>Trace try and except</h3><p>When a statement raises an exception, the rest of that try block is skipped. Python selects a matching except handler; execution does not resume at the failed statement.</p><h3>else and finally</h3><p>The else block runs when the try block finishes without an exception. finally runs as control leaves the statement, including when a handled exception occurs. Use a specific handler such as ValueError or ZeroDivisionError.</p><h3>Common mistakes</h3><p>A syntax error is different from a runtime exception. Place more specific exception handlers before general ones. Code after a failed statement in the try block is not executed.</p><h3>Small example</h3><pre><code class="language-python">try:
+    print(10 // 0)
+except ZeroDivisionError:
+    print(&#x27;B&#x27;)
+finally:
+    print(&#x27;C&#x27;)</code></pre><p>Output</p><pre>B
+C</pre>

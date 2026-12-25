@@ -1,0 +1,87 @@
+<p>A student opens the school website on a phone. The phone needs a connection to a network near it. It needs a way to other networks. It needs rules for sending messages. It also needs a server that can answer. Each part does a different job.</p>
+<h2>How a network carries a message</h2>
+<p>A <strong>computer network</strong> connects devices. The devices can then exchange data and share resources. A <strong>server</strong> gives a service, such as a file or a web page. A <strong>client</strong> asks for this service. One computer can be a client for one task and a server for another task.</p>
+<table>
+<thead><tr><th scope="col">Component</th><th scope="col">What it does when you open the school website</th></tr></thead>
+<tbody>
+<tr><td>Sender</td><td>The device of the student sends a request.</td></tr>
+<tr><td>Receiver</td><td>The web server gets the request. For the reply, the server is the sender and the device is the receiver.</td></tr>
+<tr><td>Message</td><td>First the request, then the data of the page</td></tr>
+<tr><td>Medium</td><td>The way the signal takes: radio between the phone and the access point, then perhaps fibre or copper</td></tr>
+<tr><td>Protocol</td><td>The rules for the form, the order and the meaning of the messages</td></tr>
+</tbody>
+</table>
+<p><strong>ARPANET</strong> was an early network. It connected research computers. It showed that computers can communicate with packets (small parts of a message). Later <strong>NSFNET</strong> connected universities and colleges. It had a wider <strong>backbone</strong>, the main line of a network. Then many networks were connected with the same rules, TCP/IP. This helped to make the <strong>Internet</strong> of today, a network of networks. The <strong>World Wide Web (WWW)</strong> is one service that uses the Internet.</p>
+<h3>Capacity and transfer time</h3>
+<p><strong>Bandwidth</strong> is the capacity of a link: how much data it can carry. <strong>Data transfer rate</strong> tells how many bits move in one unit of time, such as a second. A link with 20 Mbps (megabits per second) often carries less useful data. One reason is that many users share it. Another reason is the extra data that protocols add (overhead). A small b means bits. A capital B means bytes.</p>
+<p>Here is an example with decimal units. We send a file of 25 MB over a link of 20 Mbps. One byte has 8 bits, so 25 MB is 200 megabits. 200 ÷ 20 = 10, so the ideal time is 10 seconds. The real time can be longer. Do not compare a distance in metres with a speed in bits per second.</p>
+<h2>Addresses and switching</h2>
+<p>An <strong>IP address</strong> is a number that identifies the network connection of a device. Other devices use it to send data there. IPv4 uses 32 bits. We often write it as four decimal numbers, such as <code>192.168.1.20</code>. IPv6 uses 128 bits. A <strong>domain name</strong> is a name that people can read easily. The computer can find the IP address for this name.</p>
+<p><strong>Switching</strong> is the way in which a network carries data from the sender to the receiver. There are two techniques.</p>
+<table>
+<thead><tr><th scope="col">Circuit switching</th><th scope="col">Packet switching</th></tr></thead>
+<tbody>
+<tr><td>A fixed path (circuit) is made only for this communication.</td><td>The message is divided into packets. Each packet carries address information.</td></tr>
+<tr><td>The path stays reserved, even when nobody sends anything.</td><td>Packets of different messages share the same links.</td></tr>
+<tr><td>Example: the traditional telephone network with a fixed circuit for each call.</td><td>Example: the Internet. Packets can take different routes and can arrive in a different order.</td></tr>
+</tbody>
+</table>
+<p><strong>IP</strong> does the addressing and sends the packets on from network to network. <strong>TCP</strong> can make the delivery reliable. It checks which data arrived, sends missing data again and puts all data in the correct order. Take care: a switch is a device inside a LAN. Switching is a technique of a network. They are not the same thing.</p>
+<h2>Media and reach</h2>
+<p>A <strong>transmission medium</strong> is what the signal travels through, such as a cable or the air. When you choose a medium, think about distance, capacity and cost. Think about <strong>interference</strong> too: other signals that disturb the data. Also ask if the devices must move, and if a cable can be laid there. No medium is the best for every link.</p>
+<table>
+<thead><tr><th scope="col">Medium</th><th scope="col">How the data travels</th><th scope="col">Use or limit</th></tr></thead>
+<tbody>
+<tr><td>Twisted pair</td><td>Electrical signals on copper wires that are twisted together</td><td>Cheap for short Ethernet cables. Twisting reduces interference.</td></tr>
+<tr><td>Coaxial cable</td><td>Signals on one wire in the middle, with insulation and a metal shield around it</td><td>Used for cable distribution, such as cable TV. It has a better shield than twisted pair without a shield.</td></tr>
+<tr><td>Optical fibre</td><td>Light pulses in a thin fibre</td><td>High capacity over long distances. Electromagnetic interference does not disturb it.</td></tr>
+<tr><td>Radio waves</td><td>Wireless signals that cover an area</td><td>With Wi-Fi you can move around. Walls and interference can make the connection worse.</td></tr>
+<tr><td>Microwaves</td><td>Radio signals, often sent in one direction</td><td>They can connect two buildings across a valley. There must be nothing between the two ends (line of sight).</td></tr>
+<tr><td>Infrared</td><td>Light signals for a short distance</td><td>Used for remote controls and devices close to each other. The signal cannot go through walls.</td></tr>
+</tbody>
+</table>
+<p>Networks have names by the area that they cover. A <strong>personal area network (PAN)</strong> connects the devices of one person. A <strong>local area network (LAN)</strong> covers a small area, such as a laboratory or a campus. A <strong>metropolitan area network (MAN)</strong> connects places in one city. A <strong>wide area network (WAN)</strong> connects places far from each other, such as offices in different states. The area is more important than the number of computers.</p>
+<h2>Devices along the route</h2>
+<ol class="concept-path"><li>Wi-Fi adapter</li><li>Access point</li><li>LAN switch</li><li>Router</li><li>Remote network</li></ol>
+<table>
+<thead><tr><th scope="col">Device</th><th scope="col">Job</th></tr></thead>
+<tbody>
+<tr><td>Ethernet card or Wi-Fi card</td><td>Connects a computer to a network. The Ethernet card uses a cable. The Wi-Fi card works without a cable.</td></tr>
+<tr><td>RJ45</td><td>The common name of the plug (connector) on a twisted-pair Ethernet cable. It does not send data to different networks.</td></tr>
+<tr><td>Repeater</td><td>Makes a weak signal strong again, so that a link can be longer.</td></tr>
+<tr><td>Hub</td><td>Sends data that comes in to all its other ports, even if only one device needs it.</td></tr>
+<tr><td>Switch</td><td>Learns the hardware address of each device in the LAN. Then it sends the data only to the port of the correct device.</td></tr>
+<tr><td>Router</td><td>Connects networks. It reads the IP address of the receiver and sends the packet on to the next network.</td></tr>
+<tr><td>Gateway</td><td>The way into another network. It can also translate between two different systems. Often a router is the default gateway.</td></tr>
+<tr><td>Modem</td><td>Changes signals into the form that the link needs, and back again (modulate and demodulate).</td></tr>
+</tbody>
+</table>
+<h2>Compare layouts and justify a design</h2>
+<p>A <strong>topology</strong> is the way in which devices and links are arranged. For each topology, follow the path between two computers. Then ask which single fault can break this path.</p>
+<figure class="book-diagram"><a href="image/books/networks-q54-1.png"><img loading="lazy" src="image/books/networks-q54-1.png" alt="Bus topology. All computers use one main cable, the backbone. It has a terminator at both ends."></a><figcaption>Bus topology. All computers use one main cable, the backbone. It has a terminator at both ends.</figcaption></figure>
+<p>A bus can work with little cable. But a fault in the backbone can affect the whole network. All computers share one cable, so the network can also become slow.</p>
+<figure class="book-diagram"><a href="image/books/networks-q54-2.png"><img loading="lazy" src="image/books/networks-q54-2.png" alt="Star topology. Each computer has its own link to the switch in the centre."></a><figcaption>Star topology. Each computer has its own link to the switch in the centre.</figcaption></figure>
+<p>If one link breaks, only one computer loses the network. If the device in the centre fails, the whole star stops. Each computer has its own link. So it is easier to add a computer and to find a fault.</p>
+<figure class="book-diagram"><a href="image/books/networks-q54-3.png"><img loading="lazy" src="image/books/networks-q54-3.png" alt="Tree topology. A device at a higher level connects groups of computers."></a><figcaption>Tree topology. A device at a higher level connects groups of computers.</figcaption></figure>
+<p>A tree is good for a place with departments. If the link of one branch breaks, one department can lose the network. If a device near the <strong>root</strong> (the top) fails, many branches can lose the network.</p>
+<h3>Worked campus decision</h3>
+<p>A campus has three blocks. The lab has 70 computers, the office has 15 and the library has 10. The lab is 60 m from the office and 130 m from the library. Most requests come from the lab. So put the server in the lab. Then less data has to travel between the buildings. Put one switch in each block. The question says that a copper cable can be 100 m long at most. So the link of 60 m can be copper. The link of 130 m is too long for copper. It needs a suitable device in between or another medium, such as fibre.</p>
+<p>Read what the question wants. It can ask for the smallest total length of cable. Then compare the possible layouts with all distances that are given. It can ask for direct connections to a central server. Then draw a star and give the reason. Write the distances and the devices in the drawing. Sometimes the question says nothing about the traffic. Then the block with the most computers is a useful clue for the server.</p>
+<h2>Protocols and the Web</h2>
+<table>
+<thead><tr><th scope="col">Protocol or service</th><th scope="col">What it is for</th></tr></thead>
+<tbody>
+<tr><td>Hypertext Transfer Protocol (HTTP) and its secure form (HTTPS)</td><td>Asks for web pages and carries them. HTTPS encrypts the data, so others cannot read it. It also checks the identity of the server.</td></tr>
+<tr><td>File Transfer Protocol (FTP)</td><td>Copies files from one computer to another.</td></tr>
+<tr><td>Point-to-Point Protocol (PPP)</td><td>Carries network data over a direct link between two points.</td></tr>
+<tr><td>Simple Mail Transfer Protocol (SMTP) and Post Office Protocol version 3 (POP3)</td><td>SMTP sends email or passes it on. POP3 gets the messages from a mailbox.</td></tr>
+<tr><td>Transmission Control Protocol / Internet Protocol (TCP/IP)</td><td>A group of protocols for the Internet. TCP makes the transport reliable. IP does the addressing.</td></tr>
+<tr><td>TELNET</td><td>Login to a computer far away, with text commands. Normally the data is not encrypted.</td></tr>
+<tr><td>Voice over Internet Protocol (VoIP)</td><td>Carries voice in digital form over IP networks.</td></tr>
+</tbody>
+</table>
+<p>A <strong>website</strong> is a group of pages that belong together. A <strong>browser</strong> asks for the pages and shows them. A <strong>web server</strong> sends the pages and other files. <strong>Hosting</strong> means that the files are kept on a server that is connected to the Internet. The address of a page is its <strong>uniform resource locator (URL)</strong>. Take the URL <code>https://school.example/results/index.html</code>. The first part, the <strong>scheme</strong>, is HTTPS. The host is school.example. The rest is the path. It tells where the page is on the server.</p>
+<p><strong>HyperText Markup Language (HTML)</strong> describes the parts of a web page, such as headings and links. <strong>Extensible Markup Language (XML)</strong> organises and exchanges data. Its tags describe the data. For example, a browser uses HTML to show a page with results. Two programs can use XML to exchange the same results.</p>
+<aside class="learn-pitfall"><strong>Common mistake</strong><p>First find out what must be connected. PCs in one room usually need a switch. Two different networks need a router. If the signal is too weak, use a repeater. If the signal must change its form for the link, use a modem. The words “connect computers” alone do not tell you which device is right.</p></aside>
+<h2>Quick revision</h2>
+<ul class="learn-summary"><li>For each message, name the sender, the medium, the protocol and the receiver.</li><li>Change bytes to bits before you calculate the time.</li><li>Choose the topology, the medium and the devices from the facts in the question.</li><li>The Internet is the network. The Web is a service on it. SMTP sends email, and POP3 gets email.</li></ul>

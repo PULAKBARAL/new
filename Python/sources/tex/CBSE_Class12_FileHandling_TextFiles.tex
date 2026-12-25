@@ -1,0 +1,2550 @@
+%=====================================================================
+%  CBSE Class XII - Computer Science (083)
+%  FILE HANDLING - TEXT FILES
+%  Complete Board-Pattern Question Bank with Answers
+%=====================================================================
+\documentclass[11pt,a4paper,oneside]{report}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[scaled=0.90]{helvet}
+\usepackage{courier}
+\usepackage{microtype}
+\usepackage[a4paper,top=2.4cm,bottom=2.4cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{listings}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+
+\tcbuselibrary{skins,breakable}
+
+%---------------------------------------------------------------------
+\definecolor{cbseblue}{RGB}{20,70,130}
+\definecolor{cbsegrey}{RGB}{95,95,95}
+\definecolor{ansgreen}{RGB}{10,100,60}
+\definecolor{codebg}{RGB}{246,246,240}
+\definecolor{outbg}{RGB}{237,242,247}
+\definecolor{filebg}{RGB}{252,247,232}
+\definecolor{kwcol}{RGB}{150,20,110}
+\definecolor{strcol}{RGB}{160,60,20}
+\definecolor{comcol}{RGB}{100,110,100}
+\definecolor{rulecol}{RGB}{200,205,212}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{cbseblue}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{18pt}{9pt}
+
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries\color{cbseblue!85!black}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{10pt}{4pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small\textcolor{cbsegrey}{Class XII CS (083) $\cdot$ File Handling}}
+\fancyhead[R]{\small\textcolor{cbsegrey}{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+
+%---------------------------------------------------------------------
+\lstdefinestyle{py}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{kwcol}\bfseries,
+  stringstyle=\color{strcol},
+  commentstyle=\color{comcol}\itshape,
+  showstringspaces=false,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  frame=leftline, framerule=1.1pt, rulecolor=\color{rulecol},
+  framexleftmargin=4pt, xleftmargin=10pt,
+  backgroundcolor=\color{codebg},
+  aboveskip=6pt, belowskip=6pt
+}
+\lstdefinestyle{outsty}{
+  basicstyle=\ttfamily\small, columns=fullflexible, keepspaces=true,
+  breaklines=true,
+  frame=leftline, framerule=1.1pt, rulecolor=\color{rulecol},
+  framexleftmargin=4pt, xleftmargin=10pt,
+  backgroundcolor=\color{outbg},
+  aboveskip=6pt, belowskip=6pt
+}
+\lstdefinestyle{filesty}{
+  basicstyle=\ttfamily\small, columns=fullflexible, keepspaces=true,
+  breaklines=true,
+  frame=leftline, framerule=1.1pt, rulecolor=\color{rulecol},
+  framexleftmargin=4pt, xleftmargin=10pt,
+  backgroundcolor=\color{filebg},
+  aboveskip=6pt, belowskip=6pt
+}
+
+\lstnewenvironment{code}{\lstset{style=py}}{}
+\lstnewenvironment{pyout}{\lstset{style=outsty}}{}
+\lstnewenvironment{filebox}{\lstset{style=filesty}}{}
+
+\newcommand{\py}[1]{\texttt{#1}}
+
+%---------------------------------------------------------------------
+\newcounter{qnum}
+
+\newenvironment{question}[1][]
+  {\needspace{4\baselineskip}%
+   \refstepcounter{qnum}%
+   \par\medskip\noindent
+   \textbf{\textcolor{cbseblue}{Q\,\arabic{qnum}}}%
+   \ifx\relax#1\relax\else{\ \small\textcolor{cbsegrey}{[#1]}}\fi
+   \hspace{0.6em}\ignorespaces}
+  {\par}
+
+\newenvironment{answer}
+  {\par\smallskip\noindent
+   \textbf{\textcolor{ansgreen}{Ans.}}\hspace{0.6em}\ignorespaces}
+  {\par\smallskip
+   \noindent\textcolor{rulecol}{\rule{\linewidth}{0.4pt}}\par\smallskip}
+
+\newtcolorbox{scopebox}[1]{
+  enhanced, breakable, colback=cbseblue!4, colframe=cbseblue!55,
+  boxrule=0.6pt, arc=2pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+  fonttitle=\bfseries\small\color{cbseblue}, title={#1},
+  coltitle=cbseblue, colbacktitle=cbseblue!12
+}
+
+\setlist[enumerate]{itemsep=1pt,topsep=3pt,parsep=0pt}
+\setlist[itemize]{itemsep=1pt,topsep=3pt,parsep=0pt,leftmargin=1.4em}
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{1}
+
+%=====================================================================
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{2.0cm}
+{\Large\bfseries\color{cbsegrey} CENTRAL BOARD OF SECONDARY EDUCATION\par}
+\vspace{3mm}
+{\large\color{cbsegrey} Computer Science (083) $\cdot$ Class XII\par}
+\vspace{14mm}
+{\color{cbseblue}\rule{\linewidth}{1.6pt}}
+\vspace{7mm}
+
+{\Huge\bfseries\color{cbseblue} FILE HANDLING\par}
+\vspace{4mm}
+{\LARGE\bfseries Text Files\par}
+\vspace{7mm}
+{\color{cbseblue}\rule{\linewidth}{1.6pt}}
+
+\vspace{13mm}
+{\LARGE\bfseries Complete Board-Pattern Question Bank\par}
+\vspace{3mm}
+{\Large with Answers\par}
+\vspace{6mm}
+{\large\itshape Every question type set in the board examination\par}
+
+\vspace{14mm}
+\begin{minipage}{0.86\linewidth}
+\centering\small
+Objective (MCQ) $\cdot$ Assertion--Reason $\cdot$ Very short answer $\cdot$
+Distinguish-between $\cdot$ Predict the output $\cdot$ Find the error
+$\cdot$ 2- and 3-mark programs $\cdot$ 5-mark and case-based questions\\[3mm]
+Restricted to \textbf{text files} only. Binary files and CSV files are
+covered separately.\\[3mm]
+Every program in this book has been executed on CPython~3 against the
+sample files given overleaf, and every output shown is the actual output
+produced.
+\end{minipage}
+
+\vfill
+{\small\color{cbsegrey} A Revision Resource for Students and Teachers\par}
+\vspace{2mm}
+{\small\color{cbsegrey}\today\par}
+\end{titlepage}
+
+%---------------------------------------------------------------------
+\section{Syllabus Scope and How to Use This Book}
+\markboth{Syllabus Scope}{}
+
+\begin{scopebox}{Prescribed curriculum --- Unit II: Computational Thinking and Programming--2}
+\textbf{File handling:} need for a data file; types of file --- text file,
+binary file and CSV file.\\[2mm]
+\textbf{Text file:} opening a text file in different modes
+(\py{'r'}, \py{'r+'}, \py{'w'}, \py{'w+'}, \py{'a'}, \py{'a+'}); closing a
+text file; opening a file using the \py{with} clause; writing and appending
+data to a text file using \py{write()} and \py{writelines()}; reading from a
+text file using \py{read()}, \py{readline()} and \py{readlines()};
+\py{seek()} and \py{tell()} methods; manipulation of data in a text file.
+\end{scopebox}
+
+\subsection*{The two sample files used throughout}
+Unless a question states otherwise, every program in this book refers to one
+of the two files below. Create them once and keep them in the same folder as
+your programs.
+
+\textbf{\py{POEM.TXT}} --- 4 lines, 125 characters:
+\begin{filebox}
+The woods are lovely dark and deep
+But I have promises to keep
+And miles to go before I sleep
+And miles to go before I sleep
+\end{filebox}
+
+\textbf{\py{STORY.TXT}} --- 5 lines, 109 characters:
+\begin{filebox}
+A quick brown fox
+jumps over the lazy dog.
+An apple a day keeps
+the doctor away.
+Books are our best friends.
+\end{filebox}
+Each line, including the last, ends with a newline character.
+
+\subsection*{Composition of this book}
+\begin{center}
+\begin{tabular}{@{}clcc@{}}
+\toprule
+\textbf{Section} & \textbf{Question type} & \textbf{Marks each} &
+\textbf{Count}\\
+\midrule
+A & Multiple choice / fill in the blank      & 1     & 15\\
+B & Assertion--Reason                        & 1     & 6\\
+C & Very short answer                        & 1--2  & 12\\
+D & Distinguish between / theory             & 2     & 8\\
+E & Predict the output                       & 2--3  & 8\\
+F & Find and correct the errors              & 2--3  & 5\\
+G & Short programs (functions)               & 2--3  & 16\\
+H & Long answer and case-based               & 4--5  & 8\\
+\midrule
+  & \textbf{Total}                           &       & \textbf{78}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Where file handling appears in the board paper}
+Text-file handling is almost always examined in three places at once: one
+objective question in Section A, one output or error question in the middle
+sections, and one 3-mark function in the programming section. The 3-mark
+function is the most predictable mark in the whole unit --- it is nearly
+always \emph{``write a function to count \dots''} or \emph{``write a
+function to display \dots''} from a text file. Sections G and H of this book
+therefore carry the largest share of the questions.
+
+\subsection*{Two habits that protect marks}
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Always close the file}, or use \py{with}. A function that
+        opens a file and never closes it loses a mark even when the logic is
+        perfect.
+  \item \textbf{Read the question's counting rule exactly.} ``Count words''
+        and ``count words of more than four letters'' need different loops,
+        and ``lines starting with \py{'A'}'' is not the same as ``lines
+        starting with \py{'A'} or \py{'a'}''. State your assumption in a
+        comment if the question is silent.
+\end{enumerate}
+
+\newpage
+\section{Section A --- Multiple Choice Questions}
+\begin{question}[1]
+Which of the following modes will \textbf{erase} the existing contents of a
+file?
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{'r'}
+  \item \py{'a'}
+  \item \py{'w'}
+  \item \py{'a+'}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+\textbf{(c) \py{'w'}}. Opening a file in \py{'w'} mode truncates it to zero
+length. \py{'r'} only reads, while \py{'a'} and \py{'a+'} preserve the
+contents and add at the end. Note that \py{'w+'} also erases.
+\end{answer}
+
+\begin{question}[1]
+Which method returns the current position of the file pointer?
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{seek()}
+  \item \py{tell()}
+  \item \py{pos()}
+  \item \py{offset()}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+\textbf{(b) \py{tell()}}. It returns an integer giving the number of bytes
+from the beginning of the file. \py{seek()} \emph{moves} the pointer;
+\py{pos()} and \py{offset()} do not exist.
+\end{answer}
+
+\begin{question}[1]
+What does \py{readlines()} return?
+\begin{enumerate}[label=(\alph*)]
+  \item A string containing the whole file
+  \item A list of strings, one per line
+  \item A tuple of lines
+  \item A single line as a string
+\end{enumerate}
+\end{question}
+\begin{answer}
+\textbf{(b) A list of strings, one per line}, with the newline character
+retained at the end of each. \py{read()} gives option (a) and
+\py{readline()} gives option (d).
+\end{answer}
+
+\begin{question}[1]
+Which of the following raises a \py{FileNotFoundError} if the file does not
+already exist?
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{open("A.TXT","w")}
+  \item \py{open("A.TXT","a")}
+  \item \py{open("A.TXT","r")}
+  \item \py{open("A.TXT","w+")}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+\textbf{(c) \py{open("A.TXT","r")}}. The read modes \py{'r'} and \py{'r+'}
+require the file to exist. All the writing modes --- \py{'w'}, \py{'w+'},
+\py{'a'}, \py{'a+'} --- create the file if it is absent.
+\end{answer}
+
+\begin{question}[1]
+The default mode in which \py{open()} opens a file is:
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{'w'}
+  \item \py{'rb'}
+  \item \py{'a'}
+  \item \py{'r'}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+\textbf{(d) \py{'r'}}. \py{open("POEM.TXT")} is identical to
+\py{open("POEM.TXT","r")} --- text mode, reading only.
+\end{answer}
+
+\begin{question}[1]
+Which statement writes a list of strings to a file in a single call?
+\begin{enumerate}[label=(\alph*)]
+  \item \py{f.write(L)}
+  \item \py{f.writelines(L)}
+  \item \py{f.writeline(L)}
+  \item \py{f.writeall(L)}
+\end{enumerate}
+\end{question}
+\begin{answer}
+\textbf{(b) \py{f.writelines(L)}}. There is no \py{writeline()} or
+\py{writeall()} method, and \py{write()} accepts only a single string ---
+passing it a list raises a \py{TypeError}.
+\end{answer}
+
+\begin{question}[1]
+\py{f.write("Python")} returns:
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{None}
+  \item \py{True}
+  \item \py{6}
+  \item the string written
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+\textbf{(c) \py{6}}. \py{write()} returns the number of characters written,
+which is often ignored but is sometimes asked directly.
+\end{answer}
+
+\begin{question}[1]
+The advantage of opening a file with the \py{with} clause is that:
+\begin{enumerate}[label=(\alph*)]
+  \item the file opens faster
+  \item the file is closed automatically, even if an error occurs
+  \item the file can be opened in two modes at once
+  \item the file pointer is set to the end
+\end{enumerate}
+\end{question}
+\begin{answer}
+\textbf{(b)}. The \py{with} clause guarantees that the file is closed when
+the block ends, whether the block finishes normally or is interrupted by an
+exception. No explicit \py{close()} is then required.
+\end{answer}
+
+\begin{question}[1]
+Which of the following is \textbf{not} a valid file mode in Python?
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{'r+'}
+  \item \py{'a+'}
+  \item \py{'rw'}
+  \item \py{'w+'}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+\textbf{(c) \py{'rw'}}. There is no such mode. Simultaneous reading and
+writing is requested with the \py{+} suffix --- \py{'r+'}, \py{'w+'} or
+\py{'a+'}.
+\end{answer}
+
+\begin{question}[1]
+\py{f.seek(0)} places the file pointer at:
+\begin{enumerate}[label=(\alph*)]
+  \item the end of the file
+  \item the beginning of the file
+  \item the beginning of the current line
+  \item its present position
+\end{enumerate}
+\end{question}
+\begin{answer}
+\textbf{(b) the beginning of the file}. This is the usual way of rewinding
+a file so that it can be read a second time.
+\end{answer}
+
+\begin{question}[1]
+A text file stores data as \rule{2.5cm}{0.4pt}, whereas a binary file stores
+it as \rule{2.5cm}{0.4pt}.
+\end{question}
+\begin{answer}
+A text file stores data as \textbf{characters (ASCII/Unicode text,
+human-readable)}; a binary file stores it as \textbf{bytes --- exactly as
+held in memory, not human-readable}.
+\end{answer}
+
+\begin{question}[1]
+In a text file, each line ends with a special character called the
+\rule{3cm}{0.4pt} character, written in Python as \rule{1.5cm}{0.4pt}.
+\end{question}
+\begin{answer}
+The \textbf{newline} (or EOL, end-of-line) character, written as
+\py{\textbackslash n}.
+\end{answer}
+
+\begin{question}[1]
+Which of these will move the file pointer to the end of a text file?
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{f.seek(0,0)}
+  \item \py{f.seek(0,1)}
+  \item \py{f.seek(0,2)}
+  \item \py{f.seek(-1)}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+\textbf{(c) \py{f.seek(0,2)}}. The second argument is the reference point:
+0 = beginning (default), 1 = current position, 2 = end of file. Option (d)
+is invalid --- a negative offset from the beginning raises an error.
+\end{answer}
+
+\begin{question}[1]
+Consider \py{f = open("POEM.TXT")} followed by \py{f.read(5)}. What does it
+return?
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item the first 5 lines
+  \item the first 5 words
+  \item the first 5 characters
+  \item the 5th character
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+\textbf{(c) the first 5 characters}, that is \py{'The w'}. The argument to
+\py{read()} is a count of characters (bytes), never of lines or words.
+\end{answer}
+
+\begin{question}[1]
+When the end of a file has been reached, \py{readline()} returns:
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{None}
+  \item \py{0}
+  \item an empty string \py{''}
+  \item \py{EOFError}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+\textbf{(c) an empty string \py{''}}. This is what makes the idiom
+\py{while True: line = f.readline(); if line == "": break} work. Note that a
+\emph{blank} line in the file returns \py{'\textbackslash n'}, not \py{''},
+so the two are distinguishable.
+\end{answer}
+
+\newpage
+\section{Section B --- Assertion and Reason}
+
+\noindent
+In each question, two statements are given --- Assertion (A) and Reason (R).
+Choose the correct option:
+\begin{enumerate}[label=(\alph*)]
+  \item Both A and R are true, and R is the correct explanation of A.
+  \item Both A and R are true, but R is not the correct explanation of A.
+  \item A is true but R is false.
+  \item A is false but R is true.
+\end{enumerate}
+
+\begin{question}[1]
+\textbf{Assertion (A):} A file opened in \py{'a'} mode does not lose its
+existing contents.\\
+\textbf{Reason (R):} In append mode the file pointer is positioned at the
+end of the file.
+\end{question}
+\begin{answer}
+\textbf{(a)} --- Both are true and R correctly explains A. Because the
+pointer starts at the end, every \py{write()} adds after the existing data
+instead of overwriting it.
+\end{answer}
+
+\begin{question}[1]
+\textbf{Assertion (A):} \py{readlines()} returns a list.\\
+\textbf{Reason (R):} \py{readlines()} removes the newline character from
+the end of every line.
+\end{question}
+\begin{answer}
+\textbf{(c)} --- A is true but R is false. \py{readlines()} \emph{retains}
+the newline at the end of each line; that is why
+\py{['A quick brown fox\textbackslash n', \dots]} is produced. To remove it,
+\py{strip()} must be applied explicitly.
+\end{answer}
+
+\begin{question}[1]
+\textbf{Assertion (A):} It is good practice to open a file using the
+\py{with} clause.\\
+\textbf{Reason (R):} The \py{with} clause closes the file automatically
+even if an exception occurs inside the block.
+\end{question}
+\begin{answer}
+\textbf{(a)} --- Both are true and R is the correct explanation of A.
+\end{answer}
+
+\begin{question}[1]
+\textbf{Assertion (A):} \py{f.tell()} returns the number of lines read so
+far.\\
+\textbf{Reason (R):} The file pointer moves forward as data is read.
+\end{question}
+\begin{answer}
+\textbf{(d)} --- A is false but R is true. \py{tell()} returns the position
+of the pointer in \textbf{bytes} from the start of the file, not a count of
+lines. R is a true statement in itself, but it does not make A true.
+\end{answer}
+
+\begin{question}[1]
+\textbf{Assertion (A):} A text file can store data more compactly than a
+binary file.\\
+\textbf{Reason (R):} A text file stores data in human-readable character
+form.
+\end{question}
+\begin{answer}
+\textbf{(b)} --- Both A and R are true but R is not the correct explanation of A.
+A text file \emph{can} be smaller: the five records of a class take 54 bytes as
+lines of text but 139 bytes when each record is saved with \py{pickle.dump()}.
+A binary file is more compact for large numbers: 123456 occupies 6 characters in
+a text file but can be stored in 4 bytes. R tells us that people can read the
+file; it does not explain its size.
+\end{answer}
+
+\begin{question}[1]
+\textbf{Assertion (A):} \py{open("DATA.TXT","r")} will create the file if it
+does not exist.\\
+\textbf{Reason (R):} A file opened in \py{'w'} mode is created if it is not
+already present.
+\end{question}
+\begin{answer}
+\textbf{(d)} --- A is false but R is true. In \py{'r'} mode a missing file
+raises a \py{FileNotFoundError}; nothing is created. R states the behaviour
+of a different mode, which is true but does not apply to A. Remember the
+division: \py{'r'} and \py{'r+'} \emph{require} the file to exist;
+\py{'w'}, \py{'w+'}, \py{'a'} and \py{'a+'} create it if necessary.
+\end{answer}
+
+\newpage
+\section{Section C --- Very Short Answer Questions}
+\begin{question}[2]
+Why do we need data files? State two reasons.
+\end{question}
+\begin{answer}
+Variables and data structures live in RAM, which is volatile --- everything
+is lost the moment the program ends or the power fails.
+\begin{enumerate}[label=(\arabic*)]
+  \item A data file stores information \textbf{permanently} on secondary
+        storage, so it survives between runs of the program.
+  \item It allows large volumes of data to be entered once and reused, and
+        to be \textbf{shared} between different programs and users, instead
+        of being typed in afresh every time.
+\end{enumerate}
+\end{answer}
+
+\begin{question}[2]
+Name the three types of file supported in Python and state one use of each.
+\end{question}
+\begin{answer}
+\begin{itemize}
+  \item \textbf{Text file} --- stores data as readable characters, with each
+        line ending in \py{\textbackslash n}. Used for notes, program source,
+        logs and reports.
+  \item \textbf{Binary file} --- stores data as raw bytes exactly as held in
+        memory. Used for images, audio, and for saving Python objects with
+        the \py{pickle} module.
+  \item \textbf{CSV file} --- a text file in which fields on a line are
+        separated by commas. Used for exchanging tabular data between
+        programs such as spreadsheets and databases.
+\end{itemize}
+\end{answer}
+
+\begin{question}[1]
+What is a file pointer (file object)?
+\end{question}
+\begin{answer}
+A file object is the handle returned by \py{open()}. It represents the open
+file inside the program, and it keeps track of the \textbf{current position}
+in the file --- the point at which the next read or write will take place.
+All file methods (\py{read()}, \py{write()}, \py{seek()} and so on) are
+called on this object.
+\end{answer}
+
+\begin{question}[1]
+Why must a file be closed after use? State two reasons.
+\end{question}
+\begin{answer}
+\begin{enumerate}[label=(\arabic*)]
+  \item Data written to a file is first held in a memory buffer.
+        \py{close()} \textbf{flushes} the buffer to disk, so without it the
+        last part of the data may never actually be saved.
+  \item It releases the operating-system resources associated with the file
+        and removes the lock on it, making the file available to other
+        programs. An open file also cannot safely be reopened in a different
+        mode.
+\end{enumerate}
+\end{answer}
+
+\begin{question}[1]
+Write the statement to open the file \py{RESULT.TXT} for reading and writing
+without erasing its existing contents.
+\end{question}
+\begin{answer}
+\begin{code}
+f = open("RESULT.TXT", "r+")
+\end{code}
+\py{'r+'} opens for both reading and writing with the pointer at the
+beginning and the contents intact. \py{'w+'} would also allow both, but it
+would first erase everything. \py{'a+'} preserves the contents too, but
+positions the pointer at the end.
+\end{answer}
+
+\begin{question}[2]
+What is the significance of the \py{+} sign in a file mode?
+\end{question}
+\begin{answer}
+The \py{+} adds the missing capability, making the mode support
+\textbf{both} reading and writing. \py{'r'} alone can only read; \py{'r+'}
+can read and write. \py{'w'} alone can only write; \py{'w+'} can write and
+read. What the \py{+} does \emph{not} change is the mode's other behaviour
+--- \py{'w+'} still truncates the file, and \py{'a+'} still forces all
+writing to the end.
+\end{answer}
+
+\begin{question}[2]
+What will \py{f.seek(20)} do, and what will \py{f.tell()} return immediately
+afterwards?
+\end{question}
+\begin{answer}
+\py{f.seek(20)} moves the file pointer to the 20th byte from the beginning
+of the file --- that is, so that the next read starts with the 21st
+character. \py{f.tell()} will then return \textbf{20}.
+\end{answer}
+
+\begin{question}[1]
+\noindent The file \py{NOTES.TXT} is stored in the folder \py{DATA}, which is inside the current folder. Write the statement to open it for reading using a relative path.\par
+\end{question}
+\begin{answer}\sloppy
+\noindent \py{f = open(\textquotedbl{}DATA/NOTES.TXT\textquotedbl{}, \textquotedbl{}r\textquotedbl{})}\par
+\noindent The path starts from the current folder, so it is a relative path. A path that starts from the root, such as \py{C:/SCHOOL/DATA/NOTES.TXT}, is an absolute path.\par
+\end{answer}
+
+\begin{question}[2]
+What is an absolute path and a relative path? Give one example of each.
+\end{question}
+\begin{answer}
+An \textbf{absolute path} specifies the complete location of a file starting
+from the root of the drive, so it works from anywhere.
+Example: \py{"D:\textbackslash\textbackslash Class12\textbackslash\textbackslash POEM.TXT"}
+(or \py{"/home/student/POEM.TXT"} on Linux).
+
+A \textbf{relative path} specifies the location with respect to the current
+working directory, and is shorter but depends on where the program is run
+from. Example: \py{"POEM.TXT"} or \py{"data/POEM.TXT"}.
+
+In Windows paths the backslash must be doubled, or the string written as a
+raw string prefixed with \py{r}, because a single backslash begins an
+escape sequence.
+\end{answer}
+
+\begin{question}[2]
+Write a statement to open \py{POEM.TXT} using the \py{with} clause and read
+its entire contents into a variable \py{data}.
+\end{question}
+\begin{answer}
+\begin{code}
+with open("POEM.TXT", "r") as f:
+    data = f.read()
+\end{code}
+No \py{close()} is needed --- the file is closed automatically as soon as
+the indented block ends.
+\end{answer}
+
+\begin{question}[1]
+What does \py{f.read()} return when it is called a second time immediately
+after the first call?
+\end{question}
+\begin{answer}
+An \textbf{empty string} \py{''}. The first \py{read()} moves the file
+pointer to the end of the file, and there is nothing left to read. To read
+the file again, the pointer must first be rewound with \py{f.seek(0)}.
+\end{answer}
+
+\begin{question}[2]
+Differentiate between \py{f.read()} and \py{f.read(n)}.
+\end{question}
+\begin{answer}
+\py{f.read()} with no argument reads the \textbf{entire remaining} contents
+of the file from the current pointer position and returns them as one
+string.
+
+\py{f.read(n)} reads \textbf{at most \py{n} characters} and returns them as
+a string, leaving the pointer just after them. If fewer than \py{n}
+characters remain, it returns whatever is left. Note that \py{n} counts
+characters, so the newline character counts as one.
+\end{answer}
+
+\newpage
+\section{Section D --- Distinguish Between}
+
+\begin{question}[2]
+Differentiate between a text file and a binary file.
+\end{question}
+\begin{answer}
+\begin{center}
+\begin{tabular}{@{}p{0.20\linewidth}p{0.36\linewidth}p{0.36\linewidth}@{}}
+\toprule
+\textbf{Basis} & \textbf{Text file} & \textbf{Binary file}\\
+\midrule
+Storage form & Data stored as readable characters &
+Data stored as bytes, exactly as in memory\\
+Readability & Can be opened and read in any editor &
+Appears as meaningless symbols in an editor\\
+Line handling & Lines are separated by \py{\textbackslash n}, and a
+translation of the end-of-line marker may occur &
+No concept of lines; no translation takes place\\
+Extension & \py{.txt}, \py{.csv}, \py{.py} & \py{.dat}, \py{.jpg}, \py{.exe}\\
+Efficiency & Slower and larger for numeric data & Faster and more compact\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{answer}
+
+\begin{question}[3]
+Differentiate between \py{read()}, \py{readline()} and \py{readlines()},
+stating the return type of each.
+\end{question}
+\begin{answer}
+\begin{center}
+\begin{tabular}{@{}p{0.18\linewidth}p{0.16\linewidth}p{0.56\linewidth}@{}}
+\toprule
+\textbf{Method} & \textbf{Returns} & \textbf{Reads}\\
+\midrule
+\py{read()}      & string & The whole file (or \py{n} characters if a count
+is given) as one string\\
+\py{readline()}  & string & One line only, including its
+\py{\textbackslash n}; returns \py{''} at end of file\\
+\py{readlines()} & list   & All the remaining lines, as a list of strings,
+each keeping its \py{\textbackslash n}\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \py{STORY.TXT}: \py{read()} gives one 109-character string;
+\py{readline()} gives the first line complete with its newline; and
+\py{readlines()} gives a list of 5 strings.
+\end{answer}
+
+\begin{question}[2]
+Differentiate between \py{write()} and \py{writelines()}.
+\end{question}
+\begin{answer}
+\py{write(s)} takes a \textbf{single string} and writes it, returning the
+number of characters written. Passing it a list raises a \py{TypeError}.
+
+\py{writelines(L)} takes a \textbf{sequence of strings} (usually a list) and
+writes them one after another, returning \py{None}.
+
+The point most often missed: \textbf{neither method adds a newline}.
+\py{writelines(["A","B","C"])} produces \py{ABC} on one line. The
+\py{\textbackslash n} must be included in each string by the programmer.
+\end{answer}
+
+\begin{question}[2]
+Differentiate between \py{'w'} mode and \py{'a'} mode.
+\end{question}
+\begin{answer}
+\begin{center}
+\begin{tabular}{@{}p{0.24\linewidth}p{0.34\linewidth}p{0.34\linewidth}@{}}
+\toprule
+\textbf{Basis} & \py{'w'} \textbf{(write)} & \py{'a'} \textbf{(append)}\\
+\midrule
+Existing contents & Erased completely & Preserved\\
+Pointer on opening & At the beginning of the empty file & At the end of the
+existing data\\
+If the file is absent & Created & Created\\
+Typical use & Writing a fresh report each time & Adding entries to a log or
+a register\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{answer}
+
+\begin{question}[2]
+Differentiate between \py{'r+'} and \py{'w+'} mode.
+\end{question}
+\begin{answer}
+Both allow reading and writing. The differences:
+\begin{itemize}
+  \item \py{'r+'} \textbf{requires the file to exist} and raises a
+        \py{FileNotFoundError} otherwise; \py{'w+'} creates it.
+  \item \py{'r+'} \textbf{keeps the existing contents}; \py{'w+'} truncates
+        the file to zero length, so its read capability is useful only for
+        reading back what the same program has just written.
+\end{itemize}
+\end{answer}
+
+\begin{question}[5]
+Differentiate between \py{seek()} and \py{tell()}. Explain the parameters of
+\py{seek()} in detail, stating which combinations are permitted in text
+mode, and illustrate with a complete trace on \py{POEM.TXT}.
+\end{question}
+\begin{answer}
+\textbf{The basic distinction.} \py{seek()} \emph{moves} the file pointer;
+\py{tell()} only \emph{reports} where it is. \py{seek()} changes the state
+of the file object, \py{tell()} changes nothing.
+
+\begin{center}
+\begin{tabular}{@{}p{0.20\linewidth}p{0.36\linewidth}p{0.36\linewidth}@{}}
+\toprule
+\textbf{Basis} & \py{seek(offset, whence)} & \py{tell()}\\
+\midrule
+Purpose & Moves the pointer to a chosen position & Reports the pointer's
+present position\\
+Arguments & One or two (\py{offset} required, \py{whence} optional) & None\\
+Returns & The new position, as an integer & The current position, as an
+integer\\
+Effect on file & Changes where the next read or write happens & No effect\\
+Unit & Bytes from the reference point & Bytes from the start of the file\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection*{(a) \ The two parameters of \py{seek()}}
+
+\begin{code}
+f.seek(offset, whence)
+\end{code}
+
+\textbf{\py{offset}} --- how many bytes to move. It may be positive
+(forwards), zero, or negative (backwards), subject to the restrictions in
+part (c).
+
+\textbf{\py{whence}} --- the \emph{reference point} from which the offset is
+measured. It is optional and defaults to 0.
+
+\begin{center}
+\begin{tabular}{@{}clp{0.46\linewidth}@{}}
+\toprule
+\textbf{\py{whence}} & \textbf{Reference point} & \textbf{Meaning}\\
+\midrule
+\py{0} & Beginning of file (default) & Absolute position. \py{f.seek(10,0)}
+and \py{f.seek(10)} are identical --- go to byte 10.\\
+\py{1} & Current position & Relative move. \py{f.seek(5,1)} means ``move 5
+bytes forward from wherever I am''.\\
+\py{2} & End of file & Backward from the end. \py{f.seek(0,2)} means ``go to
+the very end''.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The constants \py{0}, \py{1} and \py{2} are also available as
+\py{os.SEEK\_SET}, \py{os.SEEK\_CUR} and \py{os.SEEK\_END} after
+\py{import os}, but the plain numbers are what the board expects.
+
+\subsubsection*{(b) \ The byte map of \py{POEM.TXT}}
+
+Every position is counted in \textbf{bytes from the start}, and the newline
+character occupies one byte like any other. This is the single most
+important idea in the whole topic --- it is why \py{tell()} returns 35 and
+not 34 after the first line has been read.
+
+\begin{center}
+\begin{tabular}{@{}clcc@{}}
+\toprule
+\textbf{Line} & \textbf{Text} & \textbf{Starts at byte} &
+\textbf{Length (with \py{\textbackslash n})}\\
+\midrule
+1 & The woods are lovely dark and deep & 0  & 35\\
+2 & But I have promises to keep        & 35 & 28\\
+3 & And miles to go before I sleep     & 63 & 31\\
+4 & And miles to go before I sleep     & 94 & 31\\
+\midrule
+  & \textbf{Total file size}           &    & \textbf{125}\\
+\bottomrule
+\end{tabular}
+\end{center}
+So byte 33 is the \py{'p'} of ``deep'', byte 34 is the
+\py{\textbackslash n} that ends line 1, and byte 35 is the \py{'B'} that
+begins line 2.
+
+\subsubsection*{(c) \ What text mode allows and forbids}
+
+This is the part most often got wrong. In \textbf{text mode}, a file is not
+a simple array of bytes --- character encoding may make one character occupy
+several bytes --- so Python refuses any seek it cannot perform reliably:
+
+\begin{center}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+\textbf{Call} & \textbf{Text mode} & \textbf{Result}\\
+\midrule
+\py{f.seek(10)} / \py{f.seek(10,0)} & Allowed & Absolute seeks always work\\
+\py{f.seek(0,1)}  & Allowed & Stays put; effectively a no-op\\
+\py{f.seek(0,2)}  & Allowed & Jumps to end of file\\
+\py{f.seek(5,1)}  & \textbf{Error} & \py{io.UnsupportedOperation}\\
+\py{f.seek(-5,2)} & \textbf{Error} & \py{io.UnsupportedOperation}\\
+\py{f.seek(-1)}   & \textbf{Error} & \py{ValueError: negative seek position}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Rule to memorise:} in text mode, \py{whence} may be 1 or 2
+\emph{only when \py{offset} is 0}. Any other relative move must be done by
+computing an absolute position and using \py{seek(n)}.
+
+\begin{code}
+# WRONG in text mode - raises io.UnsupportedOperation
+f.seek(5, 1)
+
+# RIGHT - compute the absolute position instead
+f.seek(f.tell() + 5)
+\end{code}
+This idiom --- \py{f.seek(f.tell() + n)} --- is the standard way of moving
+forward by \py{n} bytes in a text file, and it shows exactly why the two
+methods are taught together.
+
+In \textbf{binary mode} (\py{'rb'}) all combinations are legal:
+\py{f.seek(-10,2)} moves to byte 115 and reads the last ten bytes,
+\py{b'e I sleep\textbackslash n'}.
+
+\subsubsection*{(d) \ Complete worked trace on \py{POEM.TXT}}
+
+\begin{code}
+f = open("POEM.TXT")
+print(f.read(4))        # 'The '
+print(f.tell())         # 4
+f.seek(0)
+print(f.readline())     # the whole of line 1
+print(f.tell())         # 35
+print(f.seek(35))       # 35
+print(f.read(3))        # 'But'
+print(f.seek(0, 2))     # 125
+print(repr(f.read()))   # ''
+print(f.seek(0, 0))     # 0
+print(f.read(3))        # 'The'
+f.close()
+\end{code}
+
+\begin{center}
+\begin{tabular}{@{}llcl@{}}
+\toprule
+\textbf{Statement} & \textbf{Returns} & \textbf{\py{tell()} after} &
+\textbf{Why}\\
+\midrule
+\py{open("POEM.TXT")} & ---            & 0   & \py{'r'} mode starts at the beginning\\
+\py{f.read(4)}        & \py{'The '}    & 4   & 4 characters consumed\\
+\py{f.tell()}         & \py{4}         & 4   & Reporting only; no movement\\
+\py{f.seek(0)}        & \py{0}         & 0   & Rewound to the start\\
+\py{f.readline()}     & line 1         & 35  & 34 characters + the newline\\
+\py{f.seek(35)}       & \py{35}        & 35  & Absolute jump to the start of line 2\\
+\py{f.read(3)}        & \py{'But'}     & 38  & Confirms byte 35 begins line 2\\
+\py{f.seek(0, 2)}     & \py{125}       & 125 & Jump to end; the value is the file size\\
+\py{f.read()}         & \py{''}        & 125 & Nothing left to read\\
+\py{f.seek(0, 0)}     & \py{0}         & 0   & Back to the beginning\\
+\py{f.read(3)}        & \py{'The'}     & 3   & The file can now be read afresh\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Note the return value.} \py{seek()} is not a silent method --- it
+returns the new position, which is why \py{print(f.seek(0,2))} displays
+\py{125}. Many students assume it returns \py{None}.
+
+\subsubsection*{(e) \ Three things worth remembering}
+
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{\py{seek(0,2)} then \py{tell()} gives the file size.} This
+        is the standard way of finding how many bytes a file occupies
+        without reading it:
+\begin{code}
+f = open("POEM.TXT")
+f.seek(0, 2)
+print("Size =", f.tell(), "bytes")     # Size = 125 bytes
+f.close()
+\end{code}
+  \item \textbf{Seeking past the end is not an error.} \py{f.seek(500)} on a
+        125-byte file succeeds and returns 500; \py{tell()} then reports
+        500 and \py{read()} returns \py{''}. No exception is raised, so a
+        wrong offset fails silently --- which makes it a logical error, not
+        a runtime one.
+  \item \textbf{\py{seek(0)} is the cure for the exhausted-pointer bug.}
+        After \py{f.read()} the pointer sits at the end, so a following loop
+        finds nothing. \py{f.seek(0)} rewinds it and the file can be
+        processed a second time. This is the fix required in Q52 of this
+        book.
+\end{enumerate}
+\end{answer}
+
+\begin{question}[2]
+Differentiate between opening a file with \py{open()} and with the \py{with}
+clause.
+\end{question}
+\begin{answer}
+With a plain \py{open()} the programmer is responsible for calling
+\py{close()}. If an exception occurs between the two, \py{close()} is never
+reached, the buffer is not flushed and data may be lost.
+
+The \py{with} clause creates a context in which the file is closed
+\textbf{automatically} when the block ends, whether it ends normally or
+because of an error. It is shorter, safer and the recommended form.
+\begin{code}
+f = open("A.TXT")          #  with open("A.TXT") as f:
+data = f.read()            #      data = f.read()
+f.close()                  #  (closed automatically)
+\end{code}
+\end{answer}
+
+\begin{question}[2]
+What is the difference between a blank line in a file and the end of the
+file, as far as \py{readline()} is concerned?
+\end{question}
+\begin{answer}
+A \textbf{blank line} in the file returns the string
+\py{'\textbackslash n'}, which has length 1 and is treated as \py{True} in a
+condition.
+
+The \textbf{end of the file} returns the empty string \py{''}, which has
+length 0 and is treated as \py{False}.
+
+This is why the loop below stops only at the true end of the file and not at
+the first blank line:
+\begin{code}
+while True:
+    line = f.readline()
+    if line == "":      # end of file, not a blank line
+        break
+\end{code}
+\end{answer}
+
+\newpage
+\section{Section E --- Predict the Output}
+\noindent
+All the questions in this section refer to \py{POEM.TXT} or \py{STORY.TXT}
+as printed at the beginning of this book.
+
+\begin{question}[3]
+Predict the output:
+\begin{code}
+f = open("POEM.TXT", "r")
+print(f.read(10))
+print(f.readline())
+print(f.tell())
+f.close()
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+The woods 
+are lovely dark and deep
+
+35
+\end{pyout}
+\textbf{Explanation.} \py{read(10)} takes the first ten characters,
+\py{'The woods '} --- note the trailing space, which is the tenth character.
+\py{readline()} then continues \emph{from where the pointer is}, so it
+returns the rest of that line only, together with its
+\py{\textbackslash n}. That newline plus the one supplied by \py{print()} is
+why a blank line appears before the 35. The first line is 34 characters plus
+the newline, so \py{tell()} reports 35.
+\end{answer}
+
+\begin{question}[3]
+Predict the output:
+\begin{code}
+f = open("POEM.TXT", "r")
+print(f.tell())
+print(f.read(3))
+print(f.tell())
+f.seek(0)
+print(f.readline())
+f.seek(4)
+print(f.read(5))
+f.close()
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+0
+The
+3
+The woods are lovely dark and deep
+
+woods
+\end{pyout}
+\textbf{Explanation.} The pointer starts at 0. After reading three
+characters it is at 3. \py{seek(0)} rewinds it, so \py{readline()} returns
+the whole first line. \py{seek(4)} then places the pointer just past
+\py{'The '}, and the next five characters are \py{'woods'}.
+\end{answer}
+
+\begin{question}[2]
+Predict the output:
+\begin{code}
+f = open("STORY.TXT")
+L = f.readlines()
+print(len(L))
+print(L[0])
+print(L[-1], end="")
+print(len(L[0]))
+f.close()
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+5
+A quick brown fox
+
+Books are our best friends.
+18
+\end{pyout}
+\textbf{Explanation.} There are five lines. \py{L[0]} still ends with
+\py{\textbackslash n}, so printing it produces a blank line after it, and
+its length is 18 --- the 17 visible characters plus the newline. \py{L[-1]}
+is the last line; \py{end=""} suppresses the extra blank line here.
+\end{answer}
+
+\begin{question}[2]
+Predict the output:
+\begin{code}
+f = open("POEM.TXT")
+print(f.readline(8))
+print(f.tell())
+print(f.readline())
+f.close()
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+The wood
+8
+s are lovely dark and deep
+
+\end{pyout}
+\textbf{Explanation.} \py{readline()} may be given a limit. It then stops at
+the newline \emph{or} after that many characters, whichever comes first ---
+here after 8 characters. The next \py{readline()} therefore returns only the
+remainder of the same line.
+\end{answer}
+
+\begin{question}[3]
+Predict the output:
+\begin{code}
+f = open("T.TXT", "w")
+f.write("Hello")
+f.write("World")
+f.write("\n")
+f.writelines(["Line1\n", "Line2\n"])
+f.writelines(["A", "B", "C"])
+f.close()
+print(repr(open("T.TXT").read()))
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+'HelloWorld\nLine1\nLine2\nABC'
+\end{pyout}
+\textbf{Explanation.} This is the single most instructive output in the
+chapter. \py{write()} adds \textbf{no newline of its own}, so \py{Hello} and
+\py{World} run together. \py{writelines()} adds none either --- the first
+call works only because each string already contains
+\py{\textbackslash n}, and the second call shows what happens when they do
+not: \py{ABC} appears on one line.
+\end{answer}
+
+\begin{question}[3]
+Predict the output:
+\begin{code}
+f = open("D.TXT", "w")
+f.write("First\n")
+f.close()
+
+f = open("D.TXT", "a")
+f.write("Second\n")
+f.close()
+print(repr(open("D.TXT").read()))
+
+f = open("D.TXT", "w")
+f.write("Third\n")
+f.close()
+print(repr(open("D.TXT").read()))
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+'First\nSecond\n'
+'Third\n'
+\end{pyout}
+\textbf{Explanation.} Opening in \py{'a'} mode preserves \py{First} and adds
+\py{Second} after it. Reopening the same file in \py{'w'} mode
+\textbf{destroys both} the moment \py{open()} is executed --- before any
+\py{write()} is even reached. This is the classic trap: the data is lost at
+open time, not at write time.
+\end{answer}
+
+\begin{question}[2]
+Predict the output:
+\begin{code}
+f = open("STORY.TXT")
+d = f.read()
+print(len(d))
+print(d.count("the"))
+print(len(d.split()))
+print(f.read())
+f.close()
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+109
+2
+22
+
+\end{pyout}
+\textbf{Explanation.} The file has 109 characters counting spaces and
+newlines. The lowercase substring \py{'the'} appears twice (in ``the lazy
+dog'' and ``the doctor away''); the capitalised \py{'The'} does not occur in
+this file. \py{split()} with no argument splits on all whitespace, giving 22
+words. The final \py{f.read()} returns an \textbf{empty string}, because the
+pointer is already at the end of the file --- which is why an apparently
+blank line is printed.
+\end{answer}
+
+\begin{question}[3]
+Predict the output:
+\begin{code}
+f = open("POEM.TXT")
+n = 0
+while True:
+    line = f.readline()
+    if line == "":
+        break
+    n = n + 1
+    print(n, line.strip())
+f.close()
+print("Total:", n)
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+1 The woods are lovely dark and deep
+2 But I have promises to keep
+3 And miles to go before I sleep
+4 And miles to go before I sleep
+Total: 4
+\end{pyout}
+\textbf{Explanation.} This is the standard ``read until end of file'' idiom.
+The loop stops when \py{readline()} returns \py{''}, which happens only at
+the true end of the file. \py{strip()} removes the trailing newline, so no
+blank lines appear between the numbered lines.
+\end{answer}
+
+\newpage
+\section{Section F --- Find and Correct the Errors}
+
+\begin{question}[2]
+The following code should display the contents of \py{POEM.TXT}, but it
+raises an error. Identify the error and correct it.
+\begin{code}
+f = open("POEM.TXT", "w")
+data = f.read()
+print(data)
+f.close()
+\end{code}
+\end{question}
+\begin{answer}
+\textbf{Error:} \py{io.UnsupportedOperation: not readable}. The file has
+been opened in \py{'w'} mode, which permits writing only. Worse, the
+\py{open()} call has already \textbf{erased the entire file} before the
+error is reached --- so this bug destroys data as well as failing.
+
+\textbf{Correction:}
+\begin{code}
+f = open("POEM.TXT", "r")     # 'r' for reading (or omit the mode)
+data = f.read()
+print(data)
+f.close()
+\end{code}
+\end{answer}
+
+\begin{question}[2]
+Identify and correct the errors:
+\begin{code}
+f = open("STORY.TXT")
+L = f.readlines()
+for line in L
+    print(line.strip())
+f.Close()
+\end{code}
+\end{question}
+\begin{answer}
+\begin{code}
+f = open("STORY.TXT")
+L = f.readlines()
+for line in L:            # colon added after the for header
+    print(line.strip())
+f.close()                 # method names are case sensitive: close, not Close
+\end{code}
+\textbf{Errors:} (1) the colon was missing after the \py{for} header --- a
+syntax error; (2) \py{f.Close()} raises an \py{AttributeError}, because
+Python identifiers are case sensitive and the method is \py{close()}.
+\end{answer}
+
+\begin{question}[3]
+The following function is meant to count the lines in a file, but it always
+prints 0. Find the error, name its type, and correct it.
+\begin{code}
+def countlines():
+    f = open("STORY.TXT", "r")
+    data = f.read()
+    count = 0
+    for line in f:
+        count = count + 1
+    print("Lines =", count)
+    f.close()
+\end{code}
+\end{question}
+\begin{answer}
+\textbf{Error type: logical error} --- the program runs and produces no
+error message, but the answer is wrong.
+
+\textbf{Reason:} \py{f.read()} has already consumed the whole file and left
+the pointer at the end. The \py{for} loop then finds nothing left to read,
+so its body never executes and \py{count} stays 0.
+
+\textbf{Two possible corrections:}
+\begin{code}
+def countlines():                    # (a) remove the stray read()
+    f = open("STORY.TXT", "r")
+    count = 0
+    for line in f:
+        count = count + 1
+    print("Lines =", count)
+    f.close()
+\end{code}
+\begin{code}
+def countlines():                    # (b) or rewind before looping
+    f = open("STORY.TXT", "r")
+    data = f.read()
+    f.seek(0)                        # pointer back to the beginning
+    count = 0
+    for line in f:
+        count = count + 1
+    print("Lines =", count)
+    f.close()
+\end{code}
+Either version prints \py{Lines = 5}. This ``file already exhausted'' bug is
+the most frequently set error question in the whole unit.
+\end{answer}
+
+\begin{question}[2]
+Identify the error:
+\begin{code}
+f = open("OUT.TXT", "w")
+L = ["Delhi\n", "Mumbai\n", "Chennai\n"]
+f.write(L)
+f.close()
+\end{code}
+\end{question}
+\begin{answer}
+\textbf{Error:} \py{TypeError: write() argument must be str, not list}.
+\py{write()} accepts a single string only.
+
+\textbf{Correction} --- use \py{writelines()} for a list:
+\begin{code}
+f = open("OUT.TXT", "w")
+L = ["Delhi\n", "Mumbai\n", "Chennai\n"]
+f.writelines(L)
+f.close()
+\end{code}
+Alternatively, loop and write each item: \py{for x in L: f.write(x)}.
+\end{answer}
+
+\begin{question}[3]
+The following code is intended to add a line to \py{LOG.TXT} without
+disturbing what is already in it, and then display the whole file. Find both
+errors.
+\begin{code}
+f = open("LOG.TXT", "w")
+f.write("New entry\n")
+print(f.read())
+f.close()
+\end{code}
+\end{question}
+\begin{answer}
+\textbf{Error 1 (logical):} \py{'w'} mode erases the existing contents. To
+add without disturbing them, \py{'a'} or \py{'a+'} must be used.
+
+\textbf{Error 2 (runtime):} \py{f.read()} on a file opened in a write-only
+mode raises \py{io.UnsupportedOperation} --- ``not readable''. Even in \py{'a+'}
+mode a bare \py{read()} would return an empty string, because after writing,
+the pointer sits at the end of the file --- so \py{seek(0)} is also needed.
+
+\textbf{Correction:}
+\begin{code}
+f = open("LOG.TXT", "a+")      # append, and allow reading
+f.write("New entry\n")
+f.seek(0)                      # rewind before reading back
+print(f.read())
+f.close()
+\end{code}
+\end{answer}
+
+\newpage
+\section{Section G --- Short Programs}
+\noindent
+These are the 2- and 3-mark functions that appear in every board paper.
+Learn the \emph{shape} of the solution --- open, loop, test, count or
+display, close --- and almost any variation can be produced in the
+examination hall.
+
+\begin{question}[2]
+Write a function to display the entire contents of \py{POEM.TXT} on the
+screen.
+\end{question}
+\begin{answer}
+\begin{code}
+def display():
+    f = open("POEM.TXT", "r")
+    data = f.read()
+    print(data)
+    f.close()
+\end{code}
+\begin{pyout}
+The woods are lovely dark and deep
+But I have promises to keep
+And miles to go before I sleep
+And miles to go before I sleep
+\end{pyout}
+Reading the whole file with \py{read()} is acceptable for a small file. For
+a large one, looping line by line uses far less memory:
+\py{for line in f: print(line, end="")}.
+\end{answer}
+
+\begin{question}[2]
+Write a function \py{COUNTLINES()} to count and display the number of lines
+in \py{STORY.TXT}.
+\end{question}
+\begin{answer}
+\begin{code}
+def COUNTLINES():
+    f = open("STORY.TXT", "r")
+    count = 0
+    for line in f:
+        count = count + 1
+    f.close()
+    print("Number of lines =", count)
+\end{code}
+\begin{pyout}
+Number of lines = 5
+\end{pyout}
+A one-line alternative is \py{count = len(f.readlines())}. Do \emph{not}
+call \py{f.read()} before the loop --- the pointer would then be at the end
+of the file and the count would come out as 0.
+\end{answer}
+
+\begin{question}[3]
+Write a function to count and display the number of words and the number of
+characters (with and without spaces) in \py{STORY.TXT}.
+\end{question}
+\begin{answer}
+\begin{code}
+def COUNTALL():
+    f = open("STORY.TXT", "r")
+    data = f.read()
+    f.close()
+
+    words = len(data.split())
+    with_sp = len(data)
+    without_sp = len(data.replace(" ", "").replace("\n", ""))
+
+    print("Words                    =", words)
+    print("Characters with spaces   =", with_sp)
+    print("Characters without spaces=", without_sp)
+\end{code}
+\begin{pyout}
+Words                    = 22
+Characters with spaces   = 109
+Characters without spaces= 87
+\end{pyout}
+\py{split()} with no argument splits on every kind of whitespace and ignores
+repeated spaces, so it counts words correctly even if the file has double
+spaces. The ``with spaces'' figure includes the newline characters, which is
+the usual convention unless the question says otherwise.
+\end{answer}
+
+\begin{question}[3]
+Write a function to count the number of vowels, consonants, uppercase
+letters, lowercase letters and spaces in \py{STORY.TXT}.
+\end{question}
+\begin{answer}
+\begin{code}
+def COUNTCHARS():
+    f = open("STORY.TXT", "r")
+    data = f.read()
+    f.close()
+
+    v = c = u = l = sp = 0
+    for ch in data:
+        if ch.isalpha():
+            if ch.lower() in "aeiou":
+                v = v + 1
+            else:
+                c = c + 1
+            if ch.isupper():
+                u = u + 1
+            else:
+                l = l + 1
+        elif ch == " ":
+            sp = sp + 1
+
+    print("Vowels     =", v)
+    print("Consonants =", c)
+    print("Uppercase  =", u)
+    print("Lowercase  =", l)
+    print("Spaces     =", sp)
+\end{code}
+\begin{pyout}
+Vowels     = 32
+Consonants = 52
+Uppercase  = 3
+Lowercase  = 81
+Spaces     = 17
+\end{pyout}
+\py{isalpha()} is essential --- without it, full stops and newlines would be
+counted as consonants. Applying \py{lower()} to the character makes the
+vowel test work for both cases in one comparison.
+\end{answer}
+
+\begin{question}[3]
+Write a function to count the lines in \py{STORY.TXT} that begin with the
+letter \py{'A'} or \py{'a'}.
+\end{question}
+\begin{answer}
+\begin{code}
+def COUNT_A():
+    f = open("STORY.TXT", "r")
+    count = 0
+    for line in f:
+        if line[0] == 'A' or line[0] == 'a':
+            count = count + 1
+    f.close()
+    print("Lines beginning with A/a =", count)
+\end{code}
+\begin{pyout}
+Lines beginning with A/a = 2
+\end{pyout}
+The two lines are \py{"A quick brown fox"} and \py{"An apple a day keeps"}.
+\py{line[0]} is safe here because no line is blank; if blank lines are
+possible, guard with \py{if len(line) > 0 and \dots}, or use
+\py{line.startswith(('A','a'))}.
+\end{answer}
+
+\begin{question}[3]
+Write a function to display all the lines of \py{STORY.TXT} that start with
+a vowel, and count them.
+\end{question}
+\begin{answer}
+\begin{code}
+def VOWEL_LINES():
+    f = open("STORY.TXT", "r")
+    count = 0
+    for line in f:
+        if line[0].lower() in "aeiou":
+            print(line, end="")
+            count = count + 1
+    f.close()
+    print("Total such lines =", count)
+\end{code}
+\begin{pyout}
+A quick brown fox
+An apple a day keeps
+Total such lines = 2
+\end{pyout}
+\py{end=""} is used in the \py{print()} because \py{line} already ends with
+a newline; omitting it would double-space the output.
+\end{answer}
+
+\begin{question}[3]
+Write a function to count how many times the word \py{"the"} occurs in
+\py{STORY.TXT}, ignoring case.
+\end{question}
+\begin{answer}
+\begin{code}
+def COUNT_THE():
+    f = open("STORY.TXT", "r")
+    data = f.read()
+    f.close()
+
+    count = 0
+    for word in data.split():
+        if word.lower() == "the":
+            count = count + 1
+    print('Occurrences of "the" =', count)
+\end{code}
+\begin{pyout}
+Occurrences of "the" = 2
+\end{pyout}
+\textbf{Important distinction.} This counts \py{"the"} as a whole
+\emph{word}. Writing \py{data.count("the")} instead would also count the
+\py{the} inside words such as ``there'' or ``other'', which is usually not
+what the question wants. Read the wording carefully: ``the word the'' means
+split into words first.
+\end{answer}
+
+\begin{question}[3]
+Write a function to display all the words of \py{STORY.TXT} that are longer
+than four characters.
+\end{question}
+\begin{answer}
+\begin{code}
+def LONGWORDS():
+    f = open("STORY.TXT", "r")
+    count = 0
+    for line in f:
+        for word in line.split():
+            if len(word) > 4:
+                print(word, end=" ")
+                count = count + 1
+    f.close()
+    print("\nTotal =", count)
+\end{code}
+\begin{pyout}
+quick brown jumps apple keeps doctor away. Books friends. 
+Total = 9
+\end{pyout}
+Note that \py{away.} and \py{friends.} carry a full stop, which counts
+towards the length. If punctuation is to be excluded, use
+\py{word = word.strip(".,!?")} before testing.
+\end{answer}
+
+\begin{question}[3]
+Write a function to display the lines of \py{STORY.TXT} that contain more
+than four words.
+\end{question}
+\begin{answer}
+\begin{code}
+def LONGLINES():
+    f = open("STORY.TXT", "r")
+    count = 0
+    for line in f:
+        if len(line.split()) > 4:
+            print(line, end="")
+            count = count + 1
+    f.close()
+    print("Number of such lines =", count)
+\end{code}
+\begin{pyout}
+jumps over the lazy dog.
+An apple a day keeps
+Books are our best friends.
+Number of such lines = 3
+\end{pyout}
+Each of the three lines shown has exactly five words. The first line of the
+file has four words and the fourth has three, so neither qualifies ---
+\py{> 4} is a strict inequality, and a line of exactly four words is
+excluded.
+\end{answer}
+
+\begin{question}[3]
+Write a function to count the lines in \py{POEM.TXT} that contain the word
+\py{"miles"}.
+\end{question}
+\begin{answer}
+\begin{code}
+def COUNT_MILES():
+    f = open("POEM.TXT", "r")
+    count = 0
+    for line in f:
+        if "miles" in line.split():
+            count = count + 1
+    f.close()
+    print("Lines containing 'miles' =", count)
+\end{code}
+\begin{pyout}
+Lines containing 'miles' = 2
+\end{pyout}
+\py{split()} gives the list of words, so a line with only ``smiles'' is not
+counted. This counts \emph{lines}, not occurrences. If a line contained the
+word twice it would still add 1 --- which is exactly what ``count the lines''
+asks for.
+\end{answer}
+
+\begin{question}[3]
+Write a function to display the longest line of \py{STORY.TXT} along with
+its length.
+\end{question}
+\begin{answer}
+\begin{code}
+def LONGEST():
+    f = open("STORY.TXT", "r")
+    longest = ""
+    for line in f:
+        line = line.strip()            # drop the newline before measuring
+        if len(line) > len(longest):
+            longest = line
+    f.close()
+    print("Longest line :", longest)
+    print("Its length   :", len(longest))
+\end{code}
+\begin{pyout}
+Longest line : Books are our best friends.
+Its length   : 27
+\end{pyout}
+\py{strip()} must be applied before comparing lengths, otherwise the
+newline would add one to every line and the last line of a file that lacks a
+newline would be unfairly penalised.
+\end{answer}
+
+\begin{question}[3]
+Write a function to compute and display the average length of the words in
+\py{STORY.TXT}.
+\end{question}
+\begin{answer}
+\begin{code}
+def AVGLEN():
+    f = open("STORY.TXT", "r")
+    data = f.read()
+    f.close()
+
+    words = data.split()
+    total = 0
+    for w in words:
+        total = total + len(w)
+
+    print("Number of words     =", len(words))
+    print("Total characters    =", total)
+    print("Average word length =", round(total / len(words), 2))
+\end{code}
+\begin{pyout}
+Number of words     = 22
+Total characters    = 87
+Average word length = 3.95
+\end{pyout}
+The full stop at the end of a word is counted too. To count only the letters, use
+\py{len(w.strip('.'))}: then the total is 84 and the average is 3.82.
+\end{answer}
+
+\begin{question}[3]
+Write a function to copy all the lines of \py{STORY.TXT} that contain the
+word \py{"the"} into a new file \py{NEW.TXT}, and report how many lines were
+copied.
+\end{question}
+\begin{answer}
+\begin{code}
+def COPYLINES():
+    f = open("STORY.TXT", "r")
+    g = open("NEW.TXT", "w")
+    count = 0
+    for line in f:
+        if "the" in line.lower().split():
+            g.write(line)
+            count = count + 1
+    f.close()
+    g.close()
+    print(count, "lines copied to NEW.TXT")
+\end{code}
+\begin{pyout}
+2 lines copied to NEW.TXT
+\end{pyout}
+\py{NEW.TXT} then contains:
+\begin{filebox}
+jumps over the lazy dog.
+the doctor away.
+\end{filebox}
+\py{split()} gives the list of words, so a line with ``there'' but not
+``the'' is not copied. \textbf{Both} files must be closed. Note that the source
+is opened in \py{'r'} and the destination in \py{'w'} --- opening the destination in
+\py{'a'} instead would keep appending on every run.
+\end{answer}
+
+\begin{question}[3]
+Write a function to remove all the blank lines from a text file
+\py{B.TXT}.
+\end{question}
+\begin{answer}
+\begin{code}
+def REMOVEBLANK():
+    f = open("B.TXT", "r")
+    lines = f.readlines()        # read everything FIRST
+    f.close()
+
+    f = open("B.TXT", "w")       # now reopen and overwrite
+    for line in lines:
+        if line.strip() != "":
+            f.write(line)
+    f.close()
+    print("Blank lines removed")
+\end{code}
+If \py{B.TXT} originally contains \py{'one\textbackslash n\textbackslash
+ntwo\textbackslash n\textbackslash n\textbackslash nthree\textbackslash n'},
+it becomes:
+\begin{filebox}
+one
+two
+three
+\end{filebox}
+\textbf{The essential technique:} a text file cannot be edited in place.
+The whole content must be read into memory and the file closed
+\emph{before} it is reopened in \py{'w'} mode --- because that \py{open()}
+erases it. Reversing these two steps destroys the data.
+\end{answer}
+
+\begin{question}[3]
+Write a function to replace every occurrence of the word \py{"tea"} with
+\py{"coffee"} in a file \py{R.TXT}.
+\end{question}
+\begin{answer}
+\begin{code}
+def REPLACEWORD():
+    f = open("R.TXT", "r")
+    data = f.read()
+    f.close()
+
+    data = data.replace("tea", "coffee")
+    data = data.replace("Tea", "Coffee")   # handle the capitalised form
+
+    f = open("R.TXT", "w")
+    f.write(data)
+    f.close()
+    print("Replacement done")
+\end{code}
+If \py{R.TXT} contains \py{I like tea. Tea is good.} it becomes:
+\begin{filebox}
+I like coffee. Coffee is good.
+\end{filebox}
+The same read-close-reopen-write pattern as the previous question. Note that
+\py{replace()} is case sensitive, which is why two calls are needed.
+\end{answer}
+
+\begin{question}[3]
+Write a function to count the frequency of each word in \py{STORY.TXT} using
+a dictionary.
+\end{question}
+\begin{answer}
+\begin{code}
+def WORDFREQ():
+    f = open("STORY.TXT", "r")
+    d = {}
+    for line in f:
+        for w in line.lower().split():
+            w = w.strip(".,")            # remove trailing punctuation
+            d[w] = d.get(w, 0) + 1
+    f.close()
+
+    for key in d:
+        if d[key] > 1:                   # show only repeated words
+            print(key, ":", d[key])
+\end{code}
+\begin{pyout}
+a : 2
+the : 2
+\end{pyout}
+\py{d.get(w, 0) + 1} is the standard frequency idiom: it supplies 0 the
+first time a word is seen, so no \py{KeyError} can occur. Converting to
+lowercase and stripping punctuation ensures that \py{"Books"} and
+\py{"books"}, or \py{"dog."} and \py{"dog"}, are not counted as different
+words.
+\end{answer}
+
+\newpage
+\section{Section H --- Long Answer and Case-Based Questions}
+\begin{question}[4]
+A text file \py{DIARY.TXT} contains the following four lines:
+\begin{filebox}
+I am happy today
+Me and my friend went out
+I think I will read
+my day was good
+\end{filebox}
+Write a function \py{COUNT\_IM()} to count and display the number of times
+the words \py{"I"}, \py{"Me"} and \py{"My"} (in any case) occur in the file.
+\end{question}
+\begin{answer}
+\begin{code}
+def COUNT_IM():
+    f = open("DIARY.TXT", "r")
+    data = f.read()
+    f.close()
+
+    ci = cme = cmy = 0
+    for word in data.split():
+        w = word.lower()
+        if w == "i":
+            ci = ci + 1
+        elif w == "me":
+            cme = cme + 1
+        elif w == "my":
+            cmy = cmy + 1
+
+    print("I  =", ci)
+    print("Me =", cme)
+    print("My =", cmy)
+\end{code}
+\begin{pyout}
+I  = 3
+Me = 1
+My = 2
+\end{pyout}
+Converting each word to lowercase once, and comparing against lowercase
+targets, is far shorter than testing \py{"My"} and \py{"my"} separately.
+Whole-word comparison with \py{==} is used rather than \py{in}, so that the
+\py{I} inside ``friend'' is not counted.
+\end{answer}
+
+\begin{question}[5]
+Write a menu-driven program that offers the user the following options for
+the file \py{POEM.TXT}, and carries out the chosen one:
+\begin{enumerate}[label=(\arabic*)]
+  \item Display the file
+  \item Count the lines
+  \item Count the words
+  \item Count the characters
+\end{enumerate}
+\end{question}
+\begin{answer}
+\begin{code}
+def MENU():
+    print("1. Display the file")
+    print("2. Count the lines")
+    print("3. Count the words")
+    print("4. Count the characters")
+    ch = int(input("Enter your choice (1-4): "))
+
+    f = open("POEM.TXT", "r")
+    L = f.readlines()          # read once; reuse for every option
+    f.close()
+
+    if ch == 1:
+        for line in L:
+            print(line, end="")
+    elif ch == 2:
+        print("Lines =", len(L))
+    elif ch == 3:
+        total = 0
+        for line in L:
+            total = total + len(line.split())
+        print("Words =", total)
+    elif ch == 4:
+        total = 0
+        for line in L:
+            total = total + len(line)
+        print("Characters =", total)
+    else:
+        print("Invalid choice")
+\end{code}
+\begin{pyout}
+Choice 2  ->  Lines = 4
+Choice 3  ->  Words = 27
+Choice 4  ->  Characters = 125
+\end{pyout}
+\textbf{Design point.} The file is opened once, before the \py{if} ladder,
+and its contents held in the list \py{L}. Opening it separately inside every
+branch would work but is wasteful, and it is the commonest structural
+weakness in student answers to this question. The character count of 125
+includes the four newline characters.
+\end{answer}
+
+\begin{question}[4]
+Write a function to determine the size of a text file in bytes without using
+any library other than the file methods themselves.
+\end{question}
+\begin{answer}
+\begin{code}
+def FILESIZE():
+    f = open("POEM.TXT", "r")
+    f.seek(0, 2)               # move to the end of the file
+    size = f.tell()            # the position IS the size
+    f.close()
+    print("Size =", size, "bytes")
+\end{code}
+\begin{pyout}
+Size = 125 bytes
+\end{pyout}
+\textbf{The idea.} Since \py{tell()} reports the distance from the beginning
+of the file, moving to the end and asking where you are gives the total
+length. \py{seek(0, 2)} is one of only two non-zero-\py{whence} seeks
+permitted in text mode; \py{f.seek(-10, 2)} would raise
+\py{io.UnsupportedOperation}.
+
+An alternative is \py{size = len(open("POEM.TXT").read())}, but that loads
+the whole file into memory, so the \py{seek}/\py{tell} method is preferred
+for large files.
+\end{answer}
+
+\begin{question}[4]
+Write a function to count the lines of \py{POEM.TXT} that end with the
+letter \py{'p'}.
+\end{question}
+\begin{answer}
+\begin{code}
+def ENDS_WITH_P():
+    f = open("POEM.TXT", "r")
+    count = 0
+    for line in f:
+        line = line.strip()           # remove the trailing newline first
+        if line.endswith("p"):
+            count = count + 1
+    f.close()
+    print("Lines ending with 'p' =", count)
+\end{code}
+\begin{pyout}
+Lines ending with 'p' = 4
+\end{pyout}
+\textbf{The trap.} Without \py{strip()}, the last character of every line is
+\py{\textbackslash n} and not \py{'p'}, so the answer would come out as 0.
+Whenever a question asks about the \emph{end} of a line, strip it first.
+\py{line[-1] == "p"} after stripping works equally well.
+\end{answer}
+
+\begin{question}[5]
+\textbf{Case study.} A school stores its student records in a text file
+\py{STU.TXT}, one record per line, in the form
+\py{rollno,name,marks}:
+\begin{filebox}
+1,Aarav,78
+2,Diya,92
+3,Kabir,65
+\end{filebox}
+Write functions to:
+\begin{enumerate}[label=(\alph*)]
+  \item append a new record entered by the user;
+  \item display the names of all students who scored more than 75;
+  \item compute and display the average marks of the class.
+\end{enumerate}
+\end{question}
+\begin{answer}
+\begin{code}
+def ADDRECORD():
+    roll  = input("Enter roll number: ")
+    name  = input("Enter name: ")
+    marks = input("Enter marks: ")
+
+    f = open("STU.TXT", "a")            # 'a' preserves existing records
+    f.write(roll + "," + name + "," + marks + "\n")
+    f.close()
+    print("Record added")
+
+
+def TOPPERS():
+    f = open("STU.TXT", "r")
+    for line in f:
+        parts = line.strip().split(",")     # ['1', 'Aarav', '78']
+        if int(parts[2]) > 75:
+            print(parts[1], parts[2])
+    f.close()
+
+
+def AVERAGE():
+    f = open("STU.TXT", "r")
+    total = 0
+    n = 0
+    for line in f:
+        parts = line.strip().split(",")
+        total = total + int(parts[2])
+        n = n + 1
+    f.close()
+    if n > 0:
+        print("Average marks =", round(total / n, 2))
+    else:
+        print("No records found")
+\end{code}
+After appending the record \py{4,Meera,88}:
+\begin{pyout}
+Aarav 78
+Diya 92
+Meera 88
+Average marks = 80.75
+\end{pyout}
+\textbf{Three points that carry the marks.}
+\begin{enumerate}[label=(\arabic*)]
+  \item The record must be written with \py{'a'} mode and must end with
+        \py{\textbackslash n}; without the newline, the next record would be
+        joined onto the same line and the file would become unreadable.
+  \item \py{strip()} must come \emph{before} \py{split(",")}, otherwise the
+        last field would be \py{'78\textbackslash n'} and \py{int()} would
+        still work but string comparisons would not.
+  \item Everything read from a text file is a \textbf{string}. \py{parts[2]}
+        must be converted with \py{int()} before it can be compared or added
+        --- comparing \py{'78' > 75} raises a \py{TypeError}.
+\end{enumerate}
+\end{answer}
+
+\begin{question}[5]
+\textbf{Case study.} A library maintains \py{BOOKS.TXT}, one book per
+line, in the form \py{title\#author\#price}. Write functions to
+(a) display all books costing more than Rs.\ 500, and (b) create a new
+file \py{COSTLY.TXT} containing only those records.
+\end{question}
+\begin{answer}
+\begin{code}
+def SHOWCOSTLY():
+    f = open("BOOKS.TXT", "r")
+    for line in f:
+        rec = line.strip().split("#")
+        if float(rec[2]) > 500:
+            print("Title :", rec[0], "| Author:", rec[1],
+                  "| Price:", rec[2])
+    f.close()
+
+
+def MAKECOSTLYFILE():
+    f = open("BOOKS.TXT", "r")
+    g = open("COSTLY.TXT", "w")
+    count = 0
+    for line in f:
+        rec = line.strip().split("#")
+        if float(rec[2]) > 500:
+            g.write(line)              # write the ORIGINAL line, unchanged
+            count = count + 1
+    f.close()
+    g.close()
+    print(count, "records written to COSTLY.TXT")
+\end{code}
+\textbf{Points to note.} The delimiter here is \py{\#} rather than a comma,
+which is a common variation --- read the question and use whatever separator
+it specifies. \py{float()} is used for the price because it may carry
+paise. In the second function the \emph{original} \py{line} is written to
+the new file, not the reassembled \py{rec}; writing \py{rec} back would need
+the delimiter and newline to be added again by hand.
+\end{answer}
+
+\begin{question}[5]
+Explain, with a suitable example, why a text file cannot be modified ``in
+place'', and describe the standard technique used to update one.
+\end{question}
+\begin{answer}
+\textbf{Why in-place editing fails.} The lines of a text file are stored
+one after another with no gaps. If a line is replaced by a longer one, there
+is no room for the extra characters --- they would overwrite the beginning
+of the next line. If it is replaced by a shorter one, the leftover
+characters of the old line remain behind. There is no operation that
+``inserts'' or ``deletes'' bytes in the middle of a file.
+
+\textbf{The standard three-step technique:}
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Read} the entire file into memory (a string or a list of
+        lines) and \textbf{close} it.
+  \item \textbf{Modify} the data in memory --- delete, insert or change
+        whatever is required.
+  \item \textbf{Reopen} the file in \py{'w'} mode, which truncates it, and
+        \textbf{write} the modified data back.
+\end{enumerate}
+\begin{code}
+def UPDATE():
+    f = open("DATA.TXT", "r")
+    lines = f.readlines()          # step 1: read everything
+    f.close()                      #         and close
+
+    for i in range(len(lines)):    # step 2: modify in memory
+        if lines[i].strip() == "Delhi":
+            lines[i] = "New Delhi\n"
+
+    f = open("DATA.TXT", "w")      # step 3: truncate and rewrite
+    f.writelines(lines)
+    f.close()
+\end{code}
+\textbf{The critical ordering.} The file must be closed after step 1, before
+it is reopened in \py{'w'} mode in step 3 --- because that \py{open()}
+erases the file instantly. A program that opens it in \py{'w'} mode
+\emph{first} and only then tries to read the old contents will find nothing
+there, and the original data is unrecoverable.
+
+A safer variant used in practice writes to a temporary file and renames it
+afterwards, so that a crash midway does not destroy the original.
+\end{answer}
+
+\begin{question}[4]
+State the output and explain what the following program does. Assume
+\py{POEM.TXT} is as given at the start of this book.
+\begin{code}
+f = open("POEM.TXT", "r")
+L = f.readlines()
+f.close()
+
+d = {}
+for line in L:
+    n = len(line.split())
+    d[n] = d.get(n, 0) + 1
+
+print(d)
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+{7: 3, 6: 1}
+\end{pyout}
+\textbf{What it does.} It builds a frequency table of \emph{line lengths
+measured in words}: the key is a number of words and the value is how many
+lines have that many words.
+
+Checking against the file: ``The woods are lovely dark and deep'' has 7
+words, ``But I have promises to keep'' has 6, and each of the two ``And
+miles to go before I sleep'' lines has 7. So three lines have 7 words and
+one line has 6.
+
+The insertion order of a dictionary is preserved from Python 3.7, which is
+why 7 appears before 6 --- the first line encountered had 7 words.
+\end{answer}
+
+\newpage
+
+%=====================================================================
+\section{Board Paper Pattern --- CBSE Sample Paper 2026--27}
+\begin{scopebox}{How to use this section}
+These questions are \textbf{new}, written in the same format, marks and difficulty as the questions of the official \textbf{CBSE Sample Question Paper 2026--27} (Computer Science, 083) that test this chapter. None is copied from that paper. Every output shown was produced by running the code. After practising them, attempt the official paper and check it against CBSE's marking scheme:\\
+\url{https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/ComputerScience-SQP.pdf}\\ (marking scheme on the same site, cbseacademic.nic.in).
+\end{scopebox}
+\begin{center}\small\begin{tabular}{@{}clp{0.7\linewidth}@{}}\toprule
+\textbf{SQP Q} & \textbf{Marks} & \textbf{What that question asks for}\\\midrule
+22 & 2 & Option (B): explain two file-pointer methods with an example\\
+29 & 3 & Write a function that reads a text file (two alternatives)\\
+\bottomrule\end{tabular}\end{center}
+\noindent All three questions use this file, \py{story.txt}:
+\begin{filebox}
+The monsoon reached Kolkata early this year.
+Streets filled with water in minutes.
+the children made paper boats and sailed them in the lanes.
+The city slowed down but did not stop.
+\end{filebox}
+
+\begin{question}[2]
+\textit{\small (Pattern of SQP Q22)}\par\noindent
+Differentiate between \py{seek()} and \py{tell()} with an example.
+\end{question}
+\begin{answer}\sloppy
+\py{tell()} returns the current position of the file pointer, counted in bytes from the start of the file. \py{seek(n)} moves the file pointer to position $n$, so the next read or write starts there.
+\begin{code}
+f = open('story.txt', 'r')
+print(f.read(7))
+print(f.tell())
+f.seek(12)
+print(f.read(7))
+f.close()
+\end{code}
+\begin{pyout}
+The mon
+7
+reached
+\end{pyout}
+\end{answer}
+
+\begin{question}[3]
+\textit{\small (Pattern of SQP Q29)}\par\noindent
+(A) Write a function \py{ShowLong()} that displays the lines of \py{story.txt} that contain more than 7 words.
+
+\textbf{OR}
+
+(B) Write a function \py{CountThe()} that counts how many times the word \textit{the} occurs in \py{story.txt}, in any case, as a separate word.
+\end{question}
+\begin{answer}\sloppy
+(A)
+\begin{code}
+def ShowLong():
+    f = open('story.txt', 'r')
+    for line in f:
+        if len(line.split()) > 7:
+            print(line, end='')
+    f.close()
+
+ShowLong()
+\end{code}
+\begin{pyout}
+the children made paper boats and sailed them in the lanes.
+The city slowed down but did not stop.
+\end{pyout}
+(B)
+\begin{code}
+def CountThe():
+    f = open('story.txt', 'r')
+    count = 0
+    for word in f.read().split():
+        if word.lower() == 'the':
+            count += 1
+    f.close()
+    return count
+
+print(CountThe())
+\end{code}
+\begin{pyout}
+4
+\end{pyout}
+Comparing whole words means \textit{there} or \textit{them} is not counted.
+\end{answer}
+
+\begin{question}[3]
+\textit{\small (Pattern of SQP Q29)}\par\noindent
+Write a function \py{ShowStartT()} that displays the lines of \py{story.txt} that begin with \textit{T} or \textit{t}, followed by how many such lines there are.
+\end{question}
+\begin{answer}\sloppy
+\begin{code}
+def ShowStartT():
+    f = open('story.txt', 'r')
+    n = 0
+    for line in f:
+        if line[0] in 'Tt':
+            print(line, end='')
+            n += 1
+    f.close()
+    print('Lines starting with T:', n)
+
+ShowStartT()
+\end{code}
+\begin{pyout}
+The monsoon reached Kolkata early this year.
+the children made paper boats and sailed them in the lanes.
+The city slowed down but did not stop.
+Lines starting with T: 3
+\end{pyout}
+\end{answer}
+
+\needspace{8\baselineskip}
+\begin{question}[3]
+\textit{\small (Pattern of SQP Q29)}\par\noindent
+\noindent A text file \py{NEWS.TXT} contains:\par
+\begin{filebox}
+India won the match by 25 runs.
+The next match is on 14 March 2027.
+All tickets are sold.
+Fans from India and Nepal will attend.
+\end{filebox}
+\noindent (A) Write a function \py{ShowDigits()} that displays the lines of \py{NEWS.TXT} that contain at least one digit.\par
+\begin{center}\textbf{OR}\end{center}
+\noindent (B) Write a function \py{CountIndia()} that counts and displays the number of times the word \py{India} occurs in \py{NEWS.TXT}.\par
+\end{question}
+\begin{answer}\sloppy
+\noindent (A)\par
+\begin{code}
+def ShowDigits():
+    f = open("NEWS.TXT", "r")
+    for line in f:
+        found = False
+        for ch in line:
+            if ch.isdigit():
+                found = True
+        if found:
+            print(line.strip())
+    f.close()
+
+ShowDigits()
+\end{code}
+\begin{pyout}
+India won the match by 25 runs.
+The next match is on 14 March 2027.
+\end{pyout}
+\noindent {\small\textbf{Marks:} Opening the file ½. Reading the lines ½. Checking for a digit 1. Display ½. Closing the file ½.}\par
+\noindent (B)\par
+\begin{code}
+def CountIndia():
+    f = open("NEWS.TXT", "r")
+    words = f.read().split()
+    f.close()
+    count = 0
+    for w in words:
+        if w == "India":
+            count = count + 1
+    print("Number of times:", count)
+
+CountIndia()
+\end{code}
+\begin{pyout}
+Number of times: 2
+\end{pyout}
+\noindent {\small\textbf{Marks:} Opening the file ½. Reading and splitting 1. Counting 1. Display ½.}\par
+\end{answer}
+
+\needspace{8\baselineskip}
+\begin{question}[2]
+\noindent Write the output of the following code:\par
+\begin{code}
+f = open("DEMO.TXT", "w+")
+f.write("Digital India")
+print(f.tell())
+f.seek(8)
+print(f.read())
+f.close()
+\end{code}
+\end{question}
+\begin{answer}\sloppy
+\begin{pyout}
+13
+India
+\end{pyout}
+\noindent The 13 characters written move the file pointer to position 13. \py{seek(8)} moves it back to position 8, where the word \py{India} begins.\par
+\noindent {\small\textbf{Marks:} 1 mark for each correct line of output.}\par
+\end{answer}
+
+\needspace{8\baselineskip}
+\begin{question}[1]
+\noindent Which of the following opens the file using an \textbf{absolute path}?\par
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{open(\textquotedbl{}MARKS.TXT\textquotedbl{})}
+  \item \py{open(\textquotedbl{}DATA/MARKS.TXT\textquotedbl{})}
+  \item \py{open(\textquotedbl{}C:/SCHOOL/MARKS.TXT\textquotedbl{})}
+  \item \py{open(\textquotedbl{}../MARKS.TXT\textquotedbl{})}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}\sloppy
+\noindent (c) \py{open(\textquotedbl{}C:/SCHOOL/MARKS.TXT\textquotedbl{})}\par
+\noindent An absolute path starts from the root of the drive. The other three paths start from the current folder.\par
+\end{answer}
+
+
+\newpage
+\section{Appendix --- Quick Revision Reference}
+
+\subsection*{A.1 \ File modes at a glance}
+\begin{center}
+\begin{tabular}{@{}clcccl@{}}
+\toprule
+\textbf{Mode} & \textbf{Meaning} & \textbf{Read} & \textbf{Write} &
+\textbf{Erases?} & \textbf{Pointer / if absent}\\
+\midrule
+\py{'r'}  & Read only          & Yes & No  & No  & Start; error if absent\\
+\py{'r+'} & Read and write     & Yes & Yes & No  & Start; error if absent\\
+\py{'w'}  & Write only         & No  & Yes & Yes & Start; created\\
+\py{'w+'} & Write and read     & Yes & Yes & Yes & Start; created\\
+\py{'a'}  & Append only        & No  & Yes & No  & End; created\\
+\py{'a+'} & Append and read    & Yes & Yes & No  & End; created\\
+\bottomrule
+\end{tabular}
+\end{center}
+Add \py{'b'} for binary (\py{'rb'}, \py{'wb'}); the default is text mode,
+which may also be written \py{'t'}.
+
+\subsection*{A.2 \ Methods at a glance}
+\begin{center}
+\begin{tabular}{@{}p{0.24\linewidth}p{0.16\linewidth}p{0.52\linewidth}@{}}
+\toprule
+\textbf{Method} & \textbf{Returns} & \textbf{Action}\\
+\midrule
+\py{read()}       & str  & Whole remaining file as one string\\
+\py{read(n)}      & str  & At most \py{n} characters\\
+\py{readline()}   & str  & One line with its \py{\textbackslash n};
+\py{''} at end of file\\
+\py{readline(n)}  & str  & One line, or \py{n} characters, whichever first\\
+\py{readlines()}  & list & All remaining lines as a list of strings\\
+\py{write(s)}     & int  & Writes one string; returns characters written\\
+\py{writelines(L)}& None & Writes a sequence of strings; adds no newlines\\
+\py{seek(off, w)} & int  & Moves the pointer; \py{w} = 0 start, 1 current,
+2 end\\
+\py{tell()}       & int  & Current position in bytes from the start\\
+\py{flush()}      & None & Forces the buffer out to disk\\
+\py{close()}      & None & Flushes and closes the file\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{A.3 \ The four solution skeletons}
+Almost every 3-mark question is one of these four shapes.
+\begin{code}
+# 1. COUNT something, line by line
+f = open("FILE.TXT", "r")
+count = 0
+for line in f:
+    if <condition on line>:
+        count = count + 1
+f.close()
+print(count)
+
+# 2. COUNT something, character by character
+f = open("FILE.TXT", "r")
+data = f.read()
+f.close()
+count = 0
+for ch in data:
+    if <condition on ch>:
+        count = count + 1
+
+# 3. COPY selected lines to another file
+f = open("IN.TXT", "r")
+g = open("OUT.TXT", "w")
+for line in f:
+    if <condition>:
+        g.write(line)
+f.close()
+g.close()
+
+# 4. UPDATE a file (read, close, modify, reopen, write)
+f = open("FILE.TXT", "r")
+lines = f.readlines()
+f.close()
+<modify the list 'lines'>
+f = open("FILE.TXT", "w")
+f.writelines(lines)
+f.close()
+\end{code}
+
+\subsection*{A.4 \ Twelve mistakes that cost marks}
+\begin{enumerate}[label=\arabic*.]
+  \item Forgetting \py{f.close()} --- or forgetting to close the
+        \emph{second} file in a copy program.
+  \item Calling \py{f.read()} and then looping over \py{f}; the pointer is
+        already at the end, so the loop body never runs.
+  \item Opening in \py{'w'} mode when the data must be preserved --- it is
+        erased at \py{open()}, before any \py{write()}.
+  \item Expecting \py{write()} or \py{writelines()} to add a
+        \py{\textbackslash n}. Neither does.
+  \item Passing a list to \py{write()} instead of \py{writelines()}.
+  \item Forgetting \py{strip()} before testing the last character of a line
+        --- it is \py{\textbackslash n}, not the visible character.
+  \item Forgetting \py{end=""} in \py{print(line)}, which double-spaces the
+        output.
+  \item Forgetting \py{int()} when a number read from a file is to be
+        compared or added; everything read is a string.
+  \item Using \py{data.count("the")} when the question asks for the
+        \emph{word} ``the''; substring counting also matches ``there''.
+  \item Using \py{line[0]} without checking for a blank line, giving an
+        \py{IndexError}.
+  \item Attempting \py{f.seek(-5, 2)} in text mode --- only \py{seek(0,1)}
+        and \py{seek(0,2)} are permitted with a non-zero reference point.
+  \item Trying to edit a text file in place instead of using the
+        read--close--modify--rewrite pattern.
+\end{enumerate}
+\end{document}

@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Questions on GROUP BY, HAVING and joins in SQL with answers, for CBSE Class 12 Computer Science.">
+    <title>Grouping Records & Joins in SQL: Interactive Questions</title>
+    
+
+    <link rel="stylesheet" href="assets/legacy-base.css"><style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* bg-gray-900 */
+            color: #d1d5db; /* text-gray-300 */
+        }
+        .solution {
+            display: none;
+            background-color: #1f2937; /* bg-gray-800 */
+            border-left: 4px solid #3b82f6; /* border-blue-500 */
+            padding: 0.75rem 1rem;
+            margin-top: 1rem;
+            border-radius: 0.375rem;
+            color: #e5e7eb; /* text-gray-200 */
+        }
+        .solution strong {
+            color: #60a5fa; /* text-blue-400 */
+        }
+        code, pre {
+            background-color: #374151; /* bg-gray-700 */
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        pre {
+             background-color: #101010;
+             padding: 1rem;
+             border-radius: 0.5rem;
+             overflow-x: auto;
+             line-height: 1.5;
+        }
+        pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        .toggle-solution-btn {
+            display: inline-block;
+            margin-top: 0.75rem;
+            background-color: #3b82f6;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.375rem;
+            transition: background-color 0.2s;
+            cursor: pointer;
+        }
+        .toggle-solution-btn:hover {
+            background-color: #2563eb;
+        }
+        .sidebar-sticky {
+            position: -webkit-sticky;
+            position: sticky;
+            top: 2rem;
+        }
+         .tab-link {
+            display: block;
+            padding: 0.75rem 1.5rem;
+            margin-bottom: 0.5rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.3s, color 0.3s;
+            cursor: pointer;
+        }
+        .tab-link:hover {
+            background-color: #374151;
+        }
+        .tab-link.active {
+            background-color: #3b82f6;
+            color: white;
+            font-weight: 600;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .question-block {
+            background-color: #1f2937;
+            padding: 1.5rem 2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .question-options {
+            list-style-type: lower-alpha;
+            padding-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+        table {
+            width: 100%;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #4b5563;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #374151;
+        }
+    </style>
+    <!-- Study Hub theme: light/dark look, progress tracking, interactive MCQs (assets/study.css, assets/study.js) -->
+    <script>(function(){var t="light";try{t=localStorage.getItem("sh-theme")||"light"}catch(e){}document.documentElement.setAttribute("data-theme",t)})();</script>
+
+
+
+    <link rel="stylesheet" href="assets/study.css">
+    <script src="assets/study.js" defer></script>
+    <link rel="stylesheet" href="assets/topics.css">
+    <script src="assets/topics.js" defer></script>
+    <script>window.PAGE_TOPICS = {"topics": [["db", "Database Concepts & Keys", [["rdbms", "DBMS & Relational Model"], ["keys", "Keys: Primary, Candidate, Alternate, Foreign"], ["cmds", "SQL Command Types (DDL / DML)"]]], ["ddl", "DDL: Creating & Changing Tables", [["create", "CREATE, USE, SHOW, DESCRIBE, Data Types & Constraints"], ["alter", "ALTER TABLE & DROP"]]], ["dml", "DML: INSERT, UPDATE, DELETE", [["dml", "INSERT, UPDATE & DELETE"], ["tcl", "Transactions: COMMIT & ROLLBACK (beyond CS syllabus)"]]], ["select", "SELECT Queries", [["basic", "SELECT, DISTINCT, Aliases & Expressions"], ["where", "WHERE with Relational & Logical Operators"], ["special", "BETWEEN, IN, LIKE & IS NULL"], ["order", "ORDER BY"]]], ["agg", "Aggregate Functions", [["fn", "Aggregate Functions & NULL"], ["query", "Aggregate Queries & Outputs"]]], ["group", "GROUP BY & HAVING", [["concept", "Concepts: GROUP BY, HAVING vs WHERE"], ["query", "GROUP BY Queries & Outputs"]]], ["join", "Joins & Cartesian Product", [["concept", "Cartesian Product, Equi-join & Natural Join"], ["query", "Join Queries & Outputs"]]], ["case", "Board Case Studies (Multi-part)", [["set", "Write Queries & Find Outputs"]]]], "map": {"q-sqlq-1": ["join", "concept"], "q-sqlq-8": ["join", "concept"], "q-sqlq-19": ["join", "concept"], "q-sqlq-20": ["join", "concept"], "q-sqlq-21": ["join", "concept"], "q-sqlq-22": ["join", "concept"], "q-sqlq-25": ["join", "concept"], "q-sqlq-26": ["join", "concept"], "q-sqlq-27": ["join", "concept"], "q-sqlq-36": ["join", "concept"], "q-sqlq-37": ["join", "concept"], "q-sqlq-41": ["join", "concept"], "q-sqlq-42": ["join", "concept"], "q-sqlq-50": ["join", "concept"], "q-sqlq-51": ["join", "concept"], "q-sqlq-52": ["join", "concept"], "q-sqlq-55": ["join", "concept"], "q-sqlq-56": ["join", "concept"], "q-sqlq-57": ["join", "concept"], "q-sqlq-58": ["join", "concept"], "q-sqlq-59": ["join", "concept"], "q-sqlq-73": ["join", "concept"], "q-sqlq-74": ["join", "concept"], "q-sqlq-75": ["join", "concept"], "q-sqlq-86": ["join", "concept"], "q-sqlq-87": ["join", "concept"], "q-sqlq-150": ["join", "concept"], "q-sqlq-2": ["group", "concept"], "q-sqlq-3": ["group", "concept"], "q-sqlq-4": ["group", "concept"], "q-sqlq-5": ["group", "concept"], "q-sqlq-6": ["group", "concept"], "q-sqlq-7": ["group", "concept"], "q-sqlq-16": ["group", "concept"], "q-sqlq-17": ["group", "concept"], "q-sqlq-18": ["group", "concept"], "q-sqlq-23": ["group", "concept"], "q-sqlq-24": ["group", "concept"], "q-sqlq-33": ["group", "concept"], "q-sqlq-34": ["group", "concept"], "q-sqlq-35": ["group", "concept"], "q-sqlq-38": ["group", "concept"], "q-sqlq-40": ["group", "concept"], "q-sqlq-45": ["group", "concept"], "q-sqlq-46": ["group", "concept"], "q-sqlq-47": ["group", "concept"], "q-sqlq-48": ["group", "concept"], "q-sqlq-49": ["group", "concept"], "q-sqlq-53": ["group", "concept"], "q-sqlq-54": ["group", "concept"], "q-sqlq-61": ["group", "concept"], "q-sqlq-63": ["group", "concept"], "q-sqlq-64": ["group", "concept"], "q-sqlq-82": ["group", "concept"], "q-sqlq-83": ["group", "concept"], "q-sqlq-85": ["group", "concept"], "q-sqlq-9": ["agg", "fn"], "q-sqlq-10": ["agg", "fn"], "q-sqlq-11": ["agg", "fn"], "q-sqlq-12": ["agg", "fn"], "q-sqlq-13": ["agg", "fn"], "q-sqlq-14": ["agg", "fn"], "q-sqlq-15": ["agg", "fn"], "q-sqlq-28": ["agg", "fn"], "q-sqlq-29": ["agg", "fn"], "q-sqlq-30": ["agg", "fn"], "q-sqlq-31": ["agg", "fn"], "q-sqlq-32": ["agg", "fn"], "q-sqlq-43": ["agg", "fn"], "q-sqlq-44": ["agg", "fn"], "q-sqlq-62": ["agg", "fn"], "q-sqlq-84": ["agg", "fn"], "q-sqlq-39": ["db", "cmds"], "q-sqlq-144": ["db", "cmds"], "q-sqlq-155": ["db", "cmds"], "q-sqlq-164": ["db", "cmds"], "q-sqlq-174": ["db", "cmds"], "q-sqlq-60": ["select", "order"], "q-sqlq-127": ["select", "order"], "q-sqlq-135": ["select", "order"], "q-sqlq-65": ["agg", "query"], "q-sqlq-88": ["agg", "query"], "q-sqlq-91": ["agg", "query"], "q-sqlq-93": ["agg", "query"], "q-sqlq-104": ["agg", "query"], "q-sqlq-66": ["group", "query"], "q-sqlq-67": ["group", "query"], "q-sqlq-68": ["group", "query"], "q-sqlq-69": ["group", "query"], "q-sqlq-70": ["group", "query"], "q-sqlq-71": ["group", "query"], "q-sqlq-72": ["group", "query"], "q-sqlq-89": ["group", "query"], "q-sqlq-90": ["group", "query"], "q-sqlq-92": ["group", "query"], "q-sqlq-94": ["group", "query"], "q-sqlq-96": ["group", "query"], "q-sqlq-102": ["group", "query"], "q-sqlq-103": ["group", "query"], "q-sqlq-105": ["group", "query"], "q-sqlq-106": ["group", "query"], "q-sqlq-107": ["group", "query"], "q-sqlq-108": ["group", "query"], "q-sqlq-109": ["group", "query"], "q-sqlq-136": ["group", "query"], "q-sqlq-138": ["group", "query"], "q-sqlq-76": ["join", "query"], "q-sqlq-77": ["join", "query"], "q-sqlq-110": ["join", "query"], "q-sqlq-111": ["join", "query"], "q-sqlq-112": ["join", "query"], "q-sqlq-78": ["case", "set"], "q-sqlq-79": ["case", "set"], "q-sqlq-80": ["case", "set"], "q-sqlq-81": ["case", "set"], "q-sqlq-97": ["case", "set"], "q-sqlq-98": ["case", "set"], "q-sqlq-99": ["case", "set"], "q-sqlq-100": ["case", "set"], "q-sqlq-101": ["case", "set"], "q-sqlq-95": ["select", "special"], "q-sqlq-114": ["select", "special"], "q-sqlq-115": ["select", "special"], "q-sqlq-116": ["select", "special"], "q-sqlq-117": ["select", "special"], "q-sqlq-119": ["select", "special"], "q-sqlq-122": ["select", "special"], "q-sqlq-123": ["select", "special"], "q-sqlq-124": ["select", "special"], "q-sqlq-125": ["select", "special"], "q-sqlq-126": ["select", "special"], "q-sqlq-129": ["select", "special"], "q-sqlq-130": ["select", "special"], "q-sqlq-133": ["select", "special"], "q-sqlq-137": ["select", "special"], "q-sqlq-113": ["select", "basic"], "q-sqlq-121": ["select", "basic"], "q-sqlq-134": ["select", "basic"], "q-sqlq-118": ["dml", "tcl"], "q-sqlq-120": ["dml", "tcl"], "q-sqlq-128": ["dml", "tcl"], "q-sqlq-131": ["dml", "tcl"], "q-sqlq-132": ["dml", "tcl"], "q-sqlq-163": ["dml", "dml"], "q-sqlq-165": ["dml", "dml"], "q-sqlq-181": ["dml", "dml"], "q-sqlq-182": ["dml", "dml"], "q-sqlq-183": ["dml", "dml"], "q-sqlq-184": ["dml", "dml"], "q-sqlq-185": ["dml", "dml"], "q-sqlq-139": ["db", "rdbms"], "q-sqlq-140": ["db", "rdbms"], "q-sqlq-151": ["db", "rdbms"], "q-sqlq-152": ["db", "rdbms"], "q-sqlq-158": ["db", "rdbms"], "q-sqlq-166": ["db", "rdbms"], "q-sqlq-170": ["db", "rdbms"], "q-sqlq-172": ["db", "rdbms"], "q-sqlq-177": ["db", "rdbms"], "q-sqlq-141": ["db", "keys"], "q-sqlq-142": ["db", "keys"], "q-sqlq-143": ["db", "keys"], "q-sqlq-153": ["db", "keys"], "q-sqlq-154": ["db", "keys"], "q-sqlq-159": ["db", "keys"], "q-sqlq-160": ["db", "keys"], "q-sqlq-161": ["db", "keys"], "q-sqlq-162": ["db", "keys"], "q-sqlq-167": ["db", "keys"], "q-sqlq-168": ["db", "keys"], "q-sqlq-173": ["db", "keys"], "q-sqlq-176": ["db", "keys"], "q-sqlq-146": ["ddl", "create"], "q-sqlq-148": ["ddl", "create"], "q-sqlq-149": ["ddl", "create"], "q-sqlq-156": ["ddl", "create"], "q-sqlq-171": ["ddl", "create"], "q-sqlq-175": ["ddl", "create"], "q-sqlq-178": ["ddl", "create"], "q-sqlq-179": ["ddl", "create"], "q-sqlq-180": ["ddl", "create"], "q-sqlq-190": ["ddl", "create"], "q-sqlq-145": ["ddl", "alter"], "q-sqlq-147": ["ddl", "alter"], "q-sqlq-157": ["ddl", "alter"], "q-sqlq-169": ["ddl", "alter"], "q-sqlq-186": ["ddl", "alter"], "q-sqlq-187": ["ddl", "alter"], "q-sqlq-188": ["ddl", "alter"], "q-sqlq-189": ["ddl", "alter"], "q-sqlq-191": ["ddl", "alter"], "q-sqlq-192": ["agg", "fn"], "q-sqlq-193": ["agg", "fn"], "q-sqlq-194": ["select", "order"], "q-sqlq-195": ["select", "basic"], "q-sqlq-196": ["join", "concept"], "q-sqlq-197": ["join", "concept"], "q-sqlq-198": ["select", "where"], "q-sqlq-199": ["db", "keys"], "q-sqlq-200": ["select", "basic"], "q-sqlq-201": ["select", "special"], "q-sqlq-202": ["select", "special"], "q-sqlq-203": ["group", "query"], "q-sqlq-204": ["select", "order"], "q-sqlq-205": ["group", "query"], "q-sqlq-206": ["join", "query"], "q-sqlq-207": ["agg", "query"], "q-sqlq-208": ["agg", "query"], "q-sqlq-209": ["agg", "query"], "q-sqlq-210": ["agg", "fn"], "q-sqlq-211": ["join", "concept"]}, "isNew": ["q-sqlq-192", "q-sqlq-193", "q-sqlq-194", "q-sqlq-195", "q-sqlq-196", "q-sqlq-197", "q-sqlq-198", "q-sqlq-199", "q-sqlq-200", "q-sqlq-201", "q-sqlq-202", "q-sqlq-203", "q-sqlq-204", "q-sqlq-205", "q-sqlq-206", "q-sqlq-207", "q-sqlq-208", "q-sqlq-209", "q-sqlq-210", "q-sqlq-211"], "board": ["q-sqlq-192", "q-sqlq-193", "q-sqlq-195", "q-sqlq-196", "q-sqlq-197", "q-sqlq-198", "q-sqlq-199", "q-sqlq-200", "q-sqlq-201", "q-sqlq-202", "q-sqlq-203", "q-sqlq-204", "q-sqlq-205", "q-sqlq-206", "q-sqlq-207", "q-sqlq-208", "q-sqlq-209", "q-sqlq-210", "q-sqlq-211"]};</script>
+<link rel="stylesheet" href="assets/clean.css">
+<script src="assets/clean.js" defer></script>
+<link rel="stylesheet" href="assets/legacy-tailwind.css"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"></head>
+<body class="p-4 sm:p-6 md:p-8">
+
+    <div class="container mx-auto max-w-7xl">
+        <a href="python.html" class="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-lg bg-gray-700 hover:bg-blue-600 text-white font-semibold shadow transition-colors duration-200">
+            &larr; Python Home
+        </a>
+        <header class="text-center mb-10">
+            <h1 class="text-3xl sm:text-4xl font-bold text-white">Grouping Records & Joins in SQL</h1>
+            <p class="text-lg text-gray-400 mt-2">From "Computer Science with Python - XII"</p>
+        </header>
+
+        <div class="flex flex-col md:flex-row gap-8">
+             <!-- Sidebar Navigation -->
+            <aside class="w-full md:w-1/4 self-start sidebar-sticky">
+                <div class="bg-gray-800 p-6 rounded-xl shadow-2xl">
+                     <h2 class="text-xl font-bold mb-4 text-white">Categories</h2>
+                     <nav id="sidebar-nav">
+                        <a class="tab-link active" data-target="mcq">Multiple Choice</a>
+                        <a class="tab-link" data-target="fill-in-the-blanks">Fill in the Blanks</a>
+                        <a class="tab-link" data-target="true-false">True/False</a>
+                        <a class="tab-link" data-target="assertions-reasons">Assertions & Reasons</a>
+                        <a class="tab-link" data-target="solved-problems">Solved Problems</a>
+                        <a class="tab-link" data-target="assignments">Assignments</a>
+                        <a class="tab-link" data-target="missing-topics" style="color:#fde68a;font-weight:700;margin-top:0.5rem;border-top:1px solid #374151;padding-top:0.75rem;">★ New: DISTINCT/IN/LIKE/NULL/TCL</a>
+                        <a class="tab-link" data-target="query-trace">★ New: Query Tracing</a>
+                        <a class="tab-link" data-target="db-concepts">★ New: DB Concepts, Keys, DDL &amp; DML</a>
+                        <a class="tab-link" data-target="board-practice">★ New: Board Practice (EMP &amp; DEPT)</a>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main id="questions" class="w-full md:w-3/4">
+                
+                <section id="mcq" class="content-section active question-block">
+                    <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-6 text-white">Multiple Choice Questions</h2>
+                    <ol class="list-decimal list-inside space-y-6">
+                        <li id="q-sqlq-1">A ___ is a query that retrieves rows from more than one table or view.
+                            <ul class="question-options"><li>Start</li><li>End</li><li>Join</li><li>All of these</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> (c) Join</div>
+                        </li>
+                        <li id="q-sqlq-2">The HAVING clause does which of the following?
+                            <ul class="question-options"><li>Acts EXACTLY like a WHERE clause.</li><li>Acts like a WHERE clause but is used for columns rather than groups.</li><li>Acts like a WHERE clause but is used for groups rather than rows.</li><li>Acts like a WHERE clause but is used for rows rather than columns.</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> (c) Acts like a WHERE clause but is used for groups rather than rows.</div>
+                        </li>
+                        <li id="q-sqlq-3">Aggregate functions can be used in the select list or the ___ clause of a select statement. They cannot be used in a ___ clause.
+                            <ul class="question-options"><li>Where, having</li><li>Having, where</li><li>Group by, having</li><li>Group by, where</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> (b) Having, where</div>
+                        </li>
+                        <li id="q-sqlq-4">SQL applies conditions on the groups through ___ clause after groups have been formed.
+                            <ul class="question-options"><li>Group by</li><li>With</li><li>Where</li><li>Having</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> (d) Having</div>
+                        </li>
+                        <li id="q-sqlq-5">Which clause is used with "aggregate functions"?
+                            <ul class="question-options"><li>GROUP BY</li><li>SELECT</li><li>WHERE</li><li>Both (a) and (c)</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> (a) GROUP BY</div>
+                        </li>
+                        <li id="q-sqlq-6">What is the meaning of "HAVING" clause in SELECT query?
+                            <ul class="question-options"><li>To filter out the summary groups</li><li>To filter out the column groups</li><li>To filter out the row and column values</li><li>None of the mentioned</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> (a) To filter out the summary groups</div>
+                        </li>
+                        <li id="q-sqlq-7">Where and Having clauses can be used interchangeably in SELECT queries?
+                            <ul class="question-options"><li>True</li><li>False</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> (b) False</div>
+                        </li>
+                        <li id="q-sqlq-8">The operation whose result contains all pairs of tuples from the two relations, regardless of whether their attribute values match.
+                            <ul class="question-options"><li>Join</li><li>Cartesian product</li><li>Intersection</li><li>Set difference</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> (b) Cartesian product</div>
+                        </li>
+                        <li id="q-sqlq-9">Which SQL function is used to count the number of rows in a SQL query?
+                            <ul class="question-options"><li>COUNT()</li><li>NUMBER()</li><li>SUM()</li><li>COUNT(*)</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> (d) COUNT(*)</div>
+                        </li>
+                        <li id="q-sqlq-10">Which of the following is not an aggregate function?
+                            <ul class="question-options"><li>Avg</li><li>Sum</li><li>With</li><li>Min</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> (c) With</div>
+                        </li>
+                        <li id="q-sqlq-11">All aggregate functions except ___ ignore null values in their input collection.
+                            <ul class="question-options"><li>Count(attribute)</li><li>Count(*)</li><li>Avg</li><li>Sum</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> (b) Count(*)</div>
+                        </li>
+                        <li id="q-sqlq-12">Which of the following is a SQL aggregate function?
+                            <ul class="question-options"><li>LEFT</li><li>AVG</li><li>JOIN</li><li>LEN</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> (b) AVG</div>
+                        </li>
+                        <li id="q-sqlq-13">Which of the following group functions ignore NULL values?
+                            <ul class="question-options"><li>MAX</li><li>COUNT</li><li>SUM</li><li>All of the above</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> (d) All of the above</div>
+                        </li>
+                        <li id="q-sqlq-14">The functions which work with individual rows' data are called ___ function.
+                            <ul class="question-options"><li>Single row</li><li>Multiple rows</li><li>Aggregate</li><li>None of these</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> (a) Single row</div>
+                        </li>
+                        <li id="q-sqlq-15">Function count() is a/an ___ function.
+                            <ul class="question-options"><li>Single row</li><li>Multiple rows</li><li>Aggregate</li><li>None of these</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> (c) Aggregate (It's also a multiple row function, but Aggregate is more specific)</div>
+                        </li>
+                        <li id="q-sqlq-16">The sum(), if used in a condition, is used with ___ clause.
+                            <ul class="question-options"><li>Group by</li><li>With</li><li>Where</li><li>Having</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> (d) Having</div>
+                        </li>
+                        <li id="q-sqlq-17">Which clause cannot be used with "aggregate functions"?
+                            <ul class="question-options"><li>GROUP BY</li><li>SELECT</li><li>WHERE</li><li>Both (a) and (c)</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> (c) WHERE</div>
+                        </li>
+                        <li id="q-sqlq-18">What is the meaning of "WHERE" clause in a GROUP BY query?
+                            <ul class="question-options"><li>To filter out the summary groups</li><li>To filter out the column groups before creating groups</li><li>To filter out the row and column values</li><li>None of the mentioned</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> The question is slightly ambiguous. The WHERE clause filters rows <em>before</em> they are grouped. So, none of the options are perfectly accurate, but (b) is the closest in concept.</div>
+                        </li>
+                        <li id="q-sqlq-19">The following SQL is which type of join: <code>SELECT CUSTOMER.CUST_ID, ORDER.CUST_ID, NAME, ORDER_ID FROM CUSTOMER, ORDER WHERE CUSTOMER.CUST_ID=ORDER.CUST_ID</code>?
+                            <ul class="question-options"><li>Equi-join</li><li>Natural join</li><li>Outer join</li><li>Cartesian product</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> (a) Equi-join</div>
+                        </li>
+                        <li id="q-sqlq-20">The following SQL is which type of join: <code>SELECT CUSTOMER.CUST_ID, ORDER.CUST_ID, NAME, ORDER_ID FROM CUSTOMER, ORDER</code>?
+                            <ul class="question-options"><li>Equi-join</li><li>Natural join</li><li>Outer join</li><li>Cartesian product</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> (d) Cartesian product (because there is no join condition)</div>
+                        </li>
+                        <li id="q-sqlq-21">Which product is returned in a join query have no join condition?
+                            <ul class="question-options"><li>Equijoins</li><li>Cartesian product</li><li>Both (a) and (b)</li><li>None of the mentioned</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> (b) Cartesian product</div>
+                        </li>
+                        <li id="q-sqlq-22">Which is a join condition contains an equality operator?
+                            <ul class="question-options"><li>Equijoins</li><li>Cartesian product</li><li>Both (a) and (b)</li><li>None of the mentioned</li></ul>
+                            <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> (a) Equijoins</div>
+                        </li>
+                    </ol>
+                </section>
+
+                <section id="fill-in-the-blanks" class="content-section question-block">
+                    <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-6 text-white">Fill in the Blanks</h2>
+                     <ol class="list-decimal list-inside space-y-4">
+                        <li id="q-sqlq-23">To specify condition with a GROUP BY clause, <strong>HAVING</strong> clause is used.</li>
+                        <li id="q-sqlq-24">Only <strong>aggregate</strong> functions are used with GROUP BY.</li>
+                        <li id="q-sqlq-25">A <strong>join</strong> is a means for combining fields from two tables by using values common to each.</li>
+                        <li id="q-sqlq-26">The equi join uses <strong>equality (=)</strong> operator in the join condition.</li>
+                        <li id="q-sqlq-27">Natural join joins two tables on the basis of a <strong>common</strong> field.</li>
+                        <li id="q-sqlq-28">The SQL built-in function <strong>SUM()</strong> totals values in numeric columns.</li>
+                        <li id="q-sqlq-29">The SQL built-in function <strong>AVG()</strong> computes the average of values in numeric columns.</li>
+                        <li id="q-sqlq-30">The SQL built-in function <strong>MAX()</strong> obtains the largest value in a numeric column.</li>
+                        <li id="q-sqlq-31">The SQL built-in function <strong>MIN()</strong> obtains the smallest value in a numeric column.</li>
+                        <li id="q-sqlq-32">The SQL built-in function <strong>COUNT()</strong> computes the number of rows in a table.</li>
+                        <li id="q-sqlq-33">The SELECT clause <strong>GROUP BY</strong> is used to collect those rows that have the same value in a specified column.</li>
+                        <li id="q-sqlq-34">To compare an aggregate value in a condition, <strong>HAVING</strong> clause is used.</li>
+                        <li id="q-sqlq-35">To create a summary of records based on the common value in a field in different rows of the table <strong>GROUP BY</strong> clause is used.</li>
+                        <li id="q-sqlq-36">To get data from two or more tables having some common fields, <strong>join</strong> query is created.</li>
+                        <li id="q-sqlq-37">In equi join, the join condition joins the two table using <strong>equality (=)</strong> operator.</li>
+                    </ol>
+                </section>
+
+                <section id="true-false" class="content-section question-block">
+                    <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-6 text-white">True/False Questions</h2>
+                    <ol class="list-decimal list-inside space-y-4">
+                        <li id="q-sqlq-38">The HAVING clause acts like a WHERE clause, but it identifies groups that meet a criterion, rather than rows. <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> True</div></li>
+                        <li id="q-sqlq-39">Data manipulation language (DML) commands are used to define a database, including creating, altering, and dropping tables and establishing constraints. <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> False (That describes Data Definition Language - DDL)</div></li>
+                        <li id="q-sqlq-40">The SQL keyword GROUP BY instructs the DBMS to group together those rows that have the same value in a column. <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> True</div></li>
+                        <li id="q-sqlq-41">Equi join can use any operator for joining two tables. <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> False (It specifically uses the equality operator)</div></li>
+                        <li id="q-sqlq-42">Missing join condition in join query produces cartesian product. <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> True</div></li>
+                        <li id="q-sqlq-43">COUNT(field_name) tallies only those rows that contain a value; it ignores all null values. <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> True</div></li>
+                        <li id="q-sqlq-44">SUM, AVG, MIN, and MAX can only be used with numeric columns. <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> False. SUM and AVG work only with numeric columns, but MIN and MAX can also be used with character (text) and date columns.</div></li>
+                        <li id="q-sqlq-45">The SQL keyword GROUP BY instructs the DBMS to group together those rows that have the same value in a column. <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> True</div></li>
+                        <li id="q-sqlq-46">The HAVING and WHERE clauses are interchangeable. <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> False</div></li>
+                        <li id="q-sqlq-47">The HAVING clauses can take any valid SQL function in its condition. <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> True. The HAVING condition usually contains aggregate functions (e.g., <code>HAVING SUM(sal) &gt; 5000</code>), but it can also use other valid SQL functions on the grouped columns.</div></li>
+                        <li id="q-sqlq-48">HAVING clause can only be used if the SELECT query has GROUP BY clause. <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> False. HAVING can be used without GROUP BY; the whole result is then treated as one group (e.g., <code>SELECT COUNT(*) FROM emp HAVING COUNT(*) &gt; 2;</code>). In practice, however, HAVING is almost always used together with GROUP BY.</div></li>
+                        <li id="q-sqlq-49">With GROUP BY, the select-list of the SELECT statement can only take the group-field and/or aggregate function. <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> True</div></li>
+                        <li id="q-sqlq-50">A join query without the join condition produces a cartesian product. <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> True</div></li>
+                        <li id="q-sqlq-51">You can specify any type of condition, using any comparison operator in an equi-join. <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> False (Equi-join specifically uses equality)</div></li>
+                        <li id="q-sqlq-52">Join can only be created from two tables. <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> False (You can join multiple tables)</div></li>
+                    </ol>
+                </section>
+                
+                <section id="assertions-reasons" class="content-section question-block">
+                    <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-6 text-white">Assertions and Reasons</h2>
+                    <ol class="list-decimal list-inside space-y-6">
+                        <li id="q-sqlq-53"><strong>Assertion:</strong> SQL SELECT'S GROUP BY clause is used to divide the result in groups.
+                            <br><strong>Reason:</strong> The GROUP BY clause combines all those records that have identical values in a particular field or in group by fields.
+                            <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> (a) Both A and R are true and R is the correct explanation of A.</div>
+                        </li>
+                        <li id="q-sqlq-54"><strong>Assertion:</strong> A GROUP BY query can also include functions.
+                            <br><strong>Reason:</strong> ALL SQL functions can be used in a GROUP BY query.
+                            <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> (c) A is true but R is false. Only aggregate functions (and the grouping columns) can be used in the SELECT list of a GROUP BY query.</div>
+                        </li>
+                        <li id="q-sqlq-55"><strong>Assertion:</strong> SQL SELECT query can also fetch rows from multiple tables.
+                            <br><strong>Reason:</strong> A join is a query that combines rows from two or more tables.
+                            <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> (a) Both A and R are true and R is the correct explanation of A.</div>
+                        </li>
+                        <li id="q-sqlq-56"><strong>Assertion:</strong> Generally, a join query combines rows from multiple tables having some common column(s) and a joining condition, but not always.
+                            <br><strong>Reason:</strong> A Cartesian product is an unrestricted join where all possible combinations of rows from multiple tables are created without any condition on them.
+                            <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> (a) Both A and R are true and R is the correct explanation of A.</div>
+                        </li>
+                        <li id="q-sqlq-57"><strong>Assertion:</strong> The join, in which columns are compared for equality, is called Equi-join.
+                            <br><strong>Reason:</strong> The join queries only produce combined rows from tables having some common column, when compared for equality.
+                            <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> (c) A is true but R is false. Joins can use other operators like <, >, != etc. (non-equi joins).</div>
+                        </li>
+                        <li id="q-sqlq-58"><strong>Assertion:</strong> In the result produced by a join query, there may be multiple identical columns in the final result, but not always.
+                            <br><strong>Reason:</strong> The join in which only one of the identical columns (coming from the joined tables) exists, is called a Natural join.
+                            <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> (a) Both A and R are true and R is the correct explanation of A.</div>
+                        </li>
+                        <li id="q-sqlq-59"><strong>Assertion:</strong> In order to carry out the join operation, there should be a governing condition.
+                            <br><strong>Reason:</strong> A join condition may be based on equality, less than, greater than or non-equality.
+                            <button class="toggle-solution-btn">Show Solution</button><div class="solution"><strong>Answer:</strong> (d) A is false but R is true. A join without a condition is possible (Cartesian Product), but the reason correctly describes the types of join conditions.</div>
+                        </li>
+                    </ol>
+                </section>
+
+                <section id="solved-problems" class="content-section question-block">
+                     <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-6 text-white">Solved Problems</h2>
+                     <ol class="list-decimal list-inside space-y-6">
+                        <li id="q-sqlq-60">The SQL SELECT provides clauses for sorting data and for summarizing results. Write the names of clauses for these.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">For sorting: <code>ORDER BY</code>. For summarizing: <code>GROUP BY</code>.</div>
+                        </li>
+                        <li id="q-sqlq-61">You want to group the result set based on some column's value. Also, you want that the grouped result should appear in a sorted order. In which order will you write the two clauses?
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">The <code>GROUP BY</code> clause comes before the <code>ORDER BY</code> clause.
+                            <pre><code>SELECT column1, COUNT(*)
+FROM table_name
+GROUP BY column1
+ORDER BY column1;</code></pre></div>
+                        </li>
+                        <li id="q-sqlq-62">What are different types of SQL functions?
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Single Row (Scalar) functions:</strong> Operate on a single row and return one result per row (e.g., <code>UPPER()</code>, <code>ROUND()</code>).
+                            <br><strong>Multiple Row (Group/Aggregate) functions:</strong> Operate on a group of rows and return a single result for the group (e.g., <code>SUM()</code>, <code>COUNT()</code>).</div>
+                        </li>
+                        <li id="q-sqlq-63">What is the significance of GROUP BY clause in a SQL query?
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">The <code>GROUP BY</code> clause is used to arrange identical data into groups. It is often used with aggregate functions to produce a summary report for each group.</div>
+                        </li>
+                        <li id="q-sqlq-64">What is the difference between a WHERE clause and a HAVING clause of SQL SELECT statement?
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">The <code>WHERE</code> clause filters rows <em>before</em> any groupings are made. The <code>HAVING</code> clause filters <em>groups</em> after the <code>GROUP BY</code> clause has been applied. You cannot use aggregate functions in a <code>WHERE</code> clause, but you can in a <code>HAVING</code> clause.</div>
+                        </li>
+                        <li id="q-sqlq-65">Write a query to display the Sum, Average, Highest and Lowest salary of the employees.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>SELECT SUM(sal), AVG(sal), MAX(sal), MIN(sal) FROM emp1;</code></pre></div>
+                        </li>
+                        <li id="q-sqlq-66">Write a query to display the Sum, Average, Highest and Lowest salary of the employees grouped by department number.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>SELECT deptno, SUM(sal), AVG(sal), MAX(sal), MIN(sal)
+FROM emp1
+GROUP BY deptno;</code></pre></div>
+                        </li>
+                        <li id="q-sqlq-67">Write a query to display the Sum, Average, Highest and Lowest salary of the employees grouped by department number and sub-grouped by job.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>SELECT deptno, job, SUM(sal), AVG(sal), MAX(sal), MIN(sal)
+FROM emp1
+GROUP BY deptno, job;</code></pre></div>
+                        </li>
+                        <li id="q-sqlq-68">Write a query to display the difference of highest and lowest salary of each department having maximum salary > 4000.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>SELECT deptno, MAX(sal) - MIN(sal) AS "Difference"
+FROM emp1
+GROUP BY deptno
+HAVING MAX(sal) > 4000;</code></pre></div>
+                        </li>
+                        <li id="q-sqlq-69">A user wants to display maximum salary departmentwise and wrote <code>SELECT Deptcode, Max(Salary) FROM Employee;</code> but it failed. Rewrite the query correctly.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>SELECT Deptcode, MAX(Salary) FROM Employee GROUP BY Deptcode;</code></pre></div>
+                        </li>
+                        <li id="q-sqlq-70">A user wants to display highest aggregate marks in each Stream and wrote <code>SELECT Stream, MAX(Agg) FROM Employee;</code> but it failed. Rewrite the query correctly.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>SELECT Stream, MAX(Agg) FROM Employee GROUP BY Stream;</code></pre></div>
+                        </li>
+                        <li id="q-sqlq-71">Write a query that counts the number of salespeople registering orders for each day. (A salesperson should be counted only once per day).
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>SELECT ord_date, COUNT(DISTINCT salesman_code)
+FROM orders
+GROUP BY ord_date;</code></pre></div>
+                        </li>
+                        <li id="q-sqlq-72">Write a query on the customers table that will find the highest rating in each city.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>SELECT city, MAX(rating)
+FROM customers
+GROUP BY city;</code></pre></div>
+                        </li>
+                        <li id="q-sqlq-73">What is a SQL Join?
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">A SQL join is a clause used to combine rows from two or more tables based on a related column between them.</div>
+                        </li>
+                        <li id="q-sqlq-74">What is natural join?
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">A natural join is a type of join that creates an implicit join clause for you based on the common columns in the two tables being joined. Common columns are columns that have the same name in both tables.</div>
+                        </li>
+                        <li id="q-sqlq-75">What is equi join?
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">An equi join is a specific type of join where the join condition uses only the equality operator (=) to compare values in the common columns.</div>
+                        </li>
+                        <li id="q-sqlq-76">Consider the following tables - LOAN and BORROWER:
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <h4 class="font-semibold text-center">Table: LOAN</h4>
+                                    <table>
+                                        <thead><tr><th>LOAN_NO</th><th>B_NAME</th><th>AMOUNT</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>L-170</td><td>DELHI</td><td>3000</td></tr>
+                                            <tr><td>L-230</td><td>KANPUR</td><td>4000</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-center">Table: BORROWER</h4>
+                                    <table>
+                                        <thead><tr><th>CUST_NAME</th><th>LOAN_NO</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>JOHN</td><td>L-171</td></tr>
+                                            <tr><td>KRISH</td><td>L-230</td></tr>
+                                            <tr><td>RAVYA</td><td>L-170</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            How many rows and columns will be there in the natural join of these two tables?
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">There will be 4 columns (LOAN_NO, B_NAME, AMOUNT, CUST_NAME) and 2 rows (for the two matching LOAN_NO values L-170 and L-230).</div>
+                        </li>
+                        <li id="q-sqlq-77">Two tables Customers and Orders shown below have common key as customer_id:
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <h4 class="font-semibold text-center">Table: Customers</h4>
+                                    <table><thead><tr><th>customer_id (PK)</th><th>first_name</th><th>...</th></tr></thead></table>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-center">Table: Orders</h4>
+                                    <table><thead><tr><th>order_id (PK)</th><th>customer_id (FK)</th><th>...</th></tr></thead></table>
+                                </div>
+                            </div>
+                            What is the following statement doing: <code>SELECT order_date, order_amount FROM customers, orders WHERE customers.customer_id = orders.customer_id AND customer_id = 3;</code>?
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">The query is joining the <code>customers</code> and <code>orders</code> tables on their common <code>customer_id</code> column and then selecting the order date and amount for only the customer with <code>customer_id = 3</code>. Note: as written, <code>customer_id = 3</code> is ambiguous because both tables have a column named customer_id, so MySQL reports an error. It should be written as <code>customers.customer_id = 3</code> (or <code>orders.customer_id = 3</code>).</div>
+                        </li>
+                        <li id="q-sqlq-78">Write SQL queries for (a) to (d) based on the tables PASSENGER and FLIGHT given below :
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                                <div>
+                                    <h4 class="font-semibold text-center">Table: PASSENGER</h4>
+                                    <table>
+                                        <thead><tr><th>PNO</th><th>NAME</th><th>GENDER</th><th>FNO</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>1001</td><td>Suresh</td><td>MALE</td><td>F101</td></tr>
+                                            <tr><td>1002</td><td>Anita</td><td>FEMALE</td><td>F104</td></tr>
+                                            <tr><td>1003</td><td>Harjas</td><td>MALE</td><td>F102</td></tr>
+                                            <tr><td>1004</td><td>Nita</td><td>FEMALE</td><td>F103</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-center">Table: FLIGHT</h4>
+                                    <table>
+                                        <thead><tr><th>FNO</th><th>START</th><th>END</th><th>F_DATE</th><th>FARE</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>F101</td><td>MUMBAI</td><td>CHENNAI</td><td>2021-12-25</td><td>4500</td></tr>
+                                            <tr><td>F102</td><td>MUMBAI</td><td>BENGALURU</td><td>2021-11-20</td><td>4000</td></tr>
+                                            <tr><td>F103</td><td>DELHI</td><td>CHENNAI</td><td>2021-12-10</td><td>5500</td></tr>
+                                            <tr><td>F104</td><td>KOLKATA</td><td>MUMBAI</td><td>2021-12-20</td><td>4500</td></tr>
+                                            <tr><td>F105</td><td>DELHI</td><td>BENGALURU</td><td>2021-01-15</td><td>5000</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">
+                                <p><strong>(a) Change the fare to 6000 for FNO F104:</strong></p>
+                                <pre><code>UPDATE FLIGHT SET FARE = 6000 WHERE FNO = 'F104';</code></pre>
+                                <p><strong>(b) Display the total number of MALE and FEMALE PASSENGERS:</strong></p>
+                                <pre><code>SELECT GENDER, COUNT(*) FROM PASSENGER GROUP BY GENDER;</code></pre>
+                                <p><strong>(c) Display NAME, FARE, and F_Date for passengers starting from DELHI:</strong></p>
+                                <pre><code>SELECT P.NAME, F.FARE, F.F_DATE
+FROM PASSENGER P, FLIGHT F
+WHERE P.FNO = F.FNO AND F.START = 'DELHI';</code></pre>
+                                <p><strong>(d) Delete records of flights which end at Mumbai:</strong></p>
+                                <pre><code>DELETE FROM FLIGHT WHERE END = 'MUMBAI';</code></pre>
+                            </div>
+                        </li>
+                        <li id="q-sqlq-79">Consider the tables Admin and Transport given below :
+                             <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                                <div>
+                                    <h4 class="font-semibold text-center">Table: Admin</h4>
+                                    <table>
+                                        <thead><tr><th>Sid</th><th>S_name</th><th>Address</th><th>S_type</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>S001</td><td>Sandhya</td><td>Rohini</td><td>Day Boarder</td></tr>
+                                            <tr><td>S002</td><td>Vedanshi</td><td>Rohtak</td><td>Day Scholar</td></tr>
+                                            <tr><td>S003</td><td>Vibhu</td><td>Raj Nagar</td><td>NULL</td></tr>
+                                            <tr><td>S004</td><td>Atharva</td><td>Rampur</td><td>Day Boarder</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-center">Table: Transport</h4>
+                                    <table>
+                                        <thead><tr><th>Sid</th><th>Bus_no</th><th>Stop_name</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>S002</td><td>TSS10</td><td>Sarai Kale Khan</td></tr>
+                                            <tr><td>S004</td><td>TSS12</td><td>Sainik Vihar</td></tr>
+                                            <tr><td>S005</td><td>TSS10</td><td>Kamla Nagar</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            Write SQL queries for the following:
+                            <ul class="list-disc list-inside mt-2">
+                                <li>(i) Display the student name and their stop name from the tables Admin and Transport.</li>
+                                <li>(ii) Display the number of students whose S_type is not known.</li>
+                                <li>(iii) Display all details of the students whose name starts with 'V'.</li>
+                                <li>(iv) Display student id and address in alphabetical order of student name, from the table Admin.</li>
+                            </ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">
+                                <p><strong>(i)</strong> <code>SELECT A.S_name, T.Stop_name FROM Admin A, Transport T WHERE A.Sid = T.Sid;</code></p>
+                                <p><strong>(ii)</strong> <code>SELECT count(*) FROM Admin WHERE S_type IS NULL;</code></p>
+                                <p><strong>(iii)</strong> <code>SELECT * FROM Admin WHERE S_Name LIKE "V%";</code></p>
+                                <p><strong>(iv)</strong> <code>SELECT Sid, Address FROM Admin ORDER BY S_Name;</code></p>
+                            </div>
+                        </li>
+                        <li id="q-sqlq-80">Given the following tables for a database LIBRARY :
+                            <div class="grid grid-cols-1">
+                                <div>
+                                    <h4 class="font-semibold text-center">Table: BOOKS</h4>
+                                    <table>
+                                        <thead><tr><th>Book_Id</th><th>Book_Name</th><th>Author_Name</th><th>Publishers</th><th>Price</th><th>Type</th><th>Qty</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>C0001</td><td>Fast Cook</td><td>Lata Kapoor</td><td>EPB</td><td>355</td><td>Cookery</td><td>5</td></tr>
+                                            <tr><td>F0001</td><td>The Tears</td><td>William Hopkins</td><td>First Publ.</td><td>650</td><td>Fiction</td><td>20</td></tr>
+                                            <tr><td>T0001</td><td>My First C++</td><td>Brian & Brooke</td><td>EPB</td><td>350</td><td>Text</td><td>10</td></tr>
+                                            <tr><td>T0002</td><td>C++ Brainworks</td><td>A.W. Rossaine</td><td>TDH</td><td>350</td><td>Text</td><td>15</td></tr>
+                                            <tr><td>F0002</td><td>Thunderbolts</td><td>Anna Roberts</td><td>First Publ.</td><td>750</td><td>Fiction</td><td>50</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-center">Table: ISSUED</h4>
+                                    <table>
+                                        <thead><tr><th>Book_Id</th><th>Quantity_Issued</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>T0001</td><td>4</td></tr>
+                                            <tr><td>C0001</td><td>5</td></tr>
+                                            <tr><td>F0001</td><td>2</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            Write SQL queries for (a) to (f) and give output for (g):
+                            <ul class="list-disc list-inside mt-2">
+                                <li>(a) To show Book name, Author name and Price of books of First Publ. publishers.</li>
+                                <li>(b) To list the names from books of Text type.</li>
+                                <li>(c) To display the names and price from books in ascending order of their price.</li>
+                                <li>(d) To increase the price of all books of EPB Publishers by 50.</li>
+                                <li>(e) To display the Book_Id, Book_Name and Quantity_Issued for all books which have been issued.</li>
+                                <li>(f) To insert a new row in the table Issued having the following data: "F0003", 1</li>
+                                <li>(g) Give the output of the following queries based on the above tables :
+                                    <ul class="list-roman list-inside ml-4">
+                                        <li>(i) SELECT COUNT(*) FROM Books;</li>
+                                        <li>(ii) SELECT MAX(Price) FROM Books WHERE Qty >=15;</li>
+                                        <li>(iii) SELECT Book_Name, Author_Name FROM Books WHERE Publishers = 'EPB';</li>
+                                        <li>(iv) SELECT COUNT(DISTINCT Publishers) FROM Books WHERE Price >= 400;</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">
+                                <p><strong>(a)</strong> <code>SELECT Book_Name, Author_Name, Price FROM Books WHERE Publishers = 'First Publ.';</code></p>
+                                <p><strong>(b)</strong> <code>SELECT Book_Name FROM Books WHERE Type = 'Text';</code></p>
+                                <p><strong>(c)</strong> <code>SELECT Book_Name, Price FROM Books ORDER BY Price;</code></p>
+                                <p><strong>(d)</strong> <code>UPDATE Books SET Price = Price + 50 WHERE Publishers = 'EPB';</code></p>
+                                <p><strong>(e)</strong> <code>SELECT B.Book_Id, B.Book_Name, I.Quantity_Issued FROM Books B, ISSUED I WHERE B.Book_Id = I.Book_Id;</code></p>
+                                <p><strong>(f)</strong> <code>INSERT INTO ISSUED VALUES ('F0003', 1);</code></p>
+                                <p><strong>(g) Outputs:</strong> (i) 5, (ii) 750, (iii) Fast Cook | Lata Kapoor, My First C++ | Brian &amp; Brooke, (iv) 1</p>
+                            </div>
+                        </li>
+                        <li id="q-sqlq-81">Consider the following DEPT and WORKER tables. Write SQL queries for (i) to (iv) and find outputs for SQL queries (v) to (viii) :
+                            <div class="grid grid-cols-1">
+                                <div>
+                                    <h4 class="font-semibold text-center">Table: DEPT</h4>
+                                    <table>
+                                        <thead><tr><th>DCODE</th><th>DEPARTMENT</th><th>CITY</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>D01</td><td>MEDIA</td><td>DELHI</td></tr>
+                                            <tr><td>D02</td><td>MARKETING</td><td>DELHI</td></tr>
+                                            <tr><td>D03</td><td>INFRASTRUCTURE</td><td>MUMBAI</td></tr>
+                                            <tr><td>D05</td><td>FINANCE</td><td>KOLKATA</td></tr>
+                                            <tr><td>D04</td><td>HUMAN RESOURCE</td><td>MUMBAI</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-center">Table: WORKER</h4>
+                                    <table>
+                                        <thead><tr><th>WNO</th><th>NAME</th><th>DOJ</th><th>DOB</th><th>GENDER</th><th>DCODE</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>1001</td><td>George K</td><td>2013-09-02</td><td>1991-09-01</td><td>MALE</td><td>D01</td></tr>
+                                            <tr><td>1002</td><td>Ryma Sen</td><td>2012-12-11</td><td>1990-12-15</td><td>FEMALE</td><td>D03</td></tr>
+                                            <tr><td>1003</td><td>Mohitesh</td><td>2013-02-03</td><td>1987-09-04</td><td>MALE</td><td>D05</td></tr>
+                                            <tr><td>1007</td><td>Anil Jha</td><td>2014-01-17</td><td>1984-10-19</td><td>MALE</td><td>D04</td></tr>
+                                            <tr><td>1004</td><td>Manila Sahai</td><td>2012-12-09</td><td>1986-11-14</td><td>FEMALE</td><td>D01</td></tr>
+                                            <tr><td>1005</td><td>R Sahay</td><td>2013-11-18</td><td>1987-03-31</td><td>MALE</td><td>D02</td></tr>
+                                            <tr><td>1006</td><td>Jaya Priya</td><td>2014-06-09</td><td>1985-06-23</td><td>FEMALE</td><td>D05</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <ul class="list-disc list-inside mt-2">
+                                <li>(i) To display Wno, Name, Gender from the table WORKER in descending order of Wno.</li>
+                                <li>(ii) To display the Name of all the FEMALE workers from the table WORKER.</li>
+                                <li>(iii) To display the Wno and Name of those workers from the table WORKER who are born between '1987-01-01' and '1991-12-01'.</li>
+                                <li>(iv) To count and display MALE workers who have joined after '1986-01-01'.</li>
+                                <li>(v) SELECT COUNT(*), DCODE FROM WORKER GROUP BY DCODE HAVING COUNT(*) > 1;</li>
+                                <li>(vi) SELECT DISTINCT DEPARTMENT FROM DEPT;</li>
+                                <li>(vii) SELECT NAME, DEPARTMENT, CITY FROM WORKER W, DEPT D WHERE W.DCODE = D.DCODE AND WNO < 1003;</li>
+                                <li>(viii) SELECT MAX(DOJ), MIN(DOB) FROM WORKER;</li>
+                            </ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">
+                                <p><strong>(i)</strong> <code>SELECT Wno, Name, Gender FROM WORKER ORDER BY Wno DESC;</code></p>
+                                <p><strong>(ii)</strong> <code>SELECT Name FROM WORKER WHERE Gender = 'FEMALE';</code></p>
+                                <p><strong>(iii)</strong> <code>SELECT Wno, Name FROM WORKER WHERE DOB BETWEEN '1987-01-01' AND '1991-12-01';</code></p>
+                                <p><strong>(iv)</strong> <code>SELECT COUNT(*) FROM WORKER WHERE GENDER = 'MALE' AND DOJ > '1986-01-01';</code></p>
+                                <p><strong>(v) Output:</strong> 2 rows: (2, 'D01'), (2, 'D05')</p>
+                                <p><strong>(vi) Output:</strong> MEDIA, MARKETING, INFRASTRUCTURE, FINANCE, HUMAN RESOURCE</p>
+                                <p><strong>(vii) Output:</strong> George K | MEDIA | DELHI, Ryma Sen | INFRASTRUCTURE | MUMBAI</p>
+                                <p><strong>(viii) Output:</strong> 2014-06-09, 1984-10-19</p>
+                            </div>
+                        </li>
+                     </ol>
+                </section>
+                
+                <section id="assignments" class="content-section question-block">
+                    <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-6 text-white">Assignments</h2>
+                    
+                    <h3 class="text-xl font-semibold mt-6 mb-4 text-blue-400">TYPE A: Short Answer/Conceptual Questions</h3>
+                    <ol class="list-decimal list-inside space-y-6">
+                        <li id="q-sqlq-82">What is the difference between HAVING and WHERE clause?
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">The <code>WHERE</code> clause filters individual rows before they are grouped. The <code>HAVING</code> clause filters groups of rows after they have been created by the <code>GROUP BY</code> clause.</div>
+                        </li>
+                        <li id="q-sqlq-83">What is the use of GROUP BY clause?
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">The <code>GROUP BY</code> clause is used to group rows that have the same values in specified columns into summary rows, like "find the total salary for each department." It is often used with aggregate functions (<code>COUNT</code>, <code>MAX</code>, <code>MIN</code>, <code>SUM</code>, <code>AVG</code>) to perform calculations on each group.</div>
+                        </li>
+                        <li id="q-sqlq-84">What are aggregate functions? What is their use? Give some examples.
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">Aggregate functions perform a calculation on a set of values and return a single value. They are used to summarize data. Examples include <code>COUNT()</code> (counts rows), <code>SUM()</code> (sums values), <code>AVG()</code> (calculates average), <code>MAX()</code> (finds maximum value), and <code>MIN()</code> (finds minimum value).</div>
+                        </li>
+                        <li id="q-sqlq-85">What type of functions can you use with GROUP BY and HAVING clauses?
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">You primarily use <strong>aggregate functions</strong> like <code>COUNT()</code>, <code>SUM()</code>, <code>AVG()</code>, <code>MAX()</code>, and <code>MIN()</code> with <code>GROUP BY</code> (in the <code>SELECT</code> list) and <code>HAVING</code> clauses.</div>
+                        </li>
+                        <li id="q-sqlq-86">What is a SQL join? How is it useful?
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">A SQL join is a clause used to combine rows from two or more tables based on a related column between them. It is useful for retrieving data that is spread across multiple tables in a relational database, allowing you to see a unified result set.</div>
+                        </li>
+                        <li id="q-sqlq-87">What are most common types of SQL joins?
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">The most common types are <strong>INNER JOIN</strong> (returns records that have matching values in both tables), <strong>LEFT JOIN</strong> (returns all records from the left table, and the matched records from the right table), <strong>RIGHT JOIN</strong> (returns all records from the right table, and the matched records from the left table), and <strong>FULL OUTER JOIN</strong> (returns all records when there is a match in either left or right table). Equi-Joins and Natural Joins are specific types of INNER JOINs.</div>
+                        </li>
+                    </ol>
+
+                    <h3 class="text-xl font-semibold mt-8 mb-4 text-blue-400">TYPE B: Application Based Questions</h3>
+                    <p class="mb-4">Following questions are based on these tables:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <h4 class="font-semibold text-center">Table: BOOK_INFORMATION</h4>
+                            <table>
+                                <thead><tr><th>Column Name</th></tr></thead>
+                                <tbody>
+                                    <tr><td>BOOK_ID</td></tr>
+                                    <tr><td>BOOK_TITLE</td></tr>
+                                    <tr><td>PRICE</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-center">Table: SALES</h4>
+                            <table>
+                                <thead><tr><th>Column Name</th></tr></thead>
+                                <tbody>
+                                    <tr><td>STORE_ID</td></tr>
+                                    <tr><td>SALES_DATE</td></tr>
+                                    <tr><td>SALES_AMOUNT</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-center">Table: EXAM_RESULTS</h4>
+                            <table>
+                                <thead><tr><th>STU_ID</th><th>FNAME</th><th>LNAME</th><th>EXAM_ID</th><th>EXAM_SCORE</th></tr></thead>
+                                <tbody>
+                                    <tr><td>10</td><td>LAURA</td><td>LYNCH</td><td>1</td><td>90</td></tr>
+                                    <tr><td>10</td><td>LAURA</td><td>LYNCH</td><td>2</td><td>85</td></tr>
+                                    <tr><td>11</td><td>GRACE</td><td>BROWN</td><td>1</td><td>78</td></tr>
+                                    <tr><td>11</td><td>GRACE</td><td>BROWN</td><td>2</td><td>72</td></tr>
+                                    <tr><td>12</td><td>JAY</td><td>JACKSON</td><td>1</td><td>95</td></tr>
+                                    <tr><td>12</td><td>JAY</td><td>JACKSON</td><td>2</td><td>92</td></tr>
+                                    <tr><td>13</td><td>WILLIAM</td><td>BISHOP</td><td>1</td><td>70</td></tr>
+                                    <tr><td>13</td><td>WILLIAM</td><td>BISHOP</td><td>2</td><td>100</td></tr>
+                                    <tr><td>14</td><td>CHARLES</td><td>PRADA</td><td>2</td><td>85</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <ol class="list-decimal list-inside space-y-6">
+                        <li id="q-sqlq-88">Which SQL statement allows you to find the highest price from the table BOOK_INFORMATION?
+                            <ul class="question-options">
+                                <li>(a) SELECT BOOK_ID, BOOK_TITLE, MAX(PRICE) FROM BOOK_INFORMATION;</li>
+                                <li>(b) SELECT MAX(PRICE) FROM BOOK_INFORMATION;</li>
+                                <li>(c) SELECT MAXIMUM (PRICE) FROM BOOK_INFORMATION;</li>
+                                <li>(d) SELECT PRICE FROM BOOK_INFORMATION ORDER BY PRICE DESC;</li>
+                            </ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (b) <code>SELECT MAX(PRICE) FROM BOOK_INFORMATION;</code></div>
+                        </li>
+                        <li id="q-sqlq-89">Which SQL statement lets you find the sales amount for each store?
+                            <ul class="question-options">
+                                <li>(a) SELECT STORE_ID, SUM(SALES_AMOUNT) FROM SALES;</li>
+                                <li>(b) SELECT STORE_ID, SUM(SALES_AMOUNT) FROM SALES ORDER BY STORE_ID;</li>
+                                <li>(c) SELECT STORE_ID, SUM(SALES_AMOUNT) FROM SALES GROUP BY STORE_ID;</li>
+                                <li>(d) SELECT STORE_ID, SUM(SALES_AMOUNT) FROM SALES HAVING UNIQUE STORE_ID;</li>
+                            </ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (c) <code>SELECT STORE_ID, SUM(SALES_AMOUNT) FROM SALES GROUP BY STORE_ID;</code></div>
+                        </li>
+                        <li id="q-sqlq-90">Which SQL statement lets you list all stores whose total sales amount is over 5000?
+                            <ul class="question-options">
+                                <li>(a) SELECT STORE_ID, SUM(SALES_AMOUNT) FROM SALES GROUP BY STORE_ID HAVING SUM(SALES_AMOUNT) > 5000;</li>
+                                <li>(b) SELECT STORE_ID, SUM(SALES_AMOUNT) FROM SALES GROUP BY STORE_ID HAVING SALES_AMOUNT > 5000;</li>
+                                <li>(c) SELECT STORE_ID, SUM(SALES_AMOUNT) FROM SALES WHERE SUM(SALES_AMOUNT) > 5000 GROUP BY STORE_ID;</li>
+                                <li>(d) SELECT STORE_ID, SUM(SALES_AMOUNT) FROM SALES WHERE SALES_AMOUNT > 5000 GROUP BY STORE_ID;</li>
+                            </ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (a) <code>SELECT STORE_ID, SUM(SALES_AMOUNT) FROM SALES GROUP BY STORE_ID HAVING SUM(SALES_AMOUNT) > 5000;</code></div>
+                        </li>
+                        <li id="q-sqlq-91">Which SQL statement lets you find the total number of stores in the SALES table?
+                            <ul class="question-options">
+                                <li>(a) SELECT COUNT(STORE_ID) FROM SALES;</li>
+                                <li>(b) SELECT COUNT(DISTINCT STORE_ID) FROM SALES;</li>
+                                <li>(c) SELECT DISTINCT STORE_ID FROM SALES;</li>
+                                <li>(d) SELECT COUNT(STORE_ID) FROM SALES GROUP BY STORE_ID;</li>
+                            </ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (b) <code>SELECT COUNT(DISTINCT STORE_ID) FROM SALES;</code></div>
+                        </li>
+                        <li id="q-sqlq-92">Which SQL statement allows you to find the total sales amount for Store ID 25 and the total sales amount for Store ID 45?
+                            <ul class="question-options">
+                                <li>(a) SELECT STORE_ID, SUM(SALES_AMOUNT) FROM SALES WHERE STORE_ID IN (25,45) GROUP BY STORE_ID;</li>
+                                <li>(b) SELECT STORE_ID, SUM(SALES_AMOUNT) FROM SALES GROUP BY STORE_ID HAVING STORE_ID IN (25,45);</li>
+                                <li>(c) SELECT STORE_ID, SUM(SALES_AMOUNT) FROM SALES WHERE STORE_ID IN (25,45);</li>
+                                <li>(d) SELECT STORE_ID, SUM(SALES_AMOUNT) FROM SALES WHERE STORE_ID = 25 AND STORE_ID = 45 GROUP BY STORE_ID;</li>
+                            </ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (a) <code>SELECT STORE_ID, SUM(SALES_AMOUNT) FROM SALES WHERE STORE_ID IN (25,45) GROUP BY STORE_ID;</code> Statement (b) gives the same result, so it is right too. (a) is the usual way: it leaves out the other stores before the groups are made.</div>
+                        </li>
+                        <li id="q-sqlq-93">What SQL statement do we use to find the average exam score for EXAM_ID = 1?
+                            <ul class="question-options">
+                                <li>(a) SELECT AVG(EXAM_SCORE) FROM EXAM_RESULTS;</li>
+                                <li>(b) SELECT AVG(EXAM_SCORE) FROM EXAM_RESULTS GROUP BY EXAM_ID WHERE EXAM_ID = 1;</li>
+                                <li>(c) SELECT AVG(EXAM_SCORE) FROM EXAM_RESULTS GROUP BY EXAM_ID HAVING EXAM_ID = 1;</li>
+                                <li>(d) SELECT COUNT(EXAM_SCORE) FROM EXAM_RESULTS WHERE EXAM_ID = 1;</li>
+                            </ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (c) <code>SELECT AVG(EXAM_SCORE) FROM EXAM_RESULTS GROUP BY EXAM_ID HAVING EXAM_ID = 1;</code> (Although a WHERE clause would be more efficient here: <code>SELECT AVG(EXAM_SCORE) FROM EXAM_RESULTS WHERE EXAM_ID = 1;</code>).</div>
+                        </li>
+                        <li id="q-sqlq-94">Which SQL statement do we use to find out how many students took each exam?
+                            <ul class="question-options">
+                                <li>(a) SELECT COUNT(DISTINCT STU_ID) FROM EXAM_RESULTS GROUP BY EXAM_ID;</li>
+                                <li>(b) SELECT EXAM_ID, MAX(STU_ID) FROM EXAM_RESULTS GROUP BY EXAM_ID;</li>
+                                <li>(c) SELECT EXAM_ID, COUNT(DISTINCT STU_ID) FROM EXAM_RESULTS GROUP BY EXAM_ID;</li>
+                                <li>(d) SELECT EXAM_ID, MIN(STU_ID) FROM EXAM_RESULTS GROUP BY EXAM_ID;</li>
+                            </ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (c) <code>SELECT EXAM_ID, COUNT(DISTINCT STU_ID) FROM EXAM_RESULTS GROUP BY EXAM_ID;</code></div>
+                        </li>
+                        <li id="q-sqlq-95">What SQL statement do we use to print out the record of all students whose last name starts with 'L'?
+                            <ul class="question-options">
+                                <li>(a) SELECT * FROM EXAM_RESULTS WHERE LNAME LIKE 'L%';</li>
+                                <li>(b) SELECT * FROM EXAM_RESULTS WHERE LNAME LIKE 'L';</li>
+                                <li>(c) SELECT * FROM EXAM_RESULTS WHERE LNAME = 'L';</li>
+                                <li>(d) SELECT * FROM EXAM_RESULTS WHERE LNAME <> 'L';</li>
+                            </ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (a) <code>SELECT * FROM EXAM_RESULTS WHERE LNAME LIKE 'L%';</code></div>
+                        </li>
+                        <li id="q-sqlq-96">What is the result of the following SQL statement? <code>SELECT MAX(EXAM_SCORE) FROM EXAM_RESULTS GROUP BY EXAM_ID HAVING EXAM_ID = 1;</code>
+                            <ul class="question-options">
+                                <li>(a) 90</li>
+                                <li>(b) 85</li>
+                                <li>(c) 100</li>
+                                <li>(d) 95</li>
+                            </ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><strong>Answer:</strong> (d) 95</div>
+                        </li>
+                        <li id="q-sqlq-97">
+                            Given the following table:
+                            <h4 class="font-semibold text-center">Table: CLUB</h4>
+                            <table>
+                                <thead><tr><th>COACH-ID</th><th>COACHNAME</th><th>AGE</th><th>SPORTS</th><th>DATOFAPP</th><th>PAY</th><th>SEX</th></tr></thead>
+                                <tbody>
+                                    <tr><td>1</td><td>KUKREJA</td><td>35</td><td>KARATE</td><td>27/03/1996</td><td>1000</td><td>M</td></tr>
+                                    <tr><td>2</td><td>RAVINA</td><td>34</td><td>KARATE</td><td>20/01/1998</td><td>1200</td><td>F</td></tr>
+                                    <tr><td>3</td><td>KARAN</td><td>34</td><td>SQUASH</td><td>19/02/1998</td><td>2000</td><td>M</td></tr>
+                                    <tr><td>4</td><td>TARUN</td><td>33</td><td>BASKETBALL</td><td>01/01/1998</td><td>1500</td><td>M</td></tr>
+                                    <tr><td>5</td><td>ZUBIN</td><td>36</td><td>SWIMMING</td><td>12/01/1998</td><td>750</td><td>M</td></tr>
+                                    <tr><td>6</td><td>KETAKI</td><td>36</td><td>SWIMMING</td><td>24/02/1998</td><td>800</td><td>F</td></tr>
+                                    <tr><td>7</td><td>ANKITA</td><td>39</td><td>SQUASH</td><td>20/02/1998</td><td>2200</td><td>F</td></tr>
+                                    <tr><td>8</td><td>ZAREEN</td><td>37</td><td>KARATE</td><td>22/02/1998</td><td>1100</td><td>F</td></tr>
+                                    <tr><td>9</td><td>KUSH</td><td>41</td><td>SWIMMING</td><td>13/01/1998</td><td>900</td><td>M</td></tr>
+                                    <tr><td>10</td><td>SHAILYA</td><td>37</td><td>BASKETBALL</td><td>19/02/1998</td><td>1700</td><td>M</td></tr>
+                                </tbody>
+                            </table>
+                            <p>Give the output of following SQL statements:</p>
+                            <ol class="list-decimal list-inside ml-4" style="list-style-type: lower-roman;">
+                                <li>SELECT COUNT(DISTINCT SPORTS) FROM Club;</li>
+                                <li>SELECT MIN(Age) FROM CLUB WHERE Sex = 'F';</li>
+                                <li>SELECT AVG(Pay) FROM CLUB WHERE Sports = 'KARATE';</li>
+                                <li>SELECT SUM(Pay) FROM CLUB WHERE Datofapp > '31/01/98';</li>
+                            </ol>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">
+                                <p><strong>(i) Output:</strong> 4</p>
+                                <p><strong>(ii) Output:</strong> 34</p>
+                                <p><strong>(iii) Output:</strong> 1100</p>
+                                <p><strong>(iv) Output:</strong> 7800</p>
+                            </div>
+                        </li>
+                        <li id="q-sqlq-98">
+                            In a Database, there are two tables given below:
+                            <h4 class="font-semibold text-center">Table: EMPLOYEE</h4>
+                            <table>
+                                <thead><tr><th>EMPLOYEEID</th><th>NAME</th><th>SALES</th><th>JOBID</th></tr></thead>
+                                <tbody>
+                                    <tr><td>E1</td><td>SUMIT SINHA</td><td>1100000</td><td>102</td></tr>
+                                    <tr><td>E2</td><td>VIJAY SINGH TOMAR</td><td>1300000</td><td>101</td></tr>
+                                    <tr><td>E3</td><td>AJAY RAJPAL</td><td>1400000</td><td>103</td></tr>
+                                    <tr><td>E4</td><td>MOHIT RAMNANI</td><td>1250000</td><td>102</td></tr>
+                                    <tr><td>E5</td><td>SHAILJA SINGH</td><td>1450000</td><td>103</td></tr>
+                                </tbody>
+                            </table>
+                            <h4 class="font-semibold text-center">Table: JOB</h4>
+                            <table>
+                                <thead><tr><th>JOBID</th><th>JOBTITLE</th><th>SALARY</th></tr></thead>
+                                <tbody>
+                                    <tr><td>101</td><td>President</td><td>200000</td></tr>
+                                    <tr><td>102</td><td>Vice President</td><td>125000</td></tr>
+                                    <tr><td>103</td><td>Administration Assistant</td><td>80000</td></tr>
+                                    <tr><td>104</td><td>Accounting Manager</td><td>70000</td></tr>
+                                    <tr><td>105</td><td>Accountant</td><td>65000</td></tr>
+                                    <tr><td>106</td><td>Sales Manager</td><td>80000</td></tr>
+                                </tbody>
+                            </table>
+                            <p>Write SQL Queries for the following:</p>
+                            <ul class="list-roman list-inside ml-4">
+                                <li>(i) To display employee ids, names of employees, job ids with corresponding job titles.</li>
+                                <li>(ii) To display names of employees, sales and corresponding job titles who have achieved sales more than 1300000.</li>
+                                <li>(iii) To display names and corresponding job titles of those employees who have 'SINGH' (anywhere) in their names.</li>
+                                <li>(iv) Identify foreign key in the table EMPLOYEE.</li>
+                                <li>(v) Write SQL command to change the JOBID to 104 of the EMPLOYEE with ID as E4 in the table 'EMPLOYEE'.</li>
+                            </ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">
+                                <p><strong>(i)</strong> <pre><code>SELECT E.EMPLOYEEID, E.NAME, E.JOBID, J.JOBTITLE FROM EMPLOYEE E, JOB J WHERE E.JOBID = J.JOBID;</code></pre></p>
+                                <p><strong>(ii)</strong> <pre><code>SELECT E.NAME, E.SALES, J.JOBTITLE FROM EMPLOYEE E, JOB J WHERE E.JOBID = J.JOBID AND E.SALES > 1300000;</code></pre></p>
+                                <p><strong>(iii)</strong> <pre><code>SELECT E.NAME, J.JOBTITLE FROM EMPLOYEE E, JOB J WHERE E.JOBID = J.JOBID AND E.NAME LIKE '%SINGH%';</code></pre></p>
+                                <p><strong>(iv)</strong> The foreign key in the EMPLOYEE table is <strong>JOBID</strong>.</p>
+                                <p><strong>(v)</strong> <pre><code>UPDATE EMPLOYEE SET JOBID = 104 WHERE EMPLOYEEID = 'E4';</code></pre></p>
+                            </div>
+                        </li>
+                        <li id="q-sqlq-99">
+                            Consider the following tables Employee and Salary. Write SQL commands for the statements (i) to (iv) and give outputs for SQL queries (v) to (vii).
+                            <h4 class="font-semibold text-center">Table: Employee</h4>
+                            <table>
+                                <thead><tr><th>Eid</th><th>Name</th><th>Depid</th><th>Qualification</th><th>Sex</th></tr></thead>
+                                <tbody>
+                                    <tr><td>1</td><td>Deepali Gupta</td><td>101</td><td>MCA</td><td>F</td></tr>
+                                    <tr><td>2</td><td>Rajat Tyagi</td><td>101</td><td>BCA</td><td>M</td></tr>
+                                    <tr><td>3</td><td>Hari Mohan</td><td>102</td><td>B.A.</td><td>M</td></tr>
+                                    <tr><td>4</td><td>Harry</td><td>102</td><td>M.A.</td><td>M</td></tr>
+                                    <tr><td>5</td><td>Sumit Mittal</td><td>103</td><td>B.Tech.</td><td>M</td></tr>
+                                    <tr><td>6</td><td>Jyoti</td><td>101</td><td>M.Tech.</td><td>F</td></tr>
+                                </tbody>
+                            </table>
+                            <h4 class="font-semibold text-center">Table: Salary</h4>
+                            <table>
+                                <thead><tr><th>Eid</th><th>Basic</th><th>D.A.</th><th>HRA</th><th>Bonus</th></tr></thead>
+                                <tbody>
+                                    <tr><td>1</td><td>6000</td><td>2000</td><td>2300</td><td>200</td></tr>
+                                    <tr><td>2</td><td>2000</td><td>300</td><td>300</td><td>30</td></tr>
+                                    <tr><td>3</td><td>1000</td><td>300</td><td>300</td><td>40</td></tr>
+                                    <tr><td>4</td><td>1500</td><td>390</td><td>490</td><td>30</td></tr>
+                                    <tr><td>5</td><td>8000</td><td>900</td><td>900</td><td>80</td></tr>
+                                    <tr><td>6</td><td>10000</td><td>300</td><td>490</td><td>89</td></tr>
+                                </tbody>
+                            </table>
+                            <ul class="list-roman list-inside ml-4">
+                                <li>(i) To display the frequency of employees department wise.</li>
+                                <li>(ii) To list the names of those employees only whose name starts with 'H'.</li>
+                                <li>(iii) To add a new column in salary table. The column name is Total_Sal.</li>
+                                <li>(iv) To store the corresponding values in the Total_Sal column.</li>
+                                <li>(v) Select max(Basic) from Salary where Bonus > 40;</li>
+                                <li>(vi) Select count(*) from Employee group by Sex;</li>
+                                <li>(vii) Select Distinct Depid from Employee;</li>
+                            </ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">
+                                <p><strong>(i) Query:</strong> <pre><code>SELECT Depid, COUNT(*) FROM Employee GROUP BY Depid;</code></pre></p>
+                                <p><strong>(ii) Query:</strong> <pre><code>SELECT Name FROM Employee WHERE Name LIKE 'H%';</code></pre></p>
+                                <p><strong>(iii) Query:</strong> <pre><code>ALTER TABLE Salary ADD Total_Sal INT;</code></pre></p>
+                                <p><strong>(iv) Query:</strong> <pre><code>UPDATE Salary SET Total_Sal = Basic + `D.A.` + HRA + Bonus;</code></pre></p>
+                                <p><strong>(v) Output:</strong> 10000</p>
+                                <p><strong>(vi) Output:</strong><br>2<br>4<br>(One count per group: 2 for Sex = 'F' and 4 for Sex = 'M'. Only count(*) is selected, so the Sex values themselves are not shown.)</p>
+                                <p><strong>(vii) Output:</strong><br>101<br>102<br>103</p>
+                            </div>
+                        </li>
+                        <li id="q-sqlq-100">
+                            With reference to following relations PERSONAL and JOB answer the questions that follow:
+                            <h4 class="font-semibold text-center">Table: Personal</h4>
+                            <table>
+                                <thead><tr><th>Empno</th><th>Name</th><th>Dobirth</th><th>Native-place</th><th>Hobby</th></tr></thead>
+                                <tbody>
+                                    <tr><td>123</td><td>Amit</td><td>23-Jan-1965</td><td>Delhi</td><td>Music</td></tr>
+                                    <tr><td>127</td><td>Manoj</td><td>12-dec-1976</td><td>Mumbai</td><td>Writing</td></tr>
+                                    <tr><td>124</td><td>Abhai</td><td>11-aug-1975</td><td>Allahabad</td><td>Music</td></tr>
+                                    <tr><td>125</td><td>Vinod</td><td>04-apr-1977</td><td>Delhi</td><td>Sports</td></tr>
+                                    <tr><td>128</td><td>Abhay</td><td>10-mar-1974</td><td>Mumbai</td><td>Gardening</td></tr>
+                                    <tr><td>129</td><td>Ramesh</td><td>28-oct-1981</td><td>Pune</td><td>Sports</td></tr>
+                                </tbody>
+                            </table>
+                            <h4 class="font-semibold text-center">Table: Job</h4>
+                            <table>
+                                <thead><tr><th>Sno</th><th>Area</th><th>App_date</th><th>Salary</th><th>Retd_date</th><th>Dept</th></tr></thead>
+                                <tbody>
+                                    <tr><td>123</td><td>Agra</td><td>25-jan-2006</td><td>5000</td><td>25-jan-2026</td><td>Marketing</td></tr>
+                                    <tr><td>127</td><td>Mathura</td><td>22-dec-2006</td><td>6000</td><td>22-dec-2026</td><td>Finance</td></tr>
+                                    <tr><td>124</td><td>Agra</td><td>19-aug-2007</td><td>5500</td><td>19-aug-2027</td><td>Marketing</td></tr>
+                                    <tr><td>125</td><td>Delhi</td><td>14-apr-2004</td><td>8500</td><td>14-apr-2018</td><td>Sales</td></tr>
+                                    <tr><td>128</td><td>Pune</td><td>13-mar-2008</td><td>7500</td><td>13-mar-2028</td><td>Sales</td></tr>
+                                </tbody>
+                            </table>
+                            <p>Answer the following questions:</p>
+                            <ul class="list-lower-alpha list-inside space-y-2">
+                                <li>(a) Show empno, name and salary of those who have Sports as hobby.</li>
+                                <li>(b) Show name of the eldest employee.</li>
+                                <li>(c) Show number of employee area wise.</li>
+                                <li>(d) Show youngest employees from each Native place.</li>
+                                <li>(e) Show Sno, Name, Hobby and Salary in descending order of Salary.</li>
+                                <li>(f) Show the hobbies of those whose name pronounces as 'Abhay'.</li>
+                                <li>(g) Show the appointment date and native place of those whose name starts with 'A' or ends in 'd'.</li>
+                                <li>(h) Show the salary expense with suitable column heading of those who shall retire after 20-jan-2006.</li>
+                                <li>(i) Show additional burden on the company in case salary of employees having hobby as sports, is increased by 10%.</li>
+                                <li>(j) Show the hobby of which there are 2 or more employees.</li>
+                                <li>(k) Show how many employee shall retire today if maximum length of service is 20 years.</li>
+                                <li>(l) Show those employee name and date of birth who have served more than 17 years as on date.</li>
+                                <li>(m) Show names of those who earn more than all of the employees of Sales dept.</li>
+                                <li>(n) Increase salary of the employees by 5 % of their present salary with hobby as Music or they have completed atleast 3 years of service.</li>
+                                <li>(o) Write the output of :
+                                    <ul class="list-roman list-inside ml-4">
+                                        <li>(i) Select distinct hobby from personal;</li>
+                                        <li>(ii) Select avg(salary) from personal, job where Personal.Empno = Job.Sno and Area in ('Agra','Delhi');</li>
+                                        <li>(iii) Select count(distinct Native_place) from personal.</li>
+                                        <li>(iv) Select name, max(salary) from Personal, Job where Personal.Empno = Job.Sno ;</li>
+                                    </ul>
+                                </li>
+                                <li>(p) Add a new tuple in the table Personal essentially with hobby as Music.</li>
+                                <li>(q) Insert a new column email in Job table</li>
+                                <li>(r) Create a table with values of columns empno, name, and hobby.</li>
+                                <li>(s) Create a view of Personal and Job details of those who have served less than 15 years</li>
+                                <li>(t) Erase the records of employee from Job table whose hobby is not Sports</li>
+                                <li>(u) Remove the table personal</li>
+                            </ul>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">
+                                <p><strong>(a)</strong> <pre><code>SELECT p.empno, p.name, j.salary FROM Personal p JOIN Job j ON p.empno = j.sno WHERE p.hobby = 'Sports';</code></pre></p>
+                                <p><strong>(b)</strong> <pre><code>SELECT name FROM Personal ORDER BY dobirth ASC LIMIT 1;</code></pre> Output: Amit</p>
+                                <p><strong>(c)</strong> <pre><code>SELECT area, COUNT(*) FROM Job GROUP BY area;</code></pre> Output: Agra: 2, Mathura: 1, Delhi: 1, Pune: 1</p>
+                                <p><strong>(d)</strong> <pre><code>SELECT p1.* FROM Personal p1 WHERE p1.Dobirth = (SELECT MAX(p2.Dobirth) FROM Personal p2 WHERE p2.`Native-place` = p1.`Native-place`);</code></pre></p>
+                                <p><strong>(e)</strong> <pre><code>SELECT j.Sno, p.Name, p.Hobby, j.Salary FROM Personal p JOIN Job j ON p.Empno = j.Sno ORDER BY j.Salary DESC;</code></pre></p>
+                                <p><strong>(f)</strong> <pre><code>SELECT hobby FROM Personal WHERE name IN ('Abhai', 'Abhay');</code></pre> Output: Music, Gardening (both Abhai and Abhay are pronounced 'Abhay'; MySQL also offers <code>WHERE name SOUNDS LIKE 'Abhay'</code>)</p>
+                                <p><strong>(g)</strong> <pre><code>SELECT j.App_date, p.`Native-place` FROM Personal p JOIN Job j ON p.Empno = j.Sno WHERE p.name LIKE 'A%' OR p.name LIKE '%d';</code></pre></p>
+                                <p><strong>(h)</strong> <pre><code>SELECT SUM(Salary) as "Salary Expense" FROM Job WHERE Retd_date > '2006-01-20';</code></pre></p>
+                                <p><strong>(i)</strong> <pre><code>SELECT SUM(Salary * 0.10) as "Additional Burden" FROM Job j JOIN Personal p ON j.Sno = p.Empno WHERE p.Hobby = 'Sports';</code></pre></p>
+                                <p><strong>(j)</strong> <pre><code>SELECT hobby FROM Personal GROUP BY hobby HAVING COUNT(*) >= 2;</code></pre> Output: Music, Sports</p>
+                                <p><strong>(k)</strong> <pre><code>SELECT COUNT(*) FROM Job WHERE App_date = DATE_SUB(CURRENT_DATE, INTERVAL 20 YEAR);</code></pre></p>
+                                <p><strong>(l)</strong> <pre><code>SELECT p.Name, p.Dobirth FROM Personal p JOIN Job j ON p.Empno = j.Sno WHERE j.App_date <= DATE_SUB(LEAST(j.Retd_date, CURRENT_DATE), INTERVAL 17 YEAR);</code></pre>LEAST() takes the earlier date, because service ends on the day of retirement.</p>
+                                <p><strong>(m)</strong> <pre><code>SELECT p.Name FROM Personal p JOIN Job j ON p.Empno = j.Sno WHERE j.Salary > (SELECT MAX(Salary) FROM Job WHERE Dept = 'Sales');</code></pre></p>
+                                <p><strong>(n)</strong> <pre><code>UPDATE Job SET Salary = Salary * 1.05 WHERE Sno IN (SELECT Empno FROM Personal WHERE Hobby = 'Music') OR App_date <= DATE_SUB(CURRENT_DATE, INTERVAL 3 YEAR);</code></pre></p>
+                                <p><strong>(o) Queries and Outputs:</strong><br>
+                                    (i) <pre><code>SELECT DISTINCT hobby FROM personal;</code></pre> Output: Music, Writing, Sports, Gardening<br>
+                                    (ii) <pre><code>SELECT AVG(salary) FROM personal, job WHERE Personal.Empno = Job.Sno AND Area IN ('Agra','Delhi');</code></pre> Output: 6333.33<br>
+                                    (iii) <pre><code>SELECT COUNT(DISTINCT `Native-place`) FROM personal;</code></pre> Output: 4<br>
+                                    (iv) <pre><code>SELECT name, MAX(salary) FROM Personal, Job WHERE Personal.Empno = Job.Sno;</code></pre> Note: This query is not valid in standard SQL and will likely cause an error because it mixes an aggregate function with a non-aggregated column without a GROUP BY clause.
+                                </p>
+                                <p><strong>(p)</strong> <pre><code>INSERT INTO Personal (Empno, Name, Dobirth, `Native-place`, Hobby) VALUES (130, 'New Guy', '1990-01-01', 'Delhi', 'Music');</code></pre></p>
+                                <p><strong>(q)</strong> <pre><code>ALTER TABLE Job ADD email VARCHAR(255);</code></pre></p>
+                                <p><strong>(r)</strong> <pre><code>CREATE TABLE Hobbies AS SELECT Empno, Name, Hobby FROM Personal;</code></pre></p>
+                                <p><strong>(s)</strong> <pre><code>CREATE VIEW ShortService AS SELECT p.*, j.* FROM Personal p JOIN Job j ON p.Empno = j.Sno WHERE j.App_date > DATE_SUB(LEAST(j.Retd_date, CURRENT_DATE), INTERVAL 15 YEAR);</code></pre></p>
+                                <p><strong>(t)</strong> <pre><code>DELETE FROM Job WHERE Sno IN (SELECT Empno FROM Personal WHERE Hobby != 'Sports');</code></pre></p>
+                                <p><strong>(u)</strong> <pre><code>DROP TABLE Personal;</code></pre></p>
+                            </div>
+                        </li>
+                        <li id="q-sqlq-101">
+                            With reference to the table below, answer the questions that follow:
+                            <h4 class="font-semibold text-center">Table: Employees</h4>
+                            <table>
+                                <thead><tr><th>Empid</th><th>Firstname</th><th>Lastname</th><th>Address</th><th>City</th></tr></thead>
+                                <tbody>
+                                    <tr><td>010</td><td>Ravi</td><td>Kumar</td><td>Raj nagar</td><td>GZB</td></tr>
+                                    <tr><td>105</td><td>Harry</td><td>Waltor</td><td>Gandhi nagar</td><td>GZB</td></tr>
+                                    <tr><td>152</td><td>Sam</td><td>Tones</td><td>33 Elm St.</td><td>Paris</td></tr>
+                                    <tr><td>215</td><td>Sarah</td><td>Ackerman</td><td>440 U.S. 110</td><td>Upton</td></tr>
+                                    <tr><td>244</td><td>Manila</td><td>Sengupta</td><td>24 Friends street</td><td>New Delhi</td></tr>
+                                    <tr><td>300</td><td>Robert</td><td>Samuel</td><td>9 Fifth Cross</td><td>Washington</td></tr>
+                                    <tr><td>335</td><td>Ritu</td><td>Tondon</td><td>Shastri Nagar</td><td>GZB</td></tr>
+                                    <tr><td>400</td><td>Rachel</td><td>Lee</td><td>121 Harrison St.</td><td>New York</td></tr>
+                                    <tr><td>441</td><td>Peter</td><td>Thompson</td><td>11 Red Road</td><td>Paris</td></tr>
+                                </tbody>
+                            </table>
+                            <h4 class="font-semibold text-center">Table: EmpSalary</h4>
+                            <table>
+                                <thead><tr><th>Empid</th><th>Salary</th><th>Benefits</th><th>Designation</th></tr></thead>
+                                <tbody>
+                                    <tr><td>010</td><td>75000</td><td>15000</td><td>Manager</td></tr>
+                                    <tr><td>105</td><td>65000</td><td>15000</td><td>Manager</td></tr>
+                                    <tr><td>152</td><td>80000</td><td>25000</td><td>Director</td></tr>
+                                    <tr><td>215</td><td>75000</td><td>12500</td><td>Manager</td></tr>
+                                    <tr><td>244</td><td>50000</td><td>12000</td><td>Clerk</td></tr>
+                                    <tr><td>300</td><td>45000</td><td>10000</td><td>Clerk</td></tr>
+                                    <tr><td>335</td><td>40000</td><td>10000</td><td>Clerk</td></tr>
+                                    <tr><td>400</td><td>32000</td><td>7500</td><td>Salesman</td></tr>
+                                    <tr><td>441</td><td>28000</td><td>7500</td><td>Salesman</td></tr>
+                                </tbody>
+                            </table>
+                            <p>Write the SQL commands for the following using above tables:</p>
+                            <ol class="list-decimal list-inside ml-4" style="list-style-type: lower-roman;">
+                                <li>To show firstname, lastname, address and city of all employees living in Paris.</li>
+                                <li>To display the content of Employees table in descending order of Firstname.</li>
+                                <li>To display the firstname, lastname and total salary of all managers from the tables Employes and EmpSalary, where total salary is calculated as Salary + Benefits.</li>
+                                <li>To display the maximum salary among managers and clerks from the table EmpSalary.</li>
+                            </ol>
+                            <p>Give the Output of following SQL commands:</p>
+                            <ol class="list-decimal list-inside ml-4" style="list-style-type: lower-roman;">
+                                <li>Select firstname, Salary from Employees, Empsalary where Designation = 'Salesman' and Employees.Empid = Empsalary.Empid;</li>
+                                <li>Select count(distinct designation) from EmpSalary;</li>
+                                <li>Select designation, sum(salary) from EmpSalary group by designation having count(*) > 2;</li>
+                                <li>Select sum(Benefits) from EmpSalary where Designation = 'Clerk';</li>
+                            </ol>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">
+                                <p><strong>Queries:</strong></p>
+                                <p><strong>(i)</strong> <pre><code>SELECT Firstname, Lastname, Address, City FROM Employees WHERE City = 'Paris';</code></pre></p>
+                                <p><strong>(ii)</strong> <pre><code>SELECT * FROM Employees ORDER BY Firstname DESC;</code></pre></p>
+                                <p><strong>(iii)</strong> <pre><code>SELECT e.Firstname, e.Lastname, (s.Salary + s.Benefits) as total_salary FROM Employees e JOIN EmpSalary s ON e.Empid = s.Empid WHERE s.Designation = 'Manager';</code></pre></p>
+                                <p><strong>(iv)</strong> <pre><code>SELECT MAX(Salary) FROM EmpSalary WHERE Designation IN ('Manager', 'Clerk');</code></pre></p>
+                                <p><strong>Outputs:</strong></p>
+                                <p><strong>(i)</strong> Rachel, 32000; Peter, 28000</p>
+                                <p><strong>(ii)</strong> 4</p>
+                                <p><strong>(iii)</strong> Manager: 215000, Clerk: 135000</p>
+                                <p><strong>(iv)</strong> 32000</p>
+                            </div>
+                        </li>
+                        <li id="q-sqlq-102">
+                            <p>Show the average salary for all departments with more than 3 people for a job.</p>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>SELECT DEPTNO, AVG(SAL) FROM EMPL GROUP BY DEPTNO HAVING COUNT(*) > 3;</code></pre></div>
+                        </li>
+                        <li id="q-sqlq-103">
+                            <p>Display only the jobs with maximum salary greater than or equal to 3000.</p>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>SELECT JOB, MAX(SAL) FROM EMPL GROUP BY JOB HAVING MAX(SAL) >= 3000;</code></pre></div>
+                        </li>
+                        <li id="q-sqlq-104">
+                            <p>Find out number of employees having “Manager" as Job.</p>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>SELECT COUNT(*) FROM EMPL WHERE JOB = 'Manager';</code></pre></div>
+                        </li>
+                        <li id="q-sqlq-105">
+                            <p>List the count of employees grouped by deptno. (table EMPL)</p>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>SELECT DEPTNO, COUNT(*) FROM EMPL GROUP BY DEPTNO;</code></pre></div>
+                        </li>
+                        <li id="q-sqlq-106">
+                            <p>List the sum of employees' salaries grouped by department. (table EMPL)</p>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>SELECT DEPTNO, SUM(SAL) FROM EMPL GROUP BY DEPTNO;</code></pre></div>
+                        </li>
+                        <li id="q-sqlq-107">
+                            <p>List the maximum salary of employee grouped by their department number.</p>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>SELECT DEPTNO, MAX(SAL) FROM EMPL GROUP BY DEPTNO;</code></pre></div>
+                        </li>
+                        <li id="q-sqlq-108">
+                            <p>Consider the tables Customers, Parts and Orders given in solved problems. Answer Questions 21 to 23 based on these:</p>
+                            <p>List the total of customers' orders grouped by customer (id).</p>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">
+                                <p>Assuming an 'Orders' table with CUST_ID and ORDER_AMOUNT:</p>
+                                <pre><code>SELECT CUST_ID, SUM(ORDER_AMOUNT) FROM Orders GROUP BY CUST_ID;</code></pre>
+                            </div>
+                        </li>
+                        <li id="q-sqlq-109">
+                            <p>List the sum of the totals of orders grouped by customer and state.</p>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">
+                                <p>Assuming 'Orders' and 'Customers' tables can be joined on CUST_ID:</p>
+                                <pre><code>SELECT c.CUST_ID, c.STATE, SUM(o.ORDER_AMOUNT) FROM Orders o JOIN Customers c ON o.CUST_ID = c.CUST_ID GROUP BY c.CUST_ID, c.STATE;</code></pre>
+                            </div>
+                        </li>
+                        <li id="q-sqlq-110">
+                            <p>List the customers (name) and the total amount of all their orders.</p>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution">
+                                <p>Assuming 'Orders' and 'Customers' tables can be joined on CUST_ID:</p>
+                                <pre><code>SELECT c.NAME, SUM(o.ORDER_AMOUNT) FROM Customers c JOIN Orders o ON c.CUST_ID = o.CUST_ID GROUP BY c.NAME;</code></pre>
+                            </div>
+                        </li>
+                        <li id="q-sqlq-111">
+                            <p>Consider tables EMPL, Dept, SalaryGrade. Answer Questions 24 and 25 on the basis of these tables:</p>
+                            <p>List the department names and the number of their employees.</p>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>SELECT d.DeptName, COUNT(e.EMPNO) FROM Dept d JOIN EMPL e ON d.Deptno = e.DEPTNO GROUP BY d.DeptName;</code></pre></div>
+                        </li>
+                        <li id="q-sqlq-112">
+                            <p>List the employee names and the name of their departments.</p>
+                            <button class="toggle-solution-btn">Show Solution</button>
+                            <div class="solution"><pre><code>SELECT e.ENAME, d.DeptName FROM EMPL e JOIN Dept d ON e.DEPTNO = d.Deptno;</code></pre></div>
+                        </li>
+                    </ol>
+                    </ol>
+                </section>
+
+                <!-- ════════════════════════════════════════ -->
+                <!-- NEW: MISSING TOPICS QUESTION BANK         -->
+                <!-- ════════════════════════════════════════ -->
+                <section id="missing-topics" class="content-section question-block">
+                    <h2 class="text-2xl font-semibold border-b-2 border-yellow-600 pb-3 mb-6 text-white">DISTINCT · BETWEEN · IN · LIKE · IS NULL · TCL <span class="text-xs text-yellow-300 font-bold bg-yellow-900/30 px-2 py-1 rounded ml-2">CBSE Board Questions</span></h2>
+                    <p class="text-sm text-gray-400 mb-6">These operators appear in almost every CBSE board paper. Use the sample table below for all questions.</p>
+
+                    <!-- EMPLOYEE TABLE -->
+                    <div class="mb-6">
+                        <h3 class="text-xl font-semibold text-blue-300 mb-3">Reference Table: EMPLOYEE</h3>
+                        <div class="overflow-x-auto">
+                        <table style="min-width:560px;">
+                            <thead><tr><th>EmpID</th><th>EName</th><th>Dept</th><th>City</th><th>Salary</th><th>DOJ</th><th>Phone</th></tr></thead>
+                            <tbody>
+                                <tr><td>101</td><td>Arun</td><td>HR</td><td>Delhi</td><td>45000</td><td>2020-01-15</td><td>9811111111</td></tr>
+                                <tr><td>102</td><td>Bhavna</td><td>Sales</td><td>Mumbai</td><td>32000</td><td>2021-03-20</td><td>NULL</td></tr>
+                                <tr><td>103</td><td>Chirag</td><td>IT</td><td>Delhi</td><td>58000</td><td>2019-07-01</td><td>9822222222</td></tr>
+                                <tr><td>104</td><td>Deepa</td><td>HR</td><td>Chennai</td><td>41000</td><td>2022-11-10</td><td>NULL</td></tr>
+                                <tr><td>105</td><td>Eshan</td><td>IT</td><td>Mumbai</td><td>72000</td><td>2018-05-25</td><td>9833333333</td></tr>
+                                <tr><td>106</td><td>Farida</td><td>Sales</td><td>Delhi</td><td>38000</td><td>2023-01-01</td><td>9844444444</td></tr>
+                                <tr><td>107</td><td>Anita</td><td>Admin</td><td>Kolkata</td><td>29000</td><td>2022-06-15</td><td>NULL</td></tr>
+                            </tbody>
+                        </table>
+                        </div>
+                    </div>
+
+                    <!-- MCQs on missing topics -->
+                    <h3 class="text-xl font-semibold text-blue-300 mb-4">MCQs</h3>
+                    <ol class="list-decimal list-inside space-y-5 text-gray-300">
+
+                        <li id="q-sqlq-113">Which SQL clause removes duplicate rows from query results?
+                            <ul class="list-disc ml-6 mt-1 text-gray-400"><li>(a) UNIQUE</li><li>(b) DISTINCT</li><li>(c) DIFFERENT</li><li>(d) GROUP BY</li></ul>
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>Answer: (b) DISTINCT</strong><br>Syntax: <code>SELECT DISTINCT City FROM EMPLOYEE;</code> returns each city only once.</div>
+                        </li>
+
+                        <li id="q-sqlq-114">Which query selects employees with salary between ₹30,000 and ₹50,000 (inclusive)?
+                            <ul class="list-disc ml-6 mt-1 text-gray-400">
+                                <li>(a) <code>WHERE Salary &gt; 30000 AND Salary &lt; 50000</code></li>
+                                <li>(b) <code>WHERE Salary BETWEEN 30000 TO 50000</code></li>
+                                <li>(c) <code>WHERE Salary BETWEEN 30000 AND 50000</code></li>
+                                <li>(d) <code>WHERE Salary IN (30000, 50000)</code></li>
+                            </ul>
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>Answer: (c)</strong> — BETWEEN is inclusive of both endpoints. <code>BETWEEN 30000 AND 50000</code> means Salary &gt;= 30000 AND Salary &lt;= 50000. Option (a) excludes both boundaries.</div>
+                        </li>
+
+                        <li id="q-sqlq-115">Which query finds employees in Delhi, Mumbai, or Chennai?
+                            <ul class="list-disc ml-6 mt-1 text-gray-400">
+                                <li>(a) <code>WHERE City = 'Delhi' OR 'Mumbai' OR 'Chennai'</code></li>
+                                <li>(b) <code>WHERE City IN {'Delhi','Mumbai','Chennai'}</code></li>
+                                <li>(c) <code>WHERE City IN ('Delhi','Mumbai','Chennai')</code></li>
+                                <li>(d) <code>WHERE City AMONG ('Delhi','Mumbai','Chennai')</code></li>
+                            </ul>
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>Answer: (c)</strong> — The correct syntax is <code>IN (val1, val2, ...)</code> with parentheses. Option (a) is logically wrong: it compares City only with 'Delhi'; 'Mumbai' and 'Chennai' are not compared with City at all. Option (b) uses braces { }, which are not valid here.</div>
+                        </li>
+
+                        <li id="q-sqlq-116">Which query finds employees whose name starts with 'A'?
+                            <ul class="list-disc ml-6 mt-1 text-gray-400">
+                                <li>(a) <code>WHERE EName = 'A%'</code></li>
+                                <li>(b) <code>WHERE EName LIKE 'A%'</code></li>
+                                <li>(c) <code>WHERE EName STARTS WITH 'A'</code></li>
+                                <li>(d) <code>WHERE EName LIKE '%A'</code></li>
+                            </ul>
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>Answer: (b)</strong> — <code>LIKE 'A%'</code> matches any string starting with A. <code>%</code> is a wildcard for zero or more characters. Option (d) matches strings ending with A.</div>
+                        </li>
+
+                        <li id="q-sqlq-117">Which query finds employees who have no phone number?
+                            <ul class="list-disc ml-6 mt-1 text-gray-400">
+                                <li>(a) <code>WHERE Phone = NULL</code></li>
+                                <li>(b) <code>WHERE Phone = ''</code></li>
+                                <li>(c) <code>WHERE Phone IS NULL</code></li>
+                                <li>(d) <code>WHERE Phone == NULL</code></li>
+                            </ul>
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>Answer: (c) IS NULL</strong> — NULL cannot be compared with = or ==. NULL is "unknown", so NULL = NULL is also NULL (not TRUE). Always use IS NULL or IS NOT NULL.</div>
+                        </li>
+
+                        <li id="q-sqlq-118">After executing INSERT/UPDATE/DELETE, which TCL command permanently saves the changes?
+                            <ul class="list-disc ml-6 mt-1 text-gray-400"><li>(a) SAVE</li><li>(b) ROLLBACK</li><li>(c) COMMIT</li><li>(d) SAVEPOINT</li></ul>
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>Answer: (c) COMMIT</strong> — COMMIT permanently saves DML changes. After COMMIT, they cannot be undone. ROLLBACK undoes changes made since the last COMMIT.</div>
+                        </li>
+
+                        <li id="q-sqlq-119">Which LIKE pattern matches names with exactly 5 characters?
+                            <ul class="list-disc ml-6 mt-1 text-gray-400"><li>(a) <code>LIKE '%%%%%'</code></li><li>(b) <code>LIKE '_____'</code> (5 underscores)</li><li>(c) <code>LIKE '?????'</code></li><li>(d) <code>LIKE '*5'</code></li></ul>
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>Answer: (b) '_____'</strong> — Each underscore matches exactly one character. Five underscores match exactly 5 characters.</div>
+                        </li>
+
+                        <li id="q-sqlq-120">Which command creates a rollback checkpoint without ending the transaction?
+                            <ul class="list-disc ml-6 mt-1 text-gray-400"><li>(a) COMMIT</li><li>(b) SAVEPOINT</li><li>(c) CHECKPOINT</li><li>(d) ROLLBACK</li></ul>
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>Answer: (b) SAVEPOINT</strong> — <code>SAVEPOINT name</code> creates a named point within a transaction. <code>ROLLBACK TO name</code> restores to that point without undoing the entire transaction.</div>
+                        </li>
+                    </ol>
+
+                    <!-- Write-the-query questions -->
+                    <h3 class="text-xl font-semibold text-blue-300 mt-8 mb-4">Write the SQL Query (Using EMPLOYEE Table)</h3>
+                    <ol class="list-decimal list-inside space-y-5 text-gray-300">
+                        <li id="q-sqlq-121">Display distinct departments from EMPLOYEE.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><pre><code>SELECT DISTINCT Dept FROM EMPLOYEE;</code></pre></div>
+                        </li>
+                        <li id="q-sqlq-122">Display names and salary of employees earning between ₹35,000 and ₹60,000.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><pre><code>SELECT EName, Salary FROM EMPLOYEE WHERE Salary BETWEEN 35000 AND 60000;</code></pre></div>
+                        </li>
+                        <li id="q-sqlq-123">Display employees from IT or Sales department.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><pre><code>SELECT * FROM EMPLOYEE WHERE Dept IN ('IT','Sales');</code></pre></div>
+                        </li>
+                        <li id="q-sqlq-124">Find employees whose name contains the letter 'a' (anywhere).
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><pre><code>SELECT EName FROM EMPLOYEE WHERE EName LIKE '%a%';</code></pre>
+                            Note: SQL LIKE is case-insensitive in MySQL by default for regular character sets.</div>
+                        </li>
+                        <li id="q-sqlq-125">Find employees whose name has exactly 5 characters.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><pre><code>SELECT EName FROM EMPLOYEE WHERE EName LIKE '_____';</code></pre>
+                            Five underscores — each _ matches exactly one character. Result: Deepa, Eshan, Anita (the names with exactly 5 letters).</div>
+                        </li>
+                        <li id="q-sqlq-126">Find employees who have no phone number registered.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><pre><code>SELECT EName FROM EMPLOYEE WHERE Phone IS NULL;</code></pre>
+                            Result: Bhavna, Deepa, Anita</div>
+                        </li>
+                        <li id="q-sqlq-127">Find employees from Delhi whose salary is above ₹40,000, ordered by salary descending.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><pre><code>SELECT EName, Salary FROM EMPLOYEE
+WHERE City = 'Delhi' AND Salary > 40000
+ORDER BY Salary DESC;</code></pre></div>
+                        </li>
+                        <li id="q-sqlq-128">Increase the salary of all IT department employees by 10%. Then save the change permanently.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><pre><code>UPDATE EMPLOYEE SET Salary = Salary * 1.10 WHERE Dept = 'IT';
+COMMIT;</code></pre></div>
+                        </li>
+                    </ol>
+
+                    <!-- True/False on missing topics -->
+                    <h3 class="text-xl font-semibold text-blue-300 mt-8 mb-4">True / False</h3>
+                    <ol class="list-decimal list-inside space-y-3 text-gray-300">
+                        <li id="q-sqlq-129"><code>WHERE Phone = NULL</code> correctly finds rows where Phone is null.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>False</strong> — Must use <code>WHERE Phone IS NULL</code>. <code>= NULL</code> always returns unknown, effectively no rows.</div>
+                        </li>
+                        <li id="q-sqlq-130"><code>BETWEEN 30000 AND 50000</code> includes both 30000 and 50000.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>True</strong> — BETWEEN is inclusive of both boundary values.</div>
+                        </li>
+                        <li id="q-sqlq-131">Once a transaction is committed, it can be rolled back.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>False</strong> — COMMIT permanently saves changes. ROLLBACK can only undo changes that have not yet been committed.</div>
+                        </li>
+                        <li id="q-sqlq-132">DDL commands (CREATE, DROP) require an explicit COMMIT in MySQL.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>False</strong> — DDL commands are auto-committed by MySQL. Only DML commands (INSERT, UPDATE, DELETE) require explicit COMMIT.</div>
+                        </li>
+                        <li id="q-sqlq-133">The LIKE pattern <code>'%ar%'</code> matches "Bharat", "Arjun", and "Saarav".
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>True</strong> — <code>%ar%</code> matches any string containing "ar" anywhere. All three names contain "ar" (for "Arjun" the match is "Ar", which counts because LIKE is case-insensitive in MySQL by default).</div>
+                        </li>
+                    </ol>
+                </section>
+
+                <!-- ════════════════════════════════════════ -->
+                <!-- NEW: QUERY TRACING SECTION               -->
+                <!-- ════════════════════════════════════════ -->
+                <section id="query-trace" class="content-section question-block">
+                    <h2 class="text-2xl font-semibold border-b-2 border-yellow-600 pb-3 mb-6 text-white">Query Tracing — Predict the Output <span class="text-xs text-yellow-300 font-bold bg-yellow-900/30 px-2 py-1 rounded ml-2">CBSE Board 2-3 Markers</span></h2>
+                    <p class="text-sm text-gray-400 mb-4">For each question, study the given table and predict what the query returns. Click "Show Answer" to verify.</p>
+
+                    <!-- Reference table for tracing -->
+                    <div class="mb-6 overflow-x-auto">
+                        <h3 class="text-lg font-semibold text-blue-300 mb-2">Table: STUDENT</h3>
+                        <table style="min-width:480px;">
+                            <thead><tr><th>RollNo</th><th>Name</th><th>Class</th><th>Marks</th><th>City</th></tr></thead>
+                            <tbody>
+                                <tr><td>1</td><td>Aarav</td><td>12</td><td>92</td><td>Delhi</td></tr>
+                                <tr><td>2</td><td>Bhavna</td><td>11</td><td>78</td><td>Mumbai</td></tr>
+                                <tr><td>3</td><td>Chirag</td><td>12</td><td>85</td><td>Delhi</td></tr>
+                                <tr><td>4</td><td>Deepa</td><td>11</td><td>91</td><td>Mumbai</td></tr>
+                                <tr><td>5</td><td>Esha</td><td>12</td><td>67</td><td>Chennai</td></tr>
+                                <tr><td>6</td><td>Farhan</td><td>11</td><td>85</td><td>Delhi</td></tr>
+                                <tr><td>7</td><td>Geeta</td><td>12</td><td>78</td><td>Mumbai</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="space-y-6">
+
+                        <div id="q-sqlq-134" class="border-b border-gray-700 pb-5">
+                            <p class="font-medium text-gray-200 mb-2"><span class="text-blue-400 font-bold">Q1.</span></p>
+                            <pre><code>SELECT DISTINCT City FROM STUDENT;</code></pre>
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution">
+                                <strong>Output:</strong>
+                                <table style="width:auto;margin-top:0.5rem;"><thead><tr><th>City</th></tr></thead>
+                                <tbody><tr><td>Delhi</td></tr><tr><td>Mumbai</td></tr><tr><td>Chennai</td></tr></tbody></table>
+                                <p class="text-sm text-gray-400 mt-2">3 rows — each city appears only once even though Delhi appears 3 times and Mumbai appears 3 times in the full table.</p>
+                            </div>
+                        </div>
+
+                        <div id="q-sqlq-135" class="border-b border-gray-700 pb-5">
+                            <p class="font-medium text-gray-200 mb-2"><span class="text-blue-400 font-bold">Q2.</span></p>
+                            <pre><code>SELECT Name, Marks FROM STUDENT
+WHERE Marks BETWEEN 80 AND 92
+ORDER BY Marks DESC;</code></pre>
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution">
+                                <strong>Output:</strong>
+                                <table style="width:auto;margin-top:0.5rem;"><thead><tr><th>Name</th><th>Marks</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Aarav</td><td>92</td></tr>
+                                    <tr><td>Deepa</td><td>91</td></tr>
+                                    <tr><td>Chirag</td><td>85</td></tr>
+                                    <tr><td>Farhan</td><td>85</td></tr>
+                                </tbody></table>
+                                <p class="text-sm text-gray-400 mt-2">Bhavna (78), Esha (67), Geeta (78) are excluded (below 80). Results sorted descending by marks.</p>
+                            </div>
+                        </div>
+
+                        <div id="q-sqlq-136" class="border-b border-gray-700 pb-5">
+                            <p class="font-medium text-gray-200 mb-2"><span class="text-blue-400 font-bold">Q3.</span></p>
+                            <pre><code>SELECT Class, COUNT(*) AS Total, AVG(Marks) AS Average
+FROM STUDENT
+GROUP BY Class
+HAVING COUNT(*) >= 3;</code></pre>
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution">
+                                <strong>Output:</strong>
+                                <table style="width:auto;margin-top:0.5rem;"><thead><tr><th>Class</th><th>Total</th><th>Average</th></tr></thead>
+                                <tbody>
+                                    <tr><td>11</td><td>3</td><td>84.6667</td></tr>
+                                    <tr><td>12</td><td>4</td><td>80.5</td></tr>
+                                </tbody></table>
+                                <p class="text-sm text-gray-400 mt-2">Class 11: Bhavna(78), Deepa(91), Farhan(85) → Avg = 254/3 ≈ 84.67. Class 12: Aarav(92), Chirag(85), Esha(67), Geeta(78) → Avg = 322/4 = 80.5. Both have ≥ 3 students so both pass HAVING.</p>
+                            </div>
+                        </div>
+
+                        <div id="q-sqlq-137" class="border-b border-gray-700 pb-5">
+                            <p class="font-medium text-gray-200 mb-2"><span class="text-blue-400 font-bold">Q4.</span></p>
+                            <pre><code>SELECT Name FROM STUDENT
+WHERE Name LIKE 'A%' OR Name LIKE '%a';</code></pre>
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution">
+                                <strong>Output:</strong>
+                                <table style="width:auto;margin-top:0.5rem;"><thead><tr><th>Name</th></tr></thead>
+                                <tbody><tr><td>Aarav</td></tr><tr><td>Bhavna</td></tr><tr><td>Deepa</td></tr><tr><td>Esha</td></tr><tr><td>Geeta</td></tr></tbody></table>
+                                <p class="text-sm text-gray-400 mt-2">Starts with 'A': Aarav. Ends with 'a': Bhavna, Deepa, Esha, Geeta. Aarav ends with 'v', not 'a', so it qualifies only through the first condition (OR needs just one condition to be true).</p>
+                            </div>
+                        </div>
+
+                        <div id="q-sqlq-138" class="border-b border-gray-700 pb-5">
+                            <p class="font-medium text-gray-200 mb-2"><span class="text-blue-400 font-bold">Q5.</span></p>
+                            <pre><code>SELECT City, MAX(Marks) AS Highest, MIN(Marks) AS Lowest
+FROM STUDENT
+GROUP BY City
+ORDER BY Highest DESC;</code></pre>
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution">
+                                <strong>Output:</strong>
+                                <table style="width:auto;margin-top:0.5rem;"><thead><tr><th>City</th><th>Highest</th><th>Lowest</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Delhi</td><td>92</td><td>85</td></tr>
+                                    <tr><td>Mumbai</td><td>91</td><td>78</td></tr>
+                                    <tr><td>Chennai</td><td>67</td><td>67</td></tr>
+                                </tbody></table>
+                                <p class="text-sm text-gray-400 mt-2">Delhi: Aarav(92), Chirag(85), Farhan(85). Mumbai: Bhavna(78), Deepa(91), Geeta(78). Chennai: only Esha(67).</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+
+                <section id="db-concepts" class="content-section question-block">
+                    <h2 class="text-2xl font-semibold border-b-2 border-yellow-600 pb-3 mb-6 text-white">Database Concepts · Keys · DDL &amp; DML <span class="text-xs text-yellow-300 font-bold bg-yellow-900/30 px-2 py-1 rounded ml-2">CBSE Board Questions</span></h2>
+                    <p class="text-sm text-gray-400 mb-6">Relational model terms, keys, data types, constraints and the DDL/DML commands from the Class 12 syllabus (Unit 3). Use the two tables below wherever a question refers to STUDENT or HOUSE.</p>
+
+                    <!-- Reference tables -->
+                    <div class="mb-6">
+                        <h3 class="text-xl font-semibold text-blue-300 mb-3">Reference Table: STUDENT</h3>
+                        <div class="overflow-x-auto">
+                        <table style="min-width:520px;">
+                            <thead><tr><th>AdmNo</th><th>Name</th><th>Class</th><th>Section</th><th>Phone</th><th>HouseID</th></tr></thead>
+                            <tbody>
+                                <tr><td>1001</td><td>Riya</td><td>12</td><td>A</td><td>9810011001</td><td>H2</td></tr>
+                                <tr><td>1002</td><td>Kabir</td><td>11</td><td>B</td><td>NULL</td><td>H1</td></tr>
+                                <tr><td>1003</td><td>Meera</td><td>12</td><td>A</td><td>9810011003</td><td>H3</td></tr>
+                                <tr><td>1004</td><td>Sahil</td><td>12</td><td>B</td><td>9810011004</td><td>H1</td></tr>
+                                <tr><td>1005</td><td>Tanya</td><td>11</td><td>A</td><td>NULL</td><td>H2</td></tr>
+                            </tbody>
+                        </table>
+                        </div>
+                        <h3 class="text-xl font-semibold text-blue-300 mt-5 mb-3">Reference Table: HOUSE</h3>
+                        <div class="overflow-x-auto">
+                        <table style="min-width:320px;">
+                            <thead><tr><th>HouseID</th><th>HName</th><th>Incharge</th></tr></thead>
+                            <tbody>
+                                <tr><td>H1</td><td>Ganga</td><td>Mr. Rao</td></tr>
+                                <tr><td>H2</td><td>Yamuna</td><td>Ms. Iyer</td></tr>
+                                <tr><td>H3</td><td>Kaveri</td><td>Mr. Khan</td></tr>
+                            </tbody>
+                        </table>
+                        </div>
+                        <p class="text-sm text-gray-400 mt-3">AdmNo is the primary key of STUDENT, HouseID is the primary key of HOUSE, and STUDENT.HouseID is a foreign key that refers to HOUSE.HouseID.</p>
+                    </div>
+
+                    <!-- MCQs -->
+                    <h3 class="text-xl font-semibold text-blue-300 mb-4">MCQs</h3>
+                    <ol class="list-decimal list-inside space-y-5 text-gray-300">
+                        <li id="q-sqlq-139">The number of attributes (columns) in a relation is called its:
+                            <ul class="list-disc ml-6 mt-1 text-gray-400"><li>(a) cardinality</li><li>(b) degree</li><li>(c) domain</li><li>(d) tuple</li></ul>
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>Answer: (b) degree</strong><br>Degree = number of attributes (columns). Cardinality = number of tuples (rows). STUDENT has degree 6 and cardinality 5.</div>
+                        </li>
+                        <li id="q-sqlq-140">The set of all values that an attribute is allowed to take is called its:
+                            <ul class="list-disc ml-6 mt-1 text-gray-400"><li>(a) domain</li><li>(b) range</li><li>(c) key</li><li>(d) relation</li></ul>
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>Answer: (a) domain</strong><br>For example, the domain of Section in STUDENT could be {'A', 'B', 'C', 'D'}.</div>
+                        </li>
+                        <li id="q-sqlq-141">Which statement about a primary key is TRUE?
+                            <ul class="list-disc ml-6 mt-1 text-gray-400"><li>(a) It can contain duplicate values</li><li>(b) It can contain NULL if the other values are unique</li><li>(c) Its values must be unique and cannot be NULL</li><li>(d) A table can have several primary keys</li></ul>
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>Answer: (c)</strong><br>A primary key identifies every row uniquely, so each value must be unique and NOT NULL. A table has only one primary key (it may consist of more than one column).</div>
+                        </li>
+                        <li id="q-sqlq-142">Candidate keys that are NOT chosen as the primary key are called:
+                            <ul class="list-disc ml-6 mt-1 text-gray-400"><li>(a) foreign keys</li><li>(b) alternate keys</li><li>(c) composite keys</li><li>(d) secondary tables</li></ul>
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>Answer: (b) alternate keys</strong><br>Candidate key − primary key = alternate key(s).</div>
+                        </li>
+                        <li id="q-sqlq-143">In the STUDENT table, the column HouseID is a:
+                            <ul class="list-disc ml-6 mt-1 text-gray-400"><li>(a) primary key of STUDENT</li><li>(b) foreign key referring to HOUSE</li><li>(c) alternate key of STUDENT</li><li>(d) candidate key of STUDENT</li></ul>
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>Answer: (b)</strong><br>HouseID in STUDENT takes its values from the primary key of HOUSE. It repeats (H1 and H2 appear twice), so it cannot be a key of STUDENT itself.</div>
+                        </li>
+                        <li id="q-sqlq-144">Which of the following is a DDL command?
+                            <ul class="list-disc ml-6 mt-1 text-gray-400"><li>(a) INSERT</li><li>(b) UPDATE</li><li>(c) ALTER</li><li>(d) DELETE</li></ul>
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>Answer: (c) ALTER</strong><br>DDL (Data Definition Language): CREATE, ALTER, DROP — they work on the structure. INSERT, UPDATE and DELETE are DML — they work on the data (rows).</div>
+                        </li>
+                        <li id="q-sqlq-145">Which command removes a table's structure along with all its rows?
+                            <ul class="list-disc ml-6 mt-1 text-gray-400"><li>(a) <code>DELETE FROM T;</code></li><li>(b) <code>DROP TABLE T;</code></li><li>(c) <code>ALTER TABLE T DROP;</code></li><li>(d) <code>REMOVE TABLE T;</code></li></ul>
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>Answer: (b)</strong><br><code>DELETE FROM T;</code> removes all rows but the (empty) table remains. <code>DROP TABLE T;</code> removes the table itself.</div>
+                        </li>
+                        <li id="q-sqlq-146">Which data type always occupies its full declared length, padding shorter values with spaces?
+                            <ul class="list-disc ml-6 mt-1 text-gray-400"><li>(a) VARCHAR(n)</li><li>(b) CHAR(n)</li><li>(c) INT</li><li>(d) DATE</li></ul>
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>Answer: (b) CHAR(n)</strong><br>CHAR(n) is fixed-length: 'CBSE' stored in CHAR(10) takes 10 characters of space. VARCHAR(n) is variable-length: it takes only as much space as the value (4 characters here).</div>
+                        </li>
+                        <li id="q-sqlq-147">Which statement correctly adds a new column Email to STUDENT?
+                            <ul class="list-disc ml-6 mt-1 text-gray-400">
+                                <li>(a) <code>ALTER TABLE STUDENT ADD Email VARCHAR(30);</code></li>
+                                <li>(b) <code>UPDATE STUDENT ADD Email VARCHAR(30);</code></li>
+                                <li>(c) <code>INSERT INTO STUDENT COLUMN Email;</code></li>
+                                <li>(d) <code>ALTER STUDENT ADD Email;</code></li>
+                            </ul>
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>Answer: (a)</strong><br>Adding a column changes the structure, so it needs the DDL command ALTER TABLE, and the new column needs a data type.</div>
+                        </li>
+                        <li id="q-sqlq-148">Which command displays the structure (column names, data types, keys) of a table?
+                            <ul class="list-disc ml-6 mt-1 text-gray-400"><li>(a) <code>SHOW TABLE STUDENT;</code></li><li>(b) <code>DESCRIBE STUDENT;</code></li><li>(c) <code>DISPLAY STUDENT;</code></li><li>(d) <code>SELECT STRUCTURE FROM STUDENT;</code></li></ul>
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>Answer: (b)</strong> — <code>DESCRIBE STUDENT;</code> or its short form <code>DESC STUDENT;</code></div>
+                        </li>
+                        <li id="q-sqlq-149">Which constraint makes sure that a column cannot be left empty?
+                            <ul class="list-disc ml-6 mt-1 text-gray-400"><li>(a) UNIQUE</li><li>(b) DEFAULT</li><li>(c) NOT NULL</li><li>(d) CHECK</li></ul>
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>Answer: (c) NOT NULL</strong><br>UNIQUE only stops duplicates; a UNIQUE column can still hold NULL.</div>
+                        </li>
+                        <li id="q-sqlq-150">What is the degree and cardinality of the Cartesian product STUDENT × HOUSE?
+                            <ul class="list-disc ml-6 mt-1 text-gray-400"><li>(a) Degree 9, Cardinality 15</li><li>(b) Degree 18, Cardinality 8</li><li>(c) Degree 9, Cardinality 8</li><li>(d) Degree 18, Cardinality 15</li></ul>
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>Answer: (a)</strong><br>In a Cartesian product the degrees are <em>added</em> (6 + 3 = 9) and the cardinalities are <em>multiplied</em> (5 × 3 = 15).</div>
+                        </li>
+                    </ol>
+
+                    <!-- Fill in the blanks -->
+                    <h3 class="text-xl font-semibold text-blue-300 mt-8 mb-4">Fill in the Blanks</h3>
+                    <ol class="list-decimal list-inside space-y-3 text-gray-300">
+                        <li id="q-sqlq-151">A row of a relation is called a ______.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>tuple</strong> (a column is called an attribute)</div>
+                        </li>
+                        <li id="q-sqlq-152">The number of rows in a relation is called its ______.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>cardinality</strong></div>
+                        </li>
+                        <li id="q-sqlq-153">All the attributes (or attribute combinations) that can uniquely identify a tuple are called ______ keys.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>candidate</strong></div>
+                        </li>
+                        <li id="q-sqlq-154">A ______ key is an attribute of one table that refers to the primary key of another table.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>foreign</strong></div>
+                        </li>
+                        <li id="q-sqlq-155">______ commands create or change the structure of tables, while ______ commands add, change or remove the data in them.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>DDL; DML</strong></div>
+                        </li>
+                        <li id="q-sqlq-156">The ______ command selects the database to work with, e.g. <code>______ SCHOOL;</code>
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>USE</strong></div>
+                        </li>
+                        <li id="q-sqlq-157">To remove the primary key of STUDENT, we write: <code>ALTER TABLE STUDENT ______;</code>
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>DROP PRIMARY KEY</strong></div>
+                        </li>
+                        <li id="q-sqlq-158">Storing the same data in more than one place is called data ______, and it can lead to data ______.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>redundancy; inconsistency</strong></div>
+                        </li>
+                    </ol>
+
+                    <!-- True / False -->
+                    <h3 class="text-xl font-semibold text-blue-300 mt-8 mb-4">True / False</h3>
+                    <ol class="list-decimal list-inside space-y-3 text-gray-300">
+                        <li id="q-sqlq-159">A relation can have more than one candidate key.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>True</strong> — but only one of them is chosen as the primary key.</div>
+                        </li>
+                        <li id="q-sqlq-160">A primary key column may contain NULL as long as all the other values are unique.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>False</strong> — a primary key can never be NULL.</div>
+                        </li>
+                        <li id="q-sqlq-161">In STUDENT, the Phone column can be used as a candidate key.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>False</strong> — Phone contains NULL values (Kabir, Tanya), so it cannot identify every row.</div>
+                        </li>
+                        <li id="q-sqlq-162">A foreign key column can contain duplicate values.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>True</strong> — e.g. H1 appears twice in STUDENT.HouseID because two students belong to the same house.</div>
+                        </li>
+                        <li id="q-sqlq-163"><code>DELETE FROM STUDENT;</code> removes the STUDENT table from the database.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>False</strong> — it removes all rows; the empty table remains. <code>DROP TABLE STUDENT;</code> removes the table.</div>
+                        </li>
+                        <li id="q-sqlq-164">ALTER TABLE is a DML command.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>False</strong> — ALTER changes the structure, so it is a DDL command.</div>
+                        </li>
+                        <li id="q-sqlq-165">An UPDATE statement without a WHERE clause changes every row of the table.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>True</strong> — always check the WHERE clause before running UPDATE or DELETE.</div>
+                        </li>
+                        <li id="q-sqlq-166">In a relation, the order of the rows is not significant.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>True</strong> — rows are identified by key values, not by their position.</div>
+                        </li>
+                    </ol>
+
+                    <!-- Assertion & Reason -->
+                    <h3 class="text-xl font-semibold text-blue-300 mt-8 mb-4">Assertion &amp; Reason</h3>
+                    <p class="text-sm text-gray-400 mb-3">(a) Both A and R are true and R is the correct explanation of A. (b) Both A and R are true but R is not the correct explanation of A. (c) A is true but R is false. (d) A is false but R is true.</p>
+                    <ol class="list-decimal list-inside space-y-5 text-gray-300">
+                        <li id="q-sqlq-167"><strong>Assertion:</strong> Phone cannot be chosen as the primary key of STUDENT.
+                            <br><strong>Reason:</strong> A primary key cannot contain NULL values.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>Answer:</strong> (a) Both A and R are true and R is the correct explanation of A.</div>
+                        </li>
+                        <li id="q-sqlq-168"><strong>Assertion:</strong> A foreign key column may contain duplicate values.
+                            <br><strong>Reason:</strong> Many rows of the referencing table can refer to the same row of the referenced table.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>Answer:</strong> (a) Both A and R are true and R is the correct explanation of A.</div>
+                        </li>
+                        <li id="q-sqlq-169"><strong>Assertion:</strong> <code>DROP TABLE STUDENT;</code> and <code>DELETE FROM STUDENT;</code> have the same effect.
+                            <br><strong>Reason:</strong> DELETE removes the rows but keeps the table structure, whereas DROP removes the table itself.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>Answer:</strong> (d) A is false but R is true.</div>
+                        </li>
+                        <li id="q-sqlq-170"><strong>Assertion:</strong> Inserting a new row into a table increases its degree by 1.
+                            <br><strong>Reason:</strong> The degree of a relation is the number of attributes in it.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>Answer:</strong> (d) A is false but R is true. Inserting a row increases the <em>cardinality</em>; the degree changes only when a column is added or dropped.</div>
+                        </li>
+                        <li id="q-sqlq-171"><strong>Assertion:</strong> CHAR is a better data type than VARCHAR for storing names.
+                            <br><strong>Reason:</strong> CHAR(n) always occupies n characters of space, even for shorter values.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>Answer:</strong> (d) A is false but R is true. Names vary in length, so VARCHAR saves space; CHAR suits fixed-length values such as Section ('A') or a 10-digit phone number.</div>
+                        </li>
+                    </ol>
+
+                    <!-- Short answer -->
+                    <h3 class="text-xl font-semibold text-blue-300 mt-8 mb-4">Short Answer Questions (2-3 Marks)</h3>
+                    <ol class="list-decimal list-inside space-y-5 text-gray-300">
+                        <li id="q-sqlq-172">Give any two advantages of a DBMS over a file system.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution">Any two: (1) <strong>Reduced data redundancy</strong> — data is stored once and shared, instead of being copied in many files. (2) <strong>Data consistency</strong> — since there is one copy, an update is seen everywhere. (3) <strong>Data sharing</strong> — many users and programs can use the same data. (4) <strong>Data security</strong> — access can be controlled with user accounts and permissions. (5) <strong>Integrity</strong> — constraints such as PRIMARY KEY and NOT NULL stop invalid data.</div>
+                        </li>
+                        <li id="q-sqlq-173">Consider the table VEHICLE(RegNo, EngineNo, ChassisNo, Owner, Colour), where every vehicle has a unique registration number, engine number and chassis number. Identify the candidate keys, a suitable primary key and the alternate keys.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>Candidate keys:</strong> RegNo, EngineNo, ChassisNo (each one alone identifies a vehicle).<br><strong>Primary key:</strong> RegNo (the one used most often to identify a vehicle).<br><strong>Alternate keys:</strong> EngineNo and ChassisNo.<br>Owner and Colour are not keys because two vehicles can have the same owner or colour.</div>
+                        </li>
+                        <li id="q-sqlq-174">Differentiate between DDL and DML commands with two examples of each.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>DDL (Data Definition Language)</strong> commands define or change the <em>structure</em> of database objects — e.g. CREATE TABLE, ALTER TABLE, DROP TABLE.<br><strong>DML (Data Manipulation Language)</strong> commands work on the <em>data</em> stored in tables — e.g. INSERT, UPDATE, DELETE (and SELECT, which retrieves data).</div>
+                        </li>
+                        <li id="q-sqlq-175">Differentiate between CHAR(n) and VARCHAR(n).
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>CHAR(n)</strong> is fixed-length: every value takes n characters of space; shorter values are padded with spaces. <strong>VARCHAR(n)</strong> is variable-length: a value takes only as many characters as it has, up to n. Example: 'Riya' in CHAR(20) uses 20 characters, in VARCHAR(20) only 4.</div>
+                        </li>
+                        <li id="q-sqlq-176">Differentiate between a primary key and a foreign key, using the STUDENT and HOUSE tables.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution">A <strong>primary key</strong> uniquely identifies each row of its own table and cannot be NULL or repeated — e.g. AdmNo in STUDENT, HouseID in HOUSE.<br>A <strong>foreign key</strong> is a column in one table whose values come from the primary key of another table; it links the two tables and may repeat — e.g. HouseID in STUDENT refers to HouseID in HOUSE.</div>
+                        </li>
+                        <li id="q-sqlq-177">Find the degree and cardinality of STUDENT after these commands are run one after another:
+                            <pre><code>ALTER TABLE STUDENT ADD Email VARCHAR(30);
+INSERT INTO STUDENT VALUES (1006, 'Ishaan', 12, 'B', NULL, 'H3', NULL);
+DELETE FROM STUDENT WHERE Class = 11;</code></pre>
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><strong>Degree = 7, Cardinality = 4.</strong><br>Start: degree 6, cardinality 5. ALTER adds a column → degree 7. INSERT adds a row → cardinality 6. DELETE removes the two Class 11 rows (Kabir, Tanya) → cardinality 4.</div>
+                        </li>
+                    </ol>
+
+                    <!-- Write SQL commands -->
+                    <h3 class="text-xl font-semibold text-blue-300 mt-8 mb-4">Write the SQL Command (DDL &amp; DML)</h3>
+                    <ol class="list-decimal list-inside space-y-5 text-gray-300">
+                        <li id="q-sqlq-178">Create a database SCHOOL and open it for use.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><pre><code>CREATE DATABASE SCHOOL;
+USE SCHOOL;</code></pre></div>
+                        </li>
+                        <li id="q-sqlq-179">Create the table HOUSE: HouseID (2 characters, primary key), HName (up to 15 characters, must not be empty), Incharge (up to 20 characters).
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><pre><code>CREATE TABLE HOUSE (
+    HouseID  CHAR(2) PRIMARY KEY,
+    HName    VARCHAR(15) NOT NULL,
+    Incharge VARCHAR(20)
+);</code></pre></div>
+                        </li>
+                        <li id="q-sqlq-180">Create the table STUDENT with AdmNo as primary key, Name that cannot be empty, Phone that must not repeat, and HouseID as a foreign key referring to HOUSE.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><pre><code>CREATE TABLE STUDENT (
+    AdmNo   INT PRIMARY KEY,
+    Name    VARCHAR(25) NOT NULL,
+    Class   INT,
+    Section CHAR(1),
+    Phone   CHAR(10) UNIQUE,
+    HouseID CHAR(2),
+    FOREIGN KEY (HouseID) REFERENCES HOUSE(HouseID)
+);</code></pre>HOUSE must be created first, because STUDENT refers to it.</div>
+                        </li>
+                        <li id="q-sqlq-181">Insert the record of a new student: AdmNo 1006, Ishaan, Class 11, Section B, no phone number, house H3.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><pre><code>INSERT INTO STUDENT VALUES (1006, 'Ishaan', 11, 'B', NULL, 'H3');</code></pre></div>
+                        </li>
+                        <li id="q-sqlq-182">Insert a student with only AdmNo 1007, Name Neha and Class 12 (other columns unknown).
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><pre><code>INSERT INTO STUDENT (AdmNo, Name, Class) VALUES (1007, 'Neha', 12);</code></pre>The columns not listed get NULL.</div>
+                        </li>
+                        <li id="q-sqlq-183">Change the section of the student with admission number 1002 to 'A'.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><pre><code>UPDATE STUDENT SET Section = 'A' WHERE AdmNo = 1002;</code></pre></div>
+                        </li>
+                        <li id="q-sqlq-184">Move all Class 12 students of section B to house H2.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><pre><code>UPDATE STUDENT SET HouseID = 'H2' WHERE Class = 12 AND Section = 'B';</code></pre>(This changes only Sahil's row in the given data.)</div>
+                        </li>
+                        <li id="q-sqlq-185">Delete the records of Class 11 students who have no phone number.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><pre><code>DELETE FROM STUDENT WHERE Class = 11 AND Phone IS NULL;</code></pre>Use <code>IS NULL</code>, not <code>= NULL</code>.</div>
+                        </li>
+                        <li id="q-sqlq-186">Add a column DOB of type DATE to STUDENT.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><pre><code>ALTER TABLE STUDENT ADD DOB DATE;</code></pre></div>
+                        </li>
+                        <li id="q-sqlq-187">Increase the size of the Name column of STUDENT to 40 characters.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><pre><code>ALTER TABLE STUDENT MODIFY Name VARCHAR(40) NOT NULL;</code></pre>MODIFY redefines the whole column, so NOT NULL is repeated to keep it.</div>
+                        </li>
+                        <li id="q-sqlq-188">Remove the column Phone from STUDENT.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><pre><code>ALTER TABLE STUDENT DROP Phone;</code></pre>(<code>ALTER TABLE STUDENT DROP COLUMN Phone;</code> is also correct.)</div>
+                        </li>
+                        <li id="q-sqlq-189">Remove the primary key of STUDENT, and then make AdmNo the primary key again.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><pre><code>ALTER TABLE STUDENT DROP PRIMARY KEY;
+ALTER TABLE STUDENT ADD PRIMARY KEY (AdmNo);</code></pre></div>
+                        </li>
+                        <li id="q-sqlq-190">Display the names of all tables in the current database, and then the structure of STUDENT.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><pre><code>SHOW TABLES;
+DESCRIBE STUDENT;</code></pre></div>
+                        </li>
+                        <li id="q-sqlq-191">Remove all the rows of a table RESULT_2023 but keep its structure; then write the command to remove the table completely.
+                            <button class="toggle-solution-btn">Show Answer</button>
+                            <div class="solution"><pre><code>DELETE FROM RESULT_2023;     -- rows removed, empty table remains
+DROP TABLE RESULT_2023;      -- table removed from the database</code></pre></div>
+                        </li>
+                    </ol>
+                </section>
+
+                <!-- ════════════════════════════════════════ -->
+                <!-- NEW: BOARD PRACTICE (EMP & DEPT)          -->
+                <!-- ════════════════════════════════════════ -->
+                <section id="board-practice" class="content-section question-block">
+                    <h2 class="text-2xl font-semibold border-b-2 border-yellow-600 pb-3 mb-6 text-white">Board Practice — Aliases, Operators, NULL &amp; Joins <span class="text-xs text-yellow-300 font-bold bg-yellow-900/30 px-2 py-1 rounded ml-2">CBSE Board Pattern</span></h2>
+                    <p class="text-sm text-gray-400 mb-4">All questions in this section use the two tables below. Every answer was checked by running the queries on these exact tables.</p>
+                    <div class="mb-6 overflow-x-auto">
+                        <h3 class="text-lg font-semibold text-blue-300 mb-2">Table: EMP</h3>
+                        <table style="min-width:480px;"><thead><tr><th>EmpID</th><th>EName</th><th>DCode</th><th>Salary</th><th>Comm</th><th>City</th></tr></thead><tbody><tr><td>101</td><td>Arjun</td><td>D1</td><td>45000</td><td>NULL</td><td>Delhi</td></tr><tr><td>102</td><td>Bina</td><td>D2</td><td>52000</td><td>4000</td><td>Mumbai</td></tr><tr><td>103</td><td>Charu</td><td>D1</td><td>38000</td><td>2500</td><td>Delhi</td></tr><tr><td>104</td><td>Dev</td><td>D3</td><td>61000</td><td>NULL</td><td>Chennai</td></tr><tr><td>105</td><td>Esha</td><td>D2</td><td>47000</td><td>3000</td><td>Delhi</td></tr><tr><td>106</td><td>Farid</td><td>D3</td><td>39000</td><td>NULL</td><td>Mumbai</td></tr></tbody></table>
+                        <h3 class="text-lg font-semibold text-blue-300 mb-2 mt-4">Table: DEPT</h3>
+                        <table style="min-width:300px;"><thead><tr><th>DCode</th><th>DName</th><th>Location</th></tr></thead><tbody><tr><td>D1</td><td>Sales</td><td>Delhi</td></tr><tr><td>D2</td><td>IT</td><td>Mumbai</td></tr><tr><td>D3</td><td>HR</td><td>Chennai</td></tr><tr><td>D4</td><td>Admin</td><td>Delhi</td></tr></tbody></table>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mt-8 mb-4">A. Multiple Choice Questions</h3>
+                    <ol class="list-decimal list-inside space-y-6">
+                        <li id="q-sqlq-192">What is the output of <code>SELECT COUNT(*), COUNT(Comm) FROM EMP;</code>?
+                            <ul class="question-options"><li>6, 6</li><li>6, 3</li><li>3, 3</li><li>6, 0</li></ul>
+                            <button class="toggle-solution-btn">Show Answer</button><div class="solution"><strong>Answer:</strong> (b) <code>COUNT(*)</code> counts all 6 rows. <code>COUNT(Comm)</code> ignores the 3 NULL values in Comm, giving 3.</div>
+                        </li>
+                        <li id="q-sqlq-193">What is the output of <code>SELECT AVG(Comm) FROM EMP;</code>?
+                            <ul class="question-options"><li>1583.3333</li><li>3166.6667</li><li>9500</li><li>NULL</li></ul>
+                            <button class="toggle-solution-btn">Show Answer</button><div class="solution"><strong>Answer:</strong> (b) AVG ignores NULLs: (4000 + 2500 + 3000) / 3 = 3166.6667. It does not divide by all 6 rows.</div>
+                        </li>
+                        <li id="q-sqlq-194">If neither ASC nor DESC is written, in which order does <code>ORDER BY Salary</code> arrange the rows?
+                            <ul class="question-options"><li>Descending</li><li>Ascending</li><li>The order in which rows were inserted</li><li>Random</li></ul>
+                            <button class="toggle-solution-btn">Show Answer</button><div class="solution"><strong>Answer:</strong> (b) ASC (ascending) is the default sort order.</div>
+                        </li>
+                        <li id="q-sqlq-195">Which query correctly displays each employee's name along with the annual salary under the heading <em>Annual Salary</em>?
+                            <ul class="question-options"><li>SELECT EName, Salary*12 AS Annual Salary FROM EMP;</li><li>SELECT EName, Salary*12 AS &quot;Annual Salary&quot; FROM EMP;</li><li>SELECT EName, Annual Salary = Salary*12 FROM EMP;</li><li>SELECT EName AND Salary*12 FROM EMP;</li></ul>
+                            <button class="toggle-solution-btn">Show Answer</button><div class="solution"><strong>Answer:</strong> (b) An expression can be computed in the SELECT list and renamed with an alias using AS. An alias containing a space must be written in quotes.</div>
+                        </li>
+                        <li id="q-sqlq-196">What are the degree and cardinality of the result of <code>SELECT * FROM EMP NATURAL JOIN DEPT;</code>?
+                            <ul class="question-options"><li>Degree 9, Cardinality 6</li><li>Degree 8, Cardinality 6</li><li>Degree 8, Cardinality 24</li><li>Degree 9, Cardinality 24</li></ul>
+                            <button class="toggle-solution-btn">Show Answer</button><div class="solution"><strong>Answer:</strong> (b) EMP has 6 columns and DEPT has 3. The common column DCode appears only once in a natural join, so the degree is 6 + 3 − 1 = 8. Every employee matches exactly one department, so there are 6 rows (D4 has no employee and does not appear).</div>
+                        </li>
+                        <li id="q-sqlq-197">What are the degree and cardinality of the Cartesian product <code>SELECT * FROM EMP, DEPT;</code>?
+                            <ul class="question-options"><li>Degree 9, Cardinality 24</li><li>Degree 8, Cardinality 6</li><li>Degree 9, Cardinality 10</li><li>Degree 18, Cardinality 24</li></ul>
+                            <button class="toggle-solution-btn">Show Answer</button><div class="solution"><strong>Answer:</strong> (a) Degree = 6 + 3 = 9 columns. Cardinality = 6 × 4 = 24 rows (every EMP row is paired with every DEPT row).</div>
+                        </li>
+                        <li id="q-sqlq-198">How many rows does this query return?<pre><code>SELECT EName FROM EMP
+WHERE City = 'Delhi' OR City = 'Mumbai' AND Salary > 50000;</code></pre>
+                            <ul class="question-options"><li>1</li><li>2</li><li>4</li><li>6</li></ul>
+                            <button class="toggle-solution-btn">Show Answer</button><div class="solution"><strong>Answer:</strong> (c) AND is evaluated before OR, so the condition means City = 'Delhi' OR (City = 'Mumbai' AND Salary &gt; 50000): Arjun, Charu, Esha (Delhi) and Bina (Mumbai, 52000) → 4 rows. Use brackets to change the order.</div>
+                        </li>
+                        <li id="q-sqlq-199">EmpID is the primary key of EMP. What happens when this command is run?<pre><code>INSERT INTO EMP VALUES (103, 'Gopal', 'D2', 41000, NULL, 'Pune');</code></pre>
+                            <ul class="question-options"><li>The row is inserted</li><li>The old row 103 is replaced</li><li>An error is raised and the row is not inserted</li><li>The row is inserted with EmpID NULL</li></ul>
+                            <button class="toggle-solution-btn">Show Answer</button><div class="solution"><strong>Answer:</strong> (c) A primary key cannot have duplicate values. MySQL reports <em>Duplicate entry '103' for key 'PRIMARY'</em> and the row is rejected.</div>
+                        </li>
+                    </ol>
+                    <h3 class="text-xl font-semibold text-white mt-8 mb-4">B. Write SQL Queries</h3>
+                    <ol class="list-decimal list-inside space-y-6">
+                        <li id="q-sqlq-200">Display the name and total earning (Salary + Comm) with the heading <em>Total</em> of the employees who get a commission.
+                            <button class="toggle-solution-btn">Show Answer</button><div class="solution"><pre><code>SELECT EName, Salary + Comm AS Total FROM EMP WHERE Comm IS NOT NULL;</code></pre><strong>Result:</strong><table style="width:auto;margin-top:0.5rem;"><thead><tr><th>EName</th><th>Total</th></tr></thead><tbody><tr><td>Bina</td><td>56000</td></tr><tr><td>Charu</td><td>40500</td></tr><tr><td>Esha</td><td>50000</td></tr></tbody></table><p class="text-sm text-gray-400 mt-2">IS NOT NULL is used because Comm = NULL / Comm &lt;&gt; NULL never matches any row.</p></div>
+                        </li>
+                        <li id="q-sqlq-201">Display the details of employees who do not live in Delhi or Mumbai.
+                            <button class="toggle-solution-btn">Show Answer</button><div class="solution"><pre><code>SELECT * FROM EMP WHERE City NOT IN (&#x27;Delhi&#x27;, &#x27;Mumbai&#x27;);</code></pre><strong>Result:</strong><table style="width:auto;margin-top:0.5rem;"><thead><tr><th>EmpID</th><th>EName</th><th>DCode</th><th>Salary</th><th>Comm</th><th>City</th></tr></thead><tbody><tr><td>104</td><td>Dev</td><td>D3</td><td>61000</td><td>NULL</td><td>Chennai</td></tr></tbody></table></div>
+                        </li>
+                        <li id="q-sqlq-202">Display the names and salaries of employees whose name does not start with 'A' and whose salary is not between 40000 and 50000.
+                            <button class="toggle-solution-btn">Show Answer</button><div class="solution"><pre><code>SELECT EName, Salary FROM EMP WHERE EName NOT LIKE &#x27;A%&#x27; AND Salary NOT BETWEEN 40000 AND 50000;</code></pre><strong>Result:</strong><table style="width:auto;margin-top:0.5rem;"><thead><tr><th>EName</th><th>Salary</th></tr></thead><tbody><tr><td>Bina</td><td>52000</td></tr><tr><td>Charu</td><td>38000</td></tr><tr><td>Dev</td><td>61000</td></tr><tr><td>Farid</td><td>39000</td></tr></tbody></table></div>
+                        </li>
+                        <li id="q-sqlq-203">Display each department name with the number of employees working in it.
+                            <button class="toggle-solution-btn">Show Answer</button><div class="solution"><pre><code>SELECT DName, COUNT(*) AS Employees FROM EMP, DEPT WHERE EMP.DCode = DEPT.DCode GROUP BY DName;</code></pre><strong>Result (row order may differ):</strong><table style="width:auto;margin-top:0.5rem;"><thead><tr><th>DName</th><th>Employees</th></tr></thead><tbody><tr><td>HR</td><td>2</td></tr><tr><td>IT</td><td>2</td></tr><tr><td>Sales</td><td>2</td></tr></tbody></table><p class="text-sm text-gray-400 mt-2">The join condition matches each employee with the department; GROUP BY then counts per department name.</p></div>
+                        </li>
+                        <li id="q-sqlq-204">Display all employees sorted by department code in ascending order, and within the same department by salary in descending order.
+                            <button class="toggle-solution-btn">Show Answer</button><div class="solution"><pre><code>SELECT * FROM EMP ORDER BY DCode ASC, Salary DESC;</code></pre><strong>Result:</strong><table style="width:auto;margin-top:0.5rem;"><thead><tr><th>EmpID</th><th>EName</th><th>DCode</th><th>Salary</th><th>Comm</th><th>City</th></tr></thead><tbody><tr><td>101</td><td>Arjun</td><td>D1</td><td>45000</td><td>NULL</td><td>Delhi</td></tr><tr><td>103</td><td>Charu</td><td>D1</td><td>38000</td><td>2500</td><td>Delhi</td></tr><tr><td>102</td><td>Bina</td><td>D2</td><td>52000</td><td>4000</td><td>Mumbai</td></tr><tr><td>105</td><td>Esha</td><td>D2</td><td>47000</td><td>3000</td><td>Delhi</td></tr><tr><td>104</td><td>Dev</td><td>D3</td><td>61000</td><td>NULL</td><td>Chennai</td></tr><tr><td>106</td><td>Farid</td><td>D3</td><td>39000</td><td>NULL</td><td>Mumbai</td></tr></tbody></table></div>
+                        </li>
+                    </ol>
+                    <h3 class="text-xl font-semibold text-white mt-8 mb-4">C. Predict the Output</h3>
+                    <ol class="list-decimal list-inside space-y-6">
+                        <li id="q-sqlq-205">Find the output:
+                            <pre><code>SELECT DCode, SUM(Salary), COUNT(*) FROM EMP GROUP BY DCode HAVING SUM(Salary) &gt; 90000;</code></pre>
+                            <button class="toggle-solution-btn">Show Answer</button><div class="solution"><strong>Output (row order may differ):</strong><table style="width:auto;margin-top:0.5rem;"><thead><tr><th>DCode</th><th>SUM(Salary)</th><th>COUNT(*)</th></tr></thead><tbody><tr><td>D2</td><td>99000</td><td>2</td></tr><tr><td>D3</td><td>100000</td><td>2</td></tr></tbody></table><p class="text-sm text-gray-400 mt-2">Totals: D1 = 83000, D2 = 99000, D3 = 100000. HAVING keeps only the groups whose total is more than 90000.</p></div>
+                        </li>
+                        <li id="q-sqlq-206">Find the output:
+                            <pre><code>SELECT EName, DName FROM EMP, DEPT WHERE EMP.DCode = DEPT.DCode AND Location = &#x27;Delhi&#x27;;</code></pre>
+                            <button class="toggle-solution-btn">Show Answer</button><div class="solution"><strong>Output:</strong><table style="width:auto;margin-top:0.5rem;"><thead><tr><th>EName</th><th>DName</th></tr></thead><tbody><tr><td>Arjun</td><td>Sales</td></tr><tr><td>Charu</td><td>Sales</td></tr></tbody></table><p class="text-sm text-gray-400 mt-2">Only department D1 (Sales) is located in Delhi (D4 Admin is also in Delhi but has no employees), so the employees of D1 are listed.</p></div>
+                        </li>
+                        <li id="q-sqlq-207">Find the output:
+                            <pre><code>SELECT EName, Salary + Comm FROM EMP WHERE City = &#x27;Delhi&#x27;;</code></pre>
+                            <button class="toggle-solution-btn">Show Answer</button><div class="solution"><strong>Output:</strong><table style="width:auto;margin-top:0.5rem;"><thead><tr><th>EName</th><th>Salary + Comm</th></tr></thead><tbody><tr><td>Arjun</td><td>NULL</td></tr><tr><td>Charu</td><td>40500</td></tr><tr><td>Esha</td><td>50000</td></tr></tbody></table><p class="text-sm text-gray-400 mt-2">Any arithmetic with NULL gives NULL, so Arjun's total is NULL (his Comm is NULL).</p></div>
+                        </li>
+                        <li id="q-sqlq-208">Find the output:
+                            <pre><code>SELECT COUNT(DISTINCT City) FROM EMP;</code></pre>
+                            <button class="toggle-solution-btn">Show Answer</button><div class="solution"><strong>Output:</strong><table style="width:auto;margin-top:0.5rem;"><thead><tr><th>COUNT(DISTINCT City)</th></tr></thead><tbody><tr><td>3</td></tr></tbody></table><p class="text-sm text-gray-400 mt-2">The distinct cities are Delhi, Mumbai and Chennai.</p></div>
+                        </li>
+                        <li id="q-sqlq-209">Find the output:
+                            <pre><code>SELECT MAX(Salary) - MIN(Salary) AS Gap FROM EMP WHERE DCode &lt;&gt; &#x27;D2&#x27;;</code></pre>
+                            <button class="toggle-solution-btn">Show Answer</button><div class="solution"><strong>Output:</strong><table style="width:auto;margin-top:0.5rem;"><thead><tr><th>Gap</th></tr></thead><tbody><tr><td>23000</td></tr></tbody></table><p class="text-sm text-gray-400 mt-2">Without D2, the salaries are 45000, 38000, 61000 and 39000: 61000 − 38000 = 23000.</p></div>
+                        </li>
+                    </ol>
+                    <h3 class="text-xl font-semibold text-white mt-8 mb-4">D. True / False</h3>
+                    <ol class="list-decimal list-inside space-y-6">
+                        <li id="q-sqlq-210">Any arithmetic expression that involves a NULL value, such as <code>Salary + NULL</code>, gives NULL.
+                            <button class="toggle-solution-btn">Show Answer</button><div class="solution"><strong>True</strong> — NULL means unknown, so the result is also unknown. (Aggregate functions are different: they simply skip NULLs.)</div>
+                        </li>
+                        <li id="q-sqlq-211">In a natural join, the common column appears only once in the result.
+                            <button class="toggle-solution-btn">Show Answer</button><div class="solution"><strong>True</strong> — In an equi-join written with <code>WHERE A.col = B.col</code> and <code>SELECT *</code>, the common column appears twice.</div>
+                        </li>
+                    </ol>
+                </section>
+
+
+            </main>
+        </div>
+        <footer class="text-center mt-12 text-sm text-gray-500">
+            <p>Happy Learning!</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.tab-link');
+            const contentSections = document.querySelectorAll('.content-section');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    const targetId = tab.dataset.target;
+                    contentSections.forEach(section => {
+                        if (section.id === targetId) {
+                            section.classList.add('active');
+                        } else {
+                            section.classList.remove('active');
+                        }
+                    });
+                    // Scroll to the top of the main content area for better UX on mobile
+                    document.getElementById('questions').scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+
+            const toggleButtons = document.querySelectorAll('.toggle-solution-btn');
+            toggleButtons.forEach(button => {
+                button.addEventListener('click', (event) => {
+                    const clickedButton = event.currentTarget;
+                    const solutionDiv = clickedButton.nextElementSibling;
+                    if (solutionDiv && solutionDiv.classList.contains('solution')) {
+                        const isVisible = solutionDiv.style.display === 'block';
+                        solutionDiv.style.display = isVisible ? 'none' : 'block';
+                        clickedButton.textContent = isVisible ? 'Hide Solution' : 'Show Solution';
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

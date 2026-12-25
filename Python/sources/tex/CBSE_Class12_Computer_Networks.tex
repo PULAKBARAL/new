@@ -1,0 +1,879 @@
+\documentclass[11pt,a4paper]{book}
+\usepackage[margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}\usepackage[scaled=0.92]{helvet}\usepackage{courier}
+\usepackage{xcolor,tcolorbox,listings,enumitem,titlesec,booktabs,array,longtable,needspace,amssymb,tikz}
+\usetikzlibrary{positioning}
+\tcbuselibrary{breakable,skins}
+\definecolor{cbseblue}{HTML}{1F3864}\definecolor{cbsegrey}{HTML}{6B6B6B}
+\definecolor{ansgreen}{HTML}{E8F3EA}\definecolor{ansedge}{HTML}{2E7D32}
+\definecolor{outbg}{HTML}{F4F4F4}\definecolor{scopebg}{HTML}{EAF0FA}
+\titleformat{\chapter}[display]{\bfseries\Huge\color{cbseblue}}{}{0pt}{}
+\titleformat{\section}{\Large\bfseries\color{cbseblue}}{}{0pt}{}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\lstdefinestyle{py}{language=Python,basicstyle=\ttfamily\small,keywordstyle=\color{cbseblue}\bfseries,
+  commentstyle=\color{cbsegrey}\itshape,stringstyle=\color{ansedge},showstringspaces=false,
+  columns=fullflexible,keepspaces=true,upquote=true,breaklines=true,frame=single,rulecolor=\color{cbsegrey!40},
+  backgroundcolor=\color{white},xleftmargin=4pt,xrightmargin=4pt,literate={`}{\textasciigrave}1}
+\lstdefinestyle{sql}{language=SQL,basicstyle=\ttfamily\small,keywordstyle=\color{cbseblue}\bfseries,
+  morekeywords={DESCRIBE,DESC,SHOW,USE,DATABASES,TABLES,NATURAL,JOIN,ALTER,MODIFY,ADD,COLUMN,DROP,LIKE,BETWEEN,IN,IS,NULL,DISTINCT,HAVING,GROUP,ORDER,BY,COUNT,MAX,MIN,AVG,SUM,PRIMARY,KEY,FOREIGN,REFERENCES,UNIQUE,DEFAULT,CHECK,VARCHAR,CHAR,INT,FLOAT,DATE,DECIMAL},
+  showstringspaces=false,columns=fullflexible,keepspaces=true,upquote=true,breaklines=true,frame=single,
+  rulecolor=\color{cbsegrey!40},xleftmargin=4pt,xrightmargin=4pt}
+\lstnewenvironment{code}{\lstset{style=py}}{}
+\lstnewenvironment{sqlcode}{\lstset{style=sql}}{}
+\newtcolorbox{qbox}[1]{breakable,enhanced,colback=white,colframe=cbseblue,boxrule=0.6pt,arc=1pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,title={#1},fonttitle=\bfseries\small,coltitle=white,colbacktitle=cbseblue}
+\newtcolorbox{abox}{breakable,enhanced,colback=ansgreen,colframe=ansedge,boxrule=0.5pt,arc=1pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,title={Answer},fonttitle=\bfseries\small,coltitle=white,colbacktitle=ansedge}
+\newtcolorbox{scopebox}[1]{breakable,colback=scopebg,colframe=cbseblue!60,boxrule=0.5pt,arc=1pt,
+  title={#1},fonttitle=\bfseries\small,coltitle=white,colbacktitle=cbseblue!80}
+\newtcolorbox{outbox}{breakable,colback=outbg,colframe=cbsegrey!50,boxrule=0.4pt,arc=0pt,left=4pt,right=4pt,top=2pt,bottom=2pt}
+\newcommand{\py}[1]{\texttt{#1}}
+\usepackage{xurl}\usepackage[hidelinks]{hyperref}
+\newtcolorbox{corrected}{breakable,enhanced,colback=white,colframe=black!35,boxrule=0.4pt,arc=0pt,left=6pt,right=4pt,top=3pt,bottom=3pt,fontupper=\small}
+\usepackage{multicol}
+\lstdefinestyle{plainout}{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,upquote=true,breaklines=true,frame=single,rulecolor=\color{cbsegrey!40},backgroundcolor=\color{outbg},xleftmargin=4pt,xrightmargin=4pt}
+\lstnewenvironment{pyout}{\lstset{style=plainout}}{}
+\lstnewenvironment{filebox}{\lstset{style=plainout}}{}
+\begin{document}
+
+\begin{titlepage}\centering\vspace*{3cm}
+{\Huge\bfseries\color{cbseblue} Computer Networks\par}\vspace{0.6cm}
+{\Large Communication, media, devices, topologies, protocols and the web\par}\vspace{0.4cm}
+{\large CBSE Class XII Computer Science (083) \textbullet{} Session 2026--27\par}
+\vfill{\large Board-pattern question bank with fully worked answers\par}\vspace{1cm}
+\end{titlepage}
+\chapter*{How to use this book}
+\addcontentsline{toc}{chapter}{How to use this book}
+\begin{scopebox}{Syllabus scope --- Unit II: Computer Networks (10 marks)}
+Evolution of networking: introduction to computer networks, evolution of networking (ARPANET, NSFNET, Internet).
+Data communication terminologies: concept of communication, components of data communication (sender, receiver,
+message, communication media, protocols), measuring capacity of communication media (bandwidth, data transfer rate),
+IP address, switching techniques (circuit switching, packet switching).
+Transmission media: wired (twisted pair cable, coaxial cable, fibre-optic cable); wireless (radio waves, microwaves,
+infrared waves). Network devices: modem, Ethernet card, RJ45, repeater, hub, switch, router, gateway, WiFi card.
+Network topologies and types: PAN, LAN, MAN, WAN; bus, star, tree.
+Network protocols: HTTP, FTP, PPP, SMTP, TCP/IP, POP3, HTTPS, TELNET, VoIP.
+Web services: WWW, HTML, XML, domain names, URL, website, web browser, web servers, web hosting.
+\end{scopebox}
+
+\textbf{Sections.} A --- multiple choice; B --- assertion and reason; C --- very short answer and abbreviations;
+D --- distinguish between; E --- short answer; F --- case-based network design (the 5-mark question of the board paper).
+
+\textbf{About the answers.} Model answers give the points an examiner looks for. Any other correct point of the same
+kind earns the mark. In the case-based questions every answer --- the server block, the layout, the repeater
+positions --- is worked out from the distance and computer tables given in that question, using the two rules the
+board applies: the server goes in the block with the most computers, and a repeater is needed on any cable run longer
+than 100\,m (the usual limit for twisted-pair Ethernet).
+\clearpage
+
+\tableofcontents\clearpage
+\section*{Section A --- Multiple Choice Questions}\markboth{Computer Networks}{Section A --- Multiple Choice Questions}
+\addcontentsline{toc}{section}{Section A --- Multiple Choice Questions}
+\textit{1 mark each. Choose the correct option.}
+
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q1 \hfill [1 mark]}
+Which was the first network, set up in 1969, that later grew into the Internet?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item NSFNET\item ARPANET\item ETHERNET\item INTRANET\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) ARPANET
+
+ARPANET was funded by the Advanced Research Projects Agency of the US Department of Defense.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q2 \hfill [1 mark]}
+Which device converts digital signals from a computer into analog signals for a telephone line, and back?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Repeater\item Switch\item Modem\item Gateway\end{enumerate}
+\end{qbox}
+\begin{abox}
+(c) Modem
+
+MODEM stands for MOdulator--DEModulator.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q3 \hfill [1 mark]}
+Which connector is used to attach a twisted-pair Ethernet cable to a network card?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item RJ11\item RJ45\item BNC\item USB\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) RJ45
+
+RJ45 is an 8-pin connector. RJ11 is the smaller telephone connector.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q4 \hfill [1 mark]}
+Which device regenerates a weakened signal so that it can travel a longer distance?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Hub\item Repeater\item Router\item Modem\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) Repeater
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q5 \hfill [1 mark]}
+Which device connects two networks that use different protocols?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Hub\item Switch\item Repeater\item Gateway\end{enumerate}
+\end{qbox}
+\begin{abox}
+(d) Gateway
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q6 \hfill [1 mark]}
+A network that connects the offices of a company spread across one city is a
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item PAN\item LAN\item MAN\item WAN\end{enumerate}
+\end{qbox}
+\begin{abox}
+(c) MAN
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q7 \hfill [1 mark]}
+In which topology are all computers connected to a single central device?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Bus\item Star\item Tree\item Ring\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) Star
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q8 \hfill [1 mark]}
+Which protocol is used to download e-mail from the mail server to the user's computer?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item SMTP\item FTP\item POP3\item HTTP\end{enumerate}
+\end{qbox}
+\begin{abox}
+(c) POP3
+
+SMTP sends mail; POP3 retrieves it.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q9 \hfill [1 mark]}
+Which protocol lets a user log in to and work on a remote computer?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item TELNET\item PPP\item SMTP\item POP3\end{enumerate}
+\end{qbox}
+\begin{abox}
+(a) TELNET
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q10 \hfill [1 mark]}
+Which technology is used to make voice calls over an IP network such as the Internet?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item FTP\item VoIP\item PPP\item POP3\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) VoIP
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q11 \hfill [1 mark]}
+Data transfer rate is measured in
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Hertz\item bits per second\item metres\item packets per hour\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) bits per second
+
+Bandwidth in the strict sense is measured in hertz; data transfer rate in bps, Kbps, Mbps, Gbps.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q12 \hfill [1 mark]}
+Which wired medium carries data as light and is not affected by electromagnetic interference?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Twisted pair\item Coaxial cable\item Optical fibre\item Telephone wire\end{enumerate}
+\end{qbox}
+\begin{abox}
+(c) Optical fibre
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q13 \hfill [1 mark]}
+Which of the following is a valid IPv4 address?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item \mbox{\texttt{192.168.1.300}}\item \mbox{\texttt{10.0.0.25}}\item \mbox{\texttt{172.16.1}}\item \mbox{\texttt{256.1.1.1}}\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) \mbox{\texttt{10.0.0.25}}
+
+An IPv4 address has four numbers separated by dots, each from 0 to 255.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q14 \hfill [1 mark]}
+Which language allows the user to define his or her own tags?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item HTML\item XML\item HTTP\item URL\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) XML
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q15 \hfill [1 mark]}
+In the URL \texttt{https://www.example.com/results/2026.html}, the domain name is
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item \mbox{\texttt{https}}\item \mbox{\texttt{www.example.com}}\item \mbox{\texttt{results/2026.html}}\item \mbox{\texttt{.html}}\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) \mbox{\texttt{www.example.com}}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q16 \hfill [1 mark]}
+Which wireless medium is used by a TV remote control?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Radio waves\item Microwaves\item Infrared waves\item Satellite\end{enumerate}
+\end{qbox}
+\begin{abox}
+(c) Infrared waves
+
+Infrared works over short distances and needs a clear line of sight.
+\end{abox}
+\vspace{4pt}
+
+\section*{Section B --- Assertion and Reason}\markboth{Computer Networks}{Section B --- Assertion and Reason}
+\addcontentsline{toc}{section}{Section B --- Assertion and Reason}
+\textit{1 mark each. Choose the correct option.}
+
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q17 \hfill [1 mark]}
+\textbf{Assertion (A):} A switch makes better use of a network than a hub.\\
+\textbf{Reason (R):} A switch sends a packet only to the port of the destination computer, while a hub sends it to every port.
+
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Both A and R are true and R is the correct explanation of A.\item Both A and R are true but R is not the correct explanation of A.\item A is true but R is false.\item A is false but R is true.\end{enumerate}
+\end{qbox}
+\begin{abox}
+(a) Both A and R are true and R is the correct explanation of A.
+
+Because a hub repeats every packet to all computers, it wastes bandwidth that a switch saves.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q18 \hfill [1 mark]}
+\textbf{Assertion (A):} Optical fibre is not affected by electromagnetic interference.\\
+\textbf{Reason (R):} Optical fibre carries data as pulses of light.
+
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Both A and R are true and R is the correct explanation of A.\item Both A and R are true but R is not the correct explanation of A.\item A is true but R is false.\item A is false but R is true.\end{enumerate}
+\end{qbox}
+\begin{abox}
+(a) Both A and R are true and R is the correct explanation of A.
+
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q19 \hfill [1 mark]}
+\textbf{Assertion (A):} In a star topology, the failure of one computer does not stop the rest of the network.\\
+\textbf{Reason (R):} In a star topology each computer has its own separate cable to the central device.
+
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Both A and R are true and R is the correct explanation of A.\item Both A and R are true but R is not the correct explanation of A.\item A is true but R is false.\item A is false but R is true.\end{enumerate}
+\end{qbox}
+\begin{abox}
+(a) Both A and R are true and R is the correct explanation of A.
+
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q20 \hfill [1 mark]}
+\textbf{Assertion (A):} POP3 is used to send e-mail from a client to the mail server.\\
+\textbf{Reason (R):} SMTP is used to send e-mail.
+
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Both A and R are true and R is the correct explanation of A.\item Both A and R are true but R is not the correct explanation of A.\item A is true but R is false.\item A is false but R is true.\end{enumerate}
+\end{qbox}
+\begin{abox}
+(d) A is false but R is true.
+
+POP3 retrieves mail from the server. Sending is done by SMTP.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q21 \hfill [1 mark]}
+\textbf{Assertion (A):} Traditional telephone calls use circuit switching.\\
+\textbf{Reason (R):} In circuit switching a dedicated path is set up between the two ends for the whole call.
+
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Both A and R are true and R is the correct explanation of A.\item Both A and R are true but R is not the correct explanation of A.\item A is true but R is false.\item A is false but R is true.\end{enumerate}
+\end{qbox}
+\begin{abox}
+(a) Both A and R are true and R is the correct explanation of A.
+
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q22 \hfill [1 mark]}
+\textbf{Assertion (A):} HTML lets a user create his or her own tags.\\
+\textbf{Reason (R):} XML lets a user create his or her own tags.
+
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Both A and R are true and R is the correct explanation of A.\item Both A and R are true but R is not the correct explanation of A.\item A is true but R is false.\item A is false but R is true.\end{enumerate}
+\end{qbox}
+\begin{abox}
+(d) A is false but R is true.
+
+HTML has a fixed set of predefined tags; XML has none and the user defines them.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q23 \hfill [1 mark]}
+\textbf{Assertion (A):} A repeater is needed when a twisted-pair cable run in a LAN is longer than about 100 m.\\
+\textbf{Reason (R):} A signal becomes weaker as it travels along a cable.
+
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Both A and R are true and R is the correct explanation of A.\item Both A and R are true but R is not the correct explanation of A.\item A is true but R is false.\item A is false but R is true.\end{enumerate}
+\end{qbox}
+\begin{abox}
+(a) Both A and R are true and R is the correct explanation of A.
+
+The weakening (attenuation) is why the signal must be regenerated by a repeater.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q24 \hfill [1 mark]}
+\textbf{Assertion (A):} HTTPS is safer than HTTP for online banking.\\
+\textbf{Reason (R):} HTTPS encrypts the data exchanged between the browser and the web server.
+
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Both A and R are true and R is the correct explanation of A.\item Both A and R are true but R is not the correct explanation of A.\item A is true but R is false.\item A is false but R is true.\end{enumerate}
+\end{qbox}
+\begin{abox}
+(a) Both A and R are true and R is the correct explanation of A.
+
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q25 \hfill [1 mark]}
+\textbf{Assertion (A):} Microwave communication needs the transmitting and receiving antennas to be in line of sight.\\
+\textbf{Reason (R):} Microwaves can easily pass through buildings and hills.
+
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Both A and R are true and R is the correct explanation of A.\item Both A and R are true but R is not the correct explanation of A.\item A is true but R is false.\item A is false but R is true.\end{enumerate}
+\end{qbox}
+\begin{abox}
+(c) A is true but R is false.
+
+Microwaves travel in straight lines and are blocked by obstacles, which is why towers are placed in line of sight.
+\end{abox}
+\vspace{4pt}
+
+\section*{Section C --- Very Short Answer Questions}\markboth{Computer Networks}{Section C --- Very Short Answer Questions}
+\addcontentsline{toc}{section}{Section C --- Very Short Answer Questions}
+\textit{1 or 2 marks each.}
+
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q26 \hfill [2 marks]}
+Expand the following: (i) ARPANET (ii) NSFNET (iii) MODEM (iv) NIC
+\end{qbox}
+\begin{abox}
+(i) Advanced Research Projects Agency Network (ii) National Science Foundation Network (iii) Modulator--Demodulator (iv) Network Interface Card
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q27 \hfill [2 marks]}
+Expand the following: (i) HTTP (ii) FTP (iii) PPP (iv) SMTP
+\end{qbox}
+\begin{abox}
+(i) HyperText Transfer Protocol (ii) File Transfer Protocol (iii) Point-to-Point Protocol (iv) Simple Mail Transfer Protocol
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q28 \hfill [2 marks]}
+Expand the following: (i) POP3 (ii) TCP/IP (iii) VoIP (iv) HTTPS
+\end{qbox}
+\begin{abox}
+(i) Post Office Protocol version 3 (ii) Transmission Control Protocol / Internet Protocol (iii) Voice over Internet Protocol (iv) HyperText Transfer Protocol Secure
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q29 \hfill [2 marks]}
+Expand the following: (i) URL (ii) WWW (iii) HTML (iv) XML
+\end{qbox}
+\begin{abox}
+(i) Uniform Resource Locator (ii) World Wide Web (iii) HyperText Markup Language (iv) eXtensible Markup Language
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q30 \hfill [1 mark]}
+Name the five components of data communication.
+\end{qbox}
+\begin{abox}
+Sender, receiver, message, communication medium and protocol.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q31 \hfill [2 marks]}
+What is a \textbf{protocol}? Give two examples.
+\end{qbox}
+\begin{abox}
+A protocol is a set of rules that devices follow to communicate over a network, covering the format of the data, how it is sent and how errors are handled. Examples: HTTP, SMTP (also FTP, TCP/IP, POP3).
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q32 \hfill [2 marks]}
+What is an \textbf{IP address}? Give an example.
+\end{qbox}
+\begin{abox}
+An IP address is a unique numeric address given to each device on a network that uses the Internet Protocol, so that data can be delivered to it. An IPv4 address is 32 bits long, written as four numbers from 0 to 255 separated by dots, for example \mbox{\texttt{192.168.0.12}}.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q33 \hfill [2 marks]}
+What is a \textbf{MAC address}? Where is it stored?
+\end{qbox}
+\begin{abox}
+A MAC (Media Access Control) address is a unique 48-bit physical address assigned to a network card by its manufacturer, usually written as six pairs of hexadecimal digits, e.g.\ \mbox{\texttt{3C:52:82:1A:9F:04}}. It is stored on the network card (NIC).
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q34 \hfill [2 marks]}
+What is the role of a \textbf{domain name}? Name two top-level domains.
+\end{qbox}
+\begin{abox}
+A domain name is a human-readable name for a website, such as \mbox{\texttt{cbse.gov.in}}, used instead of its numeric IP address. The Domain Name System (DNS) translates the name into the IP address. Top-level domains: \mbox{\texttt{.com}}, \mbox{\texttt{.in}} (also \mbox{\texttt{.org}}, \mbox{\texttt{.gov}}, \mbox{\texttt{.edu}}).
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q35 \hfill [1 mark]}
+What is \textbf{web hosting}?
+\end{qbox}
+\begin{abox}
+Web hosting is a service that stores the files of a website on a web server connected to the Internet all the time, so that anyone can open the website through its domain name.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q36 \hfill [1 mark]}
+Which device is known as an intelligent hub? Why?
+\end{qbox}
+\begin{abox}
+A switch. Unlike a hub, it learns which computer is on which port and sends each packet only to the port of the destination computer.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q37 \hfill [1 mark]}
+Why is TELNET considered unsafe on today's Internet?
+\end{qbox}
+\begin{abox}
+TELNET sends everything, including the user name and password, as plain unencrypted text, so anyone who captures the traffic can read it. (Secure alternatives such as SSH encrypt the session.)
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q38 \hfill [2 marks]}
+Give one advantage and one disadvantage of a bus topology.
+\end{qbox}
+\begin{abox}
+Advantage: it needs the least cable and is cheap and easy to set up. Disadvantage: if the main cable (backbone) breaks, the whole network stops working, and faults are hard to locate.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q39 \hfill [1 mark]}
+Which network type is formed when you connect your phone to wireless earbuds using Bluetooth?
+\end{qbox}
+\begin{abox}
+PAN (Personal Area Network) --- a network of personal devices within a few metres of one person.
+\end{abox}
+\vspace{4pt}
+
+\section*{Section D --- Distinguish Between}\markboth{Computer Networks}{Section D --- Distinguish Between}
+\addcontentsline{toc}{section}{Section D --- Distinguish Between}
+\textit{2 marks each. Give two points of difference.}
+
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q40 \hfill [2 marks]}
+Differentiate between Circuit switching and Packet switching.
+\end{qbox}
+\begin{abox}
+\begin{tabular}{|p{0.45\linewidth}|p{0.45\linewidth}|}\hline \textbf{Circuit switching} & \textbf{Packet switching} \\ \hline A dedicated path is set up before communication starts and is kept for the whole session. & No dedicated path; the message is broken into packets that travel independently. \\ \hline Data follows the same path; the line is reserved even when idle. Example: traditional telephone. & Packets may take different routes and are reassembled at the destination. Example: the Internet. \\ \hline \end{tabular}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q41 \hfill [2 marks]}
+Differentiate between Hub and Switch.
+\end{qbox}
+\begin{abox}
+\begin{tabular}{|p{0.45\linewidth}|p{0.45\linewidth}|}\hline \textbf{Hub} & \textbf{Switch} \\ \hline Sends every incoming packet to all ports. & Sends a packet only to the port of the destination computer. \\ \hline Wastes bandwidth and causes more collisions. & Uses bandwidth efficiently; is more expensive. \\ \hline \end{tabular}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q42 \hfill [2 marks]}
+Differentiate between Router and Gateway.
+\end{qbox}
+\begin{abox}
+\begin{tabular}{|p{0.45\linewidth}|p{0.45\linewidth}|}\hline \textbf{Router} & \textbf{Gateway} \\ \hline Connects networks that use the same protocol and forwards packets by IP address. & Connects networks that use different protocols, translating between them. \\ \hline Chooses the best route for each packet. & Acts as the entry and exit point of a network. \\ \hline \end{tabular}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q43 \hfill [2 marks]}
+Differentiate between LAN and WAN.
+\end{qbox}
+\begin{abox}
+\begin{tabular}{|p{0.45\linewidth}|p{0.45\linewidth}|}\hline \textbf{LAN} & \textbf{WAN} \\ \hline Covers a small area such as a building or campus (up to about 1 km). & Covers a large area such as a country or the whole world. \\ \hline High speed, low cost, usually owned by one organisation. & Lower speed, high cost, uses public or leased links. The Internet is the largest WAN. \\ \hline \end{tabular}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q44 \hfill [2 marks]}
+Differentiate between Bus topology and Star topology.
+\end{qbox}
+\begin{abox}
+\begin{tabular}{|p{0.45\linewidth}|p{0.45\linewidth}|}\hline \textbf{Bus topology} & \textbf{Star topology} \\ \hline All computers are connected to one main cable (backbone). & Every computer is connected to a central hub or switch. \\ \hline A break in the backbone stops the whole network. & Failure of one cable affects only one computer, but failure of the central device stops the network. \\ \hline \end{tabular}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q45 \hfill [2 marks]}
+Differentiate between HTML and XML.
+\end{qbox}
+\begin{abox}
+\begin{tabular}{|p{0.45\linewidth}|p{0.45\linewidth}|}\hline \textbf{HTML} & \textbf{XML} \\ \hline Used to display data and design web pages. & Used to store and carry data. \\ \hline Has predefined tags; not case sensitive. & Tags are defined by the user; case sensitive. \\ \hline \end{tabular}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q46 \hfill [2 marks]}
+Differentiate between SMTP and POP3.
+\end{qbox}
+\begin{abox}
+\begin{tabular}{|p{0.45\linewidth}|p{0.45\linewidth}|}\hline \textbf{SMTP} & \textbf{POP3} \\ \hline Used to send e-mail from the client to the server, and between mail servers. & Used to retrieve e-mail from the server to the client. \\ \hline Works when a message is sent. & Downloads the messages to the user's device, usually removing them from the server. \\ \hline \end{tabular}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q47 \hfill [2 marks]}
+Differentiate between HTTP and HTTPS.
+\end{qbox}
+\begin{abox}
+\begin{tabular}{|p{0.45\linewidth}|p{0.45\linewidth}|}\hline \textbf{HTTP} & \textbf{HTTPS} \\ \hline Data is sent as plain text. & Data is encrypted before it is sent. \\ \hline URL begins with \mbox{\texttt{http://}}; unsafe for passwords and payments. & URL begins with \mbox{\texttt{https://}}; used for banking and logins. \\ \hline \end{tabular}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q48 \hfill [2 marks]}
+Differentiate between Web browser and Web server.
+\end{qbox}
+\begin{abox}
+\begin{tabular}{|p{0.45\linewidth}|p{0.45\linewidth}|}\hline \textbf{Web browser} & \textbf{Web server} \\ \hline Client software that requests and displays web pages, e.g.\ Chrome, Firefox. & A computer and software that stores websites and sends pages in reply to requests. \\ \hline Runs on the user's device. & Runs at the hosting company, connected to the Internet all the time. \\ \hline \end{tabular}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q49 \hfill [2 marks]}
+Differentiate between Radio waves and Microwaves.
+\end{qbox}
+\begin{abox}
+\begin{tabular}{|p{0.45\linewidth}|p{0.45\linewidth}|}\hline \textbf{Radio waves} & \textbf{Microwaves} \\ \hline Travel in all directions (omnidirectional). & Travel in a straight line (unidirectional). \\ \hline Can pass through walls; antennas need not be aligned. & Need line of sight between antennas; cannot pass through obstacles. \\ \hline \end{tabular}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q50 \hfill [2 marks]}
+Differentiate between Website and Web page.
+\end{qbox}
+\begin{abox}
+\begin{tabular}{|p{0.45\linewidth}|p{0.45\linewidth}|}\hline \textbf{Website} & \textbf{Web page} \\ \hline A collection of related web pages under one domain name. & A single document of a website, written in HTML. \\ \hline Example: \mbox{\texttt{example.com}} & Example: \mbox{\texttt{example.com/about.html}} \\ \hline \end{tabular}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q51 \hfill [2 marks]}
+Differentiate between Bandwidth and Data transfer rate.
+\end{qbox}
+\begin{abox}
+\begin{tabular}{|p{0.45\linewidth}|p{0.45\linewidth}|}\hline \textbf{Bandwidth} & \textbf{Data transfer rate} \\ \hline The range of frequencies a channel can carry: the difference between its highest and lowest frequency. & The amount of data actually transferred per second. \\ \hline Measured in hertz (Hz, kHz, MHz). & Measured in bits per second (bps, Kbps, Mbps, Gbps). \\ \hline \end{tabular}
+\end{abox}
+\vspace{4pt}
+
+\section*{Section E --- Short Answer Questions}\markboth{Computer Networks}{Section E --- Short Answer Questions}
+\addcontentsline{toc}{section}{Section E --- Short Answer Questions}
+\textit{2 or 3 marks each.}
+
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q52 \hfill [3 marks]}
+Briefly describe the evolution of the Internet from ARPANET.
+\end{qbox}
+\begin{abox}
+\begin{itemize}[nosep]\item \textbf{ARPANET} (1969): set up by the US Department of Defense to link university and research computers; the first network to use packet switching.\item \textbf{NSFNET} (mid-1980s): built by the US National Science Foundation as a faster network for academic research, connecting supercomputing centres. It gradually took over from ARPANET.\item \textbf{Internet}: as more networks joined using the common TCP/IP protocol, they formed a global network of networks. ARPANET was shut down in 1990, and the Internet was later opened to commercial use.\end{itemize}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q53 \hfill [3 marks]}
+Explain how TCP/IP delivers a message.
+\end{qbox}
+\begin{abox}
+TCP/IP is a pair of protocols that work together:\begin{itemize}[nosep]\item \textbf{TCP} breaks the message into small packets and numbers them. At the receiving end it checks for missing or damaged packets, asks for them again, and reassembles the packets in order.\item \textbf{IP} puts the source and destination IP addresses on each packet and routes it across the networks to the destination.\end{itemize}Packets may travel by different routes; TCP ensures the complete message arrives correctly.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q54 \hfill [3 marks]}
+Explain bus, star and tree topologies with a diagram of each.
+\end{qbox}
+\begin{abox}
+\textbf{Bus}: all computers are attached to one main cable (the backbone), with a terminator at each end. Cheap, but a break in the backbone stops the network.\begin{center}\begin{tikzpicture}[font=\small]\draw[thick] (0,0) -- (8,0);\draw (1,0) -- (1,0.7); \node[draw,fill=white,minimum width=8mm] at (1,0.9) {PC};\draw (3,0) -- (3,-0.7); \node[draw,fill=white,minimum width=8mm] at (3,-0.9) {PC};\draw (5,0) -- (5,0.7); \node[draw,fill=white,minimum width=8mm] at (5,0.9) {PC};\draw (7,0) -- (7,-0.7); \node[draw,fill=white,minimum width=8mm] at (7,-0.9) {PC};\fill (0,0) circle (2pt) (8,0) circle (2pt); \node[below] at (0,-0.1) {\scriptsize terminator}; \node[below] at (8,-0.1) {\scriptsize terminator};\end{tikzpicture}\end{center}\textbf{Star}: every computer has its own cable to a central hub or switch. Easy to add computers and to find faults, but the network depends on the central device.\begin{center}\begin{tikzpicture}[font=\small]\node[draw,fill=cbseblue!15] (h) at (0,0) {Switch};\node[draw] (p0) at (-2.5,1) {PC}; \draw (h) -- (p0);\node[draw] (p1) at (2.5,1) {PC}; \draw (h) -- (p1);\node[draw] (p2) at (-2.5,-1) {PC}; \draw (h) -- (p2);\node[draw] (p3) at (2.5,-1) {PC}; \draw (h) -- (p3);\node[draw] (p4) at (0,1.6) {PC}; \draw (h) -- (p4);\end{tikzpicture}\end{center}\textbf{Tree}: a hierarchy in which star networks hang from a higher-level device or backbone; it combines bus and star features and suits organisations with departments.\begin{center}\begin{tikzpicture}[font=\small]\node[draw,fill=cbseblue!15] (r) at (0,0) {Switch};\node[draw,fill=cbseblue!8] (s0) at (-3,-1.2) {Hub}; \draw (r) -- (s0);\node[draw] (c00) at (-4.1,-2.5) {PC}; \draw (s0) -- (c00);\node[draw] (c01) at (-3.0,-2.5) {PC}; \draw (s0) -- (c01);\node[draw] (c02) at (-1.9,-2.5) {PC}; \draw (s0) -- (c02);\node[draw,fill=cbseblue!8] (s1) at (3,-1.2) {Hub}; \draw (r) -- (s1);\node[draw] (c10) at (1.9,-2.5) {PC}; \draw (s1) -- (c10);\node[draw] (c11) at (3.0,-2.5) {PC}; \draw (s1) -- (c11);\node[draw] (c12) at (4.1,-2.5) {PC}; \draw (s1) -- (c12);\end{tikzpicture}\end{center}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q55 \hfill [3 marks]}
+Describe the three types of wired transmission media.
+\end{qbox}
+\begin{abox}
+\begin{itemize}[nosep]\item \textbf{Twisted-pair cable}: pairs of insulated copper wires twisted together to reduce interference. Cheap and easy to install; used in LANs with RJ45 connectors; limited to about 100\,m per run.\item \textbf{Coaxial cable}: a central copper conductor surrounded by insulation, a braided metal shield and an outer cover. Better protection from interference than twisted pair; used for cable TV.\item \textbf{Optical-fibre cable}: thin glass or plastic fibres that carry data as light. Highest bandwidth, long distances, immune to electromagnetic interference; expensive and harder to install and join.\end{itemize}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q56 \hfill [3 marks]}
+Describe the three types of wireless transmission media with one use of each.
+\end{qbox}
+\begin{abox}
+\begin{itemize}[nosep]\item \textbf{Radio waves}: travel in all directions and pass through walls; used in FM radio, mobile phones and WiFi.\item \textbf{Microwaves}: travel in straight lines and need line of sight between towers; used for long-distance point-to-point links and satellite communication.\item \textbf{Infrared}: very short range, needs line of sight and cannot pass through walls; used in TV remote controls.\end{itemize}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q57 \hfill [2 marks]}
+Explain the parts of the URL \texttt{https://www.example.com/admissions/form.html}.
+\end{qbox}
+\begin{abox}
+\begin{itemize}[nosep]\item \mbox{\texttt{https}}: the protocol used to fetch the page (secure HTTP).\item \mbox{\texttt{www.example.com}}: the domain name of the web server (\mbox{\texttt{.com}} is the top-level domain).\item \mbox{\texttt{/admissions/form.html}}: the path of the file on the server --- the folder \mbox{\texttt{admissions}} and the file \mbox{\texttt{form.html}}.\end{itemize}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q58 \hfill [3 marks]}
+What is the World Wide Web? How is it different from the Internet?
+\end{qbox}
+\begin{abox}
+The World Wide Web is a system of interlinked web pages, written in HTML and identified by URLs, that are accessed over the Internet using HTTP or HTTPS through a web browser. It was proposed by Tim Berners-Lee at CERN in 1989.
+
+The Internet is the global network of networks --- the hardware and connections. The Web is one service that runs on it; e-mail, file transfer and VoIP are other services that use the Internet without being part of the Web.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q59 \hfill [2 marks]}
+Name the network device used for each purpose: (i) to connect a computer to a network through a cable (ii) to connect a computer to a wireless network (iii) to connect a LAN to the Internet and choose the best path for packets (iv) to convert signals for a telephone line.
+\end{qbox}
+\begin{abox}
+(i) Ethernet card (NIC) with an RJ45 connector (ii) WiFi card (iii) Router (iv) Modem
+\end{abox}
+\vspace{4pt}
+
+\section*{Section F --- Case-Based Network Design}\markboth{Computer Networks}{Section F --- Case-Based Network Design}
+\addcontentsline{toc}{section}{Section F --- Case-Based Network Design}
+\textit{5 marks each (1 mark per part).}
+
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q60 \hfill [5 marks]}
+\textbf{Sunrise University, Kolkata}\par Sunrise University is setting up a network on its Kolkata campus, which has four blocks: ADMIN, SCIENCE, ENGG and LIBRARY. Its head office is in New Delhi, about 1500 km away.\par\smallskip\begin{minipage}[t]{0.5\linewidth}\textbf{Distances}\par{\small\begin{tabular}{|l|r|}\hline\textbf{From -- To} & \textbf{Distance} \\ \hline ADMIN -- SCIENCE & 60 m \\ \hline ADMIN -- ENGG & 120 m \\ \hline ADMIN -- LIBRARY & 50 m \\ \hline SCIENCE -- ENGG & 70 m \\ \hline SCIENCE -- LIBRARY & 90 m \\ \hline ENGG -- LIBRARY & 80 m \\ \hline \end{tabular}}\end{minipage}\begin{minipage}[t]{0.45\linewidth}\textbf{Number of computers}\par{\small\begin{tabular}{|l|r|}\hline\textbf{Block} & \textbf{Computers} \\ \hline ADMIN & 30 \\ \hline SCIENCE & 45 \\ \hline ENGG & 120 \\ \hline LIBRARY & 20 \\ \hline \end{tabular}}\end{minipage}\begin{enumerate}[label=(\roman*),leftmargin=2.2em]\item Suggest the most suitable block to house the server. Justify your answer.\item Draw the most suitable cable layout to connect all the blocks.\item Where should a repeater be placed in your layout? Justify.\item Which device should be placed in each block to connect its computers?\item What type of network will be formed between the Kolkata campus and the head office in New Delhi?\end{enumerate}
+\end{qbox}
+\begin{abox}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]\item ENGG, because it has the most computers (120 of 215). Most of the traffic then stays inside one block, which reduces traffic between blocks.\item A star layout with ENGG at the centre, so that every block has a direct cable to the server block:\begin{center}\begin{tikzpicture}[font=\small]\node[draw,fill=white,minimum width=22mm,minimum height=9mm,align=center] (n0) at (0,3) {ADMIN\\[-1pt]\scriptsize 30 PCs};\node[draw,fill=white,minimum width=22mm,minimum height=9mm,align=center] (n1) at (6,3) {SCIENCE\\[-1pt]\scriptsize 45 PCs};\node[draw,fill=cbseblue!20,minimum width=22mm,minimum height=9mm,align=center] (n2) at (0,0) {ENGG\\[-1pt]\scriptsize 120 PCs};\node[draw,fill=white,minimum width=22mm,minimum height=9mm,align=center] (n3) at (6,0) {LIBRARY\\[-1pt]\scriptsize 20 PCs};\draw[thick] (n2) -- (n0) node[pos=0.3,draw,fill=yellow!40,circle,inner sep=1pt]{\scriptsize R} node[pos=0.62,fill=white,inner sep=1pt]{\scriptsize 120 m};\draw[thick] (n2) -- (n1) node[pos=0.62,fill=white,inner sep=1pt]{\scriptsize 70 m};\draw[thick] (n2) -- (n3) node[pos=0.62,fill=white,inner sep=1pt]{\scriptsize 80 m};\end{tikzpicture}\end{center}(Shaded box: server; \textbf{R}: repeater.) A layout that joins the blocks with the least total cable is also accepted if it is drawn and justified.\item In this layout a repeater is needed on the cable between ENGG and ADMIN (120 m), because the run is longer than 100 m and the signal would weaken. In the layout with the least total cable no run is longer than 100 m, so no repeater is needed; write this if you drew that layout.\item A switch, in every block, to connect the computers of that block.\item WAN (Wide Area Network), because the two sites are in different cities about 1500 km apart.\end{enumerate}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q61 \hfill [5 marks]}
+\textbf{GreenLeaf Pharma}\par GreenLeaf Pharma has a factory in a hilly area with three units: PRODUCTION, STORES and OFFICE. A research centre is 15 km away across a valley, where laying cable is very expensive.\par\smallskip\begin{minipage}[t]{0.5\linewidth}\textbf{Distances}\par{\small\begin{tabular}{|l|r|}\hline\textbf{From -- To} & \textbf{Distance} \\ \hline PRODUCTION -- STORES & 90 m \\ \hline PRODUCTION -- OFFICE & 140 m \\ \hline STORES -- OFFICE & 70 m \\ \hline \end{tabular}}\end{minipage}\begin{minipage}[t]{0.45\linewidth}\textbf{Number of computers}\par{\small\begin{tabular}{|l|r|}\hline\textbf{Unit} & \textbf{Computers} \\ \hline PRODUCTION & 25 \\ \hline STORES & 10 \\ \hline OFFICE & 60 \\ \hline \end{tabular}}\end{minipage}\begin{enumerate}[label=(\roman*),leftmargin=2.2em]\item Suggest the most suitable unit to house the server. Justify your answer.\item Draw the most suitable cable layout to connect all the units.\item Where should a repeater be placed in your layout? Justify.\item Which device should be placed in each unit to connect its computers?\item Suggest the most suitable transmission medium to connect the factory to the research centre across the valley.\end{enumerate}
+\end{qbox}
+\begin{abox}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]\item OFFICE, because it has the most computers (60 of 95). Most of the traffic then stays inside one unit, which reduces traffic between units.\item A star layout with OFFICE at the centre, so that every unit has a direct cable to the server unit:\begin{center}\begin{tikzpicture}[font=\small]\node[draw,fill=white,minimum width=22mm,minimum height=9mm,align=center] (n0) at (0,2.5) {PRODUCTION\\[-1pt]\scriptsize 25 PCs};\node[draw,fill=white,minimum width=22mm,minimum height=9mm,align=center] (n1) at (6,2.5) {STORES\\[-1pt]\scriptsize 10 PCs};\node[draw,fill=cbseblue!20,minimum width=22mm,minimum height=9mm,align=center] (n2) at (3,0) {OFFICE\\[-1pt]\scriptsize 60 PCs};\draw[thick] (n2) -- (n0) node[pos=0.3,draw,fill=yellow!40,circle,inner sep=1pt]{\scriptsize R} node[pos=0.62,fill=white,inner sep=1pt]{\scriptsize 140 m};\draw[thick] (n2) -- (n1) node[pos=0.62,fill=white,inner sep=1pt]{\scriptsize 70 m};\end{tikzpicture}\end{center}(Shaded box: server; \textbf{R}: repeater.) A layout that joins the units with the least total cable is also accepted if it is drawn and justified.\item In this layout a repeater is needed on the cable between OFFICE and PRODUCTION (140 m), because the run is longer than 100 m and the signal would weaken. In the layout with the least total cable no run is longer than 100 m, so no repeater is needed; write this if you drew that layout.\item A switch, in every unit, to connect the computers of that unit.\item Microwave (or radio-wave) link with antennas mounted on towers in line of sight. It needs no cable across the valley; microwave suits a fixed point-to-point link of this kind.\end{enumerate}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q62 \hfill [5 marks]}
+\textbf{Vidya Public School}\par Vidya Public School wants to connect its four wings: JUNIOR, SENIOR, LAB and ADMIN. The school also wants its website to be available on the Internet at all times.\par\smallskip\begin{minipage}[t]{0.5\linewidth}\textbf{Distances}\par{\small\begin{tabular}{|l|r|}\hline\textbf{From -- To} & \textbf{Distance} \\ \hline JUNIOR -- SENIOR & 40 m \\ \hline JUNIOR -- LAB & 85 m \\ \hline JUNIOR -- ADMIN & 45 m \\ \hline SENIOR -- LAB & 60 m \\ \hline SENIOR -- ADMIN & 70 m \\ \hline LAB -- ADMIN & 110 m \\ \hline \end{tabular}}\end{minipage}\begin{minipage}[t]{0.45\linewidth}\textbf{Number of computers}\par{\small\begin{tabular}{|l|r|}\hline\textbf{Wing} & \textbf{Computers} \\ \hline JUNIOR & 15 \\ \hline SENIOR & 25 \\ \hline LAB & 80 \\ \hline ADMIN & 10 \\ \hline \end{tabular}}\end{minipage}\begin{enumerate}[label=(\roman*),leftmargin=2.2em]\item Suggest the most suitable wing to house the server. Justify your answer.\item Draw the most suitable cable layout to connect all the wings.\item Where should a repeater be placed in your layout? Justify.\item Which device should be placed in each wing to connect its computers?\item The school does not want to keep its own web server running all the time. Which service should it use to put its website on the Internet?\end{enumerate}
+\end{qbox}
+\begin{abox}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]\item LAB, because it has the most computers (80 of 130). Most of the traffic then stays inside one wing, which reduces traffic between wings.\item A star layout with LAB at the centre, so that every wing has a direct cable to the server wing:\begin{center}\begin{tikzpicture}[font=\small]\node[draw,fill=white,minimum width=22mm,minimum height=9mm,align=center] (n0) at (0,3) {JUNIOR\\[-1pt]\scriptsize 15 PCs};\node[draw,fill=white,minimum width=22mm,minimum height=9mm,align=center] (n1) at (6,3) {SENIOR\\[-1pt]\scriptsize 25 PCs};\node[draw,fill=cbseblue!20,minimum width=22mm,minimum height=9mm,align=center] (n2) at (0,0) {LAB\\[-1pt]\scriptsize 80 PCs};\node[draw,fill=white,minimum width=22mm,minimum height=9mm,align=center] (n3) at (6,0) {ADMIN\\[-1pt]\scriptsize 10 PCs};\draw[thick] (n2) -- (n0) node[pos=0.62,fill=white,inner sep=1pt]{\scriptsize 85 m};\draw[thick] (n2) -- (n1) node[pos=0.62,fill=white,inner sep=1pt]{\scriptsize 60 m};\draw[thick] (n2) -- (n3) node[pos=0.3,draw,fill=yellow!40,circle,inner sep=1pt]{\scriptsize R} node[pos=0.62,fill=white,inner sep=1pt]{\scriptsize 110 m};\end{tikzpicture}\end{center}(Shaded box: server; \textbf{R}: repeater.) A layout that joins the wings with the least total cable is also accepted if it is drawn and justified.\item In this layout a repeater is needed on the cable between LAB and ADMIN (110 m), because the run is longer than 100 m and the signal would weaken. In the layout with the least total cable no run is longer than 100 m, so no repeater is needed; write this if you drew that layout.\item A switch, in every wing, to connect the computers of that wing.\item Web hosting: the website's files are stored on a hosting company's web server, which stays connected to the Internet all the time.\end{enumerate}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q63 \hfill [5 marks]}
+\textbf{NorthStar Bank, Durgapur branch}\par NorthStar Bank's Durgapur branch has four sections: CASH, LOANS, MANAGER and SERVER ROOM. Customers will use the bank's website for online banking.\par\smallskip\begin{minipage}[t]{0.5\linewidth}\textbf{Distances}\par{\small\begin{tabular}{|l|r|}\hline\textbf{From -- To} & \textbf{Distance} \\ \hline CASH -- LOANS & 30 m \\ \hline CASH -- MANAGER & 45 m \\ \hline CASH -- SERVER ROOM & 55 m \\ \hline LOANS -- MANAGER & 25 m \\ \hline LOANS -- SERVER ROOM & 105 m \\ \hline MANAGER -- SERVER ROOM & 60 m \\ \hline \end{tabular}}\end{minipage}\begin{minipage}[t]{0.45\linewidth}\textbf{Number of computers}\par{\small\begin{tabular}{|l|r|}\hline\textbf{Section} & \textbf{Computers} \\ \hline CASH & 20 \\ \hline LOANS & 15 \\ \hline MANAGER & 5 \\ \hline SERVER ROOM & 40 \\ \hline \end{tabular}}\end{minipage}\begin{enumerate}[label=(\roman*),leftmargin=2.2em]\item Suggest the most suitable section to house the server. Justify your answer.\item Draw the most suitable cable layout to connect all the sections.\item Where should a repeater be placed in your layout? Justify.\item Which device should be placed in each section to connect its computers?\item Which protocol should the bank's website use so that customers' passwords and transactions cannot be read in transit? Give a reason.\end{enumerate}
+\end{qbox}
+\begin{abox}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]\item SERVER ROOM, because it has the most computers (40 of 80). Most of the traffic then stays inside one section, which reduces traffic between sections.\item A star layout with SERVER ROOM at the centre, so that every section has a direct cable to the server section:\begin{center}\begin{tikzpicture}[font=\small]\node[draw,fill=white,minimum width=22mm,minimum height=9mm,align=center] (n0) at (0,3) {CASH\\[-1pt]\scriptsize 20 PCs};\node[draw,fill=white,minimum width=22mm,minimum height=9mm,align=center] (n1) at (6,3) {LOANS\\[-1pt]\scriptsize 15 PCs};\node[draw,fill=white,minimum width=22mm,minimum height=9mm,align=center] (n2) at (0,0) {MANAGER\\[-1pt]\scriptsize 5 PCs};\node[draw,fill=cbseblue!20,minimum width=22mm,minimum height=9mm,align=center] (n3) at (6,0) {SERVER ROOM\\[-1pt]\scriptsize 40 PCs};\draw[thick] (n3) -- (n0) node[pos=0.62,fill=white,inner sep=1pt]{\scriptsize 55 m};\draw[thick] (n3) -- (n1) node[pos=0.3,draw,fill=yellow!40,circle,inner sep=1pt]{\scriptsize R} node[pos=0.62,fill=white,inner sep=1pt]{\scriptsize 105 m};\draw[thick] (n3) -- (n2) node[pos=0.62,fill=white,inner sep=1pt]{\scriptsize 60 m};\end{tikzpicture}\end{center}(Shaded box: server; \textbf{R}: repeater.) A layout that joins the sections with the least total cable is also accepted if it is drawn and justified.\item In this layout a repeater is needed on the cable between SERVER ROOM and LOANS (105 m), because the run is longer than 100 m and the signal would weaken. In the layout with the least total cable no run is longer than 100 m, so no repeater is needed; write this if you drew that layout.\item A switch, in every section, to connect the computers of that section.\item HTTPS, because it encrypts all data exchanged between the customer's browser and the bank's web server.\end{enumerate}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q64 \hfill [5 marks]}
+\textbf{TechWave Software, Bengaluru}\par TechWave Software has four buildings on its Bengaluru campus: DEV, TEST, HR and SUPPORT. Teams hold daily voice and video meetings with clients abroad.\par\smallskip\begin{minipage}[t]{0.5\linewidth}\textbf{Distances}\par{\small\begin{tabular}{|l|r|}\hline\textbf{From -- To} & \textbf{Distance} \\ \hline DEV -- TEST & 80 m \\ \hline DEV -- HR & 130 m \\ \hline DEV -- SUPPORT & 115 m \\ \hline TEST -- HR & 70 m \\ \hline TEST -- SUPPORT & 90 m \\ \hline HR -- SUPPORT & 50 m \\ \hline \end{tabular}}\end{minipage}\begin{minipage}[t]{0.45\linewidth}\textbf{Number of computers}\par{\small\begin{tabular}{|l|r|}\hline\textbf{Building} & \textbf{Computers} \\ \hline DEV & 150 \\ \hline TEST & 60 \\ \hline HR & 20 \\ \hline SUPPORT & 45 \\ \hline \end{tabular}}\end{minipage}\begin{enumerate}[label=(\roman*),leftmargin=2.2em]\item Suggest the most suitable building to house the server. Justify your answer.\item Draw the most suitable cable layout to connect all the buildings.\item Where should a repeater be placed in your layout? Justify.\item Which device should be placed in each building to connect its computers?\item Which protocol or technology lets the teams make voice calls over the Internet instead of telephone lines?\end{enumerate}
+\end{qbox}
+\begin{abox}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]\item DEV, because it has the most computers (150 of 275). Most of the traffic then stays inside one building, which reduces traffic between buildings.\item A star layout with DEV at the centre, so that every building has a direct cable to the server building:\begin{center}\begin{tikzpicture}[font=\small]\node[draw,fill=cbseblue!20,minimum width=22mm,minimum height=9mm,align=center] (n0) at (0,3) {DEV\\[-1pt]\scriptsize 150 PCs};\node[draw,fill=white,minimum width=22mm,minimum height=9mm,align=center] (n1) at (6,3) {TEST\\[-1pt]\scriptsize 60 PCs};\node[draw,fill=white,minimum width=22mm,minimum height=9mm,align=center] (n2) at (0,0) {HR\\[-1pt]\scriptsize 20 PCs};\node[draw,fill=white,minimum width=22mm,minimum height=9mm,align=center] (n3) at (6,0) {SUPPORT\\[-1pt]\scriptsize 45 PCs};\draw[thick] (n0) -- (n1) node[pos=0.62,fill=white,inner sep=1pt]{\scriptsize 80 m};\draw[thick] (n0) -- (n2) node[pos=0.3,draw,fill=yellow!40,circle,inner sep=1pt]{\scriptsize R} node[pos=0.62,fill=white,inner sep=1pt]{\scriptsize 130 m};\draw[thick] (n0) -- (n3) node[pos=0.3,draw,fill=yellow!40,circle,inner sep=1pt]{\scriptsize R} node[pos=0.62,fill=white,inner sep=1pt]{\scriptsize 115 m};\end{tikzpicture}\end{center}(Shaded box: server; \textbf{R}: repeater.) A layout that joins the buildings with the least total cable is also accepted if it is drawn and justified.\item In this layout a repeater is needed on the cable between DEV and HR (130 m) and DEV and SUPPORT (115 m), because the run is longer than 100 m and the signal would weaken. In the layout with the least total cable no run is longer than 100 m, so no repeater is needed; write this if you drew that layout.\item A switch, in every building, to connect the computers of that building.\item VoIP (Voice over Internet Protocol), which sends voice as data packets over the IP network.\end{enumerate}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q65 \hfill [5 marks]}
+\textbf{City Municipal Office}\par The City Municipal Office has three departments in one compound: WATER, TAX and RECORDS. It also has ward offices spread across the city, about 10--20 km away.\par\smallskip\begin{minipage}[t]{0.5\linewidth}\textbf{Distances}\par{\small\begin{tabular}{|l|r|}\hline\textbf{From -- To} & \textbf{Distance} \\ \hline WATER -- TAX & 75 m \\ \hline WATER -- RECORDS & 60 m \\ \hline TAX -- RECORDS & 120 m \\ \hline \end{tabular}}\end{minipage}\begin{minipage}[t]{0.45\linewidth}\textbf{Number of computers}\par{\small\begin{tabular}{|l|r|}\hline\textbf{Department} & \textbf{Computers} \\ \hline WATER & 35 \\ \hline TAX & 50 \\ \hline RECORDS & 20 \\ \hline \end{tabular}}\end{minipage}\begin{enumerate}[label=(\roman*),leftmargin=2.2em]\item Suggest the most suitable department to house the server. Justify your answer.\item Draw the most suitable cable layout to connect all the departments.\item Where should a repeater be placed in your layout? Justify.\item Which device should be placed in each department to connect its computers?\item What type of network will connect the compound with the ward offices across the city? Which device is needed at the compound to connect its LAN to this network?\end{enumerate}
+\end{qbox}
+\begin{abox}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]\item TAX, because it has the most computers (50 of 105). Most of the traffic then stays inside one department, which reduces traffic between departments.\item A star layout with TAX at the centre, so that every department has a direct cable to the server department:\begin{center}\begin{tikzpicture}[font=\small]\node[draw,fill=white,minimum width=22mm,minimum height=9mm,align=center] (n0) at (0,2.5) {WATER\\[-1pt]\scriptsize 35 PCs};\node[draw,fill=cbseblue!20,minimum width=22mm,minimum height=9mm,align=center] (n1) at (6,2.5) {TAX\\[-1pt]\scriptsize 50 PCs};\node[draw,fill=white,minimum width=22mm,minimum height=9mm,align=center] (n2) at (3,0) {RECORDS\\[-1pt]\scriptsize 20 PCs};\draw[thick] (n1) -- (n0) node[pos=0.62,fill=white,inner sep=1pt]{\scriptsize 75 m};\draw[thick] (n1) -- (n2) node[pos=0.3,draw,fill=yellow!40,circle,inner sep=1pt]{\scriptsize R} node[pos=0.62,fill=white,inner sep=1pt]{\scriptsize 120 m};\end{tikzpicture}\end{center}(Shaded box: server; \textbf{R}: repeater.) A layout that joins the departments with the least total cable is also accepted if it is drawn and justified.\item In this layout a repeater is needed on the cable between TAX and RECORDS (120 m), because the run is longer than 100 m and the signal would weaken. In the layout with the least total cable no run is longer than 100 m, so no repeater is needed; write this if you drew that layout.\item A switch, in every department, to connect the computers of that department.\item MAN (Metropolitan Area Network), since it spans one city. A router, which forwards packets between the LAN and the outside network.\end{enumerate}
+\end{abox}
+\vspace{4pt}
+
+\section*{Section G --- Board Paper Pattern (CBSE Sample Paper 2026--27)}\markboth{Computer Networks}{Section G --- Board Paper Pattern (CBSE Sample Paper 2026--27)}
+\addcontentsline{toc}{section}{Section G --- Board Paper Pattern (CBSE Sample Paper 2026--27)}
+\textit{Fresh questions written in the same format, marks and difficulty as the questions of the official CBSE Sample Question Paper 2026--27 that test this chapter. They are not copies of the paper.}
+
+
+\textbf{Where this chapter appears in the sample paper}\par{\small\begin{tabular}{|c|c|p{0.68\linewidth}|}\hline\textbf{SQP Q} & \textbf{Marks} & \textbf{What that question asks for} \\ \hline 8 & 1 & MCQ on communication media \\ \hline 12 & 1 & MCQ on MAC address \\ \hline 17 & 1 & MCQ on switching techniques \\ \hline 28 & 2 & Either name a web protocol and a web browser, or define a topology and give one limitation \\ \hline 37 & 5 & Case study, five parts: server location with reason; topology and cable layout; placing a repeater and a switch; a guided medium for a distant site; then either a protocol to name or VoIP to explain \\ \hline \end{tabular}}\par\smallskip After practising this section, attempt the official paper and check it against CBSE\textquotesingle s marking scheme. Paper: \url{https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/ComputerScience-SQP.pdf} (marking scheme on the same site, cbseacademic.nic.in).\par\medskip
+\needspace{6\baselineskip}
+\begin{qbox}{Q66 \hfill [1 mark]}
+\textit{(Pattern of SQP Q8)}\par Two buildings 2 km apart must be joined by a cable that carries data at a very high speed and is not affected by heavy electrical machinery nearby. Which medium should be used?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Twisted-pair cable\item Coaxial cable\item Optical-fibre cable\item Infrared\end{enumerate}
+\end{qbox}
+\begin{abox}
+(c) Optical-fibre cable
+
+Optical fibre carries light, so it is immune to electromagnetic interference and works over long distances.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q67 \hfill [1 mark]}
+\textit{(Pattern of SQP Q12)}\par A MAC address is
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item assigned to a website by its hosting company\item a unique physical address given to a network card by its manufacturer\item given to a domain name by DNS\item a temporary address given to a router each day\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) a unique physical address given to a network card by its manufacturer
+
+It is 48 bits long and written as six pairs of hexadecimal digits.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q68 \hfill [1 mark]}
+\textit{(Pattern of SQP Q17)}\par In which switching technique is a message split into packets that may reach the destination by different routes?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Circuit switching\item Packet switching\item Message switching on a dedicated line\item Telephone switching\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) Packet switching
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q69 \hfill [2 marks]}
+\textit{(Pattern of SQP Q28)}\par (A) Name the protocol used to send e-mail, and name any one web browser.\\ \textbf{OR}\\(B) What is a star topology? State one limitation of it.
+\end{qbox}
+\begin{abox}
+(A) SMTP (Simple Mail Transfer Protocol). Web browser: Google Chrome (or Mozilla Firefox, Microsoft Edge, Safari).
+
+(B) In a star topology every computer is connected by its own cable to a central device such as a switch. Limitation: if the central device fails, the whole network stops (it also needs more cable than a bus).
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q70 \hfill [5 marks]}
+\textit{(Pattern of SQP Q37)}\par \textbf{Himgiri Hospital, Shillong}\par Himgiri Hospital is setting up a network in its four blocks: OPD, WARDS, LAB and ADMIN. It also runs a nursing hostel 1.8 km away, which must be connected by cable.\par\smallskip\begin{minipage}[t]{0.5\linewidth}\textbf{Distances}\par{\small\begin{tabular}{|l|r|}\hline\textbf{From -- To} & \textbf{Distance} \\ \hline OPD -- WARDS & 55 m \\ \hline OPD -- LAB & 40 m \\ \hline OPD -- ADMIN & 75 m \\ \hline WARDS -- LAB & 65 m \\ \hline WARDS -- ADMIN & 115 m \\ \hline LAB -- ADMIN & 90 m \\ \hline \end{tabular}}\end{minipage}\begin{minipage}[t]{0.45\linewidth}\textbf{Number of computers}\par{\small\begin{tabular}{|l|r|}\hline\textbf{Block} & \textbf{Computers} \\ \hline OPD & 40 \\ \hline WARDS & 25 \\ \hline LAB & 15 \\ \hline ADMIN & 70 \\ \hline \end{tabular}}\end{minipage}\begin{enumerate}[label=(\Roman*),leftmargin=2.2em]\item Suggest the most suitable block to house the server. Justify your answer.\item Suggest a suitable topology and draw the cable layout to connect all the blocks.\item Where should (a) a repeater and (b) a switch be placed? Justify.\item Which guided (wired) medium should be used to connect the nursing hostel 1.8 km away? Justify.\item (A) Which protocol should doctors use to download the patients\textquotesingle{} report files from the lab server?\\ \textbf{OR}\\ (B) What is VoIP? How can the hospital use it?\end{enumerate}
+\end{qbox}
+\begin{abox}
+\begin{enumerate}[label=(\Roman*),leftmargin=2.2em]\item ADMIN, because it has the most computers (70 of 150). Most of the traffic then stays inside one block, which reduces traffic between blocks.\item Star topology. A star layout with ADMIN at the centre, so that every block has a direct cable to the server block:\begin{center}\begin{tikzpicture}[font=\small]\node[draw,fill=white,minimum width=22mm,minimum height=9mm,align=center] (n0) at (0,3) {OPD\\[-1pt]\scriptsize 40 PCs};\node[draw,fill=white,minimum width=22mm,minimum height=9mm,align=center] (n1) at (6,3) {WARDS\\[-1pt]\scriptsize 25 PCs};\node[draw,fill=white,minimum width=22mm,minimum height=9mm,align=center] (n2) at (0,0) {LAB\\[-1pt]\scriptsize 15 PCs};\node[draw,fill=cbseblue!20,minimum width=22mm,minimum height=9mm,align=center] (n3) at (6,0) {ADMIN\\[-1pt]\scriptsize 70 PCs};\draw[thick] (n3) -- (n0) node[pos=0.62,fill=white,inner sep=1pt]{\scriptsize 75 m};\draw[thick] (n3) -- (n1) node[pos=0.3,draw,fill=yellow!40,circle,inner sep=1pt]{\scriptsize R} node[pos=0.62,fill=white,inner sep=1pt]{\scriptsize 115 m};\draw[thick] (n3) -- (n2) node[pos=0.62,fill=white,inner sep=1pt]{\scriptsize 90 m};\end{tikzpicture}\end{center}(Shaded box: server; \textbf{R}: repeater.) A layout that joins the blocks with the least total cable is also accepted if it is drawn and justified.\item (a) In this layout a repeater is needed on the cable between ADMIN and WARDS (115 m), because the run is longer than 100 m and the signal would weaken. In the layout with the least total cable no run is longer than 100 m, so no repeater is needed; write this if you drew that layout. (b) A switch, in every block, to connect the computers of that block.\item Optical-fibre cable: it carries data over long distances at high speed with very little loss, and is not affected by electrical interference. Twisted pair is limited to about 100 m per run.\item (A) FTP (File Transfer Protocol).\\ (B) VoIP (Voice over Internet Protocol) carries voice calls as data packets over an IP network. The hospital can use it for calls between blocks and to the hostel over its own network, without separate telephone lines.\end{enumerate}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q71 \hfill [5 marks]}
+\textit{(Pattern of SQP Q37)}\par \textbf{Shiksha Kendra, Bhopal}\par Shiksha Kendra, an online-coaching company, has four buildings: STUDIO, EDIT, SALES and SERVER. Its warehouse is 3 km away on the edge of the city and must be connected by cable.\par\smallskip\begin{minipage}[t]{0.5\linewidth}\textbf{Distances}\par{\small\begin{tabular}{|l|r|}\hline\textbf{From -- To} & \textbf{Distance} \\ \hline STUDIO -- EDIT & 50 m \\ \hline STUDIO -- SALES & 85 m \\ \hline STUDIO -- SERVER & 120 m \\ \hline EDIT -- SALES & 60 m \\ \hline EDIT -- SERVER & 70 m \\ \hline SALES -- SERVER & 95 m \\ \hline \end{tabular}}\end{minipage}\begin{minipage}[t]{0.45\linewidth}\textbf{Number of computers}\par{\small\begin{tabular}{|l|r|}\hline\textbf{Block} & \textbf{Computers} \\ \hline STUDIO & 30 \\ \hline EDIT & 45 \\ \hline SALES & 25 \\ \hline SERVER & 110 \\ \hline \end{tabular}}\end{minipage}\begin{enumerate}[label=(\Roman*),leftmargin=2.2em]\item Suggest the most suitable block to house the server. Justify your answer.\item Suggest a suitable topology and draw the cable layout to connect all the blocks.\item Where should (a) a repeater and (b) a switch be placed? Justify.\item Which guided (wired) medium should connect the warehouse 3 km away? Justify.\item (A) Which protocol is used when students open the company\textquotesingle s website securely to pay fees?\\ \textbf{OR}\\ (B) Name the protocol a teacher uses to log in to and work on a remote computer, and state one drawback of it.\end{enumerate}
+\end{qbox}
+\begin{abox}
+\begin{enumerate}[label=(\Roman*),leftmargin=2.2em]\item SERVER, because it has the most computers (110 of 210). Most of the traffic then stays inside one block, which reduces traffic between blocks.\item Star topology. A star layout with SERVER at the centre, so that every block has a direct cable to the server block:\begin{center}\begin{tikzpicture}[font=\small]\node[draw,fill=white,minimum width=22mm,minimum height=9mm,align=center] (n0) at (0,3) {STUDIO\\[-1pt]\scriptsize 30 PCs};\node[draw,fill=white,minimum width=22mm,minimum height=9mm,align=center] (n1) at (6,3) {EDIT\\[-1pt]\scriptsize 45 PCs};\node[draw,fill=white,minimum width=22mm,minimum height=9mm,align=center] (n2) at (0,0) {SALES\\[-1pt]\scriptsize 25 PCs};\node[draw,fill=cbseblue!20,minimum width=22mm,minimum height=9mm,align=center] (n3) at (6,0) {SERVER\\[-1pt]\scriptsize 110 PCs};\draw[thick] (n3) -- (n0) node[pos=0.3,draw,fill=yellow!40,circle,inner sep=1pt]{\scriptsize R} node[pos=0.62,fill=white,inner sep=1pt]{\scriptsize 120 m};\draw[thick] (n3) -- (n1) node[pos=0.62,fill=white,inner sep=1pt]{\scriptsize 70 m};\draw[thick] (n3) -- (n2) node[pos=0.62,fill=white,inner sep=1pt]{\scriptsize 95 m};\end{tikzpicture}\end{center}(Shaded box: server; \textbf{R}: repeater.) A layout that joins the blocks with the least total cable is also accepted if it is drawn and justified.\item (a) In this layout a repeater is needed on the cable between SERVER and STUDIO (120 m), because the run is longer than 100 m and the signal would weaken. In the layout with the least total cable no run is longer than 100 m, so no repeater is needed; write this if you drew that layout. (b) A switch, in every block, to connect the computers of that block.\item Optical-fibre cable, because it supports high speed over several kilometres without the signal weakening the way it does in copper cable.\item (A) HTTPS, which encrypts the data sent between the browser and the web server.\\ (B) TELNET. It sends data, including passwords, as plain unencrypted text.\end{enumerate}
+\end{abox}
+\vspace{4pt}
+
+\needspace{8\baselineskip}
+\begin{qbox}{Q72 \hfill [1 mark]}
+\noindent Riya shares the Internet connection of her phone with her laptop, which is on the same table, using Bluetooth. Which type of network is formed?\par
+\begin{enumerate}[label=(\alph*)]
+  \item PAN
+  \item LAN
+  \item MAN
+  \item WAN
+\end{enumerate}
+\end{qbox}
+\begin{abox}
+\noindent (a) PAN\par
+\noindent A Personal Area Network connects the devices of one person within a range of a few metres.\par
+\end{abox}
+\vspace{4pt}
+
+\needspace{8\baselineskip}
+\begin{qbox}{Q73 \hfill [2 marks]}
+\textit{(Pattern of SQP Q28)}\par \noindent (A) Name the protocol used (i) to transfer files between two computers and (ii) to log in to a remote computer.\par
+\begin{center}\textbf{OR}\end{center}
+\noindent (B) What is a tree topology? State one limitation of it.\par
+\end{qbox}
+\begin{abox}
+\noindent (A) (i) FTP (File Transfer Protocol) (ii) TELNET\par
+\noindent {\small\textbf{Marks:} 1 mark for each correct protocol.}\par
+\noindent (B) In a tree topology, groups of computers connected in star form are joined to a main backbone cable in levels. Limitation: if the backbone cable fails, the whole network stops working.\par
+\noindent {\small\textbf{Marks:} Meaning 1. One limitation 1.}\par
+\end{abox}
+\vspace{4pt}
+
+\needspace{8\baselineskip}
+\begin{qbox}{Q74 \hfill [1 mark]}
+\noindent \textbf{Assertion (A):} A laptop without a Wi-Fi card can join a wired LAN by using its Ethernet card.\par
+\noindent \textbf{Reason (R):} An Ethernet card connects a computer to a network through a cable with an RJ45 connector.\par
+\begin{enumerate}[label=(\alph*)]
+  \item Both A and R are true and R is the correct explanation of A.
+  \item Both A and R are true but R is not the correct explanation of A.
+  \item A is true but R is false.
+  \item A is false but R is true.
+\end{enumerate}
+\end{qbox}
+\begin{abox}
+\noindent (a) Both A and R are true and R is the correct explanation of A.\par
+\end{abox}
+\vspace{4pt}
+\vspace{4pt}
+
+\end{document}

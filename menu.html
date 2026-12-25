@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pulak's Study Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Inter:wght@300;400;600&display=swap');
+
+        :root {
+            --bg-dark: #1a1a1a;
+            --accent-red: #ff0000;
+            --text-light: #ffffff;
+            --card-border: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .marker-font {
+            font-family: 'Permanent Marker', cursive;
+        }
+
+        header {
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 2px solid var(--accent-red);
+            background: linear-gradient(to bottom, #111, var(--bg-dark));
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+            text-shadow: 3px 3px 0px var(--accent-red);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #aaa;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        main {
+            flex-grow: 1;
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .course-card {
+            border: 3px solid var(--card-border);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+            color: var(--text-light);
+            background: transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--accent-red);
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.2);
+        }
+
+        .course-card i {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-red);
+        }
+
+        .course-card h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .course-card p {
+            color: #ccc;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .card-decoration {
+            position: absolute;
+            bottom: -10px;
+            right: -10px;
+            font-size: 5rem;
+            opacity: 0.05;
+            transform: rotate(-15deg);
+        }
+
+        footer {
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid #333;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .accent-text {
+            color: var(--accent-red);
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="hero-title marker-font">Pulak's Study Hub</h1>
+        <p class="hero-subtitle">Empowering your journey through <span class="accent-text">Computer Science</span> with curated teaching resources and academic insights.</p>
+    </header>
+
+    <main>
+        <div class="course-grid">
+            <!-- Python -->
+            <a href="Python/python.html" class="course-card">
+                <i class="fab fa-python"></i>
+                <h3 class="marker-font">Python</h3>
+                <p>Master Python from basics to advanced concepts like file handling, networking, and SQL integration.</p>
+                <div class="card-decoration fab fa-python"></div>
+            </a>
+
+            <!-- Java -->
+            <a href="../home/Java/java.html" class="course-card">
+                <i class="fab fa-java"></i>
+                <h3 class="marker-font">Java</h3>
+                <p>Explore the world of Object-Oriented Programming with Java's foundational and advanced chapters.</p>
+                <div class="card-decoration fab fa-java"></div>
+            </a>
+
+            <!-- C -->
+            <a href="../home/C/c.html" class="course-card">
+                <i class="fas fa-code"></i>
+                <h3 class="marker-font">C Language</h3>
+                <p>Dive deep into system-level programming, pointers, and memory management with the C language.</p>
+                <div class="card-decoration fas fa-code"></div>
+            </a>
+
+            <!-- DSA -->
+            <a href="DSA/dsa.html" class="course-card">
+                <i class="fas fa-project-diagram"></i>
+                <h3 class="marker-font">DSA</h3>
+                <p>Strengthen your problem-solving skills with Data Structures and Algorithms theory and labs.</p>
+                <div class="card-decoration fas fa-project-diagram"></div>
+            </a>
+
+            <!-- DAA -->
+            <a href="DAA/daa.html" class="course-card">
+                <i class="fas fa-sitemap"></i>
+                <h3 class="marker-font">DAA</h3>
+                <p>Design and Analysis of Algorithms: recurrences, greedy, dynamic programming, graphs and NP-completeness, step by step.</p>
+                <div class="card-decoration fas fa-sitemap"></div>
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2025 Pulak Baral | Crafted with <span class="accent-text">🤦‍♂️</span> | Hosted on GitHub Pages</p>
+    </footer>
+
+</body>
+</html>

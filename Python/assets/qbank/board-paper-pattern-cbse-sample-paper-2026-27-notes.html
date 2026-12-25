@@ -1,0 +1,41 @@
+<h3>Quick Revision Reference</h3>
+
+<h3>A.1 Operator precedence (highest first)</h3>
+<div class="book-note">
+<div class="table-scroll"><table><tbody><tr><td><strong>Rank</strong></td><td><strong>Operators</strong></td><td><strong>Description</strong></td></tr><tr><td>1</td><td><code>()</code></td><td>Parentheses (grouping)</td></tr><tr><td>2</td><td><code>**</code></td><td>Exponentiation (<em>right</em> associative)</td></tr><tr><td>3</td><td><code>+x</code>, <code>-x</code></td><td>Unary plus and minus</td></tr><tr><td>4</td><td><code>*</code>, <code>/</code>, <code>//</code>, <code>%</code></td><td>Multiplication, division, floor
+division, modulus</td></tr><tr><td>5</td><td><code>+</code>, <code>-</code></td><td>Addition, subtraction</td></tr><tr><td>6</td><td><code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>==</code>, <code>!=</code></td><td>Relational</td></tr><tr><td>7</td><td><code>is</code>, <code>is not</code>, <code>in</code>, <code>not in</code></td><td>Identity, membership</td></tr><tr><td>8</td><td><code>not</code></td><td>Logical NOT</td></tr><tr><td>9</td><td><code>and</code></td><td>Logical AND</td></tr><tr><td>10</td><td><code>or</code></td><td>Logical OR</td></tr><tr><td>11</td><td><code>=</code>, <code>+=</code>, <code>-=</code>, <code>*=</code>, …</td><td>Assignment (lowest)</td></tr></tbody></table></div>
+</div>
+All operators except <code>**</code> and assignment associate from left to right.
+
+<h3>A.2 Data types at a glance</h3>
+<div class="book-note">
+<div class="table-scroll"><table><tbody><tr><td><strong>Category</strong></td><td><strong>Type</strong></td><td><strong>Mutable?</strong></td><td><strong>Example</strong></td></tr><tr><td>Number</td><td><code>int</code>, <code>float</code>, <code>complex</code></td><td>No</td><td><code>25</code>, <code>3.7</code>, <code>3+4j</code></td></tr><tr><td>Boolean</td><td><code>bool</code></td><td>No</td><td><code>True</code>, <code>False</code></td></tr><tr><td>Sequence</td><td><code>str</code></td><td>No</td><td><code>&quot;Delhi&quot;</code></td></tr><tr><td>Sequence</td><td><code>tuple</code></td><td>No</td><td><code>(1, 2, 3)</code></td></tr><tr><td>Sequence</td><td><code>list</code></td><td>Yes</td><td><code>[1, 2, 3]</code></td></tr><tr><td>Mapping</td><td><code>dict</code></td><td>Yes</td><td><code>{&#x27;a&#x27;: 1}</code></td></tr><tr><td>None</td><td><code>NoneType</code></td><td>No</td><td><code>None</code></td></tr></tbody></table></div>
+</div>
+
+<h3>A.3 Which operations work on which type</h3>
+<div class="book-note">
+<div class="table-scroll"><table><tbody><tr><td><strong>Operation</strong></td><td><strong>str</strong></td><td><strong>list</strong></td><td><strong>tuple</strong></td><td><strong>dict</strong></td></tr><tr><td>Indexing <code>x[0]</code></td><td>Yes</td><td>Yes</td><td>Yes</td><td>by key only</td></tr><tr><td>Slicing <code>x[1:3]</code></td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr><tr><td>Concatenation <code>+</code></td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr><tr><td>Repetition <code>*</code></td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr><tr><td>Membership <code>in</code></td><td>substring</td><td>element</td><td>element</td><td>key</td></tr><tr><td>Change an element</td><td>No</td><td>Yes</td><td>No</td><td>Yes</td></tr><tr><td><code>len()</code>, <code>max()</code>, <code>min()</code></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes (on keys)</td></tr></tbody></table></div>
+</div>
+
+<h3>A.4 Methods that must not be confused</h3>
+<div class="book-note">
+<div class="table-scroll"><table><tbody><tr><td><strong>Pair</strong></td><td><strong>Key difference</strong></td></tr><tr><td><code>find()</code> vs <code>index()</code></td><td><code>find()</code> returns -1 if absent;
+<code>index()</code> raises <code>ValueError</code></td></tr><tr><td><code>append()</code> vs <code>extend()</code></td><td><code>append()</code> adds one element (possibly a
+nested list); <code>extend()</code> adds each element separately</td></tr><tr><td><code>remove()</code> vs <code>pop()</code></td><td><code>remove()</code> deletes by <em>value</em>;
+<code>pop()</code> deletes by <em>index</em> and returns the value</td></tr><tr><td><code>sort()</code> vs <code>sorted()</code></td><td><code>sort()</code> is a list method, changes the
+list in place, returns <code>None</code>; <code>sorted()</code> is a function, returns a new
+list</td></tr><tr><td><code>d[k]</code> vs <code>d.get(k)</code></td><td><code>d[k]</code> raises <code>KeyError</code> if the key is
+absent; <code>get()</code> returns <code>None</code> or a stated default</td></tr><tr><td><code>randint(a,b)</code> vs <code>randrange(a,b)</code></td><td><code>randint</code> <em>includes</em>
+<code>b</code>; <code>randrange</code> <em>excludes</em> it</td></tr><tr><td><code>title()</code> vs <code>capitalize()</code></td><td><code>title()</code> capitalises every word;
+<code>capitalize()</code> only the first letter of the string</td></tr></tbody></table></div>
+</div>
+
+<h3>A.5 Ten mistakes that cost marks</h3>
+<ol><li>Forgetting that <code>input()</code> returns a <strong>string</strong> — always
+        wrap it in <code>int()</code> or <code>float()</code> for numeric input.</li><li>Writing <code>=</code> instead of <code>==</code> in a condition.</li><li>Omitting the colon at the end of an <code>if</code>, <code>else</code>, <code>for</code> or
+        <code>while</code> header, or indenting the block inconsistently.</li><li>Assuming <code>range(1, n)</code> includes <code>n</code> — the stop value is
+        always excluded.</li><li>Assuming <code>-17 // 5</code> is -3; floor division rounds <em>down</em>,
+        giving -4.</li><li>Trying to modify a string or a tuple in place.</li><li>Writing <code>L = L.sort()</code>, which stores <code>None</code> in <code>L</code>.</li><li>Believing that <code>B = A</code> copies a list or a dictionary — it
+        creates an alias, not a copy.</li><li>Expecting <code>in</code> to search dictionary <em>values</em>; it searches
+        the keys.</li><li>Forgetting the comma in a singleton tuple: <code>(5)</code> is an integer,
+        <code>(5,)</code> is a tuple.</li></ol>

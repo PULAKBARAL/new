@@ -1,0 +1,1917 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>try{document.documentElement.dataset.theme=localStorage.getItem('dsa-theme')==='dark'?'dark':'light'}catch(e){}</script><noscript><style>details.answer[hidden],[data-panel][hidden]{display:block!important}</style></noscript><title>Searching and Hashing | DSA | Pulak’s Study Hub</title><meta name="description" content="Linear, binary and interpolation search, hash functions, chaining and open addressing, step by step, with C programs and questions."><link rel="canonical" href="https://pulakbaral.github.io/home/DSA/Searching%20and%20Hashing.html"><meta property="og:title" content="Searching and Hashing | DSA | Pulak’s Study Hub"><meta property="og:description" content="Linear, binary and interpolation search, hash functions, chaining and open addressing, step by step, with C programs and questions."><meta property="og:url" content="https://pulakbaral.github.io/home/DSA/Searching%20and%20Hashing.html"><meta name="theme-color" content="#116657"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/app.css?v=2146fad9"><link rel="stylesheet" href="assets/old.css?v=2146fad9"><script src="assets/trace.js?v=2146fad9" defer></script><script src="assets/algo-intro.js?v=2146fad9" defer></script><script src="assets/algo-find.js?v=2146fad9" defer></script><script src="assets/app.js?v=2146fad9" defer></script></head>
+<body data-chapter="searching" data-name="Searching and Hashing" data-path="DSA/Searching%20and%20Hashing.html"><a class="skip" href="#main">Skip to the page text</a><header class="topbar"><div class="topline"><a class="brand" href="dsa.html">Pulak’s Study Hub</a><nav class="mainnav" aria-label="Main"><a href="dsa.html" aria-current="true">DSA</a><a href="../DAA/daa.html">DAA</a><a href="mixed-test.html">Mixed test</a><a href="revision.html">My revision</a></nav><details class="menu"><summary>Menu</summary><div class="menu-panel"><button type="button" id="theme">Dark screen</button><h2>Chapters: DSA</h2><a href="Introduction.html">Introduction and Complexity</a><a href="Arrays.html">Arrays</a><a href="Linked%20Lists.html">Linked Lists</a><a href="Stacks%20and%20Queues.html">Stacks and Queues</a><a href="Recursion.html">Recursion</a><a href="Trees.html">Trees</a><a href="Graphs.html">Graphs</a><a href="Sorting%20Algorithms.html">Sorting</a><a href="Searching%20and%20Hashing.html" aria-current=page>Searching and Hashing</a><h2>All chapters</h2><a href="compare.html">Compare all algorithms</a><a href="programs.html">All C programs</a><a href="course.html">Topics in your course</a><h2>Site</h2><a href="../index.html">All subjects</a></div></details></div></header>
+<main class="wrap" id="main" tabindex="-1"><p class="crumb"><a href="dsa.html">DSA home</a> / Chapter 9</p><h1>Searching and Hashing</h1><p class="meta">Linear, binary and interpolation search, hash tables</p><p class="meta"><span class="chapter-count">28 questions</span> · 5 C programs · <a href="#sheet">One-page summary</a></p><nav class="tabs" role="tablist" aria-label="Parts of this chapter"><button type="button" role="tab" id="tab-learn" data-tab="learn" aria-controls="learn" aria-selected="true">Learn</button><button type="button" role="tab" id="tab-trace" data-tab="trace" aria-controls="trace" aria-selected="false">Trace</button><button type="button" role="tab" id="tab-program" data-tab="program" aria-controls="program" aria-selected="false">C code</button><button type="button" role="tab" id="tab-practise" data-tab="practise" aria-controls="practise" aria-selected="false">Practise</button><button type="button" role="tab" id="tab-test" data-tab="test" aria-controls="test" aria-selected="false">Test</button></nav><section class="panel" id="learn" data-panel="learn" role=tabpanel aria-labelledby=tab-learn><div class="start"><h2 id="start-here">Start here</h2><p>After this chapter you can:</p>
+<ul>
+<li>trace linear, binary and interpolation search and count the steps</li>
+<li>insert keys into a hash table with chaining, linear probing, quadratic probing and double hashing</li>
+<li>say what the load factor is and why a table must not be too full</li>
+</ul>
+<p><strong>You need before:</strong> arrays and functions in C, <a href="Introduction.html#big-o">Big-O</a>. For chaining also <a href="Linked%20Lists.html">linked lists</a>. <strong>Time:</strong> about 90 minutes for the lesson, 1 hour for the questions.</p>
+<div class="box"><b>What do Θ and O mean?</b><p><strong>Θ(1)</strong>: always the same few steps. <strong>Θ(n)</strong>: with two times more elements, about two times more steps. <strong>Θ(n<sup>2</sup>)</strong>: about four times more steps. <strong>O(n)</strong>: at most like Θ(n), perhaps fewer. <a href="Introduction.html#big-o">More about it</a></p>
+</div>
+</div><details class="toc" open><summary>In this lesson</summary><ol><li><a href="#ways">Three ways to search</a></li><li><a href="#linear">Linear search</a></li><li><a href="#binary">Binary search</a></li><li><a href="#interpolation">Interpolation search</a></li><li><a href="#hash-idea">The idea of hashing</a></li><li><a href="#chaining">Chaining</a></li><li><a href="#open">Open addressing</a></li><li><a href="#compare">Which method?</a></li></ol></details><h2 id="ways">Three ways to search</h2>
+<p>You look for a word in a dictionary. You do not read every page. You open the book in the middle and see if your word is before or after this page. This works only because the dictionary is <strong>sorted</strong>.</p>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Search</th>
+<th>Needs</th>
+<th>Worst case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linear</td>
+<td>nothing</td>
+<td>Θ(n)</td>
+</tr>
+<tr>
+<td>Binary</td>
+<td>a sorted array</td>
+<td>Θ(log n)</td>
+</tr>
+<tr>
+<td>Interpolation</td>
+<td>a sorted array with numbers</td>
+<td>Θ(n), but about log log n on average for evenly spread numbers</td>
+</tr>
+<tr>
+<td>Hash table</td>
+<td>extra memory for the table</td>
+<td>Θ(n), but Θ(1) on average</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="linear">Linear search</h2>
+<p>Look at a[0], a[1], a[2] … until you find the key or reach the end. Best case 1 comparison, worst case n, average (n + 1)/2 if the key is in the array and every position is equally likely.</p>
+<p>It is the right choice for short or unsorted arrays and for linked lists.</p>
+<h2 id="binary">Binary search</h2>
+<p>Keep two positions, lo and hi. If the key is in the array, it is between them.</p>
+<pre class="pseudo" tabindex="0">BINARY-SEARCH(A, n, key)
+  lo = 0
+  hi = n - 1
+  while lo &lt;= hi
+      mid = (lo + hi) / 2      // cut off
+      if A[mid] == key
+          return mid
+      if A[mid] &lt; key
+          lo = mid + 1
+      else
+          hi = mid - 1
+  return -1</pre>
+<ol class="steps"><li><p>We look for 34. The array is sorted. lo = 0, hi = 9.</p><div class="tv-arr" role="img" aria-label="3, 8, 12, 17, 21, 29, 34, 40, 47, 55"><span class="tv-cells"><span class="tv-c "><small>0</small><b>3</b><i>lo</i></span><span class="tv-c "><small>1</small><b>8</b><i></i></span><span class="tv-c "><small>2</small><b>12</b><i></i></span><span class="tv-c "><small>3</small><b>17</b><i></i></span><span class="tv-c "><small>4</small><b>21</b><i></i></span><span class="tv-c "><small>5</small><b>29</b><i></i></span><span class="tv-c "><small>6</small><b>34</b><i></i></span><span class="tv-c "><small>7</small><b>40</b><i></i></span><span class="tv-c "><small>8</small><b>47</b><i></i></span><span class="tv-c "><small>9</small><b>55</b><i>hi</i></span></span></div></li><li><p>mid = 4. a[4] = 21 &lt; 34. The number can only be on the right side. lo becomes 5.</p><div class="tv-arr" role="img" aria-label="3, 8, 12, 17, 21, 29, 34, 40, 47, 55"><span class="tv-cells"><span class="tv-c "><small>0</small><b>3</b><i>lo</i></span><span class="tv-c "><small>1</small><b>8</b><i></i></span><span class="tv-c "><small>2</small><b>12</b><i></i></span><span class="tv-c "><small>3</small><b>17</b><i></i></span><span class="tv-c cur"><small>4</small><b>21</b><i>mid</i></span><span class="tv-c "><small>5</small><b>29</b><i></i></span><span class="tv-c "><small>6</small><b>34</b><i></i></span><span class="tv-c "><small>7</small><b>40</b><i></i></span><span class="tv-c "><small>8</small><b>47</b><i></i></span><span class="tv-c "><small>9</small><b>55</b><i>hi</i></span></span></div><p class="tv-kv"><span class=""><b>lo</b> = 0</span> <span class=""><b>hi</b> = 9</span> <span class=""><b>mid</b> = 4</span></p></li><li><p>mid = 7. a[7] = 40 &gt; 34. The number can only be on the left side. hi becomes 6.</p><div class="tv-arr" role="img" aria-label="3, 8, 12, 17, 21, 29, 34, 40, 47, 55"><span class="tv-cells"><span class="tv-c off"><small>0</small><b>3</b><i></i></span><span class="tv-c off"><small>1</small><b>8</b><i></i></span><span class="tv-c off"><small>2</small><b>12</b><i></i></span><span class="tv-c off"><small>3</small><b>17</b><i></i></span><span class="tv-c off"><small>4</small><b>21</b><i></i></span><span class="tv-c "><small>5</small><b>29</b><i>lo</i></span><span class="tv-c "><small>6</small><b>34</b><i></i></span><span class="tv-c cur"><small>7</small><b>40</b><i>mid</i></span><span class="tv-c "><small>8</small><b>47</b><i></i></span><span class="tv-c "><small>9</small><b>55</b><i>hi</i></span></span></div><p class="tv-kv"><span class=""><b>lo</b> = 5</span> <span class=""><b>hi</b> = 9</span> <span class=""><b>mid</b> = 7</span></p></li><li><p>mid = 5. a[5] = 29 &lt; 34. The number can only be on the right side. lo becomes 6.</p><div class="tv-arr" role="img" aria-label="3, 8, 12, 17, 21, 29, 34, 40, 47, 55"><span class="tv-cells"><span class="tv-c off"><small>0</small><b>3</b><i></i></span><span class="tv-c off"><small>1</small><b>8</b><i></i></span><span class="tv-c off"><small>2</small><b>12</b><i></i></span><span class="tv-c off"><small>3</small><b>17</b><i></i></span><span class="tv-c off"><small>4</small><b>21</b><i></i></span><span class="tv-c cur"><small>5</small><b>29</b><i>lo, mid</i></span><span class="tv-c "><small>6</small><b>34</b><i>hi</i></span><span class="tv-c off"><small>7</small><b>40</b><i></i></span><span class="tv-c off"><small>8</small><b>47</b><i></i></span><span class="tv-c off"><small>9</small><b>55</b><i></i></span></span></div><p class="tv-kv"><span class=""><b>lo</b> = 5</span> <span class=""><b>hi</b> = 6</span> <span class=""><b>mid</b> = 5</span></p></li><li><p>mid = 6. a[6] = 34. Found at position 6 after looking at 4 numbers.</p><div class="tv-arr" role="img" aria-label="3, 8, 12, 17, 21, 29, 34, 40, 47, 55"><span class="tv-cells"><span class="tv-c off"><small>0</small><b>3</b><i></i></span><span class="tv-c off"><small>1</small><b>8</b><i></i></span><span class="tv-c off"><small>2</small><b>12</b><i></i></span><span class="tv-c off"><small>3</small><b>17</b><i></i></span><span class="tv-c off"><small>4</small><b>21</b><i></i></span><span class="tv-c off"><small>5</small><b>29</b><i></i></span><span class="tv-c done"><small>6</small><b>34</b><i>lo, mid, hi</i></span><span class="tv-c off"><small>7</small><b>40</b><i></i></span><span class="tv-c off"><small>8</small><b>47</b><i></i></span><span class="tv-c off"><small>9</small><b>55</b><i></i></span></span></div><p class="tv-kv"><span class=""><b>lo</b> = 6</span> <span class=""><b>hi</b> = 6</span> <span class=""><b>mid</b> = 6</span></p></li></ol>
+<p><strong>Time.</strong> Each look halves the rest: n, n/2, n/4, …, 1. So at most ⌊log<sub>2</sub> n⌋ + 1 looks are needed. (⌊ ⌋ means: cut off.) For n = 1000 that is 10, for n = 1000000 it is 20. Extra space O(1) with a loop.</p>
+<div class="box warn"><b>Two conditions</b><p>The array must be sorted, and we must be able to jump to any position in one step. Binary search is not useful on a linked list.</p>
+</div>
+<h2 id="interpolation">Interpolation search</h2>
+<p>In a telephone book you look for &quot;Zaman&quot; near the end, not in the middle. Interpolation search guesses the place from the value:</p>
+<p>pos = lo + (key - A[lo]) · (hi - lo) / (A[hi] - A[lo])</p>
+<ol class="steps"><li><p>We look for 22. We guess the place from the value, as in a telephone book.</p><div class="tv-arr" role="img" aria-label="2, 4, 7, 15, 22, 40, 58, 71, 90, 99"><span class="tv-cells"><span class="tv-c "><small>0</small><b>2</b><i></i></span><span class="tv-c "><small>1</small><b>4</b><i></i></span><span class="tv-c "><small>2</small><b>7</b><i></i></span><span class="tv-c "><small>3</small><b>15</b><i></i></span><span class="tv-c "><small>4</small><b>22</b><i></i></span><span class="tv-c "><small>5</small><b>40</b><i></i></span><span class="tv-c "><small>6</small><b>58</b><i></i></span><span class="tv-c "><small>7</small><b>71</b><i></i></span><span class="tv-c "><small>8</small><b>90</b><i></i></span><span class="tv-c "><small>9</small><b>99</b><i></i></span></span></div></li><li><p>pos = 0 + (22 − 2) × (9 − 0) / (99 − 2) = 1 (cut off). a[1] = 4 &lt; 22. lo becomes 2.</p><div class="tv-arr" role="img" aria-label="2, 4, 7, 15, 22, 40, 58, 71, 90, 99"><span class="tv-cells"><span class="tv-c "><small>0</small><b>2</b><i></i></span><span class="tv-c cur"><small>1</small><b>4</b><i>pos</i></span><span class="tv-c "><small>2</small><b>7</b><i></i></span><span class="tv-c "><small>3</small><b>15</b><i></i></span><span class="tv-c "><small>4</small><b>22</b><i></i></span><span class="tv-c "><small>5</small><b>40</b><i></i></span><span class="tv-c "><small>6</small><b>58</b><i></i></span><span class="tv-c "><small>7</small><b>71</b><i></i></span><span class="tv-c "><small>8</small><b>90</b><i></i></span><span class="tv-c "><small>9</small><b>99</b><i></i></span></span></div><p class="tv-kv"><span class=""><b>lo</b> = 0</span> <span class=""><b>hi</b> = 9</span> <span class=""><b>pos</b> = 1</span></p></li><li><p>pos = 2 + (22 − 7) × (9 − 2) / (99 − 7) = 3 (cut off). a[3] = 15 &lt; 22. lo becomes 4.</p><div class="tv-arr" role="img" aria-label="2, 4, 7, 15, 22, 40, 58, 71, 90, 99"><span class="tv-cells"><span class="tv-c off"><small>0</small><b>2</b><i></i></span><span class="tv-c off"><small>1</small><b>4</b><i></i></span><span class="tv-c "><small>2</small><b>7</b><i></i></span><span class="tv-c cur"><small>3</small><b>15</b><i>pos</i></span><span class="tv-c "><small>4</small><b>22</b><i></i></span><span class="tv-c "><small>5</small><b>40</b><i></i></span><span class="tv-c "><small>6</small><b>58</b><i></i></span><span class="tv-c "><small>7</small><b>71</b><i></i></span><span class="tv-c "><small>8</small><b>90</b><i></i></span><span class="tv-c "><small>9</small><b>99</b><i></i></span></span></div><p class="tv-kv"><span class=""><b>lo</b> = 2</span> <span class=""><b>hi</b> = 9</span> <span class=""><b>pos</b> = 3</span></p></li><li><p>pos = 4 + (22 − 22) × (9 − 4) / (99 − 22) = 4 (cut off). a[4] = 22. Found after 3 looks.</p><div class="tv-arr" role="img" aria-label="2, 4, 7, 15, 22, 40, 58, 71, 90, 99"><span class="tv-cells"><span class="tv-c off"><small>0</small><b>2</b><i></i></span><span class="tv-c off"><small>1</small><b>4</b><i></i></span><span class="tv-c off"><small>2</small><b>7</b><i></i></span><span class="tv-c off"><small>3</small><b>15</b><i></i></span><span class="tv-c done"><small>4</small><b>22</b><i>pos</i></span><span class="tv-c "><small>5</small><b>40</b><i></i></span><span class="tv-c "><small>6</small><b>58</b><i></i></span><span class="tv-c "><small>7</small><b>71</b><i></i></span><span class="tv-c "><small>8</small><b>90</b><i></i></span><span class="tv-c "><small>9</small><b>99</b><i></i></span></span></div><p class="tv-kv"><span class=""><b>lo</b> = 4</span> <span class=""><b>hi</b> = 9</span> <span class=""><b>pos</b> = 4</span></p></li></ol>
+<p>For evenly spread numbers it needs about log log n looks on average. In a bad case, for example 1 2 3 4 5 6 7 1000, it needs Θ(n) looks. If A[lo] = A[hi], the formula divides by zero: this case must be tested first.</p>
+<h2 id="hash-idea">The idea of hashing</h2>
+<p>In a cloakroom you give your coat and get number 27. Later you say &quot;27&quot; and get your coat at once. Nobody searches.</p>
+<p>A <strong>hash table</strong> is an array with m slots. A <strong>hash function</strong> h turns a key into a slot number from 0 to m - 1. Insert, search and delete go directly to slot h(key).</p>
+<p>Good hash functions are fast and spread the keys evenly over all slots:</p>
+<ul>
+<li><strong>Division:</strong> h(k) = k mod m. Take a prime number for m that is not close to a power of 2 or 10.</li>
+<li><strong>Multiplication:</strong> h(k) = ⌊m · (k·A mod 1)⌋ with a constant A between 0 and 1, for example 0.618. (k·A mod 1 is the part after the point.)</li>
+<li><strong>Mid-square:</strong> square the key and take some digits from the middle.</li>
+<li><strong>Folding:</strong> cut the key into pieces and add them.</li>
+</ul>
+<p>Two different keys can get the same slot. This is a <strong>collision</strong>. If there are more keys than slots, a collision must happen.</p>
+<p>The <strong>load factor</strong> α = n/m is the number of keys divided by the number of slots.</p>
+<h2 id="chaining">Chaining</h2>
+<p>Each slot has a linked list. All keys with the same slot go into this list.</p>
+<figure><div class="tv-tab" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">Slot</th><th scope="col">List</th></tr></thead><tbody><tr><th scope="row" class="">0</th><td class="">22</td></tr><tr><th scope="row" class="">1</th><td class="">–</td></tr><tr><th scope="row" class="">2</th><td class="">35 → 46 → 13 → 57</td></tr><tr><th scope="row" class="">3</th><td class="">–</td></tr><tr><th scope="row" class="">4</th><td class="">–</td></tr><tr><th scope="row" class="">5</th><td class="">–</td></tr><tr><th scope="row" class="">6</th><td class="">–</td></tr><tr><th scope="row" class="">7</th><td class="">–</td></tr><tr><th scope="row" class="">8</th><td class="">8</td></tr><tr><th scope="row" class="">9</th><td class="">–</td></tr><tr><th scope="row" class="">10</th><td class="">–</td></tr></tbody></table></div><figcaption>h(k) = k mod 11. Four keys have the slot 2. Here a new key goes to the end of the list. Many programs put it at the front, also our C program. Both are right.</figcaption></figure>
+<p>With a good hash function a list has α keys on average. So a search needs <strong>Θ(1 + α)</strong> on average. If α stays below a constant, this is Θ(1). In the worst case all keys are in one list: Θ(n). α can be larger than 1.</p>
+<h2 id="open">Open addressing</h2>
+<p>All keys are in the table itself. If a slot is used, we try another one, in a fixed order. This is called <strong>probing</strong>. α can be at most 1.</p>
+<p>Try number i = 0, 1, 2, … looks at slot:</p>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Slot</th>
+<th>Problem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linear probing</td>
+<td>(h(k) + i) mod m</td>
+<td><strong>primary clustering:</strong> long blocks of used slots grow together</td>
+</tr>
+<tr>
+<td>Quadratic probing</td>
+<td>(h(k) + i<sup>2</sup>) mod m</td>
+<td><strong>secondary clustering:</strong> keys with the same h(k) try the same slots; not every slot is reached</td>
+</tr>
+<tr>
+<td>Double hashing</td>
+<td>(h1(k) + i · h2(k)) mod m</td>
+<td>needs a second function that is never 0 and has no common divisor with m. If m is a prime number, every step from 1 to m - 1 is good</td>
+</tr>
+</tbody>
+</table></div>
+<p>The steps for <strong>linear probing</strong>:</p>
+<p class="given"><b>Example.</b> Keys to insert: 22 35 46 13 57 8; Table size m: 11; After a collision: Linear probing</p><ol class="steps"><li><p>22 mod 11 = 0. Slot 0 is free. 22 goes there.</p><div class="tv-arr" role="img" aria-label="22, empty, empty, empty, empty, empty, empty, empty, empty, empty, empty"><span class="tv-cells"><span class="tv-c cur"><small>0</small><b>22</b><i></i></span><span class="tv-c "><small>1</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>2</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>3</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>4</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>5</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>6</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>7</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>8</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>9</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>10</small><b>&nbsp;</b><i></i></span></span></div></li><li><p>35 mod 11 = 2. Slot 2 is free. 35 goes there.</p><div class="tv-arr" role="img" aria-label="22, empty, 35, empty, empty, empty, empty, empty, empty, empty, empty"><span class="tv-cells"><span class="tv-c "><small>0</small><b>22</b><i></i></span><span class="tv-c "><small>1</small><b>&nbsp;</b><i></i></span><span class="tv-c cur"><small>2</small><b>35</b><i></i></span><span class="tv-c "><small>3</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>4</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>5</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>6</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>7</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>8</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>9</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>10</small><b>&nbsp;</b><i></i></span></span></div></li><li><p>46 mod 11 = 2. Slot 2 is used. We try 3. Slot 3 is free. 46 goes there.</p><div class="tv-arr" role="img" aria-label="22, empty, 35, 46, empty, empty, empty, empty, empty, empty, empty"><span class="tv-cells"><span class="tv-c "><small>0</small><b>22</b><i></i></span><span class="tv-c "><small>1</small><b>&nbsp;</b><i></i></span><span class="tv-c bad"><small>2</small><b>35</b><i></i></span><span class="tv-c cur"><small>3</small><b>46</b><i></i></span><span class="tv-c "><small>4</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>5</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>6</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>7</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>8</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>9</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>10</small><b>&nbsp;</b><i></i></span></span></div></li><li><p>13 mod 11 = 2. Slot 2 is used. We try 3, 4. Slot 4 is free. 13 goes there.</p><div class="tv-arr" role="img" aria-label="22, empty, 35, 46, 13, empty, empty, empty, empty, empty, empty"><span class="tv-cells"><span class="tv-c "><small>0</small><b>22</b><i></i></span><span class="tv-c "><small>1</small><b>&nbsp;</b><i></i></span><span class="tv-c bad"><small>2</small><b>35</b><i></i></span><span class="tv-c bad"><small>3</small><b>46</b><i></i></span><span class="tv-c cur"><small>4</small><b>13</b><i></i></span><span class="tv-c "><small>5</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>6</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>7</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>8</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>9</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>10</small><b>&nbsp;</b><i></i></span></span></div></li><li><p>57 mod 11 = 2. Slot 2 is used. We try 3, 4, 5. Slot 5 is free. 57 goes there.</p><div class="tv-arr" role="img" aria-label="22, empty, 35, 46, 13, 57, empty, empty, empty, empty, empty"><span class="tv-cells"><span class="tv-c "><small>0</small><b>22</b><i></i></span><span class="tv-c "><small>1</small><b>&nbsp;</b><i></i></span><span class="tv-c bad"><small>2</small><b>35</b><i></i></span><span class="tv-c bad"><small>3</small><b>46</b><i></i></span><span class="tv-c bad"><small>4</small><b>13</b><i></i></span><span class="tv-c cur"><small>5</small><b>57</b><i></i></span><span class="tv-c "><small>6</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>7</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>8</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>9</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>10</small><b>&nbsp;</b><i></i></span></span></div></li><li><p>8 mod 11 = 8. Slot 8 is free. 8 goes there.</p><div class="tv-arr" role="img" aria-label="22, empty, 35, 46, 13, 57, empty, empty, 8, empty, empty"><span class="tv-cells"><span class="tv-c "><small>0</small><b>22</b><i></i></span><span class="tv-c "><small>1</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>2</small><b>35</b><i></i></span><span class="tv-c "><small>3</small><b>46</b><i></i></span><span class="tv-c "><small>4</small><b>13</b><i></i></span><span class="tv-c "><small>5</small><b>57</b><i></i></span><span class="tv-c "><small>6</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>7</small><b>&nbsp;</b><i></i></span><span class="tv-c cur"><small>8</small><b>8</b><i></i></span><span class="tv-c "><small>9</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>10</small><b>&nbsp;</b><i></i></span></span></div></li><li><p>Finished. 6 keys in 11 slots: the load factor is 6/11 = 0.55.</p><div class="tv-arr" role="img" aria-label="22, empty, 35, 46, 13, 57, empty, empty, 8, empty, empty"><span class="tv-cells"><span class="tv-c "><small>0</small><b>22</b><i></i></span><span class="tv-c "><small>1</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>2</small><b>35</b><i></i></span><span class="tv-c "><small>3</small><b>46</b><i></i></span><span class="tv-c "><small>4</small><b>13</b><i></i></span><span class="tv-c "><small>5</small><b>57</b><i></i></span><span class="tv-c "><small>6</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>7</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>8</small><b>8</b><i></i></span><span class="tv-c "><small>9</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>10</small><b>&nbsp;</b><i></i></span></span></div></li></ol>
+<p>The key 13 with the other two methods: h(13) = 2. Quadratic probing tries the slots 2, 2 + 1 = 3 and 2 + 4 = 6, so 13 goes to slot 6. Double hashing with h2(k) = 1 + (k mod 10) has the step h2(13) = 4: it tries 2 and 2 + 4 = 6.</p>
+<p><strong>Search</strong> uses the same order of slots. It stops at the key (found) or at an empty slot (not there).</p>
+<p><strong>Delete</strong> must not make the slot empty. A later search would stop there too early. Mark it as &quot;deleted&quot;: a search goes on, an insert may use it.</p>
+<div class="box"><b>How many slots does quadratic probing reach?</b><p>If m is a prime number, the first (m + 1)/2 tries (rounded down) are different slots. So a free slot is always found if the table is less than half full.</p>
+</div>
+<p><strong>Expected number of tries</strong> in a table with open addressing, if every order of slots is equally likely (this is an ideal case):</p>
+<ul>
+<li>search a key that is not there: at most 1/(1 - α)</li>
+<li>search a key that is there: at most (1/α) · ln(1/(1 - α))</li>
+</ul>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>α</th>
+<th>not there, at most</th>
+<th>there, at most</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.5</td>
+<td>2</td>
+<td>1.39</td>
+</tr>
+<tr>
+<td>0.75</td>
+<td>4</td>
+<td>1.85</td>
+</tr>
+<tr>
+<td>0.9</td>
+<td>10</td>
+<td>2.56</td>
+</tr>
+</tbody>
+</table></div>
+<p>So keep α small. When the table gets too full, make a new table, about two times as large, and insert all keys again. This is called <strong>rehashing</strong>.</p>
+<h2 id="compare">Which method?</h2>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Chaining</th>
+<th>Open addressing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Load factor</td>
+<td>can be more than 1</td>
+<td>at most 1, better below 0.7</td>
+</tr>
+<tr>
+<td>Extra memory</td>
+<td>pointers</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Delete</td>
+<td>easy</td>
+<td>needs a mark</td>
+</tr>
+<tr>
+<td>Average time</td>
+<td>Θ(1 + α)</td>
+<td>grows fast when α is near 1</td>
+</tr>
+</tbody>
+</table></div>
+<p>A hash table does not keep an order. If you need &quot;the smallest key&quot; or &quot;all keys from 10 to 20&quot;, use a sorted array or a search tree.</p>
+<div class="box"><b>Next step</b><p>Go to <a href="#trace">Trace</a> and move through one example. Then try the <a href="#practise">questions</a>.</p></div><h2 id="full-notes">Full notes</h2><p>The complete theory of this chapter, with more examples, older questions and more tools. Open the part that you need.</p><details class="more old-sec" id="s1"><summary>1. Sequential &amp; Binary Search</summary><p class="where"><b>Searching and Hashing, full notes.</b> <span class="no-print">These are the long notes. New here? <a href="#learn">Read the easy lesson first</a>. <a href="#full-notes">All parts</a>. <a href="#practise">Questions</a>.</span></p><div class="old o-searching-and-hashing">
+                <div class="space-y-4 text-gray-300">
+                    <h3 class="text-blue-300 font-semibold">Sequential (Linear) Search — O(n)</h3>
+                    <pre tabindex="0"><code>int linearSearch(int A[], int n, int key) {
+    for (int i = 0; i &lt; n; i++)
+        if (A[i] == key) return i;
+    return -1;
+}
+
+// Self-Organizing: move found element to front
+void linearSearchMTF(int A[], int n, int key) {
+    for (int i = 0; i &lt; n; i++) {
+        if (A[i] == key) {
+            for (int j = i; j &gt; 0; j--) A[j] = A[j-1];  // shift the others right
+            A[0] = key;
+            return;
+        }
+    }
+}</code></pre>
+
+                    <h3 class="text-blue-300 font-semibold mt-4">Binary Search — O(log n)</h3>
+                    <p class="text-sm"><strong>Prerequisite:</strong> sorted array. Halves the search space each step.</p>
+                    <pre tabindex="0"><code>// Iterative: O(log n) time, O(1) space
+int binarySearch(int A[], int n, int key) {
+    int lo = 0, hi = n - 1;
+    while (lo &lt;= hi) {
+        int mid = lo + (hi - lo) / 2;  // avoids overflow
+        if (A[mid] == key) return mid;
+        else if (A[mid] &lt; key) lo = mid + 1;
+        else hi = mid - 1;
+    }
+    return -1;
+}
+
+// Find first occurrence (for duplicates): go left after hit
+int firstOccurrence(int A[], int n, int key) {
+    int lo=0, hi=n-1, result=-1;
+    while (lo &lt;= hi) {
+        int mid = lo + (hi-lo)/2;
+        if (A[mid] == key) { result=mid; hi=mid-1; }
+        else if (A[mid] &lt; key) lo=mid+1;
+        else hi=mid-1;
+    }
+    return result;
+}
+
+// Lower bound: first index where A[i] &gt;= key
+int lowerBound(int A[], int n, int key) {
+    int lo=0, hi=n;
+    while (lo &lt; hi) { int mid=lo+(hi-lo)/2; if(A[mid]&lt;key) lo=mid+1; else hi=mid; }
+    return lo;
+}</code></pre>
+
+                    <h3 class="text-blue-300 font-semibold mt-4">Comparison Count in Binary Search</h3>
+                    <div class="scroll" tabindex="0" role="group" aria-label="Table"><table>
+                        <tr><th>Case</th><th>Comparisons</th><th>Example (n=1000)</th></tr>
+                        <tr><td>Best case</td><td>1</td><td>Key is exactly at midpoint</td></tr>
+                        <tr><td>Worst case</td><td>⌊log₂ n⌋ + 1</td><td>⌊9.96⌋ + 1 = <strong>10</strong></td></tr>
+                        <tr><td>Average case</td><td>≈ log₂ n − 1</td><td>≈ 9</td></tr>
+                    </table></div>
+                    <div class="highlight text-sm">
+                        <strong>Trace: search 7 in [1,3,5,7,9,11,13,15] (n=8)</strong><br>
+                        lo=0, hi=7 → mid=3, A[3]=7 → <strong>found in 1 comparison!</strong><br><br>
+                        <strong>Trace: search 6 in [1,3,5,7,9,11,13,15] (n=8)</strong><br>
+                        lo=0,hi=7 → mid=3, A[3]=7 &gt; 6 → hi=2<br>
+                        lo=0,hi=2 → mid=1, A[1]=3 &lt; 6 → lo=2<br>
+                        lo=2,hi=2 → mid=2, A[2]=5 &lt; 6 → lo=3<br>
+                        lo=3 &gt; hi=2 → <strong>not found (3 comparisons)</strong>
+                    </div>
+                </div>
+            </div></details><details class="more old-sec" id="s2"><summary>2. Interpolation Search</summary><p class="where"><b>Searching and Hashing, full notes.</b> <span class="no-print">These are the long notes. New here? <a href="#learn">Read the easy lesson first</a>. <a href="#full-notes">All parts</a>. <a href="#practise">Questions</a>.</span></p><div class="old o-searching-and-hashing">
+                <div class="space-y-4 text-gray-300">
+                    <div class="highlight">
+                        <p><strong>Idea:</strong> Estimate where the key lies based on its value, like searching a phone book.</p>
+                        <p class="font-mono text-sm mt-2">pos = lo + ⌊(key − A[lo]) / (A[hi] − A[lo]) × (hi − lo)⌋</p>
+                        <p class="text-sm mt-1">O(log log n) for <em>uniformly distributed</em> data. O(n) worst case.</p>
+                    </div>
+                    <pre tabindex="0"><code>int interpolationSearch(int A[], int n, int key) {
+    int lo = 0, hi = n - 1;
+    while (lo &lt;= hi &amp;&amp; key &gt;= A[lo] &amp;&amp; key &lt;= A[hi]) {
+        if (A[lo] == A[hi]) return lo;   // then key == A[lo]; also avoids division by zero
+        int pos = lo + (int)(((long long)key - A[lo]) * (hi - lo) / ((long long)A[hi] - A[lo]));
+        if (A[pos] == key) return pos;
+        if (A[pos] &lt; key) lo = pos + 1;
+        else hi = pos - 1;
+    }
+    return -1;
+}
+
+// Worked example: search key=70 in [10,20,30,40,50,60,70,80,90,100]
+// Step 1: lo=0, hi=9, A[lo]=10, A[hi]=100
+//   pos = 0 + (70-10)*9/(100-10) = 0 + 60*9/90 = 6 → A[6]=70 → FOUND in 1 step!
+// (Binary search takes 4 steps for the same key)
+
+// Worst case example: exponential data [1,2,4,8,16,32,64,128]
+// Formula estimate is far off → degrades to O(n)</code></pre>
+                    <div class="scroll" tabindex="0" role="group" aria-label="Table"><table>
+                        <tr><th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Requirement</th></tr>
+                        <tr><td>Linear Search</td><td>O(1)</td><td>O(n)</td><td>O(n)</td><td>None</td></tr>
+                        <tr><td>Binary Search</td><td>O(1)</td><td>O(log n)</td><td>O(log n)</td><td>Sorted</td></tr>
+                        <tr><td>Interpolation Search</td><td>O(1)</td><td>O(log log n)</td><td>O(n)</td><td>Sorted + Uniform</td></tr>
+                    </table></div>
+                </div>
+            </div></details><details class="more old-sec" id="s3"><summary>3. Binary Search Variations</summary><p class="where"><b>Searching and Hashing, full notes.</b> <span class="no-print">These are the long notes. New here? <a href="#learn">Read the easy lesson first</a>. <a href="#full-notes">All parts</a>. <a href="#practise">Questions</a>.</span></p><div class="old o-searching-and-hashing">
+                <div class="space-y-4 text-gray-300">
+                    <pre tabindex="0"><code>// Search in rotated sorted array (all elements different): O(log n)
+// Example: [4,5,6,7,0,1,2], key=0
+int searchRotated(int A[], int n, int key) {
+    int lo=0, hi=n-1;
+    while (lo &lt;= hi) {
+        int mid = lo + (hi-lo)/2;
+        if (A[mid] == key) return mid;
+        if (A[lo] &lt;= A[mid]) {           // left half sorted
+            if (key &gt;= A[lo] &amp;&amp; key &lt; A[mid]) hi=mid-1;
+            else lo=mid+1;
+        } else {                           // right half sorted
+            if (key &gt; A[mid] &amp;&amp; key &lt;= A[hi]) lo=mid+1;
+            else hi=mid-1;
+        }
+    }
+    return -1;
+}
+
+// Find peak element (A[i] ≥ its neighbours, n ≥ 1): O(log n)
+int findPeak(int A[], int n) {
+    int lo=0, hi=n-1;
+    while (lo &lt; hi) {
+        int mid = lo + (hi-lo)/2;
+        if (A[mid] &lt; A[mid+1]) lo=mid+1;  // peak is to the right
+        else hi=mid;
+    }
+    return lo;
+}
+
+// Search in row-sorted, col-sorted 2D matrix: O(m+n) staircase
+int searchMatrix(int A[][4], int m, int n, int key) {
+    int i=0, j=n-1;                        // start top-right
+    while (i &lt; m &amp;&amp; j &gt;= 0) {
+        if (A[i][j] == key) return 1;
+        if (A[i][j] &gt; key) j--;            // too big — go left
+        else i++;                           // too small — go down
+    }
+    return 0;
+}</code></pre>
+                    <h3 class="text-blue-300 font-semibold mt-4">Last Occurrence, Count &amp; Upper Bound</h3>
+                    <pre tabindex="0"><code>// Last occurrence — mirror of firstOccurrence: continue RIGHT after match
+int lastOccurrence(int A[], int n, int key) {
+    int lo=0, hi=n-1, result=-1;
+    while (lo &lt;= hi) {
+        int mid = lo + (hi-lo)/2;
+        if (A[mid] == key) { result=mid; lo=mid+1; } // found — keep going right
+        else if (A[mid] &lt; key) lo=mid+1;
+        else hi=mid-1;
+    }
+    return result;
+}
+
+// Count occurrences in O(log n) — no linear scan
+int countOccurrences(int A[], int n, int key) {
+    int f = firstOccurrence(A, n, key);
+    return (f == -1) ? 0 : lastOccurrence(A, n, key) - f + 1;
+}
+
+// Upper bound: first index where A[i] &gt; key
+int upperBound(int A[], int n, int key) {
+    int lo=0, hi=n;
+    while (lo &lt; hi) { int mid=lo+(hi-lo)/2; if(A[mid]&lt;=key) lo=mid+1; else hi=mid; }
+    return lo;  // A[0..result-1] &lt;= key;  A[result..n-1] &gt; key
+}
+// Trace on [1,1,2,3,3,3,5]:
+//   lowerBound(3) = 3,  upperBound(3) = 6  →  count = 6-3 = 3 ✓
+//   To insert a new 3: insert at upperBound(3)=6 (after the old 3s, so the order of arrival is kept = stable)</code></pre>
+
+                    <div class="grid md:grid-cols-2 gap-3 text-sm mb-3">
+                        <div class="highlight">
+                            <strong>lower/upper bound relationship:</strong><br>
+                            <code>lowerBound(k)</code> = first index with A[i] ≥ k<br>
+                            <code>upperBound(k)</code> = first index with A[i] &gt; k<br>
+                            Count of k = <code>upper(k) − lower(k)</code>
+                        </div>
+                        <div class="highlight">
+                            <strong>Symmetric difference — GATE trap:</strong><br>
+                            <code>firstOccurrence</code> returns −1 if key absent<br>
+                            <code>lowerBound</code> always returns a valid index (0..n)<br>
+                            Use <code>A[lowerBound] == key</code> to check presence
+                        </div>
+                    </div>
+
+                    <h3 class="text-blue-300 font-semibold mt-4">Binary Search on the Answer Space <span class="gate-tag">Pattern</span></h3>
+                    <p class="text-xs text-gray-400 mb-2">When the answer has a monotone property — "if capacity C works, then C+1 also works" — binary search on the <em>answer range</em>, not the data array. Time = O(log(range) × cost-of-check).</p>
+                    <pre tabindex="0"><code>// Two patterns. feasible() must change only one time:
+// true…true false…false: find the largest valid x (Example 1)
+// false…false true…true: find the smallest valid x (Example 2)
+
+// Example 1: integer square root — largest x with x² ≤ n
+int isqrt(int n) {
+    int lo=0, hi=n/2+1;
+    while (lo &lt; hi) {
+        int mid = lo + (hi-lo+1)/2;           // upper-mid avoids infinite loop
+        if ((long long)mid*mid &lt;= n) lo=mid;
+        else hi=mid-1;
+    }
+    return lo;   // isqrt(10)=3, isqrt(16)=4, isqrt(100)=10
+}
+
+// Example 2: minimum ship capacity to deliver all n packages in D days
+int canShip(int W[], int n, int cap, int D) {
+    int days=1, load=0;
+    for (int i=0; i&lt;n; i++) {
+        if (load+W[i]&gt;cap) { days++; load=0; }
+        load+=W[i];
+    }
+    return days&lt;=D;
+}
+int minCapacity(int W[], int n, int D) {
+    int lo=0, hi=0;
+    for (int i=0; i&lt;n; i++) { if(W[i]&gt;lo)lo=W[i]; hi+=W[i]; } // lo=max, hi=sum
+    while (lo&lt;hi) {
+        int mid=lo+(hi-lo)/2;
+        if (canShip(W,n,mid,D)) hi=mid; else lo=mid+1;
+    }
+    return lo;  // minimum feasible capacity
+}
+
+// Example 3: find peak in bitonic array — O(log n)
+// Generalises findPeak — used for min rotated, max subarray variants.</code></pre>
+                    <div class="highlight text-sm">
+                        <strong>Answer-space recipe:</strong> set lo = smallest candidate, hi = largest candidate. Predicate = "is this answer valid?". <em>Upper-mid trick</em> (<code>mid = lo+(hi-lo+1)/2</code>) prevents infinite loops when lo/hi converge on a valid answer. Used in: square root, allocation, kth smallest, splitting problems.
+                    </div>
+
+                    <h3 class="text-blue-300 font-semibold mt-4">Key GATE Facts — Binary Search</h3>
+                    <div class="scroll" tabindex="0" role="group" aria-label="Table"><table>
+                        <tr><th>n (array size)</th><th>Max comparisons ⌊log₂n⌋+1</th></tr>
+                        <tr><td>8</td><td>4</td></tr>
+                        <tr><td>16</td><td>5</td></tr>
+                        <tr><td>32</td><td>6</td></tr>
+                        <tr><td>64</td><td>7</td></tr>
+                        <tr><td>128</td><td>8</td></tr>
+                        <tr><td>1000</td><td>10</td></tr>
+                        <tr><td>10<sup>6</sup></td><td>20</td></tr>
+                    </table></div>
+                </div>
+            </div></details><details class="more old-sec" id="s4"><summary>4. Hashing Concepts</summary><p class="where"><b>Searching and Hashing, full notes.</b> <span class="no-print">These are the long notes. New here? <a href="#learn">Read the easy lesson first</a>. <a href="#full-notes">All parts</a>. <a href="#practise">Questions</a>.</span></p><div class="old o-searching-and-hashing">
+                <div class="space-y-4 text-gray-300">
+                    <div class="highlight">
+                        <p><strong>Hash Table:</strong> Maps keys to indices via a hash function. Goal: O(1) average search, insert, delete.</p>
+                        <p class="font-mono text-sm mt-1">index = h(key)  where  h: U → {0, 1, ..., m−1}</p>
+                    </div>
+                    <div class="scroll" tabindex="0" role="group" aria-label="Table"><table>
+                        <tr><th>Term</th><th>Definition</th></tr>
+                        <tr><td><strong>Load factor α</strong></td><td>α = n/m where n = keys stored, m = table size</td></tr>
+                        <tr><td><strong>Collision</strong></td><td>h(k₁) = h(k₂) with k₁ ≠ k₂</td></tr>
+                        <tr><td><strong>Perfect hash</strong></td><td>No collisions; possible only when all keys known in advance</td></tr>
+                        <tr><td><strong>Primary clustering</strong></td><td>Long contiguous runs of filled slots (linear probing)</td></tr>
+                        <tr><td><strong>Secondary clustering</strong></td><td>Keys with same h(k) follow identical probe sequence (quadratic)</td></tr>
+                        <tr><td><strong>Tombstone</strong></td><td>Deleted marker; prevents early termination during search</td></tr>
+                    </table></div>
+
+                    <h3 class="text-blue-300 font-semibold mt-4">Load Factor &amp; Expected Probes <span class="gate-tag">GATE</span></h3>
+                    <div class="highlight text-sm">
+                        <p class="font-semibold mb-2">These formulas are directly GATE-tested. Memorise them.</p>
+                        <div class="scroll" tabindex="0" role="group" aria-label="Table"><table>
+                            <tr><th>Method</th><th>Unsuccessful search</th><th>Successful search</th></tr>
+                            <tr><td>Open addressing (uniform)</td><td class="font-mono">1 / (1 − α)</td><td class="font-mono">(1/α) ln(1/(1−α))</td></tr>
+                            <tr><td>Linear probing (uniform)</td><td class="font-mono">½(1 + 1/(1−α)²)</td><td class="font-mono">½(1 + 1/(1−α))</td></tr>
+                            <tr><td>Separate chaining</td><td class="font-mono">α</td><td class="font-mono">1 + α/2</td></tr>
+                        </table></div>
+                    </div>
+                    <div class="warn text-sm">
+                        <strong>Keep α ≤ 0.7</strong> for open addressing — above this probes grow rapidly. For chaining, α can exceed 1 (chains grow, but search degrades gracefully).
+                    </div>
+                    <h3 class="text-blue-300 font-semibold mt-4">Worked Load Factor Examples</h3>
+                    <div class="bg-gray-900 rounded-lg p-3 text-sm font-mono space-y-1">
+                        <p>α = 0.5: unsuccessful = 1/(1−0.5) = <strong>2</strong>, successful ≈ 1.39 (open addr.)</p>
+                        <p>α = 0.8: unsuccessful = 1/(1−0.8) = <strong>5</strong>, successful ≈ 2.01</p>
+                        <p>α = 0.9: unsuccessful = <strong>10</strong>, successful ≈ 2.56</p>
+                        <p class="text-yellow-300">α = 1.0: unsuccessful → ∞  (table full, never terminates!)</p>
+                        <p class="mt-2 text-gray-300">Chaining with α=2: unsuccessful = 2, successful = 1 + 1 = 2</p>
+                    </div>
+
+                    <h3 class="text-blue-300 font-semibold mt-4">Expected Probe Count — Interactive Calculator</h3>
+                    <div class="bg-gray-900 border border-gray-700 rounded-xl p-4 isle">
+                        <div class="flex flex-wrap items-center gap-4 mb-4">
+                            <span class="text-sm text-gray-400">Load factor α:</span>
+                            <input type="range" id="lf-slider" min="1" max="97" value="50" style="width:200px" oninput="lfUpdate()" aria-label="Load factor α:">
+                            <span class="font-mono text-2xl font-bold text-yellow-300" id="lf-alpha-val">0.50</span>
+                        </div>
+                        <div id="lf-results" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs font-mono"></div>
+                        <div class="mt-3 bg-gray-800 rounded p-2 text-xs">
+                            <span class="text-red-300 font-bold">Watch what happens above α = 0.80</span> — probes explode exponentially.
+                            <span class="text-green-300 font-bold ml-3">Chaining degrades linearly</span> and can exceed α = 1.
+                        </div>
+                    </div>
+                </div>
+            </div></details><details class="more old-sec" id="s5"><summary>5. Hash Functions</summary><p class="where"><b>Searching and Hashing, full notes.</b> <span class="no-print">These are the long notes. New here? <a href="#learn">Read the easy lesson first</a>. <a href="#full-notes">All parts</a>. <a href="#practise">Questions</a>.</span></p><div class="old o-searching-and-hashing">
+                <div class="space-y-5 text-gray-300">
+
+                    <h3 class="text-blue-300 font-semibold">Division Method — h(k) = k mod m</h3>
+                    <div class="highlight text-sm">Choose m = prime, not a power of 2. Powers of 2 use only the low-order bits of k.</div>
+                    <pre tabindex="0"><code>// h(k) = k % m,  m = 11 (prime)
+// Keys: {25, 87, 43, 111, 63}
+// h(25)  = 25  % 11 = 3
+// h(87)  = 87  % 11 = 10   (87 = 7×11 + 10)
+// h(43)  = 43  % 11 = 10   ← COLLISION with 87!
+// h(111) = 111 % 11 = 1    (111 = 10×11 + 1)
+// h(63)  = 63  % 11 = 8    (63 = 5×11 + 8)
+
+// Same keys with m = 10 (not prime):
+// h(25)=5, h(87)=7, h(43)=3, h(111)=1, h(63)=3  ← 43 and 63 collide
+// Here both tables have 1 collision. But 10, 20, 30, 40 all go to slot 0 for m = 10;
+// for m = 11 they go to 10, 9, 8, 7 — a prime m spreads regular keys better.</code></pre>
+
+                    <h3 class="text-blue-300 font-semibold">Multiplication Method — h(k) = ⌊m · frac(k · A)⌋</h3>
+                    <div class="highlight text-sm">A = (√5 − 1)/2 ≈ 0.6180339887 (Knuth's constant). Works for any m.</div>
+                    <pre tabindex="0"><code>// m = 100, A = 0.6180339887
+// key = 84:
+//   kA = 84 × 0.6180... = 51.9148...
+//   frac(kA) = 0.9148
+//   h(84) = ⌊100 × 0.9148⌋ = 91
+
+// key = 97:
+//   kA = 97 × 0.6180... = 59.949...
+//   frac = 0.949
+//   h(97) = ⌊100 × 0.949⌋ = 94
+
+int hashMul(int key, int m) {
+    double A = 0.6180339887;
+    double frac = key * A - floor(key * A);   // needs &lt;math.h&gt;; also right for negative keys
+    return (int)(m * frac);
+}</code></pre>
+
+                    <h3 class="text-blue-300 font-semibold">Mid-Square Method</h3>
+                    <pre tabindex="0"><code>// Square the key, extract middle digits.
+// key = 3121:  3121² = 9,740,641  (7 digits)
+//   Middle 2 digits (positions 3-4): 40  → h(3121) = 40
+
+// key = 125:   125² = 15,625  (5 digits)
+//   Middle 2 digits: 56  → h(125) = 56
+
+// Used when keys have clustering in low/high digits.</code></pre>
+
+                    <h3 class="text-blue-300 font-semibold">Folding Method</h3>
+                    <pre tabindex="0"><code>// Split key into equal-size groups, sum them.
+// key = 123456789, group-size = 3, m = 1000
+//   Groups: 123 | 456 | 789
+//   Sum = 1368  → h = 1368 % 1000 = 368
+
+// Boundary folding: reverse alternate groups
+//   123 | 654 | 789  (middle group reversed)
+//   Sum = 1566 → h = 566
+
+// Useful for long numeric keys (phone numbers, SSNs).</code></pre>
+
+                    <h3 class="text-blue-300 font-semibold">Universal Hashing</h3>
+                    <div class="highlight text-sm">
+                        <p><strong>h<sub>a,b</sub>(k) = ((a·k + b) mod p) mod m</strong></p>
+                        <p class="mt-1">p = prime &gt; max key; a ∈ {1…p−1}, b ∈ {0…p−1} chosen <em>randomly at table creation</em>.</p>
+                        <p class="mt-1">Guarantees: any two distinct keys collide with probability ≤ 1/m, regardless of the key set. Prevents adversarial worst-case attacks.</p>
+                    </div>
+
+                    <h3 class="text-blue-300 font-semibold">String Hashing (Polynomial Rolling)</h3>
+                    <pre tabindex="0"><code>// Polynomial rolling hash: treats string as base-31 number
+int hashString(char* s, int m) {
+    long long hash = 0;
+    int base = 31;
+    for (int i = 0; s[i]; i++)
+        hash = (hash * base + (s[i] - 'a' + 1)) % m;
+    if (hash &lt; 0) hash += m;   // capital letters and digits give negative values
+    return (int)hash;
+}
+// "abc" with base=31, m=101:
+// hash = ((1)*31 + 2)*31 + 3 = 33*31+3 = 1026 % 101 = 16</code></pre>
+
+                    <h3 class="text-blue-300 font-semibold">Properties of a Good Hash Function</h3>
+                    <ul class="list-disc pl-6 text-sm space-y-1">
+                        <li>Deterministic — same key always maps to same index</li>
+                        <li>Uniform distribution — each slot equally likely (minimises collisions)</li>
+                        <li>Fast to compute — O(1) for integers, O(|key|) for strings</li>
+                        <li>Avalanche effect — small key change → large index change (important for security)</li>
+                    </ul>
+
+                    <h3 class="text-blue-300 font-semibold mt-5">Hash Function Collision Comparison <span class="gate-tag">Interactive</span></h3>
+                    <p class="text-xs text-gray-400 mb-3">Enter comma-separated keys. See collisions across 5 configurations. Notice: <strong class="text-red-300">m = power of 2 is worst</strong> when keys share low-order bits; prime m and multiplication spread better.</p>
+                    <div class="bg-gray-900 border border-gray-700 rounded-xl p-4 isle">
+                        <div class="flex flex-wrap gap-3 items-center mb-4">
+                            <div>
+                                <label class="text-xs text-gray-400 mr-1">Keys (comma-separated)</label>
+                                <input id="hc-keys" type="text" value="16,32,48,64,80,17,33,49" class="lab-input" style="width:20rem" aria-label="Keys (comma-separated)">
+                            </div>
+                            <button class="lab-btn primary" onclick="hcCompute()">Compare</button>
+                        </div>
+                        <div id="hc-results"></div>
+                        <p class="text-xs text-gray-500 mt-3">Try default keys — they are multiples of 16 (16…80) and numbers one larger (17, 33, 49): m=8 (power of 2) gets obliterated; m=13 (prime) gets 0 collisions.</p>
+                    </div>
+                </div>
+            </div></details><details class="more old-sec" id="s6"><summary>6. Collision Resolution</summary><p class="where"><b>Searching and Hashing, full notes.</b> <span class="no-print">These are the long notes. New here? <a href="#learn">Read the easy lesson first</a>. <a href="#full-notes">All parts</a>. <a href="#practise">Questions</a>.</span></p><div class="old o-searching-and-hashing">
+                <div class="space-y-5 text-gray-300">
+
+                    <h3 class="text-blue-300 font-semibold">Separate Chaining</h3>
+                    <p class="text-sm">Each slot holds a linked list. α can exceed 1. Insert O(1), search O(1 + α/2).</p>
+                    <pre tabindex="0"><code>#define M 7
+typedef struct Node { int key; struct Node* next; } Node;
+Node* table[M];
+
+void chainInsert(int key) {
+    int h = ((key % M) + M) % M;   // also right for negative keys
+    Node* n = malloc(sizeof(Node));
+    n-&gt;key = key; n-&gt;next = table[h]; table[h] = n;  // prepend
+}
+
+// Example: M=7, h(k)=k%7, keys {50,700,76,85,92,73,101}
+// h values:  1    0    6    1    1    3    3
+// Chains:
+// [0]: 700
+// [1]: 92 → 85 → 50   (3 keys, 2 collisions; search cost: 1,2,3)
+// [3]: 101 → 73
+// [6]: 76
+// Average successful search = (1+2+3+1+1+1+2)/7 ≈ 1.57</code></pre>
+
+                    <h3 class="text-blue-300 font-semibold mt-4">Open Addressing — All Three Methods</h3>
+                    <div class="highlight text-sm">
+                        <p><strong>Linear Probing:</strong> <code>pos(i) = (h(k) + i) % m</code></p>
+                        <p class="mt-1"><strong>Quadratic Probing:</strong> <code>pos(i) = (h(k) + c₁·i + c₂·i²) % m</code></p>
+                        <p class="mt-1 text-yellow-200">GATE-asked form: c₁=0, c₂=1 → pos(i)=(h(k)+i²)%m. For all slots reachable: m must be prime and table &lt; half full.</p>
+                        <p class="mt-2"><strong>Double Hashing:</strong> <code>pos(i) = (h₁(k) + i·h₂(k)) % m</code></p>
+                        <p class="mt-1">Constraint: h₂(k) ≠ 0 for any k. Common: <code>h₂(k) = q − (k % q)</code> where q &lt; m is prime.</p>
+                    </div>
+                    <pre tabindex="0"><code>#define M 11  // prime
+int ht[M];    // -1=empty, -2=deleted tombstone  (keys must be ≥ 0)
+
+// Call this once before the first insert: a global array starts with 0, not with -1
+void htInit(void) { for (int i = 0; i &lt; M; i++) ht[i] = -1; }
+
+// All insert functions: the key must not be in the table yet (search first)
+// Linear probing insert
+int lpInsert(int key) {
+    int h = key % M;
+    for (int i = 0; i &lt; M; i++) {
+        int pos = (h + i) % M;
+        if (ht[pos] == -1 || ht[pos] == -2) { ht[pos]=key; return pos; }
+    }
+    return -1;
+}
+
+// Quadratic probing insert  (c1=0, c2=1)
+int qpInsert(int key) {
+    int h = key % M;
+    for (int i = 0; i &lt; M; i++) {
+        int pos = (h + i*i) % M;
+        if (ht[pos] == -1 || ht[pos] == -2) { ht[pos]=key; return pos; }
+    }
+    return -1;
+}
+
+// Double hashing insert: h2(k) = 7 - (k % 7)
+int h1(int k) { return k % M; }
+int h2(int k) { return 7 - (k % 7); }  // 7 &lt; 11, never 0
+
+int dhInsert(int key) {
+    for (int i = 0; i &lt; M; i++) {
+        int pos = (h1(key) + i * h2(key)) % M;
+        if (ht[pos] == -1 || ht[pos] == -2) { ht[pos]=key; return pos; }
+    }
+    return -1;
+}
+
+// Linear probing search — must use tombstones!
+int lpSearch(int key) {
+    int h = key % M;
+    for (int i = 0; i &lt; M; i++) {
+        int pos = (h + i) % M;
+        if (ht[pos] == -1) return -1;   // empty = not present
+        if (ht[pos] == key) return pos;
+        // -2 (tombstone) = keep probing
+    }
+    return -1;
+}</code></pre>
+
+                    <h3 class="text-blue-300 font-semibold mt-5">Probe-Sequence Trace <span class="gate-tag">GATE</span></h3>
+                    <p class="text-sm text-gray-400 mb-2">m = 7, h(k) = k % 7, keys inserted in order: <code>50, 700, 76, 85, 92, 73, 101</code><br>
+                    h values: 50→1, 700→0, 76→6, 85→1, 92→1, 73→3, 101→3.<br>
+                    DH: h₂(k) = 1 + (k % 5). Values: h₂(85)=1, h₂(92)=3, h₂(101)=2.</p>
+                    <div class="overflow-x-auto">
+                    <div class="scroll" tabindex="0" role="group" aria-label="Table"><table>
+                        <tr><th>Key</th><th>h(k)</th><th>LP slot (probes)</th><th>QP slot (probes)</th><th>DH slot (probes)</th></tr>
+                        <tr><td>50</td><td>1</td><td class="probe-ok">[1] (1)</td><td class="probe-ok">[1] (1)</td><td class="probe-ok">[1] (1)</td></tr>
+                        <tr><td>700</td><td>0</td><td class="probe-ok">[0] (1)</td><td class="probe-ok">[0] (1)</td><td class="probe-ok">[0] (1)</td></tr>
+                        <tr><td>76</td><td>6</td><td class="probe-ok">[6] (1)</td><td class="probe-ok">[6] (1)</td><td class="probe-ok">[6] (1)</td></tr>
+                        <tr><td>85</td><td>1</td><td>[2] (2) — slot 1 taken</td><td>[2] (2) — 1+1²=2</td><td>[2] (2) — 1+1×1=2</td></tr>
+                        <tr class="probe-worst"><td>92</td><td>1</td><td>[3] <strong>(3)</strong> — 1,2 taken</td><td>[5] (3) — 1,2,1+4=5</td><td class="probe-best">[4] <strong>(2)</strong> — 1+1×3=4</td></tr>
+                        <tr><td>73</td><td>3</td><td class="probe-ok">[4] (2)</td><td class="probe-ok">[3] (1)</td><td class="probe-ok">[3] (1)</td></tr>
+                        <tr><td>101</td><td>3</td><td>[5] (3) — 3,4 taken</td><td>[4] (2) — 3+1=4</td><td>[5] (2) — 3+1×2=5</td></tr>
+                        <tr style="background:var(--code)"><td><strong>Total probes</strong></td><td></td><td><strong>13 (avg 1.86)</strong></td><td><strong>11 (avg 1.57)</strong></td><td><strong>10 (avg 1.43)</strong></td></tr>
+                    </table></div>
+                    </div>
+                    <div class="bg-gray-900 rounded-lg p-3 text-xs font-mono mt-1 space-y-1">
+                        <p class="text-gray-400">Resulting table contents after all 7 insertions:</p>
+                        <div class="grid grid-cols-3 gap-3 mt-2">
+                            <div>
+                                <p class="text-blue-300 mb-1">Linear Probing:</p>
+                                <p>[0]:700 [1]:50 [2]:85</p>
+                                <p>[3]:92 [4]:73 [5]:101 [6]:76</p>
+                            </div>
+                            <div>
+                                <p class="text-yellow-300 mb-1">Quadratic Probing:</p>
+                                <p>[0]:700 [1]:50 [2]:85</p>
+                                <p>[3]:73 [4]:101 [5]:92 [6]:76</p>
+                            </div>
+                            <div>
+                                <p class="text-green-300 mb-1">Double Hashing:</p>
+                                <p>[0]:700 [1]:50 [2]:85</p>
+                                <p>[3]:73 [4]:92 [5]:101 [6]:76</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="text-blue-300 font-semibold mt-5">Primary vs Secondary Clustering — Visual <span class="gate-tag">GATE TERMS</span></h3>
+
+                    <!-- Primary Clustering -->
+                    <div class="bg-gray-900 border border-red-900/40 rounded-xl p-4 mb-3">
+                        <p class="text-red-300 font-bold text-sm mb-1">Primary Clustering — Linear Probing</p>
+                        <p class="text-xs text-gray-400 mb-3">Filled slots form contiguous runs. Any key hashing into the cluster must probe through the entire block. Clusters merge and grow over time — each new insertion makes the next one worse.</p>
+                        <p class="text-xs text-gray-500 uppercase tracking-widest mb-2">m=11. Slots 3–7 filled. New key has h(k)=3 → must probe through 5-slot cluster:</p>
+                        <div class="flex gap-1 mb-2" style="flex-wrap:nowrap;overflow-x:auto">
+                            <div style="min-width:36px;height:48px;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--code);font-size:11.7px;font-family:monospace"><span style="color:var(--muted)">[0]</span><span style="color:#2d3748;font-size:11.7px">—</span></div>
+                            <div style="min-width:36px;height:48px;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--code);font-size:11.7px;font-family:monospace"><span style="color:var(--muted)">[1]</span><span style="color:#2d3748;font-size:11.7px">—</span></div>
+                            <div style="min-width:36px;height:48px;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--code);font-size:11.7px;font-family:monospace"><span style="color:var(--muted)">[2]</span><span style="color:#2d3748;font-size:11.7px">—</span></div>
+                            <div style="min-width:36px;height:48px;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #fc8181;background:rgba(252,129,129,0.15);font-size:11.7px;font-family:monospace"><span style="color:var(--o-red)">[3]</span><span style="color:var(--o-red);font-size:11.7px;font-weight:700">k₁</span></div>
+                            <div style="min-width:36px;height:48px;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #fc8181;background:rgba(252,129,129,0.15);font-size:11.7px;font-family:monospace"><span style="color:var(--o-red)">[4]</span><span style="color:var(--o-red);font-size:11.7px;font-weight:700">k₂</span></div>
+                            <div style="min-width:36px;height:48px;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #fc8181;background:rgba(252,129,129,0.15);font-size:11.7px;font-family:monospace"><span style="color:var(--o-red)">[5]</span><span style="color:var(--o-red);font-size:11.7px;font-weight:700">k₃</span></div>
+                            <div style="min-width:36px;height:48px;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #fc8181;background:rgba(252,129,129,0.15);font-size:11.7px;font-family:monospace"><span style="color:var(--o-red)">[6]</span><span style="color:var(--o-red);font-size:11.7px;font-weight:700">k₄</span></div>
+                            <div style="min-width:36px;height:48px;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #fc8181;background:rgba(252,129,129,0.15);font-size:11.7px;font-family:monospace"><span style="color:var(--o-red)">[7]</span><span style="color:var(--o-red);font-size:11.7px;font-weight:700">k₅</span></div>
+                            <div style="min-width:36px;height:48px;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #48bb78;background:rgba(72,187,120,0.2);font-size:11.7px;font-family:monospace"><span style="color:var(--o-green)">[8]</span><span style="color:var(--o-green);font-size:11.7px;font-weight:700">new</span></div>
+                            <div style="min-width:36px;height:48px;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--code);font-size:11.7px;font-family:monospace"><span style="color:var(--muted)">[9]</span><span style="color:#2d3748;font-size:11.7px">—</span></div>
+                            <div style="min-width:36px;height:48px;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--code);font-size:11.7px;font-family:monospace"><span style="color:var(--muted)">[10]</span><span style="color:#2d3748;font-size:11.7px">—</span></div>
+                        </div>
+                        <p class="text-xs text-gray-300">Probe path: <span style="color:var(--o-red)">3(C) → 4(C) → 5(C) → 6(C) → 7(C)</span> → <span style="color:var(--o-green)">8(✓)</span>   <strong>6 probes</strong> to insert. The cluster grew from 1 key to 5 — each addition extends it, harming all future insertions at slots 3–7.</p>
+                    </div>
+
+                    <!-- Secondary Clustering -->
+                    <div class="bg-gray-900 border border-yellow-900/40 rounded-xl p-4 mb-3">
+                        <p class="text-yellow-300 font-bold text-sm mb-1">Secondary Clustering — Quadratic Probing</p>
+                        <p class="text-xs text-gray-400 mb-3">No contiguous runs, so no primary clustering. But all keys sharing the same initial hash h(k) follow the <em>identical</em> probe sequence — they always collide with each other, growing a virtual cluster at every probe position.</p>
+                        <div class="grid md:grid-cols-2 gap-3 text-xs font-mono">
+                            <div class="bg-gray-800 rounded-lg p-3 border border-gray-700">
+                                <p class="text-yellow-300 font-bold mb-2">Four keys all with h(k) = 4, m = 11, QP (i²):</p>
+                                <div class="space-y-1 text-gray-300">
+                                    <p>k₁: probe <span class="text-green-300">[4]✓</span> — 1 probe</p>
+                                    <p>k₂: <span class="text-yellow-300">4</span>(C) → <span class="text-green-300">[5]✓</span> — 2 probes</p>
+                                    <p>k₃: <span class="text-yellow-300">4</span>(C) → <span class="text-yellow-300">5</span>(C) → <span class="text-green-300">[8]✓</span> — 3 probes</p>
+                                    <p>k₄: <span class="text-yellow-300">4→5→8</span>(all C) → <span class="text-green-300">[2]✓</span> — 4 probes</p>
+                                </div>
+                                <p class="text-gray-500 mt-2">Sequence for any key with h(k)=4: always 4, 5, 8, 2, 9, 7 — identical regardless of key value.</p>
+                            </div>
+                            <div class="bg-gray-800 rounded-lg p-3 border border-gray-700">
+                                <p class="text-red-400 font-bold mb-2">Why it's called "secondary":</p>
+                                <ul class="text-gray-300 space-y-1">
+                                    <li>Keys with <em>different</em> initial hashes don't interfere</li>
+                                    <li>Keys with <em>same</em> initial hash always collide at every probe</li>
+                                    <li>The "cluster" is virtual — probe positions 4, 5, 8, 2, 9 get congested</li>
+                                    <li>Fix: double hashing — h₂(k) varies per key, breaking identical sequences</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- No clustering: double hashing -->
+                    <div class="bg-gray-900 border border-green-900/40 rounded-xl p-4">
+                        <p class="text-green-300 font-bold text-sm mb-1">No Clustering — Double Hashing</p>
+                        <p class="text-xs text-gray-400 mb-3">Each key gets a unique step size h₂(k). Keys sharing h₁(k) take entirely different paths — no two keys share more than one slot in their probe sequence.</p>
+                        <div class="bg-gray-800 rounded-lg p-3 border border-gray-700 text-xs font-mono">
+                            <p class="text-green-300 font-bold mb-2">Three keys with h₁(k) = 4, m = 11, h₂(k) = 1 + (k % 7):</p>
+                            <div class="grid md:grid-cols-3 gap-2 text-gray-300">
+                                <div>
+                                    <p class="text-blue-300">k=26: h₂=6</p>
+                                    <p>i=0: <span class="text-yellow-300">4</span>(C)</p>
+                                    <p>i=1: (4+6)%11=<span class="text-green-300">10</span> ✓</p>
+                                </div>
+                                <div>
+                                    <p class="text-purple-300">k=59: h₂=4</p>
+                                    <p>i=0: <span class="text-yellow-300">4</span>(C)</p>
+                                    <p>i=1: (4+4)%11=<span class="text-green-300">8</span> ✓</p>
+                                </div>
+                                <div>
+                                    <p class="text-pink-300">k=81: h₂=5</p>
+                                    <p>i=0: <span class="text-yellow-300">4</span>(C)</p>
+                                    <p>i=1: (4+5)%11=<span class="text-green-300">9</span> ✓</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-500 mt-2">All three collide at slot 4, then diverge immediately. No shared follow-up collisions — the best probing strategy for GATE.</p>
+                        </div>
+                    </div>
+
+                    <h3 class="text-blue-300 font-semibold mt-4">Rehashing</h3>
+                    <div class="highlight text-sm">
+                        <p>When α exceeds a threshold (typically 0.7 for open addressing, implementation-defined for chaining):</p>
+                        <ol class="list-decimal pl-5 mt-2 space-y-1">
+                            <li>Allocate new table of size ≈ 2m (next prime after 2m for best distribution)</li>
+                            <li>Re-insert every existing key using the new hash function</li>
+                            <li>Discard old table</li>
+                        </ol>
+                        <p class="mt-2">Cost: O(n) per rehash event, O(1) amortised per insertion. Java HashMap rehashes at α = 0.75.</p>
+                    </div>
+
+                    <h3 class="text-blue-300 font-semibold mt-4">Summary Table</h3>
+                    <div class="scroll" tabindex="0" role="group" aria-label="Table"><table>
+                        <tr><th>Method</th><th>Primary Clustering</th><th>Secondary Clustering</th><th>Miss probes (approx)</th><th>α limit</th></tr>
+                        <tr><td>Linear Probing</td><td>Yes</td><td>Yes</td><td>½(1+1/(1−α)²)</td><td>&lt; 0.7</td></tr>
+                        <tr><td>Quadratic Probing</td><td>No</td><td>Yes</td><td>Better than linear</td><td>&lt; 0.5 (for all slots)</td></tr>
+                        <tr><td>Double Hashing</td><td>No</td><td>No</td><td>≈ 1/(1−α)</td><td>&lt; 1</td></tr>
+                        <tr><td>Separate Chaining</td><td>No</td><td>No</td><td>α (chain length)</td><td>&gt; 1 OK</td></tr>
+                    </table></div>
+                </div>
+            </div></details><details class="more old-sec" id="s8"><summary>7. Binary Search Animator ✦</summary><p class="where"><b>Searching and Hashing, full notes.</b> <span class="no-print">These are the long notes. New here? <a href="#learn">Read the easy lesson first</a>. <a href="#full-notes">All parts</a>. <a href="#practise">Questions</a>.</span></p><div class="old o-searching-and-hashing">
+                <div class="space-y-4 text-gray-300">
+                    <div class="bg-gray-900 border border-gray-700 rounded-xl p-4 space-y-4">
+                        <p class="text-xs text-gray-400">Array (fixed, sorted): [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]</p>
+                        <div class="flex flex-wrap gap-3 items-center isle">
+                            <div>
+                                <label class="text-xs text-gray-400 mr-1">Search key</label>
+                                <input id="bs-key" type="number" value="23" class="lab-input" style="width:5rem" aria-label="Search key">
+                            </div>
+                            <button class="lab-btn primary" onclick="bsInit()">Start</button>
+                            <button class="lab-btn" onclick="bsStep()">▶ Step</button>
+                            <button class="lab-btn" onclick="bsAuto()">▶▶ Auto</button>
+                        </div>
+                        <div id="bs-cells" class="py-3 isle"></div>
+                        <div class="flex gap-6 text-sm isle">
+                            <span>lo = <strong class="text-blue-300" id="bs-lo-val">—</strong></span>
+                            <span>mid = <strong class="text-yellow-300" id="bs-mid-val">—</strong></span>
+                            <span>hi = <strong class="text-blue-300" id="bs-hi-val">—</strong></span>
+                            <span>comparisons = <strong class="text-green-300" id="bs-cmps">0</strong></span>
+                        </div>
+                        <p id="bs-msg" class="text-sm text-gray-400 min-h-[1.2rem] isle"></p>
+                        <div class="mt-3 bg-teal-900/20 border-l-4 border-teal-500 rounded-r-lg p-3 text-sm text-gray-300">
+                            <strong class="text-teal-300 text-xs uppercase tracking-widest block mb-1">Key Insight</strong>
+                            Every step eliminates exactly half the active range — lo and hi converge until they cross. The comparison count is always ⌊log₂n⌋+1 regardless of the key's value; only the array size determines the maximum. Notice the comparison count in the badge never exceeds 4 for n=10. This is why sorted databases use B-trees (binary search in each node) rather than hash tables when range queries are needed.
+                        </div>
+                    </div>
+                    <div class="flex gap-5 text-sm flex-wrap">
+                        <span><span class="inline-block w-3 h-3 rounded border border-blue-500 mr-1" style="background:rgba(49,130,206,0.18)"></span>Active range</span>
+                        <span><span class="inline-block w-3 h-3 rounded border border-yellow-400 mr-1" style="background:rgba(246,224,94,0.2)"></span>mid (being compared)</span>
+                        <span><span class="inline-block w-3 h-3 rounded border border-green-400 mr-1" style="background:rgba(72,187,120,0.25)"></span>Found</span>
+                        <span><span class="inline-block w-3 h-3 rounded mr-1 opacity-30" style="border:1px solid var(--line)"></span>Eliminated</span>
+                    </div>
+                </div>
+            </div></details><details class="more old-sec" id="s9"><summary>8. Hash Table Simulator ✦</summary><p class="where"><b>Searching and Hashing, full notes.</b> <span class="no-print">These are the long notes. New here? <a href="#learn">Read the easy lesson first</a>. <a href="#full-notes">All parts</a>. <a href="#practise">Questions</a>.</span></p><div class="old o-searching-and-hashing">
+                <div class="space-y-4 text-gray-300">
+                    <div class="bg-gray-900 border border-gray-700 rounded-xl p-4 space-y-4">
+                        <div class="flex flex-wrap gap-3 items-center isle">
+                            <div>
+                                <label class="text-xs text-gray-400 mr-1">Method</label>
+                                <select id="ht-method" class="lab-sel" onchange="htReset()" aria-label="Method">
+                                    <option value="lp">Linear Probing</option>
+                                    <option value="qp">Quadratic Probing (i²)</option>
+                                    <option value="dh">Double Hashing</option>
+                                    <option value="ch">Separate Chaining</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-xs text-gray-400 mr-1">Table size m</label>
+                                <select id="ht-m" class="lab-sel" onchange="htReset()" aria-label="Table size m">
+                                    <option value="7">7</option>
+                                    <option value="11" selected>11</option>
+                                    <option value="13">13</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-xs text-gray-400 mr-1">Key</label>
+                                <input id="ht-key" type="number" value="50" class="lab-input" style="width:5rem" onkeydown="if(event.key==='Enter')htInsert()" aria-label="Key">
+                            </div>
+                            <button class="lab-btn primary" onclick="htInsert()">Insert</button>
+                            <button class="lab-btn" onclick="htReset()">Reset</button>
+                        </div>
+
+                        <div id="ht-table-wrap" class="flex gap-2 flex-wrap py-2 isle"></div>
+
+                        <div class="text-sm space-y-1 isle">
+                            <p>h(k) = k % m  |  h₂(k) = 1 + (k % (m−1))</p>
+                            <p id="ht-msg" class="text-yellow-300 min-h-[1.2rem]"></p>
+                            <p class="text-gray-400">Load factor α = <strong id="ht-alpha" class="text-blue-300">0.00</strong>
+                                 Keys inserted: <strong id="ht-count" class="text-blue-300">0</strong></p>
+                        </div>
+                        <div id="ht-log" class="text-xs font-mono text-gray-400 space-y-0.5 max-h-32 overflow-y-auto isle"></div>
+                        <div class="mt-3 bg-teal-900/20 border-l-4 border-teal-500 rounded-r-lg p-3 text-sm text-gray-300">
+                            <strong class="text-teal-300 text-xs uppercase tracking-widest block mb-1">Key Insight</strong>
+                            Try inserting keys that all have the same h(k) value — watch linear probing create a growing cluster (primary clustering). Then switch to quadratic probing and insert the same keys: they are spread out, but the probes are still 1, 2, 3, 4, … (secondary clustering). With double hashing the later keys usually need fewer probes. Watch the load factor: above 0.7 the number of probes grows very fast. Keep α below 0.7 for open addressing; chaining handles higher loads more gracefully.
+                        </div>
+                    </div>
+                    <div class="flex gap-5 text-sm flex-wrap">
+                        <span><span class="inline-block w-3 h-3 rounded mr-1" style="border:1px solid #3182ce;background:rgba(49,130,206,0.12)"></span>Occupied</span>
+                        <span><span class="inline-block w-3 h-3 rounded mr-1" style="border:1px solid #f6e05e;background:rgba(246,224,94,0.15)"></span>Probed (collision)</span>
+                        <span><span class="inline-block w-3 h-3 rounded mr-1" style="border:1px solid #48bb78;background:rgba(72,187,120,0.2)"></span>Newly placed</span>
+                    </div>
+                </div>
+            </div></details><details class="more old-sec" id="s7"><summary>9. GATE Questions</summary><p class="where"><b>Searching and Hashing, full notes.</b> <span class="no-print">These are the long notes. New here? <a href="#learn">Read the easy lesson first</a>. <a href="#full-notes">All parts</a>. <a href="#practise">Questions</a>.</span></p><p class="where"><b>Questions with O(…):</b> if more than one option is true, choose the smallest (tightest) bound.</p><div class="old o-searching-and-hashing">
+                <div class="space-y-5 text-gray-300">
+
+                    <div class="q-block">
+                        <div class="flex gap-3 items-start"><div class="q-num">Q1</div><div class="w-full">
+                            <p class="font-medium text-gray-200">Binary search on a sorted array of 1000 elements. Maximum comparisons needed? <span class="gate-tag">GATE style</span></p>
+                            <div class="grid grid-cols-2 gap-2 mt-3 text-sm">
+                                <div class="opt">(A) 10</div><div class="opt">(B) 100</div>
+                                <div class="opt">(C) 500</div><div class="opt">(D) 1000</div>
+                            </div>
+                            <details class="mt-3"><summary>View Solution</summary>
+                                <div class="mt-3 p-3 bg-gray-900 border border-gray-700 rounded text-sm">
+                                    <p><strong class="text-green-400">Answer: (A) 10</strong></p>
+                                    <p class="mt-2">⌊log₂(1000)⌋ + 1 = 9 + 1 = 10. Each step halves the range: 1000→500→250→125→62→31→15→7→3→1.</p>
+                                </div>
+                            </details>
+                        </div></div>
+                    </div>
+
+                    <div class="q-block">
+                        <div class="flex gap-3 items-start"><div class="q-num">Q2</div><div class="w-full">
+                            <p class="font-medium text-gray-200">Maximum comparisons for binary search on a sorted array of 64 elements? <span class="gate-tag">Pattern</span></p>
+                            <div class="grid grid-cols-2 gap-2 mt-3 text-sm">
+                                <div class="opt">(A) 6</div><div class="opt">(B) 7</div>
+                                <div class="opt">(C) 8</div><div class="opt">(D) 32</div>
+                            </div>
+                            <details class="mt-3"><summary>View Solution</summary>
+                                <div class="mt-3 p-3 bg-gray-900 border border-gray-700 rounded text-sm">
+                                    <p><strong class="text-green-400">Answer: (B) 7</strong></p>
+                                    <p class="mt-2">⌊log₂(64)⌋ + 1 = 6 + 1 = 7. For n = 2^k, max comparisons = k + 1 = 7. Key pattern: double the array size → only one extra comparison.</p>
+                                </div>
+                            </details>
+                        </div></div>
+                    </div>
+
+                    <div class="q-block">
+                        <div class="flex gap-3 items-start"><div class="q-num">Q3</div><div class="w-full">
+                            <p class="font-medium text-gray-200">Hash table size m=7, h(k)=k%7. Keys {50,700,76,85,92,73,101} inserted with linear probing. Average probes for successful search? <span class="gate-tag">GATE style</span></p>
+                            <div class="grid grid-cols-2 gap-2 mt-3 text-sm">
+                                <div class="opt">(A) 1.0</div><div class="opt">(B) 1.57</div>
+                                <div class="opt">(C) 1.86</div><div class="opt">(D) 2.14</div>
+                            </div>
+                            <details class="mt-3"><summary>View Solution</summary>
+                                <div class="mt-3 p-3 bg-gray-900 border border-gray-700 rounded text-sm">
+                                    <p><strong class="text-green-400">Answer: (C) 1.86</strong></p>
+                                    <p class="mt-2 text-xs font-mono">50→[1](1), 700→[0](1), 76→[6](1), 85→[2](2), 92→[3](3), 73→[4](2), 101→[5](3)<br>
+                                    Total probes = 1+1+1+2+3+2+3 = 13. Average = 13/7 ≈ <strong>1.86</strong>.</p>
+                                    <p class="mt-2">After insertion: [0]:700 [1]:50 [2]:85 [3]:92 [4]:73 [5]:101 [6]:76</p>
+                                </div>
+                            </details>
+                        </div></div>
+                    </div>
+
+                    <div class="q-block">
+                        <div class="flex gap-3 items-start"><div class="q-num">Q4</div><div class="w-full">
+                            <p class="font-medium text-gray-200">Which collision resolution leads to primary clustering? <span class="gate-tag">GATE style</span></p>
+                            <div class="grid grid-cols-2 gap-2 mt-3 text-sm">
+                                <div class="opt">(A) Quadratic probing</div><div class="opt">(B) Separate chaining</div>
+                                <div class="opt">(C) Linear probing</div><div class="opt">(D) Double hashing</div>
+                            </div>
+                            <details class="mt-3"><summary>View Solution</summary>
+                                <div class="mt-3 p-3 bg-gray-900 border border-gray-700 rounded text-sm">
+                                    <p><strong class="text-green-400">Answer: (C) Linear probing</strong></p>
+                                    <p class="mt-2">Primary clustering: filled slots form growing contiguous blocks. Any key hashing into a cluster must probe through the entire cluster. Quadratic probing has secondary clustering (same h(k) → same probe sequence). Double hashing avoids both.</p>
+                                </div>
+                            </details>
+                        </div></div>
+                    </div>
+
+                    <div class="q-block">
+                        <div class="flex gap-3 items-start"><div class="q-num">Q5</div><div class="w-full">
+                            <p class="font-medium text-gray-200">Expected probes for unsuccessful search, open addressing, load factor α? <span class="gate-tag">GATE style</span></p>
+                            <div class="grid grid-cols-2 gap-2 mt-3 text-sm">
+                                <div class="opt">(A) 1/(1−α)</div><div class="opt">(B) 1/α</div>
+                                <div class="opt">(C) α/(1−α)</div><div class="opt">(D) 1+α/2</div>
+                            </div>
+                            <details class="mt-3"><summary>View Solution</summary>
+                                <div class="mt-3 p-3 bg-gray-900 border border-gray-700 rounded text-sm">
+                                    <p><strong class="text-green-400">Answer: (A) 1/(1−α)</strong></p>
+                                    <p class="mt-2">Uniform hashing: unsuccessful = 1/(1−α). Successful ≈ (1/α)·ln(1/(1−α)). Option D = separate chaining successful search formula.</p>
+                                </div>
+                            </details>
+                        </div></div>
+                    </div>
+
+                    <div class="q-block">
+                        <div class="flex gap-3 items-start"><div class="q-num">Q6</div><div class="w-full">
+                            <p class="font-medium text-gray-200">Interpolation search achieves O(log log n) when: <span class="gate-tag">Concept</span></p>
+                            <div class="grid grid-cols-1 gap-2 mt-3 text-sm">
+                                <div class="opt">(A) Array is sorted and uniformly distributed</div>
+                                <div class="opt">(B) Array is sorted in descending order</div>
+                                <div class="opt">(C) Array contains duplicate elements</div>
+                                <div class="opt">(D) Array size is a power of 2</div>
+                            </div>
+                            <details class="mt-3"><summary>View Solution</summary>
+                                <div class="mt-3 p-3 bg-gray-900 border border-gray-700 rounded text-sm">
+                                    <p><strong class="text-green-400">Answer: (A)</strong></p>
+                                    <p class="mt-2">The position formula assumes a linear relationship between index and value. This holds only for uniformly distributed, sorted data. Exponential distribution → O(n) worst case.</p>
+                                </div>
+                            </details>
+                        </div></div>
+                    </div>
+
+                    <div class="q-block">
+                        <div class="flex gap-3 items-start"><div class="q-num">Q7</div><div class="w-full">
+                            <p class="font-medium text-gray-200">Hash table m=11, h(k)=k%11, linear probing. After inserting {10,22,31,4,15,28,17}, how many probes to insert key 88? <span class="gate-tag">Pattern</span></p>
+                            <div class="grid grid-cols-2 gap-2 mt-3 text-sm">
+                                <div class="opt">(A) 1</div><div class="opt">(B) 2</div>
+                                <div class="opt">(C) 3</div><div class="opt">(D) 4</div>
+                            </div>
+                            <details class="mt-3"><summary>View Solution</summary>
+                                <div class="mt-3 p-3 bg-gray-900 border border-gray-700 rounded text-sm">
+                                    <p><strong class="text-green-400">Answer: (B) 2</strong></p>
+                                    <p class="mt-2 text-xs font-mono">After 7 insertions: [0]:22 [4]:4 [5]:15 [6]:28 [7]:17 [9]:31 [10]:10<br>
+                                    h(88)=88%11=0. Probe slot 0 → taken(22). Probe slot 1 → empty → place here. 2 probes.</p>
+                                </div>
+                            </details>
+                        </div></div>
+                    </div>
+
+                    <div class="q-block">
+                        <div class="flex gap-3 items-start"><div class="q-num">Q8</div><div class="w-full">
+                            <p class="font-medium text-gray-200">Same table as Q7. After also inserting 88, how many probes to insert key 59 with linear probing? <span class="gate-tag">Pattern</span></p>
+                            <div class="grid grid-cols-2 gap-2 mt-3 text-sm">
+                                <div class="opt">(A) 2</div><div class="opt">(B) 3</div>
+                                <div class="opt">(C) 4</div><div class="opt">(D) 5</div>
+                            </div>
+                            <details class="mt-3"><summary>View Solution</summary>
+                                <div class="mt-3 p-3 bg-gray-900 border border-gray-700 rounded text-sm">
+                                    <p><strong class="text-green-400">Answer: (D) 5</strong></p>
+                                    <p class="mt-2 text-xs font-mono">Table: [0]:22 [1]:88 [4]:4 [5]:15 [6]:28 [7]:17 [9]:31 [10]:10<br>
+                                    h(59)=59%11=4. Probe: slot4(4)→5(15)→6(28)→7(17)→8 free. <strong>5 probes!</strong><br>
+                                    Primary clustering: slots 4-7 form a cluster, forcing 59 to travel far.</p>
+                                    <p class="mt-2">Quadratic probing for same key: slot4→(4+1)=5→(4+4)=8 free → only <strong>3 probes</strong>.</p>
+                                </div>
+                            </details>
+                        </div></div>
+                    </div>
+
+                    <div class="q-block">
+                        <div class="flex gap-3 items-start"><div class="q-num">Q9</div><div class="w-full">
+                            <p class="font-medium text-gray-200">Hash table m=7, quadratic probing h(k,i)=(h(k)+i²)%7. Insert keys {3,2,9} with h(k)=k%7. Where does key 9 land? <span class="gate-tag">Pattern</span></p>
+                            <div class="grid grid-cols-2 gap-2 mt-3 text-sm">
+                                <div class="opt">(A) Slot 2</div><div class="opt">(B) Slot 3</div>
+                                <div class="opt">(C) Slot 6</div><div class="opt">(D) Cannot be inserted</div>
+                            </div>
+                            <details class="mt-3"><summary>View Solution</summary>
+                                <div class="mt-3 p-3 bg-gray-900 border border-gray-700 rounded text-sm">
+                                    <p><strong class="text-green-400">Answer: (C) Slot 6</strong></p>
+                                    <p class="mt-2 text-xs font-mono">h(3)=3 → slot 3 ✓, h(2)=2 → slot 2 ✓, h(9)=9%7=2 → taken by key 2.<br>
+                                    i=1: (2+1)%7=3 → taken by key 3. i=2: (2+4)%7=6 → free → <strong>slot 6</strong>.</p>
+                                    <p class="mt-2">Probe sequence: 2 → 3 → 6, so 3 probes.</p>
+                                </div>
+                            </details>
+                        </div></div>
+                    </div>
+
+                    <div class="q-block">
+                        <div class="flex gap-3 items-start"><div class="q-num">Q10</div><div class="w-full">
+                            <p class="font-medium text-gray-200">A hash table with open addressing has load factor α=0.8. Expected number of probes for an unsuccessful search is: <span class="gate-tag">GATE</span></p>
+                            <div class="grid grid-cols-2 gap-2 mt-3 text-sm">
+                                <div class="opt">(A) 2</div><div class="opt">(B) 4</div>
+                                <div class="opt">(C) 5</div><div class="opt">(D) 8</div>
+                            </div>
+                            <details class="mt-3"><summary>View Solution</summary>
+                                <div class="mt-3 p-3 bg-gray-900 border border-gray-700 rounded text-sm">
+                                    <p><strong class="text-green-400">Answer: (C) 5</strong></p>
+                                    <p class="mt-2">1/(1−α) = 1/(1−0.8) = 1/0.2 = <strong>5</strong>. With α=0.5 it's 2, with α=0.9 it's 10. This exponential growth is why keeping α &lt; 0.7 matters.</p>
+                                </div>
+                            </details>
+                        </div></div>
+                    </div>
+
+                    <div class="q-block">
+                        <div class="flex gap-3 items-start"><div class="q-num">Q11</div><div class="w-full">
+                            <p class="font-medium text-gray-200">Separate chaining hash table has 100 slots and 200 keys. Expected comparisons for a successful search? <span class="gate-tag">GATE</span></p>
+                            <div class="grid grid-cols-2 gap-2 mt-3 text-sm">
+                                <div class="opt">(A) 1</div><div class="opt">(B) 1.5</div>
+                                <div class="opt">(C) 2</div><div class="opt">(D) 100</div>
+                            </div>
+                            <details class="mt-3"><summary>View Solution</summary>
+                                <div class="mt-3 p-3 bg-gray-900 border border-gray-700 rounded text-sm">
+                                    <p><strong class="text-green-400">Answer: (C) 2</strong></p>
+                                    <p class="mt-2">α = n/m = 200/100 = 2. Successful search = 1 + α/2 = 1 + 1 = <strong>2</strong>. Note α can exceed 1 for chaining (chains grow). Unsuccessful = α = 2 (expected chain length to traverse).</p>
+                                </div>
+                            </details>
+                        </div></div>
+                    </div>
+
+                    <div class="q-block">
+                        <div class="flex gap-3 items-start"><div class="q-num">Q12</div><div class="w-full">
+                            <p class="font-medium text-gray-200">Division method: h(k)=k%m. Why should m NOT be a power of 2? <span class="gate-tag">Concept</span></p>
+                            <div class="grid grid-cols-1 gap-2 mt-3 text-sm">
+                                <div class="opt">(A) k%2^p uses only the p lowest-order bits of k; keys sharing low bits always collide</div>
+                                <div class="opt">(B) Powers of 2 cannot be divided evenly by all primes</div>
+                                <div class="opt">(C) Even-sized tables always produce clustering</div>
+                                <div class="opt">(D) Multiplication method fails for power-of-2 table sizes</div>
+                            </div>
+                            <details class="mt-3"><summary>View Solution</summary>
+                                <div class="mt-3 p-3 bg-gray-900 border border-gray-700 rounded text-sm">
+                                    <p><strong class="text-green-400">Answer: (A)</strong></p>
+                                    <p class="mt-2">k % 2^p extracts the last p bits of k. If all keys end in the same bit pattern (common in practice — e.g., word-aligned addresses all end in 00), they all hash to the same slot. A prime m uses all bits of k.</p>
+                                </div>
+                            </details>
+                        </div></div>
+                    </div>
+
+                    <div class="q-block">
+                        <div class="flex gap-3 items-start"><div class="q-num">Q13</div><div class="w-full">
+                            <p class="font-medium text-gray-200">Double hashing uses h(k,i) = (h₁(k) + i·h₂(k)) % m. Why must h₂(k) ≠ 0? <span class="gate-tag">Concept</span></p>
+                            <div class="grid grid-cols-1 gap-2 mt-3 text-sm">
+                                <div class="opt">(A) h₂=0 causes the probe sequence to always revisit only the initial slot</div>
+                                <div class="opt">(B) h₂=0 causes division by zero</div>
+                                <div class="opt">(C) h₂=0 makes the probe sequence identical to separate chaining</div>
+                                <div class="opt">(D) h₂=0 violates the load factor constraint</div>
+                            </div>
+                            <details class="mt-3"><summary>View Solution</summary>
+                                <div class="mt-3 p-3 bg-gray-900 border border-gray-700 rounded text-sm">
+                                    <p><strong class="text-green-400">Answer: (A)</strong></p>
+                                    <p class="mt-2">If h₂(k)=0, then pos(i) = h₁(k) for all i. Every probe checks the same slot forever — infinite loop on a collision. Common fix: h₂(k) = q − (k % q) for prime q &lt; m, which is always in {1…q} and never 0.</p>
+                                </div>
+                            </details>
+                        </div></div>
+                    </div>
+
+                    <div class="q-block">
+                        <div class="flex gap-3 items-start"><div class="q-num">Q14</div><div class="w-full">
+                            <p class="font-medium text-gray-200">A hash function h(k) maps 1000 keys into a table of 100 slots uniformly. We count one collision each time a key goes to a slot that is already used. Expected number of collisions is: <span class="gate-tag">Pattern</span></p>
+                            <div class="grid grid-cols-2 gap-2 mt-3 text-sm">
+                                <div class="opt">(A) 900</div><div class="opt">(B) 100</div>
+                                <div class="opt">(C) 990</div><div class="opt">(D) 10</div>
+                            </div>
+                            <details class="mt-3"><summary>View Solution</summary>
+                                <div class="mt-3 p-3 bg-gray-900 border border-gray-700 rounded text-sm">
+                                    <p><strong class="text-green-400">Answer: (A) 900</strong></p>
+                                    <p class="mt-2">With 1000 keys and 100 slots, each slot has on average α = 1000/100 = 10 keys. The first key in each slot has no collision, but the remaining 9 per slot do: 100 × 9 = 900 collisions. Equivalently, 1000 insertions − 100 "first arrivals" = 900 collisions.</p>
+                                </div>
+                            </details>
+                        </div></div>
+                    </div>
+
+                </div>
+            </div></details></section><section class="panel" id="trace" data-panel="trace" role=tabpanel aria-labelledby=tab-trace><h2 id="trace-binary-search">Trace: binary search</h2><p>Look for a number that is there and for one that is not.</p><div class="tracer" data-trace="binary-search" data-input='{&quot;a&quot;: &quot;3 8 12 17 21 29 34 40 47 55&quot;, &quot;key&quot;: &quot;34&quot;}'><p>We look for 34. The array is sorted. lo = 0, hi = 9.</p><div class="tv-arr" role="img" aria-label="3, 8, 12, 17, 21, 29, 34, 40, 47, 55"><span class="tv-cells"><span class="tv-c "><small>0</small><b>3</b><i>lo</i></span><span class="tv-c "><small>1</small><b>8</b><i></i></span><span class="tv-c "><small>2</small><b>12</b><i></i></span><span class="tv-c "><small>3</small><b>17</b><i></i></span><span class="tv-c "><small>4</small><b>21</b><i></i></span><span class="tv-c "><small>5</small><b>29</b><i></i></span><span class="tv-c "><small>6</small><b>34</b><i></i></span><span class="tv-c "><small>7</small><b>40</b><i></i></span><span class="tv-c "><small>8</small><b>47</b><i></i></span><span class="tv-c "><small>9</small><b>55</b><i>hi</i></span></span></div><p class="notice">Switch on JavaScript to move through the steps.</p></div>
+<h2 id="trace-interpolation">Trace: interpolation search</h2><p>Compute pos on paper before you press Next.</p><div class="tracer" data-trace="interpolation" data-input='{&quot;a&quot;: &quot;2 4 7 15 22 40 58 71 90 99&quot;, &quot;key&quot;: &quot;22&quot;}'><p>We look for 22. We guess the place from the value, as in a telephone book.</p><div class="tv-arr" role="img" aria-label="2, 4, 7, 15, 22, 40, 58, 71, 90, 99"><span class="tv-cells"><span class="tv-c "><small>0</small><b>2</b><i></i></span><span class="tv-c "><small>1</small><b>4</b><i></i></span><span class="tv-c "><small>2</small><b>7</b><i></i></span><span class="tv-c "><small>3</small><b>15</b><i></i></span><span class="tv-c "><small>4</small><b>22</b><i></i></span><span class="tv-c "><small>5</small><b>40</b><i></i></span><span class="tv-c "><small>6</small><b>58</b><i></i></span><span class="tv-c "><small>7</small><b>71</b><i></i></span><span class="tv-c "><small>8</small><b>90</b><i></i></span><span class="tv-c "><small>9</small><b>99</b><i></i></span></span></div><p class="notice">Switch on JavaScript to move through the steps.</p></div>
+<h2 id="trace-hash">Trace: hash table</h2><p>Insert the same keys with all four methods.</p><div class="tracer" data-trace="hash" data-input='{&quot;k&quot;: &quot;22 35 46 13 57 8&quot;, &quot;m&quot;: &quot;11&quot;, &quot;how&quot;: &quot;linear&quot;}'><p>h(k) = k mod 11. After a collision we try the next slot, then the next one, and so on.</p><div class="tv-arr" role="img" aria-label="empty, empty, empty, empty, empty, empty, empty, empty, empty, empty, empty"><span class="tv-cells"><span class="tv-c "><small>0</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>1</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>2</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>3</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>4</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>5</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>6</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>7</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>8</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>9</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>10</small><b>&nbsp;</b><i></i></span></span></div><p class="notice">Switch on JavaScript to move through the steps.</p></div>
+<h2 id="trace-linear-search">Trace: linear search</h2><p>No order is needed.</p><div class="tracer" data-trace="linear-search" data-input='{&quot;a&quot;: &quot;7 3 9 4 6&quot;, &quot;key&quot;: &quot;4&quot;}'><p>We look for 4. We start at position 0.</p><div class="tv-arr" role="img" aria-label="7, 3, 9, 4, 6"><span class="tv-cells"><span class="tv-c "><small>0</small><b>7</b><i></i></span><span class="tv-c "><small>1</small><b>3</b><i></i></span><span class="tv-c "><small>2</small><b>9</b><i></i></span><span class="tv-c "><small>3</small><b>4</b><i></i></span><span class="tv-c "><small>4</small><b>6</b><i></i></span></span></div><p class="notice">Switch on JavaScript to move through the steps.</p></div>
+</section><section class="panel" id="program" data-panel="program" role=tabpanel aria-labelledby=tab-program><details class="more howto"><summary>How to run a program</summary><ol>
+<li>Save the program as a <code>.c</code> file, for example <code>linear_search.c</code>. Not <code>.cpp</code>: C++ has other rules, and some of the programs do not compile with it.</li>
+<li>Compile it. In a terminal, in the folder of the file: <code>gcc -std=c11 linear_search.c -o linear_search -lm</code></li>
+<li>Start it: <code>./linear_search</code> on Linux and Mac, <code>.\linear_search.exe</code> on Windows.</li>
+<li>Most programs do not ask a question. They wait. Type the numbers that stand at "Input" and press Enter.</li>
+</ol><p><b>Dev-C++ or Code::Blocks:</b> if you see the error "'for' loop initial declarations are only allowed in C99 mode", switch on C99 or C11 in the settings of the compiler (the "language standard"). Old versions use the C of 1989.</p><p><b>Large numbers:</b> each number that you type must fit into an <code>int</code>, from -2147483648 to 2147483647. The programs do not find a larger number, and the result is wrong.</p></details><details class="more"><summary>C words in these programs that may be new for you</summary><ul><li><code>static</code> before a function or a variable outside of functions: it is used only in this file. You can leave it out.</li><li><code>const</code>: a promise: this value is only read, not changed.</li><li><code>c ? a : b</code>: if c is true, take a, else take b.</li><li><code>exit(1)</code>: stop the whole program at once, because of an error.</li><li><code>malloc</code> and <code>free</code>: get memory while the program runs, and give it back. <code>malloc</code> gives <code>NULL</code> if there is no memory.</li><li><code>struct node **p</code>: the address of a pointer. <code>*p = q</code> changes the pointer itself.</li><li><code>long long</code>: a whole number with at least 64 bits (printf: <code>%lld</code>).</li></ul></details><section class="program"><h2 id="c-linear-search">Linear search</h2><p>Input: first n, then n numbers, then the number to search. The number of comparisons shows the best case and the worst case.</p><p class="no-print"><a class="action" href="code/linear_search.c" download>Download linear_search.c</a></p><div class="code-wrap"><button type=button class=copy>Copy</button><pre tabindex="0"><code><span class="cm">/* Linear search. It also counts the comparisons. */</span>
+<span class="kw">#include &lt;stdio.h&gt;</span>
+<span class="kw">#define MAX 100</span>
+
+<span class="cm">/* Returns the position of key in a[0..n-1], or -1. */</span>
+<span class="kw">int</span> linear_search(<span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">int</span> n, <span class="kw">int</span> key, <span class="kw">int</span> *comparisons)
+{
+    *comparisons = <span class="nu">0</span>;
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; n; i++) {
+        (*comparisons)++;
+        <span class="kw">if</span> (a[i] == key)
+            <span class="kw">return</span> i;           <span class="cm">/* found: stop now */</span>
+    }
+    <span class="kw">return</span> -<span class="nu">1</span>;                  <span class="cm">/* all n elements were different */</span>
+}
+
+<span class="kw">int</span> main(<span class="kw">void</span>)
+{
+    <span class="kw">int</span> a[MAX], n, key, comparisons;
+
+    <span class="kw">if</span> (scanf(<span class="st">"%d"</span>, &amp;n) != <span class="nu">1</span> || n &lt; <span class="nu">0</span> || n &gt; MAX) {
+        printf(<span class="st">"Wrong input: n must be from 0 to %d\n"</span>, MAX);
+        <span class="kw">return</span> <span class="nu">1</span>;
+    }
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; n; i++)
+        <span class="kw">if</span> (scanf(<span class="st">"%d"</span>, &amp;a[i]) != <span class="nu">1</span>) {
+            printf(<span class="st">"Wrong input: type %d numbers\n"</span>, n);
+            <span class="kw">return</span> <span class="nu">1</span>;
+        }
+    <span class="kw">if</span> (scanf(<span class="st">"%d"</span>, &amp;key) != <span class="nu">1</span>) {
+        printf(<span class="st">"Wrong input: type the number to search\n"</span>);
+        <span class="kw">return</span> <span class="nu">1</span>;
+    }
+
+    <span class="kw">int</span> pos = linear_search(a, n, key, &amp;comparisons);
+    <span class="kw">if</span> (pos &gt;= <span class="nu">0</span>)
+        printf(<span class="st">"%d is at position %d\n"</span>, key, pos);
+    <span class="kw">else</span>
+        printf(<span class="st">"%d is not in the array\n"</span>, key);
+    printf(<span class="st">"Comparisons: %d\n"</span>, comparisons);
+    <span class="kw">return</span> <span class="nu">0</span>;
+}</code></pre></div><h3>What it prints</h3><p>Input: <code>5</code><br><code>7 3 9 4 6</code><br><code>4</code></p><pre class="out" tabindex="0">4 is at position 3
+Comparisons: 4
+</pre><h3>Test it</h3><div class="scroll" tabindex="0" role="group" aria-label="Test inputs"><table><thead><tr><th>Input</th><th>Output</th><th>What this tests</th></tr></thead><tbody><tr><td><code>5</code><br><code>7 3 9 4 6</code><br><code>7</code></td><td><code>7 is at position 0</code><br><code>Comparisons: 1</code></td><td>best case: 1 comparison</td></tr><tr><td><code>5</code><br><code>7 3 9 4 6</code><br><code>6</code></td><td><code>6 is at position 4</code><br><code>Comparisons: 5</code></td><td>last element: n comparisons</td></tr><tr><td><code>5</code><br><code>7 3 9 4 6</code><br><code>8</code></td><td><code>8 is not in the array</code><br><code>Comparisons: 5</code></td><td>not there: n comparisons</td></tr><tr><td><code>4</code><br><code>2 2 2 2</code><br><code>2</code></td><td><code>2 is at position 0</code><br><code>Comparisons: 1</code></td><td>equal elements: the first one is found</td></tr><tr><td><code>1</code><br><code>5</code><br><code>5</code></td><td><code>5 is at position 0</code><br><code>Comparisons: 1</code></td><td>one element</td></tr><tr><td><code>0</code><br><code>3</code></td><td><code>3 is not in the array</code><br><code>Comparisons: 0</code></td><td>empty array</td></tr><tr><td><code>3</code><br><code>1 x 2</code></td><td><code>Wrong input: type 3 numbers</code></td><td>wrong input</td></tr></tbody></table></div><h3>Common mistakes</h3><ul><li>Writing <code>return -1;</code> inside the loop, in an <code>else</code>. Then the program looks only at the first element.</li><li>Printing &quot;position 3&quot; and calling it the third element. Positions begin at 0, so position 3 is the fourth element.</li><li>Forgetting the check for n. If the user types 500, the program writes outside the array.</li></ul></section>
+<section class="program"><h2 id="c-binary-search">Binary search</h2><p>Input: n, then n sorted numbers, then the number to search.</p><p class="no-print"><a class="action" href="code/binary_search.c" download>Download binary_search.c</a></p><div class="code-wrap"><button type=button class=copy>Copy</button><pre tabindex="0"><code><span class="cm">/* Binary search with a loop. The array must be sorted. */</span>
+<span class="kw">#include &lt;stdio.h&gt;</span>
+<span class="kw">#define MAX 1000</span>
+
+<span class="cm">/* Returns a position of key in a[0..n-1], or -1. */</span>
+<span class="kw">static</span> <span class="kw">int</span> binary_search(<span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">int</span> n, <span class="kw">int</span> key, <span class="kw">int</span> *looks)
+{
+    <span class="kw">int</span> lo = <span class="nu">0</span>, hi = n - <span class="nu">1</span>;
+
+    *looks = <span class="nu">0</span>;
+    <span class="kw">while</span> (lo &lt;= hi) {
+        <span class="kw">int</span> mid = lo + (hi - lo) / <span class="nu">2</span>;
+        (*looks)++;
+        <span class="kw">if</span> (a[mid] == key)
+            <span class="kw">return</span> mid;
+        <span class="kw">if</span> (a[mid] &lt; key)
+            lo = mid + <span class="nu">1</span>;           <span class="cm">/* go on with the right side */</span>
+        <span class="kw">else</span>
+            hi = mid - <span class="nu">1</span>;           <span class="cm">/* go on with the left side */</span>
+    }
+    <span class="kw">return</span> -<span class="nu">1</span>;
+}
+
+<span class="kw">int</span> main(<span class="kw">void</span>)
+{
+    <span class="kw">int</span> a[MAX + <span class="nu">1</span>], n, key, looks;
+
+    <span class="kw">if</span> (scanf(<span class="st">"%d"</span>, &amp;n) != <span class="nu">1</span> || n &lt; <span class="nu">0</span> || n &gt; MAX) {
+        printf(<span class="st">"Wrong input: n must be from 0 to %d\n"</span>, MAX);
+        <span class="kw">return</span> <span class="nu">1</span>;
+    }
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; n; i++) {
+        <span class="kw">if</span> (scanf(<span class="st">"%d"</span>, &amp;a[i]) != <span class="nu">1</span>) {
+            printf(<span class="st">"Wrong input: type %d numbers\n"</span>, n);
+            <span class="kw">return</span> <span class="nu">1</span>;
+        }
+        <span class="kw">if</span> (i &gt; <span class="nu">0</span> &amp;&amp; a[i] &lt; a[i - <span class="nu">1</span>]) {
+            printf(<span class="st">"Wrong input: the numbers must be sorted\n"</span>);
+            <span class="kw">return</span> <span class="nu">1</span>;
+        }
+    }
+    <span class="kw">if</span> (scanf(<span class="st">"%d"</span>, &amp;key) != <span class="nu">1</span>) {
+        printf(<span class="st">"Wrong input: type the number to search\n"</span>);
+        <span class="kw">return</span> <span class="nu">1</span>;
+    }
+    <span class="kw">int</span> pos = binary_search(a, n, key, &amp;looks);
+    <span class="kw">if</span> (pos &gt;= <span class="nu">0</span>)
+        printf(<span class="st">"%d is at position %d"</span>, key, pos);
+    <span class="kw">else</span>
+        printf(<span class="st">"%d is not in the array"</span>, key);
+    printf(<span class="st">" (looked at %d numbers)\n"</span>, looks);
+    <span class="kw">return</span> <span class="nu">0</span>;
+}</code></pre></div><h3>What it prints</h3><p>Input: <code>10</code><br><code>3 8 12 17 21 29 34 40 47 55</code><br><code>34</code></p><pre class="out" tabindex="0">34 is at position 6 (looked at 4 numbers)
+</pre><h3>Test it</h3><div class="scroll" tabindex="0" role="group" aria-label="Test inputs"><table><thead><tr><th>Input</th><th>Output</th><th>What this tests</th></tr></thead><tbody><tr><td><code>10</code><br><code>3 8 12 17 21 29 34 40 47 55</code><br><code>21</code></td><td><code>21 is at position 4 (looked at 1 numbers)</code></td><td>best case: the first look is right</td></tr><tr><td><code>10</code><br><code>3 8 12 17 21 29 34 40 47 55</code><br><code>30</code></td><td><code>30 is not in the array (looked at 4 numbers)</code></td><td>not in the array</td></tr><tr><td><code>5</code><br><code>4 4 4 4 4</code><br><code>4</code></td><td><code>4 is at position 2 (looked at 1 numbers)</code></td><td>equal numbers: it finds one of them, not always the first</td></tr><tr><td><code>1</code><br><code>7</code><br><code>7</code></td><td><code>7 is at position 0 (looked at 1 numbers)</code></td><td>one number</td></tr><tr><td><code>0</code><br><code>5</code></td><td><code>5 is not in the array (looked at 0 numbers)</code></td><td>empty array</td></tr><tr><td><code>3</code><br><code>5 2 9</code><br><code>2</code></td><td><code>Wrong input: the numbers must be sorted</code></td><td>wrong input: not sorted</td></tr></tbody></table></div><h3>Common mistakes</h3><ul><li>Using it on an array that is not sorted. The answer can be wrong.</li><li>Writing <code>while (lo &lt; hi)</code>. Then the program stops when one number is left and does not test it: in 1 2 3 it does not find 1 and 3.</li><li>Writing <code>lo = mid</code> or <code>hi = mid</code>. The loop can run forever. Use <code>mid + 1</code> and <code>mid - 1</code>.</li><li>Writing <code>mid = (lo + hi) / 2</code>. For very large positions lo + hi can be too big for <code>int</code>.</li></ul></section>
+<section class="program"><h2 id="c-interpolation-search">Interpolation search</h2><p>Input: n, then n sorted numbers, then the number to search. It is good when the numbers grow evenly.</p><p class="no-print"><a class="action" href="code/interpolation_search.c" download>Download interpolation_search.c</a></p><div class="code-wrap"><button type=button class=copy>Copy</button><pre tabindex="0"><code><span class="cm">/* Interpolation search: guess the place from the value. */</span>
+<span class="kw">#include &lt;stdio.h&gt;</span>
+<span class="kw">#define MAX 1000</span>
+
+<span class="kw">static</span> <span class="kw">int</span> interpolation_search(<span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">int</span> n, <span class="kw">int</span> key,
+                                <span class="kw">int</span> *looks)
+{
+    <span class="kw">int</span> lo = <span class="nu">0</span>, hi = n - <span class="nu">1</span>;
+
+    *looks = <span class="nu">0</span>;
+    <span class="kw">while</span> (lo &lt;= hi &amp;&amp; key &gt;= a[lo] &amp;&amp; key &lt;= a[hi]) {
+        <span class="kw">int</span> pos = lo;
+        <span class="kw">if</span> (a[hi] != a[lo])             <span class="cm">/* do not divide by zero */</span>
+            pos = lo + (<span class="kw">int</span>)(((<span class="kw">long</span> <span class="kw">long</span>)key - a[lo]) * (hi - lo)
+                             / ((<span class="kw">long</span> <span class="kw">long</span>)a[hi] - a[lo]));
+        (*looks)++;
+        <span class="kw">if</span> (a[pos] == key)
+            <span class="kw">return</span> pos;
+        <span class="kw">if</span> (a[pos] &lt; key)
+            lo = pos + <span class="nu">1</span>;
+        <span class="kw">else</span>
+            hi = pos - <span class="nu">1</span>;
+    }
+    <span class="kw">return</span> -<span class="nu">1</span>;
+}
+
+<span class="kw">int</span> main(<span class="kw">void</span>)
+{
+    <span class="kw">int</span> a[MAX + <span class="nu">1</span>], n, key, looks;
+
+    <span class="kw">if</span> (scanf(<span class="st">"%d"</span>, &amp;n) != <span class="nu">1</span> || n &lt; <span class="nu">0</span> || n &gt; MAX) {
+        printf(<span class="st">"Wrong input: n must be from 0 to %d\n"</span>, MAX);
+        <span class="kw">return</span> <span class="nu">1</span>;
+    }
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; n; i++)
+        <span class="kw">if</span> (scanf(<span class="st">"%d"</span>, &amp;a[i]) != <span class="nu">1</span> || (i &gt; <span class="nu">0</span> &amp;&amp; a[i] &lt; a[i - <span class="nu">1</span>])) {
+            printf(<span class="st">"Wrong input: type %d sorted numbers\n"</span>, n);
+            <span class="kw">return</span> <span class="nu">1</span>;
+        }
+    <span class="kw">if</span> (scanf(<span class="st">"%d"</span>, &amp;key) != <span class="nu">1</span>) {
+        printf(<span class="st">"Wrong input: type the number to search\n"</span>);
+        <span class="kw">return</span> <span class="nu">1</span>;
+    }
+    <span class="kw">int</span> pos = interpolation_search(a, n, key, &amp;looks);
+    <span class="kw">if</span> (pos &gt;= <span class="nu">0</span>)
+        printf(<span class="st">"%d is at position %d"</span>, key, pos);
+    <span class="kw">else</span>
+        printf(<span class="st">"%d is not in the array"</span>, key);
+    printf(<span class="st">" (looked at %d numbers)\n"</span>, looks);
+    <span class="kw">return</span> <span class="nu">0</span>;
+}</code></pre></div><h3>What it prints</h3><p>Input: <code>10</code><br><code>2 4 7 15 22 40 58 71 90 99</code><br><code>22</code></p><pre class="out" tabindex="0">22 is at position 4 (looked at 3 numbers)
+</pre><h3>Test it</h3><div class="scroll" tabindex="0" role="group" aria-label="Test inputs"><table><thead><tr><th>Input</th><th>Output</th><th>What this tests</th></tr></thead><tbody><tr><td><code>10</code><br><code>10 20 30 40 50 60 70 80 90 100</code><br><code>80</code></td><td><code>80 is at position 7 (looked at 1 numbers)</code></td><td>even steps: the first look is right</td></tr><tr><td><code>8</code><br><code>1 2 3 4 5 6 7 1000</code><br><code>7</code></td><td><code>7 is at position 6 (looked at 7 numbers)</code></td><td>one very large number: a bad case, 7 looks</td></tr><tr><td><code>5</code><br><code>6 6 6 6 6</code><br><code>6</code></td><td><code>6 is at position 0 (looked at 1 numbers)</code></td><td>equal numbers: no division by zero</td></tr><tr><td><code>5</code><br><code>1 3 5 7 9</code><br><code>4</code></td><td><code>4 is not in the array (looked at 1 numbers)</code></td><td>not in the array</td></tr><tr><td><code>5</code><br><code>1 3 5 7 9</code><br><code>20</code></td><td><code>20 is not in the array (looked at 0 numbers)</code></td><td>larger than all numbers: no look is needed</td></tr><tr><td><code>0</code><br><code>5</code></td><td><code>5 is not in the array (looked at 0 numbers)</code></td><td>empty array</td></tr></tbody></table></div><h3>Common mistakes</h3><ul><li>Forgetting the case a[lo] = a[hi]. Then the program divides by zero.</li><li>Forgetting the test <code>key &gt;= a[lo] &amp;&amp; key &lt;= a[hi]</code>. The guess can be outside the array.</li><li>Multiplying two <code>int</code> values without <code>long long</code>. The product can be too large.</li></ul></section>
+<section class="program"><h2 id="c-hash-open">Hash table with open addressing</h2><p>Input: method (1 = linear, 2 = quadratic, 3 = double hashing), table size m, number of keys, the keys, and one key to search. h(k) = k mod m.</p><p class="no-print"><a class="action" href="code/hash_open.c" download>Download hash_open.c</a></p><div class="code-wrap"><button type=button class=copy>Copy</button><pre tabindex="0"><code><span class="cm">/* Hash table with open addressing: linear probing, quadratic probing
+   or double hashing. The keys are whole numbers &gt;= 0. */</span>
+<span class="kw">#include &lt;stdio.h&gt;</span>
+<span class="kw">#define MAX 100</span>
+<span class="kw">#define EMPTY -1</span>
+
+<span class="cm">/* The slot of try number i for this key. */</span>
+<span class="kw">static</span> <span class="kw">int</span> slot(<span class="kw">int</span> key, <span class="kw">int</span> i, <span class="kw">int</span> m, <span class="kw">int</span> method)
+{
+    <span class="kw">int</span> h = key % m;
+    <span class="kw">if</span> (method == <span class="nu">1</span>)
+        <span class="kw">return</span> (h + i) % m;                     <span class="cm">/* linear */</span>
+    <span class="kw">if</span> (method == <span class="nu">2</span>)
+        <span class="kw">return</span> (h + i * i) % m;                 <span class="cm">/* quadratic */</span>
+    <span class="kw">return</span> (h + i * (<span class="nu">1</span> + key % (m - <span class="nu">1</span>))) % m;   <span class="cm">/* double hashing */</span>
+}
+
+<span class="cm">/* Returns the slot of the new key, or -1 if no slot was found. */</span>
+<span class="kw">static</span> <span class="kw">int</span> insert(<span class="kw">int</span> table[], <span class="kw">int</span> m, <span class="kw">int</span> method, <span class="kw">int</span> key)
+{
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; m; i++) {
+        <span class="kw">int</span> s = slot(key, i, m, method);
+        <span class="kw">if</span> (table[s] == EMPTY) {
+            table[s] = key;
+            <span class="kw">return</span> s;
+        }
+    }
+    <span class="kw">return</span> -<span class="nu">1</span>;
+}
+
+<span class="cm">/* Returns the slot of the key, or -1 if it is not in the table. */</span>
+<span class="kw">static</span> <span class="kw">int</span> search(<span class="kw">const</span> <span class="kw">int</span> table[], <span class="kw">int</span> m, <span class="kw">int</span> method, <span class="kw">int</span> key)
+{
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; m; i++) {
+        <span class="kw">int</span> s = slot(key, i, m, method);
+        <span class="kw">if</span> (table[s] == key)
+            <span class="kw">return</span> s;
+        <span class="kw">if</span> (table[s] == EMPTY)
+            <span class="kw">return</span> -<span class="nu">1</span>;                          <span class="cm">/* it cannot be later */</span>
+    }
+    <span class="kw">return</span> -<span class="nu">1</span>;
+}
+
+<span class="kw">int</span> main(<span class="kw">void</span>)
+{
+    <span class="kw">int</span> table[MAX], m, method, n, key;
+
+    <span class="kw">if</span> (scanf(<span class="st">"%d %d %d"</span>, &amp;method, &amp;m, &amp;n) != <span class="nu">3</span> || method &lt; <span class="nu">1</span>
+        || method &gt; <span class="nu">3</span> || m &lt; <span class="nu">2</span> || m &gt; MAX || n &lt; <span class="nu">0</span>) {
+        printf(<span class="st">"Wrong input: method 1-3, table size 2-%d, n\n"</span>, MAX);
+        <span class="kw">return</span> <span class="nu">1</span>;
+    }
+    <span class="kw">for</span> (<span class="kw">int</span> s = <span class="nu">0</span>; s &lt; m; s++)
+        table[s] = EMPTY;
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; n; i++) {
+        <span class="kw">if</span> (scanf(<span class="st">"%d"</span>, &amp;key) != <span class="nu">1</span> || key &lt; <span class="nu">0</span>) {
+            printf(<span class="st">"Wrong input: the keys must be 0 or larger\n"</span>);
+            <span class="kw">return</span> <span class="nu">1</span>;
+        }
+        <span class="kw">int</span> s = insert(table, m, method, key);
+        <span class="kw">if</span> (s &gt;= <span class="nu">0</span>)
+            printf(<span class="st">"%d -&gt; slot %d\n"</span>, key, s);
+        <span class="kw">else</span>
+            printf(<span class="st">"%d -&gt; no free slot found\n"</span>, key);
+    }
+    <span class="kw">if</span> (scanf(<span class="st">"%d"</span>, &amp;key) == <span class="nu">1</span> &amp;&amp; key &gt;= <span class="nu">0</span>) {
+        <span class="kw">int</span> s = search(table, m, method, key);
+        <span class="kw">if</span> (s &gt;= <span class="nu">0</span>)
+            printf(<span class="st">"Search %d: found in slot %d\n"</span>, key, s);
+        <span class="kw">else</span>
+            printf(<span class="st">"Search %d: not found\n"</span>, key);
+    }
+    <span class="kw">return</span> <span class="nu">0</span>;
+}</code></pre></div><h3>What it prints</h3><p>Input: <code>1 11 6</code><br><code>22 35 46 13 57 8</code><br><code>13</code></p><pre class="out" tabindex="0">22 -&gt; slot 0
+35 -&gt; slot 2
+46 -&gt; slot 3
+13 -&gt; slot 4
+57 -&gt; slot 5
+8 -&gt; slot 8
+Search 13: found in slot 4
+</pre><h3>Test it</h3><div class="scroll" tabindex="0" role="group" aria-label="Test inputs"><table><thead><tr><th>Input</th><th>Output</th><th>What this tests</th></tr></thead><tbody><tr><td><code>2 11 6</code><br><code>22 35 46 13 57 8</code><br><code>57</code></td><td><code>22 -&gt; slot 0</code><br><code>35 -&gt; slot 2</code><br><code>46 -&gt; slot 3</code><br><code>13 -&gt; slot 6</code><br><code>57 -&gt; slot 7</code><br><code>8 -&gt; slot 8</code><br><code>Search 57: found in slot 7</code></td><td>quadratic probing</td></tr><tr><td><code>3 11 6</code><br><code>22 35 46 13 57 8</code><br><code>57</code></td><td><code>22 -&gt; slot 0</code><br><code>35 -&gt; slot 2</code><br><code>46 -&gt; slot 9</code><br><code>13 -&gt; slot 6</code><br><code>57 -&gt; slot 10</code><br><code>8 -&gt; slot 8</code><br><code>Search 57: found in slot 10</code></td><td>double hashing</td></tr><tr><td><code>1 5 5</code><br><code>5 10 15 20 25</code><br><code>30</code></td><td><code>5 -&gt; slot 0</code><br><code>10 -&gt; slot 1</code><br><code>15 -&gt; slot 2</code><br><code>20 -&gt; slot 3</code><br><code>25 -&gt; slot 4</code><br><code>Search 30: not found</code></td><td>full table, the key is not there</td></tr><tr><td><code>2 7 5</code><br><code>0 7 14 21 28</code><br><code>28</code></td><td><code>0 -&gt; slot 0</code><br><code>7 -&gt; slot 1</code><br><code>14 -&gt; slot 4</code><br><code>21 -&gt; slot 2</code><br><code>28 -&gt; no free slot found</code><br><code>Search 28: not found</code></td><td>quadratic probing does not reach every slot</td></tr><tr><td><code>1 5 0</code><br><code>3</code></td><td><code>Search 3: not found</code></td><td>empty table</td></tr><tr><td><code>1 7 2</code><br><code>4 -4</code></td><td><code>4 -&gt; slot 4</code><br><code>Wrong input: the keys must be 0 or larger</code></td><td>wrong input: a negative key</td></tr></tbody></table></div><h3>Common mistakes</h3><ul><li>Forgetting to fill the table with EMPTY. A local array has unknown values, and a global one is full of zeros. 0 is a real key.</li><li>Deleting a key by writing EMPTY into its slot. Then <code>search</code> stops too early and does not find keys behind it. Use a special value &quot;deleted&quot;.</li><li>Using 0 as the step of double hashing. Then all tries are the same slot. That is why we add 1.</li></ul></section>
+<section class="program"><h2 id="c-hash-chain">Hash table with chaining</h2><p>Input: commands. <code>i 15</code> inserts 15, <code>s 15</code> searches it, <code>d 15</code> deletes it. At the end the program prints all lists. The table has 7 slots.</p><p class="no-print"><a class="action" href="code/hash_chain.c" download>Download hash_chain.c</a></p><div class="code-wrap"><button type=button class=copy>Copy</button><pre tabindex="0"><code><span class="cm">/* Hash table with chaining: each slot has a linked list. */</span>
+<span class="kw">#include &lt;stdio.h&gt;</span>
+<span class="kw">#include &lt;stdlib.h&gt;</span>
+<span class="kw">#define M 7</span>
+
+<span class="kw">struct</span> node {
+    <span class="kw">int</span> key;
+    <span class="kw">struct</span> node *next;
+};
+
+<span class="kw">static</span> <span class="kw">struct</span> node *table[M];       <span class="cm">/* global: all pointers are NULL */</span>
+
+<span class="kw">static</span> <span class="kw">int</span> hash(<span class="kw">int</span> key)
+{
+    <span class="kw">int</span> h = key % M;
+    <span class="kw">return</span> h &lt; <span class="nu">0</span> ? h + M : h;       <span class="cm">/* also right for negative keys */</span>
+}
+
+<span class="kw">static</span> <span class="kw">struct</span> node *search(<span class="kw">int</span> key)
+{
+    <span class="kw">struct</span> node *p = table[hash(key)];
+    <span class="kw">while</span> (p != <span class="kw">NULL</span> &amp;&amp; p-&gt;key != key)
+        p = p-&gt;next;
+    <span class="kw">return</span> p;
+}
+
+<span class="kw">static</span> <span class="kw">void</span> insert(<span class="kw">int</span> key)
+{
+    <span class="kw">if</span> (search(key) != <span class="kw">NULL</span>)
+        <span class="kw">return</span>;                     <span class="cm">/* it is there already */</span>
+    <span class="kw">struct</span> node *p = malloc(<span class="kw">sizeof</span> *p);
+    <span class="kw">if</span> (p == <span class="kw">NULL</span>) {
+        printf(<span class="st">"Not enough memory\n"</span>);
+        exit(<span class="nu">1</span>);
+    }
+    p-&gt;key = key;
+    p-&gt;next = table[hash(key)];     <span class="cm">/* new node at the front */</span>
+    table[hash(key)] = p;
+}
+
+<span class="kw">static</span> <span class="kw">int</span> delete_key(<span class="kw">int</span> key)
+{
+    <span class="kw">struct</span> node **link = &amp;table[hash(key)];
+    <span class="kw">while</span> (*link != <span class="kw">NULL</span> &amp;&amp; (*link)-&gt;key != key)
+        link = &amp;(*link)-&gt;next;
+    <span class="kw">if</span> (*link == <span class="kw">NULL</span>)
+        <span class="kw">return</span> <span class="nu">0</span>;
+    <span class="kw">struct</span> node *old = *link;
+    *link = old-&gt;next;
+    free(old);
+    <span class="kw">return</span> <span class="nu">1</span>;
+}
+
+<span class="kw">int</span> main(<span class="kw">void</span>)
+{
+    <span class="kw">char</span> command;
+    <span class="kw">int</span> key;
+
+    <span class="kw">while</span> (scanf(<span class="st">" %c %d"</span>, &amp;command, &amp;key) == <span class="nu">2</span>) {
+        <span class="kw">if</span> (command == <span class="st">'i'</span>)
+            insert(key);
+        <span class="kw">else</span> <span class="kw">if</span> (command == <span class="st">'d'</span>)
+            printf(<span class="st">"Delete %d: %s\n"</span>, key,
+                   delete_key(key) ? <span class="st">"done"</span> : <span class="st">"not found"</span>);
+        <span class="kw">else</span> <span class="kw">if</span> (command == <span class="st">'s'</span>)
+            printf(<span class="st">"Search %d: %s\n"</span>, key,
+                   search(key) != <span class="kw">NULL</span> ? <span class="st">"found"</span> : <span class="st">"not found"</span>);
+        <span class="kw">else</span>
+            printf(<span class="st">"Unknown command %c\n"</span>, command);
+    }
+    <span class="kw">for</span> (<span class="kw">int</span> s = <span class="nu">0</span>; s &lt; M; s++) {
+        printf(<span class="st">"%d:"</span>, s);
+        <span class="kw">while</span> (table[s] != <span class="kw">NULL</span>) {      <span class="cm">/* print and free the list */</span>
+            <span class="kw">struct</span> node *p = table[s];
+            printf(<span class="st">" %d"</span>, p-&gt;key);
+            table[s] = p-&gt;next;
+            free(p);
+        }
+        printf(<span class="st">"\n"</span>);
+    }
+    <span class="kw">return</span> <span class="nu">0</span>;
+}</code></pre></div><h3>What it prints</h3><p>Input: <code>i 15</code><br><code>i 22</code><br><code>i 9</code><br><code>i 29</code><br><code>s 22</code><br><code>d 15</code><br><code>s 15</code></p><p class="eof"><b>This program reads until the end of the input.</b> After the last line press Enter, then Ctrl+D (Linux, Mac) or Ctrl+Z and Enter (Windows). Before that it waits and prints nothing or only a part.</p><pre class="out" tabindex="0">Search 22: found
+Delete 15: done
+Search 15: not found
+0:
+1: 29 22
+2: 9
+3:
+4:
+5:
+6:
+</pre><h3>Test it</h3><div class="scroll" tabindex="0" role="group" aria-label="Test inputs"><table><thead><tr><th>Input</th><th>Output</th><th>What this tests</th></tr></thead><tbody><tr><td><code>i 3</code><br><code>i 3</code></td><td><code>0:</code><br><code>1:</code><br><code>2:</code><br><code>3: 3</code><br><code>4:</code><br><code>5:</code><br><code>6:</code></td><td>the same key two times: it is stored once</td></tr><tr><td><code>d 5</code><br><code>s 5</code></td><td><code>Delete 5: not found</code><br><code>Search 5: not found</code><br><code>0:</code><br><code>1:</code><br><code>2:</code><br><code>3:</code><br><code>4:</code><br><code>5:</code><br><code>6:</code></td><td>delete and search in an empty table</td></tr><tr><td><code>i 1</code><br><code>i 8</code><br><code>i 15</code><br><code>d 8</code></td><td><code>Delete 8: done</code><br><code>0:</code><br><code>1: 15 1</code><br><code>2:</code><br><code>3:</code><br><code>4:</code><br><code>5:</code><br><code>6:</code></td><td>delete in the middle of a list</td></tr><tr><td><code>i -3</code><br><code>s -3</code></td><td><code>Search -3: found</code><br><code>0:</code><br><code>1:</code><br><code>2:</code><br><code>3:</code><br><code>4: -3</code><br><code>5:</code><br><code>6:</code></td><td>a negative key</td></tr><tr><td><code>x 4</code></td><td><code>Unknown command x</code><br><code>0:</code><br><code>1:</code><br><code>2:</code><br><code>3:</code><br><code>4:</code><br><code>5:</code><br><code>6:</code></td><td>unknown command</td></tr></tbody></table></div><h3>Common mistakes</h3><ul><li>Losing the rest of the list when a node is deleted. First connect the node before it with the node after it, then call <code>free</code>.</li><li>Using <code>key % M</code> for a negative key. In C the result is negative, and <code>table[-3]</code> is outside the array.</li><li>Forgetting to free the lists at the end.</li></ul></section>
+</section><section class="panel" id="practise" data-panel="practise" role=tabpanel aria-labelledby=tab-practise><details class="more" id="model-answers"><summary>How to write a 5 mark and a 10 mark answer</summary><div class="box"><b>The marks here are a suggestion</b><p>Each university decides its own marks. The points are the ones that a teacher usually looks for.</p>
+</div>
+<p><strong>&quot;Insert these keys into a hash table&quot; (5 marks).</strong> Write h(k) for <strong>every</strong> key first. Then make one line for each key: which slots you try and where it goes. At the end draw the table. Look at <a href="#searching-q26">question 26</a>.</p>
+<p><strong>&quot;Explain hashing&quot; (10 marks).</strong> Definition and collision (2), chaining (1–2), three kinds of probing with one example each (4), load factor (2). Look at <a href="#searching-q27">question 27</a>.</p>
+<p><strong>&quot;Derive the time of binary search&quot; (5 marks).</strong> The key step: after k looks at most n/2<sup>k</sup> numbers are left.</p>
+</details><h2 class="sr">Questions</h2><div class="filters no-print"><label for="f-kind">Type<select id="f-kind"><option value="">All types</option><option value="mcq">Multiple choice</option><option value="num">Numerical problem</option><option value="trace">Trace by hand</option><option value="output">Find the output</option><option value="error">Find the mistake</option><option value="code">Write a program</option><option value="e2">Exam question, 2 marks</option><option value="e5">Exam question, 5 marks</option><option value="e10">Exam question, 10 marks</option></select></label><label for="f-state">Show<select id="f-state"><option value="">All</option><option value="new">Not done</option><option value="wrong">To revise</option><option value="right">Right</option></select></label><span id="f-count" aria-live="polite"></span></div><p id="f-none" class="notice" hidden>No question fits. Choose "All".</p><article class="question" id="searching-q1" data-kind="mcq" data-marks="1" data-group="mcq" data-key="a"><h3>Question 1 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Which condition is necessary for binary search?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="searching-q1" value="a"><span>(a) the array is sorted</span></label><label class="opt"><input type="radio" name="searching-q1" value="b"><span>(b) n is a power of 2</span></label><label class="opt"><input type="radio" name="searching-q1" value="c"><span>(c) all numbers are different</span></label><label class="opt"><input type="radio" name="searching-q1" value="d"><span>(d) the numbers are positive</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (a) the array is sorted</b></p><div class=""><p>We throw away one half after each look. This is right only if the array is sorted.</p>
+</div><a class="ref" href="#binary">Read: Binary search</a></details></article><article class="question" id="searching-q2" data-kind="fill" data-marks="2" data-group="num" data-key="7"><h3>Question 2 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>How many numbers does binary search look at, at most, in a sorted array with 100 numbers?</p>
+<form novalidate><div class="fill"><label for="searching-q2-in">Your answer</label><input id="searching-q2-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 7</b></p><div class=""><p>⌊log<sub>2</sub> 100⌋ + 1 = 6 + 1 = 7. The rest is 100, 50, 25, 12, 6, 3, 1.</p>
+</div><a class="ref" href="#binary">Read: Binary search</a></details></article><article class="question" id="searching-q3" data-kind="fill" data-marks="3" data-group="trace" data-key="3, 5, 4"><h3>Question 3 · Trace by hand · 3 marks <span class="q-state"></span></h3><p>Binary search for 17 in 2 5 9 14 17 23 31. Write the values of mid (positions from 0), with commas.</p>
+<form novalidate><div class="fill"><label for="searching-q3-in">Your answer</label><input id="searching-q3-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 3, 5, 4</b></p><div class=""><p>lo = 0, hi = 6: mid = 3, a[3] = 14 &lt; 17. lo = 4: mid = 5, a[5] = 23 &gt; 17. hi = 4: mid = 4, a[4] = 17. Found.</p>
+</div><a class="ref" href="#binary">Read: Binary search</a></details></article><article class="question" id="searching-q4" data-kind="fill" data-marks="3" data-group="trace" data-key="3, 5, 4"><h3>Question 4 · Trace by hand · 3 marks <span class="q-state"></span></h3><p>Binary search for 10 in 1 4 6 8 11 15 20 22 (positions 0 to 7). Write the values of mid until the search stops, with commas.</p>
+<form novalidate><div class="fill"><label for="searching-q4-in">Your answer</label><input id="searching-q4-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 3, 5, 4</b></p><div class=""><p>mid = 3: 8 &lt; 10, lo = 4. mid = 5: 15 &gt; 10, hi = 4. mid = 4: 11 &gt; 10, hi = 3. Now lo &gt; hi: 10 is not there.</p>
+</div><a class="ref" href="#binary">Read: Binary search</a></details></article><article class="question" id="searching-q5" data-kind="mcq" data-marks="1" data-group="mcq" data-key="a"><h3>Question 5 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>What is the best case of binary search?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="searching-q5" value="a"><span>(a) the key is at the first position of mid: 1 look</span></label><label class="opt"><input type="radio" name="searching-q5" value="b"><span>(b) the key is at the last position: 1 look</span></label><label class="opt"><input type="radio" name="searching-q5" value="c"><span>(c) the key is not in the array: 0 looks</span></label><label class="opt"><input type="radio" name="searching-q5" value="d"><span>(d) the key is at position 0: 1 look</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (a) the key is at the first position of mid: 1 look</b></p><div class=""><p>The first look is at the middle.</p>
+</div><a class="ref" href="#binary">Read: Binary search</a></details></article><article class="question" id="searching-q6" data-kind="mcq" data-marks="1" data-group="mcq" data-key="c"><h3>Question 6 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Why do we not use binary search on a linked list?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="searching-q6" value="a"><span>(a) The nodes have no value.</span></label><label class="opt"><input type="radio" name="searching-q6" value="b"><span>(b) A linked list cannot be sorted.</span></label><label class="opt"><input type="radio" name="searching-q6" value="c"><span>(c) Going to the middle needs Θ(n) steps.</span></label><label class="opt"><input type="radio" name="searching-q6" value="d"><span>(d) It would need a second list.</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (c) Going to the middle needs Θ(n) steps.</b></p><div class=""><p>A list has no direct jump to a position. We must walk from node to node.</p>
+</div><a class="ref" href="#binary">Read: Binary search</a></details></article><article class="question" id="searching-q7" data-kind="fill" data-marks="2" data-group="num" data-key="4"><h3>Question 7 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>Interpolation search: A = 10 20 30 40 50 60 70, lo = 0, hi = 6, key = 50. What is pos?</p>
+<form novalidate><div class="fill"><label for="searching-q7-in">Your answer</label><input id="searching-q7-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 4</b></p><div class=""><p>0 + (50 - 10) · (6 - 0)/(70 - 10) = 40 · 6/60 = 4.</p>
+</div><a class="ref" href="#interpolation">Read: Interpolation search</a></details></article><article class="question" id="searching-q8" data-kind="mcq" data-marks="1" data-group="mcq" data-key="a"><h3>Question 8 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>For which sorted array is interpolation search <strong>slow</strong> when we search 6?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="searching-q8" value="a"><span>(a) 1 2 3 4 5 6 900</span></label><label class="opt"><input type="radio" name="searching-q8" value="b"><span>(b) 1 2 3 4 5 6 7 8</span></label><label class="opt"><input type="radio" name="searching-q8" value="c"><span>(c) 5 10 15 20 25 30</span></label><label class="opt"><input type="radio" name="searching-q8" value="d"><span>(d) 2 4 6 8 10</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (a) 1 2 3 4 5 6 900</b></p><div class=""><p>The large last number makes pos very small every time. The search goes one step at a time.</p>
+</div><a class="ref" href="#interpolation">Read: Interpolation search</a></details></article><article class="question" id="searching-q9" data-kind="fill" data-marks="2" data-group="num" data-key="9"><h3>Question 9 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>h(k) = k mod 13. What is h(100)?</p>
+<form novalidate><div class="fill"><label for="searching-q9-in">Your answer</label><input id="searching-q9-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 9</b></p><div class=""><p>100 = 7 × 13 + 9.</p>
+</div><a class="ref" href="#hash-idea">Read: The idea of hashing</a></details></article><article class="question" id="searching-q10" data-kind="mcq" data-marks="1" data-group="mcq" data-key="d"><h3>Question 10 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>The keys are 10, 20, 30, 40, 50. Which table size spreads them best with h(k) = k mod m?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="searching-q10" value="a"><span>(a) m = 20</span></label><label class="opt"><input type="radio" name="searching-q10" value="b"><span>(b) m = 10</span></label><label class="opt"><input type="radio" name="searching-q10" value="c"><span>(c) m = 5</span></label><label class="opt"><input type="radio" name="searching-q10" value="d"><span>(d) m = 7</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (d) m = 7</b></p><div class=""><p>mod 7 gives 3, 6, 2, 5, 1: all different. mod 10 and mod 5 give 0 for every key. mod 20 gives only 10 and 0.</p>
+</div><a class="ref" href="#hash-idea">Read: The idea of hashing</a></details></article><article class="question" id="searching-q11" data-kind="fill" data-marks="2" data-group="num" data-key="4"><h3>Question 11 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>A hash table with chaining has 50 slots and 200 keys. What is the load factor?</p>
+<form novalidate><div class="fill"><label for="searching-q11-in">Your answer</label><input id="searching-q11-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 4</b></p><div class=""><p>200/50 = 4. With chaining the load factor can be more than 1.</p>
+</div><a class="ref" href="#chaining">Read: Chaining</a></details></article><article class="question" id="searching-q12" data-kind="fill" data-marks="2" data-group="num" data-key="3"><h3>Question 12 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>h(k) = k mod 5. Insert 12, 7, 22, 9, 3. How many keys are in the longest list?</p>
+<form novalidate><div class="fill"><label for="searching-q12-in">Your answer</label><input id="searching-q12-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 3</b></p><div class=""><p>12, 7 and 22 go to slot 2. 9 goes to slot 4, 3 goes to slot 3.</p>
+</div><a class="ref" href="#chaining">Read: Chaining</a></details></article><article class="question" id="searching-q13" data-kind="fill" data-marks="3" data-group="trace" data-key="3, 4, 5, 6"><h3>Question 13 · Trace by hand · 3 marks <span class="q-state"></span></h3><p>Linear probing, m = 7, h(k) = k mod 7. Insert 10, 17, 3, 24 in this order. Write the slot of each key, with commas.</p>
+<form novalidate><div class="fill"><label for="searching-q13-in">Your answer</label><input id="searching-q13-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 3, 4, 5, 6</b></p><div class=""><p>All four have h = 3. 10 → 3. 17: 3 is used → 4. 3: 3, 4 are used → 5. 24: 3, 4, 5 are used → 6. This is a cluster.</p>
+</div><a class="ref" href="#open">Read: Open addressing</a></details></article><article class="question" id="searching-q14" data-kind="fill" data-marks="3" data-group="trace" data-key="5, 6, 9, 3"><h3>Question 14 · Trace by hand · 3 marks <span class="q-state"></span></h3><p>Quadratic probing, m = 11, h(k) = k mod 11, tries h + i<sup>2</sup>. Insert 5, 16, 27, 38. Write the slot of each key, with commas.</p>
+<form novalidate><div class="fill"><label for="searching-q14-in">Your answer</label><input id="searching-q14-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 5, 6, 9, 3</b></p><div class=""><p>All have h = 5. 5 → 5. 16 → 5 + 1 = 6. 27: 6 is used, 5 + 4 = 9. 38: 6 and 9 are used, 5 + 9 = 14 mod 11 = 3.</p>
+</div><a class="ref" href="#open">Read: Open addressing</a></details></article><article class="question" id="searching-q15" data-kind="fill" data-marks="3" data-group="trace" data-key="3, 9, 10"><h3>Question 15 · Trace by hand · 3 marks <span class="q-state"></span></h3><p>Double hashing, m = 11, h1(k) = k mod 11, h2(k) = 1 + (k mod 10). Insert 14, 25, 36. Write the slot of each key, with commas.</p>
+<form novalidate><div class="fill"><label for="searching-q15-in">Your answer</label><input id="searching-q15-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 3, 9, 10</b></p><div class=""><p>All have h1 = 3. 14 → 3. 25: step 1 + 5 = 6, 3 + 6 = 9. 36: step 1 + 6 = 7, 3 + 7 = 10.</p>
+</div><a class="ref" href="#open">Read: Open addressing</a></details></article><article class="question" id="searching-q16" data-kind="mcq" data-marks="1" data-group="mcq" data-key="d"><h3>Question 16 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>What is <strong>primary clustering</strong>?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="searching-q16" value="a"><span>(a) two hash functions give the same value</span></label><label class="opt"><input type="radio" name="searching-q16" value="b"><span>(b) all keys are in one linked list</span></label><label class="opt"><input type="radio" name="searching-q16" value="c"><span>(c) the table has more keys than slots</span></label><label class="opt"><input type="radio" name="searching-q16" value="d"><span>(d) long blocks of used slots grow together with linear probing</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (d) long blocks of used slots grow together with linear probing</b></p><div class=""><p>Each key that falls into the block makes the block longer. So the next key falls into it more easily.</p>
+</div><a class="ref" href="#open">Read: Open addressing</a></details></article><article class="question" id="searching-q17" data-kind="mcq" data-marks="1" data-group="mcq" data-key="d"><h3>Question 17 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>A key is deleted from a table with open addressing. Why must its slot not become &quot;empty&quot;?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="searching-q17" value="a"><span>(a) The memory would be lost.</span></label><label class="opt"><input type="radio" name="searching-q17" value="b"><span>(b) The hash function would change.</span></label><label class="opt"><input type="radio" name="searching-q17" value="c"><span>(c) The load factor would be wrong.</span></label><label class="opt"><input type="radio" name="searching-q17" value="d"><span>(d) A later search could stop there and miss keys behind it.</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (d) A later search could stop there and miss keys behind it.</b></p><div class=""><p>Example with m = 7 and linear probing: 3 and 10 are in the slots 3 and 4. If slot 3 becomes empty, the search for 10 stops at slot 3.</p>
+</div><a class="ref" href="#open">Read: Open addressing</a></details></article><article class="question" id="searching-q18" data-kind="fill" data-marks="2" data-group="num" data-key="5"><h3>Question 18 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>The load factor of a table with open addressing is 0.8. How many tries does a search for a key that is <strong>not</strong> there need on average, at most (ideal case)?</p>
+<form novalidate><div class="fill"><label for="searching-q18-in">Your answer</label><input id="searching-q18-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 5</b></p><div class=""><p>1/(1 - α) = 1/0.2 = 5.</p>
+</div><a class="ref" href="#open">Read: Open addressing</a></details></article><article class="question" id="searching-q19" data-kind="mcq" data-marks="1" data-group="mcq" data-key="a"><h3>Question 19 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>m = 7 and quadratic probing with h + i<sup>2</sup>. How many <strong>different</strong> slots can one key try?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="searching-q19" value="a"><span>(a) 4</span></label><label class="opt"><input type="radio" name="searching-q19" value="b"><span>(b) 7</span></label><label class="opt"><input type="radio" name="searching-q19" value="c"><span>(c) 2</span></label><label class="opt"><input type="radio" name="searching-q19" value="d"><span>(d) 3</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (a) 4</b></p><div class=""><p>i<sup>2</sup> mod 7 is 0, 1, 4, 2, 2, 4, 1. That makes 4 different values: (7 + 1)/2.</p>
+</div><a class="ref" href="#open">Read: Open addressing</a></details></article><article class="question" id="searching-q20" data-kind="mcq" data-marks="1" data-group="mcq" data-key="a"><h3>Question 20 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>When is a hash table a <strong>bad</strong> choice?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="searching-q20" value="a"><span>(a) you often need all keys between 10 and 20 in sorted order</span></label><label class="opt"><input type="radio" name="searching-q20" value="b"><span>(b) many searches for exact keys</span></label><label class="opt"><input type="radio" name="searching-q20" value="c"><span>(c) a word list for a spell checker</span></label><label class="opt"><input type="radio" name="searching-q20" value="d"><span>(d) counting how often each word comes</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (a) you often need all keys between 10 and 20 in sorted order</b></p><div class=""><p>A hash table has no order. A sorted array or a balanced search tree is better here.</p>
+</div><a class="ref" href="#compare">Read: Which method?</a></details></article><article class="question" id="searching-q21" data-kind="fill" data-marks="2" data-group="error"><h3>Question 21 · Find the mistake · 2 marks <span class="q-state"></span></h3><p>This binary search can run forever. Find the mistake.</p>
+<pre tabindex="0"><code><span class="kw">while</span> (lo &lt;= hi) {
+    <span class="kw">int</span> mid = lo + (hi - lo) / <span class="nu">2</span>;
+    <span class="kw">if</span> (a[mid] == key)
+        <span class="kw">return</span> mid;
+    <span class="kw">if</span> (a[mid] &lt; key)
+        lo = mid;
+    <span class="kw">else</span>
+        hi = mid - <span class="nu">1</span>;
+}</code></pre>
+<details class="answer"><summary>Show the answer</summary><div class=""><p><code>lo = mid</code> must be <code>lo = mid + 1</code>. If lo = hi and a[mid] &lt; key, then mid = lo and <code>lo = mid</code> changes nothing. The loop never ends.</p>
+</div><a class="ref" href="#binary">Read: Binary search</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="searching-q22" data-kind="fill" data-marks="2" data-group="output" data-key="3 1"><h3>Question 22 · Find the output · 2 marks <span class="q-state"></span></h3><p>What does this program print?</p>
+<pre tabindex="0"><code><span class="kw">int</span> keys[] = {<span class="nu">15</span>, <span class="nu">28</span>, <span class="nu">41</span>, <span class="nu">7</span>}, slot[<span class="nu">13</span>];
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; <span class="nu">13</span>; i++)
+    slot[i] = <span class="nu">0</span>;
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; <span class="nu">4</span>; i++)
+    slot[keys[i] % <span class="nu">13</span>]++;
+printf(<span class="st">"%d %d"</span>, slot[<span class="nu">2</span>], slot[<span class="nu">7</span>]);</code></pre>
+<form novalidate><div class="fill"><label for="searching-q22-in">Your answer</label><input id="searching-q22-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 3 1</b></p><div class=""><p>15, 28 and 41 are all 2 mod 13. 7 mod 13 = 7.</p>
+</div><a class="ref" href="#hash-idea">Read: The idea of hashing</a></details></article><article class="question" id="searching-q23" data-kind="fill" data-marks="2" data-group="e2"><h3>Question 23 · Exam question, 2 marks <span class="q-state"></span></h3><p>What is a collision? Give an example with h(k) = k mod 10.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p>A collision happens when two different keys get the same slot. <em>(1 mark)</em> Example: h(23) = 3 and h(83) = 3. <em>(1 mark)</em></p>
+</div><a class="ref" href="#hash-idea">Read: The idea of hashing</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="searching-q24" data-kind="fill" data-marks="2" data-group="e2"><h3>Question 24 · Exam question, 2 marks <span class="q-state"></span></h3><p>Compare linear search and binary search.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p>Linear search works on every array and needs up to n comparisons: Θ(n). <em>(1 mark)</em> Binary search needs a sorted array and at most ⌊log<sub>2</sub> n⌋ + 1 looks: Θ(log n). <em>(1 mark)</em></p>
+</div><a class="ref" href="#binary">Read: Binary search</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="searching-q25" data-kind="fill" data-marks="5" data-group="e5"><h3>Question 25 · Exam question, 5 marks <span class="q-state"></span></h3><p>Write the algorithm of binary search and derive its time.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p><strong>Algorithm</strong> <em>(3 marks)</em>: lo = 0, hi = n - 1. While lo ≤ hi: mid = (lo + hi)/2 cut off. If A[mid] = key, return mid. If A[mid] &lt; key, lo = mid + 1, else hi = mid - 1. At the end return -1.</p>
+<p><strong>Time</strong> <em>(2 marks)</em>: after each look at most half of the numbers are left: n, n/2, n/4, … After k looks at most n/2<sup>k</sup> numbers are left. The search ends when less than 1 is left: 2<sup>k</sup> &gt; n. So k = ⌊log<sub>2</sub> n⌋ + 1. The time is Θ(log n) in the worst case and Θ(1) in the best case.</p>
+</div><a class="ref" href="#binary">Read: Binary search</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="searching-q26" data-kind="fill" data-marks="5" data-group="e5"><h3>Question 26 · Exam question, 5 marks <span class="q-state"></span></h3><p>Insert 28, 19, 15, 20, 33 into a table with m = 9 and h(k) = k mod 9, first with chaining, then with linear probing.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p>The slots are: 28 → 1, 19 → 1, 15 → 6, 20 → 2, 33 → 6. <em>(1 mark)</em></p>
+<p><strong>Chaining</strong> <em>(2 marks)</em>: slot 1: 28, 19. Slot 2: 20. Slot 6: 15, 33. (If a new key goes to the front of the list, the order is 19, 28 and 33, 15. Both are right.)</p>
+<figure><div class="tv-tab" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">Slot</th><th scope="col">List</th></tr></thead><tbody><tr><th scope="row" class="">0</th><td class="">–</td></tr><tr><th scope="row" class="">1</th><td class="">28 → 19</td></tr><tr><th scope="row" class="">2</th><td class="">20</td></tr><tr><th scope="row" class="">3</th><td class="">–</td></tr><tr><th scope="row" class="">4</th><td class="">–</td></tr><tr><th scope="row" class="">5</th><td class="">–</td></tr><tr><th scope="row" class="">6</th><td class="">15 → 33</td></tr><tr><th scope="row" class="">7</th><td class="">–</td></tr><tr><th scope="row" class="">8</th><td class="">–</td></tr></tbody></table></div><figcaption>The table with chaining.</figcaption></figure>
+<p><strong>Linear probing</strong> <em>(2 marks)</em>: 28 → 1. 19: 1 is used → 2. 15 → 6. 20: 2 is used → 3. 33: 6 is used → 7. Table: slot 1 = 28, 2 = 19, 3 = 20, 6 = 15, 7 = 33.</p>
+<figure><div class="tv-arr" role="img" aria-label="empty, 28, 19, 20, empty, empty, 15, 33, empty"><span class="tv-cells"><span class="tv-c "><small>0</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>1</small><b>28</b><i></i></span><span class="tv-c "><small>2</small><b>19</b><i></i></span><span class="tv-c "><small>3</small><b>20</b><i></i></span><span class="tv-c "><small>4</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>5</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>6</small><b>15</b><i></i></span><span class="tv-c "><small>7</small><b>33</b><i></i></span><span class="tv-c "><small>8</small><b>&nbsp;</b><i></i></span></span></div><figcaption>The table with linear probing.</figcaption></figure>
+</div><a class="ref" href="#open">Read: Open addressing</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="searching-q27" data-kind="fill" data-marks="10" data-group="e10"><h3>Question 27 · Exam question, 10 marks <span class="q-state"></span></h3><p>What is hashing? Explain chaining and the three kinds of open addressing with an example. What is the load factor and why is it important?</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p><strong>Hashing</strong> <em>(2 marks)</em>: a hash function h turns a key into a slot of a table. Insert, search and delete need Θ(1) on average. Two keys with the same slot are a collision.</p>
+<p><strong>Chaining</strong> <em>(1 mark)</em>: each slot has a linked list. m = 7, keys 9, 16, 23: all in the list of slot 2.</p>
+<p><strong>Open addressing</strong> <em>(4 marks)</em>: all keys are in the table, try number i looks at</p>
+<ul>
+<li>linear: (h + i) mod m. 9 → 2, 16 → 3, 23 → 4. Primary clustering.</li>
+<li>quadratic: (h + i<sup>2</sup>) mod m. 9 → 2, 16 → 3, 23 → 6. Secondary clustering.</li>
+<li>double hashing: (h1 + i · h2) mod m with h2 = 1 + (k mod 6). 9 → 2. 16: step 5, 2 + 5 = 7 mod 7 = 0. 23: step 6, 2 + 6 = 8 mod 7 = 1.</li>
+</ul>
+<p><strong>Load factor</strong> <em>(2 marks)</em>: α = n/m. Chaining needs Θ(1 + α) on average. With open addressing a search for a missing key needs at most 1/(1 - α) tries on average (ideal case): 2 for α = 0.5, but 10 for α = 0.9.</p>
+<p><strong>Rehashing</strong> <em>(1 mark)</em>: if α gets too large, make a larger table and insert all keys again.</p>
+</div><a class="ref" href="#open">Read: Open addressing</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="searching-q28" data-kind="fill" data-marks="5" data-group="code"><h3>Question 28 · Write a program · 5 marks <span class="q-state"></span></h3><p>Write a C function <code>int first_position(const int a[], int n, int key)</code> that returns the <strong>first</strong> position of key in a sorted array with equal numbers, or -1. It must need only Θ(log n) looks.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p>When we find the key, we remember the position and go on with the left side.</p>
+<pre tabindex="0"><code><span class="kw">int</span> first_position(<span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">int</span> n, <span class="kw">int</span> key)
+{
+    <span class="kw">int</span> lo = <span class="nu">0</span>, hi = n - <span class="nu">1</span>, answer = -<span class="nu">1</span>;
+    <span class="kw">while</span> (lo &lt;= hi) {
+        <span class="kw">int</span> mid = lo + (hi - lo) / <span class="nu">2</span>;
+        <span class="kw">if</span> (a[mid] == key) {
+            answer = mid;
+            hi = mid - <span class="nu">1</span>;
+        } <span class="kw">else</span> <span class="kw">if</span> (a[mid] &lt; key) {
+            lo = mid + <span class="nu">1</span>;
+        } <span class="kw">else</span> {
+            hi = mid - <span class="nu">1</span>;
+        }
+    }
+    <span class="kw">return</span> answer;
+}</code></pre>
+<p>Example: in 2 4 4 4 7 the first 4 is at position 1.</p>
+</div><a class="ref" href="#binary">Read: Binary search</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article></section><section class="panel" id="test" data-panel="test" role=tabpanel aria-labelledby=tab-test><h2 id="chapter-test">Chapter test</h2><p>10 questions. The site marks them. Your answers stay in this browser if you close the page.<noscript> JavaScript is switched off: the site cannot mark your answers. Open "Show the answer" below each question.</noscript> There is no time limit.</p><p class="test-bar"><span class="test-count">0 of 10 answered</span></p><div class="test-result" hidden></div><form novalidate><article class="question" id="searching-t1" data-kind="fill" data-marks="2" data-group="num" data-key="5"><h3>Question 1 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>How many numbers does binary search look at, at most, in a sorted array with 31 numbers?</p>
+<div class="fill"><label for="searching-t1-in">Your answer</label><input id="searching-t1-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 5</b></p><div class=""><p>⌊log<sub>2</sub> 31⌋ + 1 = 4 + 1 = 5.</p>
+</div><a class="ref" href="#binary">Read: Binary search</a></details></article><article class="question" id="searching-t2" data-kind="fill" data-marks="3" data-group="trace" data-key="2"><h3>Question 2 · Trace by hand · 3 marks <span class="q-state"></span></h3><p>Binary search for 8 in 3 5 8 12 19 (positions 0 to 4). Write the values of mid, with commas.</p>
+<div class="fill"><label for="searching-t2-in">Your answer</label><input id="searching-t2-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 2</b></p><div class=""><p>mid = 2 and a[2] = 8. The first look is right.</p>
+</div><a class="ref" href="#binary">Read: Binary search</a></details></article><article class="question" id="searching-t3" data-kind="mcq" data-marks="1" data-group="mcq" data-key="d"><h3>Question 3 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>What is the worst case of a search in a hash table?</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="searching-t3" value="a"><span>(a) Θ(n<sup>2</sup>)</span></label><label class="opt"><input type="radio" name="searching-t3" value="b"><span>(b) Θ(log n)</span></label><label class="opt"><input type="radio" name="searching-t3" value="c"><span>(c) Θ(1)</span></label><label class="opt"><input type="radio" name="searching-t3" value="d"><span>(d) Θ(n)</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (d) Θ(n)</b></p><div class=""><p>All keys can have the same slot. Then we search in one long list or one long block.</p>
+</div><a class="ref" href="#ways">Read: Three ways to search</a></details></article><article class="question" id="searching-t4" data-kind="fill" data-marks="2" data-group="num" data-key="3"><h3>Question 4 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>h(k) = k mod 11. What is h(80)?</p>
+<div class="fill"><label for="searching-t4-in">Your answer</label><input id="searching-t4-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 3</b></p><div class=""><p>80 = 7 × 11 + 3.</p>
+</div><a class="ref" href="#hash-idea">Read: The idea of hashing</a></details></article><article class="question" id="searching-t5" data-kind="fill" data-marks="3" data-group="trace" data-key="1, 2, 3"><h3>Question 5 · Trace by hand · 3 marks <span class="q-state"></span></h3><p>Linear probing, m = 5, h(k) = k mod 5. Insert 6, 11, 2. Write the slot of each key, with commas.</p>
+<div class="fill"><label for="searching-t5-in">Your answer</label><input id="searching-t5-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 1, 2, 3</b></p><div class=""><p>6 → 1. 11: 1 is used → 2. 2: 2 is used → 3.</p>
+</div><a class="ref" href="#open">Read: Open addressing</a></details></article><article class="question" id="searching-t6" data-kind="fill" data-marks="3" data-group="trace" data-key="1, 2, 5"><h3>Question 6 · Trace by hand · 3 marks <span class="q-state"></span></h3><p>Quadratic probing, m = 7, h(k) = k mod 7, tries h + i<sup>2</sup>. Insert 8, 15, 22. Write the slot of each key, with commas.</p>
+<div class="fill"><label for="searching-t6-in">Your answer</label><input id="searching-t6-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 1, 2, 5</b></p><div class=""><p>All have h = 1. 8 → 1. 15 → 2. 22: 2 is used → 1 + 4 = 5.</p>
+</div><a class="ref" href="#open">Read: Open addressing</a></details></article><article class="question" id="searching-t7" data-kind="mcq" data-marks="1" data-group="mcq" data-key="a"><h3>Question 7 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>A table with chaining has m slots and n keys. What is the average length of a list?</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="searching-t7" value="a"><span>(a) n/m</span></label><label class="opt"><input type="radio" name="searching-t7" value="b"><span>(b) log n</span></label><label class="opt"><input type="radio" name="searching-t7" value="c"><span>(c) n·m</span></label><label class="opt"><input type="radio" name="searching-t7" value="d"><span>(d) m/n</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (a) n/m</b></p><div class=""><p>This is the load factor α = n/m.</p>
+</div><a class="ref" href="#chaining">Read: Chaining</a></details></article><article class="question" id="searching-t8" data-kind="mcq" data-marks="1" data-group="mcq" data-key="a"><h3>Question 8 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>What does h2(k) in double hashing never give?</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="searching-t8" value="a"><span>(a) 0</span></label><label class="opt"><input type="radio" name="searching-t8" value="b"><span>(b) an odd number</span></label><label class="opt"><input type="radio" name="searching-t8" value="c"><span>(c) 1</span></label><label class="opt"><input type="radio" name="searching-t8" value="d"><span>(d) a prime number</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (a) 0</b></p><div class=""><p>With the step 0 we would try the same slot again and again.</p>
+</div><a class="ref" href="#open">Read: Open addressing</a></details></article><article class="question" id="searching-t9" data-kind="mcq" data-marks="1" data-group="mcq" data-key="c"><h3>Question 9 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>When is interpolation search better than binary search?</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="searching-t9" value="a"><span>(a) when the array is not sorted</span></label><label class="opt"><input type="radio" name="searching-t9" value="b"><span>(b) when all numbers are equal</span></label><label class="opt"><input type="radio" name="searching-t9" value="c"><span>(c) when the numbers grow evenly</span></label><label class="opt"><input type="radio" name="searching-t9" value="d"><span>(d) when the last number is extremely large</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (c) when the numbers grow evenly</b></p><div class=""><p>Then the guess is close to the right place.</p>
+</div><a class="ref" href="#interpolation">Read: Interpolation search</a></details></article><article class="question" id="searching-t10" data-kind="fill" data-marks="2" data-group="num" data-key="0.75"><h3>Question 10 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>A hash table has 20 slots and 15 keys. What is the load factor?</p>
+<div class="fill"><label for="searching-t10-in">Your answer</label><input id="searching-t10-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 0.75</b></p><div class=""><p>15/20 = 0.75.</p>
+</div><a class="ref" href="#hash-idea">Read: The idea of hashing</a></details></article><p class="test-note notice" role="status" style="background:none;padding:0"></p><button type="submit" class="primary big test-end">Finish the test</button><button type="button" class="big test-again" hidden>Do the test again</button></form></section><section class="panel" id="sheet" data-panel="sheet" aria-label=Summary><p class="no-print"><button type="button" class="print primary">Print this page</button> <a class="action" href="#learn">Back to the lesson</a></p><h2 id="summary">Searching and Hashing: one-page summary</h2><div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Search</th>
+<th>Condition</th>
+<th>Best</th>
+<th>Worst</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linear</td>
+<td>none</td>
+<td>Θ(1)</td>
+<td>Θ(n), average (n + 1)/2</td>
+</tr>
+<tr>
+<td>Binary</td>
+<td>sorted array</td>
+<td>Θ(1)</td>
+<td>⌊log<sub>2</sub> n⌋ + 1 looks</td>
+</tr>
+<tr>
+<td>Interpolation</td>
+<td>sorted numbers (fast only if they are evenly spread)</td>
+<td>Θ(1)</td>
+<td>Θ(n)</td>
+</tr>
+<tr>
+<td>Hash table</td>
+<td>table and hash function</td>
+<td>Θ(1)</td>
+<td>Θ(n), average Θ(1)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Binary search:</strong> mid = lo + (hi - lo)/2. Smaller: lo = mid + 1. Larger: hi = mid - 1. Stop when lo &gt; hi.</p>
+<p><strong>Interpolation:</strong> pos = lo + (key - A[lo]) · (hi - lo)/(A[hi] - A[lo]).</p>
+<p><strong>Hash function:</strong> h(k) = k mod m, m a prime number. <strong>Collision:</strong> two keys, one slot. <strong>Load factor:</strong> α = n/m.</p>
+<p><strong>Chaining:</strong> one list for each slot, average search Θ(1 + α), α may be more than 1.</p>
+<p><strong>Open addressing</strong>, try i = 0, 1, 2, …</p>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Slot</th>
+<th>Clustering</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>linear</td>
+<td>(h + i) mod m</td>
+<td>primary</td>
+</tr>
+<tr>
+<td>quadratic</td>
+<td>(h + i<sup>2</sup>) mod m</td>
+<td>secondary</td>
+</tr>
+<tr>
+<td>double hashing</td>
+<td>(h1 + i·h2) mod m, h2 ≠ 0, m a prime number</td>
+<td>almost none</td>
+</tr>
+</tbody>
+</table></div>
+<p>Missing key, ideal case: at most 1/(1 - α) tries on average. α = 0.5: 2. α = 0.9: 10.</p>
+<div class="box warn"><b>Traps</b><ul>
+<li>Binary search needs a <strong>sorted array</strong>, not a list.</li>
+<li>Quadratic probing with a prime m reaches only (m + 1)/2 slots.</li>
+<li>Delete with open addressing: mark the slot as deleted, do not empty it.</li>
+<li>Write h(k) for each key before you insert.</li>
+</ul>
+</div>
+</section><nav class="pager" aria-label="Other chapters"><a href="Sorting%20Algorithms.html">← Sorting</a><span></span></nav><p class="footer">Array positions are counted from 0, as in C. The theory follows Cormen, Leiserson, Rivest and Stein, <i>Introduction to Algorithms</i>, 4th edition (CLRS). The text here is original.</p><script>
+function showTab(id){ if (id) location.hash = id; return;
+    document.querySelectorAll('.content-section').forEach(function(s){s.classList.remove('active');});
+    document.querySelectorAll('.tab-link').forEach(function(t){t.classList.remove('active');});
+    document.getElementById(id).classList.add('active');
+    el.classList.add('active');
+}
+
+// ─── Binary Search Animator ───────────────────────────────────
+(function(){
+    var ARR = [2, 5, 8, 12, 16, 23, 38, 56, 72, 91];
+    var bs = { lo:0, hi:0, mid:-1, cmp:0, target:0, done:false, found:-1, started:false, timer:null };
+
+    function render(){
+        var c = document.getElementById('bs-cells');
+        if(!c) return;
+        c.innerHTML = '';
+        ARR.forEach(function(v,i){
+            var cell = document.createElement('div');
+            var cls = 'bs-cell';
+            if(bs.done && bs.found===i) cls += ' bs-found';
+            else if(!bs.done && bs.started && i===bs.mid) cls += ' bs-mid';
+            else if(bs.started && !bs.done && i>=bs.lo && i<=bs.hi) cls += ' bs-active';
+            else if(bs.started) cls += ' bs-elim';
+            cell.className = cls;
+            cell.innerHTML = '<div class="bs-idx">'+i+'</div><div class="bs-val">'+v+'</div>';
+            c.appendChild(cell);
+        });
+        document.getElementById('bs-lo-val').textContent = bs.started ? bs.lo : '—';
+        document.getElementById('bs-mid-val').textContent = (bs.started && bs.mid>=0) ? bs.mid : '—';
+        document.getElementById('bs-hi-val').textContent = bs.started ? bs.hi : '—';
+        document.getElementById('bs-cmps').textContent = bs.cmp;
+    }
+
+    window.bsInit = function(){
+        clearInterval(bs.timer);
+        var tgt = parseInt(document.getElementById('bs-key').value);
+        if(isNaN(tgt)){ bs.started=false; document.getElementById('bs-msg').textContent = 'Enter a valid integer.'; render(); return; }
+        bs = {lo:0, hi:ARR.length-1, mid:-1, cmp:0, target:tgt, done:false, found:-1, started:true, timer:null};
+        document.getElementById('bs-msg').textContent = 'Search started for key ' + tgt + '. Click Step.';
+        render();
+    };
+
+    window.bsStep = function(){
+        if(!bs.started){ bsInit(); return; }
+        if(bs.done){ document.getElementById('bs-msg').textContent = 'Search complete. Click Start to reset.'; return; }
+        if(bs.lo > bs.hi){ bs.done=true; bs.found=-1; document.getElementById('bs-msg').textContent = 'Key '+bs.target+' NOT FOUND ('+bs.cmp+' comparisons).'; render(); return; }
+        bs.mid = bs.lo + Math.floor((bs.hi-bs.lo)/2);
+        bs.cmp++;
+        var msg;
+        if(ARR[bs.mid]===bs.target){ bs.done=true; bs.found=bs.mid; msg='FOUND '+bs.target+' at index '+bs.mid+' ('+bs.cmp+' comparisons).'; }
+        else if(ARR[bs.mid] < bs.target){ msg='A['+bs.mid+']='+ARR[bs.mid]+' < '+bs.target+' → search right half.'; bs.lo=bs.mid+1; }
+        else { msg='A['+bs.mid+']='+ARR[bs.mid]+' > '+bs.target+' → search left half.'; bs.hi=bs.mid-1; }
+        document.getElementById('bs-msg').textContent = msg;
+        render();
+    };
+
+    window.bsAuto = function(){
+        if(!bs.started || bs.done) bsInit();
+        clearInterval(bs.timer);
+        if(!bs.started) return;
+        bs.timer = setInterval(function(){ if(bs.done){clearInterval(bs.timer);}else{bsStep();} }, 700);
+    };
+
+    document.addEventListener('DOMContentLoaded', render);
+})();
+
+// ─── Hash Table Simulator ─────────────────────────────────────
+(function(){
+    var ht = { table:[], chains:[], m:11, n:0, method:'lp' };
+
+    function getM(){ return parseInt(document.getElementById('ht-m').value)||11; }
+    function getMethod(){ return document.getElementById('ht-method').value; }
+
+    function h1(k,m){ return ((k%m)+m)%m; }
+    function h2(k,m){ return 1+(((k%(m-1))+(m-1))%(m-1)); }
+
+    window.htReset = function(){
+        ht.m = getM(); ht.method = getMethod(); ht.n = 0;
+        ht.table = new Array(ht.m).fill(-1);
+        ht.chains = Array.from({length:ht.m}, function(){ return []; });
+        document.getElementById('ht-msg').textContent='';
+        document.getElementById('ht-log').innerHTML='';
+        updateStats(); renderTable();
+    };
+
+    function updateStats(){
+        document.getElementById('ht-count').textContent = ht.n;
+        document.getElementById('ht-alpha').textContent = (ht.n/ht.m).toFixed(2);
+    }
+
+    function renderTable(probing, placed){
+        var w = document.getElementById('ht-table-wrap');
+        if(!w) return;
+        w.innerHTML='';
+        if(ht.method==='ch'){
+            for(var i=0;i<ht.m;i++){
+                var slot=document.createElement('div');
+                slot.className='ht-slot '+(ht.chains[i].length>0?'ht-filled':'ht-empty');
+                slot.style.minWidth='70px';
+                var chain=ht.chains[i].length>0?ht.chains[i].join('→'):'—';
+                slot.innerHTML='<div class="ht-idx">['+i+']</div><div class="ht-chain">'+chain+'</div>';
+                if(placed!==undefined && placed===i) slot.classList.add('ht-placed');
+                w.appendChild(slot);
+            }
+        } else {
+            for(var i=0;i<ht.m;i++){
+                var slot=document.createElement('div');
+                var hasVal=ht.table[i]>=0;
+                slot.className='ht-slot '+(hasVal?'ht-filled':'ht-empty');
+                if(probing && probing.indexOf(i)>=0) slot.classList.add('ht-probing');
+                if(placed!==undefined && placed===i) slot.classList.add('ht-placed');
+                slot.innerHTML='<div class="ht-idx">['+i+']</div><div class="ht-val">'+(hasVal?ht.table[i]:'·')+'</div>';
+                w.appendChild(slot);
+            }
+        }
+    }
+
+    function log(msg){
+        var d=document.getElementById('ht-log');
+        var p=document.createElement('p');
+        p.textContent=msg; d.appendChild(p);
+        d.scrollTop=d.scrollHeight;
+    }
+
+    window.htInsert = function(){
+        var key=parseInt(document.getElementById('ht-key').value);
+        if(isNaN(key) || key<0){ document.getElementById('ht-msg').textContent='Enter an integer ≥ 0.'; return; }
+        var m=ht.m, method=ht.method;
+
+        if(method==='ch'){
+            var slot=h1(key,m);
+            ht.chains[slot].push(key); ht.n++;
+            log('Insert '+key+' → chain['+slot+']');
+            document.getElementById('ht-msg').textContent='Key '+key+' → chain['+slot+']. α='+( ht.n/m).toFixed(2);
+            updateStats(); renderTable(null, slot);
+            return;
+        }
+
+        var probed=[]; var placed=-1;
+        for(var i=0;i<m;i++){
+            var pos;
+            if(method==='lp') pos=(h1(key,m)+i)%m;
+            else if(method==='qp') pos=(h1(key,m)+i*i)%m;
+            else pos=(h1(key,m)+i*h2(key,m))%m;
+            probed.push(pos);
+            if(ht.table[pos]===-1){
+                ht.table[pos]=key; placed=pos; ht.n++; break;
+            }
+        }
+
+        var probeStr = probed.map(function(p,i){ return p+(i===probed.length-1&&placed>=0?'✓':'✗'); }).join('→');
+        if(placed>=0){
+            log('Insert '+key+' h='+h1(key,m)+(method==='dh'?' h₂='+h2(key,m):'')+' → '+probeStr+' ('+probed.length+' probe'+(probed.length>1?'s':'')+')');
+            document.getElementById('ht-msg').textContent='Key '+key+' placed at slot '+placed+' in '+probed.length+' probe(s).';
+        } else {
+            var full = ht.n===m;
+            log('Insert '+key+' FAILED — '+(full ? 'table full!' : 'no free slot on the probe path'));
+            document.getElementById('ht-msg').textContent = full ? 'Table full! Rehashing needed.' : 'No free slot on the probe path, but the table is not full: quadratic probing reaches only about half of the slots. Rehashing needed.';
+        }
+        updateStats();
+        renderTable(probed.slice(0,-1), placed);
+    };
+
+    document.addEventListener('DOMContentLoaded', htReset);
+})();
+
+// ─── Load Factor Probe-Cost Calculator ───────────────────────
+function lfUpdate() {
+    var v = parseInt(document.getElementById('lf-slider').value);
+    var a = v / 100;
+    document.getElementById('lf-alpha-val').textContent = a.toFixed(2);
+    var res = document.getElementById('lf-results');
+    if (!res) return;
+
+    var oa_u  = 1 / (1 - a);
+    var oa_s  = a > 0 ? (1/a) * (-Math.log(1 - a)) : 1;
+    var lp_u  = 0.5 * (1 + 1 / Math.pow(1 - a, 2));
+    var lp_s  = 0.5 * (1 + 1 / (1 - a));
+    var ch_u  = a;
+    var ch_s  = 1 + a / 2;
+
+    function fmt(n) {
+        if (!isFinite(n) || n > 9999) return '<span style="color:#fc8181;font-weight:700">∞</span>';
+        var c = n < 1.5 ? '#68d391' : n < 3 ? '#f6e05e' : n < 7 ? '#fc8181' : '#e53e3e';
+        return '<span style="color:' + c + ';font-weight:700">' + n.toFixed(2) + '</span>';
+    }
+    function card(title, color, unsucc, succ, note) {
+        return '<div style="background:#1a202c;border:1px solid #2d3748;border-radius:8px;padding:12px">' +
+            '<p style="color:' + color + ';font-weight:700;margin-bottom:8px">' + title + '</p>' +
+            '<p style="margin-bottom:4px">Unsuccessful: ' + fmt(unsucc) + ' probes</p>' +
+            '<p style="margin-bottom:6px">Successful: ' + fmt(succ) + ' probes</p>' +
+            '<p style="color:#a9b8c6;font-size:.73rem">' + note + '</p>' +
+            '</div>';
+    }
+
+    res.innerHTML =
+        card('Open Addressing (uniform)', '#63b3ed', oa_u, oa_s, '1/(1−α)  &  (1/α)ln(1/(1−α))') +
+        card('Linear Probing', '#f6e05e', lp_u, lp_s, '½(1+1/(1−α)²)  &  ½(1+1/(1−α))') +
+        card('Separate Chaining', '#68d391', ch_u, ch_s, 'α  &  1+α/2  — can exceed α=1');
+}
+
+// ─── Hash Function Collision Comparison ──────────────────────
+function hcCompute() {
+    var raw = document.getElementById('hc-keys').value;
+    var keys = raw.split(',').map(function(s){ return parseInt(s.trim()); }).filter(function(n){ return !isNaN(n); });
+    var res = document.getElementById('hc-results');
+    if (!res) return;
+    if (keys.length === 0 || raw.split(',').some(function(s){ return s.trim() !== '' && !/^-?\d+$/.test(s.trim()); })) { res.innerHTML = '<p>Enter whole numbers with commas between them.</p>'; return; }
+    keys = keys.filter(function(k, i){ return keys.indexOf(k) === i; });   // the same key two times is not a collision
+
+    var configs = [
+        { name: 'Division m=8',  m: 8,  fn: function(k){ return ((k%8)+8)%8; },   note: 'Power of 2 — only uses 3 low-order bits' },
+        { name: 'Division m=7',  m: 7,  fn: function(k){ return ((k%7)+7)%7; },   note: 'Prime — uses all bits via modulo' },
+        { name: 'Division m=11', m: 11, fn: function(k){ return ((k%11)+11)%11; }, note: 'Larger prime — more slots, fewer collisions' },
+        { name: 'Division m=13', m: 13, fn: function(k){ return ((k%13)+13)%13; }, note: 'Larger prime — two keys collide only if they differ by a multiple of 13' },
+        { name: 'Multiply m=10', m: 10, fn: function(k){ var x=k*0.6180339887, f=x-Math.floor(x); return Math.floor(10*f); }, note: 'A=0.618 (Knuth) — works for any m' }
+    ];
+
+    var html = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px">';
+    configs.forEach(function(cfg) {
+        var buckets = {};
+        var collisions = 0;
+        keys.forEach(function(k) {
+            var h = cfg.fn(k);
+            if (!buckets[h]) buckets[h] = [];
+            if (buckets[h].length > 0) collisions++;
+            buckets[h].push(k);
+        });
+
+        var badge = collisions === 0 ? '#48bb78' : collisions <= 2 ? '#f6e05e' : '#fc8181';
+        var rows = '';
+        for (var i = 0; i < cfg.m; i++) {
+            var items = buckets[i] || [];
+            var clash = items.length > 1;
+            var c = items.length === 0 ? '#2d3748' : clash ? '#fc8181' : '#48bb78';
+            rows += '<div style="display:flex;gap:4px;padding:1px 0;font-size:11.7px">' +
+                '<span style="color:#a9b8c6;min-width:1.6rem">[' + i + ']</span>' +
+                '<span style="color:' + c + '">' + (items.length ? items.join(', ') : '—') + '</span>' +
+                '</div>';
+        }
+        html += '<div style="background:#1a202c;border:1px solid #2d3748;border-radius:8px;padding:12px;font-family:monospace;font-size:11.7px">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">' +
+            '<span style="color:#63b3ed;font-weight:700">' + cfg.name + '</span>' +
+            '<span style="background:' + badge + '20;border:1px solid ' + badge + ';color:' + badge + ';padding:1px 6px;border-radius:4px;font-weight:700">' + collisions + ' coll.</span>' +
+            '</div>' +
+            '<p style="color:#a9b8c6;font-size:11.7px;margin-bottom:6px">' + cfg.note + '</p>' +
+            rows + '</div>';
+    });
+    html += '</div>';
+    res.innerHTML = html;
+}
+
+document.addEventListener('DOMContentLoaded', function() { lfUpdate(); hcCompute(); });
+
+/* on a phone the words in a wide drawing get larger, so that they can be read */
+window.DSAOld=function(d){window.dispatchEvent(new Event('resize'));(d?[d]:[...document.querySelectorAll('details.old-sec[open]')]).forEach(q=>q.querySelectorAll('svg').forEach(s=>{const v=s.viewBox&&s.viewBox.baseVal,w=s.getBoundingClientRect().width;s.style.removeProperty('--fs');s.classList.remove('big');if(!v||!v.width||!w)return;const k=w/v.width,z=[...s.querySelectorAll('text')].map(t=>parseFloat(getComputedStyle(t).fontSize)*k);if(z.length&&Math.min(...z)<8.4){s.style.setProperty('--fs',(8.8/k).toFixed(1)+'px');s.classList.add('big');}}));};
+document.querySelectorAll('details.old-sec').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)window.DSAOld(d);}));document.addEventListener('toggle',e=>{const q=e.target.closest&&e.target.closest('.old-sec');if(q&&e.target!==q&&e.target.open)window.DSAOld(q);},true);</script></main></body></html>

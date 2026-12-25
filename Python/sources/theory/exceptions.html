@@ -1,0 +1,58 @@
+<article class="old-theory theory-tabs theory-single"><div class="theory-body">
+<section class="theory-section theory-files" id="learn-file-handling-text-exception-handling" tabindex="-1"><div class="pt-4">
+            <h2 class="text-3xl text-slate-50 font-semibold mt-6 mb-4 content-title">7 Exception Handling in File Operations</h2>
+            <p class="mb-4 text-gray-300 leading-relaxed">File operations can fail. Robust programs must manage these errors using <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">try-except-finally</code> blocks.</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">7.1 The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">try-except</code> Block</h3>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li><strong><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">try</code> Clause:</strong> Code that might raise an exception.</li>
+                <li><strong><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">except ExceptionType as e:</code> Clause:</strong> Code executed if a matching exception occurs. Multiple <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">except</code> blocks can handle different types. <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">as e</code> captures the exception object. A generic <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">except Exception:</code> or <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">except:</code> catches any exception but catching specific ones is better.</li>
+            </ul>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">7.2 Common File-Related Exceptions</h3>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li><strong><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">FileNotFoundError</code>:</strong> Raised when a file to be opened (e.g., in <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'r'</code> mode) doesn't exist.</li>
+                <li><strong><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">PermissionError</code>:</strong> Raised if the program lacks OS permissions to access/modify the file.</li>
+                <li><strong><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">IOError</code> / <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">OSError</code>:</strong> <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">IOError</code> is a general I/O error. Many I/O errors, including <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">FileNotFoundError</code> and <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">PermissionError</code>, are subclasses of <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">OSError</code>. Catching <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">OSError</code> handles broader issues like "disk full".</li>
+                <li><strong><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">FileExistsError</code>:</strong> Raised when using exclusive creation mode (<code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'x'</code>) if the file already exists.</li>
+                <li><strong><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">IsADirectoryError</code> / <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">NotADirectoryError</code>:</strong> Raised for operations on the wrong type (e.g., opening a directory as a file).</li>
+                <li><strong><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">ValueError</code>:</strong> Can be raised for an invalid mode string or operations on a closed file.</li>
+            </ul>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">7.3 The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">else</code> Block (Optional)</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">Executed only if the <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">try</code> block completes successfully without exceptions. Must follow all <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">except</code> clauses.</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">7.4 The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">finally</code> Block (Optional)</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">Always executed, regardless of exceptions. Used for cleanup actions like ensuring a file is closed.</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">7.5 Syntax and Flow Example</h3>
+            <p class="mb-2 text-gray-300">(Listing 15: Exception Handling Example)</p>
+            <pre class="code-block"><code>file_path = "my_document.txt"
+try:
+    print(f"Attempting to open {file_path}...")
+    # The 'with' statement is preferred.
+    with open(file_path, "r", encoding="utf-8") as f:
+        print(f"File '{f.name}' opened in '{f.mode}' mode.")
+        data = f.read()
+        # data_as_int = int(data) # This could raise ValueError
+        print("File content read.")
+except FileNotFoundError:
+    print(f"Error: The file '{file_path}' was not found.")
+except PermissionError:
+    print(f"Error: Permission denied to access '{file_path}'.")
+except IOError: # More general I/O error
+    print(f"Error: An I/O error occurred accessing '{file_path}'.")
+except ValueError as ve:
+    print(f"Error: Could not convert file data. {ve}")
+except Exception as e: # Catch any other unexpected exceptions.
+    print(f"An unexpected error occurred: {e}")
+else:
+    # Executes if try block completes without exceptions
+    print("File operations completed successfully.")
+finally:
+    # Always executes
+    # If 'f' was opened outside 'with', close it here.
+    print(f"Exiting try-except-finally for '{file_path}'.")</code></pre>
+            <p class="mb-4 text-gray-300 leading-relaxed">While both <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">finally</code> and <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">with</code> ensure files are closed, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">with</code> is more concise for this. <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">try-except-finally</code> is a general error handling tool. Students should prefer <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">with</code> for opening/closing, but use <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">try-except</code> around or inside it for specific operational errors.</p>
+        </div></section>
+</div></article>

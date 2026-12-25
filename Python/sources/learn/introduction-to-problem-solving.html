@@ -1,0 +1,57 @@
+<p>A class monitor collects notebooks for many days. The monitor needs the total number of notebooks. Before we write Python, we must decide three things. We decide which data comes in, how the total changes and when to stop.</p>
+<h2>Define the problem</h2>
+<p>An <strong>algorithm</strong> is a list of clear steps that solves a problem. Each step can really be done. The number of steps is limited, so the work comes to an end. The same algorithm solves all problems of the same kind. First write down the <strong>input</strong> (the data that comes in) and the <strong>output</strong> (the result). Then write down the <strong>constraints</strong>: the limits for the data. In our example, the number of days can be 0. A count below 0 is not allowed. These facts tell us the first value of the total. They also tell us what we must check.</p>
+<table>
+<thead><tr><th scope="col">Stage</th><th scope="col">Notebook example</th></tr></thead>
+<tbody>
+<tr><td>Analyse</td><td>Input: one count for each day, 0 or more. Output: one total.</td></tr>
+<tr><td>Design</td><td>Start with 0. Add the count of each day once. Show the total at the end.</td></tr>
+<tr><td>Code</td><td>Write each step and each decision as a statement of the program.</td></tr>
+<tr><td>Test</td><td>Work out some totals by hand. Compare them with the results of the program.</td></tr>
+<tr><td>Debug</td><td>Find the first wrong step and correct it. Then do the earlier tests again.</td></tr>
+</tbody>
+</table>
+<p><strong>Decomposition</strong> means that you divide a big task into smaller jobs. It must be clear what belongs to each job. A school report has four jobs: read the marks, check each mark, calculate the totals and show the results. The jobs are separate. If you change how the report looks, the adding of the marks does not change.</p>
+<h2>Draw the path through a solution</h2>
+<p>A <strong>flowchart</strong> is a drawing of an algorithm. The shapes show what is done. The arrows show what comes next. <strong>Sequence</strong> means that one step comes after another. <strong>Selection</strong> means that we choose one of the paths. Such a path is called a branch. <strong>Repetition</strong> means that an arrow goes back to a test, so some steps are done again.</p>
+<table>
+<thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Example</th></tr></thead>
+<tbody>
+<tr><td>Oval or box with round ends (terminal)</td><td>Start or stop</td><td>Start the calculation</td></tr>
+<tr><td>Parallelogram</td><td>Input or output</td><td>Read N or show the sum</td></tr>
+<tr><td>Rectangle</td><td>Process (a calculation) or assignment (a name gets a value)</td><td>Make the counter bigger</td></tr>
+<tr><td>Diamond</td><td>Decision. Each way out has a label, such as Yes and No.</td><td>Is the counter less than or equal to N?</td></tr>
+<tr><td>Arrow</td><td>Shows which step comes next</td><td>Go back to the test</td></tr>
+</tbody>
+</table>
+<p>The next flowchart has one decision. It tells if a number is even or odd. Divide N by 2 and look at the remainder. The remainder is 0 only for an even number. Both branches end at the same Stop.</p>
+<figure class="book-diagram"><a href="image/books/class11-q3.8-1.png"><img loading="lazy" src="image/books/class11-q3.8-1.png" alt="Read N. If the remainder is 0, print Even. If not, print Odd."></a><figcaption>Read N. If the remainder is 0, print Even. If not, print Odd.</figcaption></figure>
+<h2>Turn a loop into pseudocode</h2>
+<p><strong>Pseudocode</strong> describes an algorithm in simple words and short lines. It is not a programming language. The steps that are repeated start a little to the right. This is called <strong>indentation</strong>. The arrow ← gives the value on its right to the name on its left.</p>
+<p>We want to add the numbers from 1 to N. We need two names. The <strong>accumulator</strong> holds the sum so far. Here it is called sum. The <strong>counter</strong> holds the next number to add. Here it is called i. At the start we have added nothing, so sum is 0. The first number is 1, so i is 1.</p>
+<pre><code class="language-text">READ N
+sum ← 0
+i ← 1
+WHILE i ≤ N
+    sum ← sum + i
+    i ← i + 1
+END WHILE
+PRINT sum</code></pre>
+<p>The two lines inside WHILE are repeated while i is less than or equal to N. The first line adds i to sum. The second line makes i bigger by 1. After the loop the sum is printed.</p>
+<figure class="book-diagram"><a href="image/books/class11-q3.19-1.png"><img loading="lazy" src="image/books/class11-q3.19-1.png" alt="The arrow goes back to the line above the decision. The first values of sum and i are set only once."></a><figcaption>The arrow goes back to the line above the decision. The first values of sum and i are set only once.</figcaption></figure>
+<h2>Trace and test before coding</h2>
+<p>In a <strong>dry run</strong> you follow the steps by hand, on paper. Always write down the values at the same point of the loop. Here N is 3. Each row shows the values just before the test.</p>
+<table>
+<thead><tr><th scope="col">i</th><th scope="col">sum so far</th><th scope="col">Test</th><th scope="col">Next action</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>0</td><td>True</td><td>Add 1, then i becomes 2</td></tr>
+<tr><td>2</td><td>1</td><td>True</td><td>Add 2, then i becomes 3</td></tr>
+<tr><td>3</td><td>3</td><td>True</td><td>Add 3, then i becomes 4</td></tr>
+<tr><td>4</td><td>6</td><td>False</td><td>Show 6 and stop</td></tr>
+</tbody>
+</table>
+<p>You can check the table. Just before each test, sum is the total of all whole numbers from 1 to i − 1. In row 3, i is 3 and sum is 1 + 2 = 3. Each round of the loop adds the next number and makes i bigger. So at some time i is bigger than N. Then the test is false and the loop stops.</p>
+<p>Test three cases. A <strong>normal case</strong>: N = 3 gives 6. A <strong>boundary case</strong>, a value at the limit: N = 1 gives 1. An <strong>empty case</strong>, where there is nothing to add: N = 0 gives 0. This algorithm works only if N is not negative. For an input such as −2, first decide how the program will refuse it. Do this check before the algorithm starts.</p>
+<aside class="learn-pitfall"><strong>Common mistake</strong><p>The arrow must not go back to the step that sets the first values. If it does, sum and i start again each time. Do not forget <code>i ← i + 1</code>. Without it, the same test comes again and again and the loop never ends. Do not write <code>i &lt; N</code> in the test. With this test the last number is not added.</p></aside>
+<h2>Quick revision</h2>
+<ul class="learn-summary"><li>First write down the input, the constraints and the result.</li><li>Each decision needs clear ways out. Each loop needs a way to stop.</li><li>In a dry run, check the last round of the loop and the first test that is false.</li><li>To debug, find the first wrong value. Then test the boundary cases again.</li></ul>

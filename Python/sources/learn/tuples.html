@@ -1,0 +1,56 @@
+<p>A seat in a hall has a row and a number, for example B and 7. If the two values change places, the meaning changes. A tuple keeps the values together in a fixed order. So the program can use the seat as one value.</p>
+<h2>Create a fixed sequence</h2>
+<p>A <strong>tuple</strong> is a sequence: its items stay in order. It is <strong>immutable</strong>, so you cannot change it after you make it. The items can have different types, and a value can come twice. The commas make the tuple. The parentheses show clearly which values belong together. For the empty tuple you must write them.</p>
+<table>
+<thead><tr><th scope="col">Expression</th><th scope="col">Result or meaning</th></tr></thead>
+<tbody>
+<tr><td><code>()</code></td><td>An empty tuple</td></tr>
+<tr><td><code>(7)</code></td><td>Only the integer 7, not a tuple</td></tr>
+<tr><td><code>(7,)</code></td><td>A tuple with one item. The comma after 7 is necessary.</td></tr>
+<tr><td><code>tuple("B7")</code></td><td>Two items: the strings B and 7</td></tr>
+<tr><td><code>("B", 7)</code></td><td>Two items: the row B and the seat number 7 (an integer)</td></tr>
+</tbody>
+</table>
+<p>The index starts at 0, as in a list. Take <code>seat = ("B", 7)</code>. <code>seat[-1]</code> is the last item, 7. A slice of a tuple is always a tuple, even with only one item: <code>seat[:1]</code> is <code>('B',)</code>. <code>+</code> joins two tuples and <code>*</code> repeats a tuple. Both make a new tuple. <code>in</code> tests if a value is an item of the tuple. It does not look inside an inner tuple or list.</p>
+<h2>Packing, unpacking and assignment</h2>
+<p><strong>Packing</strong> means that you put many values into one tuple. <strong>Unpacking</strong> means that you give each item of a tuple its own name. Normally the number of names must be equal to the number of items. If not, Python gives an error called <strong>ValueError</strong>.</p>
+<pre><code class="language-python">seat = "B", 7
+row, number = seat
+next_seat = row, number + 1
+print(seat, next_seat)
+a, b = 2, 9
+a, b = b, a
+print(a, b)</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>('B', 7) ('B', 8)
+9 2</samp></div>
+<p>The first line packs B and 7 into seat. The second line unpacks them: row is B and number is 7. The line <code>a, b = b, a</code> is a <strong>swap</strong>: a gets the value of b, and b gets the value of a. Python first works out the right side, so it has both old values. Then it gives them to a and b. If you write <code>a = b</code> and then <code>b = a</code>, the old value of a is lost.</p>
+<h2>Read a nested record</h2>
+<p>A <strong>nested tuple</strong> is a tuple inside another tuple. Here a school team stores a name and the scores of three rounds. The first index chooses the field: the name or the scores. The second index chooses the round.</p>
+<pre><code class="language-python">record = ("Mira", (8, 5, 8))
+name, scores = record
+print(record[1][0], len(scores))
+print(min(scores), max(scores), sum(scores) / len(scores))
+print(scores.count(8), scores.index(8))
+print(sorted(scores), scores)</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>8 3
+5 8 7.0
+2 0
+[5, 8, 8] (8, 5, 8)</samp></div>
+<p><code>record[1]</code> is <code>(8, 5, 8)</code>, so <code>record[1][0]</code> is 8. <code>count(8)</code> tells how many times 8 comes: 2. <code>index(8)</code> gives the index of the first 8: 0. If the value is not there, <code>index()</code> gives a ValueError. <code>sorted()</code> gives a list, not a tuple. If you need a tuple again, write <code>tuple(sorted(scores))</code>.</p>
+<p>A tuple can be empty. Then <code>min()</code>, <code>max()</code> and the mean (average) give an error. So check the length first.</p>
+<h2>Search in order</h2>
+<p>A <strong>linear search</strong> looks at the items one by one from the start. It is useful when you look for more than an equal value. Here we look for the first round with a score below 6. The loop visits the indexes in order. <code>break</code> stops it at the first match. The name position starts with −1. This means “not found”, because no index in this loop is −1. A start value of 0 would look like a match at the first item.</p>
+<pre><code class="language-python">scores = (8, 5, 8)
+position = -1
+for i in range(len(scores)):
+    if scores[i] &lt; 6:
+        position = i
+        break
+print(position)</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>1</samp></div>
+<p>The answer is index 1. This is round 2, because index 0 is round 1. To count all low rounds, use a counter. Add 1 for each match and do not write <code>break</code>.</p>
+<h3>Where immutability ends</h3>
+<p>You cannot replace or delete an item of a tuple. But if an item is a list, you can still change this list. For <code>t = ("B", [7])</code> the line <code>t[1].append(8)</code> works. Now t is <code>('B', [7, 8])</code>. Use a tuple for a fixed record. Use a list for data that grows or changes, such as a list of booked seats.</p>
+<aside class="learn-pitfall"><strong>Common mistake</strong><p><code>seat[1] = 8</code> gives a <strong>TypeError</strong>. But you can make a new tuple and give it the same name: <code>seat = ("B", 8)</code>. Tuples do not have the methods append, remove and sort.</p></aside>
+<h2>Quick revision</h2>
+<ul class="learn-summary"><li>A tuple with one item needs a comma: <code>(7,)</code>.</li><li>In a nested tuple, first use the outer index, then the inner index.</li><li><code>index()</code> gives a position and <code>count()</code> gives a number of matches. <code>sorted()</code> gives a list.</li><li>Unpack the items in the same order in which they were packed.</li></ul>

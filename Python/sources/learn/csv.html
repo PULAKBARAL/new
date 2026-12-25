@@ -1,0 +1,61 @@
+<p>A school exports a club register from a spreadsheet. Each row represents a pupil and each column has a meaning. CSV lets Python exchange that table with other applications without needing a spreadsheet program.</p>
+<h2>Understand the file format</h2>
+<p><strong>CSV</strong> stands for comma-separated values. A record is a row, a field is one value in the row and a delimiter separates fields. A header, if present, gives column names. The file stores text, so a column’s meaning comes from the agreed format.</p>
+<table>
+<thead><tr><th scope="col">Roll</th><th scope="col">Name</th><th scope="col">Points</th></tr></thead>
+<tbody>
+<tr><td>07</td><td>Sen, Ira</td><td>12</td></tr>
+<tr><td>11</td><td>Dev</td><td>8</td></tr>
+</tbody>
+</table>
+<p>The first pupil’s surname and first name contain a comma. A writer can quote that field so the comma remains part of the name. The rows above could be stored as follows.</p>
+<pre><code class="language-text">Roll,Name,Points
+07,"Sen, Ira",12
+11,Dev,8</code></pre>
+<p>A simple split on commas would incorrectly produce four fields for the first pupil. A CSV reader understands quoting. Quoted fields can even contain line breaks, so a logical record need not be a single physical line.</p>
+<h2>Create and append rows</h2>
+<p>Import <code>csv</code> and open the file in text mode. Use <code>newline=""</code> so the CSV module handles line endings consistently, including on Windows. A <strong>writer</strong> converts sequences of fields into formatted rows. <code>writerow()</code> takes one row and <code>writerows()</code> takes an iterable of rows.</p>
+<pre><code class="language-python">import csv
+
+with open("club_demo.csv", "w", newline="", encoding="utf-8") as f:
+    writer = csv.writer(f)
+    writer.writerow(["Roll", "Name", "Points"])
+    writer.writerows([["07", "Sen, Ira", 12], ["11", "Dev", 8]])
+
+with open("club_demo.csv", "a", newline="", encoding="utf-8") as f:
+    csv.writer(f).writerow(["15", "Ali", 10])</code></pre>
+<p>Use w only when creating or deliberately replacing a file. Append a new row with a. Write the header once. Passing a plain string to <code>writerow()</code> can produce a field for every character because strings are iterable. The with block closes the file after use.</p>
+<h2>Read and convert fields</h2>
+<p>A <strong>reader</strong> visits one record at a time. By default, each row is a list of strings. Convert a numeric quantity before comparing or adding it. Keep an identifier such as “07” as text so its leading zero survives.</p>
+<p>The following continuation reads the register just created. It skips the known header and ignores rows with the wrong number of fields. It assumes the points field in each complete row is a valid integer.</p>
+<pre><code class="language-python">import csv
+
+total = 0
+with open("club_demo.csv", "r", newline="", encoding="utf-8") as f:
+    reader = csv.reader(f)
+    header = next(reader, None)
+    for row in reader:
+        if len(row) != 3:
+            continue
+        roll, name, points = row
+        total += int(points)
+        if roll == "07":
+            print(name, points)
+print("Total", total)</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>Sen, Ira 12
+Total 30</samp></div>
+<p><code>next(reader, None)</code> consumes the first record if present and gives None on an empty file. If the stated format has no heading, omit that line. For a non-numeric field, handle <code>ValueError</code> and decide whether to report or skip the row. Avoid treating missing points as zero unless that is the agreed rule.</p>
+<h2>Search and revise a register</h2>
+<p>For a unique ID search, compare the ID column on each row and record whether a match occurred. Report a missing ID after the scan. If several pupils may belong to one club, do not stop at the first matching club.</p>
+<p>For an update, open the source for reading and a different file for writing. Copy the header if it exists. For each row, change the selected field when its ID matches and write the row in either case. Check totals and record counts before replacing the source.</p>
+<table>
+<thead><tr><th scope="col">Use case</th><th scope="col">Format</th><th scope="col">Reason</th></tr></thead>
+<tbody>
+<tr><td>A free-form notice</td><td>Text</td><td>Line breaks and wording matter.</td></tr>
+<tr><td>A register shared with a spreadsheet</td><td>CSV</td><td>Rows and fields are portable and readable.</td></tr>
+<tr><td>A sequence of trusted Python objects</td><td>Binary pickle</td><td>Python types can be reconstructed directly.</td></tr>
+</tbody>
+</table>
+<aside class="learn-pitfall"><strong>Common mistake</strong><p>Comparing <code>"12" &lt; "8"</code> is true because text is compared character by character. For numeric ranking, convert both values. Calling <code>writerows()</code> with a single flat row also loses the intended row structure.</p></aside>
+<h2>Quick revision</h2>
+<ul class="learn-summary"><li>Establish field order and whether a header exists.</li><li>Choose reader for input and writer for output.</li><li>Preserve identifiers, convert quantities and handle empty rows.</li><li>Use the CSV module for commas and quotes inside fields.</li></ul>

@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Handling — Board Practice | Pulak's Study Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .solution { display: none; background-color: #2d3748; border-left: 4px solid #63b3ed; padding: 0.75rem 1rem; margin-top: 0.75rem; border-radius: 0.375rem; color: #e2e8f0; }
+        .solution strong { color: #63b3ed; }
+        code { background-color: #4a5568; padding: 2px 4px; border-radius: 4px; font-family: 'JetBrains Mono', 'Courier New', monospace; }
+        pre { background-color: #1f2937; padding: 1rem; border-radius: 0.5rem; overflow-x: auto; line-height: 1.5; margin: 0.6rem 0; }
+        pre > code { background-color: transparent; padding: 0; border-radius: 0; }
+        .toggle-solution-btn { display: inline-block; margin-top: 0.75rem; background-color: #3b82f6; color: white; font-size: 0.75rem; font-weight: bold; padding: 0.25rem 0.75rem; border-radius: 0.375rem; transition: background-color 0.2s; }
+        .toggle-solution-btn:hover { background-color: #2563eb; }
+        .tab-link { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: 0.7rem 1.1rem; margin-bottom: 0.4rem; border-radius: 0.5rem; transition: background-color 0.3s, color 0.3s; cursor: pointer; }
+        .tab-link:hover { background-color: #4a5568; }
+        .tab-link.active { background-color: #3b82f6; color: white; font-weight: 600; }
+        .tab-link .cnt { font-size: .72rem; opacity: .75; font-variant-numeric: tabular-nums; }
+        .content-section { display: none; }
+        .content-section.active { display: block; }
+        .content-section h2 { font-size: 1.5rem; font-weight: 600; color: #fff; border-bottom: 2px solid #374151; padding-bottom: .75rem; margin-bottom: 1.25rem; }
+        .tab-intro { font-size: .88rem; color: #9ca3af; margin-bottom: 1.25rem; }
+        .sidebar-sticky { position: sticky; top: 2rem; }
+        ol.qlist { list-style: decimal; padding-left: 1.6rem; }
+        ol.qlist > li { margin-bottom: 1.9rem; padding-left: .3rem; line-height: 1.65; }
+        ol.qlist > li::marker { font-weight: 700; color: #60a5fa; }
+        ul.opts, ul.opts-plain { list-style: none; margin: .5rem 0 0 .25rem; color: #9ca3af; }
+        ul.opts li, ul.opts-plain li { margin: .2rem 0; }
+        .sol-label { margin-top: .6rem; font-weight: 600; color: #93c5fd; font-size: .85rem; }
+        .sol-note { margin-top: .5rem; font-size: .9rem; }
+        .out-box { background: #0b2239 !important; border-left: 3px solid #60a5fa !important; }
+        .badge { display: inline-block; font-size: .72rem; font-weight: 700; padding: 2px 10px; border-radius: 9999px; background: #5b21b6; color: #ddd6fe; }
+        table.sqlt { border-collapse: collapse; margin: .5rem 0; font-size: .85rem; }
+        table.sqlt th, table.sqlt td { border: 1px solid #4b5563; padding: 4px 10px; text-align: left; }
+        table.sqlt th { background: #374151; color: #fff; }
+        pre code.language-sql { white-space: pre-wrap !important; word-break: break-word; }
+        .tbl-title { font-weight: 600; color: #93c5fd; margin-top: .9rem; }
+    </style>
+    <!-- Study Hub theme: light/dark look, progress tracking, interactive MCQs (assets/study.css, assets/study.js) -->
+    <script>(function(){var t="light";try{t=localStorage.getItem("sh-theme")||"light"}catch(e){}document.documentElement.setAttribute("data-theme",t)})();</script>
+
+
+
+    <link rel="stylesheet" href="assets/study.css">
+    <script src="assets/study.js" defer></script>
+<link rel="stylesheet" href="assets/clean.css">
+<script src="assets/clean.js" defer></script>
+</head>
+<body class="bg-gray-900 text-gray-300">
+    <div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-7xl">
+        <div class="flex flex-wrap gap-3 mb-6">
+            <a href="python.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-700 hover:bg-blue-600 text-white font-semibold shadow transition-colors duration-200">&larr; Python Home</a>
+            <a href="question_bank.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-700 hover:bg-blue-600 text-white font-semibold shadow transition-colors duration-200">Question Bank</a>
+        </div>
+        <header class="text-center mb-10">
+            <span class="badge">Class 12 · Unit 1</span>
+            <h1 class="text-3xl sm:text-4xl font-bold text-white mt-3">File Handling — Board Practice Set</h1>
+            <p class="text-lg text-gray-400 mt-2">Board-level questions on text files, binary files (pickle) and CSV files.</p>
+            <p class="text-sm text-gray-500 mt-2">73 questions with answers · Topics: file types & paths · open modes · read / readline / readlines · write / writelines · seek & tell · with statement · pickle dump & load · csv writer & reader</p>
+            
+        </header>
+
+        <div class="flex flex-col md:flex-row gap-8">
+            <aside class="w-full md:w-1/4 self-start sidebar-sticky">
+                <div class="bg-gray-800 p-6 rounded-xl shadow-2xl">
+                    <h2 class="text-xl font-bold mb-4 text-white">Question Types</h2>
+                    <nav id="sidebar-nav">
+<a class="tab-link active" data-target="mcq">MCQs <span class="cnt">15</span></a>
+<a class="tab-link" data-target="fill">Fill in the Blanks <span class="cnt">10</span></a>
+<a class="tab-link" data-target="tf">True / False <span class="cnt">10</span></a>
+<a class="tab-link" data-target="ar">Assertion & Reason <span class="cnt">6</span></a>
+<a class="tab-link" data-target="error">Error Identification <span class="cnt">10</span></a>
+<a class="tab-link" data-target="output">Output-Based <span class="cnt">12</span></a>
+<a class="tab-link" data-target="programming">Programming <span class="cnt">10</span></a>
+                    </nav>
+                </div>
+            </aside>
+
+            <main class="w-full md:w-3/4 bg-gray-800 p-6 sm:p-8 rounded-xl shadow-2xl">
+<section id="mcq" class="content-section active">
+<h2>Multiple Choice Questions</h2>
+<p class="tab-intro">Click an option to check your answer.</p><ol class="qlist">
+<li id="q-bfh-1">Which file mode opens a text file for writing and <em>erases</em> its existing contents?
+<ul class="opts"><li>(a) <code>"a"</code></li><li>(b) <code>"w"</code></li><li>(c) <code>"r+"</code></li><li>(d) <code>"x"</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) <code>"w"</code></strong></div></li>
+<li id="q-bfh-2">Which mode opens a file for both reading and writing <em>without</em> deleting its contents, and gives an error if the file does not exist?
+<ul class="opts"><li>(a) <code>"w+"</code></li><li>(b) <code>"a+"</code></li><li>(c) <code>"r+"</code></li><li>(d) <code>"rw"</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (c) <code>"r+"</code></strong></div></li>
+<li id="q-bfh-3">What does <code>f.readlines()</code> return?
+<ul class="opts"><li>(a) A single string</li><li>(b) A list of strings, one per line</li><li>(c) A list of words</li><li>(d) The first line only</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) A list of strings, one per line</strong></div></li>
+<li id="q-bfh-4">If the first line of <code>poem.txt</code> is <code>Twinkle twinkle little star\n</code>, what is printed?<pre><code class="language-python">f = open("poem.txt")
+print(len(f.readline()))
+f.close()</code></pre>
+<ul class="opts"><li>(a) <code>4</code></li><li>(b) <code>27</code></li><li>(c) <code>28</code></li><li>(d) <code>1</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (c) <code>28</code></strong> — readline() reads the first line <em>including</em> its <code>\n</code>: "Twinkle twinkle little star" has 27 characters, plus 1 for the newline.</div></li>
+<li id="q-bfh-5">Which statement moves the file pointer to the beginning of the file?
+<ul class="opts"><li>(a) <code>f.tell(0)</code></li><li>(b) <code>f.seek(0)</code></li><li>(c) <code>f.start()</code></li><li>(d) <code>f.reset()</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) <code>f.seek(0)</code></strong></div></li>
+<li id="q-bfh-6">Which module is used to store Python objects such as lists and dictionaries in a binary file?
+<ul class="opts"><li>(a) <code>csv</code></li><li>(b) <code>os</code></li><li>(c) <code>pickle</code></li><li>(d) <code>math</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (c) <code>pickle</code></strong></div></li>
+<li id="q-bfh-7">Which pair of functions writes an object to and reads an object from a binary file?
+<ul class="opts"><li>(a) <code>dump()</code> and <code>load()</code></li><li>(b) <code>write()</code> and <code>read()</code></li><li>(c) <code>dumps()</code> and <code>reader()</code></li><li>(d) <code>save()</code> and <code>open()</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (a) <code>dump()</code> and <code>load()</code></strong></div></li>
+<li id="q-bfh-8">The correct mode to <em>add</em> records to the end of an existing binary file is:
+<ul class="opts"><li>(a) <code>"wb"</code></li><li>(b) <code>"ab"</code></li><li>(c) <code>"rb"</code></li><li>(d) <code>"a"</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) <code>"ab"</code></strong></div></li>
+<li id="q-bfh-9">Which method of a <code>csv.writer</code> object writes several rows (a list of lists) at once?
+<ul class="opts"><li>(a) <code>writerow()</code></li><li>(b) <code>writerows()</code></li><li>(c) <code>writelines()</code></li><li>(d) <code>dump()</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) <code>writerows()</code></strong></div></li>
+<li id="q-bfh-10">With the default dialect, each row returned by <code>csv.reader</code> is a:
+<ul class="opts"><li>(a) tuple of strings</li><li>(b) list of strings</li><li>(c) list of numbers converted automatically</li><li>(d) dictionary</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) list of strings</strong> — All values are read as strings; convert them with <code>int()</code>/<code>float()</code> when needed.</div></li>
+<li id="q-bfh-11">Why is <code>newline=""</code> used when opening a CSV file for writing?
+<ul class="opts"><li>(a) To write each row on a new line</li><li>(b) To avoid extra blank rows caused by end-of-line translation</li><li>(c) To make the file binary</li><li>(d) To skip the header row</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) To avoid extra blank rows caused by end-of-line translation</strong></div></li>
+<li id="q-bfh-12">What is the advantage of opening a file with the <code>with</code> statement?
+<ul class="opts"><li>(a) The file is opened faster</li><li>(b) The file is closed automatically when the block ends</li><li>(c) The file cannot be modified</li><li>(d) It allows only reading</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) The file is closed automatically when the block ends</strong></div></li>
+<li id="q-bfh-13">Which of these is a <em>relative</em> path?
+<ul class="opts"><li>(a) <code>C:\School\data.txt</code></li><li>(b) <code>/home/user/data.txt</code></li><li>(c) <code>data\marks.txt</code></li><li>(d) <code>D:\marks.txt</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (c) <code>data\marks.txt</code></strong> — A relative path is interpreted from the current working directory; the others start from a drive or the root.</div></li>
+<li id="q-bfh-14">What is printed?<pre><code class="language-python">f = open("poem.txt")
+f.read(5)
+print(f.tell())
+f.close()</code></pre>
+<ul class="opts"><li>(a) <code>0</code></li><li>(b) <code>5</code></li><li>(c) <code>6</code></li><li>(d) <code>Twink</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) <code>5</code></strong> — Assume poem.txt starts with the ASCII text Twinkle in UTF-8: the five characters read (Twink) occupy five bytes. In general, text tell() returns an opaque position, not a character count.</div></li>
+<li id="q-bfh-15">A text file is opened with <code>open("log.txt", "a")</code>. Where is the file pointer placed?
+<ul class="opts"><li>(a) At the beginning</li><li>(b) At the end of the file</li><li>(c) At the start of the last line</li><li>(d) It depends on the file size</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) At the end of the file</strong></div></li>
+</ol>
+</section>
+<section id="fill" class="content-section">
+<h2>Fill in the Blanks</h2>
+<ol class="qlist">
+<li id="q-bfh-16">Files that store data as a stream of characters, readable in a text editor, are called ______ files.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>text</strong></div></li>
+<li id="q-bfh-17">The process of converting a Python object into a byte stream is called ______, and the reverse is called ______.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>pickling</strong> (serialisation); <strong>unpickling</strong> (deserialisation)</div></li>
+<li id="q-bfh-18"><code>f.read()</code> returns the contents of the file as a ______.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>string</strong></div></li>
+<li id="q-bfh-19">To read an entire binary file record by record, <code>pickle.load()</code> is called inside a loop until ______ is raised.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>EOFError</strong></div></li>
+<li id="q-bfh-20">The default delimiter used by the <code>csv</code> module is the ______.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>comma</strong> (,)</div></li>
+<li id="q-bfh-21">For a binary file, <code>f.seek(10)</code> places the file pointer at byte ______ from the beginning of the file.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>10</strong> (the 11th byte, since positions start at 0)</div></li>
+<li id="q-bfh-22">The method ______ writes a list of strings to a text file without adding newline characters.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>writelines()</strong></div></li>
+<li id="q-bfh-23">If a file is opened in "w" mode and does not exist, Python ______ it.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>creates</strong></div></li>
+<li id="q-bfh-24">The attribute ______ of a file object returns <code>True</code> if the file has been closed.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>closed</strong> (e.g. <code>f.closed</code>)</div></li>
+<li id="q-bfh-25">The value returned by <code>f.tell()</code> is the current position of the file ______.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>pointer</strong> (byte offset in binary mode; an opaque position in text mode)</div></li>
+</ol>
+</section>
+<section id="tf" class="content-section">
+<h2>True / False</h2>
+<ol class="qlist">
+<li id="q-bfh-26">A CSV file is a binary file.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>False</strong> — A CSV file is a text file in which values are separated by a delimiter.</div></li>
+<li id="q-bfh-27"><code>readline()</code> returns an empty string when the end of the file is reached.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>True</strong></div></li>
+<li id="q-bfh-28">Opening an existing file in "w" mode keeps its old contents and adds new data at the end.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>False</strong> — That is "a" mode; "w" erases the old contents.</div></li>
+<li id="q-bfh-29"><code>write()</code> automatically adds a newline character after the string.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>False</strong></div></li>
+<li id="q-bfh-30">A binary file must be opened in a mode that includes <code>b</code>, such as <code>"rb"</code> or <code>"wb"</code>, to use pickle.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>True</strong></div></li>
+<li id="q-bfh-31"><code>pickle.dump()</code> can store a dictionary directly in a binary file.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>True</strong></div></li>
+<li id="q-bfh-32"><code>csv.reader</code> automatically converts numeric values in the file to integers.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>False</strong> — Every value is read as a string.</div></li>
+<li id="q-bfh-33">If a file is not closed, data written to it may not be saved completely.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>True</strong> — Data stays in a buffer until it is flushed or the file is closed.</div></li>
+<li id="q-bfh-34">The <code>seek()</code> method can move the file pointer backwards in a binary file.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>True</strong></div></li>
+<li id="q-bfh-35">A file opened in "r" mode is created automatically if it does not exist.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>False</strong> — It raises FileNotFoundError.</div></li>
+</ol>
+</section>
+<section id="ar" class="content-section">
+<h2>Assertion & Reason</h2>
+<p class="tab-intro">(a) Both A and R are true and R is the correct explanation of A. (b) Both A and R are true but R is not the correct explanation of A. (c) A is true but R is false. (d) A is false but R is true.</p><ol class="qlist">
+<li id="q-bfh-36"><strong>Assertion (A):</strong> A program that adds new records to an existing binary file should open it in "ab" mode.<br><strong>Reason (R):</strong> "wb" mode would erase the existing records.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (a)</strong> Both A and R are true and R is the correct explanation of A.</div></li>
+<li id="q-bfh-37"><strong>Assertion (A):</strong> <code>for line in f:</code> can be used to read a text file line by line.<br><strong>Reason (R):</strong> A file object is iterable and gives one line in each iteration.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (a)</strong> Both A and R are true and R is the correct explanation of A.</div></li>
+<li id="q-bfh-38"><strong>Assertion (A):</strong> Values read using <code>csv.reader</code> can be added directly as numbers.<br><strong>Reason (R):</strong> csv.reader returns each row as a list of strings.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (d)</strong> A is false but R is true. They must first be converted, e.g. <code>int(row[2])</code>.</div></li>
+<li id="q-bfh-39"><strong>Assertion (A):</strong> Pickling is serialization, not a dump of an object's memory layout.<br><strong>Reason (R):</strong> Pickle encodes objects using a protocol from which supported objects can be reconstructed.<button class="toggle-solution-btn">Show Answer</button><div class="solution"><strong>Answer: (a)</strong> Both are true and R explains A. Pickled data need not be smaller than equivalent text.</div></li>
+<li id="q-bfh-40"><strong>Assertion (A):</strong> <code>readlines()</code> is the best choice for reading a very large file.<br><strong>Reason (R):</strong> readlines() reads the whole file into a list at once.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (d)</strong> A is false but R is true. Because it loads the whole file into memory, reading line by line (<code>for line in f</code> or <code>readline()</code>) is better for very large files.</div></li>
+<li id="q-bfh-41"><strong>Assertion (A):</strong> The <code>with</code> statement is preferred for opening files.<br><strong>Reason (R):</strong> It closes the file automatically, even if an error occurs inside the block.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (a)</strong> Both A and R are true and R is the correct explanation of A.</div></li>
+</ol>
+</section>
+<section id="error" class="content-section">
+<h2>Error Identification</h2>
+<p class="tab-intro">Find the error, say what kind it is and rewrite the correct code.</p><ol class="qlist">
+<li id="q-bfh-42">Assume notes.txt exists and is readable. Identify the error.
+<pre><code class="language-python">f = open("notes.txt", "r")
+f.write("Hello")
+f.close()</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> <code>UnsupportedOperation</code> — The file is opened in read mode, so it cannot be written to; Python raises <code>io.UnsupportedOperation: not writable</code>. Open it in "a" (or "w") mode to write.<p class="sol-label">Corrected code:</p><pre><code class="language-python">f = open("notes.txt", "a")
+f.write("Hello")
+f.close()</code></pre></div></li>
+<li id="q-bfh-43">Find the error.
+<pre><code class="language-python">import pickle
+f = open("data.dat", "w")
+pickle.dump([1, 2, 3], f)
+f.close()</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> <code>TypeError</code> — pickle writes bytes, so the file must be opened in binary mode ("wb").<p class="sol-label">Corrected code:</p><pre><code class="language-python">import pickle
+f = open("data.dat", "wb")
+pickle.dump([1, 2, 3], f)
+f.close()</code></pre></div></li>
+<li id="q-bfh-44">Assume emp.dat contains the separately pickled lists [101, "Anil"] and [102, "Bela"]. The function should display all records of a binary file, but it crashes at the end of the file. Correct it.
+<pre><code class="language-python">import pickle
+def show():
+    f = open("emp.dat", "rb")
+    while True:
+        rec = pickle.load(f)
+        print(rec)
+    f.close()
+show()</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> <code>EOFError</code> — <code>pickle.load()</code> raises <code>EOFError</code> when no more records are left; it must be handled to end the loop.<p class="sol-label">Corrected code:</p><pre><code class="language-python">import pickle
+def show():
+    f = open("emp.dat", "rb")
+    try:
+        while True:
+            rec = pickle.load(f)
+            print(rec)
+    except EOFError:
+        f.close()
+show()</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">[101, 'Anil']
+[102, 'Bela']</code></pre></div></li>
+<li id="q-bfh-45">Identify the error.
+<pre><code class="language-python">import csv
+f = open("marks.csv", "w", newline="")
+w = csv.writer(f)
+w.writerow("Asha", 90)
+f.close()</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> <code>TypeError</code> — <code>writerow()</code> takes one argument — a list (or tuple) of values — not separate values.<p class="sol-label">Corrected code:</p><pre><code class="language-python">import csv
+f = open("marks.csv", "w", newline="")
+w = csv.writer(f)
+w.writerow(["Asha", 90])
+f.close()</code></pre></div></li>
+<li id="q-bfh-46">The program should count the lines of <code>poem.txt</code> but prints 0. Find the logical error.
+<pre><code class="language-python">f = open("poem.txt", "r")
+text = f.read()
+count = 0
+for line in f:
+    count += 1
+print(count)
+f.close()</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Logical error:</strong> <code>f.read()</code> has already moved the file pointer to the end, so the loop has nothing left to read. Remove <code>read()</code> or use <code>f.seek(0)</code> before the loop.<p class="sol-label">Corrected code:</p><pre><code class="language-python">f = open("poem.txt", "r")
+count = 0
+for line in f:
+    count += 1
+print(count)
+f.close()</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">4</code></pre></div></li>
+<li id="q-bfh-47">Find the error.
+<pre><code class="language-python">f = open("poem.txt")
+lines = f.readlines()
+f.close()
+print(lines.upper())</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> <code>AttributeError</code> — <code>readlines()</code> returns a list, and a list has no <code>upper()</code> method. Use <code>read()</code> to get one string.<p class="sol-label">Corrected code:</p><pre><code class="language-python">f = open("poem.txt")
+text = f.read()
+f.close()
+print(text.upper())</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">TWINKLE TWINKLE LITTLE STAR
+HOW I WONDER WHAT YOU ARE
+UP ABOVE THE WORLD SO HIGH
+LIKE A DIAMOND IN THE SKY</code></pre></div></li>
+<li id="q-bfh-48">The code should write three lines but all text appears on one line. Find the logical error.
+<pre><code class="language-python">f = open("cities.txt", "w")
+for c in ["Delhi", "Agra", "Pune"]:
+    f.write(c)
+f.close()
+print(open("cities.txt").read())</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Logical error:</strong> <code>write()</code> does not add a newline; <code>"\n"</code> must be written after each city.<p class="sol-label">Corrected code:</p><pre><code class="language-python">f = open("cities.txt", "w")
+for c in ["Delhi", "Agra", "Pune"]:
+    f.write(c + "\n")
+f.close()
+print(open("cities.txt").read(), end="")</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">Delhi
+Agra
+Pune</code></pre></div></li>
+<li id="q-bfh-49">The headerless stud.csv contains exactly Asha,90 and Ravi,78 on separate lines. Identify the error.
+<pre><code class="language-python">import csv
+f = open("stud.csv", "r")
+r = csv.reader(f)
+for row in r:
+    print(row[0] + row[2])
+f.close()</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> <code>IndexError</code> — Each row has only two values (index 0 and 1), so <code>row[2]</code> does not exist.<p class="sol-label">Corrected code:</p><pre><code class="language-python">import csv
+f = open("stud.csv", "r")
+r = csv.reader(f)
+for row in r:
+    print(row[0], row[1])
+f.close()</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">Asha 90
+Ravi 78</code></pre></div></li>
+<li id="q-bfh-50">The headerless stud.csv contains exactly Asha,90 and Ravi,78 on separate lines. Return the total in column 2. Find the error.
+<pre><code class="language-python">import csv
+def total():
+    s = 0
+    with open("stud.csv") as f:
+        for row in csv.reader(f):
+            s = s + row[1]
+    return s
+print(total())</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> <code>TypeError</code> — Values read from a CSV file are strings, so <code>0 + "90"</code> fails. Convert with <code>int()</code>.<p class="sol-label">Corrected code:</p><pre><code class="language-python">import csv
+def total():
+    s = 0
+    with open("stud.csv") as f:
+        for row in csv.reader(f):
+            s = s + int(row[1])
+    return s
+print(total())</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">168</code></pre></div></li>
+<li id="q-bfh-51">Find the error in the use of the file object.
+<pre><code class="language-python">with open("poem.txt") as f:
+    first = f.readline()
+second = f.readline()
+print(first, second)</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> <code>ValueError</code> — The file is closed automatically when the <code>with</code> block ends, so reading after it raises <code>ValueError: I/O operation on closed file</code>. Both reads must be inside the block.<p class="sol-label">Corrected code:</p><pre><code class="language-python">with open("poem.txt") as f:
+    first = f.readline()
+    second = f.readline()
+print(first, second, end="")</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">Twinkle twinkle little star
+ How I wonder what you are</code></pre></div></li>
+</ol>
+</section>
+<section id="output" class="content-section">
+<h2>Output-Based Questions</h2>
+<p class="tab-intro">Track where the file pointer is after every read, and remember that CSV values are read as strings.</p><ol class="qlist">
+<li id="q-bfh-52"><code>poem.txt</code> contains:<pre class="out-box"><code class="language-plaintext">Twinkle twinkle little star
+How I wonder what you are
+Up above the world so high
+Like a diamond in the sky</code></pre>What is the output?
+<pre><code class="language-python">f = open("poem.txt")
+print(f.read(7))
+print(f.readline(), end="")
+print(f.readline(4))
+f.close()</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">Twinkle
+ twinkle little star
+How</code></pre><p class="sol-note">read(7) reads "Twinkle"; readline() then reads the rest of line 1; readline(4) reads only 4 characters of line 2.</p></div></li>
+<li id="q-bfh-53">Using the same <code>poem.txt</code>, predict the output.
+<pre><code class="language-python">f = open("poem.txt")
+L = f.readlines()
+print(len(L))
+print(L[2].split()[0], L[-1].strip()[-3:])
+f.close()</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">4
+Up sky</code></pre></div></li>
+<li id="q-bfh-54">What is the output? (<code>poem.txt</code> as above.)
+<pre><code class="language-python">count = 0
+with open("poem.txt") as f:
+    for line in f:
+        if line[0] in "HU":
+            count += 1
+            print(line.strip())
+print("Lines:", count)</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">How I wonder what you are
+Up above the world so high
+Lines: 2</code></pre></div></li>
+<li id="q-bfh-55"><code>story.txt</code> contains:<pre class="out-box"><code class="language-plaintext">The sun rises in the east.
+All students study hard.
+the exam is near.
+An apple a day.</code></pre>What does this function print?
+<pre><code class="language-python">def countThe():
+    n = 0
+    with open("story.txt") as f:
+        for w in f.read().split():
+            if w.lower() == "the":
+                n += 1
+    print("Count of the:", n)
+
+countThe()</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">Count of the: 3</code></pre><p class="sol-note">"The", "the" (line 1) and "the" (line 3) match; "east." does not.</p></div></li>
+<li id="q-bfh-56">Using <code>story.txt</code> above, predict the output.
+<pre><code class="language-python">with open("story.txt") as f:
+    for line in f:
+        if line[0].isupper() and line[0] in "AEIOU":
+            print(line, end="")</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">All students study hard.
+An apple a day.</code></pre></div></li>
+<li id="q-bfh-57">What is the output?
+<pre><code class="language-python">f = open("test.txt", "w")
+f.write("CBSE")
+f.write("2025")
+f.close()
+f = open("test.txt", "a")
+f.write("-XII")
+f.close()
+f = open("test.txt")
+data = f.read()
+print(data, len(data))
+f.close()</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">CBSE2025-XII 12</code></pre></div></li>
+<li id="q-bfh-58">What is the output? (Binary mode — positions are exact bytes.)
+<pre><code class="language-python">f = open("alpha.txt", "wb")
+f.write(b"ABCDEFGHIJ")
+f.close()
+f = open("alpha.txt", "rb")
+f.seek(3)
+print(f.read(4))
+print(f.tell())
+f.seek(-2, 2)
+print(f.read())
+f.close()</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">b'DEFG'
+7
+b'IJ'</code></pre><p class="sol-note"><code>seek(-2, 2)</code> moves 2 bytes back from the end of the file (allowed only in binary mode).</p></div></li>
+<li id="q-bfh-59">Predict the output.
+<pre><code class="language-python">import pickle
+with open("nums.dat", "wb") as f:
+    pickle.dump([10, 20], f)
+    pickle.dump({"x": 5}, f)
+    pickle.dump("end", f)
+with open("nums.dat", "rb") as f:
+    a = pickle.load(f)
+    b = pickle.load(f)
+print(a[1] + b["x"])</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">25</code></pre><p class="sol-note">Objects are read back in the same order in which they were dumped.</p></div></li>
+<li id="q-bfh-60"><code>emp.dat</code> contains these pickled records (one list per record): <code>[1, "Ravi", 45000]</code>, <code>[2, "Sara", 62000]</code>, <code>[3, "John", 38000]</code>. What is the output?
+<pre><code class="language-python">import pickle
+f = open("emp.dat", "rb")
+total = 0
+try:
+    while True:
+        r = pickle.load(f)
+        if r[2] &gt; 40000:
+            print(r[1])
+            total += r[2]
+except EOFError:
+    f.close()
+print("Total:", total)</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">Ravi
+Sara
+Total: 107000</code></pre></div></li>
+<li id="q-bfh-61">What is the output?
+<pre><code class="language-python">import csv
+rows = [["Item", "Qty"], ["Pen", 10], ["Book", 3]]
+with open("stock.csv", "w", newline="") as f:
+    csv.writer(f).writerows(rows)
+with open("stock.csv") as f:
+    for row in csv.reader(f):
+        print(row)</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">['Item', 'Qty']
+['Pen', '10']
+['Book', '3']</code></pre><p class="sol-note">The numbers come back as strings (<code>'10'</code>), because CSV stores text.</p></div></li>
+<li id="q-bfh-62"><code>result.csv</code> contains:<pre class="out-box"><code class="language-plaintext">Roll,Name,Marks
+1,Anu,78
+2,Bobby,91
+3,Charu,85</code></pre>Predict the output.
+<pre><code class="language-python">import csv
+with open("result.csv") as f:
+    r = csv.reader(f)
+    next(r)
+    best = 0
+    for row in r:
+        if int(row[2]) &gt; best:
+            best = int(row[2])
+            name = row[1]
+print(name, best)</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">Bobby 91</code></pre><p class="sol-note"><code>next(r)</code> skips the header row.</p></div></li>
+<li id="q-bfh-63">What is the output?
+<pre><code class="language-python">with open("a.txt", "w") as f:
+    f.writelines(["one\n", "two\n", "three"])
+with open("a.txt") as f:
+    print(f.readlines())</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">['one\n', 'two\n', 'three']</code></pre></div></li>
+</ol>
+</section>
+<section id="programming" class="content-section">
+<h2>Programming Questions</h2>
+<ol class="qlist">
+<li id="q-bfh-64">Write a function <code>countVowelLines()</code> that reads <code>story.txt</code> and displays the lines that start with a vowel (either case), along with their count.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">def countVowelLines():
+    count = 0
+    with open("story.txt") as f:
+        for line in f:
+            if line[0] in "AEIOUaeiou":
+                print(line, end="")
+                count += 1
+    print("Count:", count)
+
+countVowelLines()</code></pre><p class="sol-label">Sample output:</p><pre class="out-box"><code class="language-plaintext">All students study hard.
+An apple a day.
+Count: 2</code></pre><p class="sol-note">Output for the story.txt shown with the question.</p></div></li>
+<li id="q-bfh-65">Write a function <code>WordCount()</code> that displays the number of words in <code>poem.txt</code> and the longest word.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">def WordCount():
+    with open("poem.txt") as f:
+        words = f.read().split()
+    longest = ""
+    for w in words:
+        if len(w) &gt; len(longest):
+            longest = w
+    print("Words:", len(words))
+    print("Longest:", longest)
+
+WordCount()</code></pre><p class="sol-label">Sample output:</p><pre class="out-box"><code class="language-plaintext">Words: 22
+Longest: Twinkle</code></pre><p class="sol-note">"Twinkle", "twinkle" and "diamond" all have 7 letters; the first one found is kept because the comparison uses &gt;.</p></div></li>
+<li id="q-bfh-66"><code>notes.txt</code> contains the lines <em>Python is fun</em>, <em>Data structures</em>, <em>I like coding</em> and <em>Good morning</em>. Write a function <code>Copy_A()</code> that copies every line that does <strong>not</strong> contain the letter "a" or "A" into <code>new.txt</code>, and then displays <code>new.txt</code>.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">def Copy_A():
+    with open("notes.txt") as src, open("new.txt", "w") as dst:
+        for line in src:
+            if "a" not in line.lower():
+                dst.write(line)
+    with open("new.txt") as f:
+        print(f.read(), end="")
+
+Copy_A()</code></pre><p class="sol-label">Sample output:</p><pre class="out-box"><code class="language-plaintext">Python is fun
+I like coding
+Good morning</code></pre><p class="sol-note">"Data structures" is skipped because it contains "a".</p></div></li>
+<li id="q-bfh-67">Write a function <code>Display_Hash()</code> that reads <code>poem.txt</code> and displays each word followed by a <code>#</code>.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">def Display_Hash():
+    with open("poem.txt") as f:
+        for line in f:
+            for w in line.split():
+                print(w, end="#")
+    print()
+
+Display_Hash()</code></pre><p class="sol-label">Sample output:</p><pre class="out-box"><code class="language-plaintext">Twinkle#twinkle#little#star#How#I#wonder#what#you#are#Up#above#the#world#so#high#Like#a#diamond#in#the#sky#</code></pre></div></li>
+<li id="q-bfh-68">A binary file <code>BOOK.DAT</code> stores records as lists <code>[BookNo, Title, Author, Price]</code>. Write a function <code>AddBook()</code> to append one record entered by the user, and a function <code>CountAuthor(name)</code> that returns how many books are by that author.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">import pickle
+
+def AddBook():
+    no = int(input("Book no: "))
+    title = input("Title: ")
+    author = input("Author: ")
+    price = float(input("Price: "))
+    with open("BOOK.DAT", "ab") as f:
+        pickle.dump([no, title, author, price], f)
+
+def CountAuthor(name):
+    count = 0
+    with open("BOOK.DAT", "rb") as f:
+        try:
+            while True:
+                rec = pickle.load(f)
+                if rec[2] == name:
+                    count += 1
+        except EOFError:
+            pass
+    return count
+
+AddBook()
+print(CountAuthor("Sumita Arora"))</code></pre><p class="sol-label">Sample output, with the typed values:</p><pre class="out-box"><code class="language-plaintext">Book no: 104
+Title: Python Basics
+Author: Sumita Arora
+Price: 450
+2</code></pre><p class="sol-note">Sample run: the file already had one book by Sumita Arora; the user adds another (104, Python Basics, Sumita Arora, 450).</p></div></li>
+<li id="q-bfh-69">A binary file <code>STUDENT.DAT</code> has separately pickled records <code>[1, "Riya", 82.5]</code>, <code>[2, "Kunal", 65.0]</code>, <code>[3, "Tara", 91.0]</code>, each in the format <code>[RollNo, Name, Percentage]</code>. Write a function <code>countrec()</code> that displays the details of students scoring above 75 and returns their number.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">import pickle
+
+def countrec():
+    num = 0
+    with open("STUDENT.DAT", "rb") as f:
+        try:
+            while True:
+                rec = pickle.load(f)
+                if rec[2] &gt; 75:
+                    print(rec[0], rec[1], rec[2])
+                    num += 1
+        except EOFError:
+            pass
+    return num
+
+print("Count:", countrec())</code></pre><p class="sol-label">Sample output:</p><pre class="out-box"><code class="language-plaintext">1 Riya 82.5
+3 Tara 91.0
+Count: 2</code></pre></div></li>
+<li id="q-bfh-70"><code>STUDENT.DAT</code> (as above) — write a function <code>Update(roll, new_per)</code> that changes the percentage of the given roll number. Read all records into a list, modify, and rewrite the file. Display "Record not found" if the roll number does not exist.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">import pickle
+
+def Update(roll, new_per):
+    records = []
+    found = False
+    with open("STUDENT.DAT", "rb") as f:
+        try:
+            while True:
+                records.append(pickle.load(f))
+        except EOFError:
+            pass
+    for rec in records:
+        if rec[0] == roll:
+            rec[2] = new_per
+            found = True
+    if found:
+        with open("STUDENT.DAT", "wb") as f:
+            for rec in records:
+                pickle.dump(rec, f)
+    else:
+        print("Record not found")
+
+Update(2, 70.0)
+Update(9, 50.0)
+with open("STUDENT.DAT", "rb") as f:
+    print(pickle.load(f), pickle.load(f))</code></pre><p class="sol-label">Sample output:</p><pre class="out-box"><code class="language-plaintext">Record not found
+[1, 'Riya', 82.5] [2, 'Kunal', 70.0]</code></pre></div></li>
+<li id="q-bfh-71">Write a program to create a CSV file <code>emp.csv</code> with a header row <code>EmpNo, Name, Salary</code> and the records entered by the user (input stops when the user enters 0 as EmpNo). Then display only the employees earning more than 50000.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">import csv
+
+with open("emp.csv", "w", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["EmpNo", "Name", "Salary"])
+    while True:
+        eno = int(input("EmpNo (0 to stop): "))
+        if eno == 0:
+            break
+        name = input("Name: ")
+        sal = int(input("Salary: "))
+        w.writerow([eno, name, sal])
+
+with open("emp.csv") as f:
+    r = csv.reader(f)
+    next(r)
+    for row in r:
+        if int(row[2]) &gt; 50000:
+            print(row)</code></pre><p class="sol-label">Sample output, with the typed values:</p><pre class="out-box"><code class="language-plaintext">EmpNo (0 to stop): 1
+Name: Mira
+Salary: 62000
+EmpNo (0 to stop): 2
+Name: Dev
+Salary: 41000
+EmpNo (0 to stop): 0
+['1', 'Mira', '62000']</code></pre><p class="sol-note">Sample input: (1, Mira, 62000), (2, Dev, 41000), then 0.</p></div></li>
+<li id="q-bfh-72">A CSV file <code>result.csv</code> has the columns Roll, Name, Marks (with a header row and at least one data row). Write a function <code>Average()</code> that returns the average marks.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">import csv
+
+def Average():
+    total = count = 0
+    with open("result.csv") as f:
+        r = csv.reader(f)
+        next(r)
+        for row in r:
+            total += int(row[2])
+            count += 1
+    return total / count
+
+print(round(Average(), 2))</code></pre><p class="sol-label">Sample output:</p><pre class="out-box"><code class="language-plaintext">84.67</code></pre><p class="sol-note">(78 + 91 + 85) / 3 = 84.666…, shown rounded to 2 decimal places.</p></div></li>
+<li id="q-bfh-73">Write a function <code>Lower_Upper()</code> that counts the lowercase and uppercase letters in <code>story.txt</code>.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">def Lower_Upper():
+    low = up = 0
+    with open("story.txt") as f:
+        for ch in f.read():
+            if ch.islower():
+                low += 1
+            elif ch.isupper():
+                up += 1
+    print("Lowercase:", low)
+    print("Uppercase:", up)
+
+Lower_Upper()</code></pre><p class="sol-label">Sample output:</p><pre class="out-box"><code class="language-plaintext">Lowercase: 61
+Uppercase: 3</code></pre><p class="sol-note">Output for the story.txt shown with the question: the capitals are T, A and A.</p></div></li>
+</ol>
+</section>
+            </main>
+        </div>
+        <footer class="text-center mt-12 text-sm text-gray-500">
+            <p>CBSE Class 12 Computer Science (083) · Board Practice Set · Every program and output on this page was run and checked in Python 3.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var tabs = document.querySelectorAll('.tab-link');
+            var sections = document.querySelectorAll('.content-section');
+            tabs.forEach(function (tab) {
+                tab.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    tabs.forEach(function (t) { t.classList.remove('active'); });
+                    sections.forEach(function (s) { s.classList.remove('active'); });
+                    tab.classList.add('active');
+                    document.getElementById(tab.dataset.target).classList.add('active');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+            document.querySelectorAll('.toggle-solution-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var sol = btn.nextElementSibling;
+                    if (!sol || !sol.classList.contains('solution')) return;
+                    var open = sol.style.display === 'block';
+                    sol.style.display = open ? 'none' : 'block';
+                    btn.textContent = open ? 'Show Answer' : 'Hide Answer';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>try{document.documentElement.dataset.theme=localStorage.getItem('sh-theme')==='dark'?'dark':'light'}catch(e){}</script><meta name="description" content="Dictionaries for CBSE Class 11 Computer Science (083): notes, 29 questions with answers, board-pattern practice and a self-test."><title>Dictionaries | Python Study Hub</title><link rel="canonical" href="https://pulakbaral.github.io/home/Python/chapter-dictionaries.html"><meta property="og:type" content="website"><meta property="og:title" content="Dictionaries"><meta property="og:description" content="Dictionaries for CBSE Class 11 Computer Science (083): notes, 29 questions with answers, board-pattern practice and a self-test."><meta property="og:url" content="https://pulakbaral.github.io/home/Python/chapter-dictionaries.html"><meta property="og:image" content="https://pulakbaral.github.io/home/Python/assets/icon-512.png"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#116657"><link rel="stylesheet" href="assets/chapters.css?v=1650bcd5"><link rel="stylesheet" href="assets/theory.css?v=1650bcd5"><script src="assets/theory.js?v=1650bcd5" defer></script><script src="assets/chapters.js?v=1650bcd5" defer></script><script src="assets/shell.js?v=1650bcd5" defer></script></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><div class="topline"><a class="brand" href="python.html">Pulak’s Study Hub <span>Computer Science</span></a><nav class="mainnav" aria-label="Main"><a href="python.html">Chapters</a><a href="mock-test.html">Mock papers</a><a href="python-lab.html">Run code</a><a href="my-revision.html">My revision</a></nav><details class="menu"><summary>Menu</summary><div class="menu-panel"><p class="menu-top"><a href="python.html">Home</a> <a href="../index.html">All subjects</a> <button type="button" id="theme-toggle">Dark screen</button></p><h2>Practise and revise</h2><div class="menu-links"><a href="mock-test.html">Mock papers</a><a href="my-revision.html">My revision</a><a href="python-lab.html">Python Lab</a><a href="sql-lab.html">SQL Lab</a><a href="quick-reference.html">Quick reference</a><a href="practical.html">Practical and viva</a><a href="syllabus.html">Syllabus checklist</a></div><h2>Class 12 chapters</h2><div class="menu-links"><a href="chapter-functions.html">Functions</a><a href="chapter-exceptions.html">Exception Handling</a><a href="chapter-text-files.html">Text Files</a><a href="chapter-binary-files.html">Binary Files</a><a href="chapter-csv.html">CSV Files</a><a href="chapter-stack.html">Stack</a><a href="chapter-networks.html">Computer Networks</a><a href="chapter-sql.html">Database Concepts and SQL</a><a href="chapter-python-mysql.html">Python–MySQL</a><a href="chapter-board-pattern.html">Board Paper Pattern</a></div><h2>Class 11 chapters</h2><div class="menu-links"><a href="chapter-computer-system.html">Computer System</a><a href="chapter-number-system-encoding-schemes-and-boolean-logic.html">Number System, Encoding Schemes and Boolean Logic</a><a href="chapter-introduction-to-problem-solving.html">Introduction to Problem Solving</a><a href="chapter-getting-started-with-python.html">Getting Started with Python</a><a href="chapter-flow-of-control.html">Flow of Control</a><a href="chapter-strings.html">Strings</a><a href="chapter-lists.html">Lists</a><a href="chapter-tuples.html">Tuples</a><a href="chapter-dictionaries.html" aria-current="page">Dictionaries</a><a href="chapter-introduction-to-python-modules.html">Introduction to Python Modules</a><a href="chapter-societal-impact.html">Societal Impact</a><a href="chapter-board-pattern.html">Board Paper Pattern</a></div></div></details></div></header><main class="wrap" id="main"><p class="crumb"><a href="python.html">Home</a> / <a href="python.html#class11">Class 11</a> / Dictionaries</p><h1 class="chapter-title">Dictionaries</h1><p class="meta">Unit 2: Programming (unit total: 45 marks)</p><p class="meta"><span id="chapter-progress">29 questions</span> · <a href="downloads/CBSE_Class11_CS_QuestionBank.pdf">Question book (PDF)</a></p><nav class="tabs three" role="tablist" aria-label="Study steps"><button type="button" role="tab" data-tab="learn" id="tab-learn" aria-controls="learn" aria-selected="true">Learn</button><button type="button" role="tab" data-tab="practise" id="tab-practise" aria-controls="practise" aria-selected="false">Practise</button><button type="button" role="tab" data-tab="test" id="tab-test" aria-controls="test" aria-selected="false">Test</button></nav><section class="panel" role="tabpanel" aria-labelledby="tab-learn" id="learn" data-panel="learn"><p class="easy-way">Do you want an easier start? Read the <a href="#learn-short">short lesson in simple English</a> first.</p><article class="old-theory theory-side"><nav class="theory-nav" aria-label="Lesson sections"><a href="#learn-basic-partii-sec6">Dictionaries</a><a href="#learn-short">Short lesson</a></nav><div class="theory-body">
+<section class="theory-section theory-basics" id="learn-basic-partii-sec6" tabindex="-1"><div class="question-block">
+                    <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-6 text-white">The Ultimate Guide to Python Dictionaries</h2>
+                    <div class="space-y-4">
+                        <p>Dictionaries are a fundamental and versatile data structure in Python. Unlike sequence types like lists or tuples, which are indexed by a range of numbers, dictionaries are indexed by unique keys. They are an implementation of a hash table and are incredibly useful for storing and retrieving data in a key-value format.</p>
+                        <p>This guide provides a comprehensive overview of Python dictionaries, from their basic properties to advanced techniques.</p>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Core Concepts of a Dictionary</h3>
+                        <p>A dictionary stores data in <strong>key-value pairs</strong>. Each item consists of a unique key that maps to a corresponding value. Think of it like a real-world dictionary where each word (the key) has a definition (the value).</p>
+                        <p>Key properties of Python dictionaries include:</p>
+                        <ul class="list-disc list-inside ml-4 space-y-2">
+                            <li><strong>Mutable:</strong> You can add, change, or remove items after the dictionary has been created.</li>
+                            <li><strong>Ordered (Python 3.7+):</strong> As of Python 3.7, dictionaries preserve the order in which items were inserted. In earlier versions, they were unordered.</li>
+                            <li><strong>Unique Keys:</strong> Keys within a dictionary must be unique. If a key is duplicated, the last assignment will overwrite the previous value.</li>
+                            <li><strong>Heterogeneous:</strong> Keys and values can be of different data types. Keys must be hashable; strings and numbers qualify, but a tuple containing a list does not.</li>
+                        </ul>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Creating a Dictionary</h3>
+                        <p>You can create a dictionary in several ways:</p>
+                        <ol class="list-decimal list-inside space-y-2 mt-2">
+                            <li><strong>Using Curly Braces {}:</strong> This is the most common method, where key-value pairs are enclosed in curly braces and separated by commas.
+                                <pre><code># A dictionary of student grades
+student_grades = {"Alice": 92, "Bob": 88, "Charlie": 95}
+print(student_grades)
+# Output: {'Alice': 92, 'Bob': 88, 'Charlie': 95}</code></pre>
+                            </li>
+                            <li><strong>Using the dict() Constructor:</strong> The dict() function can be used to create dictionaries from keyword arguments or from an iterable of key-value pairs (like a list of tuples).
+                                <pre><code># Using keyword arguments
+person = dict(name="John Doe", age=30, city="New York")
+print(person)
+# Output: {'name': 'John Doe', 'age': 30, 'city': 'New York'}
+
+# Using a list of tuples
+capitals = dict([('USA', 'Washington D.C.'), ('France', 'Paris')])
+print(capitals)
+# Output: {'USA': 'Washington D.C.', 'France': 'Paris'}</code></pre>
+                            </li>
+                        </ol>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Rules for Dictionary Keys and Values</h3>
+                        <ul class="list-disc list-inside ml-4 space-y-2">
+                            <li><strong>Keys must be hashable:</strong> Keys must be hashable. Strings and numbers are hashable; tuples qualify only if every element is hashable. Lists and dictionaries cannot be keys.</li>
+                            <li><strong>Values can be of any type:</strong> The values in a dictionary can be of any data type, including numbers, strings, lists, or even other dictionaries.</li>
+                        </ul>
+                        <pre><code># Valid keys: string, integer, tuple
+valid_dict = {
+    "name": "Alice",
+    1: [1, 2, 3],
+    (1, 2): "a tuple key"
+}
+
+# Invalid key: list (will raise a TypeError)
+# invalid_dict = {
+#   ["hobbies"]: ["reading", "coding"]
+# }</code></pre>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Common Dictionary Operations</h3>
+                        
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Accessing Items</h4>
+                        <p>You can retrieve the value associated with a key in two main ways:</p>
+                        <ul class="list-disc list-inside ml-4 space-y-2">
+                            <li><strong>Square Brackets []:</strong> Directly access the value using its key. This will raise a KeyError if the key does not exist.
+                                <pre><code>student_grades = {"Alice": 92, "Bob": 88}
+print(student_grades["Alice"]) # Output: 92</code></pre>
+                            </li>
+                            <li><strong>get() Method:</strong> Safely access a value. If the key doesn't exist, it returns None by default, or a specified default value, preventing a KeyError.
+                                <pre class="no-run"><code>print(student_grades.get("Bob"))      # Output: 88
+print(student_grades.get("David"))    # Output: None
+print(student_grades.get("David", "Not Found")) # Output: Not Found</code></pre>
+                            </li>
+                        </ul>
+
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Adding and Updating Items</h4>
+                        <ul class="list-disc list-inside ml-4 space-y-2">
+                            <li><strong>Assignment:</strong> Add a new key-value pair or update an existing one using the assignment operator.
+                                <pre><code>student_grades = {"Alice": 92}
+student_grades["David"] = 78 # Add a new item
+student_grades["Alice"] = 94 # Update an existing item
+print(student_grades)
+# Output: {'Alice': 94, 'David': 78}</code></pre>
+                            </li>
+                            <li><strong>update() Method:</strong> Merge another dictionary or an iterable of key-value pairs into the current dictionary.
+                                <pre class="no-run"><code>student_grades.update({"Eve": 89, "Frank": 91})
+print(student_grades)
+# Output: {'Alice': 94, 'David': 78, 'Eve': 89, 'Frank': 91}</code></pre>
+                            </li>
+                        </ul>
+
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Removing Items</h4>
+                        <p>There are several ways to remove items from a dictionary:</p>
+                        <ul class="list-disc list-inside ml-4 space-y-2">
+                            <li><strong>pop(key):</strong> Removes the item with the specified key and returns its value. Raises a KeyError if the key is not found.</li>
+                            <li><strong>popitem():</strong> Removes and returns the last inserted key-value pair as a tuple.</li>
+                            <li><strong>clear():</strong> Removes all items from the dictionary, making it empty.</li>
+                            <li><strong>del Keyword:</strong> Deletes the item with the specified key.</li>
+                        </ul>
+                        <pre><code>student_grades = {'Alice': 94, 'David': 78, 'Eve': 89, 'Frank': 91}
+
+# Using pop()
+eve_grade = student_grades.pop("Eve")
+print(f"Removed Eve's grade: {eve_grade}") # Output: 89
+
+# Using popitem()
+last_item = student_grades.popitem()
+print(f"Removed last item: {last_item}") # Output: ('Frank', 91)
+
+# Using del
+del student_grades['David']
+print(student_grades) # Output: {'Alice': 94}
+
+# Using clear()
+student_grades.clear()
+print(student_grades) # Output: {}</code></pre>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Iterating Through a Dictionary</h3>
+                        <p>You can loop through a dictionary's keys, values, or both.</p>
+                        <pre><code>person = {"name": "John Doe", "age": 30, "city": "New York"}
+
+# Iterate over keys (default)
+print("Keys:")
+for key in person:
+    print(key)
+
+# Iterate over values
+print("\nValues:")
+for value in person.values():
+    print(value)
+
+# Iterate over key-value pairs
+print("\nItems:")
+for key, value in person.items():
+    print(f"{key}: {value}")</code></pre>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Dictionary Methods at a Glance</h3>
+                        <p>Here is a summary of the most common dictionary methods in a table format.</p>
+                        <div class="overflow-x-auto">
+                            <table>
+                                <thead>
+                                    <tr><th>Method</th><th>Description</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>clear()</code></td><td>Removes all items from the dictionary.</td></tr>
+                                    <tr><td><code>copy()</code></td><td>Returns a shallow copy of the dictionary.</td></tr>
+                                    <tr><td><code>fromkeys(keys, value)</code></td><td>Creates a new dictionary from a sequence of keys and an optional value.</td></tr>
+                                    <tr><td><code>get(key, default)</code></td><td>Returns the value for a key, or a default value if the key is not found.</td></tr>
+                                    <tr><td><code>items()</code></td><td>Returns a view object of the dictionary's key-value pairs as tuples.</td></tr>
+                                    <tr><td><code>keys()</code></td><td>Returns a view object of all the keys in the dictionary.</td></tr>
+                                    <tr><td><code>pop(key, default)</code></td><td>Removes and returns the value for a key.</td></tr>
+                                    <tr><td><code>popitem()</code></td><td>Removes and returns the last inserted key-value pair.</td></tr>
+                                    <tr><td><code>setdefault(key, value)</code></td><td>Inserts a key with a value if the key is not present.</td></tr>
+                                    <tr><td><code>update(other)</code></td><td>Updates the dictionary with key-value pairs from another dictionary or iterable.</td></tr>
+                                    <tr><td><code>values()</code></td><td>Returns a view object of all the values in the dictionary.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Advanced Concepts</h3>
+                        
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Nested Dictionaries</h4>
+                        <p>A nested dictionary is a dictionary that contains other dictionaries as values. This is useful for storing complex, hierarchical data.</p>
+                        <pre><code># Creating a nested dictionary
+employees = {
+    'emp1': {'name': 'Alice', 'position': 'Developer'},
+    'emp2': {'name': 'Bob', 'position': 'Designer'}
+}
+
+# Accessing a nested value
+print(employees['emp1']['name']) # Output: Alice
+
+# Adding to a nested dictionary
+employees['emp1']['department'] = 'Engineering'
+print(employees['emp1'])
+# Output: {'name': 'Alice', 'position': 'Developer', 'department': 'Engineering'}</code></pre>
+
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Dictionary Comprehensions</h4>
+                        <p>Dictionary comprehensions provide a concise and readable way to create dictionaries from iterables. They can also include conditional logic to filter items.</p>
+                        <p>The basic syntax is: <code>{key_expression: value_expression for item in iterable}</code></p>
+                        <pre><code># Create a dictionary of numbers and their squares
+squares = {x: x*x for x in range(1, 6)}
+print(squares)
+# Output: {1: 1, 2: 4, 3: 9, 4: 16, 5: 25}
+
+# Create a dictionary from two lists
+keys = ['a', 'b', 'c']
+values = [1, 2, 3]
+my_dict = {k: v for (k, v) in zip(keys, values)}
+print(my_dict)
+# Output: {'a': 1, 'b': 2, 'c': 3}
+
+# With a conditional
+even_squares = {x: x*x for x in range(1, 11) if x % 2 == 0}
+print(even_squares)
+# Output: {2: 4, 4: 16, 6: 36, 8: 64, 10: 100}</code></pre>
+
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Copying Dictionaries: Shallow vs. Deep Copy</h4>
+                        <p>When you need to duplicate a dictionary, it's important to understand the difference between a shallow and a deep copy.</p>
+                        <ul class="list-disc list-inside ml-4 space-y-2">
+                            <li><strong>Shallow Copy:</strong> Creates a new dictionary object, but it does not create copies of the objects inside the original dictionary. Both dictionaries will share references to the same inner objects. You can create a shallow copy using the <code>.copy()</code> method or <code>dict()</code>.</li>
+                            <li><strong>Deep Copy:</strong> Creates a completely independent copy of the original dictionary and all the objects it contains, including nested objects. This requires the <code>copy</code> module.</li>
+                        </ul>
+                        <pre><code>import copy
+
+original = {'a': 1, 'b': [2, 3]}
+
+# Shallow copy
+shallow = original.copy()
+shallow['b'].append(4)
+print(f"Original after shallow copy modification: {original}")
+# Output: {'a': 1, 'b': [2, 3, 4]} (Original is modified)
+
+# Deep copy
+original = {'a': 1, 'b': [2, 3]} # Reset original
+deep = copy.deepcopy(original)
+deep['b'].append(4)
+print(f"Original after deep copy modification: {original}")
+# Output: {'a': 1, 'b': [2, 3]} (Original is not modified)</code></pre>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Conclusion</h3>
+                        <p>Dictionaries are an essential part of a Python programmer's toolkit. Their ability to store data as key-value pairs makes them ideal for situations where you need fast lookups and flexible data structures. While lists are perfect for ordered sequences of items, dictionaries excel when you need to associate unique keys with values.</p>
+                    </div>
+                </div></section>
+<section class="theory-section short-lesson" id="learn-short" tabindex="-1"><h2>Short lesson: Dictionaries</h2><p class="meta">In simple English. It also has: len(), min(), max() and sorted().</p><article class="learn-guide"><p>Two pupils can have the same name. But each pupil in a class has a different roll number. With a dictionary, the program finds a pupil by the roll number. It does not have to search through a list of names first.</p><nav aria-label="In this lesson" class="learn-index"><strong>In this lesson</strong><ol><li><a href="#learn-keys-and-values">Keys and values</a></li><li><a href="#learn-add-change-and-remove-entries">Add, change and remove entries</a></li><li><a href="#learn-traverse-records">Traverse records</a></li><li><a href="#learn-build-a-frequency-table">Build a frequency table</a></li><li><a href="#learn-quick-revision">Quick revision</a></li></ol></nav>
+<h2 id="learn-keys-and-values" tabindex="-1">Keys and values</h2>
+<p>A <strong>dictionary</strong> keeps pairs. Each pair has a <strong>key</strong> and a <strong>value</strong>. You use the key to find the value. Such a connection from keys to values is called a <strong>mapping</strong>. Each key can come only once, but the same value can come many times. A value can be a number, a string or a bigger object such as a list. A dictionary is <strong>mutable</strong>: you can change it. If the key is already there, an assignment replaces its value. If the key is new, it adds a new pair.</p>
+<p><code>{}</code> and <code>dict()</code> make an empty dictionary. A key must be <strong>hashable</strong>. This means that Python can make a fixed number, a <strong>hash</strong>, from it. Python uses the hash to find the key. Strings and integers are hashable. A tuple is hashable if all its items are hashable. Lists and dictionaries cannot be keys. <code>7</code> and <code>"7"</code> are two different keys.</p>
+<table>
+<thead><tr><th scope="col">Expression</th><th scope="col">Meaning for <code>pay = {"Asha": 25000, "Ravi": 28000}</code></th></tr></thead>
+<tbody>
+<tr><td><code>pay["Asha"]</code></td><td>Gives 25000. A key that is not there gives an error called KeyError.</td></tr>
+<tr><td><code>pay.get("Ira", 0)</code></td><td>Gives 0, because Ira is not a key. It does not add Ira. Without the 0 it gives None.</td></tr>
+<tr><td><code>"Ravi" in pay</code></td><td>Tests only the keys: True. To look for a salary, write <code>28000 in pay.values()</code>.</td></tr>
+<tr><td><code>len(pay)</code></td><td>Gives the number of pairs: 2.</td></tr>
+</tbody>
+</table>
+<h2 id="learn-add-change-and-remove-entries" tabindex="-1">Add, change and remove entries</h2>
+<p>A school club counts its free seats. A new club needs a first number of seats. An old club must keep its own number. The method <code>setdefault()</code> does this work. If the key is there, it gives the stored value and changes nothing. If the key is not there, it adds the key with the default value that you wrote.</p>
+<pre><code class="language-python">seats = {"Art": 4, "Music": 2}
+seats.setdefault("Art", 10)
+seats["Art"] -= 1
+seats.update({"Drama": 5, "Music": 3})
+print(seats.pop("Drama"))
+print(seats)</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>5
+{'Art': 3, 'Music': 3}</samp></div>
+<p>Art is already a key, so <code>setdefault()</code> does not change its 4. The next line makes it 3. <code>update()</code> adds Drama and changes Music to 3. <code>pop("Drama")</code> removes Drama and gives back its value, 5.</p>
+<table>
+<thead><tr><th scope="col">Operation</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><td><code>d.update(other)</code></td><td>Adds the new keys to d. If a key is in both, d gets the new value.</td></tr>
+<tr><td><code>del d[k]</code></td><td>Removes the key k and its value. If k is not there, it gives a KeyError.</td></tr>
+<tr><td><code>d.pop(k, default)</code></td><td>Removes the key and gives back its value. If k is not there, it gives back the default.</td></tr>
+<tr><td><code>d.popitem()</code></td><td>Removes the pair that was added last and gives it back (in modern Python). An empty dictionary gives a KeyError.</td></tr>
+<tr><td><code>d.clear()</code></td><td>Removes all pairs. The dictionary is still there, but it is empty.</td></tr>
+<tr><td><code>dict.fromkeys(keys, 0)</code></td><td>Makes a new dictionary. All keys get the same first value, here 0.</td></tr>
+<tr><td><code>d.copy()</code></td><td>Makes a new dictionary with the same pairs. This is a <strong>shallow copy</strong>: a list inside it is not copied. Both dictionaries use the same list.</td></tr>
+</tbody>
+</table>
+<h2 id="learn-traverse-records" tabindex="-1">Traverse records</h2>
+<p>To <strong>traverse</strong> a dictionary means to visit its pairs one by one. A <code>for</code> loop over a dictionary gives the keys. They come in the order in which you added them. <code>keys()</code> gives all keys, <code>values()</code> gives all values and <code>items()</code> gives all pairs. These three are called <strong>views</strong>. If the dictionary changes, the view shows the change. Do not add or delete keys while a loop is visiting them.</p>
+<p>In the next program the key is the roll number. The value is a tuple with a name and a mark. The loop first unpacks each pair into roll and record. Then it unpacks record into name and mark. The test is <code>mark &gt; 75</code>, so a mark of exactly 75 is not printed.</p>
+<pre><code class="language-python">pupils = {12: ("Dev", 75), 8: ("Ira", 91), 20: ("Uma", 84)}
+for roll, record in pupils.items():
+    name, mark = record
+    if mark &gt; 75:
+        print(roll, name)
+print(sorted(pupils))</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>8 Ira
+20 Uma
+[8, 12, 20]</samp></div>
+<p><code>sorted(d)</code> gives a sorted list of the keys. <code>min(d)</code> and <code>max(d)</code> also use the keys, not the values. For the dictionary pay, <code>max(pay.values())</code> gives the highest salary: 28000. The dictionary must not be empty.</p>
+<h2 id="learn-build-a-frequency-table" tabindex="-1">Build a frequency table</h2>
+<p>The <strong>frequency</strong> of a letter tells how many times it comes. The loop visits each letter. <code>freq.get(letter, 0)</code> gives the old count. For a new letter the old count is 0. The program adds 1 and stores the new count under the same letter. You do not have to know the letters before.</p>
+<pre><code class="language-python">freq = {}
+for letter in "BANANA":
+    freq[letter] = freq.get(letter, 0) + 1
+print(freq)</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>{'B': 1, 'A': 3, 'N': 2}</samp></div>
+<p>After “BAN” every count is 1. The next letter is A again. Only the count of A changes, and no new key is added. To check the result, add all counts: 1 + 3 + 2 = 6. This must be the number of letters in the word.</p>
+<aside class="learn-pitfall"><strong>Common mistake</strong><p><code>dict.fromkeys(["A", "B"], [])</code> makes only one list, and both keys use it. If you append to the list of A, the list of B changes too. Give each key its own new empty list.</p></aside>
+<h2 id="learn-quick-revision" tabindex="-1">Quick revision</h2>
+<ul class="learn-summary"><li>Choose a key that is different for each record, such as the roll number.</li><li>Use <code>d[k]</code> if the key must be there. Use <code>get()</code> if you want a default value for a missing key.</li><li>Use <code>items()</code> for pairs and <code>values()</code> for the total of the values.</li><li>If a key is there, an assignment changes its value. If it is not there, the assignment adds it.</li></ul>
+<p class="meta"><a href="https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Computer_Science_SecP2_2026-27.pdf">CBSE Computer Science (083) syllabus, 2026–27</a></p></article></section>
+</div></article><p class="after-lesson"><a class="action primary" href="#practise">Now practise: 29 questions &rarr;</a></p><div class="learn-references"><h2>More on this chapter</h2><p>Older pages, with some more questions:</p><ul><li><a href="Python_Basic_PartII.html">Python Basics — Part II</a></li></ul><details><summary>Short notes for revision</summary><h3>Dictionaries: quick revision</h3><p>Dictionaries map hashable keys to values. Keys are unique; assigning an existing key replaces its value. Membership tests keys, not values.</p><h3>Access and methods</h3><p>d[key] raises KeyError for an absent key; get can return a default. keys, values and items expose the corresponding views. Iterate over items when you need both key and value.</p></details></div></section><section class="panel" role="tabpanel" aria-labelledby="tab-practise" id="practise" data-panel="practise" hidden><div id="linked" class="linked" hidden></div><div id="choose"><h2>Practise</h2><div class="filters"><label>Type of question<select id="type-filter"><option value="">All types (29)</option><option value="mcq">Multiple choice (7)</option><option value="very-short,short-answer">Short answer (4)</option><option value="predict-output">Find the output (11)</option><option value="program">Write a program (7)</option></select></label><label>Marks<select id="marks-filter"><option value="">Any marks</option><option value="1">1 mark (8)</option><option value="2">2 marks (1)</option><option value="3">3 marks (13)</option><option value="4">4 marks (5)</option><option value="5">5 marks (2)</option></select></label></div><details class="more-filters"><summary>More ways to choose</summary><div class="filters"><label class="check"><input type="checkbox" id="pending-filter">Only questions I have not tried</label><label class="check"><input type="checkbox" id="review-filter">Only questions I got wrong</label></div><label class="searchbox">Find a word in this chapter<input type="search" id="question-search" placeholder="For example: return"></label></details><p class="count-line"><span id="question-count" role="status"></span> <button type="button" id="reset-filters" class="link" hidden>Clear the filter</button></p></div><div id="questions"></div><button type="button" id="load-more" hidden>Show 20 more</button><details><summary>37 more questions on the older pages</summary><ul class="legacy-list"><li><a href="Python_Basic_PartII.html#q-b2-27">Which of the following can be used as a dictionary key? (a) list (b) dict (c) set (d) tuple of integers</a></li><li><a href="Python_Revision.html#q-rev-16">Which is the correct form of declaration of dictionary? (a) Day = {1:&#x27;Monday&#x27;, 2:&#x27;Tuesday&#x27;, 3:&#x27;wednesday&#x27;} (b) Day = {1;&#x27;Monday&#x27;, 2;&#x27;Tuesday&#x27;, 3;&#x27;wednesday&#x27;} (c) Day = [1:&#x27;Monday&#x27;,</a></li><li><a href="Python_Basic_PartII.html#q-b2-49">Dictionary keys must be ___ (cannot be lists or sets).</a></li><li><a href="Python_Revision.html#q-rev-56">How are dictionaries different from lists?</a></li><li><a href="Python_Revision.html#q-rev-57">How are objects stored in lists and dictionaries different?</a></li><li><a href="Python_Revision.html#q-rev-58">When are dictionaries more useful than lists?</a></li><li><a href="Python_Revision.html#q-rev-59">Can sequence operations such as slicing and concatenation be applied to dictionaries? Why?</a></li><li><a href="Python_Revision.html#q-rev-61">If the addition of a new key:value pair causes the size of the dictionary to grow beyond its original size, an error occurs. True or false?</a></li><li><a href="Python_Revision.html#q-rev-72">What will be the output of the following code snippet? dc1 = {} dc1[1] = 1 dc1[&#x27;1&#x27;] = 2 dc1[1.0] = 4 sum = 0 for k in dc1: sum += dc1[k] print(sum)</a></li><li><a href="Python_Revision.html#q-rev-74">Find the error in the following code. State the reason. aLst = {&#x27;a&#x27;:1, &#x27;b&#x27;:2, &#x27;c&#x27;:3} print(aLst[&#x27;a&#x27;, &#x27;b&#x27;])</a></li><li><a href="Python_Revision.html#q-rev-75">Find the error in the following code fragment. State the reason. box = {} crates = {} box[&#x27;biscuit&#x27;] = 1 crates[&#x27;box&#x27;] = box print(crates[box])</a></li><li><a href="Python_Basic_PartII.html#q-b2-30">What is the result of len({&quot;a&quot;:1,&quot;b&quot;:2,&quot;c&quot;:3}) ? (a) 6 (b) 1 (c) 3 (d) Error</a></li><li><a href="Python_Basic_PartII.html#q-b2-34">What does dict.get(&quot;key&quot;, &quot;default&quot;) return when &quot;key&quot; is absent? (a) None (b) Error (c) &quot;default&quot; (d) 0</a></li><li><a href="Python_Revision.html#q-rev-3">Dictionary keys must be: (a) integers only (b) mutable (c) hashable (d) lists</a></li><li><a href="Python_Revision.html#q-rev-7">To store values in terms of key and value, what core data type does Python provide? (a) list (b) tuple (c) class (d) dictionary</a></li><li><a href="Python_Basic_PartII.html#q-b2-55">To get all keys from a dictionary d , use ___ .</a></li><li><a href="Python_Revision.html#q-rev-26">The _______________ function is used to remove an item from a list/dictionary by its index/key.</a></li><li><a href="Python_Revision.html#q-rev-28">The _______________ function removes all the elements of a list/dictionary.</a></li><li><a href="Python_Revision.html#q-rev-31">The _______________ method returns all the keys in a dictionary.</a></li><li><a href="Python_Revision.html#q-rev-32">The _______________ function returns all values from Key: value pair of a dictionary.</a></li><li><a href="Python_Revision.html#q-rev-33">The _______________ function returns all the Key: value pairs as (key, value) sequences.</a></li><li><a href="Python_Basic_PartII.html#q-b2-63">A dictionary can have two different keys mapping to the same value.</a></li><li><a href="Python_Revision.html#q-rev-39">A tuple containing a list can be used as a dictionary key.</a></li><li><a href="Python_Revision.html#q-rev-41">The clear() removes all the elements of a dictionary but does not delete the empty dictionary.</a></li><li><a href="Python_Revision.html#q-rev-45">A dictionary can contain keys of any valid Python types.</a></li><li><a href="Python_Basic_PartII.html#q-b2-77">A: d.get(&quot;key&quot;) and d[&quot;key&quot;] behave identically when &quot;key&quot; is not in the dictionary d . R: For a missing key, get() returns None (or the default value given), whereas direct access</a></li><li><a href="Python_Revision.html#q-rev-60">Why can&#x27;t Lists be used as keys in a dictionary?</a></li><li><a href="Python_Basic_PartII.html#q-b2-85">What is the output? d = {&quot;a&quot;: 1, &quot;b&quot;: 2} d[&quot;c&quot;] = 3 d[&quot;a&quot;] = 10 print(len(d), d[&quot;a&quot;])</a></li><li><a href="Python_Basic_PartII.html#q-b2-90">What is the output? squares = {x: x*x for x in range(1, 5)} print(squares)</a></li><li><a href="Python_Revision.html#q-rev-71">What will be the output of the following code? rec = {&quot;Name&quot;: &quot;Python&quot;, &quot;Age&quot;:&quot;20&quot;} r = rec.copy() print(id(r) == id(rec))</a></li><li><a href="Python_Revision.html#q-rev-73">Predict the output. The first print is inside the loop. fruit = {} for name in [&quot;Apple&quot;, &quot;Banana&quot;, &quot;apple&quot;, &quot;Banana&quot;]: fruit[name] = fruit.get(name, 0) + 1 print(fruit) print(len(f</a></li><li><a href="Python_Basic_PartII.html#q-b2-94">Write a program to count the frequency of each word in a sentence entered by the user (use a dictionary). sentence = input(&quot;Enter a sentence: &quot;).lower() words = sentence.split() fr</a></li><li><a href="Python_Revision.html#q-rev-78">Consider a dictionary my_points = {&#x27;a&#x27;:(4,3), &#x27;b&#x27;:(1,2), &#x27;c&#x27;:(5,1)} . Write a program to calculate the maximum value for each coordinate index across all points.</a></li><li><a href="Python_Revision.html#q-rev-87">For a non-leap year, create a dictionary whose keys are month names and whose values are the number of days in the corresponding months. (a) Ask the user to enter a month name and </a></li><li><a href="Python_Revision.html#q-rev-88">Write a function called addDict(dict1, dict2) which computes the union of two dictionaries. It should return a new dictionary that contains all the items in both its arguments (ass</a></li><li><a href="Python_Revision.html#q-rev-89">Write a program to sort a dictionary&#x27;s keys using Bubble sort and produce the sorted keys as a list.</a></li><li><a href="Python_Revision.html#q-rev-90">Write a program to sort a dictionary&#x27;s values using Bubble sort and produce the sorted values as a list.</a></li></ul></details></section><section class="panel" role="tabpanel" aria-labelledby="tab-test" id="test" data-panel="test" hidden><h2>Test yourself</h2><p>Ten questions of different types. Tap an option, or write your answer in your notebook and compare it with the solution. Your score is at the end.</p><button type="button" class="primary" id="start-quiz">Start the test</button><div id="quiz"></div><div id="quiz-score" aria-live="polite"></div></section><nav class="pager" aria-label="Chapter navigation"><a href="chapter-tuples.html"><small>← Previous chapter</small>Tuples</a><a href="chapter-introduction-to-python-modules.html"><small>Next chapter →</small>Introduction to Python Modules</a></nav><noscript><p>Turn on JavaScript for practice, saved progress and running code. The lesson links and PDFs work without it.</p></noscript><p id="status" class="status" role="status"></p><footer class="footer">Made by a teacher for practice. This is not an official CBSE site. Your progress is saved only on this device. <a href="my-revision.html#backup-title">Copy it to another device</a> · <a href="../index.html">All subjects</a></footer></main><script type="application/json" id="chapter-config">{"key": "dictionaries", "title": "Dictionaries", "cls": 11, "classes": [11], "count": 29, "chunks": ["assets/qbank/dictionaries-study-1.json"], "pdfs": ["CBSE_Class11_CS_QuestionBank.pdf"], "notes": "assets/qbank/dictionaries-notes.html", "context": "assets/qbank/dictionaries-context.html", "book_count": 20, "ids": ["q-review-15", "x11-dictio-1", "x11-dictio-2", "x11-dictio-3", "x11-dictio-4", "x11-dictio-5", "x11-dictio-6", "class11-q9.1", "class11-q9.2", "class11-q9.3", "class11-q9.4", "class11-q9.5", "class11-q9.6", "class11-q9.7", "class11-q9.8", "class11-q9.9", "class11-q9.10", "class11-q9.11", "class11-q9.12", "class11-q9.13", "class11-q9.14", "class11-q9.15", "class11-q9.16", "class11-q9.17", "class11-q9.18", "class11-q9.19", "class11-q9.20", "q-review-14", "q-review-16"], "unit": "Unit 2: Programming (unit total: 45 marks)", "v": "1650bcd5"}</script></body></html>

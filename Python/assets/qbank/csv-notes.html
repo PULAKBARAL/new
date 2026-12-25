@@ -1,0 +1,159 @@
+<h3>Appendix — Quick Revision Reference</h3>
+
+
+<h3>A.1  The four skeletons</h3>
+Two for each half of the book. Everything else is a change of condition.
+
+<pre><code class="language-python"># BINARY -- read, search, count
+f = open(&quot;FILE.DAT&quot;, &quot;rb&quot;)
+while True:
+    try:
+        rec = pickle.load(f)
+    except EOFError:
+        break
+    if &lt;condition&gt;:
+        print(rec)
+f.close()
+
+# BINARY -- update or delete
+f = open(&quot;FILE.DAT&quot;, &quot;rb&quot;)
+L = []
+while True:
+    try:
+        L.append(pickle.load(f))
+    except EOFError:
+        break
+f.close()
+for rec in L:
+    if &lt;condition&gt;:
+        rec[i] = &lt;new value&gt;          # omit the dump below to DELETE
+f = open(&quot;FILE.DAT&quot;, &quot;wb&quot;)
+for rec in L:
+    pickle.dump(rec, f)
+f.close()
+
+# CSV -- read, search, count
+f = open(&quot;FILE.CSV&quot;, &quot;r&quot;, newline=&quot;&quot;)
+r = csv.reader(f)
+next(r)                               # skip the header
+for row in r:
+    if &lt;condition on int(row[i])&gt;:
+        print(row)
+f.close()
+
+# CSV -- create or append
+f = open(&quot;FILE.CSV&quot;, &quot;a&quot;, newline=&quot;&quot;)  # &quot;w&quot; to create, &quot;a&quot; to add
+w = csv.writer(f)
+w.writerow([f1, f2, f3])               # writerows(L) for a list of lists
+f.close()</code></pre>
+
+<h3>A.2  Functions at a glance</h3>
+<div class="book-note"><div class="table-scroll"><table><tbody><tr><td><strong>Call</strong></td><td><strong>Returns</strong></td><td><strong>Note</strong></td></tr><tr><td><code>pickle.dump(obj, f)</code></td><td><code>None</code></td><td>object first, file second</td></tr><tr><td><code>pickle.load(f)</code></td><td>the object</td><td>raises <code>EOFError</code> at the end</td></tr><tr><td><code>pickle.dumps(obj)</code></td><td><code>bytes</code></td><td>no file; used to measure size</td></tr><tr><td><code>csv.reader(f)</code></td><td>reader object</td><td>iterate it; rows are lists of
+<code>str</code></td></tr><tr><td><code>csv.writer(f)</code></td><td>writer object</td><td>needs <code>newline=&#x27;&#x27;</code></td></tr><tr><td><code>w.writerow(seq)</code></td><td><code>None</code></td><td>one record; a <em>list</em>, not
+a string</td></tr><tr><td><code>w.writerows(L)</code></td><td><code>None</code></td><td>a list of lists</td></tr><tr><td><code>next(r)</code></td><td>one row</td><td>used to skip the header</td></tr><tr><td><code>f.tell()</code></td><td><code>int</code></td><td>byte position</td></tr><tr><td><code>f.seek(n)</code></td><td><code>int</code></td><td>move to byte <code>n</code></td></tr></tbody></table></div>
+</div>
+
+<h3>A.3  Mode reminder</h3>
+<div class="book-note"><div class="table-scroll"><table><tbody><tr><td><strong>Need</strong></td><td><strong>Binary</strong></td><td><strong>CSV / text</strong></td><td><strong>Erases?</strong></td><td><strong>Pointer starts</strong></td></tr><tr><td>Read only</td><td><code>&#x27;rb&#x27;</code></td><td><code>&#x27;r&#x27;</code></td><td>no</td><td>start</td></tr><tr><td>Create / overwrite</td><td><code>&#x27;wb&#x27;</code></td><td><code>&#x27;w&#x27;</code></td><td><strong>yes</strong></td><td>start</td></tr><tr><td>Add records</td><td><code>&#x27;ab&#x27;</code></td><td><code>&#x27;a&#x27;</code></td><td>no</td><td>end</td></tr><tr><td>Read and write</td><td><code>&#x27;rb+&#x27;</code></td><td><code>&#x27;r+&#x27;</code></td><td>no</td><td>start</td></tr></tbody></table></div>
+</div>
+<code>&#x27;rb&#x27;</code> and <code>&#x27;r&#x27;</code> raise <code>FileNotFoundError</code> if the file is absent.
+The other three create it.
+
+<h3>A.4  Which error means what</h3>
+<div class="book-note"><div class="table-scroll"><table><tbody><tr><td><strong>Message</strong></td><td><strong>Almost always means</strong></td></tr><tr><td><code>EOFError: Ran out of input</code></td><td>A binary read loop without <code>try … except</code> — or a file read before
+it was closed</td></tr><tr><td><code>TypeError: file must have a &#x27;write&#x27; attribute</code></td><td><code>pickle.dump(f, rec)</code> — arguments reversed</td></tr><tr><td><code>UnicodeDecodeError: ... byte 0x80</code></td><td>A <code>.dat</code> file opened in text mode</td></tr><tr><td><code>io.UnsupportedOperation: read</code></td><td>Reading a file opened with <code>&#x27;wb&#x27;</code> — and the file is now empty</td></tr><tr><td><code>io.UnsupportedOperation: not readable</code></td><td>The same mistake on a CSV file</td></tr><tr><td><code>ValueError: invalid literal for int() ... &#x27;Marks&#x27;</code></td><td><code>next(r)</code> missing — the header reached the arithmetic</td></tr><tr><td><code>TypeError: ... &#x27;+&#x27;: &#x27;int&#x27; and &#x27;str&#x27;</code></td><td><code>int()</code> missing around a CSV field</td></tr><tr><td><code>TypeError: &#x27;&gt;&#x27; not supported between &#x27;int&#x27; and &#x27;str&#x27;</code></td><td>Quotes left on a number read from a <strong>binary</strong> file</td></tr><tr><td><code>IndexError: list index out of range</code></td><td>A blank row in a CSV file — usually from a missing <code>newline=&#x27;&#x27;</code></td></tr><tr><td><code>UnpicklingError: invalid load key</code></td><td>A binary file corrupted by an in-place <code>seek()</code> write</td></tr></tbody></table></div>
+</div>
+
+<h3>A.5  Sixteen mistakes that cost marks</h3>
+<ol><li>Writing <code>pickle.dump(f, rec)</code> instead of
+        <code>pickle.dump(rec, f)</code>.</li><li>Reading a binary file without <code>try … except EOFError</code>.</li><li>Opening a <code>.dat</code> file in <code>&#x27;r&#x27;</code> rather than <code>&#x27;rb&#x27;</code>, or a
+        <code>.csv</code> file in <code>&#x27;rb&#x27;</code> rather than <code>&#x27;r&#x27;</code>.</li><li>Using <code>&#x27;wb&#x27;</code> or <code>&#x27;w&#x27;</code> where <code>&#x27;ab&#x27;</code> or <code>&#x27;a&#x27;</code> was meant
+        — which destroys the file before the error can be noticed.</li><li>Reopening a file for writing <em>inside</em> the loop that is still
+        reading it.</li><li>Forgetting <code>f.close()</code>, then reading the file and finding it
+        empty.</li><li>Testing the “not found” flag inside the loop instead of after it.</li><li>Forgetting <code>int()</code> on a CSV field before arithmetic or
+        comparison.</li><li>Leaving quotes around a number read from a <em>binary</em> file —
+        the opposite mistake.</li><li>Forgetting <code>next(r)</code>, so the header row reaches <code>int()</code>.</li><li>Omitting <code>newline=&#x27;&#x27;</code> when writing a CSV file, which adds a
+        blank row between records on Windows.</li><li>Passing a file <em>name</em> to <code>csv.reader()</code> instead of the open
+        file object.</li><li>Calling <code>w.writerow(&quot;Diya&quot;)</code>, which writes four fields
+        <code>D,i,y,a</code>.</li><li>Using <code>writerow()</code> where <code>writerows()</code> was needed, or the
+        reverse.</li><li>Overwriting a binary record in place with <code>seek()</code> when the new
+        record is a different size.</li><li>Dividing with <code>/</code> when a whole number was wanted — the salary
+        becomes <code>49500.0</code>.</li></ol>
+
+<h3>A.6  A note on <code>DictReader</code> and <code>DictWriter</code></h3>
+These two classes read and write CSV rows as <em>dictionaries</em> keyed by
+the header row, which removes the need for <code>next(r)</code> and for numeric
+indices:
+<pre><code class="language-python">r = csv.DictReader(f)
+for row in r:
+    print(row[&quot;Name&quot;], int(row[&quot;Marks&quot;]))</code></pre>
+They are convenient, but <strong>they are not in the prescribed syllabus</strong> —
+it names <code>csv.reader()</code> and <code>csv.writer()</code> only. Use them in project
+work; use <code>reader</code> and <code>writer</code> in the examination, because that is
+what the marking scheme is written against.
+
+<h3>A.7  The last check before handing in the paper</h3>
+<ol><li>Is the module imported — <code>pickle</code> for <code>.dat</code>, <code>csv</code> for
+        <code>.csv</code>?</li><li>Does every mode letter match the file type, and is <code>b</code> present
+        for binary and absent for CSV?</li><li>Is the binary read loop inside <code>try … except EOFError</code>?</li><li>Is <code>next(r)</code> there before the CSV loop?</li><li>Is <code>int()</code> on every CSV field used in arithmetic, and off every
+        binary one?</li><li>Is <code>newline=&#x27;&#x27;</code> present on every CSV file opened for writing?</li><li>Is every file closed — including the second file, in questions
+        that use two?</li><li>Does the question say <em>display</em> or <em>return</em>? A function
+        asked to return a count must end in <code>return</code>, not <code>print</code>.</li></ol>
+
+<h3>Appendix — Quick Revision Reference</h3>
+
+<h3>A.1  The two skeletons</h3>
+<pre><code class="language-python"># ---------- READING ----------
+import csv
+f = open(&quot;FILE.CSV&quot;, &quot;r&quot;, newline=&quot;&quot;)
+r = csv.reader(f)
+next(r)                          # skip the header
+for row in r:
+    if &lt;condition&gt;:              # int(row[i]) for numbers
+        print(row)
+f.close()
+
+# ---------- WRITING ----------
+import csv
+f = open(&quot;FILE.CSV&quot;, &quot;w&quot;, newline=&quot;&quot;)    # &#x27;a&#x27; to append
+w = csv.writer(f)
+w.writerow([&quot;h1&quot;, &quot;h2&quot;])                 # one row
+w.writerows(list_of_rows)                # many rows
+f.close()</code></pre>
+
+<h3>A.2  Functions at a glance</h3>
+<div class="book-note">
+<div class="table-scroll"><table><tbody><tr><td><strong>Call</strong></td><td><strong>Returns</strong></td><td><strong>Action</strong></td></tr><tr><td><code>csv.reader(f)</code></td><td>reader object</td><td>Iterate it to get rows as lists</td></tr><tr><td><code>csv.writer(f)</code></td><td>writer object</td><td>Provides <code>writerow</code>,
+<code>writerows</code></td></tr><tr><td><code>next(r)</code></td><td>one row (list)</td><td>Reads a single row; used to skip
+the header</td></tr><tr><td><code>w.writerow(seq)</code></td><td><code>None</code></td><td>Writes one record</td></tr><tr><td><code>w.writerows(list)</code></td><td><code>None</code></td><td>Writes many records</td></tr><tr><td><code>list(csv.reader(f))</code></td><td>list of lists</td><td>The whole file at once</td></tr></tbody></table></div>
+</div>
+
+<h3>A.3  Mode reminder</h3>
+<div class="book-note">
+<div class="table-scroll"><table><tbody><tr><td><strong>Mode</strong></td><td><strong>Purpose</strong></td><td><strong>Existing data</strong></td><td><strong>If file absent</strong></td></tr><tr><td><code>&#x27;r&#x27;</code></td><td>Read</td><td>Preserved</td><td><code>FileNotFoundError</code></td></tr><tr><td><code>&#x27;w&#x27;</code></td><td>Write fresh</td><td><strong>Erased</strong></td><td>Created</td></tr><tr><td><code>&#x27;a&#x27;</code></td><td>Append records</td><td>Preserved</td><td>Created</td></tr></tbody></table></div>
+</div>
+
+<h3>A.4  Twelve mistakes that cost marks</h3>
+<ol><li>Forgetting <code>import csv</code>.</li><li>Passing a file <em>name</em> to <code>csv.reader()</code> instead of the file
+        <em>object</em>.</li><li>Omitting <code>newline=&#x27;&#x27;</code> while writing, producing blank lines
+        between records on Windows.</li><li>Forgetting <code>int()</code> or <code>float()</code> before arithmetic — every
+        field read is a <strong>string</strong>.</li><li>Forgetting <code>next(r)</code>, so the header is processed as a record
+        and <code>int()</code> on a column title raises a <code>ValueError</code>.</li><li>Comparing a string field with a number, e.g. <code>row[0] == 3</code>
+        instead of <code>row[0] == &#x27;3&#x27;</code> — always <code>False</code>, silently.</li><li>Comparing marks as strings (<code>row[2] &gt; &quot;70&quot;</code>); <code>&quot;100&quot;</code> is less
+        than <code>&quot;70&quot;</code>.</li><li>Using <code>&#x27;w&#x27;</code> to add a record and destroying the whole file.</li><li>Using <code>writerow()</code> where <code>writerows()</code> was needed, or the
+        reverse.</li><li>Closing the file before iterating the reader — <code>ValueError:
+        I/O operation on closed file</code>.</li><li>Forgetting to close the <em>second</em> file in a copy or merge
+        program.</li><li>Trying to edit a CSV file in place instead of the
+        read–close–modify–rewrite pattern.</li></ol>
+
+<h3>A.5  A note on <code>DictReader</code> and <code>DictWriter</code></h3>
+The <code>csv</code> module also offers <code>csv.DictReader()</code>, which returns each
+row as a <em>dictionary</em> keyed by the header names:
+<pre><code class="language-python">with open(&quot;STUDENT.CSV&quot;) as f:
+    for d in csv.DictReader(f):
+        print(d[&quot;Name&quot;], d[&quot;Marks&quot;])</code></pre>
+<p class="block-label">Output</p><pre><code class="language-text">Aarav 78</code></pre>
+This is convenient, but the prescribed syllabus names only
+<code>csv.reader()</code> and <code>csv.writer()</code>. <strong>Use the prescribed
+functions in the examination</strong>; treat <code>DictReader</code> as general knowledge.
+

@@ -1,0 +1,231 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>try{document.documentElement.dataset.theme=localStorage.getItem('sh-theme')==='dark'?'dark':'light'}catch(e){}</script><meta name="description" content="Strings for CBSE Class 11 Computer Science (083): notes, 35 questions with answers, board-pattern practice and a self-test."><title>Strings | Python Study Hub</title><link rel="canonical" href="https://pulakbaral.github.io/home/Python/chapter-strings.html"><meta property="og:type" content="website"><meta property="og:title" content="Strings"><meta property="og:description" content="Strings for CBSE Class 11 Computer Science (083): notes, 35 questions with answers, board-pattern practice and a self-test."><meta property="og:url" content="https://pulakbaral.github.io/home/Python/chapter-strings.html"><meta property="og:image" content="https://pulakbaral.github.io/home/Python/assets/icon-512.png"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#116657"><link rel="stylesheet" href="assets/chapters.css?v=1650bcd5"><link rel="stylesheet" href="assets/theory.css?v=1650bcd5"><script src="assets/theory.js?v=1650bcd5" defer></script><script src="assets/chapters.js?v=1650bcd5" defer></script><script src="assets/shell.js?v=1650bcd5" defer></script></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><div class="topline"><a class="brand" href="python.html">Pulak’s Study Hub <span>Computer Science</span></a><nav class="mainnav" aria-label="Main"><a href="python.html">Chapters</a><a href="mock-test.html">Mock papers</a><a href="python-lab.html">Run code</a><a href="my-revision.html">My revision</a></nav><details class="menu"><summary>Menu</summary><div class="menu-panel"><p class="menu-top"><a href="python.html">Home</a> <a href="../index.html">All subjects</a> <button type="button" id="theme-toggle">Dark screen</button></p><h2>Practise and revise</h2><div class="menu-links"><a href="mock-test.html">Mock papers</a><a href="my-revision.html">My revision</a><a href="python-lab.html">Python Lab</a><a href="sql-lab.html">SQL Lab</a><a href="quick-reference.html">Quick reference</a><a href="practical.html">Practical and viva</a><a href="syllabus.html">Syllabus checklist</a></div><h2>Class 12 chapters</h2><div class="menu-links"><a href="chapter-functions.html">Functions</a><a href="chapter-exceptions.html">Exception Handling</a><a href="chapter-text-files.html">Text Files</a><a href="chapter-binary-files.html">Binary Files</a><a href="chapter-csv.html">CSV Files</a><a href="chapter-stack.html">Stack</a><a href="chapter-networks.html">Computer Networks</a><a href="chapter-sql.html">Database Concepts and SQL</a><a href="chapter-python-mysql.html">Python–MySQL</a><a href="chapter-board-pattern.html">Board Paper Pattern</a></div><h2>Class 11 chapters</h2><div class="menu-links"><a href="chapter-computer-system.html">Computer System</a><a href="chapter-number-system-encoding-schemes-and-boolean-logic.html">Number System, Encoding Schemes and Boolean Logic</a><a href="chapter-introduction-to-problem-solving.html">Introduction to Problem Solving</a><a href="chapter-getting-started-with-python.html">Getting Started with Python</a><a href="chapter-flow-of-control.html">Flow of Control</a><a href="chapter-strings.html" aria-current="page">Strings</a><a href="chapter-lists.html">Lists</a><a href="chapter-tuples.html">Tuples</a><a href="chapter-dictionaries.html">Dictionaries</a><a href="chapter-introduction-to-python-modules.html">Introduction to Python Modules</a><a href="chapter-societal-impact.html">Societal Impact</a><a href="chapter-board-pattern.html">Board Paper Pattern</a></div></div></details></div></header><main class="wrap" id="main"><p class="crumb"><a href="python.html">Home</a> / <a href="python.html#class11">Class 11</a> / Strings</p><h1 class="chapter-title">Strings</h1><p class="meta">Unit 2: Programming (unit total: 45 marks)</p><p class="meta"><span id="chapter-progress">35 questions</span> · <a href="downloads/CBSE_Class11_CS_QuestionBank.pdf">Question book (PDF)</a></p><nav class="tabs three" role="tablist" aria-label="Study steps"><button type="button" role="tab" data-tab="learn" id="tab-learn" aria-controls="learn" aria-selected="true">Learn</button><button type="button" role="tab" data-tab="practise" id="tab-practise" aria-controls="practise" aria-selected="false">Practise</button><button type="button" role="tab" data-tab="test" id="tab-test" aria-controls="test" aria-selected="false">Test</button></nav><section class="panel" role="tabpanel" aria-labelledby="tab-learn" id="learn" data-panel="learn"><p class="easy-way">Do you want an easier start? Read the <a href="#learn-short">short lesson in simple English</a> first.</p><article class="old-theory theory-side"><nav class="theory-nav" aria-label="Lesson sections"><a href="#learn-basic-partii-sec5">Strings</a><a href="#learn-short">Short lesson</a></nav><div class="theory-body">
+<section class="theory-section theory-basics" id="learn-basic-partii-sec5" tabindex="-1"><div class="question-block">
+                    <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-6 text-white">5. Strings and String Methods</h2>
+                    <div class="space-y-4">
+                        <p>In Python, a string is an <strong>immutable sequence of characters</strong>. This means it behaves much like a tuple—it's ordered, you can access its characters using indexing and slicing, but you cannot change it in place.</p>
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">String Traversal and Operations</h3>
+                        <p>You can process a string character-by-character using a <code>for</code> loop (traversal). You can also use <code>+</code> for concatenation and <code>*</code> for repetition.</p>
+<pre><code>my_word = "Python"
+print(my_word[0])   # Output: P
+# my_word[0] = 'J'  # This will raise a TypeError</code></pre>
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">The Foundation: String Indexing</h3>
+                        <p>Before you can slice a string, you need to understand how each character in the string is indexed. Python supports two types of indexing for its sequences.</p>
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">1. Forward (Positive) Indexing</h4>
+                        <p>Forward indexing starts from the beginning of the string. The first character has an index of 0, the second has an index of 1, and so on.</p>
+<pre><code>s = "Python"
+# P y t h o n
+# 0 1 2 3 4 5
+print(s[0]) # Output: P
+print(s[3]) # Output: h</code></pre>
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">2. Backward (Negative) Indexing</h4>
+                        <p>Backward indexing starts from the end of the string. The last character has an index of -1, the second to last has an index of -2, and so on. This is particularly useful when you want to access characters at the end of a string without knowing its length.</p>
+<pre><code>s = "Python"
+# P  y  t  h  o  n
+# -6 -5 -4 -3 -2 -1
+print(s[-1]) # Output: n
+print(s[-6]) # Output: P</code></pre>
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">The Slicing Syntax: [start:stop:step]</h3>
+                        <p>Slicing allows you to extract a substring. The full syntax is <code>[start:stop:step]</code>.</p>
+                        <ul class="list-disc list-inside ml-4 space-y-2">
+                            <li><strong>start:</strong> The index where the slice begins (inclusive). If omitted, it defaults to the beginning of the string (0).</li>
+                            <li><strong>stop:</strong> The index where the slice ends (exclusive). The slice goes up to, but does not include, this index. If omitted, it defaults to the end of the string.</li>
+                            <li><strong>step:</strong> The amount of "step" between characters. If omitted, it defaults to 1.</li>
+                        </ul>
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Basic Slicing (start and stop)</h4>
+                        <p>This is the most common form of slicing.</p>
+<pre><code>s = "Programming"
+# P r o g r a m m i n g
+# 0 1 2 3 4 5 6 7 8 9 10
+print(s[2:7]) # Output: "ogram"
+
+# Omitting the start index (from the beginning to index 5)
+print(s[:5]) # Output: "Progr"
+
+# Omitting the stop index (from index 3 to the end)
+print(s[3:]) # Output: "gramming"
+
+# Creating a full copy of the string
+print(s[:]) # Output: "Programming"</code></pre>
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Slicing with a Step</h4>
+                        <p>The step value allows you to skip characters.</p>
+<pre><code>s = "Programming"
+# Get every second character from the beginning to the end
+print(s[::2]) # Output: "Pormig"
+
+# Get every second character from index 1 to index 8
+print(s[1:8:2]) # Output: "rgam"</code></pre>
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Advanced Slicing Techniques</h3>
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Reversing a String</h4>
+                        <p>The most elegant way to reverse a string in Python is by using a negative step.</p>
+<pre><code>s = "Python"
+# A step of -1 means start from the end and move backwards
+print(s[::-1]) # Output: "nohtyP"</code></pre>
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Combining Positive and Negative Indices</h4>
+                        <p>You can mix positive and negative indices for powerful slicing combinations.</p>
+<pre><code>s = "Programming"
+# P  r  o  g  r  a  m  m  i  n  g
+# 0  1  2  3  4  5  6  7  8  9  10
+#-11-10 -9 -8 -7 -6 -5 -4 -3 -2 -1
+
+# Get characters from the 3rd element from the end (-3) up to the end
+print(s[-3:]) # Output: "ing"
+
+# Get characters from the start up to the 3rd element from the end
+print(s[:-3]) # Output: "Programm"
+
+# Get characters from index 2 up to the 3rd from the end
+print(s[2:-3]) # Output: "ogramm"</code></pre>
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Summary</h3>
+                        <ul class="list-disc list-inside ml-4 space-y-2">
+                            <li><strong>Indexing:</strong> Access a single character with <code>string[index]</code>.</li>
+                            <li><strong>Slicing:</strong> Extract a substring with <code>string[start:stop:step]</code>.</li>
+                            <li><strong>Defaults:</strong> step defaults to 1. For a positive step, omitted bounds span beginning to end; for a negative step they span last item to before the first. Step zero raises ValueError.</li>
+                            <li><strong>Reversing:</strong> With omitted start and stop, a step of -1 reverses the string.</li>
+                        </ul>
+                        <p>Mastering string slicing will make your Python code more efficient, readable, and "Pythonic".</p>
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Essential String Methods</h3>
+                        <p>Python's <code>str</code> class has a rich set of methods for manipulating strings. String methods do not modify the original string. Depending on the method, the result may be a string, integer, Boolean, list or tuple.</p>
+                        <div class="overflow-x-auto">
+                           <table class="cards">
+                                <thead>
+                                    <tr><th>Method</th><th>What it Does</th><th>Quick Example</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td data-label="Method"><code>s.lower()</code></td><td data-label="What it Does">Converts the string to all lowercase.</td><td data-label="Quick Example"><code>"PyThOn".lower() -> "python"</code></td></tr>
+                                    <tr><td data-label="Method"><code>s.upper()</code></td><td data-label="What it Does">Converts the string to all uppercase.</td><td data-label="Quick Example"><code>"PyThOn".upper() -> "PYTHON"</code></td></tr>
+                                    <tr><td data-label="Method"><code>s.capitalize()</code></td><td data-label="What it Does">Capitalizes the first character and lowercases the remaining characters.</td><td data-label="Quick Example"><code>"hello world".capitalize() -> "Hello world"</code></td></tr>
+                                    <tr><td data-label="Method"><code>s.title()</code></td><td data-label="What it Does">Capitalizes the first character of every word.</td><td data-label="Quick Example"><code>"hello world".title() -> "Hello World"</code></td></tr>
+                                    <tr><td data-label="Method"><code>s.strip()</code></td><td data-label="What it Does">Removes leading and trailing whitespace.</td><td data-label="Quick Example"><code>"  hello  ".strip() -> "hello"</code></td></tr>
+                                    <tr><td data-label="Method"><code>s.replace(old, new)</code></td><td data-label="What it Does">Replaces all occurrences of old with new.</td><td data-label="Quick Example"><code>"I like cats".replace("cats", "dogs") -> "I like dogs"</code></td></tr>
+                                    <tr><td data-label="Method"><code>s.split(sep)</code></td><td data-label="What it Does">Splits the string into a list of substrings.</td><td data-label="Quick Example"><code>"Hello,World".split(",") -> ['Hello', 'World']</code></td></tr>
+                                    <tr><td data-label="Method"><code>sep.join(list)</code></td><td data-label="What it Does">Joins list elements into a single string.</td><td data-label="Quick Example"><code>"-".join(['a', 'b', 'c']) -> "a-b-c"</code></td></tr>
+                                    <tr><td data-label="Method"><code>s.find(sub)</code></td><td data-label="What it Does">Returns the index of sub, or -1 if not found.</td><td data-label="Quick Example"><code>"hello".find("ll") -> 2</code></td></tr>
+                                    <tr><td data-label="Method"><code>s.index(sub)</code></td><td data-label="What it Does">Same as find(), but raises a ValueError if sub is not found.</td><td data-label="Quick Example"><code>"hello".index("ll") -> 2</code></td></tr>
+                                    <tr><td data-label="Method"><code>s.count(sub)</code></td><td data-label="What it Does">Returns the number of times sub appears in the string.</td><td data-label="Quick Example"><code>"banana".count("na") -> 2</code></td></tr>
+                                    <tr><td data-label="Method"><code>s.isalpha()</code></td><td data-label="What it Does">Returns True if all characters are letters.</td><td data-label="Quick Example"><code>"Python".isalpha() -> True</code></td></tr>
+                                    <tr><td data-label="Method"><code>s.isdigit()</code></td><td data-label="What it Does">Returns True if all characters are digits.</td><td data-label="Quick Example"><code>"123".isdigit() -> True</code></td></tr>
+                                    <tr><td data-label="Method"><code>s.isalnum()</code></td><td data-label="What it Does">Returns True if all characters are letters or digits.</td><td data-label="Quick Example"><code>"Python3".isalnum() -> True</code></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Understanding <code>find()</code> vs. <code>index()</code></h4>
+                        <p>Use <code>find()</code> when you are not sure if the substring exists to avoid crashing your program. Use <code>index()</code> when your logic assumes the substring must exist; an error will alert you to logical flaws.</p>
+
+                        
+                        <h3 class="text-xl font-semibold text-blue-300 pt-6">String Formatting <span class="text-xs text-yellow-300 font-bold bg-yellow-900/30 px-2 py-0.5 rounded ml-2">CBSE Class 11</span></h3>
+                        <p>Python provides three ways to embed values inside strings. The <code>%</code> and <code>.format()</code> styles appear in CBSE material (especially in Class 12 Python–MySQL programs); f-strings are beyond the syllabus but are the modern standard:</p>
+                        <div class="overflow-x-auto mt-2">
+                        <table>
+                            <thead><tr><th>Method</th><th>Syntax</th><th>Notes</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>% formatting</strong><br>(old style)</td><td><code>"Hello %s, you are %d years old" % (name, age)</code></td><td>Uses <code>%s</code> (string), <code>%d</code> (int), <code>%f</code> (float). Older style.</td></tr>
+                                <tr><td><strong>.format()</strong></td><td><code>"Hello {}, you are {} years old".format(name, age)</code></td><td>Positional or keyword placeholders. Python 3+.</td></tr>
+                                <tr><td><strong>f-strings</strong><br>(recommended)</td><td><code>f"Hello {name}, you are {age} years old"</code></td><td>Python 3.6+. Most readable. Expressions allowed inside <code>{}</code>.</td></tr>
+                            </tbody>
+                        </table>
+                        </div>
+<pre><code>name = "Riya"
+marks = 92
+avg = 92.5
+
+# % formatting
+print("Name: %s, Marks: %d, Average: %.2f" % (name, marks, avg))
+# Output: Name: Riya, Marks: 92, Average: 92.50
+
+# .format()
+print("Name: {}, Marks: {}, Average: {:.2f}".format(name, marks, avg))
+# Output: Name: Riya, Marks: 92, Average: 92.50
+
+# f-strings (preferred)
+print(f"Name: {name}, Marks: {marks}, Average: {avg:.2f}")
+# Output: Name: Riya, Marks: 92, Average: 92.50
+
+# Expressions inside f-strings
+x = 5
+print(f"Square of {x} is {x**2}")   # Square of 5 is 25
+
+# Alignment and width
+print(f"{'Product':<15} {'Price':>8}")
+print(f"{'Apple':<15} {45.5:>8.2f}")
+# Product            Price
+# Apple              45.50</code></pre>
+                        <div class="mt-3 bg-yellow-900/20 border border-yellow-700/40 rounded-lg p-3 text-sm">
+                            <strong class="text-yellow-300">Board Tip:</strong> Learn <code>%</code> and <code>.format()</code> well, since they appear in CBSE-style programs (e.g., building SQL queries in Class 12). f-strings are the most modern and concise; you may use them in your own programs.
+                        </div>
+                    </div>
+                </div></section>
+<section class="theory-section short-lesson" id="learn-short" tabindex="-1"><h2>Short lesson: Strings</h2><p class="meta">In simple English. It also has: len(), startswith(), partition() and more methods.</p><article class="learn-guide"><p>A school form gets the name “  riYA sen  ”. It has extra spaces. Capital and small letters are mixed. All of this is part of the string. We can keep the old string and make a new, clean string from it.</p><nav aria-label="In this lesson" class="learn-index"><strong>In this lesson</strong><ol><li><a href="#learn-positions-and-slices">Positions and slices</a></li><li><a href="#learn-clean-and-test-text">Clean and test text</a></li><li><a href="#learn-search-replace-and-separate">Search, replace and separate</a></li><li><a href="#learn-traverse-and-count">Traverse and count</a></li><li><a href="#learn-quick-revision">Quick revision</a></li></ol></nav>
+<h2 id="learn-positions-and-slices" tabindex="-1">Positions and slices</h2>
+<p>A <strong>string</strong> is a text. It keeps its characters in order. The characters can be from many languages (Unicode characters). A string is <strong>immutable</strong>: you cannot change it after you make it. We write it in quotes. The quotes show where the text starts and ends. They are usually not part of the text. A space is also a character. <code>\n</code> is one character, a new line. Such a code with a backslash is called an <strong>escape sequence</strong>. Python has no special type for one character. One character is a string of length 1.</p>
+<table>
+<thead><tr><th scope="col">Character</th><th scope="col">P</th><th scope="col">y</th><th scope="col">t</th><th scope="col">h</th><th scope="col">o</th><th scope="col">n</th></tr></thead>
+<tbody>
+<tr><td>Forward index</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+<tr><td>Negative index</td><td>−6</td><td>−5</td><td>−4</td><td>−3</td><td>−2</td><td>−1</td></tr>
+</tbody>
+</table>
+<p>The place of a character is its <strong>index</strong>. From the left, counting starts at 0. From the right, it starts at −1. Take <code>s = "Python"</code>. <code>len(s)</code> tells the number of characters: 6. <code>s[2]</code> is “t” and <code>s[-1]</code> is “n”.</p>
+<p>A <strong>slice</strong> is a part of a string. We write <code>s[start:stop:step]</code>. The slice begins at start and ends before stop. The character at stop is not included. The step tells how far to go each time. With a positive step you go from left to right. Then a missing start means the beginning, and a missing stop means the end.</p>
+<table>
+<thead><tr><th scope="col">Expression</th><th scope="col">Result</th><th scope="col">Positions</th></tr></thead>
+<tbody>
+<tr><td><code>s[1:4]</code></td><td>yth</td><td>1, 2, 3</td></tr>
+<tr><td><code>s[::2]</code></td><td>Pto</td><td>0, 2, 4</td></tr>
+<tr><td><code>s[-3:]</code></td><td>hon</td><td>The last three</td></tr>
+<tr><td><code>s[4:1:-1]</code></td><td>oht</td><td>4, 3, 2</td></tr>
+<tr><td><code>s[::-1]</code></td><td>nohtyP</td><td>All, from last to first</td></tr>
+</tbody>
+</table>
+<p>A single wrong index, for example <code>s[6]</code>, gives an error called <strong>IndexError</strong>. A slice does not give this error. It takes only the characters that are there. So <code>s[6:10]</code> is an empty string. A step of 0 is not allowed.</p>
+<p><code>+</code> joins strings. This is called <strong>concatenation</strong>. <code>*</code> repeats a string. <code>in</code> tests if one string is inside another string, without gaps. <code>"yth" in s</code> is True and <code>"Pto" in s</code> is False. Capital and small letters are different, so <code>"py" in s</code> is also False.</p>
+<h2 id="learn-clean-and-test-text" tabindex="-1">Clean and test text</h2>
+<p>A <strong>method</strong> is a function that belongs to a value. We write it after a dot: <code>s.upper()</code>. A string method gives back a result. It never changes the old string. If you need the new string later, give it a name: <code>t = s.upper()</code>. Always write the parentheses, even if they are empty. Without them the method does not run.</p>
+<table>
+<thead><tr><th scope="col">Purpose</th><th scope="col">Methods and what they do</th></tr></thead>
+<tbody>
+<tr><td>Change case</td><td><code>lower()</code> makes all letters small. <code>upper()</code> makes all letters capital. <code>capitalize()</code> makes the first character capital and the rest small. <code>title()</code> makes the first letter of each word capital.</td></tr>
+<tr><td>Trim ends</td><td><code>strip()</code> removes the whitespace (spaces, tabs, new lines) at both ends. <code>lstrip()</code> works only at the left end and <code>rstrip()</code> only at the right end. Spaces inside the text stay.</td></tr>
+<tr><td>Check content</td><td><code>isalpha()</code> is True if there are only letters. <code>isdigit()</code> needs only digits. <code>isalnum()</code> needs only letters or digits. <code>isspace()</code> needs only whitespace. For an empty string all four are False.</td></tr>
+<tr><td>Check case</td><td><code>islower()</code> needs at least one small letter and no capital letter. <code>isupper()</code> needs at least one capital letter and no small letter. For <code>"123"</code> both are False.</td></tr>
+<tr><td>Check boundaries</td><td><code>startswith("A")</code> tests if the string begins with A. <code>endswith(".csv")</code> tests if it ends with .csv.</td></tr>
+</tbody>
+</table>
+<p>To clean a name of two parts, first cut it at the spaces with <code>split()</code>. Then join the parts with one space. The string before <code>.join()</code> is the <strong>separator</strong>. It comes between the parts.</p>
+<pre><code class="language-python">raw = "  riYA   sen  "
+parts = raw.strip().title().split()
+name = " ".join(parts)
+print(name)
+print(name.isalpha(), parts[0].isalpha())</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>Riya Sen
+False True</samp></div>
+<p>Python works on the second line from left to right. <code>strip()</code> removes the spaces at the ends. <code>title()</code> corrects the letters. <code>split()</code> makes the list <code>['Riya', 'Sen']</code>. The full name gives False for <code>isalpha()</code>, because the space is not a letter. The first word gives True. When you check a form, think about what people may really type. A space in a name is allowed.</p>
+<h2 id="learn-search-replace-and-separate" tabindex="-1">Search, replace and separate</h2>
+<p><code>find()</code> and <code>index()</code> both give the index of the first match. If there is no match, <code>find()</code> gives −1, but <code>index()</code> gives an error called <strong>ValueError</strong>. <code>count()</code> tells how many times a text comes. The matches do not overlap, so no character is counted in two matches. <code>"aaaa".count("aa")</code> is 2. <code>replace(old, new)</code> makes a new string with new in every place of old.</p>
+<p><code>split()</code> with empty parentheses cuts at whitespace. Many spaces together count as one cut. With a separator you can get empty strings: <code>"a,,b".split(",")</code> is <code>['a', '', 'b']</code>. <code>partition()</code> always gives three parts: the text before the first separator, the separator, and the text after it. If the separator is not there, the last two parts are empty.</p>
+<pre><code class="language-python">label = "XI-A-07"
+print(label.partition("-"))
+print(label.split("-"))
+print(label.replace("-", "/"))</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>('XI', '-', 'A-07')
+['XI', 'A', '07']
+XI/A/07</samp></div>
+<p><code>partition()</code> cuts only at the first hyphen. Its result is a <strong>tuple</strong>: values in round brackets. <code>split("-")</code> cuts at every hyphen and gives a list. <code>replace()</code> puts a slash in place of every hyphen.</p>
+<h2 id="learn-traverse-and-count" tabindex="-1">Traverse and count</h2>
+<p>To <strong>traverse</strong> a string means to visit its characters one by one with a loop. If you need only the characters, write <code>for ch in s:</code>. If you also need the index, use <code>range(len(s))</code>.</p>
+<p>The next program counts vowels and consonants. Capital vowels count too, because <code>lower()</code> makes each letter small. Digits, spaces and punctuation (signs such as ! and ,) must not count. So the program first tests <code>isalpha()</code>. Only a letter that is not a vowel is a consonant.</p>
+<pre><code class="language-python">vowels = consonants = 0
+for ch in "Class 11!":
+    if ch.isalpha():
+        if ch.lower() in "aeiou":
+            vowels += 1
+        else:
+            consonants += 1
+print(vowels, consonants)</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>1 4</samp></div>
+<p>The vowel is a. The consonants are C, l, s and s.</p>
+<p>A <strong>palindrome</strong> is a word that is the same when you read it backwards, such as level. To test an English word, first make all letters small. Then compare the word with its reverse: <code>w == w[::-1]</code>. Remove spaces or punctuation only if the question says so.</p>
+<aside class="learn-pitfall"><strong>Common mistake</strong><p><code>find()</code> gives 0 if the match is at the start. This is a good result. But <code>if s.find("P")</code> takes 0 as false and −1 as true. This is wrong. To test if a text is there, use <code>in</code>. You can also compare the result with −1.</p></aside>
+<h2 id="learn-quick-revision" tabindex="-1">Quick revision</h2>
+<ul class="learn-summary"><li>Write the index of each character before you make a slice.</li><li>Know what you get: a new string, a list of parts, a tuple of three parts, or True or False.</li><li>When you count, think about spaces, capital letters and punctuation.</li></ul>
+<p class="meta"><a href="https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Computer_Science_SecP2_2026-27.pdf">CBSE Computer Science (083) syllabus, 2026–27</a></p></article></section>
+</div></article><p class="after-lesson"><a class="action primary" href="#practise">Now practise: 35 questions &rarr;</a></p><div class="learn-references"><h2>More on this chapter</h2><p>Older pages, with some more questions:</p><ul><li><a href="Python_Basic_PartII.html">Python Basics — Part II</a></li></ul><details><summary>Short notes for revision</summary><h3>Strings: quick revision</h3><p>Strings are immutable sequences. Indexing selects a character; slicing excludes the stop position. Negative indices count from the end. A slice returns a new string.</p><h3>Methods to distinguish</h3><p>find returns -1 when absent; index raises ValueError. split returns a list, while join combines strings. strip removes characters from the ends. Assign a method result when you need to keep it.</p></details></div></section><section class="panel" role="tabpanel" aria-labelledby="tab-practise" id="practise" data-panel="practise" hidden><div id="linked" class="linked" hidden></div><div id="choose"><h2>Practise</h2><div class="filters"><label>Type of question<select id="type-filter"><option value="">All types (35)</option><option value="mcq">Multiple choice (10)</option><option value="assertion-reason">Assertion and reason (1)</option><option value="very-short,short-answer">Short answer (7)</option><option value="predict-output">Find the output (10)</option><option value="error-correction">Find the errors (1)</option><option value="program">Write a program (6)</option></select></label><label>Marks<select id="marks-filter"><option value="">Any marks</option><option value="1">1 mark (13)</option><option value="2">2 marks (4)</option><option value="3">3 marks (9)</option><option value="4">4 marks (8)</option><option value="5">5 marks (1)</option></select></label></div><details class="more-filters"><summary>More ways to choose</summary><div class="filters"><label class="check"><input type="checkbox" id="pending-filter">Only questions I have not tried</label><label class="check"><input type="checkbox" id="review-filter">Only questions I got wrong</label></div><label class="searchbox">Find a word in this chapter<input type="search" id="question-search" placeholder="For example: return"></label></details><p class="count-line"><span id="question-count" role="status"></span> <button type="button" id="reset-filters" class="link" hidden>Clear the filter</button></p></div><div id="questions"></div><button type="button" id="load-more" hidden>Show 20 more</button><details><summary>43 more questions on the older pages</summary><ul class="legacy-list"><li><a href="Python_Basic_PartII.html#q-b2-22">What is the output of &quot;Python&quot;[2:5] ? (a) &quot;Pyt&quot; (b) &quot;yth&quot; (c) &quot;tho&quot; (d) &quot;thn&quot;</a></li><li><a href="Python_Basic_PartII.html#q-b2-32">What does &quot;abc&quot;[-1] return? (a) &#x27;a&#x27; (b) &#x27;b&#x27; (c) &#x27;c&#x27; (d) Error</a></li><li><a href="Python_Revision.html#q-rev-1">The numbered position of a letter in a string is called... (a) position (b) integer position (c) index (d) location</a></li><li><a href="Python_Revision.html#q-rev-4">Following set of commands is executed in shell, what will be the output? &gt;&gt;&gt; str = &quot;hello&quot; &gt;&gt;&gt; str[:2] (a) he (b) lo (c) olleh (d) hello</a></li><li><a href="Python_Basic_PartII.html#q-b2-54">The output of &quot;abc&quot;[::-1] is ___ .</a></li><li><a href="Python_Revision.html#q-rev-22">Part of a string containing some contiguous characters from the string is called a _______________.</a></li><li><a href="Python_Revision.html#q-rev-44">For any index n, s[:n] + s[n:] will give you original string s.</a></li><li><a href="Python_Basic_PartII.html#q-b2-74">A: The output of print(&quot;Python&quot;[::-1]) is nohtyP . R: A slice with step -1 reverses the sequence.</a></li><li><a href="Python_Revision.html#q-rev-46">What is indexing in context to Python strings? Why is it also called two-way indexing?</a></li><li><a href="Python_Revision.html#q-rev-47">What is a string slice? How is it useful?</a></li><li><a href="Python_Basic_PartII.html#q-b2-36">What is the output of print(&quot;ha&quot; * 3) ? (a) &quot;ha ha ha&quot; (b) &quot;hahaha&quot; (c) 3 (d) Error</a></li><li><a href="Python_Revision.html#q-rev-10">Which two lines of code are valid strings in Python? (a) This is a string (b) &#x27;This is a string&#x27; (c) (This is a string) (d) &quot;This is a string&quot;</a></li><li><a href="Python_Revision.html#q-rev-11">You have the following code segment: String1 = &quot;my&quot; String2 = &quot;work&quot; print(String1 + String2) What is the output of this code? (a) my work (b) work (c) mywork (d) my</a></li><li><a href="Python_Revision.html#q-rev-13">Which line of code produces an error? (a) &quot;one&quot; + &#x27;two&#x27; (b) 1 + 2 (c) &quot;one&quot; + &quot;2&quot; (d) &#x27;1&#x27; + 2</a></li><li><a href="Python_Revision.html#q-rev-14">What is the output of this code? int(&quot;3&quot; + &quot;4&quot;) (a) &quot;7&quot; (b) &quot;34&quot; (c) 34 (d) 24</a></li><li><a href="Python_Revision.html#q-rev-19">A string is an immutable sequence of Unicode ______.</a></li><li><a href="Python_Revision.html#q-rev-20">Operator _______________ when used with two strings, gives a concatenated string.</a></li><li><a href="Python_Revision.html#q-rev-21">Operator _______________ when used with a string and an integer performs replication.</a></li><li><a href="Python_Revision.html#q-rev-40">You can combine a numeric value and a string by using the + symbol.</a></li><li><a href="Python_Revision.html#q-rev-62">Figure out the problem with the following code. Correct the code and then print the output. s1 = &#x27;must &#x27; s2 = &#x27;try&#x27; n1 = 10 print(s1 + n1) print(s2 * s1)</a></li><li><a href="Python_Revision.html#q-rev-63">Find and write the output of the following python code: x = &quot;abcdef&quot; i = &quot;a&quot; while i in x: print(i, end=&quot;&quot;)</a></li><li><a href="Python_Basic_PartII.html#q-b2-21">What is the result of len(&quot;Hello World&quot;) ? (a) 10 (b) 11 (c) 5 (d) 12</a></li><li><a href="Python_Basic_PartII.html#q-b2-28">What does &quot;hello&quot;.upper() return? (a) &quot;Hello&quot; (b) &quot;HELLO&quot; (c) &quot;hello&quot; (d) &quot;hELLO&quot;</a></li><li><a href="Python_Basic_PartII.html#q-b2-31">Which string method splits a string into a list of words? (a) break() (b) split() (c) divide() (d) slice()</a></li><li><a href="Python_Basic_PartII.html#q-b2-38">What is the output of print(&quot;Python&quot;.find(&quot;th&quot;)) ? (a) True (b) 2 (c) 3 (d) -1</a></li><li><a href="Python_Revision.html#q-rev-12">You have the following code segment: string1 = &quot;my&quot; String2 = &quot;work&quot; print(string1 + String2.upper()) What is the output of this code? (a) mywork (b) MY Work (c) myWORK (d) My Work</a></li><li><a href="Python_Basic_PartII.html#q-b2-50">The string method that removes leading and trailing whitespace is ___ .</a></li><li><a href="Python_Basic_PartII.html#q-b2-64">&quot;hello&quot;.upper() modifies the original string.</a></li><li><a href="Python_Basic_PartII.html#q-b2-72">str.split() without arguments splits on all whitespace and removes empty strings.</a></li><li><a href="Python_Basic_PartII.html#q-b2-86">What is the output? s = &quot;Hello, World!&quot; print(s.count(&quot;l&quot;)) print(s.replace(&quot;World&quot;, &quot;Python&quot;))</a></li><li><a href="Python_Revision.html#q-rev-64">What will be the output produced by the following code, if the input is: (i) aabbcc (ii) aaccbb (iii) abcc string = input(&quot;Enter a string:&quot;) count = 3 while True: if string[0] == &#x27;</a></li><li><a href="Python_Revision.html#q-rev-65">What will be the output produced if the input is (i) 1bzz, (ii) &#x27;1a&#x27; (iii) &#x27;abc&#x27; (iv) &#x27;0xy&#x27; (v) &#x27;xyz&#x27; for the following code? Inp = input(&quot;Please enter a string :&quot;) while len(Inp) </a></li><li><a href="Python_Basic_PartII.html#q-b2-42">What is the output of print(f&quot;{3.14159:.2f}&quot;) ? (a) 3.14 (b) 3.1 (c) 3.15 (d) 3</a></li><li><a href="Python_Basic_PartII.html#q-b2-57">A string formatted as f&quot;Name: {name}&quot; is called an ___ .</a></li><li><a href="Python_Basic_PartII.html#q-b2-91">What is the output? name = &quot;Alice&quot; age = 25 print(f&quot;Name: {name}, Age in 5 years: {age + 5}&quot;)</a></li><li><a href="Python_Basic_PartII.html#q-b2-1">Solved Example 1: String Analysis</a></li><li><a href="Python_Basic_PartII.html#q-b2-12">Write a program that reads a string and checks if it is a palindrome.</a></li><li><a href="Python_Basic_PartII.html#q-b2-13">Write a program that takes a string and displays a new string with all the vowels removed.</a></li><li><a href="Python_Basic_PartII.html#q-b2-97">Write a program that reads a string and displays: (a) the string reversed, (b) the count of vowels, (c) whether it is a palindrome. s = input(&quot;Enter string: &quot;).lower() rev = s[::-1</a></li><li><a href="Python_Revision.html#q-rev-76">Write a program that takes a string with multiple words and then capitalizes the first letter of each word and forms a new string out of it.</a></li><li><a href="Python_Revision.html#q-rev-77">Write a program that reads a string and checks whether it is a palindrome.</a></li><li><a href="Python_Revision.html#q-rev-79">Write a program that prompts for a phone number of 10 digits and two dashes, with dashes after the area code and the next three numbers. For example, 017-555-1212 is a legal input.</a></li><li><a href="Python_Revision.html#q-rev-80">Write a program that should prompt the user to type some sentence(s) followed by &quot;enter&quot;. It should then display the following statistics relating to the sentence(s): Number of wor</a></li></ul></details></section><section class="panel" role="tabpanel" aria-labelledby="tab-test" id="test" data-panel="test" hidden><h2>Test yourself</h2><p>Ten questions of different types. Tap an option, or write your answer in your notebook and compare it with the solution. Your score is at the end.</p><button type="button" class="primary" id="start-quiz">Start the test</button><div id="quiz"></div><div id="quiz-score" aria-live="polite"></div></section><nav class="pager" aria-label="Chapter navigation"><a href="chapter-flow-of-control.html"><small>← Previous chapter</small>Flow of Control</a><a href="chapter-lists.html"><small>Next chapter →</small>Lists</a></nav><noscript><p>Turn on JavaScript for practice, saved progress and running code. The lesson links and PDFs work without it.</p></noscript><p id="status" class="status" role="status"></p><footer class="footer">Made by a teacher for practice. This is not an official CBSE site. Your progress is saved only on this device. <a href="my-revision.html#backup-title">Copy it to another device</a> · <a href="../index.html">All subjects</a></footer></main><script type="application/json" id="chapter-config">{"key": "strings", "title": "Strings", "cls": 11, "classes": [11], "count": 35, "chunks": ["assets/qbank/strings-study-1.json"], "pdfs": ["CBSE_Class11_CS_QuestionBank.pdf"], "notes": "assets/qbank/strings-notes.html", "context": "assets/qbank/strings-context.html", "book_count": 20, "ids": ["q-review-8", "q-review-11", "x11-string-1", "x11-string-2", "x11-string-3", "x11-string-4", "x11-string-5", "x11-string-6", "x11-string-7", "x11-string-8", "x11-string-9", "class11-q6.1", "class11-q6.2", "class11-q6.3", "class11-q6.4", "class11-q6.5", "class11-q6.6", "class11-q6.7", "class11-q6.8", "class11-q6.9", "class11-q6.10", "class11-q6.11", "class11-q6.12", "class11-q6.13", "class11-q6.14", "class11-q6.15", "class11-q6.16", "class11-q6.17", "class11-q6.18", "class11-q6.19", "class11-q6.20", "q-review-9", "q-review-10", "q-review-12", "q-review-13"], "unit": "Unit 2: Programming (unit total: 45 marks)", "v": "1650bcd5"}</script></body></html>

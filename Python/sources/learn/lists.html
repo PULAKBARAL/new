@@ -1,0 +1,90 @@
+<p>A teacher writes down marks one after another. Some marks repeat. Later one mark must be corrected. A list is good for this work, because we can change what is inside it.</p>
+<h2>Create, index and traverse</h2>
+<p>A <strong>list</strong> keeps many values in one name. The values are called <strong>items</strong>. They stay in order, and we can change them. We write the items inside square brackets: <code>marks = [72, 85, 72, 91]</code>. Numbers and text can be in the same list, and a value can come twice. <code>[]</code> is an empty list. <code>list("ABC")</code> makes the list <code>['A', 'B', 'C']</code>. <code>len(marks)</code> tells how many items the list has: 4.</p>
+<p>The place of an item is its <strong>index</strong>. Counting starts at 0. So <code>marks[0]</code> is 72, the first item. <code>marks[-1]</code> is 91, the last item. <code>marks[1:3]</code> is a new list with the items at index 1 and 2: <code>[85, 72]</code>. <code>marks[1] = 88</code> changes one item. <code>marks[4] = 60</code> gives an <strong>IndexError</strong>, because this list has no index 4. To add an item, use <code>append()</code>.</p>
+<p>A slice can have a third number, the <strong>step</strong>. <code>marks[::2]</code> takes every second item: <code>[72, 72]</code>. <code>marks[::-1]</code> gives the list from the last item to the first: <code>[91, 72, 85, 72]</code>. A slice can also be changed: after <code>marks[1:3] = [80]</code> the list is <code>[72, 80, 91]</code>. <code>del marks[0]</code> deletes the item at index 0.</p>
+<p>To <strong>traverse</strong> a list means to visit its items one by one with a loop.</p>
+<pre><code class="language-python">marks = [72, 85, 72, 91]
+print(len(marks))
+for m in marks:
+    print(m)</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>4
+72
+85
+72
+91</samp></div>
+<table>
+<thead><tr><th scope="col">Operation</th><th scope="col">Example</th><th scope="col">Effect</th></tr></thead>
+<tbody>
+<tr><td>Join</td><td><code>[1, 2] + [3]</code></td><td>A new list: 1, 2, 3</td></tr>
+<tr><td>Repeat</td><td><code>[1, 2] * 2</code></td><td>A new list: 1, 2, 1, 2</td></tr>
+<tr><td>Membership</td><td><code>72 in marks</code></td><td>True if 72 is an item of the list</td></tr>
+<tr><td>Traverse</td><td><code>for value in marks:</code></td><td>Visits each item in order</td></tr>
+<tr><td>Visit positions</td><td><code>for i in range(len(marks)):</code></td><td>i is 0, 1, 2, 3. You can read or change <code>marks[i]</code></td></tr>
+</tbody>
+</table>
+<h2>Choose the right method</h2>
+<p>A <strong>method</strong> is a function that belongs to the list. We write it after a dot: <code>marks.append(60)</code>.</p>
+<table>
+<thead><tr><th scope="col">Method</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><td><code>append(x)</code></td><td>Adds one item at the end. If x is a list, the whole list becomes one item.</td></tr>
+<tr><td><code>extend(items)</code></td><td>Adds each item of another list one by one at the end.</td></tr>
+<tr><td><code>insert(i, x)</code></td><td>Puts x before the item at index i.</td></tr>
+<tr><td><code>count(x)</code></td><td>Tells how many times x is in the list. It gives 0 if x is not there.</td></tr>
+<tr><td><code>index(x)</code></td><td>Tells the index of the first x. <code>index(x, 3)</code> starts to look at index 3. If x is not there, it gives a ValueError.</td></tr>
+<tr><td><code>remove(x)</code></td><td>Deletes the first x. If x is not there, it gives a ValueError.</td></tr>
+<tr><td><code>pop(i)</code></td><td>Deletes the item at index i and gives it back. <code>pop()</code> takes the last item. A wrong index gives an IndexError.</td></tr>
+<tr><td><code>reverse()</code></td><td>Turns the order of the same list around. It gives back <code>None</code> (nothing).</td></tr>
+<tr><td><code>sort()</code></td><td>Puts the same list in order, smallest first. <code>sort(reverse=True)</code> puts the largest first. Text with a capital first letter comes before text with a small letter. It gives back <code>None</code>.</td></tr>
+<tr><td><code>sorted(items)</code></td><td>A function, not a method. It gives a new sorted list. The old list does not change.</td></tr>
+</tbody>
+</table>
+<p>See the difference between <code>append()</code> and <code>extend()</code> when we add a list of two numbers:</p>
+<pre><code class="language-python">a = [10]
+a.append([20, 30])
+b = [10]
+b.extend([20, 30])
+print(len(a), a[1][0])
+print(len(b), b.pop(), b)</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>2 20
+3 30 [10, 20]</samp></div>
+<p>List a is <code>[10, [20, 30]]</code>: two items, and the second item is a list. List b is <code>[10, 20, 30]</code>: three items. Python works out the last <code>print</code> from left to right. First <code>len(b)</code> gives 3. Then <code>b.pop()</code> takes away 30. So the list printed at the end has only two items.</p>
+<h2>Names, copies and nested lists</h2>
+<p><code>alias = scores</code> does not make a second list. It gives a second name to the same list. If you change the list with one name, you see the change with the other name too. <code>scores[:]</code> makes a real copy.</p>
+<pre><code class="language-python">scores = [72, 85, 72, 91]
+alias = scores
+snapshot = scores[:]
+alias[1] = 88
+print(scores)
+print(snapshot)</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>[72, 88, 72, 91]
+[72, 85, 72, 91]</samp></div>
+<p>A list inside another list is called a <strong>nested list</strong>. In <code>rows = [["Ana", 72], ["Dev", 88]]</code> there are two rows. <code>rows[1]</code> is the second row. <code>rows[1][0]</code> is the first item of this row: “Dev”.</p>
+<p>Take care: a copy with <code>[:]</code> copies only the outer list. The inner lists are still the same lists. Also <code>[[0, 0]] * 3</code> does not make three different rows. It is one row, three times. Make each row separately if you want to change them one by one.</p>
+<h2>Search and summarise a class</h2>
+<p>In a <strong>linear search</strong> we compare the value with each item, one by one, from the start. If we want only the first match, we can stop when we find it. If we want to count all matches, we must look at every item. This program does both: it saves the first index and it counts.</p>
+<pre><code class="language-python">marks = [72, 85, 72, 91]
+first, frequency = -1, 0
+for i in range(len(marks)):
+    if marks[i] == 72:
+        if first == -1:
+            first = i
+        frequency += 1
+print(first, frequency)
+if marks:
+    print(min(marks), max(marks), sum(marks) / len(marks))</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>0 2
+72 91 80.0</samp></div>
+<p>The first 72 is at index 0. The second 72 changes only the count. If the value is not in the list, the result stays −1 and 0. <code>min()</code> gives the smallest item, <code>max()</code> the largest and <code>sum()</code> the total. The line <code>if marks:</code> means “if the list is not empty”. We need it because <code>min()</code> and <code>max()</code> of an empty list give an error, and we cannot divide by 0.</p>
+<aside class="learn-pitfall"><strong>Common mistake</strong><p>Do not write <code>marks = marks.sort()</code>. After this line marks is <code>None</code> and your list is lost. Write <code>marks.sort()</code> alone, or <code>ranked = sorted(marks)</code>. Also do not remove items from a list while a <code>for</code> loop is visiting it: the loop can jump over an item.</p></aside>
+<h2>Swap adjacent items safely</h2>
+<p><strong>Adjacent</strong> items are neighbours. We want to change the places of the first and second item, then of the third and fourth item. So the loop visits index 0, 2, 4 and so on. Each time, item i changes its place with item i + 1. The loop stops before the last index. If the number of items is odd, the last item has no partner and stays where it is.</p>
+<pre><code class="language-python">items = [10, 20, 30, 40, 50]
+for i in range(0, len(items) - 1, 2):
+    items[i], items[i + 1] = items[i + 1], items[i]
+print(items)</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>[20, 10, 40, 30, 50]</samp></div>
+<p>Here i is 0 and then 2. Each pair changes once. If the list has no item or only one item, there is no pair and nothing changes.</p>
+<h2>Quick revision</h2>
+<ul class="learn-summary"><li>Do you need the items or their indexes? Choose the loop for it.</li><li>Know which methods change the list, which give a value back, and that <code>pop()</code> does both.</li><li>If a question asks for a position, do not sort the list first.</li><li>Test your program with an empty list, with repeated values and with a value that is not in the list.</li></ul>

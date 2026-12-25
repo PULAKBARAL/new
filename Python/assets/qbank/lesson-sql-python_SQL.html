@@ -1,0 +1,429 @@
+<section>
+                    <h2>Part I: The Foundations of Relational Databases</h2>
+                    <h3>Section 1: Understanding Database Systems</h3>
+                    <p>The ability to store, manage, and retrieve data efficiently and reliably is a cornerstone of modern computing. This section explores the evolution from simple file-based storage to sophisticated Database Management Systems (DBMS), laying the groundwork for understanding the relational model that forms the core of the CBSE Class 12 syllabus.</p>
+                    
+                    <h4>1.1 From File Systems to Databases: The &#x27;Why&#x27;</h4>
+                    <p>Before the advent of databases, data was commonly stored in individual files managed directly by the operating system. This approach, known as the file processing system, was plagued by several critical limitations:</p>
+                    <ul>
+                        <li><strong>Data Redundancy:</strong> The unnecessary duplication of data. For instance, the &#x27;Accounts&#x27; department and the &#x27;Registrar&#x27;s&#x27; office might both store a student&#x27;s name and address in separate files.</li>
+                        <li><strong>Data Inconsistency:</strong> A direct consequence of data redundancy. If a student&#x27;s address changes, it might be updated in one file but not another, creating conflicting information.</li>
+                        <li><strong>Complex Data Access:</strong> Retrieving data required writing a custom program for every new type of query, which was inflexible and slow.</li>
+                        <li><strong>Lack of Security:</strong> File systems typically offer password protection at the file level but lack granular control for complex applications.</li>
+                        <li><strong>No Concurrent Access Control:</strong> When multiple users access and modify data simultaneously, a file system offers no mechanism to prevent conflicts, leading to data corruption.</li>
+                    </ul>
+
+                    <h4>1.2 Introduction to Database Management Systems (DBMS)</h4>
+                    <p>A Database Management System (DBMS) is the software solution designed to overcome the limitations of file systems. It is a software package that allows users to create, define, maintain, and control access to a database. The DBMS acts as an intermediary between the users and the physical database. By centralizing data storage and management, a DBMS provides numerous advantages:</p>
+                    <ul>
+                        <li><strong>Minimizing Data Redundancy:</strong> By storing data in a central repository, a DBMS can largely eliminate the need for duplicate data files.</li>
+                        <li><strong>Ensuring Data Consistency and Integrity:</strong> Since data is stored centrally, any update is immediately reflected for all users. A DBMS also enforces data integrity rules.</li>
+                        <li><strong>Improving Data Security and Sharing:</strong> A DBMS provides sophisticated security and authorization mechanisms.</li>
+                        <li><strong>Providing Data Independence:</strong> The DBMS hides the complex physical storage details from the users.</li>
+                    </ul>
+                    <p>Examples of popular DBMS software include MySQL, Oracle, PostgreSQL, Microsoft SQL Server, and MongoDB.</p>
+
+                    <h4>1.3 The Relational Model (RDBMS): A Structured Approach</h4>
+                    <p>An RDBMS is a DBMS based on the relational model, proposed by E. F. Codd in 1970. The fundamental principle is that all data is stored in two-dimensional tables, formally known as <strong>relations</strong>. An RDBMS not only stores data but also manages the relationships between data points stored across different tables.</p>
+                    
+                    <h5>Table 1: DBMS vs. RDBMS - A Comparative Overview</h5>
+                    <table>
+                        <thead>
+                            <tr><th>Feature</th><th>General DBMS</th><th>Relational DBMS (RDBMS)</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Data Storage</td><td>Data is often stored in a navigational (hierarchical) or file format.</td><td>Data is exclusively stored in a tabular format (tables, i.e., relations).</td></tr>
+                            <tr><td>User Access</td><td>Often supports only a single user.</td><td>Inherently designed to support multiple concurrent users.</td></tr>
+                            <tr><td>Data Relationship</td><td>Relationships are not explicitly defined or maintained.</td><td>Explicitly maintains relationships using primary and foreign keys.</td></tr>
+                            <tr><td>Data Redundancy</td><td>Common and difficult to control.</td><td>Controls and minimizes redundancy through Normalization.</td></tr>
+                            <tr><td>Normalization</td><td>Not supported.</td><td>Supported.</td></tr>
+                            <tr><td>ACID Model</td><td>Does not necessarily adhere to ACID properties.</td><td>Adheres to ACID (Atomicity, Consistency, Isolation, Durability) properties.</td></tr>
+                        </tbody>
+                    </table>
+                </section><section>
+                    <h2>Section 2: Anatomy of a Relational Database</h2>
+                    <p>To work with a relational database, one must first master its vocabulary. The relational model is built upon a set of formal terms that describe the structure and properties of its components.</p>
+                    
+                    <h3>2.1 Core Terminology: The Building Blocks</h3>
+                    <ul>
+                        <li><strong>Relation:</strong> The formal, mathematical term for a <strong>table</strong>.</li>
+                        <li><strong>Tuple:</strong> The formal term for a <strong>row</strong> or a <strong>record</strong> in a relation.</li>
+                        <li><strong>Attribute:</strong> The formal term for a <strong>column</strong> or a <strong>field</strong> in a relation.</li>
+                        <li><strong>Domain:</strong> The set or pool of all permissible, atomic values for a given attribute.</li>
+                    </ul>
+
+                    <h3>2.2 Structural Properties: Measuring a Relation</h3>
+                    <ul>
+                        <li><strong>Degree:</strong> The total number of <strong>attributes (columns)</strong> it contains. The SQL command <code>DESCRIBE table_name;</code> shows the structure.</li>
+                        <li><strong>Cardinality:</strong> The total number of <strong>tuples (rows)</strong> it contains. The SQL query <code>SELECT COUNT(*) FROM table_name;</code> calculates cardinality.</li>
+                    </ul>
+
+                    <h3>2.3 The Role of Keys: Ensuring Integrity and Relationships</h3>
+                    <p>Keys are one or more attributes that serve to uniquely identify each tuple and establish links between relations.</p>
+                    <ul>
+                        <li><strong>Candidate Key:</strong> Any attribute or combination of attributes that can uniquely identify each tuple in a relation.</li>
+                        <li><strong>Primary Key:</strong> One candidate key selected to be the primary means of identifying tuples. It must be unique and cannot contain NULL values.</li>
+                        <li><strong>Alternate Key:</strong> Any remaining candidate keys after a primary key has been chosen.</li>
+                        <li><strong>Foreign Key:</strong> An attribute in one table whose values are required to match the values of the Primary Key in another table, creating a link and enforcing Referential Integrity.</li>
+                    </ul>
+
+                    <h4>Table 2: Summary of Relational Keys and Their Properties</h4>
+                    <table>
+                        <thead>
+                            <tr><th>Key Type</th><th>Purpose</th><th>Can be NULL?</th><th>Uniqueness</th><th>How many per table?</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Primary Key</td><td>The main unique identifier for each row.</td><td>No</td><td>Must be unique</td><td>Exactly one</td></tr>
+                            <tr><td>Candidate Key</td><td>Any potential primary key.</td><td>No</td><td>Must be unique</td><td>One or more</td></tr>
+                            <tr><td>Alternate Key</td><td>A candidate key not chosen as primary.</td><td>No</td><td>Must be unique</td><td>Zero or more</td></tr>
+                            <tr><td>Foreign Key</td><td>Links to a primary key in another table.</td><td>Yes</td><td>Does not need to be unique</td><td>Zero or more</td></tr>
+                        </tbody>
+                    </table>
+                </section><section>
+                    <h2>Part II: Mastering Structured Query Language (SQL)</h2>
+                    <h3>Section 3: Introduction to SQL</h3>
+                    <p>Structured Query Language (SQL) is the universal standard language for communicating with and managing data held in a relational database management system.</p>
+                    <h4>3.1 The Language of Databases</h4>
+                    <p>SQL is composed of several sub-languages:</p>
+                    <ul>
+                        <li><strong>DDL (Data Definition Language):</strong> Defines and manages the structure of the database (<code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>).</li>
+                        <li><strong>DML (Data Manipulation Language):</strong> Manages the actual data within tables (<code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>).</li>
+                        <li><strong>DCL (Data Control Language):</strong> Manages user permissions (<code>GRANT</code>, <code>REVOKE</code>).</li>
+                        <li><strong>TCL (Transaction Control Language):</strong> Manages transactions (<code>COMMIT</code>, <code>ROLLBACK</code>).</li>
+                    </ul>
+                    <h4>3.2 Essential SQL Data Types</h4>
+                    <ul>
+                        <li><strong>CHAR(n):</strong> Stores a <strong>fixed-length</strong> character string. Padded with spaces if shorter than n.</li>
+                        <li><strong>VARCHAR(n):</strong> Stores a <strong>variable-length</strong> character string with a maximum length of n. More space-efficient.</li>
+                        <li><strong>INT or INTEGER:</strong> Stores whole numbers.</li>
+                        <li><strong>FLOAT or DECIMAL(p, s):</strong> Stores numbers with decimal points.</li>
+                        <li><strong>DATE:</strong> Stores date values, typically in &#x27;YYYY-MM-DD&#x27; format.</li>
+                    </ul>
+                </section><section>
+                    <h2>Section 4: Data Definition Language (DDL)</h2>
+                    <p>DDL commands are the architect&#x27;s tools for building and modifying the database structure. These commands are auto-committed.</p>
+                    <h3>4.1 CREATE Command</h3>
+                    <p>Used to build new database objects.</p>
+                    <pre><code>-- Create a new database
+CREATE DATABASE School;
+
+-- Create a new table
+CREATE TABLE Student (
+    RollNo INT PRIMARY KEY,
+    Name VARCHAR(50) NOT NULL,
+    City VARCHAR(30),
+    DOB DATE
+);</code></pre>
+                    <h3>4.2 ALTER Command</h3>
+                    <p>Used to modify the structure of an existing table.</p>
+                    <pre><code>-- Add a new column
+ALTER TABLE Student ADD Grade CHAR(1);
+
+-- Modify a column&#x27;s data type
+ALTER TABLE Student MODIFY COLUMN City VARCHAR(50);
+
+-- Drop a column
+ALTER TABLE Student DROP COLUMN Grade;</code></pre>
+                    <h3>4.3 DROP Command</h3>
+                    <p>Used to permanently delete database objects. Use with caution.</p>
+                    <pre><code>-- Drop a table
+DROP TABLE Student;
+
+-- Drop a database
+DROP DATABASE School;</code></pre>
+                    <h3>4.4 SQL Constraints</h3>
+                    <p>Rules enforced on data columns to ensure accuracy and integrity.</p>
+                    <ul>
+                        <li><strong>NOT NULL:</strong> Ensures a column cannot have a NULL value.</li>
+                        <li><strong>UNIQUE:</strong> Ensures all values in a column are different.</li>
+                        <li><strong>PRIMARY KEY:</strong> A combination of NOT NULL and UNIQUE.</li>
+                        <li><strong>FOREIGN KEY:</strong> Enforces referential integrity by linking to another table&#x27;s primary key.</li>
+                        <li><strong>CHECK:</strong> Ensures values satisfy a specific condition (e.g., <code>Age INT CHECK (Age &gt;= 18)</code>).</li>
+                        <li><strong>DEFAULT:</strong> Provides a default value for a column when none is specified.</li>
+                    </ul>
+                </section><section>
+                    <h2>Section 5: Data Manipulation Language (DML)</h2>
+                    <p>DML commands are used to populate, modify, and remove the data within the tables.</p>
+                    <h3>5.1 INSERT INTO Command</h3>
+                    <p>Adds new rows into a table.</p>
+                    <pre><code>-- Recommended syntax (specifying columns)
+INSERT INTO Student (RollNo, Name, City)
+VALUES (101, &#x27;Arun Sharma&#x27;, &#x27;Delhi&#x27;);
+
+-- Relies on column order (requires all values)
+INSERT INTO Student 
+VALUES (102, &#x27;Bhavna Singh&#x27;, &#x27;Mumbai&#x27;, &#x27;2005-08-15&#x27;);</code></pre>
+                    <h3>5.2 UPDATE Command</h3>
+                    <p>Modifies existing records. The <code>WHERE</code> clause is critical to target the correct rows.</p>
+                    <pre><code>-- Correct usage with WHERE
+UPDATE Student
+SET City = &#x27;Chennai&#x27;
+WHERE RollNo = 101;
+
+-- DANGEROUS: This updates ALL rows
+-- UPDATE Student SET City = &#x27;Chennai&#x27;;</code></pre>
+                    <h3>5.3 DELETE Command</h3>
+                    <p>Removes records. The <code>WHERE</code> clause is critical.</p>
+                    <pre><code>-- Correct usage with WHERE
+DELETE FROM Student
+WHERE RollNo = 102;
+
+-- DANGEROUS: This deletes ALL records
+-- DELETE FROM Student;</code></pre>
+                </section><section>
+                    <h2>Section 6: The Art of the Query: The SELECT Statement</h2>
+                    <p>The <code>SELECT</code> statement is arguably the most frequently used and powerful SQL command. It is used to retrieve or &quot;query&quot; data from one or more database tables.</p>
+                    <h3>6.1 Basic Retrieval</h3>
+                    <pre><code>-- Select specific columns
+SELECT Name, City FROM Student;
+
+-- Select all columns
+SELECT * FROM Student;</code></pre>
+
+                    <h3>6.1a DISTINCT — Remove Duplicate Rows <span>Board</span></h3>
+                    <p><code>DISTINCT</code> removes duplicate values from the result set. It is placed immediately after <code>SELECT</code>.</p>
+                    <pre><code>-- Without DISTINCT: shows all city values including duplicates
+SELECT City FROM Employee;
+
+-- With DISTINCT: shows each unique city only once
+SELECT DISTINCT City FROM Employee;
+
+-- DISTINCT with multiple columns: treats combination as unique
+SELECT DISTINCT Dept, City FROM Employee;</code></pre>
+                    <table>
+                        <thead><tr><th>Without DISTINCT</th><th>With DISTINCT</th></tr></thead>
+                        <tbody>
+                            <tr><td>Delhi<br>Mumbai<br>Delhi<br>Chennai<br>Mumbai</td><td>Delhi<br>Mumbai<br>Chennai</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h3>6.2 Filtering with WHERE and Special Operators</h3>
+                    <p>The <code>WHERE</code> clause filters rows before any grouping or aggregation. The table below shows all operators — CBSE tests all of them:</p>
+
+                    <h4>6.2a Comparison Operators</h4>
+                    <pre><code>-- Basic comparisons
+SELECT * FROM Employee WHERE Salary &gt; 30000;
+SELECT * FROM Employee WHERE Dept = &#x27;HR&#x27;;
+SELECT * FROM Employee WHERE Salary != 25000;   -- or &lt;&gt;</code></pre>
+
+                    <h4>6.2b BETWEEN ... AND ... <span>Board</span></h4>
+                    <p>Selects rows where a column value falls within an <strong>inclusive</strong> range. Equivalent to <code>val &gt;= low AND val &lt;= high</code>.</p>
+                    <pre><code>-- Salary between 30000 and 50000 (inclusive)
+SELECT Name, Salary FROM Employee
+WHERE Salary BETWEEN 30000 AND 50000;
+
+-- NOT BETWEEN
+SELECT Name FROM Employee
+WHERE Salary NOT BETWEEN 30000 AND 50000;
+
+-- Works with dates
+SELECT * FROM Employee
+WHERE DOJ BETWEEN &#x27;2020-01-01&#x27; AND &#x27;2023-12-31&#x27;;</code></pre>
+
+                    <h4>6.2c IN Operator <span>Board</span></h4>
+                    <p><code>IN</code> lets you specify a list of possible values for a column. Shorter than writing multiple <code>OR</code> conditions.</p>
+                    <pre><code>-- Using IN (shorter than writing OR)
+SELECT Name, City FROM Employee
+WHERE City IN (&#x27;Delhi&#x27;, &#x27;Mumbai&#x27;, &#x27;Chennai&#x27;);
+
+-- Equivalent using OR
+SELECT Name, City FROM Employee
+WHERE City = &#x27;Delhi&#x27; OR City = &#x27;Mumbai&#x27; OR City = &#x27;Chennai&#x27;;
+
+-- NOT IN
+SELECT Name FROM Employee
+WHERE Dept NOT IN (&#x27;HR&#x27;, &#x27;Admin&#x27;);</code></pre>
+
+                    <h4>6.2d LIKE Operator — Pattern Matching <span>Board</span></h4>
+                    <p><code>LIKE</code> is used for pattern-based string matching. Two wildcards are used:</p>
+                    <table>
+                        <thead><tr><th>Wildcard</th><th>Meaning</th><th>Example Pattern</th><th>Matches</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>%</code></td><td>Matches zero or more characters</td><td><code>&#x27;A%&#x27;</code></td><td>Any name starting with A</td></tr>
+                            <tr><td><code>_</code> (underscore)</td><td>Matches exactly one character</td><td><code>&#x27;_ita&#x27;</code></td><td>Anita, Rita, but not Sunita</td></tr>
+                        </tbody>
+                    </table>
+                    <pre><code>-- Names starting with &#x27;A&#x27;
+SELECT Name FROM Employee WHERE Name LIKE &#x27;A%&#x27;;
+
+-- Names ending with &#x27;a&#x27;
+SELECT Name FROM Employee WHERE Name LIKE &#x27;%a&#x27;;
+
+-- Names containing &#x27;ar&#x27; anywhere
+SELECT Name FROM Employee WHERE Name LIKE &#x27;%ar%&#x27;;
+
+-- Names with exactly 4 characters
+SELECT Name FROM Employee WHERE Name LIKE &#x27;____&#x27;;
+
+-- Names where 2nd character is &#x27;i&#x27;
+SELECT Name FROM Employee WHERE Name LIKE &#x27;_i%&#x27;;
+
+-- NOT LIKE
+SELECT Name FROM Employee WHERE Name NOT LIKE &#x27;A%&#x27;;</code></pre>
+
+                    <h4>6.2e IS NULL / IS NOT NULL <span>Board</span></h4>
+                    <p><code>NULL</code> means &quot;unknown&quot; or &quot;no value&quot;. You <strong>cannot</strong> use <code>= NULL</code> — you must use <code>IS NULL</code> or <code>IS NOT NULL</code>.</p>
+                    <pre><code>-- Find employees with no phone number recorded
+SELECT Name FROM Employee WHERE Phone IS NULL;
+
+-- Find employees who have a phone number
+SELECT Name, Phone FROM Employee WHERE Phone IS NOT NULL;
+
+-- WRONG (will always return empty result)
+-- SELECT * FROM Employee WHERE Phone = NULL;  ← Never write this</code></pre>
+                    <div>
+                        <strong>Common Exam Error:</strong> <code>WHERE column = NULL</code> is <strong>always wrong</strong> in SQL. NULL is not equal to anything, not even itself. Always use <code>IS NULL</code> or <code>IS NOT NULL</code>.
+                    </div>
+                    <h3>6.3 Sorting Results with ORDER BY</h3>
+                    <p>Sorts the result set. <code>ASC</code> (ascending) is default, <code>DESC</code> for descending.</p>
+                    <pre><code>-- Sort by name in descending order
+SELECT Name, Marks FROM Student ORDER BY Marks DESC;
+
+-- Sort by City, then by Grade
+SELECT Name, City, Grade FROM Student ORDER BY City ASC, Grade DESC;</code></pre>
+                    <h3>6.4 Single-Row Functions</h3>
+                    <h4>Table 3: Essential SQL Single-Row Functions</h4>
+                    <table>
+                        <thead>
+                            <tr><th>Category</th><th>Function</th><th>Description</th><th>Example Usage</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Text</td><td>UPPER(str)</td><td>Converts a string to uppercase.</td><td><code>SELECT UPPER(Name) FROM Student;</code></td></tr>
+                            <tr><td>Text</td><td>LOWER(str)</td><td>Converts a string to lowercase.</td><td><code>SELECT * FROM Student WHERE LOWER(City) = &#x27;delhi&#x27;;</code></td></tr>
+                            <tr><td>Text</td><td>SUBSTR(str, start, len)</td><td>Extracts a substring.</td><td><code>SELECT SUBSTR(Name, 1, 3) FROM Student;</code></td></tr>
+                            <tr><td>Text</td><td>LENGTH(str)</td><td>Returns the number of characters.</td><td><code>SELECT Name FROM Student WHERE LENGTH(Name) &gt; 15;</code></td></tr>
+                            <tr><td>Text</td><td>INSTR(str, substr)</td><td>Returns the starting position of substr.</td><td><code>SELECT INSTR(&#x27;DATABASE&#x27;, &#x27;BASE&#x27;);</code> (Returns 5)</td></tr>
+                            <tr><td>Numeric</td><td>ROUND(num, places)</td><td>Rounds a number.</td><td><code>SELECT ROUND(85.768, 2);</code> (Returns 85.77)</td></tr>
+                            <tr><td>Numeric</td><td>MOD(n, m)</td><td>Returns the remainder.</td><td><code>SELECT MOD(10, 3);</code> (Returns 1)</td></tr>
+                            <tr><td>Numeric</td><td>POWER(n, m)</td><td>Returns n raised to the power of m.</td><td><code>SELECT POWER(3, 2);</code> (Returns 9)</td></tr>
+                            <tr><td>Date</td><td>NOW() or SYSDATE()</td><td>Returns the current date and time.</td><td><code>SELECT NOW();</code></td></tr>
+                            <tr><td>Date</td><td>MONTH(date)</td><td>Extracts the month number.</td><td><code>SELECT MONTH(&#x27;2025-08-15&#x27;);</code> (Returns 8)</td></tr>
+                            <tr><td>Date</td><td>YEAR(date)</td><td>Extracts the year.</td><td><code>SELECT YEAR(&#x27;2025-08-15&#x27;);</code> (Returns 2025)</td></tr>
+                            <tr><td>Date</td><td>DAYNAME(date)</td><td>Returns the name of the weekday.</td><td><code>SELECT DAYNAME(&#x27;2025-12-25&#x27;);</code> (Returns &#x27;Thursday&#x27;)</td></tr>
+                        </tbody>
+                    </table>
+                </section><section>
+                    <h2>Section 7: Summarizing and Grouping Data</h2>
+                    <p>Aggregate functions perform a calculation across a set of rows to return a single, summary value. These are essential for data analysis and reporting.</p>
+                    <h3>7.1 Aggregate Functions</h3>
+                    <ul>
+                        <li><strong>COUNT():</strong> Counts rows. <code>COUNT(*)</code> counts all rows, <code>COUNT(column)</code> counts non-NULL values, <code>COUNT(DISTINCT column)</code> counts unique non-NULL values.</li>
+                        <li><strong>SUM():</strong> Calculates the total sum of a numeric column.</li>
+                        <li><strong>AVG():</strong> Calculates the average of a numeric column.</li>
+                        <li><strong>MAX():</strong> Returns the highest value from a column.</li>
+                        <li><strong>MIN():</strong> Returns the lowest value from a column.</li>
+                    </ul>
+                    <h3>7.2 Organizing Data with GROUP BY</h3>
+                    <p>The <code>GROUP BY</code> clause is used in conjunction with aggregate functions to group rows that have the same values in one or more columns into summary rows. It collapses multiple records into one, allowing aggregate functions to operate on each distinct group.</p>
+                    <pre><code>-- Count the number of students in each city
+SELECT City, COUNT(*)
+FROM Student
+GROUP BY City;</code></pre>
+                    <h3>7.3 Filtering Groups with HAVING</h3>
+                    <p>The <code>HAVING</code> clause is used to filter groups created by <code>GROUP BY</code> based on the result of an aggregate function. <code>WHERE</code> filters rows before grouping; <code>HAVING</code> filters groups after grouping.</p>
+                    <pre><code>-- List only those cities with more than 10 students
+SELECT City, COUNT(*)
+FROM Student
+GROUP BY City
+HAVING COUNT(*) &gt; 10;</code></pre>
+                    <h4>Table 4: Differentiating WHERE and HAVING Clauses</h4>
+                    <table>
+                        <thead>
+                            <tr><th>Basis of Difference</th><th>WHERE Clause</th><th>HAVING Clause</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Purpose</td><td>Filters individual rows before any grouping occurs.</td><td>Filters entire groups of rows after they have been created by GROUP BY.</td></tr>
+                            <tr><td>Placement</td><td>Appears before the <code>GROUP BY</code> clause.</td><td>Must appear after the <code>GROUP BY</code> clause.</td></tr>
+                            <tr><td>Use with Aggregates</td><td>Cannot be used with aggregate functions.</td><td>Is specifically designed to be used with aggregate functions.</td></tr>
+                        </tbody>
+                    </table>
+                </section><section>
+                    <h2>Section 8: Joining Tables</h2>
+                    <p>A truly relational database stores data across multiple, normalized tables. Joins are the mechanism used to combine rows from two or more of these tables into a single result set based on a related column, allowing for powerful and complex queries.</p>
+                    <h3>8.1 Introduction to Joins</h3>
+                    <p>The purpose of a join is to retrieve data from multiple tables as if it were a single, unified table. The relationship between the tables is typically established through a primary key-foreign key link. The CBSE syllabus focuses on two types of joins: Equi Join and Natural Join.</p>
+                    <h3>8.2 Equi Join</h3>
+                    <p>An Equi Join is any join that uses an equality operator (=) in the join condition. It combines rows that have matching values in the specified columns. The most common way to write an equi join is using the <code>INNER JOIN... ON</code> syntax.</p>
+                    <pre><code>-- To get the name of each student and the course they are enrolled in.
+SELECT Student.Name, Course.CourseName
+FROM Student
+INNER JOIN Course ON Student.RollNo = Course.RollNo;</code></pre>
+                    <h3>8.3 Natural Join</h3>
+                    <p>A Natural Join is a specific type of equi join that automatically joins tables based on all columns that have the same name. It does not require an <code>ON</code> clause, and the joining columns appear only once in the result.</p>
+                    <pre><code>-- If the common column is named RollNo in both tables.
+SELECT Name, CourseName
+FROM Student
+NATURAL JOIN Course;</code></pre>
+                    <p><strong>Note:</strong> While syntactically simpler, <code>NATURAL JOIN</code> can be risky if tables have identically named columns that don&#x27;t represent the same logical data. <code>INNER JOIN...ON</code> is generally safer and more explicit.</p>
+
+                    <h3>8.4 Cartesian Product (Cross Join)</h3>
+                    <p>A Cartesian product results when two tables are joined with <strong>no join condition</strong>. Every row from the first table is combined with every row from the second table. If Table A has <em>m</em> rows and Table B has <em>n</em> rows, the result has <em>m × n</em> rows.</p>
+                    <pre><code>-- Cartesian product: no WHERE/ON condition
+SELECT Student.Name, Course.CourseName
+FROM Student, Course;
+-- If Student has 5 rows and Course has 3 rows → 15 rows in output</code></pre>
+                    <div>
+                        <strong>CBSE Exam Note:</strong> A Cartesian product is usually the <em>result of a forgotten join condition</em>. It is correct only when you actually need all combinations (rare). Always check that your query has a proper WHERE or ON clause when joining tables.
+                    </div>
+                </section><section>
+                    <h2>Section 9: Transaction Control Language (TCL) <span>CBSE Class 12</span></h2>
+                    <p>TCL commands manage <strong>transactions</strong> in SQL. A transaction is a sequence of SQL operations treated as a single logical unit of work — either all operations succeed, or none of them take effect.</p>
+
+                    <h3>9.1 What is a Transaction?</h3>
+                    <p>A transaction must satisfy four properties (ACID):</p>
+                    <table>
+                        <thead><tr><th>Property</th><th>Meaning</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Atomicity</strong></td><td>All operations succeed or all fail — no partial execution</td></tr>
+                            <tr><td><strong>Consistency</strong></td><td>DB moves from one valid state to another</td></tr>
+                            <tr><td><strong>Isolation</strong></td><td>Concurrent transactions don&#x27;t interfere</td></tr>
+                            <tr><td><strong>Durability</strong></td><td>Committed changes are permanent (survive crashes)</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h3>9.2 TCL Commands</h3>
+                    <table>
+                        <thead><tr><th>Command</th><th>Description</th><th>When to use</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>COMMIT</code></td><td>Permanently saves all changes made since the last COMMIT or ROLLBACK</td><td>After successful DML operations you want to keep</td></tr>
+                            <tr><td><code>ROLLBACK</code></td><td>Undoes all changes since the last COMMIT (restores previous state)</td><td>When an error occurs and you want to discard changes</td></tr>
+                            <tr><td><code>SAVEPOINT name</code></td><td>Creates a named checkpoint within a transaction</td><td>To rollback to a specific point (not the full transaction)</td></tr>
+                            <tr><td><code>ROLLBACK TO name</code></td><td>Reverts to a specific SAVEPOINT (partial rollback)</td><td>To undo only part of a transaction</td></tr>
+                        </tbody>
+                    </table>
+                    <pre><code>-- Example: Bank transfer transaction
+-- Transfer ₹5000 from Account A to Account B
+
+START TRANSACTION;
+
+UPDATE Account SET Balance = Balance - 5000 WHERE AccNo = &#x27;A&#x27;;
+SAVEPOINT after_debit;
+
+UPDATE Account SET Balance = Balance + 5000 WHERE AccNo = &#x27;B&#x27;;
+
+-- If everything is fine:
+COMMIT;   -- Both updates are permanently saved
+
+-- If an error occurs after the debit:
+-- ROLLBACK TO after_debit;  -- Undoes only the credit operation
+-- Or to undo everything:
+-- ROLLBACK;   -- Undoes both operations</code></pre>
+
+                    <h3>9.3 DDL vs DML — Auto-commit vs Manual Commit</h3>
+                    <table>
+                        <thead><tr><th>Command Type</th><th>Examples</th><th>Commit behaviour</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>DDL</strong></td><td>CREATE, ALTER, DROP</td><td>Auto-committed — cannot be rolled back</td></tr>
+                            <tr><td><strong>DML</strong></td><td>INSERT, UPDATE, DELETE</td><td>Require explicit COMMIT to save; can be rolled back before commit</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h3>9.4 Key Points for CBSE Exams</h3>
+                    <ul>
+                        <li><code>COMMIT</code> makes changes permanent; they cannot be undone by <code>ROLLBACK</code> afterwards.</li>
+                        <li><code>ROLLBACK</code> can only undo changes that have not yet been committed.</li>
+                        <li><code>SAVEPOINT</code> allows partial rollbacks within a transaction.</li>
+                        <li>DDL commands (CREATE, DROP, ALTER) are automatically committed — <code>ROLLBACK</code> cannot undo them.</li>
+                        <li>If a session ends abnormally (crash), uncommitted DML is automatically rolled back.</li>
+                    </ul>
+                </section>

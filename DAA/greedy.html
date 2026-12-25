@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>try{document.documentElement.dataset.theme=localStorage.getItem('dsa-theme')==='dark'?'dark':'light'}catch(e){}</script><noscript><style>details.answer[hidden],[data-panel][hidden]{display:block!important}</style></noscript><title>Greedy Algorithms | DAA | Pulak’s Study Hub</title><meta name="description" content="Greedy algorithms: activity selection, fractional knapsack, job sequencing, Huffman codes and bin packing, with proofs, traces, C programs and exam questions."><link rel="canonical" href="https://pulakbaral.github.io/home/DAA/greedy.html"><meta property="og:title" content="Greedy Algorithms | DAA | Pulak’s Study Hub"><meta property="og:description" content="Greedy algorithms: activity selection, fractional knapsack, job sequencing, Huffman codes and bin packing, with proofs, traces, C programs and exam questions."><meta property="og:url" content="https://pulakbaral.github.io/home/DAA/greedy.html"><meta name="theme-color" content="#116657"><link rel="icon" href="../DSA/assets/icon.svg" type="image/svg+xml"><link rel="preload" href="../DSA/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../DSA/assets/app.css?v=2146fad9"><script src="../DSA/assets/trace.js?v=2146fad9" defer></script><script src="../DSA/assets/algo-greedy.js?v=2146fad9" defer></script><script src="../DSA/assets/app.js?v=2146fad9" defer></script></head>
+<body data-chapter="greedy" data-name="Greedy Algorithms" data-path="DAA/greedy.html"><a class="skip" href="#main">Skip to the page text</a><header class="topbar"><div class="topline"><a class="brand" href="daa.html">Pulak’s Study Hub</a><nav class="mainnav" aria-label="Main"><a href="../DSA/dsa.html">DSA</a><a href="daa.html" aria-current="true">DAA</a><a href="mixed-test.html">Mixed test</a><a href="../DSA/revision.html">My revision</a></nav><details class="menu"><summary>Menu</summary><div class="menu-panel"><button type="button" id="theme">Dark screen</button><h2>Chapters: DAA</h2><a href="analysis.html">Analysis and Recurrences</a><a href="divide-and-conquer.html">Divide and Conquer</a><a href="greedy.html" aria-current=page>Greedy Algorithms</a><a href="dynamic-programming.html">Dynamic Programming</a><a href="backtracking.html">Backtracking and Branch and Bound</a><a href="string-matching.html">String Matching</a><a href="graph-algorithms.html">Graph Algorithms</a><a href="network-flow.html">Network Flow</a><a href="np-completeness.html">P, NP and NP-completeness</a><a href="approximation-and-randomised.html">Approximation and Randomised Algorithms</a><h2>All chapters</h2><a href="../DSA/compare.html">Compare all algorithms</a><a href="../DSA/programs.html">All C programs</a><a href="../DSA/course.html">Topics in your course</a><h2>Site</h2><a href="../index.html">All subjects</a></div></details></div></header>
+<main class="wrap" id="main" tabindex="-1"><p class="crumb"><a href="daa.html">DAA home</a> / Chapter 3</p><h1>Greedy Algorithms</h1><p class="meta">Activity selection, fractional knapsack, Huffman codes, bin packing</p><p class="meta"><span class="chapter-count">30 questions</span> · 3 C programs · <a href="#sheet">One-page summary</a></p><nav class="tabs" role="tablist" aria-label="Parts of this chapter"><button type="button" role="tab" id="tab-learn" data-tab="learn" aria-controls="learn" aria-selected="true">Learn</button><button type="button" role="tab" id="tab-trace" data-tab="trace" aria-controls="trace" aria-selected="false">Trace</button><button type="button" role="tab" id="tab-program" data-tab="program" aria-controls="program" aria-selected="false">C code</button><button type="button" role="tab" id="tab-practise" data-tab="practise" aria-controls="practise" aria-selected="false">Practise</button><button type="button" role="tab" id="tab-test" data-tab="test" aria-controls="test" aria-selected="false">Test</button></nav><section class="panel" id="learn" data-panel="learn" role=tabpanel aria-labelledby=tab-learn><div class="start"><h2 id="start-here">Start here</h2><p>After this chapter you can:</p>
+<ul>
+<li>say what a greedy algorithm is and when it gives the best answer</li>
+<li>trace activity selection, fractional knapsack, job sequencing and Huffman codes</li>
+<li>prove a greedy choice with an exchange argument</li>
+<li>show with a small example that greedy fails for the 0/1 knapsack</li>
+</ul>
+<p><strong>You need before:</strong> sorting and Big-O. <strong>Time:</strong> about 100 minutes for the lesson, 1 hour for the questions.</p>
+<div class="box"><b>What do Θ and O mean?</b><p><strong>Θ(1)</strong>: always the same few steps. <strong>Θ(n)</strong>: with two times more elements, about two times more steps. <strong>Θ(n<sup>2</sup>)</strong>: about four times more steps. <strong>O(n)</strong>: at most like Θ(n), perhaps fewer. <a href="../DSA/Introduction.html#big-o">More about it</a></p>
+</div>
+</div><details class="toc" open><summary>In this lesson</summary><ol><li><a href="#idea">The idea</a></li><li><a href="#strategies">Brute force and other strategies</a></li><li><a href="#activity">Activity selection</a></li><li><a href="#fractional">Fractional knapsack</a></li><li><a href="#zero-one">Greedy fails for the 0/1 knapsack</a></li><li><a href="#jobs">Job sequencing with deadlines</a></li><li><a href="#huffman">Huffman codes</a></li><li><a href="#bins">Bin packing and heuristics</a></li></ol></details><h2 id="idea">The idea</h2>
+<p>A shopkeeper gives you 48 rupees back. She takes the largest note that fits, then the next largest, and so on: 20 + 20 + 5 + 2 + 1. She never goes back and changes a choice. This is <strong>greedy</strong>.</p>
+<p>A <strong>greedy algorithm</strong> builds the answer step by step. In each step it takes the choice that looks best <strong>now</strong>. It never changes a choice later.</p>
+<p>Greedy algorithms are short and fast. But &quot;best now&quot; is not always &quot;best at the end&quot;. With notes of 1, 3 and 4 rupees and the amount 6, greedy takes 4 + 1 + 1 (three notes). The best answer is 3 + 3 (two notes).</p>
+<p>So a greedy algorithm needs a <strong>proof</strong>. Two properties must be true:</p>
+<div class="box"><b>When greedy is right</b><ol>
+<li><strong>Greedy choice property:</strong> there is a best answer that contains the first greedy choice.</li>
+<li><strong>Optimal substructure:</strong> after this choice a smaller problem of the same kind is left, and a best answer of the smaller problem together with the choice is a best answer of the whole problem.</li>
+</ol>
+</div>
+<h2 id="strategies">Brute force and other strategies</h2>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>How it works</th>
+<th>Right answer?</th>
+<th>Speed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brute force</td>
+<td>try all possibilities</td>
+<td>always</td>
+<td>often too slow</td>
+</tr>
+<tr>
+<td>Greedy</td>
+<td>take the best choice now</td>
+<td>only with a proof</td>
+<td>very fast</td>
+</tr>
+<tr>
+<td>Dynamic programming</td>
+<td>solve all smaller problems once and store them</td>
+<td>always, with optimal substructure</td>
+<td>medium</td>
+</tr>
+<tr>
+<td>Backtracking</td>
+<td>try choices, go back when one cannot work</td>
+<td>always</td>
+<td>can be slow</td>
+</tr>
+<tr>
+<td>Branch and bound</td>
+<td>like backtracking, and skip parts that cannot be better</td>
+<td>always</td>
+<td>can be slow</td>
+</tr>
+<tr>
+<td>Heuristic</td>
+<td>a simple rule that is usually good</td>
+<td>no promise</td>
+<td>fast</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="activity">Activity selection</h2>
+<p><strong>Problem.</strong> One room, n activities. Activity i begins at s<sub>i</sub> and ends at f<sub>i</sub>. Two activities may not overlap. Take as many activities as possible.</p>
+<p><strong>Greedy choice:</strong> always take the activity that <strong>ends first</strong> among those that still fit. It leaves the most time for the others.</p>
+<figure><div class="tv-svg"><svg viewBox="0 0 320 212" role="img" aria-label="Time line: A from 1 to 4, B from 3 to 5, C from 0 to 6, D from 5 to 7, E from 3 to 9, F from 6 to 10, G from 8 to 11" style="max-width:480px;min-width:269px"><line class="tg" x1="28" x2="28" y1="6" y2="192"/><text class="tt" x="28" y="206">0</text><line class="tg" x1="53.45454545454545" x2="53.45454545454545" y1="6" y2="192"/><text class="tt" x="53.45454545454545" y="206">1</text><line class="tg" x1="78.9090909090909" x2="78.9090909090909" y1="6" y2="192"/><text class="tt" x="78.9090909090909" y="206">2</text><line class="tg" x1="104.36363636363636" x2="104.36363636363636" y1="6" y2="192"/><text class="tt" x="104.36363636363636" y="206">3</text><line class="tg" x1="129.8181818181818" x2="129.8181818181818" y1="6" y2="192"/><text class="tt" x="129.8181818181818" y="206">4</text><line class="tg" x1="155.27272727272725" x2="155.27272727272725" y1="6" y2="192"/><text class="tt" x="155.27272727272725" y="206">5</text><line class="tg" x1="180.72727272727272" x2="180.72727272727272" y1="6" y2="192"/><text class="tt" x="180.72727272727272" y="206">6</text><line class="tg" x1="206.1818181818182" x2="206.1818181818182" y1="6" y2="192"/><text class="tt" x="206.1818181818182" y="206">7</text><line class="tg" x1="231.63636363636363" x2="231.63636363636363" y1="6" y2="192"/><text class="tt" x="231.63636363636363" y="206">8</text><line class="tg" x1="257.0909090909091" x2="257.0909090909091" y1="6" y2="192"/><text class="tt" x="257.0909090909091" y="206">9</text><line class="tg" x1="282.5454545454545" x2="282.5454545454545" y1="6" y2="192"/><text class="tt" x="282.5454545454545" y="206">10</text><line class="tg" x1="308" x2="308" y1="6" y2="192"/><text class="tt" x="308" y="206">11</text><g class="tn done"><text class="bn" x="12" y="24">A</text><rect x="53.45454545454545" y="9" width="76.36363636363636" height="20" rx="4"/></g><g class="tn bad"><text class="bn" x="12" y="50">B</text><rect x="104.36363636363636" y="35" width="50.90909090909089" height="20" rx="4"/></g><g class="tn bad"><text class="bn" x="12" y="76">C</text><rect x="28" y="61" width="152.72727272727272" height="20" rx="4"/></g><g class="tn done"><text class="bn" x="12" y="102">D</text><rect x="155.27272727272725" y="87" width="50.909090909090935" height="20" rx="4"/></g><g class="tn bad"><text class="bn" x="12" y="128">E</text><rect x="104.36363636363636" y="113" width="152.72727272727275" height="20" rx="4"/></g><g class="tn bad"><text class="bn" x="12" y="154">F</text><rect x="180.72727272727272" y="139" width="101.81818181818178" height="20" rx="4"/></g><g class="tn done"><text class="bn" x="12" y="180">G</text><rect x="231.63636363636363" y="165" width="76.36363636363637" height="20" rx="4"/></g></svg></div><figcaption>Sorted by finish time. We take A, D and G. The others overlap with one of them.</figcaption></figure>
+<pre class="pseudo" tabindex="0">ACTIVITY-SELECTION(s, f, n)
+  sort the activities by finish time
+  free = 0
+  for each activity i in this order
+      if s[i] &gt;= free
+          take i
+          free = f[i]</pre>
+<p><strong>Time:</strong> Θ(n log n) for the sort, then Θ(n).</p>
+<div class="box"><b>The exchange argument</b><p>Let a be the activity that ends first. Take any best answer and let b be its first activity.</p>
+<ul>
+<li>If b = a, we are finished: the best answer contains the greedy choice.</li>
+<li>If b ≠ a, replace b by a. a does not end later than b, so a does not overlap with the other activities of the answer. The number of activities is the same. So there is a best answer that contains a.</li>
+</ul>
+<p>After a we have the same problem again, with the activities that begin when a has ended.</p>
+</div>
+<p><strong>Rules that do not work:</strong> take the one that starts first; take the shortest one. Example for &quot;shortest&quot;: 1-5, 4-6, 5-9. The shortest is 4-6, and then nothing else fits. The best answer is 1-5 and 5-9.</p>
+<h2 id="fractional">Fractional knapsack</h2>
+<p><strong>Problem.</strong> A bag holds the weight W. Item i has the value v<sub>i</sub> and the weight w<sub>i</sub>. You may take a <strong>part</strong> of an item, for example half of a bag of rice. Get the largest value.</p>
+<p><strong>Greedy choice:</strong> take the item with the largest <strong>value per weight</strong> first.</p>
+<figure><div class="tv-tab" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">Item</th><th scope="col">Value</th><th scope="col">Weight</th><th scope="col">Value / weight</th><th scope="col">We take</th></tr></thead><tbody><tr><th scope="row" class="">A</th><td class="">40</td><td class="">5</td><td class="">8</td><td class="">all</td></tr><tr><th scope="row" class="">B</th><td class="">84</td><td class="">12</td><td class="">7</td><td class="">all</td></tr><tr><th scope="row" class="">C</th><td class="">90</td><td class="">15</td><td class="">6</td><td class="">3/15</td></tr></tbody></table></div><p class="tv-kv"><span class=""><b>free room</b> = 0</span> <span class=""><b>value so far</b> = 142</span></p><figcaption>W = 20. Take all of A and B and 3/15 of C. The value is 40 + 84 + 18 = 142.</figcaption></figure>
+<p><strong>Time:</strong> Θ(n log n) for the sort.</p>
+<p><strong>Why it is right:</strong> each kilogram of the bag should carry as much value as possible. If a best answer had less of the best item than possible, we could take out some weight of another item and put in the same weight of the best item. The value does not get smaller.</p>
+<h2 id="zero-one">Greedy fails for the 0/1 knapsack</h2>
+<p>In the <strong>0/1 knapsack</strong> you must take an item completely or not at all. Use the same items and W = 20:</p>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Weight</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>greedy by value per weight: A, B</td>
+<td>17</td>
+<td>124</td>
+</tr>
+<tr>
+<td><strong>A and C</strong></td>
+<td>20</td>
+<td><strong>130</strong></td>
+</tr>
+<tr>
+<td>B and C</td>
+<td>27</td>
+<td>too heavy</td>
+</tr>
+</tbody>
+</table></div>
+<p>Greedy takes A (ratio 8) and then B (ratio 7). C does not fit any more, and 3 kilograms stay empty. In the fractional problem we could fill this room. Here we cannot. The best answer leaves B out, although B has a better ratio than C. So the greedy choice property is not true. The right method is <a href="dynamic-programming.html#knapsack">dynamic programming</a>.</p>
+<h2 id="jobs">Job sequencing with deadlines</h2>
+<p><strong>Problem.</strong> Each job needs one unit of time. Job i has a deadline d<sub>i</sub> and a profit p<sub>i</sub>. You get the profit only if the job is finished by its deadline. One machine works on one job at a time.</p>
+<p><strong>Greedy choice:</strong> look at the jobs from the largest profit to the smallest. Put each job into the <strong>last free slot</strong> that is not after its deadline. If there is no free slot, leave the job out.</p>
+<figure><div class="tv-tab" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">Job</th><th scope="col">Profit</th><th scope="col">Deadline</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row" class="">A</th><td class="">60</td><td class="">2</td><td class="">slot 2</td></tr><tr><th scope="row" class="">C</th><td class="">40</td><td class="">2</td><td class="">slot 1</td></tr><tr><th scope="row" class="">D</th><td class="">35</td><td class="">3</td><td class="">slot 3</td></tr><tr><th scope="row" class="">B</th><td class="">25</td><td class="">1</td><td class="">left out</td></tr><tr><th scope="row" class="">E</th><td class="">20</td><td class="">1</td><td class="">left out</td></tr></tbody></table></div><div class="tv-arr" role="img" aria-label="Slots (time 1 to 3): C, A, D"><span class="tv-l">Slots (time 1 to 3)</span><span class="tv-cells"><span class="tv-c "><small>1</small><b>C</b><i></i></span><span class="tv-c "><small>2</small><b>A</b><i></i></span><span class="tv-c "><small>3</small><b>D</b><i></i></span></span></div><p class="tv-kv"><span class=""><b>profit</b> = 135</span></p><figcaption>Jobs C, A and D are done. The profit is 135.</figcaption></figure>
+<p>Why the last free slot? It keeps the early slots free for jobs with an early deadline.</p>
+<p><strong>Time:</strong> Θ(n log n) for the sort and O(n · d) for the search of slots, where d is the largest deadline.</p>
+<h2 id="huffman">Huffman codes</h2>
+<p>Computers store a letter with a fixed number of bits, for example 3 bits for 6 different letters. But some letters are frequent and others are rare. A <strong>Huffman code</strong> gives short codes to frequent letters and long codes to rare letters.</p>
+<p>The code must be a <strong>prefix code</strong>: no code is the beginning of another code. Then we can read the bits without spaces between the letters. A prefix code is a binary tree: the letters are the leaves, left is 0 and right is 1.</p>
+<p><strong>Greedy choice:</strong> join the two trees with the smallest counts. Repeat until one tree is left.</p>
+<ol class="steps"><li><p>Every letter is a small tree. Put them in order: f:3, e:6, c:9, b:12, d:20, a:32. We always join the two smallest.</p><div class="tv-tab" tabindex="0" role="group" aria-label="Waiting, smallest first"><table><caption>Waiting, smallest first</caption><tbody><tr><td class="">f:3</td><td class="">e:6</td><td class="">c:9</td><td class="">b:12</td><td class="">d:20</td><td class="">a:32</td></tr></tbody></table></div></li><li><p>The two smallest are f:3 and e:6. Join them: 3 + 6 = 9.</p><div class="tv-tab" tabindex="0" role="group" aria-label="Waiting, smallest first"><table><caption>Waiting, smallest first</caption><tbody><tr><td class="">c:9</td><td class="">9</td><td class="">b:12</td><td class="">d:20</td><td class="">a:32</td></tr></tbody></table></div><div class="tv-svg"><svg viewBox="0 0 120 108" role="img" aria-label="Tree: 9 (f:3, e:6)" style="max-width:138px;min-width:101px"><line class="te " x1="53.8" y1="22" x2="27.9" y2="80"/><text class="tel" x="32.849999999999994" y="53">0</text><line class="te " x1="53.8" y1="22" x2="79.69999999999999" y2="80"/><text class="tel" x="74.75" y="53">1</text><g class="tn cmp"><rect x="8" y="65" width="39.8" height="30" rx="15"/><text x="27.9" y="85">f:3</text></g><g class="tn cmp"><rect x="59.79999999999999" y="65" width="39.8" height="30" rx="15"/><text x="79.69999999999999" y="85">e:6</text></g><g class="tn cur"><rect x="38.8" y="7" width="30" height="30" rx="15"/><text x="53.8" y="27">9</text></g></svg></div></li><li><p>The two smallest are c:9 and 9. Join them: 9 + 9 = 18.</p><div class="tv-tab" tabindex="0" role="group" aria-label="Waiting, smallest first"><table><caption>Waiting, smallest first</caption><tbody><tr><td class="">b:12</td><td class="">18</td><td class="">d:20</td><td class="">a:32</td></tr></tbody></table></div><div class="tv-svg"><svg viewBox="0 0 159 166" role="img" aria-label="Tree: 18 (c:9, 9 (f:3, e:6))" style="max-width:183px;min-width:134px"><line class="te " x1="105.6" y1="80" x2="79.69999999999999" y2="138"/><text class="tel" x="84.64999999999999" y="111">0</text><line class="te " x1="105.6" y1="80" x2="131.5" y2="138"/><text class="tel" x="126.55" y="111">1</text><line class="te " x1="66.75" y1="22" x2="27.9" y2="80"/><text class="tel" x="39.325" y="53">0</text><line class="te " x1="66.75" y1="22" x2="105.6" y2="80"/><text class="tel" x="94.175" y="53">1</text><g class="tn cmp"><rect x="8" y="65" width="39.8" height="30" rx="15"/><text x="27.9" y="85">c:9</text></g><g class="tn "><rect x="59.79999999999999" y="123" width="39.8" height="30" rx="15"/><text x="79.69999999999999" y="143">f:3</text></g><g class="tn "><rect x="111.6" y="123" width="39.8" height="30" rx="15"/><text x="131.5" y="143">e:6</text></g><g class="tn cmp"><rect x="90.6" y="65" width="30" height="30" rx="15"/><text x="105.6" y="85">9</text></g><g class="tn cur"><rect x="51.15" y="7" width="31.2" height="30" rx="15"/><text x="66.75" y="27">18</text></g></svg></div></li><li><p>The two smallest are b:12 and 18. Join them: 12 + 18 = 30.</p><div class="tv-tab" tabindex="0" role="group" aria-label="Waiting, smallest first"><table><caption>Waiting, smallest first</caption><tbody><tr><td class="">d:20</td><td class="">30</td><td class="">a:32</td></tr></tbody></table></div><div class="tv-svg"><svg viewBox="0 0 220 224" role="img" aria-label="Tree: 30 (b:12, 18 (c:9, 9 (f:3, e:6)))" style="max-width:253px;min-width:185px"><line class="te " x1="166" y1="138" x2="140.1" y2="196"/><text class="tel" x="145.05" y="169">0</text><line class="te " x1="166" y1="138" x2="191.9" y2="196"/><text class="tel" x="186.95" y="169">1</text><line class="te " x1="127.15" y1="80" x2="88.3" y2="138"/><text class="tel" x="99.725" y="111">0</text><line class="te " x1="127.15" y1="80" x2="166" y2="138"/><text class="tel" x="154.575" y="111">1</text><line class="te " x1="79.67500000000001" y1="22" x2="32.2" y2="80"/><text class="tel" x="47.9375" y="53">0</text><line class="te " x1="79.67500000000001" y1="22" x2="127.15" y2="80"/><text class="tel" x="111.41250000000001" y="53">1</text><g class="tn cmp"><rect x="8.000000000000004" y="65" width="48.4" height="30" rx="15"/><text x="32.2" y="85">b:12</text></g><g class="tn "><rect x="68.4" y="123" width="39.8" height="30" rx="15"/><text x="88.3" y="143">c:9</text></g><g class="tn "><rect x="120.19999999999999" y="181" width="39.8" height="30" rx="15"/><text x="140.1" y="201">f:3</text></g><g class="tn "><rect x="172" y="181" width="39.8" height="30" rx="15"/><text x="191.9" y="201">e:6</text></g><g class="tn "><rect x="151" y="123" width="30" height="30" rx="15"/><text x="166" y="143">9</text></g><g class="tn cmp"><rect x="111.55000000000001" y="65" width="31.2" height="30" rx="15"/><text x="127.15" y="85">18</text></g><g class="tn cur"><rect x="64.07500000000002" y="7" width="31.2" height="30" rx="15"/><text x="79.67500000000001" y="27">30</text></g></svg></div></li><li><p>The two smallest are d:20 and 30. Join them: 20 + 30 = 50.</p><div class="tv-tab" tabindex="0" role="group" aria-label="Waiting, smallest first"><table><caption>Waiting, smallest first</caption><tbody><tr><td class="">a:32</td><td class="">50</td></tr></tbody></table></div><div class="tv-svg"><svg viewBox="0 0 280 282" role="img" aria-label="Tree: 50 (d:20, 30 (b:12, 18 (c:9, 9 (f:3, e:6))))" style="max-width:322px;min-width:235px"><line class="te " x1="226.39999999999998" y1="196" x2="200.5" y2="254"/><text class="tel" x="205.45" y="227">0</text><line class="te " x1="226.39999999999998" y1="196" x2="252.29999999999998" y2="254"/><text class="tel" x="247.34999999999997" y="227">1</text><line class="te " x1="187.54999999999998" y1="138" x2="148.7" y2="196"/><text class="tel" x="160.125" y="169">0</text><line class="te " x1="187.54999999999998" y1="138" x2="226.39999999999998" y2="196"/><text class="tel" x="214.97499999999997" y="169">1</text><line class="te " x1="140.075" y1="80" x2="92.6" y2="138"/><text class="tel" x="108.33749999999999" y="111">0</text><line class="te " x1="140.075" y1="80" x2="187.54999999999998" y2="138"/><text class="tel" x="171.8125" y="111">1</text><line class="te " x1="86.13749999999999" y1="22" x2="32.2" y2="80"/><text class="tel" x="51.168749999999996" y="53">0</text><line class="te " x1="86.13749999999999" y1="22" x2="140.075" y2="80"/><text class="tel" x="121.10624999999999" y="53">1</text><g class="tn cmp"><rect x="8.000000000000004" y="65" width="48.4" height="30" rx="15"/><text x="32.2" y="85">d:20</text></g><g class="tn "><rect x="68.39999999999999" y="123" width="48.4" height="30" rx="15"/><text x="92.6" y="143">b:12</text></g><g class="tn "><rect x="128.79999999999998" y="181" width="39.8" height="30" rx="15"/><text x="148.7" y="201">c:9</text></g><g class="tn "><rect x="180.6" y="239" width="39.8" height="30" rx="15"/><text x="200.5" y="259">f:3</text></g><g class="tn "><rect x="232.39999999999998" y="239" width="39.8" height="30" rx="15"/><text x="252.29999999999998" y="259">e:6</text></g><g class="tn "><rect x="211.39999999999998" y="181" width="30" height="30" rx="15"/><text x="226.39999999999998" y="201">9</text></g><g class="tn "><rect x="171.95" y="123" width="31.2" height="30" rx="15"/><text x="187.54999999999998" y="143">18</text></g><g class="tn cmp"><rect x="124.475" y="65" width="31.2" height="30" rx="15"/><text x="140.075" y="85">30</text></g><g class="tn cur"><rect x="70.5375" y="7" width="31.2" height="30" rx="15"/><text x="86.13749999999999" y="27">50</text></g></svg></div></li><li><p>The two smallest are a:32 and 50. Join them: 32 + 50 = 82.</p><div class="tv-tab" tabindex="0" role="group" aria-label="Waiting, smallest first"><table><caption>Waiting, smallest first</caption><tbody><tr><td class="">82</td></tr></tbody></table></div><div class="tv-svg"><svg viewBox="0 0 341 340" role="img" aria-label="Tree: 82 (a:32, 50 (d:20, 30 (b:12, 18 (c:9, 9 (f:3, e:6)))))" style="max-width:392px;min-width:286px"><line class="te " x1="286.8" y1="254" x2="260.9" y2="312"/><text class="tel" x="265.85" y="285">0</text><line class="te " x1="286.8" y1="254" x2="312.7" y2="312"/><text class="tel" x="307.75" y="285">1</text><line class="te " x1="247.95" y1="196" x2="209.1" y2="254"/><text class="tel" x="220.52499999999998" y="227">0</text><line class="te " x1="247.95" y1="196" x2="286.8" y2="254"/><text class="tel" x="275.375" y="227">1</text><line class="te " x1="200.475" y1="138" x2="153" y2="196"/><text class="tel" x="168.7375" y="169">0</text><line class="te " x1="200.475" y1="138" x2="247.95" y2="196"/><text class="tel" x="232.21249999999998" y="169">1</text><line class="te " x1="146.5375" y1="80" x2="92.6" y2="138"/><text class="tel" x="111.56875" y="111">0</text><line class="te " x1="146.5375" y1="80" x2="200.475" y2="138"/><text class="tel" x="181.50625" y="111">1</text><line class="te " x1="89.36874999999999" y1="22" x2="32.2" y2="80"/><text class="tel" x="52.784375" y="53">0</text><line class="te " x1="89.36874999999999" y1="22" x2="146.5375" y2="80"/><text class="tel" x="125.953125" y="53">1</text><g class="tn cmp"><rect x="8.000000000000004" y="65" width="48.4" height="30" rx="15"/><text x="32.2" y="85">a:32</text></g><g class="tn "><rect x="68.39999999999999" y="123" width="48.4" height="30" rx="15"/><text x="92.6" y="143">d:20</text></g><g class="tn "><rect x="128.8" y="181" width="48.4" height="30" rx="15"/><text x="153" y="201">b:12</text></g><g class="tn "><rect x="189.2" y="239" width="39.8" height="30" rx="15"/><text x="209.1" y="259">c:9</text></g><g class="tn "><rect x="240.99999999999997" y="297" width="39.8" height="30" rx="15"/><text x="260.9" y="317">f:3</text></g><g class="tn "><rect x="292.8" y="297" width="39.8" height="30" rx="15"/><text x="312.7" y="317">e:6</text></g><g class="tn "><rect x="271.8" y="239" width="30" height="30" rx="15"/><text x="286.8" y="259">9</text></g><g class="tn "><rect x="232.35" y="181" width="31.2" height="30" rx="15"/><text x="247.95" y="201">18</text></g><g class="tn "><rect x="184.875" y="123" width="31.2" height="30" rx="15"/><text x="200.475" y="143">30</text></g><g class="tn cmp"><rect x="130.9375" y="65" width="31.2" height="30" rx="15"/><text x="146.5375" y="85">50</text></g><g class="tn cur"><rect x="73.76875" y="7" width="31.2" height="30" rx="15"/><text x="89.36874999999999" y="27">82</text></g></svg></div></li><li><p>Read the code from the root to each letter: left is 0, right is 1. The text needs 189 bits.</p><div class="tv-svg"><svg viewBox="0 0 341 340" role="img" aria-label="Tree: 82 (a:32, 50 (d:20, 30 (b:12, 18 (c:9, 9 (f:3, e:6)))))" style="max-width:392px;min-width:286px"><line class="te " x1="286.8" y1="254" x2="260.9" y2="312"/><text class="tel" x="265.85" y="285">0</text><line class="te " x1="286.8" y1="254" x2="312.7" y2="312"/><text class="tel" x="307.75" y="285">1</text><line class="te " x1="247.95" y1="196" x2="209.1" y2="254"/><text class="tel" x="220.52499999999998" y="227">0</text><line class="te " x1="247.95" y1="196" x2="286.8" y2="254"/><text class="tel" x="275.375" y="227">1</text><line class="te " x1="200.475" y1="138" x2="153" y2="196"/><text class="tel" x="168.7375" y="169">0</text><line class="te " x1="200.475" y1="138" x2="247.95" y2="196"/><text class="tel" x="232.21249999999998" y="169">1</text><line class="te " x1="146.5375" y1="80" x2="92.6" y2="138"/><text class="tel" x="111.56875" y="111">0</text><line class="te " x1="146.5375" y1="80" x2="200.475" y2="138"/><text class="tel" x="181.50625" y="111">1</text><line class="te " x1="89.36874999999999" y1="22" x2="32.2" y2="80"/><text class="tel" x="52.784375" y="53">0</text><line class="te " x1="89.36874999999999" y1="22" x2="146.5375" y2="80"/><text class="tel" x="125.953125" y="53">1</text><g class="tn "><rect x="8.000000000000004" y="65" width="48.4" height="30" rx="15"/><text x="32.2" y="85">a:32</text></g><g class="tn "><rect x="68.39999999999999" y="123" width="48.4" height="30" rx="15"/><text x="92.6" y="143">d:20</text></g><g class="tn "><rect x="128.8" y="181" width="48.4" height="30" rx="15"/><text x="153" y="201">b:12</text></g><g class="tn "><rect x="189.2" y="239" width="39.8" height="30" rx="15"/><text x="209.1" y="259">c:9</text></g><g class="tn "><rect x="240.99999999999997" y="297" width="39.8" height="30" rx="15"/><text x="260.9" y="317">f:3</text></g><g class="tn "><rect x="292.8" y="297" width="39.8" height="30" rx="15"/><text x="312.7" y="317">e:6</text></g><g class="tn "><rect x="271.8" y="239" width="30" height="30" rx="15"/><text x="286.8" y="259">9</text></g><g class="tn "><rect x="232.35" y="181" width="31.2" height="30" rx="15"/><text x="247.95" y="201">18</text></g><g class="tn "><rect x="184.875" y="123" width="31.2" height="30" rx="15"/><text x="200.475" y="143">30</text></g><g class="tn "><rect x="130.9375" y="65" width="31.2" height="30" rx="15"/><text x="146.5375" y="85">50</text></g><g class="tn "><rect x="73.76875" y="7" width="31.2" height="30" rx="15"/><text x="89.36874999999999" y="27">82</text></g></svg></div><div class="tv-tab" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">Letter</th><th scope="col">Number</th><th scope="col">Code</th><th scope="col">Bits</th></tr></thead><tbody><tr><th scope="row" class="">a</th><td class="">32</td><td class="">0</td><td class="">32</td></tr><tr><th scope="row" class="">b</th><td class="">12</td><td class="">110</td><td class="">36</td></tr><tr><th scope="row" class="">c</th><td class="">9</td><td class="">1110</td><td class="">36</td></tr><tr><th scope="row" class="">d</th><td class="">20</td><td class="">10</td><td class="">40</td></tr><tr><th scope="row" class="">e</th><td class="">6</td><td class="">11111</td><td class="">30</td></tr><tr><th scope="row" class="">f</th><td class="">3</td><td class="">11110</td><td class="">15</td></tr></tbody></table></div></li></ol>
+<p>With a fixed code of 3 bits the text needs 82 × 3 = 246 bits. Huffman needs 189 bits.</p>
+<p><strong>Cost:</strong> the sum of count × length of the code. It is also the sum of all inner nodes: 9 + 18 + 30 + 50 + 82 = 189.</p>
+<p><strong>Time:</strong> Θ(n log n) with a min-heap: n - 1 joins, each with a few heap operations of O(log n).</p>
+<p><strong>Why it is right:</strong> the two rarest letters can always be put at the deepest level as neighbours, without making the text longer (exchange them with the letters that are there). Then they behave like one letter with the sum of the counts. Greedy solves this smaller problem.</p>
+<p>If two counts are equal, different trees are possible. The codes can be different, but the total number of bits is the same.</p>
+<h2 id="bins">Bin packing and heuristics</h2>
+<p><strong>Problem.</strong> Things of size s<sub>1</sub>, …, s<sub>n</sub> must go into bins of size C. Use as few bins as possible. This problem is <strong>NP-hard</strong>: nobody knows a fast algorithm that is always right.</p>
+<p>A <strong>heuristic</strong> is a simple rule that is fast and usually good, but it does not promise the best answer. A good heuristic is easy to compute, gives good answers for typical inputs, and if possible we can say how bad it can be. Heuristics are used for packing, for time tables, for routes and in games.</p>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Where does the next thing go?</th>
+<th>How bad can it be?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Next fit</td>
+<td>into the last bin, or a new bin</td>
+<td>less than 2 × the best number</td>
+</tr>
+<tr>
+<td>First fit</td>
+<td>into the first bin with enough room</td>
+<td>at most 1.7 × the best number</td>
+</tr>
+<tr>
+<td>Best fit</td>
+<td>into the fullest bin with enough room</td>
+<td>at most 1.7 × the best number</td>
+</tr>
+<tr>
+<td>First fit, largest first</td>
+<td>sort first, then first fit</td>
+<td>at most 11/9 × the best number + 6/9</td>
+</tr>
+</tbody>
+</table></div>
+<p>For these four rules there is a proof of the limit. So they are also <strong>approximation algorithms</strong> (<a href="approximation-and-randomised.html">chapter 10</a>). Other heuristics have no such proof.</p>
+<figure><div class="tv-tab" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">Bin</th><th scope="col">Content</th><th scope="col">Free</th></tr></thead><tbody><tr><th scope="row" class="">1</th><td class="">3 + 3 + 3</td><td class="">1</td></tr><tr><th scope="row" class="">2</th><td class="">7</td><td class="">3</td></tr><tr><th scope="row" class="">3</th><td class="">7</td><td class="">3</td></tr><tr><th scope="row" class="">4</th><td class="">7</td><td class="">3</td></tr></tbody></table></div><figcaption>Bins of size C = 10. First fit needs 4 bins for 3 3 3 7 7 7. With the largest first it needs 3.</figcaption></figure>
+<p><strong>Lower bound:</strong> you always need at least ⌈(sum of the sizes)/C⌉ bins. (⌈ ⌉ means: round up.)</p>
+<details class="more"><summary>Going further: more greedy problems</summary><ul>
+<li><strong>Interval partitioning:</strong> all activities must take place. How many rooms are needed? Sort by start time and give each activity a free room. The answer is the largest number of activities at one moment.</li>
+<li><strong>Minimise lateness:</strong> all jobs must be done on one machine. Sort by deadline (earliest first).</li>
+<li><strong>Matroids</strong> are a general theory that explains when greedy is right, for example for Kruskal's algorithm. (CLRS 4e, online chapter; Kruskal: section 21.2.)</li>
+</ul>
+</details>
+<div class="box"><b>Next step</b><p>Go to <a href="#trace">Trace</a> and move through one example. Then try the <a href="#practise">questions</a>.</p></div></section><section class="panel" id="trace" data-panel="trace" role=tabpanel aria-labelledby=tab-trace><h2 id="trace-activity">Trace: activity selection</h2><p>Green: taken. Orange or red with a dotted line: left out.</p><div class="tracer" data-trace="activity" data-input='{&quot;a&quot;: &quot;1-4, 3-5, 0-6, 5-7, 3-9, 6-10, 8-11&quot;}'><p>One room, 7 activities. We want as many as possible. Two activities must not overlap.</p><div class="tv-svg"><svg viewBox="0 0 320 212" role="img" aria-label="Time line: A from 1 to 4, B from 3 to 5, C from 0 to 6, D from 5 to 7, E from 3 to 9, F from 6 to 10, G from 8 to 11" style="max-width:480px;min-width:269px"><line class="tg" x1="28" x2="28" y1="6" y2="192"/><text class="tt" x="28" y="206">0</text><line class="tg" x1="53.45454545454545" x2="53.45454545454545" y1="6" y2="192"/><text class="tt" x="53.45454545454545" y="206">1</text><line class="tg" x1="78.9090909090909" x2="78.9090909090909" y1="6" y2="192"/><text class="tt" x="78.9090909090909" y="206">2</text><line class="tg" x1="104.36363636363636" x2="104.36363636363636" y1="6" y2="192"/><text class="tt" x="104.36363636363636" y="206">3</text><line class="tg" x1="129.8181818181818" x2="129.8181818181818" y1="6" y2="192"/><text class="tt" x="129.8181818181818" y="206">4</text><line class="tg" x1="155.27272727272725" x2="155.27272727272725" y1="6" y2="192"/><text class="tt" x="155.27272727272725" y="206">5</text><line class="tg" x1="180.72727272727272" x2="180.72727272727272" y1="6" y2="192"/><text class="tt" x="180.72727272727272" y="206">6</text><line class="tg" x1="206.1818181818182" x2="206.1818181818182" y1="6" y2="192"/><text class="tt" x="206.1818181818182" y="206">7</text><line class="tg" x1="231.63636363636363" x2="231.63636363636363" y1="6" y2="192"/><text class="tt" x="231.63636363636363" y="206">8</text><line class="tg" x1="257.0909090909091" x2="257.0909090909091" y1="6" y2="192"/><text class="tt" x="257.0909090909091" y="206">9</text><line class="tg" x1="282.5454545454545" x2="282.5454545454545" y1="6" y2="192"/><text class="tt" x="282.5454545454545" y="206">10</text><line class="tg" x1="308" x2="308" y1="6" y2="192"/><text class="tt" x="308" y="206">11</text><g class="tn "><text class="bn" x="12" y="24">A</text><rect x="53.45454545454545" y="9" width="76.36363636363636" height="20" rx="4"/></g><g class="tn "><text class="bn" x="12" y="50">B</text><rect x="104.36363636363636" y="35" width="50.90909090909089" height="20" rx="4"/></g><g class="tn "><text class="bn" x="12" y="76">C</text><rect x="28" y="61" width="152.72727272727272" height="20" rx="4"/></g><g class="tn "><text class="bn" x="12" y="102">D</text><rect x="155.27272727272725" y="87" width="50.909090909090935" height="20" rx="4"/></g><g class="tn "><text class="bn" x="12" y="128">E</text><rect x="104.36363636363636" y="113" width="152.72727272727275" height="20" rx="4"/></g><g class="tn "><text class="bn" x="12" y="154">F</text><rect x="180.72727272727272" y="139" width="101.81818181818178" height="20" rx="4"/></g><g class="tn "><text class="bn" x="12" y="180">G</text><rect x="231.63636363636363" y="165" width="76.36363636363637" height="20" rx="4"/></g></svg></div><p class="notice">Switch on JavaScript to move through the steps.</p></div>
+<h2 id="trace-fractional">Trace: fractional knapsack</h2><p>Type your own items as value/weight.</p><div class="tracer" data-trace="fractional" data-input='{&quot;items&quot;: &quot;40/5, 84/12, 90/15&quot;, &quot;W&quot;: &quot;20&quot;}'><p>Compute value / weight for each item and sort: the best item first. We may take a part of an item.</p><div class="tv-tab" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">Item</th><th scope="col">Value</th><th scope="col">Weight</th><th scope="col">Value / weight</th><th scope="col">We take</th></tr></thead><tbody><tr><th scope="row" class="">A</th><td class="">40</td><td class="">5</td><td class="">8</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">B</th><td class="">84</td><td class="">12</td><td class="">7</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">C</th><td class="">90</td><td class="">15</td><td class="">6</td><td class="">&nbsp;</td></tr></tbody></table></div><p class="tv-kv"><span class=""><b>free room</b> = 20</span> <span class=""><b>value so far</b> = 0</span></p><p class="notice">Switch on JavaScript to move through the steps.</p></div>
+<h2 id="trace-jobs">Trace: job sequencing</h2><p>Type each job as profit/deadline.</p><div class="tracer" data-trace="jobs" data-input='{&quot;a&quot;: &quot;60/2, 25/1, 40/2, 35/3, 20/1&quot;}'><p>Each job needs one unit of time. Sort the jobs by profit, the largest first.</p><div class="tv-tab" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">Job</th><th scope="col">Profit</th><th scope="col">Deadline</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row" class="">A</th><td class="">60</td><td class="">2</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">C</th><td class="">40</td><td class="">2</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">D</th><td class="">35</td><td class="">3</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">B</th><td class="">25</td><td class="">1</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">E</th><td class="">20</td><td class="">1</td><td class="">&nbsp;</td></tr></tbody></table></div><div class="tv-arr" role="img" aria-label="Slots (time 1 to 3): empty, empty, empty"><span class="tv-l">Slots (time 1 to 3)</span><span class="tv-cells"><span class="tv-c "><small>1</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>2</small><b>&nbsp;</b><i></i></span><span class="tv-c "><small>3</small><b>&nbsp;</b><i></i></span></span></div><p class="tv-kv"><span class=""><b>profit</b> = 0</span></p><p class="notice">Switch on JavaScript to move through the steps.</p></div>
+<h2 id="trace-huffman">Trace: Huffman code</h2><p>Always join the two smallest. Then read the codes from the root.</p><div class="tracer" data-trace="huffman" data-input='{&quot;a&quot;: &quot;a:32 b:12 c:9 d:20 e:6 f:3&quot;}'><p>Every letter is a small tree. Put them in order: f:3, e:6, c:9, b:12, d:20, a:32. We always join the two smallest.</p><div class="tv-tab" tabindex="0" role="group" aria-label="Waiting, smallest first"><table><caption>Waiting, smallest first</caption><tbody><tr><td class="">f:3</td><td class="">e:6</td><td class="">c:9</td><td class="">b:12</td><td class="">d:20</td><td class="">a:32</td></tr></tbody></table></div><p class="notice">Switch on JavaScript to move through the steps.</p></div>
+<h2 id="trace-bins">Trace: bin packing</h2><p>Change the rule and compare the number of bins.</p><div class="tracer" data-trace="bins" data-input='{&quot;a&quot;: &quot;3 3 3 7 7 7&quot;, &quot;C&quot;: &quot;10&quot;, &quot;how&quot;: &quot;ff&quot;}'><p>We take the things in the given order: 3, 3, 3, 7, 7, 7. Each bin holds 10.</p><div class="tv-tab" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">Bin</th><th scope="col">Content</th><th scope="col">Free</th></tr></thead><tbody><tr><th scope="row" class="">–</th><td class="">&nbsp;</td><td class="">&nbsp;</td></tr></tbody></table></div><p class="notice">Switch on JavaScript to move through the steps.</p></div>
+</section><section class="panel" id="program" data-panel="program" role=tabpanel aria-labelledby=tab-program><details class="more howto"><summary>How to run a program</summary><ol>
+<li>Save the program as a <code>.c</code> file, for example <code>activity_selection.c</code>. Not <code>.cpp</code>: C++ has other rules, and some of the programs do not compile with it.</li>
+<li>Compile it. In a terminal, in the folder of the file: <code>gcc -std=c11 activity_selection.c -o activity_selection -lm</code></li>
+<li>Start it: <code>./activity_selection</code> on Linux and Mac, <code>.\activity_selection.exe</code> on Windows.</li>
+<li>Most programs do not ask a question. They wait. Type the numbers that stand at "Input" and press Enter.</li>
+</ol><p><b>Dev-C++ or Code::Blocks:</b> if you see the error "'for' loop initial declarations are only allowed in C99 mode", switch on C99 or C11 in the settings of the compiler (the "language standard"). Old versions use the C of 1989.</p><p><b>Large numbers:</b> each number that you type must fit into an <code>int</code>, from -2147483648 to 2147483647. The programs do not find a larger number, and the result is wrong.</p></details><details class="more"><summary>C words in these programs that may be new for you</summary><ul><li><code>static</code> before a function or a variable outside of functions: it is used only in this file. You can leave it out.</li><li><code>const</code>: a promise: this value is only read, not changed.</li><li><code>c ? a : b</code>: if c is true, take a, else take b.</li><li><code>exit(1)</code>: stop the whole program at once, because of an error.</li><li><code>malloc</code> and <code>free</code>: get memory while the program runs, and give it back. <code>malloc</code> gives <code>NULL</code> if there is no memory.</li><li><code>long long</code>: a whole number with at least 64 bits (printf: <code>%lld</code>).</li><li><code>unsigned</code>: a number that is never negative.</li><li><code>qsort</code>: the sorting function of the C library. It needs a function that compares two elements.</li></ul></details><section class="program"><h2 id="c-activity-selection">Activity selection</h2><p>Input: n, then start and finish of each activity. The program prints the number of each activity that it takes, with its times.</p><p class="no-print"><a class="action" href="code/activity_selection.c" download>Download activity_selection.c</a></p><div class="code-wrap"><button type=button class=copy>Copy</button><pre tabindex="0"><code><span class="cm">/* Activity selection: as many activities as possible in one room. */</span>
+<span class="kw">#include &lt;stdio.h&gt;</span>
+<span class="kw">#include &lt;stdlib.h&gt;</span>
+<span class="kw">#define MAX 100</span>
+
+<span class="kw">struct</span> activity {
+    <span class="kw">int</span> number;
+    <span class="kw">int</span> start;
+    <span class="kw">int</span> finish;
+};
+
+<span class="cm">/* for qsort: the earlier finish time comes first */</span>
+<span class="kw">static</span> <span class="kw">int</span> by_finish(<span class="kw">const</span> <span class="kw">void</span> *p, <span class="kw">const</span> <span class="kw">void</span> *q)
+{
+    <span class="kw">const</span> <span class="kw">struct</span> activity *a = p, *b = q;
+    <span class="kw">if</span> (a-&gt;finish != b-&gt;finish)
+        <span class="kw">return</span> a-&gt;finish &lt; b-&gt;finish ? -<span class="nu">1</span> : <span class="nu">1</span>;
+    <span class="kw">return</span> a-&gt;number - b-&gt;number;
+}
+
+<span class="kw">int</span> main(<span class="kw">void</span>)
+{
+    <span class="kw">struct</span> activity a[MAX];
+    <span class="kw">int</span> n;
+
+    <span class="kw">if</span> (scanf(<span class="st">"%d"</span>, &amp;n) != <span class="nu">1</span> || n &lt; <span class="nu">1</span> || n &gt; MAX) {
+        printf(<span class="st">"Wrong input: n must be from 1 to %d\n"</span>, MAX);
+        <span class="kw">return</span> <span class="nu">1</span>;
+    }
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; n; i++) {
+        a[i].number = i + <span class="nu">1</span>;
+        <span class="kw">if</span> (scanf(<span class="st">"%d %d"</span>, &amp;a[i].start, &amp;a[i].finish) != <span class="nu">2</span>
+            || a[i].start &lt; <span class="nu">0</span> || a[i].start &gt;= a[i].finish) {
+            printf(<span class="st">"Wrong input: need 0 &lt;= start &lt; finish\n"</span>);
+            <span class="kw">return</span> <span class="nu">1</span>;
+        }
+    }
+
+    qsort(a, n, <span class="kw">sizeof</span> a[<span class="nu">0</span>], by_finish);    <span class="cm">/* O(n log n) */</span>
+
+    <span class="kw">int</span> count = <span class="nu">0</span>, room_free_at = <span class="nu">0</span>;
+    printf(<span class="st">"Taken:"</span>);
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; n; i++)             <span class="cm">/* O(n) */</span>
+        <span class="kw">if</span> (a[i].start &gt;= room_free_at) {
+            printf(<span class="st">" %d(%d-%d)"</span>, a[i].number, a[i].start, a[i].finish);
+            room_free_at = a[i].finish;
+            count++;
+        }
+    printf(<span class="st">"\nNumber of activities: %d\n"</span>, count);
+    <span class="kw">return</span> <span class="nu">0</span>;
+}</code></pre></div><h3>What it prints</h3><p>Input: <code>7</code><br><code>1 4</code><br><code>3 5</code><br><code>0 6</code><br><code>5 7</code><br><code>3 9</code><br><code>6 10</code><br><code>8 11</code></p><pre class="out" tabindex="0">Taken: 1(1-4) 4(5-7) 7(8-11)
+Number of activities: 3
+</pre><h3>Test it</h3><div class="scroll" tabindex="0" role="group" aria-label="Test inputs"><table><thead><tr><th>Input</th><th>Output</th><th>What this tests</th></tr></thead><tbody><tr><td><code>3</code><br><code>1 2</code><br><code>2 3</code><br><code>3 4</code></td><td><code>Taken: 1(1-2) 2(2-3) 3(3-4)</code><br><code>Number of activities: 3</code></td><td>one ends when the next begins: all fit</td></tr><tr><td><code>3</code><br><code>0 10</code><br><code>1 9</code><br><code>2 8</code></td><td><code>Taken: 3(2-8)</code><br><code>Number of activities: 1</code></td><td>all overlap: only one fits</td></tr><tr><td><code>2</code><br><code>4 6</code><br><code>4 6</code></td><td><code>Taken: 1(4-6)</code><br><code>Number of activities: 1</code></td><td>two equal activities</td></tr><tr><td><code>1</code><br><code>0 5</code></td><td><code>Taken: 1(0-5)</code><br><code>Number of activities: 1</code></td><td>one activity</td></tr><tr><td><code>2</code><br><code>5 3</code><br><code>1 2</code></td><td><code>Wrong input: need 0 &lt;= start &lt; finish</code></td><td>wrong input: it ends before it starts</td></tr></tbody></table></div><h3>Common mistakes</h3><ul><li>Sorting by the <strong>start</strong> time or by the length. Both can give a worse answer. Sort by the finish time.</li><li>Testing <code>start &gt; room_free_at</code>. An activity may begin at the moment when the last one ends. Use <code>&gt;=</code>.</li><li>Sorting only the finish times and not the whole <code>struct</code>. Then start and finish do not belong together any more.</li></ul></section>
+<section class="program"><h2 id="c-huffman">Huffman code</h2><p>Input: one line of text (at most 1000 letters). The program counts the letters, builds the tree and prints the code of each letter.</p><p class="no-print"><a class="action" href="code/huffman.c" download>Download huffman.c</a></p><div class="code-wrap"><button type=button class=copy>Copy</button><pre tabindex="0"><code><span class="cm">/* Huffman code for the letters of a word or a line. */</span>
+<span class="kw">#include &lt;stdio.h&gt;</span>
+<span class="kw">#include &lt;stdlib.h&gt;</span>
+<span class="kw">#include &lt;string.h&gt;</span>
+<span class="kw">#define LETTERS 256</span>
+
+<span class="kw">struct</span> node {
+    <span class="kw">int</span> letter;                     <span class="cm">/* -1 for an inner node */</span>
+    <span class="kw">int</span> count;
+    <span class="kw">int</span> number;                     <span class="cm">/* for equal counts: older first */</span>
+    <span class="kw">struct</span> node *left, *right;
+};
+
+<span class="kw">static</span> <span class="kw">int</span> nodes;                   <span class="cm">/* how many nodes we made */</span>
+
+<span class="kw">static</span> <span class="kw">struct</span> node *new_node(<span class="kw">int</span> letter, <span class="kw">int</span> count,
+                             <span class="kw">struct</span> node *l, <span class="kw">struct</span> node *r)
+{
+    <span class="kw">struct</span> node *p = malloc(<span class="kw">sizeof</span> *p);
+    <span class="kw">if</span> (p == <span class="kw">NULL</span>) {
+        printf(<span class="st">"Not enough memory\n"</span>);
+        exit(<span class="nu">1</span>);
+    }
+    p-&gt;letter = letter;
+    p-&gt;count = count;
+    p-&gt;number = nodes++;
+    p-&gt;left = l;
+    p-&gt;right = r;
+    <span class="kw">return</span> p;
+}
+
+<span class="cm">/* Takes the node with the smallest count out of the list. */</span>
+<span class="kw">static</span> <span class="kw">struct</span> node *take_smallest(<span class="kw">struct</span> node *list[], <span class="kw">int</span> *n)
+{
+    <span class="kw">int</span> best = <span class="nu">0</span>;
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">1</span>; i &lt; *n; i++)
+        <span class="kw">if</span> (list[i]-&gt;count &lt; list[best]-&gt;count
+            || (list[i]-&gt;count == list[best]-&gt;count
+                &amp;&amp; list[i]-&gt;number &lt; list[best]-&gt;number))
+            best = i;
+    <span class="kw">struct</span> node *p = list[best];
+    list[best] = list[--*n];
+    <span class="kw">return</span> p;
+}
+
+<span class="kw">static</span> <span class="kw">long</span> <span class="kw">long</span> print_codes(<span class="kw">const</span> <span class="kw">struct</span> node *t, <span class="kw">char</span> code[], <span class="kw">int</span> depth)
+{
+    <span class="kw">if</span> (t-&gt;letter &gt;= <span class="nu">0</span>) {
+        <span class="kw">if</span> (depth == <span class="nu">0</span>)
+            code[depth++] = <span class="st">'0'</span>;    <span class="cm">/* only one different letter */</span>
+        code[depth] = <span class="st">'\0'</span>;
+        printf(<span class="st">"'%c' %d times: %s\n"</span>, t-&gt;letter, t-&gt;count, code);
+        <span class="kw">return</span> (<span class="kw">long</span> <span class="kw">long</span>)t-&gt;count * depth;
+    }
+    code[depth] = <span class="st">'0'</span>;
+    <span class="kw">long</span> <span class="kw">long</span> bits = print_codes(t-&gt;left, code, depth + <span class="nu">1</span>);
+    code[depth] = <span class="st">'1'</span>;
+    <span class="kw">return</span> bits + print_codes(t-&gt;right, code, depth + <span class="nu">1</span>);
+}
+
+<span class="kw">static</span> <span class="kw">void</span> free_tree(<span class="kw">struct</span> node *t)
+{
+    <span class="kw">if</span> (t != <span class="kw">NULL</span>) {
+        free_tree(t-&gt;left);
+        free_tree(t-&gt;right);
+        free(t);
+    }
+}
+
+<span class="kw">int</span> main(<span class="kw">void</span>)
+{
+    <span class="kw">char</span> text[<span class="nu">1001</span>];
+    <span class="kw">int</span> count[LETTERS] = {<span class="nu">0</span>}, n = <span class="nu">0</span>;
+    <span class="kw">struct</span> node *list[LETTERS];
+    <span class="kw">char</span> code[LETTERS + <span class="nu">1</span>];
+
+    <span class="kw">if</span> (fgets(text, <span class="kw">sizeof</span> text, stdin) == <span class="kw">NULL</span>)
+        text[<span class="nu">0</span>] = <span class="st">'\0'</span>;
+    text[strcspn(text, <span class="st">"\r\n"</span>)] = <span class="st">'\0'</span>;
+    <span class="kw">if</span> (text[<span class="nu">0</span>] == <span class="st">'\0'</span>) {
+        printf(<span class="st">"Wrong input: type a word or a line\n"</span>);
+        <span class="kw">return</span> <span class="nu">1</span>;
+    }
+
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; text[i] != <span class="st">'\0'</span>; i++)
+        count[(<span class="kw">unsigned</span> <span class="kw">char</span>)text[i]]++;
+    <span class="kw">for</span> (<span class="kw">int</span> c = <span class="nu">0</span>; c &lt; LETTERS; c++)
+        <span class="kw">if</span> (count[c] &gt; <span class="nu">0</span>)
+            list[n++] = new_node(c, count[c], <span class="kw">NULL</span>, <span class="kw">NULL</span>);
+
+    <span class="kw">while</span> (n &gt; <span class="nu">1</span>) {                 <span class="cm">/* join the two smallest trees */</span>
+        <span class="kw">struct</span> node *a = take_smallest(list, &amp;n);
+        <span class="kw">struct</span> node *b = take_smallest(list, &amp;n);
+        list[n++] = new_node(-<span class="nu">1</span>, a-&gt;count + b-&gt;count, a, b);
+    }
+
+    <span class="kw">long</span> <span class="kw">long</span> bits = print_codes(list[<span class="nu">0</span>], code, <span class="nu">0</span>);
+    printf(<span class="st">"Huffman: %lld bits, with 8 bits per letter: %d bits\n"</span>,
+           bits, <span class="nu">8</span> * (<span class="kw">int</span>)strlen(text));
+    free_tree(list[<span class="nu">0</span>]);
+    <span class="kw">return</span> <span class="nu">0</span>;
+}</code></pre></div><h3>What it prints</h3><p>Input: <code>banana</code></p><pre class="out" tabindex="0">'a' 3 times: 0
+'b' 1 times: 10
+'n' 2 times: 11
+Huffman: 9 bits, with 8 bits per letter: 48 bits
+</pre><h3>Test it</h3><div class="scroll" tabindex="0" role="group" aria-label="Test inputs"><table><thead><tr><th>Input</th><th>Output</th><th>What this tests</th></tr></thead><tbody><tr><td><code>mississippi</code></td><td><code>'s' 4 times: 0</code><br><code>'m' 1 times: 100</code><br><code>'p' 2 times: 101</code><br><code>'i' 4 times: 11</code><br><code>Huffman: 21 bits, with 8 bits per letter: 88 bits</code></td><td>4 different letters</td></tr><tr><td><code>abcd</code></td><td><code>'a' 1 times: 00</code><br><code>'b' 1 times: 01</code><br><code>'c' 1 times: 10</code><br><code>'d' 1 times: 11</code><br><code>Huffman: 8 bits, with 8 bits per letter: 32 bits</code></td><td>equal counts: each code has 2 bits</td></tr><tr><td><code>aaaa</code></td><td><code>'a' 4 times: 0</code><br><code>Huffman: 4 bits, with 8 bits per letter: 32 bits</code></td><td>only one different letter: we still need 1 bit for each</td></tr><tr><td><code>go go</code></td><td><code>'o' 2 times: 0</code><br><code>' ' 1 times: 10</code><br><code>'g' 2 times: 11</code><br><code>Huffman: 8 bits, with 8 bits per letter: 40 bits</code></td><td>a space is a letter too</td></tr><tr><td>(an empty line)</td><td><code>Wrong input: type a word or a line</code></td><td>empty line</td></tr></tbody></table></div><h3>Common mistakes</h3><ul><li>Forgetting the case of one different letter. The code would be empty, with 0 bits, and nobody could read the text.</li><li>Joining the two <strong>largest</strong> counts. Rare letters must be joined first, because they get the long codes.</li><li>Printing the codes without using 0 for left and 1 for right in the same way everywhere.</li><li>Forgetting <code>free</code>: the tree has 2k - 1 nodes for k different letters.</li></ul></section>
+<section class="program"><h2 id="c-first-fit">Bin packing: first fit</h2><p>Input: the size of one bin, then n, then n sizes. The output <code><span class="nb">4-&gt;1</span></code> means: the thing of size 4 goes into bin 1.</p><p class="no-print"><a class="action" href="code/first_fit.c" download>Download first_fit.c</a></p><div class="code-wrap"><button type=button class=copy>Copy</button><pre tabindex="0"><code><span class="cm">/* Bin packing with two simple rules: first fit, and first fit with
+   the largest thing first. They are fast, but not always the best. */</span>
+<span class="kw">#include &lt;stdio.h&gt;</span>
+<span class="kw">#include &lt;stdlib.h&gt;</span>
+<span class="kw">#define MAX 100</span>
+
+<span class="kw">static</span> <span class="kw">int</span> larger_first(<span class="kw">const</span> <span class="kw">void</span> *p, <span class="kw">const</span> <span class="kw">void</span> *q)
+{
+    <span class="kw">int</span> a = *(<span class="kw">const</span> <span class="kw">int</span> *)p, b = *(<span class="kw">const</span> <span class="kw">int</span> *)q;
+    <span class="kw">return</span> (a &lt; b) - (a &gt; b);
+}
+
+<span class="kw">static</span> <span class="kw">int</span> first_fit(<span class="kw">const</span> <span class="kw">int</span> size[], <span class="kw">int</span> n, <span class="kw">int</span> capacity)
+{
+    <span class="kw">int</span> free_room[MAX], bins = <span class="nu">0</span>;
+
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; n; i++) {
+        <span class="kw">int</span> b = <span class="nu">0</span>;
+        <span class="kw">while</span> (b &lt; bins &amp;&amp; free_room[b] &lt; size[i])
+            b++;
+        <span class="kw">if</span> (b == bins)
+            free_room[bins++] = capacity;       <span class="cm">/* open a new bin */</span>
+        free_room[b] -= size[i];
+        printf(<span class="st">" %d-&gt;%d"</span>, size[i], b + <span class="nu">1</span>);
+    }
+    printf(<span class="st">"\n"</span>);
+    <span class="kw">return</span> bins;
+}
+
+<span class="kw">int</span> main(<span class="kw">void</span>)
+{
+    <span class="kw">int</span> n, capacity, size[MAX], sum = <span class="nu">0</span>;
+
+    <span class="kw">if</span> (scanf(<span class="st">"%d %d"</span>, &amp;capacity, &amp;n) != <span class="nu">2</span> || capacity &lt; <span class="nu">1</span>
+        || capacity &gt; <span class="nu">10000</span> || n &lt; <span class="nu">1</span> || n &gt; MAX) {
+        printf(<span class="st">"Wrong input: size of a bin, then n (1 to %d)\n"</span>, MAX);
+        <span class="kw">return</span> <span class="nu">1</span>;
+    }
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; n; i++) {
+        <span class="kw">if</span> (scanf(<span class="st">"%d"</span>, &amp;size[i]) != <span class="nu">1</span> || size[i] &lt; <span class="nu">1</span>
+            || size[i] &gt; capacity) {
+            printf(<span class="st">"Wrong input: each size from 1 to %d\n"</span>, capacity);
+            <span class="kw">return</span> <span class="nu">1</span>;
+        }
+        sum += size[i];
+    }
+    printf(<span class="st">"First fit:    "</span>);
+    <span class="kw">int</span> f = first_fit(size, n, capacity);
+    qsort(size, n, <span class="kw">sizeof</span> size[<span class="nu">0</span>], larger_first);
+    printf(<span class="st">"Largest first:"</span>);
+    <span class="kw">int</span> d = first_fit(size, n, capacity);
+    printf(<span class="st">"Bins: %d and %d. At least %d are needed.\n"</span>,
+           f, d, (sum + capacity - <span class="nu">1</span>) / capacity);
+    <span class="kw">return</span> <span class="nu">0</span>;
+}</code></pre></div><h3>What it prints</h3><p>Input: <code>10 6</code><br><code>5 7 3 2 4 6</code></p><pre class="out" tabindex="0">First fit:     5-&gt;1 7-&gt;2 3-&gt;1 2-&gt;1 4-&gt;3 6-&gt;3
+Largest first: 7-&gt;1 6-&gt;2 5-&gt;3 4-&gt;2 3-&gt;1 2-&gt;3
+Bins: 3 and 3. At least 3 are needed.
+</pre><h3>Test it</h3><div class="scroll" tabindex="0" role="group" aria-label="Test inputs"><table><thead><tr><th>Input</th><th>Output</th><th>What this tests</th></tr></thead><tbody><tr><td><code>10 6</code><br><code>3 3 3 7 7 7</code></td><td><code>First fit:     3-&gt;1 3-&gt;1 3-&gt;1 7-&gt;2 7-&gt;3 7-&gt;4</code><br><code>Largest first: 7-&gt;1 7-&gt;2 7-&gt;3 3-&gt;1 3-&gt;2 3-&gt;3</code><br><code>Bins: 4 and 3. At least 3 are needed.</code></td><td>first fit needs 4 bins, largest first needs 3</td></tr><tr><td><code>5 3</code><br><code>5 5 5</code></td><td><code>First fit:     5-&gt;1 5-&gt;2 5-&gt;3</code><br><code>Largest first: 5-&gt;1 5-&gt;2 5-&gt;3</code><br><code>Bins: 3 and 3. At least 3 are needed.</code></td><td>each thing fills a bin</td></tr><tr><td><code>10 1</code><br><code>4</code></td><td><code>First fit:     4-&gt;1</code><br><code>Largest first: 4-&gt;1</code><br><code>Bins: 1 and 1. At least 1 are needed.</code></td><td>one thing</td></tr><tr><td><code>6 5</code><br><code>2 2 2 2 2</code></td><td><code>First fit:     2-&gt;1 2-&gt;1 2-&gt;1 2-&gt;2 2-&gt;2</code><br><code>Largest first: 2-&gt;1 2-&gt;1 2-&gt;1 2-&gt;2 2-&gt;2</code><br><code>Bins: 2 and 2. At least 2 are needed.</code></td><td>equal sizes</td></tr><tr><td><code>5 2</code><br><code>6 1</code></td><td><code>Wrong input: each size from 1 to 5</code></td><td>wrong input: 6 does not fit into a bin of size 5</td></tr></tbody></table></div><h3>Common mistakes</h3><ul><li>Saying that first fit is always the best answer. It is only a heuristic: a simple rule that is fast and usually good.</li><li>Looking only at the last bin. This rule is called next fit. It often needs more bins.</li><li>Forgetting to test if a thing is larger than a bin. Then the program opens a bin and gets a negative free room.</li></ul></section>
+</section><section class="panel" id="practise" data-panel="practise" role=tabpanel aria-labelledby=tab-practise><details class="more" id="model-answers"><summary>How to write a 5 mark and a 10 mark answer</summary><div class="box"><b>The marks here are a suggestion</b><p>Each university decides its own marks. The points are the ones that a teacher usually looks for.</p>
+</div>
+<p><strong>A greedy problem with numbers (10 marks).</strong> Write: the problem in one sentence (1), the greedy rule (2), a <strong>table</strong> with one row for each step (4–5), the result (1), the time (1). A table is easier to mark than a text. Look at <a href="#greedy-q28">question 28</a> and <a href="#greedy-q29">question 29</a>.</p>
+<p><strong>&quot;Why does greedy fail for the 0/1 knapsack?&quot; (5 marks).</strong> A sentence is not enough. Give numbers: the items, W, what greedy takes, what is better. <strong>Compute both values</strong> before you write the example: for some numbers greedy is right by luck, and then the example shows nothing. Look at <a href="#greedy-q25">question 25</a>.</p>
+<p><strong>&quot;Prove that greedy is right&quot; (5 marks).</strong> Use the exchange argument: take any best answer, exchange one part with the greedy choice, show that it is still allowed and not worse.</p>
+</details><h2 class="sr">Questions</h2><div class="filters no-print"><label for="f-kind">Type<select id="f-kind"><option value="">All types</option><option value="mcq">Multiple choice</option><option value="num">Numerical problem</option><option value="trace">Trace by hand</option><option value="error">Find the mistake</option><option value="e2">Exam question, 2 marks</option><option value="e5">Exam question, 5 marks</option><option value="e10">Exam question, 10 marks</option></select></label><label for="f-state">Show<select id="f-state"><option value="">All</option><option value="new">Not done</option><option value="wrong">To revise</option><option value="right">Right</option></select></label><span id="f-count" aria-live="polite"></span></div><p id="f-none" class="notice" hidden>No question fits. Choose "All".</p><article class="question" id="greedy-q1" data-kind="mcq" data-marks="1" data-group="mcq" data-key="a"><h3>Question 1 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>What is typical for a greedy algorithm?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="greedy-q1" value="a"><span>(a) It takes the choice that looks best now and never changes it.</span></label><label class="opt"><input type="radio" name="greedy-q1" value="b"><span>(b) It stores the answers of all smaller problems in a table.</span></label><label class="opt"><input type="radio" name="greedy-q1" value="c"><span>(c) It always gives the best answer.</span></label><label class="opt"><input type="radio" name="greedy-q1" value="d"><span>(d) It tries all possibilities.</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (a) It takes the choice that looks best now and never changes it.</b></p><div class=""><p>Greedy is fast because it never goes back. It gives the best answer only for some problems, and this needs a proof.</p>
+</div><a class="ref" href="#idea">Read: The idea</a></details></article><article class="question" id="greedy-q2" data-kind="fill" data-marks="2" data-group="num" data-key="3"><h3>Question 2 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>Notes of 1, 5, 6 and 9 rupees. How many notes does <strong>greedy</strong> (largest first) use for 11 rupees?</p>
+<form novalidate><div class="fill"><label for="greedy-q2-in">Your answer</label><input id="greedy-q2-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 3</b></p><div class=""><p>9 + 1 + 1: three notes. The best answer is 6 + 5: two notes. So greedy fails here.</p>
+</div><a class="ref" href="#idea">Read: The idea</a></details></article><article class="question" id="greedy-q3" data-kind="mcq" data-marks="1" data-group="mcq" data-key="c"><h3>Question 3 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>By which rule must we sort for activity selection?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="greedy-q3" value="a"><span>(a) by length, the shortest first</span></label><label class="opt"><input type="radio" name="greedy-q3" value="b"><span>(b) by the number of overlaps</span></label><label class="opt"><input type="radio" name="greedy-q3" value="c"><span>(c) by finish time</span></label><label class="opt"><input type="radio" name="greedy-q3" value="d"><span>(d) by start time</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (c) by finish time</b></p><div class=""><p>The activity that ends first leaves the most time for the others. For the other rules there are examples where they fail.</p>
+</div><a class="ref" href="#activity">Read: Activity selection</a></details></article><article class="question" id="greedy-q4" data-kind="fill" data-marks="2" data-group="num" data-key="3"><h3>Question 4 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>Activities (start-finish): 1-3, 2-5, 4-7, 1-8, 5-9, 8-10, 9-11. How many can you take in one room?</p>
+<form novalidate><div class="fill"><label for="greedy-q4-in">Your answer</label><input id="greedy-q4-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 3</b></p><div class=""><p>Sorted by finish: 1-3, 2-5, 4-7, 1-8, 5-9, 8-10, 9-11. Take 1-3, then 4-7, then 8-10. That makes 3.</p>
+</div><a class="ref" href="#activity">Read: Activity selection</a></details></article><article class="question" id="greedy-q5" data-kind="mcq" data-marks="1" data-group="mcq" data-key="b"><h3>Question 5 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>The activities are already sorted by finish time. What is the time of activity selection?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="greedy-q5" value="a"><span>(a) Θ(n<sup>2</sup>)</span></label><label class="opt"><input type="radio" name="greedy-q5" value="b"><span>(b) Θ(n)</span></label><label class="opt"><input type="radio" name="greedy-q5" value="c"><span>(c) Θ(n log n)</span></label><label class="opt"><input type="radio" name="greedy-q5" value="d"><span>(d) Θ(log n)</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (b) Θ(n)</b></p><div class=""><p>One loop looks at each activity once. The n log n was only for the sort.</p>
+</div><a class="ref" href="#activity">Read: Activity selection</a></details></article><article class="question" id="greedy-q6" data-kind="fill" data-marks="2" data-group="num" data-key="70"><h3>Question 6 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>Fractional knapsack with W = 15. Items (value/weight): 30/5, 40/10, 45/15. What is the largest value?</p>
+<form novalidate><div class="fill"><label for="greedy-q6-in">Your answer</label><input id="greedy-q6-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 70</b></p><div class=""><p>Ratios: 6, 4, 3. Take all of the first (30, weight 5) and all of the second (40, weight 10). The bag is full. 30 + 40 = 70.</p>
+</div><a class="ref" href="#fractional">Read: Fractional knapsack</a></details></article><article class="question" id="greedy-q7" data-kind="fill" data-marks="2" data-group="num" data-key="31.5"><h3>Question 7 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>Fractional knapsack with W = 20. Items (value/weight): 25/18, 24/15, 15/10. What is the largest value? (Write it with one digit after the point.)</p>
+<form novalidate><div class="fill"><label for="greedy-q7-in">Your answer</label><input id="greedy-q7-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 31.5</b></p><div class=""><p>Ratios: 25/18 = 1.39, 24/15 = 1.6, 15/10 = 1.5. Take all of the second (24, weight 15). 5 is free: take 5/10 of the third: 7.5. Together 31.5.</p>
+</div><a class="ref" href="#fractional">Read: Fractional knapsack</a></details></article><article class="question" id="greedy-q8" data-kind="mcq" data-marks="1" data-group="mcq" data-key="d"><h3>Question 8 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Why does greedy (by value per weight) fail for the 0/1 knapsack?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="greedy-q8" value="a"><span>(a) The 0/1 knapsack has no best answer.</span></label><label class="opt"><input type="radio" name="greedy-q8" value="b"><span>(b) The ratio can be negative.</span></label><label class="opt"><input type="radio" name="greedy-q8" value="c"><span>(c) The items cannot be sorted.</span></label><label class="opt"><input type="radio" name="greedy-q8" value="d"><span>(d) Room can stay empty, and we cannot fill it with a part of an item.</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (d) Room can stay empty, and we cannot fill it with a part of an item.</b></p><div class=""><p>In the fractional problem the free room is filled with a part of the next item. In the 0/1 problem it can stay empty. Then another choice can be better.</p>
+</div><a class="ref" href="#zero-one">Read: Greedy fails for the 0/1 knapsack</a></details></article><article class="question" id="greedy-q9" data-kind="fill" data-marks="2" data-group="num" data-key="17"><h3>Question 9 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>0/1 knapsack with W = 6. Items (value/weight): 7/2, 9/3, 8/3. What is the largest value?</p>
+<form novalidate><div class="fill"><label for="greedy-q9-in">Your answer</label><input id="greedy-q9-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 17</b></p><div class=""><p>9 + 8 = 17 with weight 3 + 3 = 6. Greedy by ratio takes 7/2 first (ratio 3.5) and then 9/3: value 16, weight 5.</p>
+</div><a class="ref" href="#zero-one">Read: Greedy fails for the 0/1 knapsack</a></details></article><article class="question" id="greedy-q10" data-kind="fill" data-marks="3" data-group="trace" data-key="B A D|BAD"><h3>Question 10 · Trace by hand · 3 marks <span class="q-state"></span></h3><p>Jobs with profit/deadline: A 50/2, B 40/1, C 30/2, D 20/3. Which jobs are done? Write the letters in the order of the slots.</p>
+<form novalidate><div class="fill"><label for="greedy-q10-in">Your answer</label><input id="greedy-q10-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: B A D</b></p><div class=""><p>A goes to slot 2 (its last free slot). B goes to slot 1. C has deadline 2, but slots 1 and 2 are used: left out. D goes to slot 3. Order: B, A, D.</p>
+</div><a class="ref" href="#jobs">Read: Job sequencing with deadlines</a></details></article><article class="question" id="greedy-q11" data-kind="fill" data-marks="2" data-group="num" data-key="61"><h3>Question 11 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>Jobs with profit/deadline: 30/2, 22/2, 18/1, 9/3, 4/3. What is the best profit?</p>
+<form novalidate><div class="fill"><label for="greedy-q11-in">Your answer</label><input id="greedy-q11-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 61</b></p><div class=""><p>30 goes to slot 2, 22 goes to slot 1, 18 has no slot, 9 goes to slot 3, 4 has no slot. 30 + 22 + 9 = 61.</p>
+</div><a class="ref" href="#jobs">Read: Job sequencing with deadlines</a></details></article><article class="question" id="greedy-q12" data-kind="mcq" data-marks="1" data-group="mcq" data-key="d"><h3>Question 12 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Why do we put a job into the <strong>last</strong> free slot before its deadline?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="greedy-q12" value="a"><span>(a) because the profit is larger later</span></label><label class="opt"><input type="radio" name="greedy-q12" value="b"><span>(b) because the last slot is always free</span></label><label class="opt"><input type="radio" name="greedy-q12" value="c"><span>(c) because jobs may not start at time 0</span></label><label class="opt"><input type="radio" name="greedy-q12" value="d"><span>(d) because the early slots stay free for jobs with an early deadline</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (d) because the early slots stay free for jobs with an early deadline</b></p><div class=""><p>A job with deadline 1 can only use slot 1. If a job with deadline 3 takes slot 1, we lose this chance.</p>
+</div><a class="ref" href="#jobs">Read: Job sequencing with deadlines</a></details></article><article class="question" id="greedy-q13" data-kind="fill" data-marks="2" data-group="num" data-key="206"><h3>Question 13 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>Letters and counts: a:4, b:6, c:11, d:14, e:17, f:40. How many bits does the text need with a Huffman code?</p>
+<form novalidate><div class="fill"><label for="greedy-q13-in">Your answer</label><input id="greedy-q13-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 206</b></p><div class=""><p>Joins: 4 + 6 = 10, 10 + 11 = 21, 14 + 17 = 31, 21 + 31 = 52, 40 + 52 = 92. Sum: 10 + 21 + 31 + 52 + 92 = 206.</p>
+</div><a class="ref" href="#huffman">Read: Huffman codes</a></details></article><article class="question" id="greedy-q14" data-kind="fill" data-marks="2" data-group="num" data-key="190"><h3>Question 14 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>A file has the letters p:10, q:20, r:30, s:40. How many bits does the Huffman code need?</p>
+<form novalidate><div class="fill"><label for="greedy-q14-in">Your answer</label><input id="greedy-q14-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 190</b></p><div class=""><p>10 + 20 = 30, 30 + 30 = 60, 40 + 60 = 100. Sum: 30 + 60 + 100 = 190.</p>
+</div><a class="ref" href="#huffman">Read: Huffman codes</a></details></article><article class="question" id="greedy-q15" data-kind="mcq" data-marks="1" data-group="mcq" data-key="a"><h3>Question 15 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Which set of codes is a prefix code?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="greedy-q15" value="a"><span>(a) 0, 10, 11</span></label><label class="opt"><input type="radio" name="greedy-q15" value="b"><span>(b) 1, 10, 100</span></label><label class="opt"><input type="radio" name="greedy-q15" value="c"><span>(c) 00, 001, 1</span></label><label class="opt"><input type="radio" name="greedy-q15" value="d"><span>(d) 0, 01, 11</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (a) 0, 10, 11</b></p><div class=""><p>No code may be the beginning of another one. In 0, 01, 11 the code 0 is the beginning of 01. In 1, 10, 100 the code 1 is the beginning of 10. In 00, 001, 1 the code 00 is the beginning of 001.</p>
+</div><a class="ref" href="#huffman">Read: Huffman codes</a></details></article><article class="question" id="greedy-q16" data-kind="fill" data-marks="3" data-group="trace" data-key="abcad"><h3>Question 16 · Trace by hand · 3 marks <span class="q-state"></span></h3><p>The code is a = 0, b = 10, c = 110, d = 111. Decode 0101100111.</p>
+<form novalidate><div class="fill"><label for="greedy-q16-in">Your answer</label><input id="greedy-q16-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: abcad</b></p><div class=""><p>0 → a, 10 → b, 110 → c, 0 → a, 111 → d.</p>
+</div><a class="ref" href="#huffman">Read: Huffman codes</a></details></article><article class="question" id="greedy-q17" data-kind="mcq" data-marks="1" data-group="mcq" data-key="d"><h3>Question 17 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>A text has 8 different letters and each comes the same number of times. What does the Huffman code give?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="greedy-q17" value="a"><span>(a) 1 bit for one letter and longer codes for the others</span></label><label class="opt"><input type="radio" name="greedy-q17" value="b"><span>(b) 8 bits for each letter</span></label><label class="opt"><input type="radio" name="greedy-q17" value="c"><span>(c) no code is possible</span></label><label class="opt"><input type="radio" name="greedy-q17" value="d"><span>(d) 3 bits for each letter</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (d) 3 bits for each letter</b></p><div class=""><p>All counts are equal, so the tree is balanced: 8 leaves at depth 3. Huffman saves nothing against a fixed code of 3 bits.</p>
+</div><a class="ref" href="#huffman">Read: Huffman codes</a></details></article><article class="question" id="greedy-q18" data-kind="fill" data-marks="2" data-group="num" data-key="19"><h3>Question 18 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>A Huffman tree has 10 letters. How many nodes does it have in all?</p>
+<form novalidate><div class="fill"><label for="greedy-q18-in">Your answer</label><input id="greedy-q18-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 19</b></p><div class=""><p>10 leaves. Each join makes one inner node, and there are 9 joins. 10 + 9 = 19 = 2n - 1.</p>
+</div><a class="ref" href="#huffman">Read: Huffman codes</a></details></article><article class="question" id="greedy-q19" data-kind="fill" data-marks="2" data-group="num" data-key="3"><h3>Question 19 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>Bins of size 10. The sizes come in this order: 5 7 5 2 4 2. How many bins does <strong>first fit</strong> use?</p>
+<form novalidate><div class="fill"><label for="greedy-q19-in">Your answer</label><input id="greedy-q19-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 3</b></p><div class=""><p>5 → bin 1. 7 → bin 2. 5 → bin 1 (full). 2 → bin 2 (9). 4 → bin 3. 2 → bin 3 (bin 1 is full, bin 2 has room 1). 3 bins. The sum is 25, so at least 3 are needed.</p>
+</div><a class="ref" href="#bins">Read: Bin packing and heuristics</a></details></article><article class="question" id="greedy-q20" data-kind="fill" data-marks="2" data-group="num" data-key="4"><h3>Question 20 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>Bins of size 10. The sizes come in this order: 5 7 5 2 4 2. How many bins does <strong>next fit</strong> use?</p>
+<form novalidate><div class="fill"><label for="greedy-q20-in">Your answer</label><input id="greedy-q20-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 4</b></p><div class=""><p>5 → bin 1. 7 → bin 2. 5 does not fit into bin 2: bin 3. 2 → bin 3 (7). 4 does not fit: bin 4. 2 → bin 4. That makes 4 bins.</p>
+</div><a class="ref" href="#bins">Read: Bin packing and heuristics</a></details></article><article class="question" id="greedy-q21" data-kind="mcq" data-marks="1" data-group="mcq" data-key="c"><h3>Question 21 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>What is a heuristic?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="greedy-q21" value="a"><span>(a) a proof that a problem is hard</span></label><label class="opt"><input type="radio" name="greedy-q21" value="b"><span>(b) an algorithm that is always right but slow</span></label><label class="opt"><input type="radio" name="greedy-q21" value="c"><span>(c) a simple rule that is fast and usually good, without a promise for the best answer</span></label><label class="opt"><input type="radio" name="greedy-q21" value="d"><span>(d) an algorithm that uses random numbers</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (c) a simple rule that is fast and usually good, without a promise for the best answer</b></p><div class=""><p>First fit is a heuristic for bin packing. It is fast, but it can use more bins than needed.</p>
+</div><a class="ref" href="#bins">Read: Bin packing and heuristics</a></details></article><article class="question" id="greedy-q22" data-kind="fill" data-marks="2" data-group="error"><h3>Question 22 · Find the mistake · 2 marks <span class="q-state"></span></h3><p>What is wrong in this program part? The array <code>a</code> is sorted by finish time.</p>
+<pre tabindex="0"><code><span class="kw">int</span> last = <span class="nu">0</span>, count = <span class="nu">0</span>;
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; n; i++) {
+    <span class="kw">if</span> (a[i].start &gt;= last)
+        count++;
+        last = a[i].finish;
+}</code></pre>
+<details class="answer"><summary>Show the answer</summary><div class=""><p>The braces { } after the <code>if</code> are missing. Only <code>count++</code> belongs to the <code>if</code>. The line <code>last = a[i].finish</code> runs for <strong>every</strong> activity, also for one that is left out. Example: 1-10, 10-12, 11-13, 12-14 gives 2, but 3 is right. The indentation is wrong, and C does not look at the indentation. Repair: <code>if (…) { count++; last = a[i].finish; }</code>.</p>
+</div><a class="ref" href="#activity">Read: Activity selection</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="greedy-q23" data-kind="fill" data-marks="2" data-group="e2"><h3>Question 23 · Exam question, 2 marks <span class="q-state"></span></h3><p>Explain the greedy choice property and optimal substructure.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p><strong>Greedy choice property:</strong> there is a best answer of the whole problem that contains the greedy choice. <em>(1 mark)</em> <strong>Optimal substructure:</strong> a best answer of the whole problem contains best answers of its smaller problems. <em>(1 mark)</em></p>
+</div><a class="ref" href="#idea">Read: The idea</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="greedy-q24" data-kind="fill" data-marks="2" data-group="e2"><h3>Question 24 · Exam question, 2 marks <span class="q-state"></span></h3><p>Compare greedy algorithms and dynamic programming.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p>Greedy makes one choice in each step and never looks back. It is fast, but it is right only if the greedy choice property is true. <em>(1 mark)</em> Dynamic programming solves all smaller problems, stores them and compares all choices. It is slower, but it is right whenever there is optimal substructure. <em>(1 mark)</em></p>
+</div><a class="ref" href="#strategies">Read: Brute force and other strategies</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="greedy-q25" data-kind="fill" data-marks="5" data-group="e5"><h3>Question 25 · Exam question, 5 marks <span class="q-state"></span></h3><p>Show with an example that greedy fails for the 0/1 knapsack. Why does it work for the fractional knapsack?</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p><strong>Example</strong> <em>(3 marks)</em>: W = 4. Item A: value 6, weight 2 (ratio 3). Item B: value 8, weight 3 (ratio 2.67). Greedy by ratio takes A first. Now 2 is free, but B needs 3. Greedy stops with the value 6. The best choice is B alone: value 8.</p>
+<p><strong>Why it works for the fractional problem</strong> <em>(2 marks)</em>: the free room can always be filled with a part of the next best item. So no room is wasted, and each unit of weight has the largest possible value.</p>
+</div><a class="ref" href="#zero-one">Read: Greedy fails for the 0/1 knapsack</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="greedy-q26" data-kind="fill" data-marks="5" data-group="e5"><h3>Question 26 · Exam question, 5 marks <span class="q-state"></span></h3><p>Prove that the greedy choice &quot;earliest finish time&quot; is right for activity selection.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><ol>
+<li>Let a be the activity that finishes first. Let S be any best answer, and b the activity in S that finishes first. <em>(1 mark)</em></li>
+<li>If a = b, then S contains the greedy choice. <em>(1 mark)</em></li>
+<li>If a ≠ b, make S' = S without b, with a. <em>(1 mark)</em></li>
+<li>a finishes not later than b. All other activities of S begin after b finished. So a does not overlap with them, and S' is allowed. S' has as many activities as S. So S' is also a best answer, and it contains a. <em>(1 mark)</em></li>
+<li>S' without a is a best answer for the activities that begin when a has finished: if there was a better one, a together with it would be better than S'. So after a the same smaller problem is left, and by induction greedy is right. <em>(1 mark)</em></li>
+</ol>
+</div><a class="ref" href="#activity">Read: Activity selection</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="greedy-q27" data-kind="fill" data-marks="5" data-group="e5"><h3>Question 27 · Exam question, 5 marks <span class="q-state"></span></h3><p>Build the Huffman code for a:4, b:7, c:2, d:3, e:9. Give the codes and the total number of bits.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p>Joins: c(2) + d(3) = 5. a(4) + 5 = 9. b(7) + e(9) = 16, because the two smallest are now 7 and 9 (there are two 9: e and the new tree; both choices are right). 9 + 16 = 25. <em>(3 marks)</em></p>
+<ol class="steps"><li><p>The two smallest are c:2 and d:3. Join them: 2 + 3 = 5.</p><div class="tv-tab" tabindex="0" role="group" aria-label="Waiting, smallest first"><table><caption>Waiting, smallest first</caption><tbody><tr><td class="">a:4</td><td class="">5</td><td class="">b:7</td><td class="">e:9</td></tr></tbody></table></div><div class="tv-svg"><svg viewBox="0 0 120 108" role="img" aria-label="Tree: 5 (c:2, d:3)" style="max-width:138px;min-width:101px"><line class="te " x1="53.8" y1="22" x2="27.9" y2="80"/><text class="tel" x="32.849999999999994" y="53">0</text><line class="te " x1="53.8" y1="22" x2="79.69999999999999" y2="80"/><text class="tel" x="74.75" y="53">1</text><g class="tn cmp"><rect x="8" y="65" width="39.8" height="30" rx="15"/><text x="27.9" y="85">c:2</text></g><g class="tn cmp"><rect x="59.79999999999999" y="65" width="39.8" height="30" rx="15"/><text x="79.69999999999999" y="85">d:3</text></g><g class="tn cur"><rect x="38.8" y="7" width="30" height="30" rx="15"/><text x="53.8" y="27">5</text></g></svg></div></li><li><p>The two smallest are a:4 and 5. Join them: 4 + 5 = 9.</p><div class="tv-tab" tabindex="0" role="group" aria-label="Waiting, smallest first"><table><caption>Waiting, smallest first</caption><tbody><tr><td class="">b:7</td><td class="">e:9</td><td class="">9</td></tr></tbody></table></div><div class="tv-svg"><svg viewBox="0 0 159 166" role="img" aria-label="Tree: 9 (a:4, 5 (c:2, d:3))" style="max-width:183px;min-width:134px"><line class="te " x1="105.6" y1="80" x2="79.69999999999999" y2="138"/><text class="tel" x="84.64999999999999" y="111">0</text><line class="te " x1="105.6" y1="80" x2="131.5" y2="138"/><text class="tel" x="126.55" y="111">1</text><line class="te " x1="66.75" y1="22" x2="27.9" y2="80"/><text class="tel" x="39.325" y="53">0</text><line class="te " x1="66.75" y1="22" x2="105.6" y2="80"/><text class="tel" x="94.175" y="53">1</text><g class="tn cmp"><rect x="8" y="65" width="39.8" height="30" rx="15"/><text x="27.9" y="85">a:4</text></g><g class="tn "><rect x="59.79999999999999" y="123" width="39.8" height="30" rx="15"/><text x="79.69999999999999" y="143">c:2</text></g><g class="tn "><rect x="111.6" y="123" width="39.8" height="30" rx="15"/><text x="131.5" y="143">d:3</text></g><g class="tn cmp"><rect x="90.6" y="65" width="30" height="30" rx="15"/><text x="105.6" y="85">5</text></g><g class="tn cur"><rect x="51.75" y="7" width="30" height="30" rx="15"/><text x="66.75" y="27">9</text></g></svg></div></li><li><p>The two smallest are b:7 and e:9. Join them: 7 + 9 = 16.</p><div class="tv-tab" tabindex="0" role="group" aria-label="Waiting, smallest first"><table><caption>Waiting, smallest first</caption><tbody><tr><td class="">9</td><td class="">16</td></tr></tbody></table></div><div class="tv-svg"><svg viewBox="0 0 159 166" role="img" aria-label="Tree: 9 (a:4, 5 (c:2, d:3))" style="max-width:183px;min-width:134px"><line class="te " x1="105.6" y1="80" x2="79.69999999999999" y2="138"/><text class="tel" x="84.64999999999999" y="111">0</text><line class="te " x1="105.6" y1="80" x2="131.5" y2="138"/><text class="tel" x="126.55" y="111">1</text><line class="te " x1="66.75" y1="22" x2="27.9" y2="80"/><text class="tel" x="39.325" y="53">0</text><line class="te " x1="66.75" y1="22" x2="105.6" y2="80"/><text class="tel" x="94.175" y="53">1</text><g class="tn "><rect x="8" y="65" width="39.8" height="30" rx="15"/><text x="27.9" y="85">a:4</text></g><g class="tn "><rect x="59.79999999999999" y="123" width="39.8" height="30" rx="15"/><text x="79.69999999999999" y="143">c:2</text></g><g class="tn "><rect x="111.6" y="123" width="39.8" height="30" rx="15"/><text x="131.5" y="143">d:3</text></g><g class="tn "><rect x="90.6" y="65" width="30" height="30" rx="15"/><text x="105.6" y="85">5</text></g><g class="tn "><rect x="51.75" y="7" width="30" height="30" rx="15"/><text x="66.75" y="27">9</text></g></svg></div><div class="tv-svg"><svg viewBox="0 0 120 108" role="img" aria-label="Tree: 16 (b:7, e:9)" style="max-width:138px;min-width:101px"><line class="te " x1="53.8" y1="22" x2="27.9" y2="80"/><text class="tel" x="32.849999999999994" y="53">0</text><line class="te " x1="53.8" y1="22" x2="79.69999999999999" y2="80"/><text class="tel" x="74.75" y="53">1</text><g class="tn cmp"><rect x="8" y="65" width="39.8" height="30" rx="15"/><text x="27.9" y="85">b:7</text></g><g class="tn cmp"><rect x="59.79999999999999" y="65" width="39.8" height="30" rx="15"/><text x="79.69999999999999" y="85">e:9</text></g><g class="tn cur"><rect x="38.199999999999996" y="7" width="31.2" height="30" rx="15"/><text x="53.8" y="27">16</text></g></svg></div></li><li><p>The two smallest are 9 and 16. Join them: 9 + 16 = 25.</p><div class="tv-tab" tabindex="0" role="group" aria-label="Waiting, smallest first"><table><caption>Waiting, smallest first</caption><tbody><tr><td class="">25</td></tr></tbody></table></div><div class="tv-svg"><svg viewBox="0 0 263 224" role="img" aria-label="Tree: 25 (9 (a:4, 5 (c:2, d:3)), 16 (b:7, e:9))" style="max-width:302px;min-width:221px"><line class="te " x1="105.6" y1="138" x2="79.69999999999999" y2="196"/><text class="tel" x="84.64999999999999" y="169">0</text><line class="te " x1="105.6" y1="138" x2="131.5" y2="196"/><text class="tel" x="126.55" y="169">1</text><line class="te " x1="66.75" y1="80" x2="27.9" y2="138"/><text class="tel" x="39.325" y="111">0</text><line class="te " x1="66.75" y1="80" x2="105.6" y2="138"/><text class="tel" x="94.175" y="111">1</text><line class="te " x1="209.2" y1="80" x2="183.29999999999998" y2="138"/><text class="tel" x="188.25" y="111">0</text><line class="te " x1="209.2" y1="80" x2="235.1" y2="138"/><text class="tel" x="230.14999999999998" y="111">1</text><line class="te " x1="137.975" y1="22" x2="66.75" y2="80"/><text class="tel" x="94.3625" y="53">0</text><line class="te " x1="137.975" y1="22" x2="209.2" y2="80"/><text class="tel" x="181.58749999999998" y="53">1</text><g class="tn "><rect x="8" y="123" width="39.8" height="30" rx="15"/><text x="27.9" y="143">a:4</text></g><g class="tn "><rect x="59.79999999999999" y="181" width="39.8" height="30" rx="15"/><text x="79.69999999999999" y="201">c:2</text></g><g class="tn "><rect x="111.6" y="181" width="39.8" height="30" rx="15"/><text x="131.5" y="201">d:3</text></g><g class="tn "><rect x="90.6" y="123" width="30" height="30" rx="15"/><text x="105.6" y="143">5</text></g><g class="tn cmp"><rect x="51.75" y="65" width="30" height="30" rx="15"/><text x="66.75" y="85">9</text></g><g class="tn "><rect x="163.39999999999998" y="123" width="39.8" height="30" rx="15"/><text x="183.29999999999998" y="143">b:7</text></g><g class="tn "><rect x="215.2" y="123" width="39.8" height="30" rx="15"/><text x="235.1" y="143">e:9</text></g><g class="tn cmp"><rect x="193.6" y="65" width="31.2" height="30" rx="15"/><text x="209.2" y="85">16</text></g><g class="tn cur"><rect x="122.375" y="7" width="31.2" height="30" rx="15"/><text x="137.975" y="27">25</text></g></svg></div></li></ol>
+<p>One possible code: a = 00, c = 010, d = 011, b = 10, e = 11. <em>(1 mark)</em></p>
+<p>Bits: 4×2 + 2×3 + 3×3 + 7×2 + 9×2 = 8 + 6 + 9 + 14 + 18 = 55. Check with the sum of the joins: 5 + 9 + 16 + 25 = 55. <em>(1 mark)</em></p>
+</div><a class="ref" href="#huffman">Read: Huffman codes</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="greedy-q28" data-kind="fill" data-marks="10" data-group="e10"><h3>Question 28 · Exam question, 10 marks <span class="q-state"></span></h3><p>Explain the fractional knapsack problem and its greedy algorithm. Solve it for W = 45 and the items with value/weight 150/30, 90/10, 112/16, 80/20. Derive the time.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p><strong>Problem</strong> <em>(1 mark)</em>: a bag of capacity W, items with value and weight, parts are allowed, largest total value wanted.</p>
+<p><strong>Algorithm</strong> <em>(3 marks)</em>: compute value/weight for each item; sort from large to small; take each item completely while it fits; take the part of the next item that fills the bag; stop.</p>
+<p><strong>Example</strong> <em>(4 marks)</em>:</p>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+<th>Weight</th>
+<th>Ratio</th>
+<th>Taken</th>
+<th>Value taken</th>
+<th>Free room</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>90</td>
+<td>10</td>
+<td>9</td>
+<td>all</td>
+<td>90</td>
+<td>35</td>
+</tr>
+<tr>
+<td>3</td>
+<td>112</td>
+<td>16</td>
+<td>7</td>
+<td>all</td>
+<td>112</td>
+<td>19</td>
+</tr>
+<tr>
+<td>1</td>
+<td>150</td>
+<td>30</td>
+<td>5</td>
+<td>19/30</td>
+<td>95</td>
+<td>0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>80</td>
+<td>20</td>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The largest value is 90 + 112 + 95 = 297.</p>
+<p><strong>Time</strong> <em>(1 mark)</em>: ratios Θ(n), sort Θ(n log n), one loop Θ(n). Together Θ(n log n).</p>
+<p><strong>Why it is right</strong> <em>(1 mark)</em>: if a best answer has less of the best item than possible, exchange some weight of another item with it. The value does not get smaller.</p>
+</div><a class="ref" href="#fractional">Read: Fractional knapsack</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="greedy-q29" data-kind="fill" data-marks="10" data-group="e10"><h3>Question 29 · Exam question, 10 marks <span class="q-state"></span></h3><p>Explain job sequencing with deadlines. Solve it for these jobs (profit/deadline): J1 35/3, J2 30/4, J3 25/4, J4 20/2, J5 15/3, J6 12/1, J7 5/2.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p><strong>Problem</strong> <em>(2 marks)</em>: each job needs one unit of time on one machine; it gives its profit only if it is finished by its deadline; the total profit must be as large as possible.</p>
+<p><strong>Algorithm</strong> <em>(3 marks)</em>: sort by profit, largest first; put each job into the last free slot that is not after its deadline; if there is none, leave the job out.</p>
+<p><strong>Example</strong> <em>(4 marks)</em>: J1 → slot 3. J2 → slot 4. J3 (deadline 4): slots 4 and 3 are used → slot 2. J4 (deadline 2): slot 2 is used → slot 1. J5, J6, J7: all their slots are used, left out.</p>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Job</td>
+<td>J4</td>
+<td>J3</td>
+<td>J1</td>
+<td>J2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Order: J4, J3, J1, J2. Profit 20 + 25 + 35 + 30 = 110.</p>
+<p><strong>Time</strong> <em>(1 mark)</em>: Θ(n log n) for the sort and O(n · d) for the slots, d = largest deadline.</p>
+</div><a class="ref" href="#jobs">Read: Job sequencing with deadlines</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="greedy-q30" data-kind="mcq" data-marks="1" data-group="mcq" data-key="d"><h3>Question 30 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>For which problem does the simple greedy algorithm always give the best answer?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="greedy-q30" value="a"><span>(a) change with the notes 1, 3 and 4</span></label><label class="opt"><input type="radio" name="greedy-q30" value="b"><span>(b) 0/1 knapsack</span></label><label class="opt"><input type="radio" name="greedy-q30" value="c"><span>(c) bin packing</span></label><label class="opt"><input type="radio" name="greedy-q30" value="d"><span>(d) Huffman coding</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (d) Huffman coding</b></p><div class=""><p>For Huffman coding there is a proof. For the other three there are small examples where greedy is not the best.</p>
+</div><a class="ref" href="#strategies">Read: Brute force and other strategies</a></details></article></section><section class="panel" id="test" data-panel="test" role=tabpanel aria-labelledby=tab-test><h2 id="chapter-test">Chapter test</h2><p>10 questions. The site marks them. Your answers stay in this browser if you close the page.<noscript> JavaScript is switched off: the site cannot mark your answers. Open "Show the answer" below each question.</noscript> There is no time limit.</p><p class="test-bar"><span class="test-count">0 of 10 answered</span></p><div class="test-result" hidden></div><form novalidate><article class="question" id="greedy-t1" data-kind="mcq" data-marks="1" data-group="mcq" data-key="d"><h3>Question 1 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>How are the items sorted for the fractional knapsack?</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="greedy-t1" value="a"><span>(a) by value, the largest first</span></label><label class="opt"><input type="radio" name="greedy-t1" value="b"><span>(b) by weight, the smallest first</span></label><label class="opt"><input type="radio" name="greedy-t1" value="c"><span>(c) by weight per value, the largest first</span></label><label class="opt"><input type="radio" name="greedy-t1" value="d"><span>(d) by value per weight, the largest first</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (d) by value per weight, the largest first</b></p><div class=""><p>Each unit of the free room should carry the largest possible value.</p>
+</div><a class="ref" href="#fractional">Read: Fractional knapsack</a></details></article><article class="question" id="greedy-t2" data-kind="fill" data-marks="2" data-group="num" data-key="46"><h3>Question 2 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>W = 10. Items (value/weight): 40/8, 18/6, 8/4. What is the largest value of the fractional knapsack?</p>
+<div class="fill"><label for="greedy-t2-in">Your answer</label><input id="greedy-t2-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 46</b></p><div class=""><p>Ratios 5, 3, 2. Take all of 40/8. 2 is free: 2/6 of the second gives 6. Together 46.</p>
+</div><a class="ref" href="#fractional">Read: Fractional knapsack</a></details></article><article class="question" id="greedy-t3" data-kind="fill" data-marks="2" data-group="num" data-key="3"><h3>Question 3 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>Activities: 0-2, 1-3, 2-4, 3-5, 4-6. How many can take place in one room?</p>
+<div class="fill"><label for="greedy-t3-in">Your answer</label><input id="greedy-t3-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 3</b></p><div class=""><p>0-2, 2-4, 4-6. That makes 3.</p>
+</div><a class="ref" href="#activity">Read: Activity selection</a></details></article><article class="question" id="greedy-t4" data-kind="fill" data-marks="2" data-group="num" data-key="39"><h3>Question 4 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>Counts: 3, 4, 5, 8. How many bits does the Huffman code need?</p>
+<div class="fill"><label for="greedy-t4-in">Your answer</label><input id="greedy-t4-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 39</b></p><div class=""><p>3 + 4 = 7, 5 + 7 = 12, 8 + 12 = 20. Sum: 7 + 12 + 20 = 39.</p>
+</div><a class="ref" href="#huffman">Read: Huffman codes</a></details></article><article class="question" id="greedy-t5" data-kind="mcq" data-marks="1" data-group="mcq" data-key="d"><h3>Question 5 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>In Huffman's algorithm, which two trees are joined in each step?</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="greedy-t5" value="a"><span>(a) the two with the largest counts</span></label><label class="opt"><input type="radio" name="greedy-t5" value="b"><span>(b) the two that were made last</span></label><label class="opt"><input type="radio" name="greedy-t5" value="c"><span>(c) the smallest and the largest</span></label><label class="opt"><input type="radio" name="greedy-t5" value="d"><span>(d) the two with the smallest counts</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (d) the two with the smallest counts</b></p><div class=""><p>Rare letters are joined early, so they are deep in the tree and get long codes.</p>
+</div><a class="ref" href="#huffman">Read: Huffman codes</a></details></article><article class="question" id="greedy-t6" data-kind="fill" data-marks="2" data-group="num" data-key="100"><h3>Question 6 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>Jobs (profit/deadline): 60/1, 50/1, 40/2, 30/2. What is the best profit?</p>
+<div class="fill"><label for="greedy-t6-in">Your answer</label><input id="greedy-t6-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 100</b></p><div class=""><p>60 goes to slot 1. 50 has no slot. 40 goes to slot 2. 30 has no slot. 60 + 40 = 100.</p>
+</div><a class="ref" href="#jobs">Read: Job sequencing with deadlines</a></details></article><article class="question" id="greedy-t7" data-kind="fill" data-marks="2" data-group="num" data-key="2"><h3>Question 7 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>Bins of size 8. Sizes in this order: 4 5 4 3. How many bins does first fit use?</p>
+<div class="fill"><label for="greedy-t7-in">Your answer</label><input id="greedy-t7-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 2</b></p><div class=""><p>4 → bin 1. 5 → bin 2. 4 → bin 1 (full). 3 → bin 2 (full).</p>
+</div><a class="ref" href="#bins">Read: Bin packing and heuristics</a></details></article><article class="question" id="greedy-t8" data-kind="mcq" data-marks="1" data-group="mcq" data-key="d"><h3>Question 8 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Which method gives the right answer for every 0/1 knapsack?</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="greedy-t8" value="a"><span>(a) greedy by value</span></label><label class="opt"><input type="radio" name="greedy-t8" value="b"><span>(b) greedy by weight</span></label><label class="opt"><input type="radio" name="greedy-t8" value="c"><span>(c) greedy by value per weight</span></label><label class="opt"><input type="radio" name="greedy-t8" value="d"><span>(d) dynamic programming</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (d) dynamic programming</b></p><div class=""><p>For each of the three greedy rules there is a small example where it fails.</p>
+</div><a class="ref" href="#zero-one">Read: Greedy fails for the 0/1 knapsack</a></details></article><article class="question" id="greedy-t9" data-kind="mcq" data-marks="1" data-group="mcq" data-key="a"><h3>Question 9 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>What must be proved before we trust a greedy algorithm?</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="greedy-t9" value="a"><span>(a) that some best answer contains the greedy choice</span></label><label class="opt"><input type="radio" name="greedy-t9" value="b"><span>(b) that it uses no extra space</span></label><label class="opt"><input type="radio" name="greedy-t9" value="c"><span>(c) that all inputs are different</span></label><label class="opt"><input type="radio" name="greedy-t9" value="d"><span>(d) that it is faster than n log n</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (a) that some best answer contains the greedy choice</b></p><div class=""><p>This is the greedy choice property. An exchange argument proves it.</p>
+</div><a class="ref" href="#idea">Read: The idea</a></details></article><article class="question" id="greedy-t10" data-kind="fill" data-marks="2" data-group="num" data-key="2"><h3>Question 10 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>Notes of 1, 4 and 5 rupees. How many notes does the <strong>best</strong> answer use for 8 rupees?</p>
+<div class="fill"><label for="greedy-t10-in">Your answer</label><input id="greedy-t10-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 2</b></p><div class=""><p>4 + 4. Greedy takes 5 + 1 + 1 + 1: four notes. That makes 2.</p>
+</div><a class="ref" href="#idea">Read: The idea</a></details></article><p class="test-note notice" role="status" style="background:none;padding:0"></p><button type="submit" class="primary big test-end">Finish the test</button><button type="button" class="big test-again" hidden>Do the test again</button></form></section><section class="panel" id="sheet" data-panel="sheet" aria-label=Summary><p class="no-print"><button type="button" class="print primary">Print this page</button> <a class="action" href="#learn">Back to the lesson</a></p><h2 id="summary">Greedy Algorithms: one-page summary</h2><p><strong>Greedy:</strong> take the best choice now, never change it. Right only with (1) greedy choice property and (2) optimal substructure. Proof: exchange argument.</p>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Sort by</th>
+<th>Rule</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Activity selection</td>
+<td>finish time</td>
+<td>take it if start ≥ last finish</td>
+<td>Θ(n log n)</td>
+</tr>
+<tr>
+<td>Fractional knapsack</td>
+<td>value/weight, large first</td>
+<td>take all, then a part</td>
+<td>Θ(n log n)</td>
+</tr>
+<tr>
+<td>Job sequencing</td>
+<td>profit, large first</td>
+<td>last free slot ≤ deadline</td>
+<td>Θ(n log n) + O(n·d)</td>
+</tr>
+<tr>
+<td>Huffman code</td>
+<td>count, small first</td>
+<td>join the two smallest</td>
+<td>Θ(n log n)</td>
+</tr>
+<tr>
+<td>Bin packing (heuristic)</td>
+<td>given order, or large first</td>
+<td>first bin with room (not always the best)</td>
+<td>O(n<sup>2</sup>) with a simple loop</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Huffman:</strong> left = 0, right = 1. Bits = sum of count × length = sum of all joins. n letters give 2n - 1 nodes.</p>
+<p><strong>Greedy fails:</strong> 0/1 knapsack. Items 40/5, 84/12, 90/15, W = 20: greedy 124, best 130. Coins 1, 3, 4 for 6: greedy 3 coins, best 2.</p>
+<p><strong>Heuristic:</strong> simple, fast, usually good, no promise. Bins needed: at least ⌈sum/C⌉.</p>
+<div class="box warn"><b>Traps</b><ul>
+<li>Activity selection: sort by <strong>finish</strong> time, not by start and not by length. <code>start &gt;= last finish</code> is allowed.</li>
+<li>Job sequencing: the <strong>last</strong> free slot, not the first.</li>
+<li>Equal counts in Huffman: different codes, the same number of bits.</li>
+<li>Give numbers when you say &quot;greedy fails&quot;, and compute both values.</li>
+</ul>
+</div>
+</section><nav class="pager" aria-label="Other chapters"><a href="divide-and-conquer.html">← Divide and Conquer</a><a href="dynamic-programming.html">Dynamic Programming →</a></nav><p class="footer">Array positions are counted from 0, as in C. The theory follows Cormen, Leiserson, Rivest and Stein, <i>Introduction to Algorithms</i>, 4th edition (CLRS). The text here is original.</p></main></body></html>

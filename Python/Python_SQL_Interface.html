@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="How a Python program works with a MySQL database: connect, cursor, execute, commit and fetch, for CBSE Class 12.">
+    <title>A Comprehensive Guide to the Python-SQL Interface</title>
+    
+
+    <link rel="stylesheet" href="assets/legacy-base.css"><style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* bg-gray-900 */
+            color: #d1d5db; /* text-gray-300 */
+        }
+        .sidebar-sticky {
+            position: -webkit-sticky;
+            position: sticky;
+            top: 2rem;
+        }
+        .tab-link {
+            display: block;
+            padding: 0.75rem 1.5rem;
+            margin-bottom: 0.5rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.3s, color 0.3s;
+            cursor: pointer;
+        }
+        .tab-link:hover {
+            background-color: #374151;
+        }
+        .tab-link.active {
+            background-color: #3b82f6;
+            color: white;
+            font-weight: 600;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .content-block {
+            background-color: #1f2937;
+            padding: 1.5rem 2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        h1, h2, h3, h4 {
+            color: #ffffff;
+        }
+        h2 {
+            font-size: 1.75rem;
+            border-bottom: 2px solid #374151;
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        h3 {
+            font-size: 1.25rem;
+            color: #93c5fd; /* text-blue-300 */
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        h4 {
+             font-size: 1.1rem;
+             color: #60a5fa; /* text-blue-400 */
+             margin-top: 1.25rem;
+             margin-bottom: 0.75rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            border-radius: 0.5rem;
+        }
+        th, td {
+            border: 1px solid #4b5563; /* border-gray-600 */
+            padding: 0.75rem;
+            text-align: left;
+        }
+        th {
+            background-color: #374151; /* bg-gray-700 */
+        }
+        pre {
+             background-color: #0c121e;
+             padding: 1rem;
+             border-radius: 0.5rem;
+             overflow-x: auto;
+             line-height: 1.5;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+        .answer {
+            background-color: #162133;
+            border-left: 3px solid #2563eb;
+            padding: 0.75rem;
+            margin-top: 0.5rem;
+            border-radius: 0.25rem;
+        }
+    </style>
+    <!-- Study Hub theme: light/dark look, progress tracking, interactive MCQs (assets/study.css, assets/study.js) -->
+    <script>(function(){var t="light";try{t=localStorage.getItem("sh-theme")||"light"}catch(e){}document.documentElement.setAttribute("data-theme",t)})();</script>
+
+
+
+    <link rel="stylesheet" href="assets/study.css">
+    <script src="assets/study.js" defer></script>
+<link rel="stylesheet" href="assets/clean.css">
+<script src="assets/clean.js" defer></script>
+<link rel="stylesheet" href="assets/legacy-tailwind.css"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"></head>
+<body class="p-4 sm:p-6 md:p-8">
+
+    <div class="container mx-auto max-w-7xl">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl sm:text-5xl font-bold">A Comprehensive Guide to the Python-SQL Interface</h1>
+            <p class="mt-2 text-lg text-gray-400">CBSE Class 12</p>
+        </header>
+
+        <div class="flex flex-col md:flex-row gap-8">
+            <!-- Sidebar Navigation -->
+            <aside class="w-full md:w-1/4 self-start sidebar-sticky">
+                <div class="bg-gray-800 p-6 rounded-xl shadow-2xl">
+                    <h2 class="text-xl font-bold mb-4 text-white">Contents</h2>
+                    <nav id="sidebar-nav">
+                        <a class="tab-link active" data-target="sec1">1. Introduction</a>
+                        <a class="tab-link" data-target="sec2">2. Database Connectivity</a>
+                        <a class="tab-link" data-target="sec3">3. Executing SQL Commands</a>
+                        <a class="tab-link" data-target="sec4">4. Fetching Results</a>
+                        <a class="tab-link" data-target="sec5">5. Error Handling</a>
+                        <a class="tab-link" data-target="sec6">6. Mini-Project</a>
+                        <a class="tab-link" data-target="sec-advanced">7. Advanced Methods</a>
+                        <a class="tab-link" data-target="sec7">8. Practice Questions</a>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main id="main-content" class="w-full md:w-3/4 space-y-8">
+                
+                <section id="sec1" class="content-section active content-block">
+                    <h2>Introduction: Bridging Two Worlds - Python and SQL</h2>
+                    <p>Welcome to the exciting world of database programming! In your journey through Computer Science, you've learned about two powerful tools: Python and SQL. This guide will walk you through every step of integrating Python with a MySQL database, a key topic in your CBSE Class 12 syllabus.</p>
+                    
+                    <h3>What is Python?</h3>
+                    <p>Python is a high-level, general-purpose programming language known for its simple, readable syntax. Think of Python as the "brain" of an application. It excels at handling logic, processing data, interacting with users, and connecting various components of a larger system.</p>
+
+                    <h3>What is SQL?</h3>
+                    <p>SQL, or Structured Query Language, is a specialized language designed for managing and communicating with relational databases. If Python is the brain, think of SQL as the "expert librarian" for a massive, highly organized library of data.</p>
+                    
+                    <h3>Why Integrate Them? The Power Couple of Data</h3>
+                    <p>The real magic happens when you combine Python's logical processing power with SQL's data management prowess. The integration of Python and SQL reflects the fundamental architecture of most modern applications: a logic layer (Python) that interacts with a data persistence layer (SQL database).</p>
+                    
+                    <h4>Real-World Relevance and Use Cases</h4>
+                    <ul class="list-disc list-inside ml-4 space-y-2 mt-4">
+                        <li><strong>E-commerce Websites:</strong> A Python backend can process your order and use SQL to update inventory and record the sale.</li>
+                        <li><strong>Social Media Platforms:</strong> A Python script can handle file uploads, and SQL stores post information like captions and timestamps.</li>
+                        <li><strong>Recommendation Engines:</strong> Python's data science libraries can analyze user data fetched from a database with SQL to provide recommendations.</li>
+                    </ul>
+                </section>
+
+                <section id="sec2" class="content-section content-block">
+                    <h2>Database Connectivity Using Python: The Digital Handshake</h2>
+                    <p>To make Python and MySQL communicate, they need a "translator" or a "driver." We will use the official <code>mysql-connector-python</code> module.</p>
+                    <h3>Installation: A One-Time Step</h3>
+                    <p>Open your command prompt or terminal and run the following command:</p>
+                    <pre><code>pip install mysql-connector-python</code></pre>
+                    
+                    <h3>The 5-Step Database Workflow</h3>
+                    <ol class="list-decimal list-inside ml-4 space-y-2">
+                        <li><strong>Import</strong> the <code>mysql.connector</code> module.</li>
+                        <li><strong>Connect</strong> to the MySQL database using <code>mysql.connector.connect()</code>.</li>
+                        <li>Create a <strong>Cursor</strong> object to execute commands.</li>
+                        <li><strong>Execute</strong> your SQL queries using the cursor.</li>
+                        <li><strong>Close</strong> the cursor and the connection to release resources.</li>
+                    </ol>
+
+                    <h4>Step 1: Importing the Module</h4>
+                    <pre><code>import mysql.connector
+from mysql.connector import Error</code></pre>
+
+                    <h4>Step 2: Establishing the Connection with connect()</h4>
+                    <pre><code># The connection details are passed as arguments
+mydb = mysql.connector.connect(
+     host="localhost",
+     user="root",
+     password="your_mysql_password",
+     database="school_db"
+)</code></pre>
+
+                    <h5>Connection Parameters Explained</h5>
+                    <table>
+                        <thead>
+                            <tr><th>Parameter</th><th>Explanation</th><th>Example Value</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>host</td><td>The server name or IP address where the MySQL database is running.</td><td>"localhost" or "127.0.0.1"</td></tr>
+                            <tr><td>user</td><td>The username used to log in to the MySQL server.</td><td>"root"</td></tr>
+                            <tr><td>password</td><td>The password for the specified user.</td><td>"" (empty string) or your set password</td></tr>
+                            <tr><td>database</td><td>The name of the specific database you want to work with.</td><td>"school_db"</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h4>Verifying the Connection</h4>
+                    <pre><code>if mydb.is_connected():
+     print("Successfully connected to the database!")</code></pre>
+                </section>
+
+                <section id="sec3" class="content-section content-block">
+                    <h2>Executing SQL Commands: Speaking SQL from Python</h2>
+                    <p>Once you have a connection object, you're ready to start sending commands to the database. This is done through a <strong>cursor</strong> object.</p>
+
+                    <h3>The cursor() Object: Your Messenger to the Database</h3>
+                    <p>Think of the connection object as the phone line and the cursor as the handset you use to speak and listen. It keeps track of the session and manages query results.</p>
+                    <pre><code># Create a cursor object from the connection
+mycursor = mydb.cursor()</code></pre>
+                    
+                    <h3>The execute() Method: Sending the Command</h3>
+                    <p>The <code>execute()</code> method of the cursor object is the workhorse for running all your SQL queries.</p>
+                    <pre><code>mycursor.execute("SHOW DATABASES;")</code></pre>
+
+                    <h4>Security Best Practice: Parameterized Queries</h4>
+                    <p>Never use f-strings to build queries with user input. This is vulnerable to SQL Injection. Use <code>%s</code> as a placeholder and pass values as a tuple.</p>
+                    <pre><code># Correct, secure way using placeholders
+sql_query = "INSERT INTO student (name, marks) VALUES (%s, %s)"
+student_data = ("Rohan", 85.5)
+mycursor.execute(sql_query, student_data)</code></pre>
+                    
+                    <h3>Executing DML Commands (INSERT, UPDATE, DELETE)</h3>
+                    <h4>INSERT INTO: Adding a New Record</h4>
+                    <pre><code>try:
+    sql = "INSERT INTO student (roll_no, name, class, marks) VALUES (%s, %s, %s, %s)"
+    val = (101, "Aisha Sharma", "12-A", 95.5)
+    mycursor.execute(sql, val)
+    print("Record inserted successfully.")
+except Error as e:
+    print(f"Error inserting record: {e}")</code></pre>
+
+                    <h4>UPDATE: Modifying an Existing Record</h4>
+                    <pre><code>try:
+    sql = "UPDATE student SET marks = %s WHERE roll_no = %s"
+    val = (97.0, 101)
+    mycursor.execute(sql, val)
+    print(mycursor.rowcount, "record(s) affected.")
+except Error as e:
+    print(f"Error updating record: {e}")</code></pre>
+
+                    <h4>DELETE: Removing a Record</h4>
+                    <pre><code>try:
+    sql = "DELETE FROM student WHERE roll_no = %s"
+    val = (101,)  # Note the comma to make it a tuple
+    mycursor.execute(sql, val)
+    print(mycursor.rowcount, "record(s) deleted.")
+except Error as e:
+    print(f"Error deleting record: {e}")</code></pre>
+
+                    <h3>The Importance of commit(): Saving Your Work</h3>
+                    <p>With the default autocommit=False, after a successful INSERT, UPDATE, or DELETE on a transactional table, call the <code>commit()</code> method on your connection object to make the changes permanent.</p>
+                    <pre><code># Correct sequence for DML operations
+sql = "INSERT INTO student (roll_no, name) VALUES (%s, %s)"
+val = (102, "Ben Joseph")
+mycursor.execute(sql, val)
+# Commit the transaction to make the change permanent
+mydb.commit()
+print(mycursor.rowcount, "record inserted.")</code></pre>
+                </section>
+
+                <section id="sec4" class="content-section content-block">
+                    <h2>Fetching Results: Unpacking the Data Treasure</h2>
+                    <p>After you execute a SELECT query, the results are stored in a result set within the cursor object, ready for you to retrieve.</p>
+                    
+                    <h3>fetchone(): Retrieving a Single Record</h3>
+                    <p>Retrieves the next available row from the result set as a tuple. Returns <code>None</code> if no more rows are available.</p>
+                    <pre><code>mycursor.execute("SELECT name, marks FROM student WHERE roll_no = 101")
+result = mycursor.fetchone()
+if result:
+    print(f"Name: {result[0]}, Marks: {result[1]}")</code></pre>
+
+                    <h3>fetchall(): Retrieving All Records</h3>
+                    <p>Retrieves all remaining rows from the result set and returns them as a list of tuples.</p>
+                    <pre><code>mycursor.execute("SELECT * FROM student")
+results = mycursor.fetchall()
+for row in results:
+    print(f"Roll No: {row[0]}, Name: {row[1]}")</code></pre>
+
+                    <h3>fetchmany(size): Retrieving Records in Batches <span style="background:#7f1d1d;color:#fca5a5;font-size:0.65rem;padding:2px 6px;border-radius:9999px;font-weight:700;margin-left:6px;">CBSE</span></h3>
+                    <p>Retrieves the next <code>size</code> rows from the result set. Returns an empty list when no more rows are available. Useful for processing large result sets in manageable chunks (pagination).</p>
+                    <pre><code>mycursor.execute("SELECT * FROM student")
+
+# Fetch 3 records at a time
+batch = mycursor.fetchmany(3)
+while batch:
+    for row in batch:
+        print(row)
+    batch = mycursor.fetchmany(3)  # fetch next 3</code></pre>
+
+                    <h3>Iterating Directly Over the Cursor</h3>
+                    <p>A more memory-efficient way to process all rows is to iterate directly over the cursor object.</p>
+                    <pre><code>mycursor.execute("SELECT * FROM student ORDER BY name")
+for row in mycursor:
+    print(f"Roll No: {row[0]}, Name: {row[1]}")</code></pre>
+
+                    <h4>Comparison of Fetch Methods</h4>
+                    <table>
+                        <thead>
+                            <tr><th>Method</th><th>Return Value</th><th>Best Use Case</th><th>Memory Impact</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>fetchone()</td><td>A single tuple, or None</td><td>When you only need one record.</td><td>Low</td></tr>
+                            <tr><td>fetchall()</td><td>A list of tuples</td><td>When the result set is small.</td><td>High</td></tr>
+                            <tr><td>fetchmany(size)</td><td>A list of tuples</td><td>Processing large result sets in batches.</td><td>Medium</td></tr>
+                            <tr><td>for row in cursor</td><td>Iterates one tuple at a time</td><td>Looping through any size result set.</td><td>Low</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section id="sec5" class="content-section content-block">
+                    <h2>Handling Errors & Closing Connections</h2>
+                    <p>Writing code that doesn't crash when something unexpected happens is crucial.</p>
+                    
+                    <h3>The try...except Block for Database Operations</h3>
+                    <p>The <code>try...except</code> block allows you to anticipate errors and handle them gracefully. It's best practice to catch the specific <code>mysql.connector.Error</code>.</p>
+                    <pre><code>try:
+    mydb = mysql.connector.connect(password="wrong_password")
+except Error as err:
+    print(f"Error connecting to MySQL: {err}")</code></pre>
+
+                    <h3>The Golden Rule: Always Close Your Resources</h3>
+                    <p>Database connections are finite resources. If your script finishes or crashes without properly closing a connection, it can cause a "connection leak". You must always close the cursor and the connection.</p>
+                    
+                    <h3>The Complete, Robust Template</h3>
+                    <p>This template combines <code>try</code>, <code>except</code>, and <code>finally</code> for robust database programming. The <code>finally</code> block guarantees that resources are closed.</p>
+                    <pre><code>mydb = None
+mycursor = None
+try:
+    mydb = mysql.connector.connect(...)
+    mycursor = mydb.cursor()
+    mycursor.execute("SELECT * FROM student")
+    records = mycursor.fetchall()
+    for record in records:
+        print(record)
+except Error as err:
+    print(f"An error occurred: {err}")
+finally:
+    if mycursor:
+        mycursor.close()
+    if mydb and mydb.is_connected():
+        mydb.close()
+        print("MySQL connection is now closed.")</code></pre>
+                </section>
+
+                <section id="sec6" class="content-section content-block">
+                    <h2>Python-SQL Mini-Project: Student Record System</h2>
+                    <p>This project is a perfect example of what is expected for your CBSE project work, as it involves creating a practical application using Python-SQL connectivity.</p>
+                    
+                    <h3>Database and Table Setup</h3>
+                    <p>First, create the database and table in MySQL.</p>
+                    <pre><code>CREATE DATABASE school_management;
+USE school_management;
+CREATE TABLE student (
+    roll_no INT PRIMARY KEY,
+    name VARCHAR(50) NOT NULL,
+    class VARCHAR(10),
+    marks FLOAT,
+    email VARCHAR(50) UNIQUE
+);</code></pre>
+
+                    <h4>student Table Schema</h4>
+                    <table>
+                        <thead>
+                            <tr><th>Column Name</th><th>Data Type</th><th>Constraints</th><th>Description</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>roll_no</td><td>INT</td><td>PRIMARY KEY</td><td>Unique Roll Number for each student.</td></tr>
+                            <tr><td>name</td><td>VARCHAR(50)</td><td>NOT NULL</td><td>Name of the student.</td></tr>
+                            <tr><td>class</td><td>VARCHAR(10)</td><td></td><td>Class of the student (e.g., '12-A').</td></tr>
+                            <tr><td>marks</td><td>FLOAT</td><td></td><td>Marks obtained by the student.</td></tr>
+                            <tr><td>email</td><td>VARCHAR(50)</td><td>UNIQUE</td><td>Unique email address of the student.</td></tr>
+                        </tbody>
+                    </table>
+                    
+                    <h3>Full Python Code (student_manager.py)</h3>
+                    <pre><code>import mysql.connector
+from mysql.connector import Error
+
+def create_connection():
+    """ Create a database connection to the MySQL database """
+    conn = None
+    try:
+        conn = mysql.connector.connect(
+            host='localhost',
+            database='school_management',
+            user='root',
+            password=''  # Enter your MySQL password here, or leave blank if none
+        )
+        if conn.is_connected():
+            return conn
+    except Error as e:
+        print(f"Error connecting to MySQL: {e}")
+        return None
+
+def add_student(conn):
+    """ Add a new student to the student table """
+    try:
+        roll = int(input("Enter Roll No: "))
+        name = input("Enter Name: ")
+        s_class = input("Enter Class (e.g., 12-A): ")
+        marks = float(input("Enter Marks: "))
+        email = input("Enter Email: ")
+        
+        cursor = conn.cursor()
+        sql = "INSERT INTO student (roll_no, name, class, marks, email) VALUES (%s, %s, %s, %s, %s)"
+        val = (roll, name, s_class, marks, email)
+        
+        cursor.execute(sql, val)
+        conn.commit()
+        
+        print("\nStudent added successfully!")
+    except Error as e:
+        print(f"\nError adding student: {e}")
+        conn.rollback() # Rollback changes on error
+    except ValueError:
+        print("\nInvalid input. Please enter correct data types.")
+    finally:
+        if 'cursor' in locals() and cursor is not None:
+            cursor.close()
+
+def view_students(conn):
+    """ View all students in the student table """
+    try:
+        cursor = conn.cursor()
+        cursor.execute("SELECT * FROM student")
+        rows = cursor.fetchall()
+        
+        if cursor.rowcount == 0:
+            print("\nNo students found.")
+            return
+            
+        print("\n--- Student Records ---")
+        print("{:<10} {:<25} {:<10} {:<10} {:<25}".format("Roll No", "Name", "Class", "Marks", "Email"))
+        print("-" * 80)
+        for row in rows:
+            print("{:<10} {:<25} {:<10} {:<10.2f} {:<25}".format(row[0], row[1], row[2], row[3], row[4]))
+        print("-" * 80)
+            
+    except Error as e:
+        print(f"\nError viewing students: {e}")
+    finally:
+        if 'cursor' in locals() and cursor is not None:
+            cursor.close()
+
+def search_student(conn):
+    """ Search for a student by roll number """
+    try:
+        roll = int(input("Enter Roll No to search: "))
+        cursor = conn.cursor()
+        sql = "SELECT * FROM student WHERE roll_no = %s"
+        cursor.execute(sql, (roll,))
+        row = cursor.fetchone()
+        
+        if row:
+            print("\n--- Student Found ---")
+            print(f"Roll No: {row[0]}")
+            print(f"Name:    {row[1]}")
+            print(f"Class:   {row[2]}")
+            print(f"Marks:   {row[3]}")
+            print(f"Email:   {row[4]}")
+        else:
+            print(f"\nNo student found with Roll No {roll}.")
+            
+    except Error as e:
+        print(f"\nError searching student: {e}")
+    except ValueError:
+        print("\nInvalid Roll No. Please enter a number.")
+    finally:
+        if 'cursor' in locals() and cursor is not None:
+            cursor.close()
+
+def update_student(conn):
+    """ Update a student's marks by roll number """
+    try:
+        roll = int(input("Enter Roll No of student to update: "))
+        new_marks = float(input("Enter new marks: "))
+        
+        cursor = conn.cursor()
+        sql = "UPDATE student SET marks = %s WHERE roll_no = %s"
+        val = (new_marks, roll)
+        
+        cursor.execute(sql, val)
+        conn.commit()
+        
+        if cursor.rowcount > 0:
+            print("\nStudent marks updated successfully!")
+        else:
+            print(f"\nNo student found with Roll No {roll}. Nothing updated.")
+            
+    except Error as e:
+        print(f"\nError updating student: {e}")
+        conn.rollback()
+    except ValueError:
+        print("\nInvalid input. Please enter numbers for Roll No and Marks.")
+    finally:
+        if 'cursor' in locals() and cursor is not None:
+            cursor.close()
+
+def delete_student(conn):
+    """ Delete a student by roll number """
+    try:
+        roll = int(input("Enter Roll No of student to delete: "))
+        
+        cursor = conn.cursor()
+        sql = "DELETE FROM student WHERE roll_no = %s"
+        
+        cursor.execute(sql, (roll,))
+        conn.commit()
+        
+        if cursor.rowcount > 0:
+            print("\nStudent deleted successfully!")
+        else:
+            print(f"\nNo student found with Roll No {roll}. Nothing deleted.")
+            
+    except Error as e:
+        print(f"\nError deleting student: {e}")
+        conn.rollback()
+    except ValueError:
+        print("\nInvalid Roll No. Please enter a number.")
+    finally:
+        if 'cursor' in locals() and cursor is not None:
+            cursor.close()
+
+def main():
+    """ Main function to run the student management system """
+    conn = create_connection()
+    if not conn:
+        return # Exit if connection fails
+        
+    while True:
+        print("\n===== Student Management System =====")
+        print("1. Add New Student")
+        print("2. View All Students")
+        print("3. Search for a Student")
+        print("4. Update Student Marks")
+        print("5. Delete a Student")
+        print("6. Exit")
+        print("=====================================")
+        
+        choice = input("Enter your choice (1-6): ")
+        
+        if choice == '1':
+            add_student(conn)
+        elif choice == '2':
+            view_students(conn)
+        elif choice == '3':
+            search_student(conn)
+        elif choice == '4':
+            update_student(conn)
+        elif choice == '5':
+            delete_student(conn)
+        elif choice == '6':
+            print("\nExiting the program. Goodbye!")
+            break
+        else:
+            print("\nInvalid choice. Please enter a number between 1 and 6.")
+            
+    if conn and conn.is_connected():
+        conn.close()
+
+if __name__ == '__main__':
+    main()
+</code></pre>
+                </section>
+
+                <!-- ════════════════════════════════════════ -->
+                <!-- ADVANCED METHODS SECTION                  -->
+                <!-- ════════════════════════════════════════ -->
+                <section id="sec-advanced" class="content-section content-block">
+                    <h2>7. Advanced Methods &amp; Connection Flow <span style="background:#7f1d1d;color:#fca5a5;font-size:0.7rem;padding:2px 8px;border-radius:9999px;font-weight:700;margin-left:8px;">CBSE 2023–24</span></h2>
+
+                    <!-- Connection Flow Diagram -->
+                    <h3>7.1 Python → MySQL Connection Flow Diagram</h3>
+                    <p>Every CBSE board question on Python-SQL connectivity expects you to know this 6-step chain:</p>
+                    <div style="background:#0c1220;border:1px solid #1e3a5f;border-radius:0.6rem;padding:1.5rem;font-family:'Courier New',monospace;font-size:0.82rem;overflow-x:auto;line-height:2.2;">
+                        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;">
+                            <div style="background:#1e3a5f;border:1px solid #3b82f6;border-radius:0.4rem;padding:0.5rem 1rem;color:#93c5fd;font-weight:700;">Python Script</div>
+                            <div style="color:#6b7280;font-size:1.2rem;">→</div>
+                            <div style="background:#14532d;border:1px solid #16a34a;border-radius:0.4rem;padding:0.5rem 1rem;color:#86efac;font-weight:700;">mysql.connector.connect(host, user, password, database)</div>
+                            <div style="color:#6b7280;font-size:1.2rem;">→</div>
+                            <div style="background:#1e3a5f;border:1px solid #3b82f6;border-radius:0.4rem;padding:0.5rem 1rem;color:#93c5fd;font-weight:700;">Connection Object (mydb)</div>
+                            <div style="color:#6b7280;font-size:1.2rem;">→</div>
+                            <div style="background:#1e3a5f;border:1px solid #3b82f6;border-radius:0.4rem;padding:0.5rem 1rem;color:#93c5fd;font-weight:700;">mydb.cursor()</div>
+                            <div style="color:#6b7280;font-size:1.2rem;">→</div>
+                            <div style="background:#14532d;border:1px solid #16a34a;border-radius:0.4rem;padding:0.5rem 1rem;color:#86efac;font-weight:700;">Cursor Object (mycursor)</div>
+                            <div style="color:#6b7280;font-size:1.2rem;">→</div>
+                            <div style="background:#7f1d1d;border:1px solid #dc2626;border-radius:0.4rem;padding:0.5rem 1rem;color:#fca5a5;font-weight:700;">mycursor.execute(SQL query)</div>
+                            <div style="color:#6b7280;font-size:1.2rem;">→</div>
+                            <div style="background:#1e3a5f;border:1px solid #7c3aed;border-radius:0.4rem;padding:0.5rem 1rem;color:#c4b5fd;font-weight:700;">MySQL Server</div>
+                            <div style="color:#6b7280;font-size:1.2rem;">→</div>
+                            <div style="background:#14532d;border:1px solid #16a34a;border-radius:0.4rem;padding:0.5rem 1rem;color:#86efac;font-weight:700;">fetch*()</div>
+                            <div style="color:#6b7280;font-size:1.2rem;">→</div>
+                            <div style="background:#1e3a5f;border:1px solid #3b82f6;border-radius:0.4rem;padding:0.5rem 1rem;color:#93c5fd;font-weight:700;">Python data (tuples/lists)</div>
+                        </div>
+                        <div style="margin-top:1rem;color:#86efac;font-size:0.78rem;">
+                            ✅ For DML (INSERT/UPDATE/DELETE): call <span style="color:#fde68a;">mydb.commit()</span> after execute()<br>
+                            ✅ Always close: <span style="color:#fde68a;">mycursor.close()</span> then <span style="color:#fde68a;">mydb.close()</span>
+                        </div>
+                    </div>
+
+                    <!-- executemany -->
+                    <h3 style="margin-top:2rem;">7.2 <code>executemany()</code> — Inserting Multiple Rows <span style="background:#7f1d1d;color:#fca5a5;font-size:0.65rem;padding:2px 6px;border-radius:9999px;font-weight:700;margin-left:6px;">Board 2023</span></h3>
+                    <p><code>executemany(sql, list_of_tuples)</code> executes the same SQL statement for each tuple in a list. Much more efficient than calling <code>execute()</code> in a loop.</p>
+                    <pre><code>import mysql.connector
+mydb = mysql.connector.connect(host="localhost", user="root",
+                                password="1234", database="school")
+mycursor = mydb.cursor()
+
+sql = "INSERT INTO student (roll_no, name, marks) VALUES (%s, %s, %s)"
+students = [
+    (101, "Aarya", 92),
+    (102, "Bharat", 88),
+    (103, "Chirag", 76),
+    (104, "Deepa", 95),
+]
+
+mycursor.executemany(sql, students)   # insert all 4 in one call
+mydb.commit()
+print(mycursor.rowcount, "records inserted.")
+# Output: 4 records inserted.
+mydb.close()</code></pre>
+
+                    <!-- rowcount -->
+                    <h3 style="margin-top:2rem;">7.3 <code>cursor.rowcount</code> — Number of Rows Affected <span style="background:#7f1d1d;color:#fca5a5;font-size:0.65rem;padding:2px 6px;border-radius:9999px;font-weight:700;margin-left:6px;">Board</span></h3>
+                    <p>After any DML statement (<code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>), <code>cursor.rowcount</code> returns an integer indicating how many rows were affected.</p>
+                    <pre><code>mycursor.execute("UPDATE student SET marks = marks + 5 WHERE marks < 40")
+mydb.commit()
+print(mycursor.rowcount, "student(s) updated.")
+
+mycursor.execute("DELETE FROM student WHERE roll_no = 110")
+mydb.commit()
+print(mycursor.rowcount, "record(s) deleted.")
+# rowcount = 0 if no rows matched</code></pre>
+
+                    <!-- cursor.description -->
+                    <h3 style="margin-top:2rem;">7.4 <code>cursor.description</code> — Column Metadata</h3>
+                    <p>After executing a SELECT query, <code>cursor.description</code> returns a tuple of 7-item tuples describing each column. The first item of each inner tuple is the <strong>column name</strong>.</p>
+                    <pre><code>mycursor.execute("SELECT roll_no, name, marks FROM student LIMIT 1")
+
+# Print column names from description
+col_names = [desc[0] for desc in mycursor.description]
+print("Columns:", col_names)
+# Output: Columns: ['roll_no', 'name', 'marks']
+
+# Print each row with its column name
+for row in mycursor.fetchall():
+    for name, value in zip(col_names, row):
+        print(f"  {name}: {value}")</code></pre>
+
+                    <!-- Exception table -->
+                    <h3 style="margin-top:2rem;">7.5 Common Exceptions in Python-MySQL</h3>
+                    <table>
+                        <thead><tr><th>Exception</th><th>Cause</th><th>How to fix</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>InterfaceError</code></td><td>Connection failed (wrong host/port)</td><td>Check host, port, MySQL server running?</td></tr>
+                            <tr><td><code>ProgrammingError</code></td><td>SQL syntax error or table not found</td><td>Check your SQL query string</td></tr>
+                            <tr><td><code>OperationalError</code></td><td>Wrong credentials or database not found</td><td>Check username, password, database name</td></tr>
+                            <tr><td><code>IntegrityError</code></td><td>Duplicate primary key or constraint violation</td><td>Check for duplicate data before insert</td></tr>
+                            <tr><td><code>DataError</code></td><td>Wrong data type for column</td><td>Verify data types match table schema</td></tr>
+                        </tbody>
+                    </table>
+                    <pre><code>import mysql.connector
+from mysql.connector import Error
+
+mydb = None        # set first, so finally works even if connect() fails
+mycursor = None
+try:
+    mydb = mysql.connector.connect(host="localhost", user="root",
+                                    password="1234", database="school")
+    mycursor = mydb.cursor()
+    mycursor.execute("SELECT * FROM student")
+    for row in mycursor.fetchall():
+        print(row)
+except Error as e:
+    print(f"MySQL Error: {e}")
+finally:
+    if mycursor: mycursor.close()
+    if mydb and mydb.is_connected(): mydb.close()</code></pre>
+
+                    <!-- autocommit note -->
+                    <h3 style="margin-top:2rem;">7.6 <code>autocommit</code> — Why You Must Call <code>commit()</code></h3>
+                    <p>By default, <code>mysql.connector</code> sets <code>autocommit = False</code>. This means DML changes (<code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>) are held in a transaction until you explicitly call <code>mydb.commit()</code>. DDL statements (<code>CREATE</code>, <code>DROP</code>) are auto-committed automatically by MySQL.</p>
+                    <table>
+                        <thead><tr><th>Statement type</th><th>Requires commit()?</th><th>Can be rolled back?</th></tr></thead>
+                        <tbody>
+                            <tr><td>INSERT / UPDATE / DELETE (DML)</td><td style="color:#86efac;font-weight:700;">Yes — call mydb.commit()</td><td style="color:#86efac;">Yes (before commit)</td></tr>
+                            <tr><td>CREATE / DROP / ALTER (DDL)</td><td style="color:#fde68a;">Auto-committed by MySQL</td><td style="color:#f87171;">No</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section id="sec7" class="content-section content-block">
+                    <h2>CBSE-Oriented Practice Questions</h2>
+                    <p>Targeted practice questions similar to those in your board examinations.</p>
+                    
+                    <h3>Short Answer Questions (1-2 Marks)</h3>
+                    <ol class="list-decimal list-inside space-y-4">
+                        <li id="q-pys-1">What is the role of the mysql.connector module in Python? <div class="answer">It acts as a driver or translator, providing the necessary tools for a Python script to connect to and communicate with a MySQL database.</div></li>
+                        <li id="q-pys-2">Differentiate between the fetchone() and fetchall() methods. <div class="answer"><code>fetchone()</code> retrieves the next single row from a query result, while <code>fetchall()</code> retrieves all remaining rows as a list of tuples.</div></li>
+                        <li id="q-pys-3">Why is the connection.commit() method essential after an UPDATE statement? <div class="answer">It is essential to make the changes permanent. Without it, the changes made by the UPDATE statement exist only in a temporary state and will be lost.</div></li>
+                        <li id="q-pys-4">What is a cursor in the context of Python-SQL connectivity? <div class="answer">A cursor is an object created from the connection that allows you to execute SQL queries and manage the results of those queries.</div></li>
+                        <li id="q-pys-8">Write the statement to connect to the MySQL database <code>SCHOOL</code> on localhost with user name <code>root</code> and password <code>tiger</code>, storing the connection in <code>con</code>. <div class="answer"><pre><code>con = mysql.connector.connect(host="localhost", user="root",
+                              password="tiger", database="SCHOOL")</code></pre></div></li>
+                        <li id="q-pys-9">Which method of the connection object tells whether the connection was established successfully? <div class="answer"><code>is_connected()</code> — it returns <code>True</code> if the connection to the MySQL server is active, otherwise <code>False</code>.</div></li>
+                        <li id="q-pys-10">What does the <code>rowcount</code> attribute of a cursor give? <div class="answer">After INSERT, UPDATE or DELETE it gives the number of rows affected by the statement. After a SELECT it gives the number of rows fetched so far (e.g. all rows after <code>fetchall()</code>).</div></li>
+                        <li id="q-pys-11">In <code>mycursor.execute("DELETE FROM STUDENT WHERE RollNo = %s", (rno,))</code>, why is a comma written after <code>rno</code>? <div class="answer">The values for the placeholders must be passed as a tuple. <code>(rno)</code> is just the value <code>rno</code> in brackets; <code>(rno,)</code> is a one-element tuple.</div></li>
+                    </ol>
+
+                    <h3>Find the Error / Debug the Code (2-3 Marks)</h3>
+                    <ol class="list-decimal list-inside space-y-4">
+                        <li id="q-pys-5">Riya wrote the following code to add a new student, but when she checks the table in MySQL, the record is not there. Find the error.
+<pre><code>import mysql.connector
+mydb = mysql.connector.connect(host="localhost", user="root",
+                               password="1234", database="school")
+mycursor = mydb.cursor()
+sql = "INSERT INTO student (roll_no, name, marks) VALUES (%s, %s, %s)"
+mycursor.execute(sql, (105, "Riya", 91))
+mydb.close()</code></pre>
+                            <div class="answer">Riya's code is missing <code>mydb.commit()</code> after <code>execute()</code> (before closing the connection). Without <code>commit()</code>, the INSERT is not saved permanently and is lost when the connection closes.</div></li>
+                        <li id="q-pys-6">The following code should display the details of the product whose name is stored in <code>p_name</code>, but it raises an error. Find and correct it.
+<pre><code>p_name = input("Enter product name: ")
+mycursor.execute("SELECT * FROM PRODUCT WHERE PName = p_name")
+for row in mycursor.fetchall():
+    print(row)</code></pre>
+                            <div class="answer">The error is in the <code>execute()</code> line. <code>p_name</code> is written inside the query string, so MySQL treats it as a column name and raises <em>Unknown column 'p_name' in 'where clause'</em>. The value of the variable must be passed into the query, either with a parameterized query (recommended):<br><code>mycursor.execute("SELECT * FROM PRODUCT WHERE PName = %s", (p_name,))</code><br>or with string formatting (as seen in CBSE papers):<br><code>mycursor.execute("SELECT * FROM PRODUCT WHERE PName = '{}'".format(p_name))</code></div></li>
+                    </ol>
+
+                    <h3 id="q-pys-7">Predict the Output Questions (2-3 Marks)</h3>
+                    <p>The table <code>PRODUCT</code> contains:</p>
+                    <pre><code>PID | PName    | Brand    | Price
+----+----------+----------+--------
+ 1  | Keyboard | Logitech | 1200.5
+ 2  | Monitor  | Dell     | 8999.0
+ 3  | Webcam   | Logitech | 4500.0
+ 4  | Mouse    | HP       |  650.0</code></pre>
+                    <p>(<code>Price</code> is a FLOAT column.) What will be the output of the following code?</p>
+                    <pre><code>mycursor.execute("SELECT PName, Price FROM PRODUCT WHERE Brand = 'Logitech'")
+data = mycursor.fetchall()
+for row in data:
+    print(row[0], "-", row[1])</code></pre>
+                    <div class="answer">Output:<pre><code>Keyboard - 1200.5
+Webcam - 4500.0</code></pre>The query selects only the name and price of products whose Brand is 'Logitech'. <code>fetchall()</code> returns them as a list of tuples, and each tuple is printed as <code>row[0] - row[1]</code>.</div>
+
+                    <h3>Application-Based Questions (4-5 Marks)</h3>
+                    <p>These questions require writing Python functions or full programs to interact with the database, as demonstrated in the mini-project section.</p>
+                    <ol class="list-decimal list-inside space-y-6">
+                        <li id="q-pys-12">Table <code>STUDENT(RollNo, Name, Class, Marks)</code> is stored in the database <code>SCHOOL</code> (host: localhost, user: root, password: tiger). Write a function <code>AddAndDisplay()</code> that reads the details of one student from the user, inserts the record into STUDENT, and then displays all students who scored more than 75 marks.
+<pre><code>import mysql.connector
+
+def AddAndDisplay():
+    mydb = mysql.connector.connect(host="localhost", user="root",
+                                   password="tiger", database="SCHOOL")
+    mycursor = mydb.cursor()
+    rno = int(input("Enter roll number: "))
+    name = input("Enter name: ")
+    cls = int(input("Enter class: "))
+    marks = float(input("Enter marks: "))
+    sql = "INSERT INTO STUDENT VALUES (%s, %s, %s, %s)"
+    mycursor.execute(sql, (rno, name, cls, marks))
+    mydb.commit()
+    mycursor.execute("SELECT * FROM STUDENT WHERE Marks &gt; 75")
+    for row in mycursor.fetchall():
+        print(row)
+    mydb.close()
+
+AddAndDisplay()</code></pre>
+                            <div class="answer"><strong>Explanation:</strong> <code>commit()</code> is called after the INSERT so the new record is saved before it is read back. The <code>%s</code> placeholders are filled by the tuple passed to <code>execute()</code>.</div></li>
+                        <li id="q-pys-13">Table <code>ITEMS(Ino, Iname, Price, Qty)</code> is stored in the database <code>STORE</code> (user root, password tiger). Write a function <code>ShowCostly()</code> to display the name and price of every item costing more than ₹500, followed by the number of such items.
+<pre><code>import mysql.connector
+
+def ShowCostly():
+    mydb = mysql.connector.connect(host="localhost", user="root",
+                                   password="tiger", database="STORE")
+    mycursor = mydb.cursor()
+    mycursor.execute("SELECT Iname, Price FROM ITEMS WHERE Price &gt; 500")
+    data = mycursor.fetchall()
+    for row in data:
+        print(row[0], ":", row[1])
+    print("Number of costly items:", len(data))
+    mydb.close()</code></pre>
+                            <div class="answer"><strong>Explanation:</strong> <code>fetchall()</code> returns a list of tuples, so <code>len(data)</code> gives the number of rows. After <code>fetchall()</code>, <code>mycursor.rowcount</code> would also give this count. No <code>commit()</code> is needed because SELECT does not change the table.</div></li>
+                        <li id="q-pys-14">Table <code>PRODUCT(Pid, Pname, Category, Price)</code> is stored in the database <code>SHOP</code>. Write a function <code>UpdatePrice(cat, pct)</code> that increases the price of every product of category <code>cat</code> by <code>pct</code> percent, saves the change, and displays how many records were updated.
+<pre><code>import mysql.connector
+
+def UpdatePrice(cat, pct):
+    mydb = mysql.connector.connect(host="localhost", user="root",
+                                   password="tiger", database="SHOP")
+    mycursor = mydb.cursor()
+    sql = "UPDATE PRODUCT SET Price = Price + Price * %s / 100 WHERE Category = %s"
+    mycursor.execute(sql, (pct, cat))
+    mydb.commit()
+    print(mycursor.rowcount, "record(s) updated")
+    mydb.close()</code></pre>
+                            <div class="answer"><strong>Explanation:</strong> For example, <code>UpdatePrice("Computer", 10)</code> raises a ₹500 mouse to ₹550. <code>rowcount</code> holds the number of rows changed by the last UPDATE, and <code>commit()</code> makes the change permanent.</div></li>
+                        <li id="q-pys-15">Write a function <code>DeleteStudent()</code> that accepts a roll number from the user and deletes that student from the STUDENT table of database <code>SCHOOL</code>. If no student has that roll number, display "No such record".
+<pre><code>import mysql.connector
+
+def DeleteStudent():
+    mydb = mysql.connector.connect(host="localhost", user="root",
+                                   password="tiger", database="SCHOOL")
+    mycursor = mydb.cursor()
+    rno = int(input("Enter roll number to delete: "))
+    mycursor.execute("DELETE FROM STUDENT WHERE RollNo = %s", (rno,))
+    if mycursor.rowcount == 0:
+        print("No such record")
+    else:
+        mydb.commit()
+        print("Record deleted")
+    mydb.close()</code></pre>
+                            <div class="answer"><strong>Explanation:</strong> The parameter is written as <code>(rno,)</code> — the comma makes it a one-element tuple, which <code>execute()</code> needs. If DELETE matched no row, <code>rowcount</code> is 0.</div></li>
+                        <li id="q-pys-16">Table <code>BOOK(BookID, Title, Author, Price)</code> is stored in the database <code>LIBRARY</code>. Write a function <code>SearchBook()</code> that accepts a Book ID from the user and displays the title, author and price of that book, or "Book not found" if it does not exist.
+<pre><code>import mysql.connector
+
+def SearchBook():
+    mydb = mysql.connector.connect(host="localhost", user="root",
+                                   password="tiger", database="LIBRARY")
+    mycursor = mydb.cursor()
+    bid = int(input("Enter Book ID: "))
+    mycursor.execute("SELECT Title, Author, Price FROM BOOK WHERE BookID = %s", (bid,))
+    data = mycursor.fetchall()
+    if len(data) == 0:
+        print("Book not found")
+    else:
+        title, author, price = data[0]
+        print("Title:", title, "| Author:", author, "| Price:", price)
+    mydb.close()</code></pre>
+                            <div class="answer"><strong>Explanation:</strong> A parameterized query (<code>%s</code>) is used instead of joining the user's input into the SQL string. The tuple returned for the row is unpacked into three variables.</div></li>
+                    </ol>
+                </section>
+
+            </main>
+        </div>
+        <footer class="text-center mt-12 text-sm text-gray-500">
+            <p>CBSE Class 12 Computer Science — Python–MySQL Connectivity</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.tab-link');
+            const contentSections = document.querySelectorAll('.content-section');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    tabs.forEach(t => t.classList.remove('active'));
+                    contentSections.forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    
+                    tab.classList.add('active');
+                    const targetId = tab.dataset.target;
+                    document.getElementById(targetId).classList.add('active');
+                    
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

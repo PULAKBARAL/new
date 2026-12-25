@@ -1,0 +1,51 @@
+<p>An attendance program divides the days present by the total number of working days. The formula can be correct, and the program can still stop with an error. This happens if the total is 0 or if the user types “ten”. With <strong>exception handling</strong> we plan what the program does when such an error comes.</p>
+<h2>Identify the kind of failure</h2>
+<p>A <strong>syntax error</strong> breaks a rule of the language, for example a missing colon. Python cannot understand the statement. A <strong>logical error</strong> gives a wrong result, but often the program does not stop. An <strong>exception</strong> is an error signal that comes while the program runs. It comes when Python cannot finish an operation normally. We also say that the operation <strong>raises</strong> an exception.</p>
+<table>
+<thead><tr><th scope="col">Operation</th><th scope="col">Exception</th><th scope="col">Why it fails</th></tr></thead>
+<tbody>
+<tr><td><code>int("ten")</code></td><td>ValueError</td><td><code>int()</code> accepts a string. But the text ten is not a whole number in digits.</td></tr>
+<tr><td><code>10 / 0</code></td><td>ZeroDivisionError</td><td>We cannot divide by zero.</td></tr>
+<tr><td><code>"10" + 2</code></td><td>TypeError</td><td>Python cannot add a string and an integer.</td></tr>
+<tr><td><code>[7, 8][2]</code></td><td>IndexError</td><td>The list has no item at index 2.</td></tr>
+<tr><td><code>{}["roll"]</code></td><td>KeyError</td><td>The dictionary has no such key.</td></tr>
+<tr><td>Reading a missing file in <code>r</code> mode</td><td>FileNotFoundError</td><td>There is no file with this path.</td></tr>
+</tbody>
+</table>
+<p>If the program stops with an exception, Python shows a <strong>traceback</strong>. It shows the lines where the program was. Look near the end first. There you find the type of the exception and a message. Then check that line and its values. Exception handling cannot correct a wrong formula.</p>
+<h2>How control moves</h2>
+<p>Put the operation that can fail inside a <code>try</code> block. If there is no exception, the try block runs to its end. The <code>except</code> blocks are skipped. An except block is also called a <strong>handler</strong>. If an exception comes, Python skips the rest of the try block. Then it runs the first except block that matches the exception. Python does not go back to the statement that failed.</p>
+<p>A <code>finally</code> block runs at the end in every case. It runs with or without an exception. It runs even if no except block matches. We use it for the last work, such as closing a file. If no except block matches, the finally block runs first. Then the exception goes to the <strong>caller</strong>, the part of the program that called this code. If no caller handles it, the program stops.</p>
+<table>
+<thead><tr><th scope="col">What happens</th><th scope="col">Path through the blocks</th></tr></thead>
+<tbody>
+<tr><td>No exception</td><td>try runs to its end → finally → next statements</td></tr>
+<tr><td>An exception with a matching except block</td><td>try stops early → matching except → finally → next statements</td></tr>
+<tr><td>An exception without a matching except block</td><td>try stops early → finally → the exception goes to the caller</td></tr>
+</tbody>
+</table>
+<h2>Trace three attendance records</h2>
+<p>The next program works with texts, as if they came from <code>input()</code>. The try block is inside the loop. So each record has its own try, and one bad record does not stop the next one. Python divides only after both calls of <code>int()</code> work.</p>
+<pre><code class="language-python">for present, days in [("18", "20"), ("ten", "20"), ("5", "0")]:
+    try:
+        percentage = int(present) * 100 / int(days)
+        print(percentage)
+    except ValueError:
+        print("Use whole numbers")
+    except ZeroDivisionError:
+        print("No working days")
+    finally:
+        print("Record checked")</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>90.0
+Record checked
+Use whole numbers
+Record checked
+No working days
+Record checked</samp></div>
+<p>In the first record all goes well: 18 × 100 / 20 is 90.0. In the second record <code>int("ten")</code> fails with a ValueError. In the third record both calls of <code>int()</code> work, but the division by 0 fails. These two records print no percentage. All three records print the last message, because finally always runs.</p>
+<h2>Decide what to handle</h2>
+<p>Some rules you can check yourself with <code>if</code>. For example, 25 days present out of 20 gives a number, but it is not possible. So after <code>int()</code>, check <code>0 &lt;= present &lt;= days</code>. Use an except block for other things. The user can type a text that is not a number, or a file can be missing.</p>
+<p>Put only a few statements in the try block. Write a separate except block for each kind of exception. Then each message can tell the user exactly what is wrong. Write a general handler, such as <code>except Exception:</code>, after the special ones. If it comes first, it catches the exceptions that you wanted to handle separately. For a file, use <code>with open(...)</code>. It closes the file when the block ends, even if the reading fails.</p>
+<aside class="learn-pitfall"><strong>Common mistake</strong><p>A message in finally means only that the try is over. It does not mean that the operation was successful. Do not write an except block that does nothing. It can hide a real mistake. Then later statements may have no result to work with.</p></aside>
+<h2>Quick revision</h2>
+<ul class="learn-summary"><li>Find the first expression that fails and the type of its exception.</li><li>After an exception, skip the other statements of the try block.</li><li>Choose the first except block that matches. Do not forget finally.</li><li>Use <code>if</code> to check data that looks correct but is not possible.</li></ul>

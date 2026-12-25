@@ -1,0 +1,761 @@
+{
+  "books": [
+    {
+      "book": "Class 11 Computer Science",
+      "expected": 232,
+      "imported": 232,
+      "duplicates": 0
+    },
+    {
+      "book": "Functions",
+      "expected": 113,
+      "imported": 113,
+      "duplicates": 0
+    },
+    {
+      "book": "Text Files",
+      "expected": 84,
+      "imported": 84,
+      "duplicates": 0
+    },
+    {
+      "book": "Binary and CSV Files",
+      "expected": 182,
+      "imported": 182,
+      "duplicates": 0
+    },
+    {
+      "book": "CSV Files",
+      "expected": 72,
+      "imported": 72,
+      "duplicates": 70
+    },
+    {
+      "book": "Stack",
+      "expected": 47,
+      "imported": 47,
+      "duplicates": 0
+    },
+    {
+      "book": "Computer Networks",
+      "expected": 74,
+      "imported": 74,
+      "duplicates": 0
+    },
+    {
+      "book": "Database Concepts and SQL",
+      "expected": 90,
+      "imported": 90,
+      "duplicates": 0
+    },
+    {
+      "book": "Python–MySQL",
+      "expected": 51,
+      "imported": 51,
+      "duplicates": 0
+    },
+    {
+      "book": "Exception Handling",
+      "expected": 55,
+      "imported": 55,
+      "duplicates": 0
+    },
+    {
+      "book": "Board Paper Pattern: Python",
+      "expected": 22,
+      "imported": 22,
+      "duplicates": 13
+    }
+  ],
+  "total_source": 1022,
+  "unique": 939,
+  "merges": [
+    {
+      "removed": "csv-q1",
+      "kept": "binary-csv-q83",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q2",
+      "kept": "binary-csv-q84",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q3",
+      "kept": "binary-csv-q85",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q4",
+      "kept": "binary-csv-q86",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q5",
+      "kept": "binary-csv-q87",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q6",
+      "kept": "binary-csv-q88",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q7",
+      "kept": "binary-csv-q89",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q8",
+      "kept": "binary-csv-q90",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q9",
+      "kept": "binary-csv-q91",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q10",
+      "kept": "binary-csv-q92",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q11",
+      "kept": "binary-csv-q93",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q12",
+      "kept": "binary-csv-q94",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q13",
+      "kept": "binary-csv-q95",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q14",
+      "kept": "binary-csv-q96",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q15",
+      "kept": "binary-csv-q98",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q16",
+      "kept": "binary-csv-q99",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q17",
+      "kept": "binary-csv-q100",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q18",
+      "kept": "binary-csv-q101",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q19",
+      "kept": "binary-csv-q102",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q20",
+      "kept": "binary-csv-q104",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q21",
+      "kept": "binary-csv-q105",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q22",
+      "kept": "binary-csv-q106",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q23",
+      "kept": "binary-csv-q107",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q24",
+      "kept": "binary-csv-q108",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q25",
+      "kept": "binary-csv-q109",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q26",
+      "kept": "binary-csv-q110",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q27",
+      "kept": "binary-csv-q111",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q28",
+      "kept": "binary-csv-q112",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q29",
+      "kept": "binary-csv-q113",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q30",
+      "kept": "binary-csv-q116",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q31",
+      "kept": "binary-csv-q117",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q32",
+      "kept": "binary-csv-q118",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q33",
+      "kept": "binary-csv-q119",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q34",
+      "kept": "binary-csv-q120",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q35",
+      "kept": "binary-csv-q121",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q36",
+      "kept": "binary-csv-q123",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q37",
+      "kept": "binary-csv-q124",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q38",
+      "kept": "binary-csv-q125",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q39",
+      "kept": "binary-csv-q126",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q40",
+      "kept": "binary-csv-q127",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q41",
+      "kept": "binary-csv-q128",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q42",
+      "kept": "binary-csv-q129",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q43",
+      "kept": "binary-csv-q132",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q44",
+      "kept": "binary-csv-q133",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q45",
+      "kept": "binary-csv-q134",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q46",
+      "kept": "binary-csv-q135",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q47",
+      "kept": "binary-csv-q136",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q48",
+      "kept": "binary-csv-q139",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q49",
+      "kept": "binary-csv-q140",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q50",
+      "kept": "binary-csv-q141",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q51",
+      "kept": "binary-csv-q142",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q52",
+      "kept": "binary-csv-q143",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q53",
+      "kept": "binary-csv-q144",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q54",
+      "kept": "binary-csv-q145",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q55",
+      "kept": "binary-csv-q146",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q56",
+      "kept": "binary-csv-q147",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q57",
+      "kept": "binary-csv-q148",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q58",
+      "kept": "binary-csv-q149",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q59",
+      "kept": "binary-csv-q150",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q60",
+      "kept": "binary-csv-q151",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q61",
+      "kept": "binary-csv-q152",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q62",
+      "kept": "binary-csv-q154",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q63",
+      "kept": "binary-csv-q155",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q64",
+      "kept": "binary-csv-q156",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q65",
+      "kept": "binary-csv-q157",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q66",
+      "kept": "binary-csv-q158",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q67",
+      "kept": "binary-csv-q159",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q68",
+      "kept": "binary-csv-q160",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q69",
+      "kept": "binary-csv-q178",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "csv-q70",
+      "kept": "binary-csv-q179",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "board-pattern-q1",
+      "kept": "class11-q12.1",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "board-pattern-q2",
+      "kept": "class11-q12.2",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "board-pattern-q3",
+      "kept": "class11-q12.3",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "board-pattern-q4",
+      "kept": "class11-q12.4",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "board-pattern-q5",
+      "kept": "class11-q12.5",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "board-pattern-q6",
+      "kept": "class11-q12.6",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "board-pattern-q7",
+      "kept": "class11-q12.7",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "board-pattern-q8",
+      "kept": "class11-q12.8",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "board-pattern-q9",
+      "kept": "class11-q12.9",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "board-pattern-q12",
+      "kept": "class11-q12.12",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "board-pattern-q13",
+      "kept": "functions-q88",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "board-pattern-q14",
+      "kept": "functions-q90",
+      "reason": "Equal normalized question; all answer variants preserved"
+    },
+    {
+      "removed": "board-pattern-q17",
+      "kept": "text-files-q79",
+      "reason": "Equal normalized question; all answer variants preserved"
+    }
+  ],
+  "issues": [
+    {
+      "id": "csv-q48",
+      "issue": "Same question, different explanation: both answers preserved",
+      "other": "binary-csv-q139"
+    },
+    {
+      "id": "csv-q67",
+      "issue": "Same question, different explanation: both answers preserved",
+      "other": "binary-csv-q159"
+    },
+    {
+      "id": "board-pattern-q1",
+      "issue": "Same question, different explanation: both answers preserved",
+      "other": "class11-q12.1"
+    },
+    {
+      "id": "board-pattern-q2",
+      "issue": "Same question, different explanation: both answers preserved",
+      "other": "class11-q12.2"
+    },
+    {
+      "id": "board-pattern-q3",
+      "issue": "Same question, different explanation: both answers preserved",
+      "other": "class11-q12.3"
+    },
+    {
+      "id": "board-pattern-q4",
+      "issue": "Same question, different explanation: both answers preserved",
+      "other": "class11-q12.4"
+    },
+    {
+      "id": "board-pattern-q5",
+      "issue": "Same question, different explanation: both answers preserved",
+      "other": "class11-q12.5"
+    },
+    {
+      "id": "board-pattern-q6",
+      "issue": "Same question, different explanation: both answers preserved",
+      "other": "class11-q12.6"
+    },
+    {
+      "id": "board-pattern-q7",
+      "issue": "Same question, different explanation: both answers preserved",
+      "other": "class11-q12.7"
+    },
+    {
+      "id": "board-pattern-q8",
+      "issue": "Same question, different explanation: both answers preserved",
+      "other": "class11-q12.8"
+    },
+    {
+      "id": "board-pattern-q12",
+      "issue": "Same question, different explanation: both answers preserved",
+      "other": "class11-q12.12"
+    },
+    {
+      "id": "board-pattern-q17",
+      "issue": "Same question, different explanation: both answers preserved",
+      "other": "text-files-q79"
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "class11-q3.8",
+      "src": "image/books/class11-q3.8-1.png",
+      "pdf": "CBSE_Class11_CS_QuestionBank.pdf",
+      "page": 15,
+      "rect_points": [
+        201,
+        98,
+        189,
+        229
+      ],
+      "dpi": 216,
+      "width": 567,
+      "height": 687,
+      "alt": "Even-or-odd flowchart: Start, read N, test N % 2 == 0; Yes prints Even, No prints Odd; both paths stop."
+    },
+    {
+      "id": "class11-q3.19",
+      "src": "image/books/class11-q3.19-1.png",
+      "pdf": "CBSE_Class11_CS_QuestionBank.pdf",
+      "page": 18,
+      "rect_points": [
+        153,
+        209,
+        289,
+        234
+      ],
+      "dpi": 216,
+      "width": 867,
+      "height": 702,
+      "alt": "Sum flowchart: Start, read N, initialise sum to 0 and i to 1; while i <= N add i to sum and increment i, then return to the test; otherwise print sum and stop."
+    },
+    {
+      "id": "networks-q54",
+      "src": "image/books/networks-q54-1.png",
+      "pdf": "CBSE_Class12_Computer_Networks.pdf",
+      "page": 17,
+      "rect_points": [
+        160,
+        543,
+        275,
+        74
+      ],
+      "dpi": 216,
+      "width": 825,
+      "height": 222,
+      "alt": "Bus topology: four PCs share a backbone with a terminator at each end."
+    },
+    {
+      "id": "networks-q54",
+      "src": "image/books/networks-q54-2.png",
+      "pdf": "CBSE_Class12_Computer_Networks.pdf",
+      "page": 17,
+      "rect_points": [
+        210,
+        650,
+        175,
+        97
+      ],
+      "dpi": 216,
+      "width": 525,
+      "height": 291,
+      "alt": "Star topology: five PCs connect directly to a central switch."
+    },
+    {
+      "id": "networks-q54",
+      "src": "image/books/networks-q54-3.png",
+      "pdf": "CBSE_Class12_Computer_Networks.pdf",
+      "page": 18,
+      "rect_points": [
+        163,
+        60,
+        268,
+        94
+      ],
+      "dpi": 216,
+      "width": 804,
+      "height": 282,
+      "alt": "Tree topology: a switch connects two hubs, each connecting three PCs."
+    },
+    {
+      "id": "networks-q60",
+      "src": "image/books/networks-q60-1.png",
+      "pdf": "CBSE_Class12_Computer_Networks.pdf",
+      "page": 19,
+      "rect_points": [
+        183,
+        618,
+        253,
+        124
+      ],
+      "dpi": 216,
+      "width": 759,
+      "height": 372,
+      "alt": "Sunrise University: ENGG server (120 PCs) connects ADMIN (30 PCs, 120 m, repeater), SCIENCE (45 PCs, 70 m) and LIBRARY (20 PCs, 80 m)."
+    },
+    {
+      "id": "networks-q61",
+      "src": "image/books/networks-q61-1.png",
+      "pdf": "CBSE_Class12_Computer_Networks.pdf",
+      "page": 20,
+      "rect_points": [
+        182,
+        495,
+        255,
+        110
+      ],
+      "dpi": 216,
+      "width": 765,
+      "height": 330,
+      "alt": "GreenLeaf Pharma: OFFICE server (60 PCs) connects PRODUCTION (25 PCs, 140 m, repeater) and STORES (10 PCs, 70 m)."
+    },
+    {
+      "id": "networks-q62",
+      "src": "image/books/networks-q62-1.png",
+      "pdf": "CBSE_Class12_Computer_Networks.pdf",
+      "page": 21,
+      "rect_points": [
+        183,
+        435,
+        253,
+        124
+      ],
+      "dpi": 216,
+      "width": 759,
+      "height": 372,
+      "alt": "Vidya Public School: LAB server (80 PCs) connects JUNIOR (15 PCs, 85 m), SENIOR (25 PCs, 60 m) and ADMIN (10 PCs, 110 m, repeater)."
+    },
+    {
+      "id": "networks-q63",
+      "src": "image/books/networks-q63-1.png",
+      "pdf": "CBSE_Class12_Computer_Networks.pdf",
+      "page": 22,
+      "rect_points": [
+        182,
+        402,
+        257,
+        124
+      ],
+      "dpi": 216,
+      "width": 771,
+      "height": 372,
+      "alt": "NorthStar Bank: SERVER ROOM (40 PCs) connects CASH (20 PCs, 55 m), LOANS (15 PCs, 105 m, repeater) and MANAGER (5 PCs, 60 m)."
+    },
+    {
+      "id": "networks-q64",
+      "src": "image/books/networks-q64-1.png",
+      "pdf": "CBSE_Class12_Computer_Networks.pdf",
+      "page": 23,
+      "rect_points": [
+        183,
+        370,
+        253,
+        122
+      ],
+      "dpi": 216,
+      "width": 759,
+      "height": 366,
+      "alt": "TechWave Software: DEV server (150 PCs) connects TEST (60 PCs, 80 m), HR (20 PCs, 130 m, repeater) and SUPPORT (45 PCs, 115 m, repeater)."
+    },
+    {
+      "id": "networks-q65",
+      "src": "image/books/networks-q65-1.png",
+      "pdf": "CBSE_Class12_Computer_Networks.pdf",
+      "page": 24,
+      "rect_points": [
+        183,
+        256,
+        253,
+        109
+      ],
+      "dpi": 216,
+      "width": 759,
+      "height": 327,
+      "alt": "City Municipal Office: TAX server (50 PCs) connects WATER (35 PCs, 75 m) and RECORDS (20 PCs, 120 m, repeater)."
+    },
+    {
+      "id": "networks-q70",
+      "src": "image/books/networks-q70-1.png",
+      "pdf": "CBSE_Class12_Computer_Networks.pdf",
+      "page": 26,
+      "rect_points": [
+        183,
+        469,
+        253,
+        124
+      ],
+      "dpi": 216,
+      "width": 759,
+      "height": 372,
+      "alt": "Himgiri Hospital: ADMIN server (70 PCs) connects OPD (40 PCs, 75 m), WARDS (25 PCs, 115 m, repeater) and LAB (15 PCs, 90 m)."
+    },
+    {
+      "id": "networks-q71",
+      "src": "image/books/networks-q71-1.png",
+      "pdf": "CBSE_Class12_Computer_Networks.pdf",
+      "page": 27,
+      "rect_points": [
+        183,
+        480,
+        253,
+        125
+      ],
+      "dpi": 216,
+      "width": 759,
+      "height": 375,
+      "alt": "Shiksha Kendra: SERVER (110 PCs) connects STUDIO (30 PCs, 120 m, repeater), EDIT (45 PCs, 70 m) and SALES (25 PCs, 95 m)."
+    }
+  ]
+}

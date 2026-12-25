@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>try{document.documentElement.dataset.theme=localStorage.getItem('dsa-theme')==='dark'?'dark':'light'}catch(e){}</script><noscript><style>details.answer[hidden],[data-panel][hidden]{display:block!important}</style></noscript><title>Backtracking and Branch and Bound | DAA | Pulak’s Study Hub</title><meta name="description" content="Backtracking and branch and bound: N queens, sum of subsets, graph colouring, 0/1 knapsack and TSP with bounds, state-space trees, C programs and exam questions."><link rel="canonical" href="https://pulakbaral.github.io/home/DAA/backtracking.html"><meta property="og:title" content="Backtracking and Branch and Bound | DAA | Pulak’s Study Hub"><meta property="og:description" content="Backtracking and branch and bound: N queens, sum of subsets, graph colouring, 0/1 knapsack and TSP with bounds, state-space trees, C programs and exam questions."><meta property="og:url" content="https://pulakbaral.github.io/home/DAA/backtracking.html"><meta name="theme-color" content="#116657"><link rel="icon" href="../DSA/assets/icon.svg" type="image/svg+xml"><link rel="preload" href="../DSA/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../DSA/assets/app.css?v=2146fad9"><script src="../DSA/assets/trace.js?v=2146fad9" defer></script><script src="../DSA/assets/algo-search.js?v=2146fad9" defer></script><script src="../DSA/assets/app.js?v=2146fad9" defer></script></head>
+<body data-chapter="backtracking" data-name="Backtracking and Branch and Bound" data-path="DAA/backtracking.html"><a class="skip" href="#main">Skip to the page text</a><header class="topbar"><div class="topline"><a class="brand" href="daa.html">Pulak’s Study Hub</a><nav class="mainnav" aria-label="Main"><a href="../DSA/dsa.html">DSA</a><a href="daa.html" aria-current="true">DAA</a><a href="mixed-test.html">Mixed test</a><a href="../DSA/revision.html">My revision</a></nav><details class="menu"><summary>Menu</summary><div class="menu-panel"><button type="button" id="theme">Dark screen</button><h2>Chapters: DAA</h2><a href="analysis.html">Analysis and Recurrences</a><a href="divide-and-conquer.html">Divide and Conquer</a><a href="greedy.html">Greedy Algorithms</a><a href="dynamic-programming.html">Dynamic Programming</a><a href="backtracking.html" aria-current=page>Backtracking and Branch and Bound</a><a href="string-matching.html">String Matching</a><a href="graph-algorithms.html">Graph Algorithms</a><a href="network-flow.html">Network Flow</a><a href="np-completeness.html">P, NP and NP-completeness</a><a href="approximation-and-randomised.html">Approximation and Randomised Algorithms</a><h2>All chapters</h2><a href="../DSA/compare.html">Compare all algorithms</a><a href="../DSA/programs.html">All C programs</a><a href="../DSA/course.html">Topics in your course</a><h2>Site</h2><a href="../index.html">All subjects</a></div></details></div></header>
+<main class="wrap" id="main" tabindex="-1"><p class="crumb"><a href="daa.html">DAA home</a> / Chapter 5</p><h1>Backtracking and Branch and Bound</h1><p class="meta">N-queens, subset sum, graph colouring, knapsack and TSP with bounds</p><p class="meta"><span class="chapter-count">30 questions</span> · 3 C programs · <a href="#sheet">One-page summary</a></p><nav class="tabs" role="tablist" aria-label="Parts of this chapter"><button type="button" role="tab" id="tab-learn" data-tab="learn" aria-controls="learn" aria-selected="true">Learn</button><button type="button" role="tab" id="tab-trace" data-tab="trace" aria-controls="trace" aria-selected="false">Trace</button><button type="button" role="tab" id="tab-program" data-tab="program" aria-controls="program" aria-selected="false">C code</button><button type="button" role="tab" id="tab-practise" data-tab="practise" aria-controls="practise" aria-selected="false">Practise</button><button type="button" role="tab" id="tab-test" data-tab="test" aria-controls="test" aria-selected="false">Test</button></nav><section class="panel" id="learn" data-panel="learn" role=tabpanel aria-labelledby=tab-learn><div class="start"><h2 id="start-here">Start here</h2><p>After this chapter you can:</p>
+<ul>
+<li>draw a state-space tree and say where it is cut</li>
+<li>solve N queens, sum of subsets and graph colouring with backtracking</li>
+<li>compute a bound and solve a small knapsack or TSP with branch and bound</li>
+<li>compare brute force, backtracking and branch and bound</li>
+</ul>
+<p><strong>You need before:</strong> recursion and the <a href="greedy.html#fractional">fractional knapsack</a>. <strong>Time:</strong> about 100 minutes for the lesson, 1 hour for the questions.</p>
+<div class="box"><b>What do Θ and O mean?</b><p><strong>Θ(1)</strong>: always the same few steps. <strong>Θ(n)</strong>: with two times more elements, about two times more steps. <strong>Θ(n<sup>2</sup>)</strong>: about four times more steps. <strong>O(n)</strong>: at most like Θ(n), perhaps fewer. <a href="../DSA/Introduction.html#big-o">More about it</a></p>
+</div>
+</div><details class="toc" open><summary>In this lesson</summary><ol><li><a href="#idea">The idea</a></li><li><a href="#tree">The state-space tree</a></li><li><a href="#queens">N queens</a></li><li><a href="#subsets">Sum of subsets</a></li><li><a href="#colouring">Graph colouring</a></li><li><a href="#bb">Branch and bound</a></li><li><a href="#bb-knapsack">0/1 knapsack with branch and bound</a></li><li><a href="#bb-tsp">TSP with branch and bound</a></li><li><a href="#compare">Compare the methods</a></li></ol></details><h2 id="idea">The idea</h2>
+<p>You walk in a maze. At each crossing you choose a way. When you come to a wall, you go back to the last crossing and take another way. You do not start again at the entrance. This is <strong>backtracking</strong>.</p>
+<p>Backtracking builds the answer step by step:</p>
+<ol>
+<li><strong>Choose</strong> one possibility for the next part.</li>
+<li><strong>Check</strong>: can this still become a solution? If not, do not go deeper.</li>
+<li><strong>Go deeper</strong> with the next part.</li>
+<li><strong>Go back</strong>: take the choice away and try the next possibility.</li>
+</ol>
+<pre class="pseudo" tabindex="0">SEARCH(part)
+  if part is complete
+      print the solution
+      return
+  for each possible choice x
+      if x is allowed here
+          add x to the part
+          SEARCH(part)
+          // backtrack
+          take x away</pre>
+<h2 id="tree">The state-space tree</h2>
+<p>All choices together form a tree, the <strong>state-space tree</strong>. The root is &quot;nothing is decided&quot;. Each edge is one choice. A path from the root to a leaf is one complete try.</p>
+<ul>
+<li><strong>Live node:</strong> a node whose children are not all made yet.</li>
+<li><strong>E-node:</strong> the live node whose children are made now (E = expanded).</li>
+<li><strong>Dead node:</strong> a node that we do not follow any more: it is finished or cut.</li>
+</ul>
+<p><strong>Brute force</strong> visits every leaf. <strong>Backtracking</strong> checks early. If a node cannot lead to a solution, we cut the whole subtree below it. This is called <strong>pruning</strong>.</p>
+<p>Backtracking walks through the tree in <strong>depth-first</strong> order. It needs only the memory for one path. In the worst case the time is still exponential.</p>
+<h2 id="queens">N queens</h2>
+<p><strong>Problem.</strong> Put n queens on an n × n board so that no two attack each other. Queens attack along the row, the column and both diagonals.</p>
+<p><strong>Choice:</strong> put one queen in each row. For row r choose a column c.</p>
+<p><strong>Check:</strong> for each queen in an earlier row i with column q[i]:</p>
+<ul>
+<li>same column: q[i] = c</li>
+<li>same diagonal: |q[i] - c| = r - i</li>
+</ul>
+<p>Some steps for n = 4: the first way ends in row 2, the second way ends in row 3, and the last picture is the first solution.</p>
+<p class="given"><b>Example.</b> n: 4 queens</p><p class="left-out">Some steps are left out here. You see all steps under <a href="#trace">Trace</a>.</p><ol class="steps"><li><p>Row 1, column 2: safe. We put a queen there.</p><div class="tv-tab" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">row</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead><tbody><tr><th scope="row" class="">0</th><td class="done">Q</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">1</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="done">Q</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">2</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">3</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr></tbody></table></div><p class="tv-kv"><span class=""><b>columns so far</b> = 0, 2</span> <span class=""><b>tries</b> = 4</span></p></li><li><p>Row 2 has no safe column. We go back (backtrack) and take the queen of row 1 away.</p><div class="tv-tab" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">row</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead><tbody><tr><th scope="row" class="">0</th><td class="done">Q</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">1</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">2</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">3</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr></tbody></table></div><p class="tv-kv"><span class=""><b>columns so far</b> = 0</span> <span class=""><b>tries</b> = 8</span></p></li><li><p>Row 2, column 1: safe. We put a queen there.</p><div class="tv-tab" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">row</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead><tbody><tr><th scope="row" class="">0</th><td class="done">Q</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">1</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="done">Q</td></tr><tr><th scope="row" class="">2</th><td class="">&nbsp;</td><td class="done">Q</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">3</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr></tbody></table></div><p class="tv-kv"><span class=""><b>columns so far</b> = 0, 3, 1</span> <span class=""><b>tries</b> = 11</span></p></li><li><p>Row 3 has no safe column. We go back (backtrack) and take the queen of row 2 away.</p><div class="tv-tab" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">row</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead><tbody><tr><th scope="row" class="">0</th><td class="done">Q</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">1</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="done">Q</td></tr><tr><th scope="row" class="">2</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">3</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr></tbody></table></div><p class="tv-kv"><span class=""><b>columns so far</b> = 0, 3</span> <span class=""><b>tries</b> = 15</span></p></li><li><p>All 4 queens stand safely. A solution: columns 1, 3, 0, 2. We needed 26 tries.</p><div class="tv-tab" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">row</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead><tbody><tr><th scope="row" class="">0</th><td class="">&nbsp;</td><td class="done">Q</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">1</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="done">Q</td></tr><tr><th scope="row" class="">2</th><td class="done">Q</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">3</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="done">Q</td><td class="">&nbsp;</td></tr></tbody></table></div><p class="tv-kv"><span class=""><b>columns so far</b> = 1, 3, 0, 2</span> <span class=""><b>tries</b> = 26</span></p></li></ol>
+<p>For n = 4 there are 4<sup>4</sup> = 256 ways to put one queen in each row. Backtracking finds the first solution after 26 tries. There are 2 solutions for n = 4, no solution for n = 2 and n = 3, and 92 solutions for n = 8.</p>
+<h2 id="subsets">Sum of subsets</h2>
+<p><strong>Problem.</strong> Given n positive numbers and a number d. Find all subsets with the sum d.</p>
+<p><strong>Choice:</strong> for each number: take it or leave it. The tree is binary and has 2<sup>n</sup> leaves.</p>
+<p>First <strong>sort</strong> the numbers from small to large. Let s be the sum so far and r the sum of the numbers that are left. Two checks cut the tree:</p>
+<ol>
+<li>s + (next number) &gt; d: the next number is too large, and all later ones are at least as large. Cut.</li>
+<li>s + r &lt; d: even all numbers that are left are not enough. Cut.</li>
+</ol>
+<p class="given"><b>Example.</b> Numbers: 3 5 6 7; Wanted sum: 15</p><p class="left-out">Some steps are left out here. You see all steps under <a href="#trace">Trace</a>.</p><ol class="steps"><li><p>Take 3. The sum is 3.</p><div class="tv-arr" role="img" aria-label="3, 5, 6, 7"><span class="tv-cells"><span class="tv-c done"><small>0</small><b>3</b><i></i></span><span class="tv-c "><small>1</small><b>5</b><i></i></span><span class="tv-c "><small>2</small><b>6</b><i></i></span><span class="tv-c "><small>3</small><b>7</b><i></i></span></span></div><p class="tv-kv"><span class=""><b>sum so far</b> = 3</span> <span class=""><b>rest of the numbers</b> = 18</span> <span class=""><b>wanted</b> = 15</span></p></li><li><p>Take 5. The sum is 8.</p><div class="tv-arr" role="img" aria-label="3, 5, 6, 7"><span class="tv-cells"><span class="tv-c done"><small>0</small><b>3</b><i></i></span><span class="tv-c done"><small>1</small><b>5</b><i></i></span><span class="tv-c "><small>2</small><b>6</b><i></i></span><span class="tv-c "><small>3</small><b>7</b><i></i></span></span></div><p class="tv-kv"><span class=""><b>sum so far</b> = 8</span> <span class=""><b>rest of the numbers</b> = 13</span> <span class=""><b>wanted</b> = 15</span></p></li><li><p>Take 6. The sum is 14.</p><div class="tv-arr" role="img" aria-label="3, 5, 6, 7"><span class="tv-cells"><span class="tv-c done"><small>0</small><b>3</b><i></i></span><span class="tv-c done"><small>1</small><b>5</b><i></i></span><span class="tv-c done"><small>2</small><b>6</b><i></i></span><span class="tv-c "><small>3</small><b>7</b><i></i></span></span></div><p class="tv-kv"><span class=""><b>sum so far</b> = 14</span> <span class=""><b>rest of the numbers</b> = 7</span> <span class=""><b>wanted</b> = 15</span></p></li><li><p>14 + 7 = 21 is more than 15. All other numbers are at least as large: cut this branch.</p><div class="tv-arr" role="img" aria-label="3, 5, 6, 7"><span class="tv-cells"><span class="tv-c done"><small>0</small><b>3</b><i></i></span><span class="tv-c done"><small>1</small><b>5</b><i></i></span><span class="tv-c done"><small>2</small><b>6</b><i></i></span><span class="tv-c bad"><small>3</small><b>7</b><i></i></span></span></div><p class="tv-kv"><span class=""><b>sum so far</b> = 14</span> <span class=""><b>rest of the numbers</b> = 7</span> <span class=""><b>wanted</b> = 15</span></p></li><li><p>Finished. One solution: {3, 5, 7}.</p><div class="tv-arr" role="img" aria-label="3, 5, 6, 7"><span class="tv-cells"><span class="tv-c "><small>0</small><b>3</b><i></i></span><span class="tv-c "><small>1</small><b>5</b><i></i></span><span class="tv-c "><small>2</small><b>6</b><i></i></span><span class="tv-c "><small>3</small><b>7</b><i></i></span></span></div><p class="tv-kv"><span class=""><b>solutions</b> = 1</span> <span class=""><b>nodes of the tree</b> = 15</span> <span class=""><b>all possible subsets</b> = 16</span></p></li></ol>
+<h2 id="colouring">Graph colouring</h2>
+<p><strong>Problem.</strong> Give each vertex of a graph one of m colours. Two neighbours must have different colours. Uses: exam time tables (vertices = exams, edge = one student has both, colour = time slot) and maps.</p>
+<p><strong>Choice:</strong> for the next vertex choose a colour from 1 to m. <strong>Check:</strong> no neighbour has this colour.</p>
+<figure><div class="tv-svg"><svg viewBox="0 0 320 230" role="img" aria-label="Graph. Edges: A-B, A-C, B-C, B-D, C-D" style="max-width:420px;min-width:269px"><path class="ge " d="M160.0 28.0Q223.0 68.5 286.0 109.0"/><path class="ge " d="M160.0 28.0Q160.0 109.0 160.0 190.0"/><path class="ge " d="M286.0 109.0Q223.0 149.5 160.0 190.0"/><path class="ge " d="M286.0 109.0Q160.0 109.0 34.0 109.0"/><path class="ge " d="M160.0 190.0Q97.0 149.5 34.0 109.0"/><g class="tn cur"><circle cx="160.0" cy="28.0" r="16"/><text x="160.0" y="33.0">A</text><text class="note" x="160.0" y="58.0">colour 1</text></g><g class="tn cmp"><circle cx="286.0" cy="109.0" r="16"/><text x="286.0" y="114.0">B</text><text class="note" x="286.0" y="139.0">colour 2</text></g><g class="tn done"><circle cx="160.0" cy="190.0" r="16"/><text x="160.0" y="195.0">C</text><text class="note" x="160.0" y="220.0">colour 3</text></g><g class="tn cur"><circle cx="34.0" cy="109.0" r="16"/><text x="34.0" y="114.0">D</text><text class="note" x="34.0" y="139.0">colour 1</text></g></svg></div><figcaption>Three colours are enough. A, B and C form a triangle, so two colours are not enough.</figcaption></figure>
+<p>The tree has at most m<sup>n</sup> leaves. The smallest m that works is the <strong>chromatic number</strong> of the graph. With m = 2 there is a fast test (the graph must have no cycle of odd length). For m ≥ 3 the problem is NP-complete.</p>
+<p><strong>Hamiltonian cycle</strong> works in the same way: a round trip that visits every vertex exactly once. Choice: the next vertex. Check: there is an edge, and the vertex is not used yet. At the end there must be an edge back to the start.</p>
+<h2 id="bb">Branch and bound</h2>
+<p>Backtracking answers &quot;is there a solution?&quot; or &quot;find all solutions&quot;. <strong>Branch and bound</strong> is for problems that ask for the <strong>best</strong> solution.</p>
+<p>For each node we compute a <strong>bound</strong>: a value that no solution below this node can beat.</p>
+<ul>
+<li>Maximum problem: the bound is an <strong>upper</strong> bound. Cut the node if bound ≤ best value so far.</li>
+<li>Minimum problem: the bound is a <strong>lower</strong> bound. Cut the node if bound ≥ best value so far.</li>
+</ul>
+<p>The order in which we take the live nodes:</p>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Which node is next?</th>
+<th>Memory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FIFO</td>
+<td>the oldest one (a queue, breadth-first)</td>
+<td>large</td>
+</tr>
+<tr>
+<td>LIFO</td>
+<td>the newest one (a stack, depth-first)</td>
+<td>small</td>
+</tr>
+<tr>
+<td>Best first (least cost, LC)</td>
+<td>the one with the best bound (a priority queue)</td>
+<td>large, but often few nodes</td>
+</tr>
+</tbody>
+</table></div>
+<p>A good bound is close to the true value and easy to compute.</p>
+<h2 id="bb-knapsack">0/1 knapsack with branch and bound</h2>
+<p>Sort the items by value per weight. <strong>Bound of a node</strong> = value so far + the value of the <strong>fractional</strong> knapsack for the rest of the items and the rest of the room. Parts of items are allowed there, so this value is never smaller than the best 0/1 value.</p>
+<p>Example: W = 15 and the items A (45, 3), B (30, 5), C (40, 8), D (12, 4) as (value, weight). Bound of the root: take A and B (value 75, weight 8), 7 is free, take 7/8 of C: 75 + 35 = <strong>110</strong>.</p>
+<figure><div class="tv-tab" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">Node</th><th scope="col">Decision</th><th scope="col">Value</th><th scope="col">Weight</th><th scope="col">Bound</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row" class="">1</th><td class="">start</td><td class="">0</td><td class="">0</td><td class="">110</td><td class="">expanded</td></tr><tr><th scope="row" class="">2</th><td class="">A</td><td class="">45</td><td class="">3</td><td class="">110</td><td class="">expanded</td></tr><tr><th scope="row" class="">3</th><td class="">not A</td><td class="">0</td><td class="">0</td><td class="">76</td><td class="">cut</td></tr><tr><th scope="row" class="">4</th><td class="">A, B</td><td class="">75</td><td class="">8</td><td class="">110</td><td class="">expanded</td></tr><tr><th scope="row" class="">5</th><td class="">A, not B</td><td class="">45</td><td class="">3</td><td class="">97</td><td class="">expanded</td></tr><tr><th scope="row" class="">6</th><td class="">A, B, C</td><td class="">–</td><td class="">16</td><td class="">–</td><td class="">too heavy</td></tr><tr><th scope="row" class="">7</th><td class="">A, B, not C</td><td class="">75</td><td class="">8</td><td class="">87</td><td class="">cut</td></tr><tr><th scope="row" class="">8</th><td class="">A, not B, C</td><td class="">85</td><td class="">11</td><td class="">97</td><td class="">expanded</td></tr><tr><th scope="row" class="">9</th><td class="">A, not B, not C</td><td class="">45</td><td class="">3</td><td class="">57</td><td class="">cut</td></tr><tr><th scope="row" class="">10</th><td class="">A, not B, C, D</td><td class="">97</td><td class="">15</td><td class="">97</td><td class="">leaf</td></tr><tr><th scope="row" class="">11</th><td class="">A, not B, C, not D</td><td class="">85</td><td class="">11</td><td class="">85</td><td class="">leaf</td></tr></tbody></table></div><p class="tv-kv"><span class=""><b>best value so far</b> = 97</span></p><figcaption>Best first. The best value is 97 with A, C and D. We made 11 nodes, not 31.</figcaption></figure>
+<h2 id="bb-tsp">TSP with branch and bound</h2>
+<p><strong>Lower bound with a reduced matrix.</strong> Each city must be left once and entered once. So every tour uses one number of each row and one number of each column. Subtract the smallest number of each row from the row, and then the smallest number of each column from the column. The sum of all subtracted numbers is a <strong>lower bound</strong> for every tour.</p>
+<p>When we go from i to j:</p>
+<ol>
+<li>Set row i and column j to ∞. Set the cell (j, 0) to ∞ if there are still other cities.</li>
+<li>Reduce the new matrix again.</li>
+<li>New bound = old bound + reduced cell (i, j) + new reduction.</li>
+</ol>
+<p>Always expand the node with the smallest bound.</p>
+<p>Example with 4 cities, 0 to 3. The number in row i and column j is the distance from i to j.</p>
+<ol class="steps"><li><p>We start in city 0. A way from a city to itself gets ∞.</p><div class="tv-tab" tabindex="0" role="group" aria-label="Distances"><table><caption>Distances</caption><thead><tr><td></td><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead><tbody><tr><th scope="row" class="">0</th><td class="">∞</td><td class="">8</td><td class="">5</td><td class="">11</td></tr><tr><th scope="row" class="">1</th><td class="">8</td><td class="">∞</td><td class="">9</td><td class="">4</td></tr><tr><th scope="row" class="">2</th><td class="">5</td><td class="">9</td><td class="">∞</td><td class="">7</td></tr><tr><th scope="row" class="">3</th><td class="">11</td><td class="">4</td><td class="">7</td><td class="">∞</td></tr></tbody></table></div></li><li><p>Reduce the matrix: subtract the smallest number of each row, then of each column, so that each has a 0. row 0 − 5, row 1 − 4, row 2 − 5, row 3 − 4. The sum is 18. Every tour costs at least 18.</p><div class="tv-tab" tabindex="0" role="group" aria-label="Reduced matrix of node 1"><table><caption>Reduced matrix of node 1</caption><thead><tr><td></td><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead><tbody><tr><th scope="row" class="">0</th><td class="">∞</td><td class="">3</td><td class="">0</td><td class="">6</td></tr><tr><th scope="row" class="">1</th><td class="">4</td><td class="">∞</td><td class="">5</td><td class="">0</td></tr><tr><th scope="row" class="">2</th><td class="">0</td><td class="">4</td><td class="">∞</td><td class="">2</td></tr><tr><th scope="row" class="">3</th><td class="">7</td><td class="">0</td><td class="">3</td><td class="">∞</td></tr></tbody></table></div><div class="tv-tab" tabindex="0" role="group" aria-label="Nodes"><table><caption>Nodes</caption><thead><tr><th scope="col">Node</th><th scope="col">Way</th><th scope="col">Bound</th><th scope="col">State</th></tr></thead><tbody><tr><th scope="row" class="">1</th><td class="">0</td><td class="cur">18</td><td class="">open</td></tr></tbody></table></div></li><li><p>From node 1 go 0 → 1: bound = 18 + 3 (cell 0,1) + 3 (new reduction: row 3 − 3) = 24.</p><div class="tv-tab" tabindex="0" role="group" aria-label="Reduced matrix of node 2"><table><caption>Reduced matrix of node 2</caption><thead><tr><td></td><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead><tbody><tr><th scope="row" class="">0</th><td class="">∞</td><td class="">∞</td><td class="">∞</td><td class="">∞</td></tr><tr><th scope="row" class="">1</th><td class="">∞</td><td class="">∞</td><td class="">5</td><td class="">0</td></tr><tr><th scope="row" class="">2</th><td class="">0</td><td class="">∞</td><td class="">∞</td><td class="">2</td></tr><tr><th scope="row" class="">3</th><td class="">4</td><td class="">∞</td><td class="">0</td><td class="">∞</td></tr></tbody></table></div><div class="tv-tab" tabindex="0" role="group" aria-label="Nodes"><table><caption>Nodes</caption><thead><tr><th scope="col">Node</th><th scope="col">Way</th><th scope="col">Bound</th><th scope="col">State</th></tr></thead><tbody><tr><th scope="row" class="">1</th><td class="">0</td><td class="">18</td><td class="">expanded</td></tr><tr><th scope="row" class="">2</th><td class="">0 → 1</td><td class="cur">24</td><td class="">open</td></tr></tbody></table></div></li><li><p>From node 1 go 0 → 2: bound = 18 + 0 (cell 0,2) + 6 (new reduction: row 2 − 2, column 0 − 4) = 24.</p><div class="tv-tab" tabindex="0" role="group" aria-label="Reduced matrix of node 3"><table><caption>Reduced matrix of node 3</caption><thead><tr><td></td><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead><tbody><tr><th scope="row" class="">0</th><td class="">∞</td><td class="">∞</td><td class="">∞</td><td class="">∞</td></tr><tr><th scope="row" class="">1</th><td class="">0</td><td class="">∞</td><td class="">∞</td><td class="">0</td></tr><tr><th scope="row" class="">2</th><td class="">∞</td><td class="">2</td><td class="">∞</td><td class="">0</td></tr><tr><th scope="row" class="">3</th><td class="">3</td><td class="">0</td><td class="">∞</td><td class="">∞</td></tr></tbody></table></div><div class="tv-tab" tabindex="0" role="group" aria-label="Nodes"><table><caption>Nodes</caption><thead><tr><th scope="col">Node</th><th scope="col">Way</th><th scope="col">Bound</th><th scope="col">State</th></tr></thead><tbody><tr><th scope="row" class="">1</th><td class="">0</td><td class="">18</td><td class="">expanded</td></tr><tr><th scope="row" class="">2</th><td class="">0 → 1</td><td class="">24</td><td class="">open</td></tr><tr><th scope="row" class="">3</th><td class="">0 → 2</td><td class="cur">24</td><td class="">open</td></tr></tbody></table></div></li><li><p>From node 1 go 0 → 3: bound = 18 + 6 (cell 0,3) + 5 (new reduction: row 1 − 4, column 2 − 1) = 29.</p><div class="tv-tab" tabindex="0" role="group" aria-label="Reduced matrix of node 4"><table><caption>Reduced matrix of node 4</caption><thead><tr><td></td><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead><tbody><tr><th scope="row" class="">0</th><td class="">∞</td><td class="">∞</td><td class="">∞</td><td class="">∞</td></tr><tr><th scope="row" class="">1</th><td class="">0</td><td class="">∞</td><td class="">0</td><td class="">∞</td></tr><tr><th scope="row" class="">2</th><td class="">0</td><td class="">4</td><td class="">∞</td><td class="">∞</td></tr><tr><th scope="row" class="">3</th><td class="">∞</td><td class="">0</td><td class="">2</td><td class="">∞</td></tr></tbody></table></div><div class="tv-tab" tabindex="0" role="group" aria-label="Nodes"><table><caption>Nodes</caption><thead><tr><th scope="col">Node</th><th scope="col">Way</th><th scope="col">Bound</th><th scope="col">State</th></tr></thead><tbody><tr><th scope="row" class="">1</th><td class="">0</td><td class="">18</td><td class="">expanded</td></tr><tr><th scope="row" class="">2</th><td class="">0 → 1</td><td class="">24</td><td class="">open</td></tr><tr><th scope="row" class="">3</th><td class="">0 → 2</td><td class="">24</td><td class="">open</td></tr><tr><th scope="row" class="">4</th><td class="">0 → 3</td><td class="cur">29</td><td class="">open</td></tr></tbody></table></div></li></ol>
+<p>You can follow all nodes in the <a href="#trace-bb-tsp">trace</a>.</p>
+<p>In the worst case branch and bound visits all possibilities. But with a good bound it is much faster for many inputs.</p>
+<h2 id="compare">Compare the methods</h2>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Brute force</th>
+<th>Backtracking</th>
+<th>Branch and bound</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Question</td>
+<td>any</td>
+<td>a solution, or all solutions</td>
+<td>the <strong>best</strong> solution</td>
+</tr>
+<tr>
+<td>Cut</td>
+<td>none</td>
+<td>the part is not allowed</td>
+<td>the bound is not better than the best so far</td>
+</tr>
+<tr>
+<td>Order</td>
+<td>any</td>
+<td>depth-first</td>
+<td>FIFO, LIFO or best first</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>small</td>
+<td>small: one path</td>
+<td>can be large: all live nodes</td>
+</tr>
+<tr>
+<td>Worst case</td>
+<td>exponential</td>
+<td>exponential</td>
+<td>exponential</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>try all subsets</td>
+<td>N queens, sum of subsets, colouring</td>
+<td>0/1 knapsack, TSP, job assignment</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Backtracking and depth-first search.</strong> Backtracking is a depth-first walk through a tree that is made during the walk, with a check at each node. A pure depth-first search without a check visits every node.</p>
+<p><strong>Good points of backtracking:</strong> always right, short program, little memory. <strong>Bad points:</strong> exponential time in the worst case, many function calls, and the speed depends on the order of the choices.</p>
+<div class="box"><b>Next step</b><p>Go to <a href="#trace">Trace</a> and move through one example. Then try the <a href="#practise">questions</a>.</p></div></section><section class="panel" id="trace" data-panel="trace" role=tabpanel aria-labelledby=tab-trace><h2 id="trace-queens">Trace: N queens</h2><p>Try n = 4 first. Say before each step: is this column safe?</p><div class="tracer" data-trace="queens" data-input='{&quot;n&quot;: &quot;4&quot;}'><p>We put one queen in each row. Two queens may not stand in the same column or on the same diagonal.</p><div class="tv-tab" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">row</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead><tbody><tr><th scope="row" class="">0</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">1</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">2</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr><tr><th scope="row" class="">3</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr></tbody></table></div><p class="tv-kv"><span class=""><b>columns so far</b> = none</span> <span class=""><b>tries</b> = 0</span></p><p class="notice">Switch on JavaScript to move through the steps.</p></div>
+<h2 id="trace-subset-sum">Trace: sum of subsets</h2><p>Each step says why a branch is cut.</p><div class="tracer" data-trace="subset-sum" data-input='{&quot;a&quot;: &quot;3 5 6 7&quot;, &quot;d&quot;: &quot;15&quot;}'><p>Sort the numbers: 3, 5, 6, 7. For each number we decide: take it or leave it. We look for all subsets with the sum 15.</p><div class="tv-arr" role="img" aria-label="3, 5, 6, 7"><span class="tv-cells"><span class="tv-c "><small>0</small><b>3</b><i></i></span><span class="tv-c "><small>1</small><b>5</b><i></i></span><span class="tv-c "><small>2</small><b>6</b><i></i></span><span class="tv-c "><small>3</small><b>7</b><i></i></span></span></div><p class="tv-kv"><span class=""><b>sum so far</b> = 0</span> <span class=""><b>rest of the numbers</b> = 21</span> <span class=""><b>wanted</b> = 15</span></p><p class="notice">Switch on JavaScript to move through the steps.</p></div>
+<h2 id="trace-colouring">Trace: graph colouring</h2><p>Try the same graph with 2 colours.</p><div class="tracer" data-trace="colouring" data-input='{&quot;e&quot;: &quot;A-B, A-C, B-C, B-D, C-D&quot;, &quot;m&quot;: &quot;3&quot;}'><p>Two neighbours must have different colours. We have 3 colours. We take the vertices in the order A, B, C, D.</p><div class="tv-svg"><svg viewBox="0 0 320 230" role="img" aria-label="Graph. Edges: A-B, A-C, B-C, B-D, C-D" style="max-width:420px;min-width:269px"><path class="ge " d="M160.0 28.0Q223.0 68.5 286.0 109.0"/><path class="ge " d="M160.0 28.0Q160.0 109.0 160.0 190.0"/><path class="ge " d="M286.0 109.0Q223.0 149.5 160.0 190.0"/><path class="ge " d="M286.0 109.0Q160.0 109.0 34.0 109.0"/><path class="ge " d="M160.0 190.0Q97.0 149.5 34.0 109.0"/><g class="tn "><circle cx="160.0" cy="28.0" r="16"/><text x="160.0" y="33.0">A</text></g><g class="tn "><circle cx="286.0" cy="109.0" r="16"/><text x="286.0" y="114.0">B</text></g><g class="tn "><circle cx="160.0" cy="190.0" r="16"/><text x="160.0" y="195.0">C</text></g><g class="tn "><circle cx="34.0" cy="109.0" r="16"/><text x="34.0" y="114.0">D</text></g></svg></div><p class="notice">Switch on JavaScript to move through the steps.</p></div>
+<h2 id="trace-bb-knapsack">Trace: 0/1 knapsack with branch and bound</h2><p>The node with the largest bound is next.</p><div class="tracer" data-trace="bb-knapsack" data-input='{&quot;items&quot;: &quot;45/3, 30/5, 40/8, 12/4&quot;, &quot;W&quot;: &quot;15&quot;}'><p>Sort by value / weight: A (45, 3), B (30, 5), C (40, 8), D (12, 4). The bound is the value of the fractional knapsack for the rest. No solution below a node can be better than its bound.</p><div class="tv-tab" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">Item</th><th scope="col">Value</th><th scope="col">Weight</th><th scope="col">Value / weight</th></tr></thead><tbody><tr><th scope="row" class="">A</th><td class="">45</td><td class="">3</td><td class="">15</td></tr><tr><th scope="row" class="">B</th><td class="">30</td><td class="">5</td><td class="">6</td></tr><tr><th scope="row" class="">C</th><td class="">40</td><td class="">8</td><td class="">5</td></tr><tr><th scope="row" class="">D</th><td class="">12</td><td class="">4</td><td class="">3</td></tr></tbody></table></div><p class="notice">Switch on JavaScript to move through the steps.</p></div>
+<h2 id="trace-bb-tsp">Trace: TSP with a reduced matrix</h2><p>The node with the smallest bound is next.</p><div class="tracer" data-trace="bb-tsp" data-input='{&quot;d&quot;: &quot;0 8 5 11; 8 0 9 4; 5 9 0 7; 11 4 7 0&quot;}'><p>We start in city 0. A way from a city to itself gets ∞.</p><div class="tv-tab" tabindex="0" role="group" aria-label="Distances"><table><caption>Distances</caption><thead><tr><td></td><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead><tbody><tr><th scope="row" class="">0</th><td class="">∞</td><td class="">8</td><td class="">5</td><td class="">11</td></tr><tr><th scope="row" class="">1</th><td class="">8</td><td class="">∞</td><td class="">9</td><td class="">4</td></tr><tr><th scope="row" class="">2</th><td class="">5</td><td class="">9</td><td class="">∞</td><td class="">7</td></tr><tr><th scope="row" class="">3</th><td class="">11</td><td class="">4</td><td class="">7</td><td class="">∞</td></tr></tbody></table></div><p class="notice">Switch on JavaScript to move through the steps.</p></div>
+</section><section class="panel" id="program" data-panel="program" role=tabpanel aria-labelledby=tab-program><details class="more howto"><summary>How to run a program</summary><ol>
+<li>Save the program as a <code>.c</code> file, for example <code>n_queens.c</code>. Not <code>.cpp</code>: C++ has other rules, and some of the programs do not compile with it.</li>
+<li>Compile it. In a terminal, in the folder of the file: <code>gcc -std=c11 n_queens.c -o n_queens -lm</code></li>
+<li>Start it: <code>./n_queens</code> on Linux and Mac, <code>.\n_queens.exe</code> on Windows.</li>
+<li>Most programs do not ask a question. They wait. Type the numbers that stand at "Input" and press Enter.</li>
+</ol><p><b>Dev-C++ or Code::Blocks:</b> if you see the error "'for' loop initial declarations are only allowed in C99 mode", switch on C99 or C11 in the settings of the compiler (the "language standard"). Old versions use the C of 1989.</p><p><b>Large numbers:</b> each number that you type must fit into an <code>int</code>, from -2147483648 to 2147483647. The programs do not find a larger number, and the result is wrong.</p></details><details class="more"><summary>C words in these programs that may be new for you</summary><ul><li><code>static</code> before a function or a variable outside of functions: it is used only in this file. You can leave it out.</li><li><code>const</code>: a promise: this value is only read, not changed.</li><li><code>long long</code>: a whole number with at least 64 bits (printf: <code>%lld</code>).</li><li><code>qsort</code>: the sorting function of the C library. It needs a function that compares two elements.</li></ul></details><section class="program"><h2 id="c-n-queens">N queens</h2><p>Input: n. The program prints the first solution and the number of all solutions.</p><p class="no-print"><a class="action" href="code/n_queens.c" download>Download n_queens.c</a></p><div class="code-wrap"><button type=button class=copy>Copy</button><pre tabindex="0"><code><span class="cm">/* N queens with backtracking: prints the first solution and counts
+   all solutions. */</span>
+<span class="kw">#include &lt;stdio.h&gt;</span>
+<span class="kw">#include &lt;stdlib.h&gt;</span>
+<span class="kw">#define MAX 10</span>
+
+<span class="kw">static</span> <span class="kw">int</span> column[MAX];             <span class="cm">/* column[r] = column in row r */</span>
+<span class="kw">static</span> <span class="kw">long</span> <span class="kw">long</span> solutions;
+
+<span class="cm">/* Can a queen stand in row r, column c? Rows 0..r-1 are used. */</span>
+<span class="kw">static</span> <span class="kw">int</span> safe(<span class="kw">int</span> r, <span class="kw">int</span> c)
+{
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; r; i++)
+        <span class="kw">if</span> (column[i] == c || abs(column[i] - c) == r - i)
+            <span class="kw">return</span> <span class="nu">0</span>;
+    <span class="kw">return</span> <span class="nu">1</span>;
+}
+
+<span class="kw">static</span> <span class="kw">void</span> print_board(<span class="kw">int</span> n)
+{
+    <span class="kw">for</span> (<span class="kw">int</span> r = <span class="nu">0</span>; r &lt; n; r++) {
+        <span class="kw">for</span> (<span class="kw">int</span> c = <span class="nu">0</span>; c &lt; n; c++)
+            printf(column[r] == c ? <span class="st">" Q"</span> : <span class="st">" ."</span>);
+        printf(<span class="st">"\n"</span>);
+    }
+}
+
+<span class="kw">static</span> <span class="kw">void</span> place(<span class="kw">int</span> r, <span class="kw">int</span> n)
+{
+    <span class="kw">if</span> (r == n) {                   <span class="cm">/* all rows have a queen */</span>
+        solutions++;
+        <span class="kw">if</span> (solutions == <span class="nu">1</span>)
+            print_board(n);
+        <span class="kw">return</span>;
+    }
+    <span class="kw">for</span> (<span class="kw">int</span> c = <span class="nu">0</span>; c &lt; n; c++)
+        <span class="kw">if</span> (safe(r, c)) {
+            column[r] = c;          <span class="cm">/* choose */</span>
+            place(r + <span class="nu">1</span>, n);        <span class="cm">/* go deeper */</span>
+        }                           <span class="cm">/* the next c replaces the choice */</span>
+}
+
+<span class="kw">int</span> main(<span class="kw">void</span>)
+{
+    <span class="kw">int</span> n;
+
+    <span class="kw">if</span> (scanf(<span class="st">"%d"</span>, &amp;n) != <span class="nu">1</span> || n &lt; <span class="nu">1</span> || n &gt; MAX) {
+        printf(<span class="st">"Wrong input: n must be from 1 to %d\n"</span>, MAX);
+        <span class="kw">return</span> <span class="nu">1</span>;
+    }
+    place(<span class="nu">0</span>, n);
+    printf(<span class="st">"Number of solutions for n = %d: %lld\n"</span>, n, solutions);
+    <span class="kw">return</span> <span class="nu">0</span>;
+}</code></pre></div><h3>What it prints</h3><p>Input: <code>4</code></p><pre class="out" tabindex="0"> . Q . .
+ . . . Q
+ Q . . .
+ . . Q .
+Number of solutions for n = 4: 2
+</pre><h3>Test it</h3><div class="scroll" tabindex="0" role="group" aria-label="Test inputs"><table><thead><tr><th>Input</th><th>Output</th><th>What this tests</th></tr></thead><tbody><tr><td><code>8</code></td><td><code> Q . . . . . . .</code><br><code> . . . . Q . . .</code><br><code> . . . . . . . Q</code><br><code> . . . . . Q . .</code><br><code> . . Q . . . . .</code><br><code> . . . . . . Q .</code><br><code> . Q . . . . . .</code><br><code> . . . Q . . . .</code><br><code>Number of solutions for n = 8: 92</code></td><td>the classic chess board: 92 solutions</td></tr><tr><td><code>1</code></td><td><code> Q</code><br><code>Number of solutions for n = 1: 1</code></td><td>one queen</td></tr><tr><td><code>2</code></td><td><code>Number of solutions for n = 2: 0</code></td><td>no solution</td></tr><tr><td><code>3</code></td><td><code>Number of solutions for n = 3: 0</code></td><td>no solution</td></tr><tr><td><code>6</code></td><td><code> . Q . . . .</code><br><code> . . . Q . .</code><br><code> . . . . . Q</code><br><code> Q . . . . .</code><br><code> . . Q . . .</code><br><code> . . . . Q .</code><br><code>Number of solutions for n = 6: 4</code></td><td>fewer solutions than for n = 5</td></tr><tr><td><code>20</code></td><td><code>Wrong input: n must be from 1 to 10</code></td><td>too large for this simple program</td></tr></tbody></table></div><h3>Common mistakes</h3><ul><li>Testing only the columns and forgetting the diagonals. Two queens are on the same diagonal when the distance of the rows is equal to the distance of the columns.</li><li>Stopping after the first dead end. When no column is safe, the function must return, so that the row before can try its next column.</li><li>Using a full n × n board and forgetting to clear a cell when you go back.</li></ul></section>
+<section class="program"><h2 id="c-sum-of-subsets">Sum of subsets</h2><p>Input: the wanted sum, then n, then n positive numbers.</p><p class="no-print"><a class="action" href="code/sum_of_subsets.c" download>Download sum_of_subsets.c</a></p><div class="code-wrap"><button type=button class=copy>Copy</button><pre tabindex="0"><code><span class="cm">/* Sum of subsets with backtracking: prints every subset with the
+   wanted sum. */</span>
+<span class="kw">#include &lt;stdio.h&gt;</span>
+<span class="kw">#include &lt;stdlib.h&gt;</span>
+<span class="kw">#define MAX 20</span>
+
+<span class="kw">static</span> <span class="kw">int</span> a[MAX], n, wanted;
+<span class="kw">static</span> <span class="kw">int</span> taken[MAX];
+<span class="kw">static</span> <span class="kw">int</span> solutions;
+
+<span class="kw">static</span> <span class="kw">int</span> smaller_first(<span class="kw">const</span> <span class="kw">void</span> *p, <span class="kw">const</span> <span class="kw">void</span> *q)
+{
+    <span class="kw">int</span> x = *(<span class="kw">const</span> <span class="kw">int</span> *)p, y = *(<span class="kw">const</span> <span class="kw">int</span> *)q;
+    <span class="kw">return</span> (x &gt; y) - (x &lt; y);
+}
+
+<span class="cm">/* a[0..i-1] are decided. sum = sum of the taken numbers,
+   rest = sum of a[i..n-1]. */</span>
+<span class="kw">static</span> <span class="kw">void</span> search(<span class="kw">int</span> i, <span class="kw">int</span> sum, <span class="kw">int</span> rest)
+{
+    <span class="kw">if</span> (sum == wanted) {
+        solutions++;
+        printf(<span class="st">"{"</span>);
+        <span class="kw">const</span> <span class="kw">char</span> *comma = <span class="st">""</span>;
+        <span class="kw">for</span> (<span class="kw">int</span> k = <span class="nu">0</span>; k &lt; i; k++)
+            <span class="kw">if</span> (taken[k]) {
+                printf(<span class="st">"%s%d"</span>, comma, a[k]);
+                comma = <span class="st">", "</span>;
+            }
+        printf(<span class="st">"}\n"</span>);
+        <span class="kw">return</span>;
+    }
+    <span class="kw">if</span> (i == n || sum + rest &lt; wanted || sum + a[i] &gt; wanted)
+        <span class="kw">return</span>;                         <span class="cm">/* bound: cut this branch */</span>
+
+    taken[i] = <span class="nu">1</span>;
+    search(i + <span class="nu">1</span>, sum + a[i], rest - a[i]);
+    taken[i] = <span class="nu">0</span>;                       <span class="cm">/* go back */</span>
+    search(i + <span class="nu">1</span>, sum, rest - a[i]);
+}
+
+<span class="kw">int</span> main(<span class="kw">void</span>)
+{
+    <span class="kw">int</span> total = <span class="nu">0</span>;
+
+    <span class="kw">if</span> (scanf(<span class="st">"%d %d"</span>, &amp;wanted, &amp;n) != <span class="nu">2</span> || wanted &lt; <span class="nu">1</span>
+        || n &lt; <span class="nu">1</span> || n &gt; MAX) {
+        printf(<span class="st">"Wrong input: the sum, then n (1 to %d)\n"</span>, MAX);
+        <span class="kw">return</span> <span class="nu">1</span>;
+    }
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; n; i++) {
+        <span class="kw">if</span> (scanf(<span class="st">"%d"</span>, &amp;a[i]) != <span class="nu">1</span> || a[i] &lt; <span class="nu">1</span> || a[i] &gt; <span class="nu">1000000</span>) {
+            printf(<span class="st">"Wrong input: type %d positive numbers\n"</span>, n);
+            <span class="kw">return</span> <span class="nu">1</span>;
+        }
+        total += a[i];
+    }
+    qsort(a, n, <span class="kw">sizeof</span> a[<span class="nu">0</span>], smaller_first);    <span class="cm">/* needed for the cut */</span>
+    search(<span class="nu">0</span>, <span class="nu">0</span>, total);
+    printf(<span class="st">"Number of subsets: %d\n"</span>, solutions);
+    <span class="kw">return</span> <span class="nu">0</span>;
+}</code></pre></div><h3>What it prints</h3><p>Input: <code>15 4</code><br><code>3 5 6 7</code></p><pre class="out" tabindex="0">{3, 5, 7}
+Number of subsets: 1
+</pre><h3>Test it</h3><div class="scroll" tabindex="0" role="group" aria-label="Test inputs"><table><thead><tr><th>Input</th><th>Output</th><th>What this tests</th></tr></thead><tbody><tr><td><code>10 5</code><br><code>2 3 5 7 8</code></td><td><code>{2, 3, 5}</code><br><code>{2, 8}</code><br><code>{3, 7}</code><br><code>Number of subsets: 3</code></td><td>three solutions</td></tr><tr><td><code>4 3</code><br><code>4 4 4</code></td><td><code>{4}</code><br><code>{4}</code><br><code>{4}</code><br><code>Number of subsets: 3</code></td><td>equal numbers: each one counts as its own subset</td></tr><tr><td><code>100 3</code><br><code>1 2 3</code></td><td><code>Number of subsets: 0</code></td><td>not possible: the first cut stops at once</td></tr><tr><td><code>6 3</code><br><code>1 2 3</code></td><td><code>{1, 2, 3}</code><br><code>Number of subsets: 1</code></td><td>all numbers together</td></tr><tr><td><code>5 1</code><br><code>5</code></td><td><code>{5}</code><br><code>Number of subsets: 1</code></td><td>one number</td></tr><tr><td><code>5 2</code><br><code>0 5</code></td><td><code>Wrong input: type 2 positive numbers</code></td><td>wrong input: only positive numbers</td></tr></tbody></table></div><h3>Common mistakes</h3><ul><li>Forgetting to sort. The cut <code>sum + a[i] &gt; wanted</code> is only right if all later numbers are at least as large.</li><li>Forgetting <code>taken[i] = 0</code> before the second call. Then the output shows numbers that were not taken.</li><li>Using the cuts with negative numbers. They are only right for positive numbers.</li></ul></section>
+<section class="program"><h2 id="c-graph-colouring">Graph colouring</h2><p>Input: number of vertices, number of edges, number of colours, then the edges. The vertices are 0, 1, 2, … The output <code>2=3</code> means: vertex 2 has colour 3.</p><p class="no-print"><a class="action" href="code/graph_colouring.c" download>Download graph_colouring.c</a></p><div class="code-wrap"><button type=button class=copy>Copy</button><pre tabindex="0"><code><span class="cm">/* Graph colouring with backtracking: can we colour the graph with
+   m colours so that neighbours are different? */</span>
+<span class="kw">#include &lt;stdio.h&gt;</span>
+<span class="kw">#define MAX 20</span>
+
+<span class="kw">static</span> <span class="kw">int</span> n, m;                    <span class="cm">/* vertices, colours */</span>
+<span class="kw">static</span> <span class="kw">int</span> adj[MAX][MAX];           <span class="cm">/* adjacency matrix */</span>
+<span class="kw">static</span> <span class="kw">int</span> colour[MAX];             <span class="cm">/* 0 = no colour yet */</span>
+
+<span class="kw">static</span> <span class="kw">int</span> allowed(<span class="kw">int</span> v, <span class="kw">int</span> c)
+{
+    <span class="kw">for</span> (<span class="kw">int</span> u = <span class="nu">0</span>; u &lt; n; u++)
+        <span class="kw">if</span> (adj[v][u] &amp;&amp; colour[u] == c)
+            <span class="kw">return</span> <span class="nu">0</span>;
+    <span class="kw">return</span> <span class="nu">1</span>;
+}
+
+<span class="kw">static</span> <span class="kw">int</span> colour_from(<span class="kw">int</span> v)
+{
+    <span class="kw">if</span> (v == n)
+        <span class="kw">return</span> <span class="nu">1</span>;                   <span class="cm">/* every vertex has a colour */</span>
+    <span class="kw">for</span> (<span class="kw">int</span> c = <span class="nu">1</span>; c &lt;= m; c++)
+        <span class="kw">if</span> (allowed(v, c)) {
+            colour[v] = c;
+            <span class="kw">if</span> (colour_from(v + <span class="nu">1</span>))
+                <span class="kw">return</span> <span class="nu">1</span>;
+            colour[v] = <span class="nu">0</span>;          <span class="cm">/* go back */</span>
+        }
+    <span class="kw">return</span> <span class="nu">0</span>;
+}
+
+<span class="kw">int</span> main(<span class="kw">void</span>)
+{
+    <span class="kw">int</span> edges;
+
+    <span class="kw">if</span> (scanf(<span class="st">"%d %d %d"</span>, &amp;n, &amp;edges, &amp;m) != <span class="nu">3</span> || n &lt; <span class="nu">1</span> || n &gt; MAX
+        || edges &lt; <span class="nu">0</span> || m &lt; <span class="nu">1</span> || m &gt; MAX) {
+        printf(<span class="st">"Wrong input: vertices, edges, colours\n"</span>);
+        <span class="kw">return</span> <span class="nu">1</span>;
+    }
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; edges; i++) {
+        <span class="kw">int</span> u, v;
+        <span class="kw">if</span> (scanf(<span class="st">"%d %d"</span>, &amp;u, &amp;v) != <span class="nu">2</span> || u &lt; <span class="nu">0</span> || u &gt;= n
+            || v &lt; <span class="nu">0</span> || v &gt;= n || u == v) {
+            printf(<span class="st">"Wrong input: an edge needs two vertices 0 to %d\n"</span>,
+                   n - <span class="nu">1</span>);
+            <span class="kw">return</span> <span class="nu">1</span>;
+        }
+        adj[u][v] = adj[v][u] = <span class="nu">1</span>;
+    }
+    <span class="kw">if</span> (colour_from(<span class="nu">0</span>)) {
+        printf(<span class="st">"Possible:"</span>);
+        <span class="kw">for</span> (<span class="kw">int</span> v = <span class="nu">0</span>; v &lt; n; v++)
+            printf(<span class="st">" %d=%d"</span>, v, colour[v]);
+        printf(<span class="st">"\n"</span>);
+    } <span class="kw">else</span> {
+        printf(<span class="st">"Not possible with %d colours\n"</span>, m);
+    }
+    <span class="kw">return</span> <span class="nu">0</span>;
+}</code></pre></div><h3>What it prints</h3><p>Input: <code>4 5 3</code><br><code>0 1  0 2  1 2  1 3  2 3</code></p><pre class="out" tabindex="0">Possible: 0=1 1=2 2=3 3=1
+</pre><h3>Test it</h3><div class="scroll" tabindex="0" role="group" aria-label="Test inputs"><table><thead><tr><th>Input</th><th>Output</th><th>What this tests</th></tr></thead><tbody><tr><td><code>4 5 2</code><br><code>0 1  0 2  1 2  1 3  2 3</code></td><td><code>Not possible with 2 colours</code></td><td>the same graph has a triangle: 2 colours are not enough</td></tr><tr><td><code>4 4 2</code><br><code>0 1  1 2  2 3  3 0</code></td><td><code>Possible: 0=1 1=2 2=1 3=2</code></td><td>a cycle with an even number of vertices</td></tr><tr><td><code>5 5 2</code><br><code>0 1  1 2  2 3  3 4  4 0</code></td><td><code>Not possible with 2 colours</code></td><td>a cycle with an odd number of vertices</td></tr><tr><td><code>3 0 1</code></td><td><code>Possible: 0=1 1=1 2=1</code></td><td>no edges: one colour is enough</td></tr><tr><td><code>2 1 2</code><br><code>0 5</code></td><td><code>Wrong input: an edge needs two vertices 0 to 1</code></td><td>wrong input: there is no vertex 5</td></tr></tbody></table></div><h3>Common mistakes</h3><ul><li>Setting only <code>adj[u][v]</code> and not <code>adj[v][u]</code>. The graph has no direction.</li><li>Forgetting <code>colour[v] = 0</code> when you go back. The old colour then disturbs the next tries.</li><li>Believing that greedy (always the smallest possible colour) gives the smallest number of colours. It depends on the order of the vertices.</li></ul></section>
+</section><section class="panel" id="practise" data-panel="practise" role=tabpanel aria-labelledby=tab-practise><details class="more" id="model-answers"><summary>How to write a 5 mark and a 10 mark answer</summary><div class="box"><b>The marks here are a suggestion</b><p>Each university decides its own marks. The points are the ones that a teacher usually looks for.</p>
+</div>
+<p><strong>&quot;Analyse the state-space tree for N queens&quot; (5 marks).</strong> Draw the tree for n = 4, at least until the first solution. Write at each dead node <strong>why</strong> it is dead. A tree without reasons gets few marks. Look at <a href="#backtracking-q26">question 26</a>.</p>
+<p><strong>Branch and bound (10 marks).</strong> Make a table of nodes: decision, value (or cost), weight, bound, what happens. Number the nodes in the order in which you make them. Say in one sentence why the bound is right. Look at <a href="#backtracking-q28">question 28</a>.</p>
+<p><strong>&quot;Compare&quot; questions.</strong> Use a table with at least four rows. One row = one mark.</p>
+</details><h2 class="sr">Questions</h2><div class="filters no-print"><label for="f-kind">Type<select id="f-kind"><option value="">All types</option><option value="mcq">Multiple choice</option><option value="num">Numerical problem</option><option value="output">Find the output</option><option value="error">Find the mistake</option><option value="e2">Exam question, 2 marks</option><option value="e5">Exam question, 5 marks</option><option value="e10">Exam question, 10 marks</option></select></label><label for="f-state">Show<select id="f-state"><option value="">All</option><option value="new">Not done</option><option value="wrong">To revise</option><option value="right">Right</option></select></label><span id="f-count" aria-live="polite"></span></div><p id="f-none" class="notice" hidden>No question fits. Choose "All".</p><article class="question" id="backtracking-q1" data-kind="mcq" data-marks="1" data-group="mcq" data-key="a"><h3>Question 1 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>What does &quot;backtrack&quot; mean?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="backtracking-q1" value="a"><span>(a) take the last choice away and try the next possibility</span></label><label class="opt"><input type="radio" name="backtracking-q1" value="b"><span>(b) take the best choice and never change it</span></label><label class="opt"><input type="radio" name="backtracking-q1" value="c"><span>(c) sort the choices</span></label><label class="opt"><input type="radio" name="backtracking-q1" value="d"><span>(d) start again from the beginning</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (a) take the last choice away and try the next possibility</b></p><div class=""><p>We go back only one step, not to the start. Everything before the last choice stays.</p>
+</div><a class="ref" href="#idea">Read: The idea</a></details></article><article class="question" id="backtracking-q2" data-kind="mcq" data-marks="1" data-group="mcq" data-key="a"><h3>Question 2 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>In which order does backtracking visit the state-space tree?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="backtracking-q2" value="a"><span>(a) depth-first</span></label><label class="opt"><input type="radio" name="backtracking-q2" value="b"><span>(b) breadth-first</span></label><label class="opt"><input type="radio" name="backtracking-q2" value="c"><span>(c) best bound first</span></label><label class="opt"><input type="radio" name="backtracking-q2" value="d"><span>(d) from the leaves to the root</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (a) depth-first</b></p><div class=""><p>It follows one path as deep as possible, then it goes back.</p>
+</div><a class="ref" href="#tree">Read: The state-space tree</a></details></article><article class="question" id="backtracking-q3" data-kind="mcq" data-marks="1" data-group="mcq" data-key="d"><h3>Question 3 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>What is a live node?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="backtracking-q3" value="a"><span>(a) the root only</span></label><label class="opt"><input type="radio" name="backtracking-q3" value="b"><span>(b) a node that was cut</span></label><label class="opt"><input type="radio" name="backtracking-q3" value="c"><span>(c) a leaf with a solution</span></label><label class="opt"><input type="radio" name="backtracking-q3" value="d"><span>(d) a node that is made, but not all its children are made yet</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (d) a node that is made, but not all its children are made yet</b></p><div class=""><p>A cut or finished node is a dead node. The live node whose children are made now is the E-node.</p>
+</div><a class="ref" href="#tree">Read: The state-space tree</a></details></article><article class="question" id="backtracking-q4" data-kind="fill" data-marks="2" data-group="num" data-key="2"><h3>Question 4 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>How many solutions does the 4 queens problem have?</p>
+<form novalidate><div class="fill"><label for="backtracking-q4-in">Your answer</label><input id="backtracking-q4-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 2</b></p><div class=""><p>The columns 1, 3, 0, 2 and the mirror image 2, 0, 3, 1.</p>
+</div><a class="ref" href="#queens">Read: N queens</a></details></article><article class="question" id="backtracking-q5" data-kind="mcq" data-marks="1" data-group="mcq" data-key="d"><h3>Question 5 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Queens stand at (row 0, column 1) and (row 1, column 3). Which columns are safe in row 2 of a 4 × 4 board?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="backtracking-q5" value="a"><span>(a) only column 2</span></label><label class="opt"><input type="radio" name="backtracking-q5" value="b"><span>(b) columns 0 and 2</span></label><label class="opt"><input type="radio" name="backtracking-q5" value="c"><span>(c) no column</span></label><label class="opt"><input type="radio" name="backtracking-q5" value="d"><span>(d) only column 0</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (d) only column 0</b></p><div class=""><p>Column 1 and column 3 are used. Column 2 is on a diagonal with (1, 3). Column 0: |1 - 0| = 1 but the rows differ by 2; |3 - 0| = 3 but the rows differ by 1. Safe.</p>
+</div><a class="ref" href="#queens">Read: N queens</a></details></article><article class="question" id="backtracking-q6" data-kind="mcq" data-marks="1" data-group="mcq" data-key="c"><h3>Question 6 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Two queens stand at (r1, c1) and (r2, c2). When are they on the same diagonal?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="backtracking-q6" value="a"><span>(a) r1 = c2 and r2 = c1, only then</span></label><label class="opt"><input type="radio" name="backtracking-q6" value="b"><span>(b) r1 + c1 = r2 × c2</span></label><label class="opt"><input type="radio" name="backtracking-q6" value="c"><span>(c) |r1 - r2| = |c1 - c2|</span></label><label class="opt"><input type="radio" name="backtracking-q6" value="d"><span>(d) |r1 - r2| = c1 + c2</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (c) |r1 - r2| = |c1 - c2|</b></p><div class=""><p>On a diagonal each step changes the row by one and the column by one.</p>
+</div><a class="ref" href="#queens">Read: N queens</a></details></article><article class="question" id="backtracking-q7" data-kind="fill" data-marks="2" data-group="num" data-key="3125"><h3>Question 7 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>We put one queen in each row of a 5 × 5 board <strong>without</strong> any check. How many ways are there?</p>
+<form novalidate><div class="fill"><label for="backtracking-q7-in">Your answer</label><input id="backtracking-q7-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 3125</b></p><div class=""><p>5 choices in each of 5 rows: 5<sup>5</sup> = 3125. Only 10 of them are solutions.</p>
+</div><a class="ref" href="#queens">Read: N queens</a></details></article><article class="question" id="backtracking-q8" data-kind="fill" data-marks="2" data-group="num" data-key="64"><h3>Question 8 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>How many leaves does the complete state-space tree of &quot;sum of subsets&quot; have for 6 numbers?</p>
+<form novalidate><div class="fill"><label for="backtracking-q8-in">Your answer</label><input id="backtracking-q8-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 64</b></p><div class=""><p>Two choices for each number: 2<sup>6</sup> = 64.</p>
+</div><a class="ref" href="#subsets">Read: Sum of subsets</a></details></article><article class="question" id="backtracking-q9" data-kind="fill" data-marks="2" data-group="num" data-key="3"><h3>Question 9 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>Numbers 2, 4, 6, 8, 10 and d = 12. How many subsets have the sum 12?</p>
+<form novalidate><div class="fill"><label for="backtracking-q9-in">Your answer</label><input id="backtracking-q9-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 3</b></p><div class=""><p>{2, 10}, {4, 8} and {2, 4, 6}. That makes 3.</p>
+</div><a class="ref" href="#subsets">Read: Sum of subsets</a></details></article><article class="question" id="backtracking-q10" data-kind="mcq" data-marks="1" data-group="mcq" data-key="d"><h3>Question 10 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Numbers 5, 10, 12, 13, 15, 18 (sorted), d = 30. We took 5 and 10, so s = 15. The next number is 12. What happens?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="backtracking-q10" value="a"><span>(a) Cut, because the rest of the numbers is too small.</span></label><label class="opt"><input type="radio" name="backtracking-q10" value="b"><span>(b) Cut, because 15 + 12 &gt; 30.</span></label><label class="opt"><input type="radio" name="backtracking-q10" value="c"><span>(c) It is a solution.</span></label><label class="opt"><input type="radio" name="backtracking-q10" value="d"><span>(d) Go on: 15 + 12 = 27 is not more than 30, and the rest is large enough.</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (d) Go on: 15 + 12 = 27 is not more than 30, and the rest is large enough.</b></p><div class=""><p>27 ≤ 30, so 12 can be taken. The rest 12 + 13 + 15 + 18 = 58, and 15 + 58 ≥ 30. No cut.</p>
+</div><a class="ref" href="#subsets">Read: Sum of subsets</a></details></article><article class="question" id="backtracking-q11" data-kind="mcq" data-marks="1" data-group="mcq" data-key="c"><h3>Question 11 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Why do we sort the numbers before the search?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="backtracking-q11" value="a"><span>(a) The result would be wrong without sorting in every case.</span></label><label class="opt"><input type="radio" name="backtracking-q11" value="b"><span>(b) Sorting makes the tree binary.</span></label><label class="opt"><input type="radio" name="backtracking-q11" value="c"><span>(c) If the next number is too large, all later numbers are too large as well.</span></label><label class="opt"><input type="radio" name="backtracking-q11" value="d"><span>(d) The sum becomes smaller.</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (c) If the next number is too large, all later numbers are too large as well.</b></p><div class=""><p>With sorted numbers one test cuts the whole branch.</p>
+</div><a class="ref" href="#subsets">Read: Sum of subsets</a></details></article><article class="question" id="backtracking-q12" data-kind="fill" data-marks="2" data-group="num" data-key="4"><h3>Question 12 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>What is the smallest number of colours for a triangle with one more vertex that is joined to all three corners (4 vertices, 6 edges)?</p>
+<form novalidate><div class="fill"><label for="backtracking-q12-in">Your answer</label><input id="backtracking-q12-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 4</b></p><div class=""><p>Every vertex is a neighbour of every other vertex. So all four need different colours.</p>
+</div><a class="ref" href="#colouring">Read: Graph colouring</a></details></article><article class="question" id="backtracking-q13" data-kind="fill" data-marks="2" data-group="num" data-key="3"><h3>Question 13 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>What is the smallest number of colours for a cycle with 5 vertices?</p>
+<form novalidate><div class="fill"><label for="backtracking-q13-in">Your answer</label><input id="backtracking-q13-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 3</b></p><div class=""><p>In a cycle two colours must alternate. With an odd number of vertices the last and the first vertex get the same colour. So we need a third one. That makes 3.</p>
+</div><a class="ref" href="#colouring">Read: Graph colouring</a></details></article><article class="question" id="backtracking-q14" data-kind="mcq" data-marks="1" data-group="mcq" data-key="c"><h3>Question 14 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>How many leaves can the state-space tree for m colours and n vertices have at most?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="backtracking-q14" value="a"><span>(a) m × n</span></label><label class="opt"><input type="radio" name="backtracking-q14" value="b"><span>(b) n<sup>m</sup></span></label><label class="opt"><input type="radio" name="backtracking-q14" value="c"><span>(c) m<sup>n</sup></span></label><label class="opt"><input type="radio" name="backtracking-q14" value="d"><span>(d) n!</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (c) m<sup>n</sup></b></p><div class=""><p>m choices for each of the n vertices: m × m × … × m = m<sup>n</sup>.</p>
+</div><a class="ref" href="#colouring">Read: Graph colouring</a></details></article><article class="question" id="backtracking-q15" data-kind="mcq" data-marks="1" data-group="mcq" data-key="a"><h3>Question 15 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>In a <strong>maximum</strong> problem a node has the bound 42 and the best solution so far has the value 45. What do we do?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="backtracking-q15" value="a"><span>(a) cut the node</span></label><label class="opt"><input type="radio" name="backtracking-q15" value="b"><span>(b) take 42 as the new best value</span></label><label class="opt"><input type="radio" name="backtracking-q15" value="c"><span>(c) sort the items again</span></label><label class="opt"><input type="radio" name="backtracking-q15" value="d"><span>(d) expand the node next</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (a) cut the node</b></p><div class=""><p>No solution below this node can have more than 42. We already have 45.</p>
+</div><a class="ref" href="#bb">Read: Branch and bound</a></details></article><article class="question" id="backtracking-q16" data-kind="mcq" data-marks="1" data-group="mcq" data-key="c"><h3>Question 16 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Which node does best-first (least cost) branch and bound expand next for a <strong>minimum</strong> problem?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="backtracking-q16" value="a"><span>(a) the live node with the largest lower bound</span></label><label class="opt"><input type="radio" name="backtracking-q16" value="b"><span>(b) the oldest live node</span></label><label class="opt"><input type="radio" name="backtracking-q16" value="c"><span>(c) the live node with the smallest lower bound</span></label><label class="opt"><input type="radio" name="backtracking-q16" value="d"><span>(d) the newest live node</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (c) the live node with the smallest lower bound</b></p><div class=""><p>The smallest lower bound promises the best solution. We use a priority queue.</p>
+</div><a class="ref" href="#bb">Read: Branch and bound</a></details></article><article class="question" id="backtracking-q17" data-kind="fill" data-marks="2" data-group="num" data-key="76"><h3>Question 17 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>Knapsack, W = 10. Items sorted by value/weight: (40, 4), (42, 7), (25, 5), (12, 3) as (value, weight). What is the bound of the root?</p>
+<form novalidate><div class="fill"><label for="backtracking-q17-in">Your answer</label><input id="backtracking-q17-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 76</b></p><div class=""><p>Take the first item: value 40, weight 4. 6 is free: 6/7 of the second item is 36. 40 + 36 = 76.</p>
+</div><a class="ref" href="#bb-knapsack">Read: 0/1 knapsack with branch and bound</a></details></article><article class="question" id="backtracking-q18" data-kind="fill" data-marks="2" data-group="num" data-key="57"><h3>Question 18 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>The same items (40, 4), (42, 7), (25, 5), (12, 3) as (value, weight) and W = 10. What is the bound of the node &quot;leave the first item out&quot;?</p>
+<form novalidate><div class="fill"><label for="backtracking-q18-in">Your answer</label><input id="backtracking-q18-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 57</b></p><div class=""><p>Start with the second item: value 42, weight 7. 3 is free: 3/5 of the third item is 15. 42 + 15 = 57.</p>
+</div><a class="ref" href="#bb-knapsack">Read: 0/1 knapsack with branch and bound</a></details></article><article class="question" id="backtracking-q19" data-kind="mcq" data-marks="1" data-group="mcq" data-key="d"><h3>Question 19 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Why is the fractional knapsack value a correct bound for the 0/1 knapsack?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="backtracking-q19" value="a"><span>(a) It is easier to print.</span></label><label class="opt"><input type="radio" name="backtracking-q19" value="b"><span>(b) It is never larger than the best 0/1 value.</span></label><label class="opt"><input type="radio" name="backtracking-q19" value="c"><span>(c) It is always equal to the 0/1 value.</span></label><label class="opt"><input type="radio" name="backtracking-q19" value="d"><span>(d) It is never smaller than the best 0/1 value.</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (d) It is never smaller than the best 0/1 value.</b></p><div class=""><p>Every 0/1 solution is also allowed in the fractional problem. So the fractional maximum is at least as large.</p>
+</div><a class="ref" href="#bb-knapsack">Read: 0/1 knapsack with branch and bound</a></details></article><article class="question" id="backtracking-q20" data-kind="fill" data-marks="2" data-group="num" data-key="12"><h3>Question 20 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>Reduce this matrix (rows first, then columns). What is the sum of all subtracted numbers?</p>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>from \ to</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>∞</td>
+<td>6</td>
+<td>4</td>
+</tr>
+<tr>
+<td>1</td>
+<td>5</td>
+<td>∞</td>
+<td>8</td>
+</tr>
+<tr>
+<td>2</td>
+<td>9</td>
+<td>3</td>
+<td>∞</td>
+</tr>
+</tbody>
+</table></div>
+<form novalidate><div class="fill"><label for="backtracking-q20-in">Your answer</label><input id="backtracking-q20-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 12</b></p><div class=""><p>Rows: subtract 4, 5 and 3. After that: row 0 = ∞ 2 0, row 1 = 0 ∞ 3, row 2 = 6 0 ∞. Every column has a 0 already. 4 + 5 + 3 = 12.</p>
+</div><a class="ref" href="#bb-tsp">Read: TSP with branch and bound</a></details></article><article class="question" id="backtracking-q21" data-kind="mcq" data-marks="1" data-group="mcq" data-key="a"><h3>Question 21 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>What does the sum of the reduction tell us?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="backtracking-q21" value="a"><span>(a) every tour costs at least this much</span></label><label class="opt"><input type="radio" name="backtracking-q21" value="b"><span>(b) an upper bound for the best tour</span></label><label class="opt"><input type="radio" name="backtracking-q21" value="c"><span>(c) the number of cities</span></label><label class="opt"><input type="radio" name="backtracking-q21" value="d"><span>(d) the cost of the best tour</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (a) every tour costs at least this much</b></p><div class=""><p>Each tour leaves every city once and comes into every city once. So it must pay the smallest number of each row and column.</p>
+</div><a class="ref" href="#bb-tsp">Read: TSP with branch and bound</a></details></article><article class="question" id="backtracking-q22" data-kind="fill" data-marks="2" data-group="output" data-key="********|8"><h3>Question 22 · Find the output · 2 marks <span class="q-state"></span></h3><p>What does this program print?</p>
+<pre tabindex="0"><code><span class="kw">#include &lt;stdio.h&gt;</span>
+<span class="kw">void</span> f(<span class="kw">int</span> i, <span class="kw">int</span> n)
+{
+    <span class="kw">if</span> (i == n) {
+        printf(<span class="st">"*"</span>);
+        <span class="kw">return</span>;
+    }
+    f(i + <span class="nu">1</span>, n);
+    f(i + <span class="nu">1</span>, n);
+}
+<span class="cm">//main</span>
+f(<span class="nu">0</span>, <span class="nu">3</span>);</code></pre>
+<form novalidate><div class="fill"><label for="backtracking-q22-in">Your answer</label><input id="backtracking-q22-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: ********</b></p><div class=""><p>It is a binary tree with 3 decisions. It has 2<sup>3</sup> = 8 leaves, and each leaf prints one star.</p>
+</div><a class="ref" href="#idea">Read: The idea</a></details></article><article class="question" id="backtracking-q23" data-kind="fill" data-marks="2" data-group="e2"><h3>Question 23 · Exam question, 2 marks <span class="q-state"></span></h3><p>What is a state-space tree? What is pruning?</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p>The state-space tree shows all choices of a problem: the root is the empty solution, each edge is one choice, each path is a partial solution. <em>(1 mark)</em> Pruning means: a subtree is not visited, because its root cannot lead to a solution or to a better solution. <em>(1 mark)</em></p>
+</div><a class="ref" href="#tree">Read: The state-space tree</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="backtracking-q24" data-kind="fill" data-marks="2" data-group="e2"><h3>Question 24 · Exam question, 2 marks <span class="q-state"></span></h3><p>How does backtracking differ from brute force?</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p>Brute force makes every complete candidate and tests it at the end. <em>(1 mark)</em> Backtracking tests partial solutions and cuts a branch as soon as it cannot work. So it usually visits far fewer nodes. <em>(1 mark)</em></p>
+</div><a class="ref" href="#compare">Read: Compare the methods</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="backtracking-q25" data-kind="fill" data-marks="5" data-group="e5"><h3>Question 25 · Exam question, 5 marks <span class="q-state"></span></h3><p>Compare backtracking and branch and bound.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Backtracking</th>
+<th>Branch and bound</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Used for</td>
+<td>finding one or all solutions</td>
+<td>finding the best solution</td>
+</tr>
+<tr>
+<td>Order</td>
+<td>depth-first</td>
+<td>FIFO, LIFO or best first</td>
+</tr>
+<tr>
+<td>Cut</td>
+<td>when a constraint is broken</td>
+<td>when the bound is not better than the best so far</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>one path</td>
+<td>all live nodes, can be large</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>N queens</td>
+<td>0/1 knapsack, TSP</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>(1 mark for each correct row)</em></p>
+</div><a class="ref" href="#compare">Read: Compare the methods</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="backtracking-q26" data-kind="fill" data-marks="5" data-group="e5"><h3>Question 26 · Exam question, 5 marks <span class="q-state"></span></h3><p>Explain the backtracking algorithm for N queens. Draw the part of the state-space tree for n = 4 until the first solution.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><ol>
+<li>One queen for each row; q[r] is the column in row r. <em>(1 mark)</em></li>
+<li>Check: q[i] ≠ c and |q[i] - c| ≠ r - i for all rows i before r. <em>(1 mark)</em></li>
+<li>If a column is safe, put the queen and go to the next row. If no column is safe, go back. <em>(1 mark)</em></li>
+</ol>
+<p><strong>Tree</strong> <em>(2 marks)</em>:</p>
+<figure class="trees"><div class="trees-row"><div class="tv-svg" tabindex="0" role="group" aria-label="Picture, move it left and right"><svg viewBox="0 0 245 282" role="img" aria-label="Tree: start (q[0]=0 (q[1]=2, q[1]=3 (q[2]=1)), q[0]=1 (q[1]=3 (q[2]=0 (q[3]=2))))" style="width:245px;max-width:100%;min-width:245px"><line class="te " x1="118.39999999999999" y1="138" x2="118.39999999999999" y2="196"/><line class="te " x1="79.6" y1="80" x2="40.8" y2="138"/><line class="te " x1="79.6" y1="80" x2="118.39999999999999" y2="138"/><line class="te " x1="203.8" y1="196" x2="203.8" y2="254"/><line class="te " x1="203.8" y1="138" x2="203.8" y2="196"/><line class="te " x1="203.8" y1="80" x2="203.8" y2="138"/><line class="te " x1="141.7" y1="22" x2="79.6" y2="80"/><line class="te " x1="141.7" y1="22" x2="203.8" y2="80"/><g class="tn bad"><rect x="8" y="123" width="65.6" height="30" rx="4"/><text x="40.8" y="143">q[1]=2</text></g><g class="tn bad"><rect x="85.6" y="181" width="65.6" height="30" rx="4"/><text x="118.39999999999999" y="201">q[2]=1</text></g><g class="tn bad"><rect x="85.6" y="123" width="65.6" height="30" rx="4"/><text x="118.39999999999999" y="143">q[1]=3</text></g><g class="tn bad"><rect x="46.8" y="65" width="65.6" height="30" rx="4"/><text x="79.6" y="85">q[0]=0</text></g><g class="tn done"><rect x="171" y="239" width="65.6" height="30" rx="4"/><text x="203.8" y="259">q[3]=2</text></g><g class="tn done"><rect x="171" y="181" width="65.6" height="30" rx="4"/><text x="203.8" y="201">q[2]=0</text></g><g class="tn done"><rect x="171" y="123" width="65.6" height="30" rx="4"/><text x="203.8" y="143">q[1]=3</text></g><g class="tn done"><rect x="171" y="65" width="65.6" height="30" rx="4"/><text x="203.8" y="85">q[0]=1</text></g><g class="tn "><rect x="113.19999999999999" y="7" width="57" height="30" rx="4"/><text x="141.7" y="27">start</text></g></svg></div></div><figcaption>Red: no solution below. Green: the way to the first solution. Columns that are not safe are left out.</figcaption></figure>
+<ul>
+<li>q[0] = 0: q[1] = 2 → row 2 has no safe column. q[1] = 3 → q[2] = 1 → row 3 has no safe column. Dead.</li>
+<li>q[0] = 1: q[1] = 3 → q[2] = 0 → q[3] = 2. Solution: 1, 3, 0, 2.</li>
+</ul>
+</div><a class="ref" href="#queens">Read: N queens</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="backtracking-q27" data-kind="fill" data-marks="5" data-group="e5"><h3>Question 27 · Exam question, 5 marks <span class="q-state"></span></h3><p>Find all subsets of {4, 5, 7, 9} with the sum 16 with backtracking. Show where the tree is cut.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p>Sorted: 4 5 7 9, total 25, d = 16. <em>(1 mark)</em></p>
+<figure class="trees"><div class="trees-row"><div class="tv-svg" tabindex="0" role="group" aria-label="Picture, move it left and right"><svg viewBox="0 0 387 282" role="img" aria-label="Tree: 0 (4 (9 (16, 9), 4 (11, 4)), 0 (5 (12, 5), 0 (7 (16, 7), 0)))" style="width:387px;max-width:100%;min-width:300px"><line class="te " x1="44.900000000000006" y1="138" x2="23.6" y2="196"/><line class="te " x1="44.900000000000006" y1="138" x2="66.2" y2="196"/><line class="te " x1="130.1" y1="138" x2="108.8" y2="196"/><line class="te " x1="130.1" y1="138" x2="151.4" y2="196"/><line class="te " x1="87.5" y1="80" x2="44.900000000000006" y2="138"/><line class="te " x1="87.5" y1="80" x2="130.1" y2="138"/><line class="te " x1="215.3" y1="138" x2="194" y2="196"/><line class="te " x1="215.3" y1="138" x2="236.60000000000002" y2="196"/><line class="te " x1="300.5" y1="196" x2="279.20000000000005" y2="254"/><line class="te " x1="300.5" y1="196" x2="321.8" y2="254"/><line class="te " x1="332.15" y1="138" x2="300.5" y2="196"/><line class="te " x1="332.15" y1="138" x2="363.8" y2="196"/><line class="te " x1="273.725" y1="80" x2="215.3" y2="138"/><line class="te " x1="273.725" y1="80" x2="332.15" y2="138"/><line class="te " x1="180.6125" y1="22" x2="87.5" y2="80"/><line class="te " x1="180.6125" y1="22" x2="273.725" y2="80"/><g class="tn done"><rect x="8.000000000000002" y="181" width="31.2" height="30" rx="4"/><text x="23.6" y="201">16</text></g><g class="tn bad"><rect x="51.2" y="181" width="30" height="30" rx="4"/><text x="66.2" y="201">9</text></g><g class="tn "><rect x="29.900000000000006" y="123" width="30" height="30" rx="4"/><text x="44.900000000000006" y="143">9</text></g><g class="tn bad"><rect x="93.2" y="181" width="31.2" height="30" rx="4"/><text x="108.8" y="201">11</text></g><g class="tn bad"><rect x="136.4" y="181" width="30" height="30" rx="4"/><text x="151.4" y="201">4</text></g><g class="tn "><rect x="115.1" y="123" width="30" height="30" rx="4"/><text x="130.1" y="143">4</text></g><g class="tn "><rect x="72.5" y="65" width="30" height="30" rx="4"/><text x="87.5" y="85">4</text></g><g class="tn bad"><rect x="178.4" y="181" width="31.2" height="30" rx="4"/><text x="194" y="201">12</text></g><g class="tn bad"><rect x="221.60000000000002" y="181" width="30" height="30" rx="4"/><text x="236.60000000000002" y="201">5</text></g><g class="tn "><rect x="200.3" y="123" width="30" height="30" rx="4"/><text x="215.3" y="143">5</text></g><g class="tn done"><rect x="263.6" y="239" width="31.2" height="30" rx="4"/><text x="279.20000000000005" y="259">16</text></g><g class="tn bad"><rect x="306.8" y="239" width="30" height="30" rx="4"/><text x="321.8" y="259">7</text></g><g class="tn "><rect x="285.5" y="181" width="30" height="30" rx="4"/><text x="300.5" y="201">7</text></g><g class="tn bad"><rect x="348.8" y="181" width="30" height="30" rx="4"/><text x="363.8" y="201">0</text></g><g class="tn "><rect x="317.15" y="123" width="30" height="30" rx="4"/><text x="332.15" y="143">0</text></g><g class="tn "><rect x="258.725" y="65" width="30" height="30" rx="4"/><text x="273.725" y="85">0</text></g><g class="tn "><rect x="165.6125" y="7" width="30" height="30" rx="4"/><text x="180.6125" y="27">0</text></g></svg></div></div><figcaption>In each node: the sum s. Left: take the next number. Right: leave it out. The levels are for 4, 5, 7, 9. Red: cut, or the end without the sum 16. Green: solution.</figcaption></figure>
+<ul>
+<li>take 4 (s = 4), take 5 (s = 9), take 7: s = 16 → <strong>solution {4, 5, 7}</strong> <em>(1 mark)</em></li>
+<li>4, 5, not 7: 9 + 9 = 18 &gt; 16 → cut <em>(1 mark)</em></li>
+<li>4, not 5, take 7 (s = 11): 11 + 9 = 20 &gt; 16 → cut. 4, not 5, not 7: 4 + 9 = 13 &lt; 16 → cut</li>
+<li>not 4, take 5, take 7 (s = 12): 12 + 9 = 21 &gt; 16 → cut. 5, not 7: 5 + 9 = 14 &lt; 16 → cut <em>(1 mark)</em></li>
+<li>not 4, not 5: take 7, take 9: s = 16 → <strong>solution {7, 9}</strong>. Not 7: 0 + 9 &lt; 16 → cut <em>(1 mark)</em></li>
+</ul>
+</div><a class="ref" href="#subsets">Read: Sum of subsets</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="backtracking-q28" data-kind="fill" data-marks="10" data-group="e10"><h3>Question 28 · Exam question, 10 marks <span class="q-state"></span></h3><p>Solve the 0/1 knapsack with branch and bound (best first): W = 8, items A (24, 2), B (30, 5), C (20, 4), D (9, 3) as (value, weight). Show each node with value, weight and bound.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p><strong>Sort by ratio</strong> <em>(1 mark)</em>: A 12, B 6, C 5, D 3. The order is A, B, C, D.</p>
+<p><strong>Bound</strong> <em>(1 mark)</em>: value so far + fractional knapsack of the rest.</p>
+<p><strong>Nodes</strong> <em>(6 marks)</em>:</p>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Decision</th>
+<th>Value</th>
+<th>Weight</th>
+<th>Bound</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>start</td>
+<td>0</td>
+<td>0</td>
+<td>24 + 30 + 5 = 59</td>
+<td>expand</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A</td>
+<td>24</td>
+<td>2</td>
+<td>59</td>
+<td>expand</td>
+</tr>
+<tr>
+<td>3</td>
+<td>not A</td>
+<td>0</td>
+<td>0</td>
+<td>30 + 15 = 45</td>
+<td>open</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A, B</td>
+<td>54</td>
+<td>7</td>
+<td>54 + 5 = 59</td>
+<td>expand</td>
+</tr>
+<tr>
+<td>5</td>
+<td>A, not B</td>
+<td>24</td>
+<td>2</td>
+<td>24 + 20 + 6 = 50</td>
+<td>open</td>
+</tr>
+<tr>
+<td>6</td>
+<td>A, B, C</td>
+<td>–</td>
+<td>11</td>
+<td>–</td>
+<td>too heavy</td>
+</tr>
+<tr>
+<td>7</td>
+<td>A, B, not C</td>
+<td>54</td>
+<td>7</td>
+<td>54 + 3 = 57</td>
+<td>expand</td>
+</tr>
+<tr>
+<td>8</td>
+<td>A, B, not C, D</td>
+<td>–</td>
+<td>10</td>
+<td>–</td>
+<td>too heavy</td>
+</tr>
+<tr>
+<td>9</td>
+<td>A, B, not C, not D</td>
+<td>54</td>
+<td>7</td>
+<td>54</td>
+<td>leaf, best = 54</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="trees"><div class="trees-row"><div class="tv-svg"><svg viewBox="0 0 214 296" role="img" aria-label="Tree: 1 (2 (4 (6, 7 (8, 9)), 5), 3)" style="width:214px;max-width:100%;min-width:214px"><line class="te " x1="86" y1="196" x2="65" y2="254"/><line class="te " x1="86" y1="196" x2="107" y2="254"/><line class="te " x1="54.5" y1="138" x2="23" y2="196"/><line class="te " x1="54.5" y1="138" x2="86" y2="196"/><line class="te " x1="101.75" y1="80" x2="54.5" y2="138"/><line class="te " x1="101.75" y1="80" x2="149" y2="138"/><line class="te " x1="146.375" y1="22" x2="101.75" y2="80"/><line class="te " x1="146.375" y1="22" x2="191" y2="80"/><g class="tn bad"><rect x="8" y="181" width="30" height="30" rx="4"/><text x="23" y="201">6</text><text class="note" x="23" y="224">11 &gt; 8</text></g><g class="tn bad"><rect x="50" y="239" width="30" height="30" rx="4"/><text x="65" y="259">8</text><text class="note" x="65" y="282">10 &gt; 8</text></g><g class="tn done"><rect x="92" y="239" width="30" height="30" rx="4"/><text x="107" y="259">9</text><text class="note" x="107" y="282">54</text></g><g class="tn "><rect x="71" y="181" width="30" height="30" rx="4"/><text x="86" y="201">7</text><text class="note" x="86" y="224">57</text></g><g class="tn "><rect x="39.5" y="123" width="30" height="30" rx="4"/><text x="54.5" y="143">4</text><text class="note" x="54.5" y="166">59</text></g><g class="tn bad"><rect x="134" y="123" width="30" height="30" rx="4"/><text x="149" y="143">5</text><text class="note" x="149" y="166">50</text></g><g class="tn "><rect x="86.75" y="65" width="30" height="30" rx="4"/><text x="101.75" y="85">2</text><text class="note" x="101.75" y="108">59</text></g><g class="tn bad"><rect x="176" y="65" width="30" height="30" rx="4"/><text x="191" y="85">3</text><text class="note" x="191" y="108">45</text></g><g class="tn "><rect x="131.375" y="7" width="30" height="30" rx="4"/><text x="146.375" y="27">1</text><text class="note" x="146.375" y="50">59</text></g></svg></div></div><figcaption>The tree. In the box: number of the node. Below it: the bound. Left: take the item. Right: leave it out. Red: too heavy or cut. Green: best solution.</figcaption></figure>
+<p>Nodes 5 (bound 50) and 3 (bound 45) are not better than 54: cut.</p>
+<p><strong>Result</strong> <em>(1 mark)</em>: items A and B, value 54, weight 7.</p>
+<p><strong>Why the bound is right</strong> <em>(1 mark)</em>: the fractional value is never smaller than the best 0/1 value.</p>
+</div><a class="ref" href="#bb-knapsack">Read: 0/1 knapsack with branch and bound</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="backtracking-q29" data-kind="fill" data-marks="10" data-group="e10"><h3>Question 29 · Exam question, 10 marks <span class="q-state"></span></h3><p>Describe the sum of subsets problem and its backtracking algorithm with both cuts. Write the pseudocode. What is the time in the worst case?</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p><strong>Problem</strong> <em>(1 mark)</em>: n positive numbers and a number d; find all subsets with the sum d.</p>
+<p><strong>State-space tree</strong> <em>(2 marks)</em>: level i decides about number i: take it or leave it. The complete tree has 2<sup>n</sup> leaves.</p>
+<p><strong>Cuts</strong> <em>(2 marks)</em>: numbers sorted; s = sum so far, r = sum of the rest. Cut if s + w[i] &gt; d. Cut if s + r &lt; d.</p>
+<p><strong>Pseudocode</strong> <em>(4 marks)</em>:</p>
+<pre class="pseudo" tabindex="0">SUBSETS(i, s, r)
+  if s == d
+      print the taken numbers
+      return
+  if i == n or s + r &lt; d or s + w[i] &gt; d
+      return
+  taken[i] = 1
+  SUBSETS(i + 1, s + w[i], r - w[i])
+  taken[i] = 0
+  SUBSETS(i + 1, s, r - w[i])</pre>
+<p>Start with SUBSETS(0, 0, sum of all numbers).</p>
+<p><strong>Time</strong> <em>(1 mark)</em>: O(2<sup>n</sup>) nodes in the worst case. The cuts help for many inputs, but not for all.</p>
+</div><a class="ref" href="#subsets">Read: Sum of subsets</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="backtracking-q30" data-kind="fill" data-marks="2" data-group="error"><h3>Question 30 · Find the mistake · 2 marks <span class="q-state"></span></h3><p>This function should test if a queen in row r, column c is safe. For some boards it says &quot;safe&quot; when it is not. What is missing?</p>
+<pre tabindex="0"><code><span class="kw">int</span> safe(<span class="kw">int</span> r, <span class="kw">int</span> c)
+{
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; r; i++)
+        <span class="kw">if</span> (column[i] == c || column[i] - c == r - i)
+            <span class="kw">return</span> <span class="nu">0</span>;
+    <span class="kw">return</span> <span class="nu">1</span>;
+}</code></pre>
+<details class="answer"><summary>Show the answer</summary><div class=""><p>The function tests only one of the two diagonals. For the other one column[i] - c is negative. We need the absolute value: <code>abs(column[i] - c) == r - i</code>. Example: a queen in row 0, column 0 and the new one in row 1, column 1: 0 - 1 = -1, but r - i = 1.</p>
+</div><a class="ref" href="#queens">Read: N queens</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article></section><section class="panel" id="test" data-panel="test" role=tabpanel aria-labelledby=tab-test><h2 id="chapter-test">Chapter test</h2><p>10 questions. The site marks them. Your answers stay in this browser if you close the page.<noscript> JavaScript is switched off: the site cannot mark your answers. Open "Show the answer" below each question.</noscript> There is no time limit.</p><p class="test-bar"><span class="test-count">0 of 10 answered</span></p><div class="test-result" hidden></div><form novalidate><article class="question" id="backtracking-t1" data-kind="mcq" data-marks="1" data-group="mcq" data-key="a"><h3>Question 1 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Which method is meant for finding the <strong>best</strong> solution?</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="backtracking-t1" value="a"><span>(a) branch and bound</span></label><label class="opt"><input type="radio" name="backtracking-t1" value="b"><span>(b) merge sort</span></label><label class="opt"><input type="radio" name="backtracking-t1" value="c"><span>(c) binary search</span></label><label class="opt"><input type="radio" name="backtracking-t1" value="d"><span>(d) backtracking without a bound</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (a) branch and bound</b></p><div class=""><p>Branch and bound compares a bound with the best solution so far.</p>
+</div><a class="ref" href="#compare">Read: Compare the methods</a></details></article><article class="question" id="backtracking-t2" data-kind="fill" data-marks="2" data-group="num" data-key="0"><h3>Question 2 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>How many solutions does the 3 queens problem have?</p>
+<div class="fill"><label for="backtracking-t2-in">Your answer</label><input id="backtracking-t2-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 0</b></p><div class=""><p>For n = 2 and n = 3 there is no solution.</p>
+</div><a class="ref" href="#queens">Read: N queens</a></details></article><article class="question" id="backtracking-t3" data-kind="mcq" data-marks="1" data-group="mcq" data-key="b"><h3>Question 3 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Queens stand at (row 0, column 0) and (row 1, column 2). Which columns are safe in row 2 of a 4 × 4 board?</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="backtracking-t3" value="a"><span>(a) columns 1 and 3</span></label><label class="opt"><input type="radio" name="backtracking-t3" value="b"><span>(b) no column</span></label><label class="opt"><input type="radio" name="backtracking-t3" value="c"><span>(c) column 3</span></label><label class="opt"><input type="radio" name="backtracking-t3" value="d"><span>(d) column 1</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (b) no column</b></p><div class=""><p>Column 0 and 2 are used. Column 1 and column 3 are both on a diagonal with (1, 2).</p>
+</div><a class="ref" href="#queens">Read: N queens</a></details></article><article class="question" id="backtracking-t4" data-kind="fill" data-marks="2" data-group="num" data-key="2"><h3>Question 4 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>Numbers 1, 3, 4, 6 and d = 7. How many subsets have the sum 7?</p>
+<div class="fill"><label for="backtracking-t4-in">Your answer</label><input id="backtracking-t4-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 2</b></p><div class=""><p>{1, 6} and {3, 4}. That makes 2.</p>
+</div><a class="ref" href="#subsets">Read: Sum of subsets</a></details></article><article class="question" id="backtracking-t5" data-kind="mcq" data-marks="1" data-group="mcq" data-key="d"><h3>Question 5 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>s = sum so far, r = sum of the numbers that are left, d = wanted sum. When can we cut?</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="backtracking-t5" value="a"><span>(a) when r &gt; d</span></label><label class="opt"><input type="radio" name="backtracking-t5" value="b"><span>(b) when s &lt; d</span></label><label class="opt"><input type="radio" name="backtracking-t5" value="c"><span>(c) when s + r &gt; d</span></label><label class="opt"><input type="radio" name="backtracking-t5" value="d"><span>(d) when s + r &lt; d</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (d) when s + r &lt; d</b></p><div class=""><p>Even with all numbers that are left we cannot reach d.</p>
+</div><a class="ref" href="#subsets">Read: Sum of subsets</a></details></article><article class="question" id="backtracking-t6" data-kind="fill" data-marks="2" data-group="num" data-key="2"><h3>Question 6 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>What is the smallest number of colours for a cycle with 6 vertices?</p>
+<div class="fill"><label for="backtracking-t6-in">Your answer</label><input id="backtracking-t6-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 2</b></p><div class=""><p>The two colours alternate. The number of vertices is even, so this works.</p>
+</div><a class="ref" href="#colouring">Read: Graph colouring</a></details></article><article class="question" id="backtracking-t7" data-kind="mcq" data-marks="1" data-group="mcq" data-key="d"><h3>Question 7 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>In a <strong>minimum</strong> problem the best tour so far costs 30. Which node can be cut?</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="backtracking-t7" value="a"><span>(a) a node with the lower bound 29</span></label><label class="opt"><input type="radio" name="backtracking-t7" value="b"><span>(b) no node</span></label><label class="opt"><input type="radio" name="backtracking-t7" value="c"><span>(c) a node with the lower bound 25</span></label><label class="opt"><input type="radio" name="backtracking-t7" value="d"><span>(d) a node with the lower bound 33</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (d) a node with the lower bound 33</b></p><div class=""><p>Below this node every tour costs at least 33. We already have 30.</p>
+</div><a class="ref" href="#bb">Read: Branch and bound</a></details></article><article class="question" id="backtracking-t8" data-kind="fill" data-marks="2" data-group="num" data-key="45"><h3>Question 8 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>Knapsack, W = 6. Items sorted by value/weight: (30, 3), (20, 4), (6, 2) as (value, weight). What is the bound of the root?</p>
+<div class="fill"><label for="backtracking-t8-in">Your answer</label><input id="backtracking-t8-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 45</b></p><div class=""><p>30 for the first item, 3 is free, 3/4 of the second item is 15. 30 + 15 = 45.</p>
+</div><a class="ref" href="#bb-knapsack">Read: 0/1 knapsack with branch and bound</a></details></article><article class="question" id="backtracking-t9" data-kind="mcq" data-marks="1" data-group="mcq" data-key="d"><h3>Question 9 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>What is the main advantage of backtracking over brute force?</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="backtracking-t9" value="a"><span>(a) It always finds the best solution first.</span></label><label class="opt"><input type="radio" name="backtracking-t9" value="b"><span>(b) Its worst case is polynomial.</span></label><label class="opt"><input type="radio" name="backtracking-t9" value="c"><span>(c) It needs no recursion.</span></label><label class="opt"><input type="radio" name="backtracking-t9" value="d"><span>(d) It leaves out large parts of the tree that cannot work.</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (d) It leaves out large parts of the tree that cannot work.</b></p><div class=""><p>The worst case is still exponential, but the cuts save much work for many inputs.</p>
+</div><a class="ref" href="#tree">Read: The state-space tree</a></details></article><article class="question" id="backtracking-t10" data-kind="fill" data-marks="2" data-group="num" data-key="15"><h3>Question 10 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>The smallest numbers of the four rows of a TSP matrix are 3, 2, 5 and 4. After the row reduction the columns need 0, 1, 0 and 0. What is the lower bound?</p>
+<div class="fill"><label for="backtracking-t10-in">Your answer</label><input id="backtracking-t10-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 15</b></p><div class=""><p>3 + 2 + 5 + 4 + 1 = 15.</p>
+</div><a class="ref" href="#bb-tsp">Read: TSP with branch and bound</a></details></article><p class="test-note notice" role="status" style="background:none;padding:0"></p><button type="submit" class="primary big test-end">Finish the test</button><button type="button" class="big test-again" hidden>Do the test again</button></form></section><section class="panel" id="sheet" data-panel="sheet" aria-label=Summary><p class="no-print"><button type="button" class="print primary">Print this page</button> <a class="action" href="#learn">Back to the lesson</a></p><h2 id="summary">Backtracking and Branch and Bound: one-page summary</h2><p><strong>Backtracking:</strong> choose, check, go deeper, go back. Depth-first walk through the state-space tree with pruning. Little memory, exponential worst case.</p>
+<p><strong>Live node:</strong> children not all made. <strong>E-node:</strong> is expanded now. <strong>Dead node:</strong> finished or cut.</p>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Choice</th>
+<th>Check</th>
+<th>Leaves of the full tree</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N queens</td>
+<td>column for row r</td>
+<td>q[i] ≠ c and |q[i] - c| ≠ r - i</td>
+<td>n<sup>n</sup></td>
+</tr>
+<tr>
+<td>Sum of subsets</td>
+<td>take or leave number i</td>
+<td>s + w[i] ≤ d and s + r ≥ d (sorted)</td>
+<td>2<sup>n</sup></td>
+</tr>
+<tr>
+<td>Graph colouring</td>
+<td>colour of vertex v</td>
+<td>no neighbour has this colour</td>
+<td>m<sup>n</sup></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>4 queens:</strong> 2 solutions: 1 3 0 2 and 2 0 3 1. n = 2, 3: none. n = 8: 92.</p>
+<p><strong>Branch and bound:</strong> finds the best solution. Bound = no solution below is better. Maximum: cut if bound ≤ best. Minimum: cut if bound ≥ best. Orders: FIFO, LIFO, best first.</p>
+<p><strong>Knapsack bound:</strong> value so far + fractional knapsack of the rest (items sorted by value/weight).</p>
+<p><strong>TSP bound:</strong> reduce rows and columns; the sum of all subtracted numbers is a lower bound. Going i → j: row i = ∞, column j = ∞, cell (j, 0) = ∞, reduce again; new bound = old bound + reduced cell (i, j) + new reduction.</p>
+<div class="box warn"><b>Traps</b><ul>
+<li>Test <strong>both</strong> diagonals: use the absolute value.</li>
+<li>Sum of subsets: sort first, positive numbers only.</li>
+<li>Backtracking and branch and bound are both exponential in the worst case.</li>
+<li>The fractional value is only a bound, not the answer.</li>
+</ul>
+</div>
+</section><nav class="pager" aria-label="Other chapters"><a href="dynamic-programming.html">← Dynamic Programming</a><a href="string-matching.html">String Matching →</a></nav><p class="footer">Array positions are counted from 0, as in C. The theory follows Cormen, Leiserson, Rivest and Stein, <i>Introduction to Algorithms</i>, 4th edition (CLRS). The text here is original.</p></main></body></html>

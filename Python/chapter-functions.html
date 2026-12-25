@@ -1,0 +1,986 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>try{document.documentElement.dataset.theme=localStorage.getItem('sh-theme')==='dark'?'dark':'light'}catch(e){}</script><meta name="description" content="Functions for CBSE Class 12 Computer Science (083): notes, 189 questions with answers, board-pattern practice and a self-test."><title>Functions | Python Study Hub</title><link rel="canonical" href="https://pulakbaral.github.io/home/Python/chapter-functions.html"><meta property="og:type" content="website"><meta property="og:title" content="Functions"><meta property="og:description" content="Functions for CBSE Class 12 Computer Science (083): notes, 189 questions with answers, board-pattern practice and a self-test."><meta property="og:url" content="https://pulakbaral.github.io/home/Python/chapter-functions.html"><meta property="og:image" content="https://pulakbaral.github.io/home/Python/assets/icon-512.png"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#116657"><link rel="stylesheet" href="assets/chapters.css?v=1650bcd5"><link rel="stylesheet" href="assets/theory.css?v=1650bcd5"><script src="assets/theory.js?v=1650bcd5" defer></script><script src="assets/chapters.js?v=1650bcd5" defer></script><script src="assets/shell.js?v=1650bcd5" defer></script></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><div class="topline"><a class="brand" href="python.html">Pulak’s Study Hub <span>Computer Science</span></a><nav class="mainnav" aria-label="Main"><a href="python.html">Chapters</a><a href="mock-test.html">Mock papers</a><a href="python-lab.html">Run code</a><a href="my-revision.html">My revision</a></nav><details class="menu"><summary>Menu</summary><div class="menu-panel"><p class="menu-top"><a href="python.html">Home</a> <a href="../index.html">All subjects</a> <button type="button" id="theme-toggle">Dark screen</button></p><h2>Practise and revise</h2><div class="menu-links"><a href="mock-test.html">Mock papers</a><a href="my-revision.html">My revision</a><a href="python-lab.html">Python Lab</a><a href="sql-lab.html">SQL Lab</a><a href="quick-reference.html">Quick reference</a><a href="practical.html">Practical and viva</a><a href="syllabus.html">Syllabus checklist</a></div><h2>Class 12 chapters</h2><div class="menu-links"><a href="chapter-functions.html" aria-current="page">Functions</a><a href="chapter-exceptions.html">Exception Handling</a><a href="chapter-text-files.html">Text Files</a><a href="chapter-binary-files.html">Binary Files</a><a href="chapter-csv.html">CSV Files</a><a href="chapter-stack.html">Stack</a><a href="chapter-networks.html">Computer Networks</a><a href="chapter-sql.html">Database Concepts and SQL</a><a href="chapter-python-mysql.html">Python–MySQL</a><a href="chapter-board-pattern.html">Board Paper Pattern</a></div><h2>Class 11 chapters</h2><div class="menu-links"><a href="chapter-computer-system.html">Computer System</a><a href="chapter-number-system-encoding-schemes-and-boolean-logic.html">Number System, Encoding Schemes and Boolean Logic</a><a href="chapter-introduction-to-problem-solving.html">Introduction to Problem Solving</a><a href="chapter-getting-started-with-python.html">Getting Started with Python</a><a href="chapter-flow-of-control.html">Flow of Control</a><a href="chapter-strings.html">Strings</a><a href="chapter-lists.html">Lists</a><a href="chapter-tuples.html">Tuples</a><a href="chapter-dictionaries.html">Dictionaries</a><a href="chapter-introduction-to-python-modules.html">Introduction to Python Modules</a><a href="chapter-societal-impact.html">Societal Impact</a><a href="chapter-board-pattern.html">Board Paper Pattern</a></div></div></details></div></header><main class="wrap" id="main"><p class="crumb"><a href="python.html">Home</a> / <a href="python.html#class12">Class 12</a> / Functions</p><h1 class="chapter-title">Functions</h1><p class="meta">Unit 1: Programming (unit total: 40 marks)</p><p class="meta"><span id="chapter-progress">189 questions</span> · <a href="downloads/CBSE_Class12_Functions_QuestionBank.pdf">Question book (PDF)</a></p><nav class="tabs" role="tablist" aria-label="Study steps"><button type="button" role="tab" data-tab="learn" id="tab-learn" aria-controls="learn" aria-selected="true">Learn</button><button type="button" role="tab" data-tab="practise" id="tab-practise" aria-controls="practise" aria-selected="false">Practise</button><button type="button" role="tab" data-tab="board" id="tab-board" aria-controls="board" aria-selected="false">Exam style</button><button type="button" role="tab" data-tab="test" id="tab-test" aria-controls="test" aria-selected="false">Test</button></nav><section class="panel" role="tabpanel" aria-labelledby="tab-learn" id="learn" data-panel="learn"><article class="old-theory theory-tabs"><nav class="theory-nav" aria-label="Lesson sections"><a href="#learn-function-introduction">1-2: Intro &amp; Types</a><a href="#learn-function-udfs">3: User-Defined Functions</a><a href="#learn-function-arguments">4: Arguments &amp; Parameters</a><a href="#learn-function-return">5: Return Statement</a><a href="#learn-function-flow-scope">6-7: Flow &amp; Scope</a><a href="#learn-function-modules">8: Functions in Modules</a><a href="#learn-function-examples-summary">9-10: Examples, Recursion &amp; Summary</a></nav><div class="theory-body">
+<section class="theory-section theory-files" id="learn-function-introduction" tabindex="-1"><div class="pt-4">
+            <h2 class="text-3xl text-slate-50 font-semibold mt-6 mb-4 content-title">1 Introduction to Functions</h2>
+            <p class="mb-4 text-gray-300 leading-relaxed">In programming, a function is a named, self-contained block of reusable code designed to perform a specific task. Think of functions as mini-programs within your main program. They take some input (called arguments), process it according to a set of instructions, and often produce an output (called a return value).</p>
+            <p class="mb-4 text-gray-300 leading-relaxed">Functions are fundamental building blocks in Python and most other programming languages. Their primary purpose is to organize code, making programs more structured, efficient, and easier to manage. By encapsulating a sequence of operations under a single name, functions allow programmers to execute that sequence multiple times without rewriting the code, promoting the crucial principle of code reusability. This concept is often referred to as "Don't Repeat Yourself (DRY)."</p>
+
+            <h2 class="text-3xl text-slate-50 font-semibold mt-8 mb-4 content-title">2 Types of Functions in Python</h2>
+            <p class="mb-4 text-gray-300 leading-relaxed">Python provides different categories of functions, each serving a distinct purpose. Understanding these three main types is essential:</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">1. Built-in Functions:</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">These functions are pre-defined within the Python interpreter itself and are always available for use without needing to import any special modules. They perform common, fundamental tasks. Examples include:</p>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">print()</code>: Displays output to the console.</li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">input()</code>: Reads input from the user.</li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">len()</code>: Returns the length (number of items) of an object like a string, list, or tuple.</li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">type()</code>: Returns the data type of an object.</li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">int()</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">float()</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">str()</code>: Convert values to integer, float, or string types, respectively.</li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">range()</code>: Generates a sequence of numbers, often used in loops.</li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">max()</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">min()</code>: Find the maximum or minimum value in an iterable or among arguments.</li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">sum()</code>: Calculates the sum of items in an iterable.</li>
+            </ul>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">2. Functions Defined in Modules:</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">Python comes with a rich standard library organized into modules. A module is essentially a file containing Python definitions and statements (including functions). To use functions from a module, you first need to import that module into your program using the <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">import</code> statement. Examples include:</p>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li>Functions in the <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math</code> module (e.g., <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math.sqrt()</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math.pow()</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math.sin()</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math.ceil()</code>) for mathematical calculations.</li>
+                <li>Functions in the <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">random</code> module (e.g., <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">random.random()</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">random.randint()</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">random.choice()</code>) for generating random numbers or making random selections.</li>
+                <li>Functions in the <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">statistics</code> module (e.g., <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">statistics.mean()</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">statistics.median()</code>) for statistical calculations.</li>
+            </ul>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">3. User-Defined Functions (UDFs):</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">These are functions created by the programmer to perform specific tasks tailored to the program's needs. UDFs are the core focus when learning about function concepts like definition, calling, parameters, scope, and return values. They allow you to encapsulate your own logic into reusable units.</p>
+        </div></section>
+<section class="theory-section theory-files" id="learn-function-udfs" tabindex="-1"><div class="pt-4">
+            <h2 class="text-3xl text-slate-50 font-semibold mt-6 mb-4 content-title">3 User-Defined Functions (UDFs)</h2>
+            <p class="mb-4 text-gray-300 leading-relaxed">User-defined functions (UDFs) are functions written by programmers to perform specific tasks within their applications. They are a cornerstone of structured and efficient programming in Python.</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">3.1 Need and Advantages</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">While Python's built-in functions and standard library modules provide a vast array of tools, programmers often need to create custom logic or repeat specific sequences of operations. Defining your own functions offers several significant advantages:</p>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li><strong>Modularity:</strong> Functions allow you to break down large, complex programs into smaller, more manageable, and logical units. Each function handles a specific sub-task, making the overall program structure clearer and easier to understand. This separation of concerns simplifies development and maintenance.</li>
+                <li><strong>Reusability:</strong> Once a function is defined, it can be called (invoked) multiple times from different parts of the program or even imported into other programs. This eliminates the need to write the same code block repeatedly, saving time, reducing errors, and making the codebase more concise.</li>
+                <li><strong>Readability:</strong> Giving a function a descriptive name makes the code easier to read and understand. Instead of seeing a block of potentially complex code, a reader sees a function call like <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">calculate_area(length, width)</code>, which clearly indicates the code's purpose.</li>
+                <li><strong>Maintainability:</strong> When changes or bug fixes are needed for a specific task, you only need to modify the code within the corresponding function. This change is then reflected everywhere the function is called, simplifying updates and reducing the risk of introducing errors in multiple places.</li>
+                <li><strong>Abstraction:</strong> Functions hide the internal implementation details of a task. Code that calls the function only needs to know what the function does (its interface: arguments and return value), not how it does it.</li>
+            </ul>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">3.2 Syntax of Defining a Function</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">Defining a function in Python involves a specific structure using the <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">def</code> keyword.</p>
+            <pre class="no-run code-block"><code>def function_name(parameter1, parameter2,...):
+    """Optional docstring explaining what the function does."""
+    # Function body: indented block of statements
+    statement1
+    statement2
+    return optional_return_value # Optional return statement</code></pre>
+            <p class="mb-4 text-gray-300 leading-relaxed">Let's break down the components:</p>
+            <ol class="list-decimal ml-8 mb-4 space-y-2 text-gray-300">
+                <li><strong><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">def</code> Keyword:</strong> Marks the beginning of a function definition.</li>
+                <li><strong><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">function_name</code>:</strong> A unique identifier for the function. It follows standard Python naming conventions (typically lowercase with underscores between words, e.g., <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">calculate_sum</code>). The name should be descriptive of the function's purpose.</li>
+                <li><strong>Parentheses <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">()</code>:</strong> Required after the function name. They enclose the list of parameters the function accepts. If the function takes no input, the parentheses are still required but remain empty (e.g., <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">def greet():</code>).</li>
+                <li><strong>Parameters (Optional):</strong> Variables listed inside the parentheses, separated by commas (e.g., <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">parameter1, parameter2</code>). These act as placeholders for the input values (arguments) that will be passed to the function when it's called. Parameters are local variables within the function's scope.</li>
+                <li><strong>Colon <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">:</code>:</strong> Marks the end of the function header (the <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">def</code> line).</li>
+                <li><strong>Indented Function Body:</strong> The block of code statements that define what the function does. This block must be indented (typically four spaces) relative to the <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">def</code> line. Indentation defines the scope of the function body.</li>
+                <li><strong>Docstring (Optional but Recommended):</strong> A string literal enclosed in triple quotes (<code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">"""Docstring goes here"""</code>) placed immediately after the function header. It describes the function's purpose, arguments, and return value. While optional, docstrings are crucial for documentation and are considered good practice. Tools like <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">help()</code> can display docstrings.</li>
+                <li><strong><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">return</code> Statement (Optional):</strong> Used to send a value back from the function to the caller. If omitted, the function implicitly returns <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">None</code>.</li>
+            </ol>
+            <p class="mb-4 text-gray-300 leading-relaxed">Example:</p>
+            <pre class="code-block"><code>def calculate_area(length, width):
+    """Calculates the area of a rectangle."""
+    area = length * width
+    return area</code></pre>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">3.3 Calling a Function</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">Defining a function only creates it; the code inside doesn't run until the function is called (or invoked). To call a function, you use its name followed by parentheses <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">()</code>. If the function requires arguments, you provide the values inside the parentheses, corresponding to the parameters.</p>
+            <pre class="no-run code-block"><code>def greet(name):
+    """Prints a greeting message."""
+    # this is formatted string if you do not know please ask you teacher
+    print(f"Hello, {name}!")
+
+# Call the function
+greet("Class 12 Students") # Output: Hello, Class 12 Students!
+
+# Call the function defined earlier and store its return value
+rect_length = 10
+rect_width = 5
+calculated_area = calculate_area(rect_length, rect_width) # Calling calculate_area
+print(f"The area is: {calculated_area}") # Output: The area is: 50</code></pre>
+            <p class="mb-4 text-gray-300 leading-relaxed">When a function is called, the program's execution transfers to the function's body, executes its statements, and then (usually) returns to the point right after the call.</p>
+        </div></section>
+<section class="theory-section theory-files" id="learn-function-arguments" tabindex="-1"><div class="pt-4">
+            <h2 class="text-3xl text-slate-50 font-semibold mt-6 mb-4 content-title">4 Arguments and Parameters</h2>
+            <p class="mb-4 text-gray-300 leading-relaxed">Although often used interchangeably in casual conversation, "parameters" and "arguments" have distinct meanings in the context of functions. Understanding this distinction is crucial for correctly defining and calling functions.</p>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li><strong>Parameters:</strong> These are the variable names listed inside the parentheses in a function's definition (<code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">def</code> statement). They act as placeholders for the inputs the function expects to receive. Parameters are essentially local variables within the function's scope.
+                    <pre class="code-block"><code># num1 and num2 are PARAMETERS
+def add_numbers(num1, num2):
+    return num1 + num2</code></pre>
+                </li>
+                <li><strong>Arguments:</strong> These are the actual values that are passed to the function when it is called. These values are assigned to the corresponding parameters within the function.
+                    <pre class="no-run code-block"><code># 5 and 3 are ARGUMENTS
+result = add_numbers(5, 3)
+print(result) # Output: 8</code></pre>
+                </li>
+            </ul>
+            <p class="mb-4 text-gray-300 leading-relaxed">In this call, the argument <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">5</code> is passed to the parameter <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">num1</code>, and the argument <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">3</code> is passed to the parameter <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">num2</code>. Python offers several ways to pass arguments to functions, providing flexibility and clarity.</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">4.1 Positional Arguments</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">This is the most common and straightforward way to pass arguments. The arguments in the function call are matched to the parameters in the function definition based on their order (position). The first argument corresponds to the first parameter, the second argument to the second parameter, and so on.</p>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li><strong>Rule:</strong> The number of arguments in the call must match the number of parameters defined (unless default values are used).</li>
+                <li><strong>Rule:</strong> The order matters. Passing arguments in the wrong order can lead to logical errors or <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">TypeError</code> if the types don't match the operations within the function.</li>
+            </ul>
+            <p class="mb-4 text-gray-300 leading-relaxed">Example:</p>
+            <pre class="code-block"><code>def describe_pet(animal_type, pet_name):
+    """Prints a description of a pet."""
+    print(f"I have a {animal_type} named {pet_name}.")
+
+# Correct usage:
+# "dog" maps to animal_type, "Buddy" to pet_name
+describe_pet("dog", "Buddy")
+# Output: I have a dog named Buddy.
+
+# Incorrect order (logical error):
+# "Buddy" maps to animal_type, "dog" to pet_name
+describe_pet("Buddy", "dog")
+# Output: I have a Buddy named dog.</code></pre>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">4.2 Default Arguments</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">You can assign a default value to a parameter directly in the function definition using the assignment operator (<code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">=</code>).</p>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li><strong>Purpose:</strong> This makes the argument optional during the function call. If a value for that parameter is not provided in the call, the function uses the default value. If a value is provided, it overrides the default.</li>
+                <li><strong>Important Rule:</strong> Parameters with default values must come after any parameters without default values in the function definition.</li>
+            </ul>
+            <p class="mb-4 text-gray-300 leading-relaxed">Example:</p>
+            <pre class="code-block"><code># exponent has a default value of 2
+def power(base, exponent=2):
+    """Calculates base raised to the power of exponent."""
+    return base ** exponent
+
+# Calling with only the required argument (base)
+# Uses default exponent = 2
+result1 = power(5)
+print(f"5 to the power of 2 is: {result1}") # Output: 5 to the power of 2 is: 25
+
+# Calling with both arguments, overriding the default
+# Uses provided exponent = 3
+result2 = power(5, 3)
+print(f"5 to the power of 3 is: {result2}") # Output: 5 to the power of 3 is: 125
+
+# Example of incorrect definition order:
+# ERROR: non-default argument follows default argument
+# def invalid_power(exponent=2, base):
+#     return base ** exponent</code></pre>
+
+            <h4 class="text-xl text-slate-100 font-medium mt-6 mb-3">A Note on Mutable Default Arguments</h4>
+            <p class="mb-4 text-gray-300 leading-relaxed">A common pitfall in Python involves using mutable objects (like lists or dictionaries) as default argument values. The default object is created only once when the function is defined, not each time it's called. This means subsequent calls that rely on the default will modify the same object, leading to unexpected behavior.</p>
+            <p class="mb-4 text-gray-300 leading-relaxed">Example (Incorrect):</p>
+            <pre class="code-block"><code># Incorrect: mutable default list
+def add_item(item, my_list=[]):
+    my_list.append(item)
+    return my_list
+
+print(add_item(1)) # Output: [1]
+print(add_item(2)) # Output: [1, 2] (Unexpected! Modifies the same list)
+print(add_item(3)) # Output: [1, 2, 3] (Keeps modifying the same list)</code></pre>
+            <p class="mb-4 text-gray-300 leading-relaxed">To avoid this, the standard practice is to use <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">None</code> as the default and create a new mutable object inside the function if the argument is not provided:</p>
+            <p class="mb-4 text-gray-300 leading-relaxed">Corrected example using None as default:</p>
+            <pre class="code-block"><code>def add_item_safe(item, my_list=None):
+    if my_list is None:
+        # Create a new list if none was provided
+        my_list = []
+    my_list.append(item)
+    return my_list
+
+print(add_item_safe(1)) # Output: [1]
+print(add_item_safe(2)) # Output: [2] (Correctly creates a new list)
+print(add_item_safe(3)) # Output: [3] (Correctly creates a new list)</code></pre>
+            <p class="mb-4 text-gray-300 leading-relaxed">While this nuance might seem advanced, being aware of it early can prevent subtle bugs when working with default arguments.</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">4.3 Keyword Arguments</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">Keyword arguments allow you to pass arguments by explicitly specifying the parameter name followed by the value (<code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">parameter_name=value</code>) in the function call.</p>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li><strong>Advantage:</strong> The order of keyword arguments in the function call does not matter, as Python matches them based on the parameter name.</li>
+                <li><strong>Advantage:</strong> They improve code readability, especially for functions with many parameters, as it's clear which value corresponds to which parameter.</li>
+                <li><strong>Important Rule:</strong> Keyword arguments must follow any positional arguments in a function call. You cannot place a positional argument after a keyword argument.</li>
+            </ul>
+            <p class="mb-4 text-gray-300 leading-relaxed">Example:</p>
+            <pre class="code-block"><code>def describe_pet(animal_type, pet_name):
+    """Prints a description of a pet."""
+    print(f"I have a {animal_type} named {pet_name}.")
+
+# Using only keyword arguments (order doesn't matter)
+describe_pet(pet_name="Buddy", animal_type="dog")
+# Output: I have a dog named Buddy.
+
+describe_pet(animal_type="cat", pet_name="Whiskers")
+# Output: I have a cat named Whiskers.
+
+# Mixing positional and keyword arguments (positional must come first)
+describe_pet("lizard", pet_name="Lizzy")
+# Output: I have a lizard named Lizzy.
+
+# Invalid call: positional argument after keyword argument
+# describe_pet(animal_type="bird", "Polly") # SyntaxError
+# describe_pet(pet_name="Goldie", "fish") # SyntaxError</code></pre>
+            <p class="mb-4 text-gray-300 leading-relaxed">Understanding keyword arguments is essential for using default arguments effectively and for calling functions in a more flexible and readable way.</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">4.4 Combining Argument Types</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">You can define and call functions using a combination of positional, default, and keyword arguments, provided you follow the ordering rules:</p>
+            <ol class="list-decimal ml-8 mb-4 space-y-2 text-gray-300">
+                <li><strong>Function Definition Order:</strong> Non-default (positional) parameters first, followed by default parameters.
+                    <pre class="code-block"><code>def example_func(pos1, pos2, def1="default_val1", def2="default_val2"):
+    # Function body
+    pass</code></pre>
+                </li>
+                <li><strong>Function Call Order:</strong> Positional arguments first, followed by keyword arguments.
+                    <pre class="no-run code-block"><code># Valid calls:
+example_func(1, 2) # Uses defaults for def1, def2
+example_func(1, 2, "new_val1") # Uses default for def2
+example_func(1, 2, "new_val1", "new_val2") # No defaults used
+example_func(1, 2, def2="new_val2") # Uses default for def1, keyword for def2
+example_func(pos2=2, pos1=1, def1="new_val1") # All keyword arguments
+example_func(1, pos2=2, def1="new_val1") # Mixed positional and keyword</code></pre>
+                </li>
+            </ol>
+            <p class="mb-4 text-gray-300 leading-relaxed">Note: While Python supports arbitrary argument lists (<code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">*args</code> for positional and <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">**kwargs</code> for keyword) to handle an unknown number of arguments. (Out of Syllabus)</p>
+        </div></section>
+<section class="theory-section theory-files" id="learn-function-return" tabindex="-1"><div class="pt-4">
+            <h2 class="text-3xl text-slate-50 font-semibold mt-6 mb-4 content-title">5 The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">return</code> Statement</h2>
+            <p class="mb-4 text-gray-300 leading-relaxed">The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">return</code> statement plays a critical role in functions by allowing them to send a result back to the part of the program that called them. It acts as the communication channel from the function's isolated environment back to the main program flow.</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">5.1 Purpose of <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">return</code></h3>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li><strong>Sending Values Back:</strong> The primary purpose of <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">return</code> is to output a value or object from the function. This value can then be stored in a variable, used in calculations, passed to another function, or printed.</li>
+                <li><strong>Terminating Function Execution:</strong> When a <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">return</code> statement is encountered, the execution of the current function stops immediately. Any code within the function that comes after the <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">return</code> statement will not be executed.</li>
+            </ul>
+            <p class="mb-4 text-gray-300 leading-relaxed">A <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">return</code> statement consists of the <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">return</code> keyword, optionally followed by an expression or value(s) to be returned. It can only be used inside a function definition; using it elsewhere results in a <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">SyntaxError</code>.</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">5.2 Returning a Single Value</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">Functions often perform a calculation or operation and return a single result. This is achieved by placing the value or an expression evaluating to the value after the <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">return</code> keyword.</p>
+            <p class="mb-4 text-gray-300 leading-relaxed">Example:</p>
+            <pre class="code-block"><code>def calculate_square(number):
+    """Calculates the square of a number."""
+    result = number * number
+    return result # Returns the single calculated value
+
+# Call the function and store the returned value
+num = 5
+square_of_num = calculate_square(num)
+print(f"The square of {num} is {square_of_num}") # Output: The square of 5 is 25
+
+# The return value can be used directly in expressions
+print(f"Square of 4 plus 10 is: {calculate_square(4) + 10}") # Output: Square of 4 plus 10 is: 26</code></pre>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">5.3 Returning Multiple Values</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">Python functions have the convenient ability to return multiple values simultaneously. This is done by listing the values after the <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">return</code> keyword, separated by commas. When multiple values are returned this way, Python automatically packs them into a tuple. A tuple is an ordered, immutable sequence.</p>
+            <p class="mb-4 text-gray-300 leading-relaxed">Example:</p>
+            <pre class="code-block"><code>import math
+
+def circle_stats(radius):
+    """Calculates the area and circumference of a circle."""
+    area = math.pi * radius * radius
+    circumference = 2 * math.pi * radius
+    return area, circumference # Returning two values
+
+# Calling the function
+stats = circle_stats(10)
+
+# The returned value is a tuple
+print(stats) # Output: (314.1592653589793, 62.83185307179586)
+print(type(stats)) # Output: &lt;class 'tuple'&gt;</code></pre>
+            <p class="mb-4 text-gray-300 leading-relaxed">While tuples are the default, you can explicitly return other collection types like lists or dictionaries if needed by constructing them within the function. However, returning comma-separated values is the most common idiom for multiple return values, leveraging Python's tuple packing and unpacking features.</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">5.4 Functions Without an Explicit <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">return</code> (Implicit None Return)</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">Not all functions need to return a specific value. Some functions are designed primarily to perform an action or cause a side effect, such as printing output to the screen. If a function definition does not include a <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">return</code> statement, or if it includes a <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">return</code> statement without any expression following it (a "bare return"), the function automatically returns a special Python value called <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">None</code> when it finishes executing. <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">None</code> is a unique object of type <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">NoneType</code> used to represent the absence of a value.</p>
+            <p class="mb-4 text-gray-300 leading-relaxed">Example:</p>
+            <pre class="code-block"><code>def display_message(message):
+    """Prints a message to the console."""
+    print(message)
+    # No explicit return statement here
+
+# Call the function
+display_message("This function prints but doesn't return a value.")
+# Output: This function prints but doesn't return a value.
+
+# Assign the result of the call to a variable
+result = display_message("Checking the return value.")
+# Output: Checking the return value.
+
+print(f"The return value is: {result}")
+# Output: The return value is: None
+
+print(f"The type of the return value is: {type(result)}")
+# Output: The type of the return value is: &lt;class 'NoneType'&gt;</code></pre>
+            <p class="mb-4 text-gray-300 leading-relaxed">It's important to distinguish between functions that compute and return a value (which can be used in expressions) and functions that perform actions (which implicitly return <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">None</code>). Trying to use the <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">None</code> returned by an action-performing function in a calculation will usually result in a <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">TypeError</code>. Understanding the <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">return</code> statement's behavior, including the implicit <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">None</code>, is essential for correctly using and combining functions in your programs.</p>
+        </div></section>
+<section class="theory-section theory-files" id="learn-function-flow-scope" tabindex="-1"><div class="pt-4">
+            <h2 class="text-3xl text-slate-50 font-semibold mt-6 mb-4 content-title">6 Flow of Execution in Function Calls</h2>
+            <p class="mb-4 text-gray-300 leading-relaxed">Understanding how Python executes code involving functions is crucial. The execution doesn't always proceed strictly from top to bottom; function calls introduce detours in the program's flow.</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">6.1 Definition vs. Call</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">First, it's vital to distinguish between defining a function and calling it:</p>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li><strong>Function Definition (<code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">def</code>...):</strong> When Python encounters a <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">def</code> statement, it creates a function object and associates it with the specified function name. However, the code inside the function's body is not executed at this point. Python simply records the function's existence and its code.</li>
+                <li><strong>Function Call (<code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">function_name(...)</code>):</strong> The code inside the function body is executed only when the function is explicitly called using its name followed by parentheses.</li>
+            </ul>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">6.2 Step-by-Step Execution Trace</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">The flow of execution when a function is called follows these steps:</p>
+            <ol class="list-decimal ml-8 mb-4 space-y-2 text-gray-300">
+                <li><strong>Sequential Execution:</strong> The program executes statements one by one from the top of the file downwards.</li>
+                <li><strong>Function Call Encountered:</strong> When the execution reaches a line containing a function call (e.g., <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">result = my_function(arg)</code>), the current flow is temporarily paused.</li>
+                <li><strong>Jump to Function:</strong> Control jumps from the point of the call to the first line inside the body of the called function (<code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">my_function</code>).</li>
+                <li><strong>Argument Passing:</strong> The values provided as arguments in the call (e.g., <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">arg</code>) are assigned to the corresponding parameters defined in the function's header.</li>
+                <li><strong>Function Body Execution:</strong> The statements within the function's body are executed sequentially, from top to bottom. This might include calculations, printing, or even calling other functions.</li>
+                <li><strong>Return Encountered or End Reached:</strong> Execution within the function continues until either:
+                    <ul class="list-disc ml-6 my-2 space-y-1">
+                        <li>A <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">return</code> statement is executed.</li>
+                        <li>The end of the function's indented body is reached (if there's no explicit <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">return</code>).</li>
+                    </ul>
+                </li>
+                <li><strong>Jump Back:</strong> Control jumps back to the point in the code immediately following the original function call.</li>
+                <li><strong>Return Value Assignment (if any):</strong> If the function returned a value, that value effectively replaces the function call expression (e.g., the value returned by <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">my_function(arg)</code> is assigned to <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">result</code>). If the function returned <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">None</code> (explicitly or implicitly), <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">None</code> is used.</li>
+                <li><strong>Resume Execution:</strong> The program resumes executing the subsequent statements from where it left off.</li>
+            </ol>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">6.3 Visualizing the Flow</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">Consider this example involving one function calling another:</p>
+            <pre class="no-run code-block"><code># Line 1: Define func_b
+def func_b(y):
+    # Line 2: Inside func_b
+    print(" -> Entering func_b")
+    result = y * 2
+    # Line 3: Return from func_b
+    print(" <- Leaving func_b")
+    return result
+
+# Line 4: Define func_a
+def func_a(x):
+    # Line 5: Inside func_a
+    print(" -> Entering func_a")
+    # Line 6: Call func_b
+    value_from_b = func_b(x)
+    # Line 7: Back in func_a
+    print(" -> Resumed func_a")
+    final_result = value_from_b + 1
+    # Line 8: Return from func_a
+    print(" <- Leaving func_a")
+    return final_result
+
+# Line 9: Start of main execution
+print("Starting Main Program")
+
+# Line 10: Call func_a
+main_result = func_a(5)
+
+# Line 11: Back in main execution
+print("Resumed Main Program")
+
+# Line 12: Print final result
+print(f"Final Result: {main_result}")
+
+# Line 13: End of program
+print("End of Program")</code></pre>
+            <p class="mb-4 text-gray-300 leading-relaxed">Execution Trace:</p>
+            <ol class="list-decimal ml-8 mb-4 space-y-1 text-gray-300">
+                <li>Lines 1-3: <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">func_b</code> is defined.</li>
+                <li>Lines 4-8: <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">func_a</code> is defined.</li>
+                <li>Line 9: Prints "Starting Main Program".</li>
+                <li>Line 10: <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">func_a(5)</code> is called. Execution pauses at Line 10.</li>
+                <li>Line 5 (Jump): Control jumps to <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">func_a</code>. <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">x</code> gets the value 5. Prints " -> Entering func_a".</li>
+                <li>Line 6: <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">func_b(x)</code> (which is <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">func_b(5)</code>) is called. Execution pauses at Line 6.</li>
+                <li>Line 2 (Jump): Control jumps to <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">func_b</code>. <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">y</code> gets the value 5. Prints " -> Entering func_b".</li>
+                <li>Line 3: <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">result</code> becomes 10. Prints " <- Leaving func_b". <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">return result</code> (10) is executed.</li>
+                <li>Line 6 (Return): Control returns to Line 6. The call <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">func_b(x)</code> evaluates to 10. <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">value_from_b</code> becomes 10.</li>
+                <li>Line 7: Prints " -> Resumed func_a".</li>
+                <li>Line 8: <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">final_result</code> becomes 11. Prints " <- Leaving func_a". <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">return final_result</code> (11) is executed.</li>
+                <li>Line 10 (Return): Control returns to Line 10. The call <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">func_a(5)</code> evaluates to 11. <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">main_result</code> becomes 11.</li>
+                <li>Line 11: Prints "Resumed Main Program".</li>
+                <li>Line 12: Prints "Final Result: 11".</li>
+                <li>Line 13: Prints "End of Program".</li>
+            </ol>
+            <p class="mb-4 text-gray-300 leading-relaxed">Python internally manages where to return after each function call (often using a structure called the call stack), ensuring that even with nested calls, execution resumes at the correct location. When reading code, it's often necessary to follow this flow of execution rather than just reading top-to-bottom to understand the program's behavior.</p>
+
+            <h2 class="text-3xl text-slate-50 font-semibold mt-8 mb-4 content-title">7 Variable Scope</h2>
+            <p class="mb-4 text-gray-300 leading-relaxed">Scope refers to the region or context within a program where a particular variable (name) can be accessed or is recognized. Not all variables are accessible from all parts of a program; their visibility is determined by where they are defined. Understanding scope is crucial for avoiding naming conflicts and managing data correctly within functions.</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">7.1 Local Scope (Function Scope)</h3>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li><strong>Definition:</strong> Variables created inside a function definition have local scope. This includes the function's parameters and any variables assigned a value within the function's body.</li>
+                <li><strong>Accessibility:</strong> Local variables exist only within the function where they are defined. They cannot be accessed or referenced from outside that function.</li>
+                <li><strong>Lifetime:</strong> Local variables are created anew each time the function is called and are typically destroyed (and their memory reclaimed) when the function finishes execution (returns).</li>
+            </ul>
+            <p class="mb-4 text-gray-300 leading-relaxed">Example:</p>
+            <pre class="code-block"><code>def my_local_scope_func():
+    # x is local to this function
+    x = 100
+    # y is local to this function
+    y = 200
+    print(f"Inside function: x={x}, y={y}")
+
+# Call the function
+my_local_scope_func()
+# Output: Inside function: x=100, y=200
+
+# Trying to access local variables outside the function will cause an error:
+# print(x) # NameError: name 'x' is not defined
+# print(y) # NameError: name 'y' is not defined</code></pre>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">7.2 Global Scope (Module Scope)</h3>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li><strong>Definition:</strong> Variables defined outside of all function definitions, typically at the top level of a script or module file, have global scope.</li>
+                <li><strong>Accessibility:</strong> Global variables can be accessed (read) from anywhere in the script both outside functions and inside any function defined within that script after they have been defined.</li>
+                <li><strong>Lifetime:</strong> Global variables exist for the entire duration of the program's execution.</li>
+            </ul>
+            <p class="mb-4 text-gray-300 leading-relaxed">Example:</p>
+            <pre class="code-block"><code># Defined at the top level
+global_message = "This is a global variable."
+
+def access_global():
+    # Accessing the global variable from inside the function
+    print(f"Inside function: {global_message}")
+
+# Accessing global variable outside the function
+print(f"Outside function (before call): {global_message}")
+# Output: Outside function (before call): This is a global variable.
+
+# Calling the function that accesses the global variable
+access_global()
+# Output: Inside function: This is a global variable.
+
+# Accessing global variable outside again
+print(f"Outside function (after call): {global_message}")
+# Output: Outside function (after call): This is a global variable.</code></pre>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">7.3 Accessing vs. Modifying Global Variables from Local Scope</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">A crucial distinction arises when dealing with global variables from within a function:</p>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li><strong>Accessing (Reading):</strong> Functions can directly read the value of a global variable without any special declaration. Python looks for the variable locally, doesn't find it, and then looks in the global scope.</li>
+                <li><strong>Modifying (Writing/Assigning):</strong> If you try to assign a value to a variable inside a function, and that variable name happens to be the same as a global variable's name, Python, by default, treats this as creating a new local variable within that function's scope. This local variable "shadows" the global variable, meaning that within the function, the name refers to the local variable, while the global variable remains unaffected outside the function.</li>
+            </ul>
+            <p class="mb-4 text-gray-300 leading-relaxed">Example (Shadowing):</p>
+            <pre class="code-block"><code># Global variable
+counter = 10
+
+def attempt_modify():
+    # This creates a NEW LOCAL variable named 'counter'
+    counter = 0
+    counter = counter + 1
+    print(f"Inside function (local counter): {counter}")
+
+# Accesses global counter
+print(f"Global counter before call: {counter}")
+
+attempt_modify()
+
+# Accesses global counter (unchanged)
+print(f"Global counter after call: {counter}")
+
+# Output:
+# Global counter before call: 10
+# Inside function (local counter): 1
+# Global counter after call: 10</code></pre>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">7.4 The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">global</code> Keyword</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">To explicitly modify a global variable from within a function, you must use the <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">global</code> keyword before any assignment to that variable inside the function.</p>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li><strong>Syntax:</strong> <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">global variable_name</code></li>
+                <li><strong>Purpose:</strong> This tells Python that assignments to <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">variable_name</code> within this function should refer to the variable in the global scope, not create a new local one.</li>
+            </ul>
+            <p class="mb-4 text-gray-300 leading-relaxed">Example (Using <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">global</code>):</p>
+            <pre class="code-block"><code># Global variable
+total_score = 0
+
+def add_points(points):
+    # Declare intent to modify the global
+    global total_score
+    total_score = total_score + points
+    print(f"Inside function: Score updated to {total_score}")
+
+print(f"Initial score: {total_score}")
+
+add_points(10)
+add_points(5)
+
+# The global variable has been modified
+print(f"Final score: {total_score}")
+
+# Output:
+# Initial score: 0
+# Inside function: Score updated to 10
+# Inside function: Score updated to 15
+# Final score: 15</code></pre>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">7.5 Table: Local vs. Global Scope</h3>
+            <div class="overflow-x-auto">
+                <table class="w-full border-collapse mb-6 rounded-lg overflow-hidden shadow-md">
+                    <thead class="bg-gray-700">
+                        <tr>
+                            <th class="border border-gray-600 p-3 text-left text-slate-100">Feature</th>
+                            <th class="border border-gray-600 p-3 text-left text-slate-100">Local Scope</th>
+                            <th class="border border-gray-600 p-3 text-left text-slate-100">Global Scope</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-gray-800 text-gray-300">
+                        <tr><td class="border border-gray-600 p-3">Definition Location</td><td class="border border-gray-600 p-3">Inside a function</td><td class="border border-gray-600 p-3">Outside all functions (top-level of module)</td></tr>
+                        <tr><td class="border border-gray-600 p-3">Accessibility</td><td class="border border-gray-600 p-3">Only within the defining function</td><td class="border border-gray-600 p-3">Anywhere in the module (after definition)</td></tr>
+                        <tr><td class="border border-gray-600 p-3">Lifetime</td><td class="border border-gray-600 p-3">During the function's execution</td><td class="border border-gray-600 p-3">Entire program execution</td></tr>
+                        <tr><td class="border border-gray-600 p-3">Reading from Local Scope</td><td class="border border-gray-600 p-3">N/A (can read its own locals)</td><td class="border border-gray-600 p-3">Yes (can read globals)</td></tr>
+                        <tr><td class="border border-gray-600 p-3">Modifying from Local Scope</td><td class="border border-gray-600 p-3">Yes (modifies its own locals)</td><td class="border border-gray-600 p-3">No (creates a new local variable by default)</td></tr>
+                        <tr><td class="border border-gray-600 p-3">Keyword for Modification</td><td class="border border-gray-600 p-3">N/A</td><td class="border border-gray-600 p-3"><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">global</code> keyword required inside the function</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">7.6 LEGB Rule Context</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">Python follows a specific order when searching for a variable name, known as the LEGB rule:</p>
+            <ol class="list-decimal ml-8 mb-4 space-y-1 text-gray-300">
+                <li><strong>Local:</strong> Searched first – the scope of the current function.</li>
+                <li><strong>Enclosing function locals:</strong> Searched if the name isn't found locally – the scope of any enclosing functions (relevant for nested functions, which are less common in introductory material).</li>
+                <li><strong>Global:</strong> Searched if the name isn't found in local or enclosing scopes – the top-level scope of the module.</li>
+                <li><strong>Built-in:</strong> Searched last – contains pre-defined Python names like <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">len()</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">print()</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">int()</code>, etc.</li>
+            </ol>
+            <p class="mb-4 text-gray-300 leading-relaxed">Our primary focus is on understanding the interaction between the Local and Global scopes. The LEGB rule provides the underlying mechanism that explains why a function can read a global variable (it's found in the 'G' scope after failing in 'L') or use a built-in function (found in 'B' after failing in 'L', 'E', and 'G'). It also explains why assignment inside a function creates a local variable by default (assignments operate on the 'L' scope unless <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">global</code> is used).</p>
+        </div></section>
+<section class="theory-section theory-files" id="learn-function-modules" tabindex="-1"><div class="pt-4">
+            <h2 class="text-3xl text-slate-50 font-semibold mt-6 mb-4 content-title">8 Functions in Modules (<code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">random</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">statistics</code>)</h2>
+            <p class="mb-4 text-gray-300 leading-relaxed">Python's power is greatly extended by its standard library, which contains numerous modules. A module is a file containing Python code — typically function definitions, variable assignments, and class definitions — that provides tools related to a specific domain. Using modules allows you to leverage pre-written, tested code without having to write it yourself.</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">8.1 Importing Modules</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">To use the functions or variables defined within a module, you must first import it into your program using the <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">import</code> statement. The most common way is:</p>
+            <pre class="no-run code-block"><code>import module_name</code></pre>
+            <p class="mb-4 text-gray-300 leading-relaxed">Once imported, you can access the functions or variables within that module using dot notation: <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">module_name.function_name()</code> or <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">module_name.variable_name</code>.</p>
+            <pre class="code-block"><code>import math
+
+# Accessing the sqrt function from the math module
+result = math.sqrt(25)
+print(result) # Output: 5.0
+
+# Accessing the pi constant from the math module
+print(math.pi) # Output: 3.141592653589793</code></pre>
+            <p class="mb-4 text-gray-300 leading-relaxed">There are other ways to import (e.g., <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">from module_name import function_name</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">import module_name as alias</code>), but the basic <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">import module_name</code> followed by dot notation is fundamental.</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">8.2 The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math</code> Module</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math</code> module provides access to standard mathematical functions and constants. Common <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math</code> functions:</p>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math.sqrt(x)</code>: Returns the square root of x.
+                    <pre class="code-block"><code>import math
+print(math.sqrt(16)) # Output: 4.0</code></pre>
+                </li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math.pow(x, y)</code>: Returns x raised to the power of y. (Similar to the built-in <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">pow()</code> or <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">**</code> operator).
+                    <pre class="code-block"><code>import math
+print(math.pow(2, 5)) # Output: 32.0</code></pre>
+                </li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math.ceil(x)</code>: Returns the smallest integer greater than or equal to x (rounds up).
+                    <pre class="code-block"><code>import math
+print(math.ceil(4.2))  # Output: 5
+print(math.ceil(-4.8)) # Output: -4</code></pre>
+                </li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math.floor(x)</code>: Returns the largest integer less than or equal to x (rounds down).
+                    <pre class="code-block"><code>import math
+print(math.floor(4.8))  # Output: 4
+print(math.floor(-4.2)) # Output: -5</code></pre>
+                </li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math.sin(x)</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math.cos(x)</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math.tan(x)</code>: Return the sine, cosine, tangent of x (where x is in radians).
+                    <pre class="code-block"><code>import math
+angle_radians = math.pi / 2 # 90 degrees in radians
+print(math.sin(angle_radians)) # Output: 1.0
+print(math.cos(angle_radians)) # Output: 6.123233995736766e-17 (close to 0)</code></pre>
+                </li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math.fabs(x)</code>: Returns the absolute value of x as a float.
+                    <pre class="code-block"><code>import math
+print(math.fabs(-10.5)) # Output: 10.5</code></pre>
+                </li>
+            </ul>
+            <p class="mb-4 text-gray-300 leading-relaxed">Common Constants: <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math.pi</code> (π ≈ 3.14159...), <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math.e</code> (e ≈ 2.71828...).</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">8.3 The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">random</code> Module</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">random</code> module provides functions for generating pseudo-random numbers and performing random operations. "Pseudo-random" means the numbers appear random but are generated by a deterministic algorithm, often based on an initial "seed" value. Common <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">random</code> functions:</p>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">random.random()</code>: Returns a random floating-point number in the range [0.0, 1.0) (0.0 inclusive, 1.0 exclusive).
+                    <pre class="code-block"><code>import random
+print(random.random()) # Output: (a random float between 0.0 and 1.0, e.g., 0.763...)</code></pre>
+                </li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">random.randint(a, b)</code>: Returns a random integer N such that a ≤ N ≤ b (both endpoints inclusive).
+                    <pre class="code-block"><code>import random
+# Simulate a standard 6-sided die roll
+dice_roll = random.randint(1, 6)
+print(f"Dice roll: {dice_roll}") # Output: Dice roll: (a random integer between 1 and 6)</code></pre>
+                </li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">random.randrange(start, stop[, step])</code>: Returns a randomly selected element from <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">range(start, stop, step)</code>. <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">stop</code> is exclusive. If only one argument is given, it's treated as <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">stop</code> (with <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">start=0</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">step=1</code>).
+                    <pre class="code-block"><code>import random
+# Random even number between 0 and 9 (exclusive of 10)
+print(random.randrange(0, 10, 2)) # Output: (0, 2, 4, 6, or 8)
+
+# Random number between 0 and 4 (exclusive of 5)
+print(random.randrange(5)) # Output: (0, 1, 2, 3, or 4)</code></pre>
+                </li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">random.choice(sequence)</code>: Returns a random element from a non-empty sequence (like a list or tuple).
+                    <pre class="code-block"><code>import random
+colors = ["red", "green", "blue", "yellow"]
+print(random.choice(colors)) # Output: (a randomly chosen color from the list)</code></pre>
+                </li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">random.shuffle(list)</code>: Shuffles the elements of a list in-place (modifies the original list, doesn't return a new one).
+                    <pre class="code-block"><code>import random
+deck = ["Ace", "King", "Queen", "Jack"]
+random.shuffle(deck)
+print(deck) # Output: (the list elements in a random order, e.g., ['Queen', 'Ace', 'Jack', 'King'])</code></pre>
+                </li>
+            </ul>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">8.4 The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">statistics</code> Module</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">statistics</code> module provides functions for calculating basic statistics of numerical data. Common <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">statistics</code> functions:</p>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">statistics.mean(data)</code>: Returns the arithmetic mean (average) of the data (a sequence or iterable).
+                    <pre class="code-block"><code>import statistics
+scores = [85, 92, 88, 92, 78]
+print(statistics.mean(scores)) # Output: 87  (435 / 5 = 87; an int here because the data are ints and the mean is exact)</code></pre>
+                </li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">statistics.median(data)</code>: Returns the median (middle value) of the data.
+                    <pre class="code-block"><code>import statistics
+# Sorted: [78, 85, 88, 92, 92]
+scores = [85, 92, 88, 92, 78]
+print(statistics.median(scores)) # Output: 88  (odd count: the middle value itself is returned)
+
+# Sorted: [18, 20, 22, 25] -> Median is (20+22)/2
+ages = [22, 18, 25, 20]
+print(statistics.median(ages)) # Output: 21.0  (even count: average of the two middle values)</code></pre>
+                </li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">statistics.mode(data)</code>: Returns the mode (most frequent value) of the data. Raises <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">StatisticsError</code> for empty input. In Python 3.8 and later, tied modes return the first encountered value.
+                    <pre class="code-block"><code>import statistics
+scores = [85, 92, 88, 92, 78, 92]
+print(statistics.mode(scores)) # Output: 92</code></pre>
+                </li>
+            </ul>
+            <p class="mb-4 text-gray-300 leading-relaxed">Using functions from modules like <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">random</code>, and <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">statistics</code> is a common practice in Python programming, allowing access to powerful tools with just a simple import statement.</p>
+        </div></section>
+<section class="theory-section theory-files" id="learn-function-examples-summary" tabindex="-1"><div class="pt-4">
+            <h2 class="text-3xl text-slate-50 font-semibold mt-6 mb-4 content-title">9 Examples and Practice Problems</h2>
+            <p class="mb-4 text-gray-300 leading-relaxed">Applying the concepts learned is essential for mastering Python functions. The examples provided throughout the previous sections illustrate individual concepts.</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">9.1 Integrated Examples Recap</h3>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li><strong>Defining and Calling:</strong>
+                    <pre class="code-block"><code>def greet(name):
+    print(f"Hello, {name}!")
+greet("Student")</code></pre>
+                </li>
+                <li><strong>Returning Values:</strong>
+                    <pre class="code-block"><code>def multiply(a, b):
+    return a * b
+product = multiply(6, 7) # product is 42</code></pre>
+                </li>
+                <li><strong>Default Arguments:</strong>
+                    <pre class="code-block"><code>def power(base, exp=2):
+    return base ** exp
+print(power(3))    # Output: 9 (uses exp=2)
+print(power(3, 3)) # Output: 27 (uses exp=3)</code></pre>
+                </li>
+                <li><strong>Keyword Arguments:</strong>
+                    <pre class="code-block"><code>def describe(item, price):
+    print(f"{item} costs ${price}")
+describe(price=50, item="Book") # Order doesn't matter</code></pre>
+                </li>
+                <li><strong>Scope:</strong>
+                    <pre class="code-block"><code>global_x = 100
+def func_scope():
+    local_x = 10
+    global global_x # Needed to modify global_x
+    global_x += local_x
+    print(f"Inside: local_x={local_x}, global_x={global_x}")
+
+print(f"Before: global_x={global_x}")
+func_scope()
+print(f"After: global_x={global_x}")
+# Output:
+# Before: global_x=100
+# Inside: local_x=10, global_x=110
+# After: global_x=110</code></pre>
+                </li>
+                <li><strong>Modules:</strong>
+                    <pre class="code-block"><code>import random
+import math
+print(f"Random integer (1-10): {random.randint(1, 10)}")
+print(f"Square root of 81: {math.sqrt(81)}")</code></pre>
+                </li>
+            </ul>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">9.2 Practice Problems</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">(Solutions or hints follow each problem)</p>
+
+            <h4 class="text-xl text-slate-100 font-medium mt-4 mb-2">1. Maximum of Three:</h4>
+            <p class="mb-2 text-gray-300">Write a Python function <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">max_of_three(a, b, c)</code> that takes three numbers as arguments and returns the largest of the three.</p>
+            <ul class="list-disc ml-8 mb-2 text-gray-400 text-sm">
+                <li>Hint: Use if-elif-else statements for comparison.</li>
+            </ul>
+            <p class="mb-2 text-gray-300"># Solution</p>
+            <pre class="code-block"><code>def max_of_three(a, b, c):
+    if a >= b and a >= c:
+        return a
+    elif b >= a and b >= c:
+        return b
+    else:
+        return c
+
+# Example usage
+print(max_of_three(10, 25, 15)) # Output: 25</code></pre>
+
+            <h4 class="text-xl text-slate-100 font-medium mt-4 mb-2">2. Factorial Calculation:</h4>
+            <p class="mb-2 text-gray-300">Write a Python function <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">factorial(n)</code> that calculates and returns the factorial of a non-negative integer n. Factorial of 0 is 1.</p>
+            <ul class="list-disc ml-8 mb-2 text-gray-400 text-sm">
+                <li>Hint: Use a loop to multiply numbers from 1 to n. Handle the base case <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">n=0</code>.</li>
+            </ul>
+            <p class="mb-2 text-gray-300"># Solution</p>
+            <pre class="no-run code-block"><code>def factorial(n):
+    if n < 0:
+        return "Factorial not defined for negative numbers"
+    elif n == 0:
+        return 1
+    else:
+        result = 1
+        for i in range(1, n + 1):
+            result *= i
+        return result
+
+# Example usage
+print(factorial(5)) # Output: 120
+print(factorial(0)) # Output: 1</code></pre>
+
+            <h4 class="text-xl text-slate-100 font-medium mt-4 mb-2">3. Prime Number Check:</h4>
+            <p class="mb-2 text-gray-300">Write a Python function <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">is_prime(num)</code> that takes an integer <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">num</code> greater than 1 and returns <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">True</code> if <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">num</code> is prime, and <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">False</code> otherwise. A prime number has exactly two divisors: 1 and itself.</p>
+            <ul class="list-disc ml-8 mb-2 text-gray-400 text-sm">
+                <li>Hint: Iterate from 2 up to the square root of <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">num</code>. If <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">num</code> is divisible by any number in this range, it's not prime. Remember to handle <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">num &lt;= 1</code>.</li>
+            </ul>
+            <p class="mb-2 text-gray-300"># Solution</p>
+            <pre class="no-run code-block"><code>import math
+
+def is_prime(num):
+    if num <= 1:
+        return False
+    if num <= 3:
+        return True
+    if num % 2 == 0 or num % 3 == 0:
+        return False
+    
+    # Check divisors from 5 up to sqrt(num)
+    i = 5
+    while i * i <= num:
+        if num % i == 0 or num % (i + 2) == 0:
+            return False
+        i += 6
+    return True
+
+# Example usage
+print(is_prime(11)) # Output: True
+print(is_prime(10)) # Output: False
+print(is_prime(2))  # Output: True</code></pre>
+
+            <h4 class="text-xl text-slate-100 font-medium mt-4 mb-2">4. List Even Numbers:</h4>
+            <p class="mb-2 text-gray-300">Write a Python function <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">get_evens(input_list)</code> that takes a list of integers and returns a new list containing only the even numbers from the input list.</p>
+            <ul class="list-disc ml-8 mb-2 text-gray-400 text-sm">
+                <li>Hint: Initialize an empty list. Iterate through the input list, check if each number is even (using the modulo operator <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">%</code>), and append even numbers to the new list. Return the new list.</li>
+            </ul>
+            <p class="mb-2 text-gray-300"># Solution</p>
+            <pre class="code-block"><code>def get_evens(input_list):
+    even_list = []
+    for number in input_list:
+        if number % 2 == 0:
+            even_list.append(number)
+    return even_list
+
+# Example usage
+sample_list = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+print(get_evens(sample_list)) # Output: [2, 4, 6, 8, 10]</code></pre>
+
+            <h4 class="text-xl text-slate-100 font-medium mt-4 mb-2">5. Scope Prediction:</h4>
+            <p class="mb-2 text-gray-300">Predict the output of the following Python code:</p>
+            <pre class="code-block"><code>a = 10
+def my_func(b):
+    a = 5 # Local 'a'
+    print(f"Inside function: a={a}, b={b}") # Added for clarity
+    return a + b
+
+print(f"Before call: a={a}")
+result = my_func(20)
+print(f"After call: a={a}")
+print(f"Result from function: {result}")</code></pre>
+            <ul class="list-disc ml-8 mb-2 text-gray-400 text-sm">
+                <li>Hint: Pay attention to the local <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">a</code> inside the function versus the global <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">a</code>.</li>
+            </ul>
+            <p class="mb-2 text-gray-300"># Predicted Output:</p>
+            <pre class="no-run code-block"><code>Before call: a=10
+Inside function: a=5, b=20
+After call: a=10
+Result from function: 25</code></pre>
+
+            <h4 class="text-xl text-slate-100 font-medium mt-4 mb-2">6. Dice Simulation:</h4>
+            <p class="mb-2 text-gray-300">Write a function <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">roll_dice()</code> that simulates rolling a standard six-sided die and returns the result (a random integer between 1 and 6).</p>
+            <ul class="list-disc ml-8 mb-2 text-gray-400 text-sm">
+                <li>Hint: Use the <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">random.randint()</code> function.</li>
+            </ul>
+            <p class="mb-2 text-gray-300"># Solution</p>
+            <pre class="code-block"><code>import random
+
+def roll_dice():
+    """Simulates rolling a 6-sided die."""
+    return random.randint(1, 6)
+
+# Example usage
+print(f"You rolled a: {roll_dice()}")
+print(f"You rolled a: {roll_dice()}")</code></pre>
+
+            
+            
+            
+            <h2 class="text-3xl text-slate-50 font-semibold mt-8 mb-4 content-title">9a. Recursion <span style="background:#7f1d1d;color:#fca5a5;font-size:0.7rem;padding:2px 8px;border-radius:9999px;font-weight:700;margin-left:8px;">Beyond current CBSE syllabus</span></h2>
+            <p class="mb-4 text-gray-300 leading-relaxed">A <strong>recursive function</strong> is a function that calls itself. Every recursive solution must have:</p>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li><strong>Base case:</strong> A condition where the recursion stops (returns a value directly without another call).</li>
+                <li><strong>Recursive case:</strong> The part where the function calls itself with a smaller/simpler version of the problem.</li>
+            </ul>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">9a.1 Factorial Using Recursion</h3>
+            <pre><code>def factorial(n):
+    # Base case: factorial of 0 or 1 is 1
+    if n == 0 or n == 1:
+        return 1
+    # Recursive case: n! = n × (n-1)!
+    else:
+        return n * factorial(n - 1)
+
+print(factorial(5))   # Output: 120</code></pre>
+            <h4 class="text-xl text-slate-100 font-medium mt-4 mb-2">Call Stack Trace for factorial(4):</h4>
+            <div style="background:#0c1220;border:1px solid #1e3a5f;border-radius:0.5rem;padding:1rem;font-family:'Courier New',monospace;font-size:0.85rem;color:#bfdbfe;line-height:1.8;">
+                factorial(4) → 4 × factorial(3)<br>
+                &nbsp;&nbsp;factorial(3) → 3 × factorial(2)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;factorial(2) → 2 × factorial(1)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;factorial(1) → <span style="color:#86efac;">return 1</span> ← base case reached<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;factorial(2) → 2 × 1 = <span style="color:#86efac;">return 2</span><br>
+                &nbsp;&nbsp;factorial(3) → 3 × 2 = <span style="color:#86efac;">return 6</span><br>
+                factorial(4) → 4 × 6 = <span style="color:#86efac;">return 24</span>
+            </div>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">9a.2 Fibonacci Series Using Recursion</h3>
+            <pre class="no-run"><code>def fibonacci(n):
+    if n <= 0:
+        return 0            # base case
+    elif n == 1:
+        return 1            # base case
+    else:
+        return fibonacci(n-1) + fibonacci(n-2)  # recursive case
+
+for i in range(8):
+    print(fibonacci(i), end=' ')
+# Output: 0 1 1 2 3 5 8 13</code></pre>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">9a.3 Recursion vs Iteration</h3>
+            <div class="overflow-x-auto"><table class="w-full border-collapse text-gray-300 mt-3" style="border:1px solid #4b5563;">
+                <thead><tr style="background:#374151;">
+                    <th class="border border-gray-600 p-3">Aspect</th>
+                    <th class="border border-gray-600 p-3">Recursion</th>
+                    <th class="border border-gray-600 p-3">Iteration (loop)</th>
+                </tr></thead>
+                <tbody>
+                    <tr><td class="border border-gray-600 p-3">Approach</td><td class="border border-gray-600 p-3">Function calls itself</td><td class="border border-gray-600 p-3">Uses for/while loops</td></tr>
+                    <tr><td class="border border-gray-600 p-3">Readability</td><td class="border border-gray-600 p-3">Elegant for naturally recursive problems</td><td class="border border-gray-600 p-3">Usually more straightforward</td></tr>
+                    <tr><td class="border border-gray-600 p-3">Memory</td><td class="border border-gray-600 p-3">Uses call stack (risk of stack overflow)</td><td class="border border-gray-600 p-3">More memory-efficient</td></tr>
+                    <tr><td class="border border-gray-600 p-3">Must have</td><td class="border border-gray-600 p-3">Base case (to stop)</td><td class="border border-gray-600 p-3">Loop termination condition</td></tr>
+                </tbody>
+            </table></div>
+
+            
+            
+            
+            <h2 class="text-3xl text-slate-50 font-semibold mt-8 mb-4 content-title">9b. Mutable vs Immutable Argument Passing <span style="background:#7f1d1d;color:#fca5a5;font-size:0.7rem;padding:2px 8px;border-radius:9999px;font-weight:700;margin-left:8px;">CBSE — 2-Mark Question</span></h2>
+            <p class="mb-4 text-gray-300 leading-relaxed">How arguments are affected inside a function depends on whether the argument is <strong>mutable</strong> (can be changed in-place) or <strong>immutable</strong> (cannot be changed in-place).</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-4 mb-3">Immutable Types — Changes do NOT affect the original</h3>
+            <p class="text-gray-300 mb-2">When you pass an immutable value (int, float, str, tuple) and modify it inside the function, the original variable is <strong>not</strong> affected. The parameter first refers to the <em>same</em> object as the argument, but because the object cannot be changed, any "modification" (like <code>x = x + 10</code>) creates a new object and makes only the local name <code>x</code> refer to it.</p>
+            <pre><code>def change_num(x):
+    x = x + 10       # creates a NEW object 15; local x now refers to it
+    print("Inside:", x)
+
+num = 5
+change_num(num)
+print("Outside:", num)   # Still 5 — original unchanged
+# Output:
+# Inside: 15
+# Outside: 5</code></pre>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">Mutable Types — Changes DO affect the original</h3>
+            <p class="text-gray-300 mb-2">When you pass a mutable value (list, dict, set) and <strong>modify it in-place</strong>, the original variable <strong>is</strong> affected because the function receives a reference to the same object.</p>
+            <pre><code>def add_item(lst):
+    lst.append(99)    # modifies the SAME list in-place
+    print("Inside:", lst)
+
+my_list = [1, 2, 3]
+add_item(my_list)
+print("Outside:", my_list)   # [1, 2, 3, 99] — original changed!
+# Output:
+# Inside: [1, 2, 3, 99]
+# Outside: [1, 2, 3, 99]</code></pre>
+
+            <div style="background:rgba(30,58,95,0.3);border:1px solid #1e40af;border-radius:0.5rem;padding:1rem;margin-top:1rem;">
+                <h4 style="color:#93c5fd;font-weight:700;margin-bottom:0.5rem;">Summary Table</h4>
+                <div class="overflow-x-auto"><table class="w-full border-collapse text-gray-300" style="border:1px solid #4b5563;">
+                    <thead><tr style="background:#374151;">
+                        <th class="border border-gray-600 p-2">Type</th>
+                        <th class="border border-gray-600 p-2">Examples</th>
+                        <th class="border border-gray-600 p-2">Passed as</th>
+                        <th class="border border-gray-600 p-2">Original affected?</th>
+                    </tr></thead>
+                    <tbody>
+                        <tr><td class="border border-gray-600 p-2">Immutable</td><td class="border border-gray-600 p-2">int, float, str, tuple</td><td class="border border-gray-600 p-2">Reference (same object), but it cannot be changed in place</td><td class="border border-gray-600 p-2" style="color:#f87171;font-weight:600;">No</td></tr>
+                        <tr><td class="border border-gray-600 p-2">Mutable</td><td class="border border-gray-600 p-2">list, dict, set</td><td class="border border-gray-600 p-2">Reference (same object)</td><td class="border border-gray-600 p-2" style="color:#86efac;font-weight:600;">Yes (if modified in-place)</td></tr>
+                    </tbody>
+                </table></div>
+                <p class="text-sm text-gray-400 mt-2"><strong>Exception:</strong> Even for mutable types, if you reassign the parameter (<code>lst = [1,2,3]</code> inside the function), the original is not affected — reassignment creates a new local binding.</p>
+                <p class="text-sm text-gray-400 mt-2"><strong>Key idea:</strong> Python always passes a reference to the object (sometimes called "pass by object reference"); nothing is copied. Whether the caller sees a change depends only on whether the object can be modified in place.</p>
+            </div>
+
+            <h2 class="text-3xl text-slate-50 font-semibold mt-8 mb-4 content-title">10 Chapter Summary</h2>
+            <p class="mb-4 text-gray-300 leading-relaxed">This chapter provided a comprehensive overview of Python functions, a critical concept for structured and efficient programming, as outlined in the CBSE Class 12 Computer Science syllabus.</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">10.1 Key Takeaways</h3>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li><strong>Purpose:</strong> Functions group reusable code blocks to perform specific tasks, promoting modularity and readability.</li>
+                <li><strong>Types:</strong> Python utilizes built-in functions (always available), functions from imported modules (like <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">random</code>), and user-defined functions (created using <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">def</code>).</li>
+                <li><strong>Definition (<code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">def</code>):</strong> Uses the <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">def</code> keyword, function name, parentheses for parameters, a colon, and an indented body. Docstrings (<code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">"""..."""</code>) are recommended for documentation.</li>
+                <li><strong>Calling:</strong> Functions are executed only when called by their name followed by parentheses, potentially including arguments.</li>
+                <li><strong>Parameters vs. Arguments:</strong> Parameters are placeholders in the function definition; arguments are the actual values passed during the call.</li>
+                <li><strong>Argument Passing:</strong>
+                    <ul class="list-disc ml-6 my-2 space-y-1">
+                        <li><strong>Positional:</strong> Arguments matched to parameters by order.</li>
+                        <li><strong>Default:</strong> Parameters can have default values (<code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">param=value</code>), making the corresponding argument optional. Default parameters must follow non-default ones in the definition.</li>
+                        <li><strong>Keyword:</strong> Arguments can be passed using name-value, allowing out-of-order specification and improving clarity. Keyword arguments must follow positional arguments in a call.</li>
+                    </ul>
+                </li>
+                <li><strong><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">return</code> Statement:</strong> Sends a value back from the function to the caller and terminates the function's execution. Can return single values, multiple values (as a tuple), or implicitly return <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">None</code> if omitted.</li>
+                <li><strong>Flow of Execution:</strong> Program execution jumps to the function body upon a call and returns to the point after the call upon completion.</li>
+                <li><strong>Scope:</strong> Determines variable visibility.
+                    <ul class="list-disc ml-6 my-2 space-y-1">
+                        <li><strong>Local:</strong> Variables defined inside a function (including parameters) are local and accessible only within that function.</li>
+                        <li><strong>Global:</strong> Variables defined outside functions are global and accessible throughout the module.</li>
+                        <li><strong><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">global</code> Keyword:</strong> Used inside a function to indicate that an assignment should modify a global variable rather than creating a new local one.</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">10.2 Importance for Programming</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">Mastering functions is essential for writing effective Python programs. They allow you to:</p>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li><strong>Organize Code:</strong> Break down complex problems into smaller, logical units.</li>
+                <li><strong>Reuse Code:</strong> Avoid repetition and write more concise programs.</li>
+                <li><strong>Improve Readability:</strong> Make code easier to understand and follow.</li>
+                <li><strong>Simplify Maintenance:</strong> Isolate changes and bug fixes to specific functions.</li>
+                <li><strong>Build Larger Systems:</strong> Functions are the foundation for creating modules and larger applications.</li>
+            </ul>
+        </div></section>
+</div></article><p class="after-lesson"><a class="action primary" href="#practise">Now practise: 189 questions &rarr;</a></p><div class="learn-references"><h2>More on this chapter</h2><p>Older pages, with some more questions:</p><ul><li><a href="python_Function.html">Functions (notes)</a></li><li><a href="python_Function_questions.html">Functions — Questions</a></li></ul><details><summary>Short notes for revision</summary><h3>Quick Revision</h3>
+<h3>1. Trace the call before the body</h3>
+<div class="book-note"><div class="table-scroll"><table><tbody><tr><td><strong>Call to <code>price(units, rate=5)</code></strong></td><td><strong>units</strong></td><td><strong>rate</strong></td><td><strong>units x rate</strong></td></tr><tr><td><code>price(3)</code></td><td>3</td><td>5</td><td>15</td></tr><tr><td><code>price(3, 8)</code></td><td>3</td><td>8</td><td>24</td></tr></tbody></table></div>
+</div>
+Parameters are written in the header. Arguments are written in the call. A default value is used only when the argument is left out.
+
+<h3>2. Check whether the original value changes</h3>
+<div class="book-note"><div class="table-scroll"><table><tbody><tr><td><strong>Statement inside the function</strong></td><td><strong>Effect outside the function</strong></td></tr><tr><td><code>n = n + 1</code></td><td>The original number does not change.</td></tr><tr><td><code>L = [9]</code></td><td>The original list does not change.</td></tr><tr><td><code>L.append(9)</code></td><td>The original list changes.</td></tr><tr><td><code>L[0] = 9</code></td><td>The original list changes.</td></tr><tr><td><code>D[key] = value</code></td><td>The original dictionary changes.</td></tr></tbody></table></div>
+</div>
+
+<h3>3. Decide whether a variable is local or global</h3>
+A variable that is assigned a value in a function is local in the whole function, unless the function declares it with <code>global</code>. Using a local variable before it has a value stops the program with <code>UnboundLocalError</code>.
+
+<h3>4. Separate what is displayed from what is returned</h3>
+<pre><code class="language-python">def price(units, rate=5):
+    print(units)
+    return units * rate
+
+bill = price(3)
+print(bill + 2)</code></pre>
+<p class="block-label">Output</p><pre><code class="language-text">3
+17</code></pre>
+The call displays 3 and returns 15. A function without a <code>return</code> statement returns <code>None</code>.
+
+<h3>5. Read the last word of the question</h3>
+If the question says <em>return</em>, use <code>return</code> and let the call display the result. If it says <em>display</em> or <em>print</em>, use <code>print()</code> inside the function.
+</details></div></section><section class="panel" role="tabpanel" aria-labelledby="tab-practise" id="practise" data-panel="practise" hidden><div id="linked" class="linked" hidden></div><div id="choose"><h2>Practise</h2><div class="filters"><label>Type of question<select id="type-filter"><option value="">All types (189)</option><option value="mcq">Multiple choice (41)</option><option value="assertion-reason">Assertion and reason (14)</option><option value="very-short,short-answer">Short answer (32)</option><option value="distinguish">Difference between (7)</option><option value="predict-output">Find the output (35)</option><option value="error-correction">Find the errors (20)</option><option value="program">Write a program (35)</option><option value="case-study">Long answer (5)</option></select></label><label>Marks<select id="marks-filter"><option value="">Any marks</option><option value="1">1 mark (76)</option><option value="2">2 marks (80)</option><option value="3">3 marks (28)</option><option value="4">4 marks (3)</option><option value="5">5 marks (2)</option></select></label></div><details class="more-filters"><summary>More ways to choose</summary><div class="filters"><label class="check"><input type="checkbox" id="pending-filter">Only questions I have not tried</label><label class="check"><input type="checkbox" id="review-filter">Only questions I got wrong</label></div><label class="searchbox">Find a word in this chapter<input type="search" id="question-search" placeholder="For example: return"></label></details><p class="count-line"><span id="question-count" role="status"></span> <button type="button" id="reset-filters" class="link" hidden>Clear the filter</button></p></div><div id="questions"></div><button type="button" id="load-more" hidden>Show 20 more</button><details><summary>116 more questions on the older pages</summary><ul class="legacy-list"><li><a href="python_Function_questions.html#q-fnq-3">Which of the following keywords marks the beginning of the function block? (a) func (b) define (c) def (d) function</a></li><li><a href="python_Function_questions.html#q-fnq-15">Carefully observe the code and give the answer. def function1(a): a=a+&#x27;1&#x27; a=a*2 function1(&quot;hello&quot;) (a) indentation Error (b) cannot perform mathematical operation on strings (c) he</a></li><li><a href="python_Function_questions.html#q-fnq-16">What is the result of this code? def print_double(x): print(2**x) print_double(3) (a) 8 (b) 6 (c) 4 (d) 10</a></li><li><a href="python_Function_questions.html#q-fnq-22">The values being passed through a function-call statement are called _______________.</a></li><li><a href="python_Function_questions.html#q-fnq-23">The values received in the function definition/header are called _______________.</a></li><li><a href="python_Function_questions.html#q-fnq-43">Assertion: A function is a subprogram. Reason: A function exists within a program and works within it when called.</a></li><li><a href="python_Function_questions.html#q-fnq-1">What is the default return value for a function that does not return any value explicitly? (a) None (b) int (c) double (d) null</a></li><li><a href="python_Function_questions.html#q-fnq-2">Which of the following items are present in the function header? (a) function name only (b) both function name and parameter list (c) parameter list only (d) return value</a></li><li><a href="python_Function_questions.html#q-fnq-6">Which of the following function headers is correct? (a) def f(a=1,b): (b) def f(a=1,b,c=2): (c) def f(a=1, b=1, c=2): (d) def f(a=1, b=1, c=2,d);</a></li><li><a href="python_Function_questions.html#q-fnq-7">Which of the following statements is not true for parameter passing to functions? (a) You can pass positional arguments in any order. (b) You can pass keyword arguments in any orde</a></li><li><a href="python_Function_questions.html#q-fnq-8">Which of the following is not correct in the context of Positional and Default parameters in Python functions? (a) Default parameters must occur to the right of Positional paramete</a></li><li><a href="python_Function_questions.html#q-fnq-10">Which of the following function calls can be used to invoke the following function header? def test(a,b,c,d): (Select all that apply.) (a) test(1,2,3,4) (b) test(a=1,2,3,4) (c) tes</a></li><li><a href="python_Function_questions.html#q-fnq-11">Which of the following function calls will cause an Error while invoking the following function header? def test(a,b,c,d): (Select all that apply.) (a) test(1,2,3,4) (b) test(a=1,2</a></li><li><a href="python_Function_questions.html#q-fnq-12">For a function header as follows: def calc(X, Y=20): Which of the following function calls will give an error? (a) calc(15,25) (b) calc(X=15,Y=25) (c) calc(Y=25) (d) calc(X=25)</a></li><li><a href="python_Function_questions.html#q-fnq-18">Which of the given argument types can be skipped from a function call? (a) positional arguments (b) keyword arguments (c) named arguments (d) default arguments</a></li><li><a href="python_Function_questions.html#q-fnq-24">A parameter having a default value in the function header is known as a _______________.</a></li><li><a href="python_Function_questions.html#q-fnq-25">A _______________ argument can be skipped in the function call statement.</a></li><li><a href="python_Function_questions.html#q-fnq-26">_______________ arguments are the named arguments with assigned values being passed in the function call statement.</a></li><li><a href="python_Function_questions.html#q-fnq-28">By default, Python names the segment with top-level statements (main program) as _______________.</a></li><li><a href="python_Function_questions.html#q-fnq-30">The default value for a parameter is defined in the function _______________.</a></li><li><a href="python_Function_questions.html#q-fnq-31">Non-default arguments can be placed before or after a default argument in a function definition.</a></li><li><a href="python_Function_questions.html#q-fnq-32">A parameter having a default value in the function header is known as a default parameter.</a></li><li><a href="python_Function_questions.html#q-fnq-33">While defining a function in Python, the positional parameters in the function header must always be written after the default parameters.</a></li><li><a href="python_Function_questions.html#q-fnq-34">The first line of a function definition that begins with the keyword def and ends with a colon (:), is also known as the function header.</a></li><li><a href="python_Function_questions.html#q-fnq-35">Variables that are listed within the parentheses of a function header are called function variables.</a></li><li><a href="python_Function_questions.html#q-fnq-37">Default parameters cannot be skipped in a function call.</a></li><li><a href="python_Function_questions.html#q-fnq-38">The default values for parameters are considered only if no value is provided for that parameter in the function call statement.</a></li><li><a href="python_Function_questions.html#q-fnq-44">Assertion: In an ordinary call, a positional argument cannot follow a keyword argument. Reason: Python matches keyword arguments to parameter names.</a></li><li><a href="python_Function_questions.html#q-fnq-45">Assertion: A parameter having a default in the function header becomes optional in the function call. Reason: A function call may or may not have values for default arguments.</a></li><li><a href="python_Function_questions.html#q-fnq-46">Assertion (A): Positional arguments in Python functions must be passed in the exact order in which they are defined in the function signature. Reasoning (R): This is because Python</a></li><li><a href="python_Function_questions.html#q-fnq-49">Assertion: A parameter having a default value in the function header is known as a default parameter. Reason: The default values for parameters are considered only if no value is p</a></li><li><a href="python_Function_questions.html#q-fnq-51">Assertion: If the arguments in a function call statement match the number and order of arguments as defined in the function definition, such arguments are called positional argumen</a></li><li><a href="python_Function_questions.html#q-fnq-74">State with proper reasoning which of the following are syntactically correct and which are syntactically incorrect function headers: def ELSE(s=2, 7): def else(a=2, b=3): def Else(</a></li><li><a href="python_Function_questions.html#q-fnq-75">State with proper reasoning which of the following function calls for the function fnc are correct and which are incorrect: def fnc(bat, hat, vat=2, mat=4): return bat-vat+hat*mat </a></li><li><a href="Python_Revision.html#q-rev-94">What is the output? def add(a, b=10): return a + b print(add(5)) print(add(5, 20))</a></li><li><a href="python_Function_questions.html#q-fnq-56">Find the output of the function calls: def f(w, x=2, y=10, z=5): v = w * (x + y) * z // 3 return v print(f(2, 4)) print(f(y=2, z=1, w=2, x=1)) print(f(1, y=1, x=3))</a></li><li><a href="python_Function_questions.html#q-fnq-5">Which indented function body makes this script print exactly 5 ? def f(number): # Insert one statement here pass print(f(5)) (a) return &quot;number&quot; (b) print(number) (c) print(&quot;number</a></li><li><a href="python_Function_questions.html#q-fnq-19">A _______________ is a subprogram that acts on data and often returns a value.</a></li><li><a href="python_Function_questions.html#q-fnq-27">A void function also returns a _______________ value to its caller.</a></li><li><a href="python_Function_questions.html#q-fnq-39">A python function may return multiple values.</a></li><li><a href="python_Function_questions.html#q-fnq-40">A void function also returns a value, i.e., None, to its caller.</a></li><li><a href="python_Function_questions.html#q-fnq-53">Find the output of the following function: def f1(a,b): c=min(a,b) d=a&gt;c return d #main x=f1(5,2.) y=f1(4,7) print(x+y)</a></li><li><a href="python_Function_questions.html#q-fnq-54">Find the output of the following function: def f2(a,b): if a==b: return a+b else: return a-b return 2*(a+b) #main x=f2(2*2,3+1) y=f2(4+2,5*2) print(x-y)</a></li><li><a href="python_Function_questions.html#q-fnq-55">Find the output of the following function: def f3(a,b): k=1 p=2 return k&gt;a, p&gt;b #main t1=f3(2,-2) t2=f3(3,-3) print(t1[1]+t2[0])</a></li><li><a href="python_Function_questions.html#q-fnq-4">What is the name given to that area of memory, where the system stores the parameters and local variables of a function call? (a) a heap (b) storage area (c) a stack (d) an array</a></li><li><a href="python_Function_questions.html#q-fnq-9">Which of the following is not correct in the context of the scope of variables? (a) Global keyword is used to change the value of a global variable in a local scope. (b) Local keyw</a></li><li><a href="python_Function_questions.html#q-fnq-13">What is a variable defined outside all the functions referred to as? (a) A static variable (b) A global variable (c) A local variable (d) An automatic variable</a></li><li><a href="python_Function_questions.html#q-fnq-14">What is a variable defined inside a function referred to as? (a) A static variable (b) A global variable (c) A local variable (d) An automatic variable</a></li><li><a href="python_Function_questions.html#q-fnq-17">What is the order of resolving the scope of a name in a Python program? (L: Local namespace, E: Enclosing namespace, B: Built-In Namespace, G: Global namespace) (a) BGEL (b) LEGB (</a></li><li><a href="Python_Basic_PartI.html#q-b1-48">A variable declared inside a function is accessible outside that function.</a></li><li><a href="python_Function_questions.html#q-fnq-41">Variables defined inside functions can have a global scope.</a></li><li><a href="python_Function_questions.html#q-fnq-42">A local variable having the same name as that of a global variable hides the global variable in its function.</a></li><li><a href="python_Function_questions.html#q-fnq-47">Assertion: A variable declared inside a function cannot be used outside it. Reason: A variable created inside a function has a function scope.</a></li><li><a href="python_Function_questions.html#q-fnq-48">Assertion: A variable not declared inside a function can still be used inside the function if it is declared at a higher scope level. Reason: Python resolves a name using the LEGB </a></li><li><a href="python_Function_questions.html#q-fnq-50">Assertion: A function declaring a variable having the same name as a global variable cannot use that global variable. Reason: A local variable having the same name as a global vari</a></li><li><a href="Python_Revision.html#q-rev-97">What does the global keyword do inside a function? Give an example.</a></li><li><a href="python_Function_questions.html#q-fnq-57">Find the output of the following code: def fx1(): global a b=8 a=2*a+b b=a+b print(a,b) #main a=4 b=3 fx1() print(a,b)</a></li><li><a href="Python_Revision.html#q-rev-96">If a list is passed to a function and modified inside, does the original change? Why?</a></li><li><a href="python_Function_questions.html#q-fnq-58">Find the output of the following code: def fx2(T): T[1]=3 T.extend([2,1]) T.remove(1) Z=T.pop() #main X=[1,4] fx2(X) print(X)</a></li><li><a href="python_Function_questions.html#q-fnq-52">Assertion (A): To use a function from a particular module, we need to import the module. Reason (R): An import statement can be written anywhere in the program before using a funct</a></li><li><a href="python_Function.html#q-fn-6">6. Dice Simulation:</a></li><li><a href="Python_Revision.html#q-rev-95">Predict output of this recursive function: def fact(n): if n == 1: return 1 return n * fact(n-1) print(fact(4))</a></li><li><a href="python_Function_questions.html#q-fnq-66">Write a Python function factorial(n) to return the factorial of a given non-negative integer n using recursion. Sample: factorial(5) -&gt; 120, factorial(0) -&gt; 1</a></li><li><a href="python_Function_questions.html#q-fnq-20">Python names the top-level segment (main program) as _______________ segment.</a></li><li><a href="python_Function_questions.html#q-fnq-21">In Python, program execution begins with the first statement of the _______________ segment.</a></li><li><a href="python_Function_questions.html#q-fnq-29">The _______________ refers to the order in which statements are executed during a program run.</a></li><li><a href="python_Function_questions.html#q-fnq-36">In Python, program execution begins with the first statement of the __main__ segment.</a></li><li><a href="python_Function_questions.html#q-fnq-59">Find the output of the following: print(&#x27;cataclysmic&#x27;.split(&#x27;c&#x27;)) print([2, 7, 4, 9, 3, 2, 8, 5][1:6:2])</a></li><li><a href="python_Function.html#q-fn-1">1. Maximum of Three:</a></li><li><a href="python_Function.html#q-fn-2">2. Factorial Calculation:</a></li><li><a href="python_Function.html#q-fn-3">3. Prime Number Check:</a></li><li><a href="python_Function.html#q-fn-4">4. List Even Numbers:</a></li><li><a href="python_Function.html#q-fn-5">5. Scope Prediction:</a></li><li><a href="python_Function_questions.html#q-fnq-60">Write a program to input n numbers in a list. Remove the duplicate values and print a fresh list.</a></li><li><a href="python_Function_questions.html#q-fnq-61">Write a Python function to count the number of strings from a given list of strings. The string length is 2 or more and the first and last characters are the same. Sample List: [&#x27;a</a></li><li><a href="python_Function_questions.html#q-fnq-62">Write a Python function to get a list, sorted in increasing order by the last element in each tuple from a given list of non-empty tuples. Sample List: [(2, 5), (1, 2), (4, 4), (2,</a></li><li><a href="python_Function_questions.html#q-fnq-63">Write a Python program to find the list of words that are longer than n from a given list of words.</a></li><li><a href="python_Function_questions.html#q-fnq-64">Write a Python program to print a specified list after removing the 0th, 4th, and 5th elements. Sample List: [&#x27;Red&#x27;, &#x27;Green&#x27;, &#x27;White&#x27;, &#x27;Black&#x27;, &#x27;Pink&#x27;, &#x27;Yellow&#x27;] -&gt; Expected Output</a></li><li><a href="python_Function_questions.html#q-fnq-65">Write a Python program to check if each number is prime in a given list of numbers. Return True if all numbers are prime otherwise False. Sample Data: ([0, 3, 4, 7, 9]) -&gt; False, (</a></li><li><a href="python_Function_questions.html#q-fnq-67">Write a Python function to print the first n terms of the Fibonacci series. Sample: fibonacci(7) -&gt; 0 1 1 2 3 5 8</a></li><li><a href="python_Function_questions.html#q-fnq-68">Write a Python function to check whether a given string is a palindrome or not. (Do not use string slicing.) Sample: isPalindrome(&quot;madam&quot;) -&gt; True, isPalindrome(&quot;python&quot;) -&gt; False</a></li><li><a href="python_Function_questions.html#q-fnq-69">Write a Python function that counts and returns the number of vowels and consonants in a given string. Sample: count_vc(&quot;Hello World&quot;) -&gt; Vowels: 3, Consonants: 7</a></li><li><a href="python_Function_questions.html#q-fnq-70">Write a Python function to find the second largest element in a list. Sample: second_largest([10, 20, 4, 45, 99]) -&gt; 45</a></li><li><a href="python_Function_questions.html#q-fnq-71">Write a Python function to perform a linear search on a list. The function should return the index of the element if found, otherwise return -1. Sample: linear_search([5, 3, 8, 1, </a></li><li><a href="python_Function_questions.html#q-fnq-72">Write a Python function to check whether two given strings are anagrams of each other. Sample: is_anagram(&quot;listen&quot;, &quot;silent&quot;) -&gt; True, is_anagram(&quot;hello&quot;, &quot;world&quot;) -&gt; False</a></li><li><a href="python_Function_questions.html#q-fnq-73">Write a Python function to find the GCD (Greatest Common Divisor) of two positive integers without using any built-in function. Sample: gcd(48, 18) -&gt; 6, gcd(100, 75) -&gt; 25</a></li><li><a href="python_Function_questions.html#q-fnq-76">Which of the following is a function defined in a module, and therefore needs an import statement before use? (a) len() (b) print() (c) math.sqrt() (d) input()</a></li><li><a href="python_Function_questions.html#q-fnq-77">What is the output of the following code? def f(x, y=2): return x ** y print(f(3), f(2, 3)) (a) 9 8 (b) 6 8 (c) 9 6 (d) Error</a></li><li><a href="python_Function_questions.html#q-fnq-78">What happens when the following code is run? x = 5 def show(): print(x) x = 10 show() (a) 5 is printed (b) 10 is printed (c) UnboundLocalError is raised (d) None is printed</a></li><li><a href="python_Function_questions.html#q-fnq-79">Study the following code. Which of the outputs (a)–(d) is possible? import random AR = [20, 30, 40, 50, 60, 70] FROM = random.randint(1, 3) TO = random.randint(2, 4) for K in range</a></li><li><a href="python_Function_questions.html#q-fnq-80">What is the output of the following code? def f(): return 1, 2, 3 x = f() print(type(x)) (a) &lt;class &#x27;list&#x27;&gt; (b) &lt;class &#x27;int&#x27;&gt; (c) &lt;class &#x27;tuple&#x27;&gt; (d) Error: a function can return o</a></li><li><a href="python_Function_questions.html#q-fnq-81">What is the output of the following code? def modify(L): L.append(4) L = [9] L.append(5) A = [1, 2] modify(A) print(A) (a) [1, 2] (b) [1, 2, 4] (c) [9, 5] (d) [1, 2, 4, 9, 5]</a></li><li><a href="python_Function_questions.html#q-fnq-82">Functions such as len() , input() and print() , which can be used without importing any module, are called _______________ functions.</a></li><li><a href="python_Function_questions.html#q-fnq-83">The _______________ statement is written inside a function to rebind a global variable name defined at module level.</a></li><li><a href="python_Function_questions.html#q-fnq-84">In a Python script, a function can be called before its name has been bound by executing its def statement, assuming no earlier binding of that name.</a></li><li><a href="python_Function_questions.html#q-fnq-85">Changes made to a list (for example with append() ) inside a function are visible in the calling program.</a></li><li><a href="python_Function_questions.html#q-fnq-86">Assertion (A): If an integer variable is passed to a function and the function adds 10 to its parameter, the value of the variable in the calling program does not change. Reason (R</a></li><li><a href="python_Function_questions.html#q-fnq-87">Assertion (A): A function with the statement return a, b returns a tuple. Reason (R): Python packs comma-separated values into a tuple.</a></li><li><a href="python_Function_questions.html#q-fnq-88">Find the output of the following code: def Change(P, Q=30): P = P + Q Q = P - Q print(P, &quot;#&quot;, Q) return P R = 150 S = 100 R = Change(R, S) print(R, &quot;#&quot;, S) S = Change(S)</a></li><li><a href="python_Function_questions.html#q-fnq-89">Find the output of the following code: def fun(s): k = len(s) m = &quot;&quot; for i in range(0, k): if s[i].isupper(): m = m + s[i].lower() elif s[i].isalpha(): m = m + s[i].upper() else: m</a></li><li><a href="python_Function_questions.html#q-fnq-90">Find the output of the following code: def func(): a = 20 print(&quot;Inside:&quot;, a) a = 10 func() print(&quot;Outside:&quot;, a)</a></li><li><a href="python_Function_questions.html#q-fnq-91">Find the output of the following code: def update(n, L): n = n + 10 L[0] = L[0] + 10 num = 5 lst = [5, 6] update(num, lst) print(num, lst)</a></li><li><a href="python_Function_questions.html#q-fnq-92">Find the output of the following code: def calc(a, b=5): s = a + b d = a - b return s, d x, y = calc(10) print(x, y) t = calc(b=2, a=7) print(t)</a></li><li><a href="python_Function_questions.html#q-fnq-93">Find the output of the following code: count = 0 def increment(step=1): global count count = count + step return count increment() increment(5) print(increment(), count)</a></li><li><a href="python_Function_questions.html#q-fnq-94">Differentiate between a local variable and a global variable with the help of an example.</a></li><li><a href="python_Function_questions.html#q-fnq-95">Differentiate between actual parameters (arguments) and formal parameters with an example.</a></li><li><a href="python_Function_questions.html#q-fnq-96">What are the different types of functions in Python? Give one example of each. Also write the difference between import math and from math import sqrt .</a></li><li><a href="python_Function_questions.html#q-fnq-97">Rewrite the following code after removing the syntax errors. Underline each correction. def Tot(Number) Sum = 0 for C in Range(1, Number + 1): Sum += C RETURN Sum print(Tot[3])</a></li><li><a href="python_Function_questions.html#q-fnq-98">The following code has errors. Identify them and write the corrected code. What will the corrected code print? DEF calc(x, y=10, z): r = x * y + z return r print(calc(2, z=3))</a></li><li><a href="python_Function_questions.html#q-fnq-99">Write a function LenWords(STRING) that takes a string as an argument and returns a tuple containing the length of each word of the string. Example: if STRING is &quot;Come let us have s</a></li><li><a href="python_Function_questions.html#q-fnq-100">Write a function INDEX_LIST(L) , where L is a list of integers, that returns a new list containing the indices of all the non-zero elements of L. Example: if L = [12, 4, 0, 11, 0, </a></li><li><a href="python_Function_questions.html#q-fnq-101">Write a function showGrades(S) that takes a dictionary S with names of students as keys and a list of their marks in three subjects as values. For each student display the name and</a></li><li><a href="python_Function_questions.html#q-fnq-102">Write a function LeftShift(Num, n) that shifts the elements of the list Num to the left by n positions (elements removed from the front go to the end) and returns the list. Example</a></li><li><a href="python_Function_questions.html#q-fnq-103">Write a function MinMax(T) that accepts a tuple of numbers and returns both the smallest and the largest number (without using min() and max() ). Show how the two returned values a</a></li><li><a href="python_Function_questions.html#q-fnq-104">Write a function EOReplace(L) that accepts a list of integers and replaces every even number with half of its value and every odd number with double its value. Display the modified</a></li><li><a href="python_Function_questions.html#q-fnq-105">Write a function Count_Div(N, d) that returns how many of the numbers from 1 to N are divisible by d (assume integer N &gt;= 0 and nonzero integer d), and another function Is_Armstron</a></li></ul></details></section><section class="panel" role="tabpanel" aria-labelledby="tab-board" id="board" data-panel="board" hidden><h2>Questions in the style of the sample paper</h2><p>These are new questions of the same kind as in the CBSE sample paper 2026–27. <a href="https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/ComputerScience-SQP.pdf">Open the official sample paper (PDF)</a></p><div id="board-questions"></div></section><section class="panel" role="tabpanel" aria-labelledby="tab-test" id="test" data-panel="test" hidden><h2>Test yourself</h2><p>Ten questions of different types. Tap an option, or write your answer in your notebook and compare it with the solution. Your score is at the end.</p><button type="button" class="primary" id="start-quiz">Start the test</button><div id="quiz"></div><div id="quiz-score" aria-live="polite"></div></section><nav class="pager" aria-label="Chapter navigation"><a href="chapter-societal-impact.html"><small>← Previous chapter</small>Societal Impact</a><a href="chapter-exceptions.html"><small>Next chapter →</small>Exception Handling</a></nav><noscript><p>Turn on JavaScript for practice, saved progress and running code. The lesson links and PDFs work without it.</p></noscript><p id="status" class="status" role="status"></p><footer class="footer">Made by a teacher for practice. This is not an official CBSE site. Your progress is saved only on this device. <a href="my-revision.html#backup-title">Copy it to another device</a> · <a href="../index.html">All subjects</a></footer></main><script type="application/json" id="chapter-config">{"key": "functions", "title": "Functions", "cls": 12, "classes": [12], "count": 189, "chunks": ["assets/qbank/functions-study-1.json"], "pdfs": ["CBSE_Class12_Functions_QuestionBank.pdf"], "notes": "assets/qbank/functions-notes.html", "context": "assets/qbank/functions-context.html", "book_count": 113, "ids": ["functions-q1", "functions-q2", "functions-q3", "functions-q4", "functions-q5", "functions-q6", "functions-q7", "functions-q8", "functions-q9", "functions-q10", "functions-q11", "functions-q12", "functions-q13", "functions-q14", "functions-q15", "functions-q16", "functions-q17", "functions-q18", "functions-q19", "functions-q20", "functions-q21", "functions-q22", "functions-q23", "functions-q24", "functions-q25", "functions-q26", "functions-q27", "functions-q28", "functions-q29", "functions-q30", "functions-q31", "functions-q32", "functions-q33", "functions-q34", "functions-q35", "functions-q36", "functions-q37", "functions-q38", "functions-q39", "functions-q40", "functions-q41", "functions-q42", "functions-q43", "functions-q44", "functions-q45", "functions-q46", "functions-q47", "functions-q48", "functions-q49", "functions-q50", "functions-q51", "functions-q52", "functions-q53", "functions-q54", "functions-q55", "functions-q56", "functions-q57", "functions-q58", "functions-q59", "functions-q60", "functions-q61", "functions-q62", "functions-q63", "functions-q64", "functions-q65", "functions-q66", "functions-q67", "functions-q68", "functions-q69", "functions-q70", "functions-q71", "functions-q72", "functions-q73", "functions-q74", "functions-q75", "functions-q76", "functions-q77", "functions-q78", "functions-q79", "functions-q80", "functions-q81", "functions-q82", "functions-q83", "functions-q84", "functions-q85", "functions-q86", "functions-q87", "functions-q88", "functions-q89", "functions-q90", "functions-q91", "functions-q92", "functions-q93", "functions-q94", "functions-q95", "functions-q96", "functions-q97", "functions-q98", "functions-q99", "functions-q100", "functions-q101", "functions-q102", "functions-q103", "functions-q104", "functions-q105", "functions-q106", "functions-q107", "functions-q108", "functions-q109", "functions-q110", "functions-q111", "functions-q112", "functions-q113", "q-bfn-1", "q-bfn-2", "q-bfn-7", "q-bfn-9", "q-bfn-12", "q-bfn-15", "q-bfn-23", "q-bfn-34", "q-bfn-36", "q-bfn-42", "q-bfn-3", "q-bfn-4", "q-bfn-13", "q-bfn-14", "q-bfn-17", "q-bfn-22", "q-bfn-27", "q-bfn-28", "q-bfn-30", "q-bfn-31", "q-bfn-48", "q-bfn-51", "q-bfn-54", "q-bfn-56", "q-bfn-57", "q-bfn-5", "q-bfn-16", "q-bfn-20", "q-bfn-24", "q-bfn-25", "q-bfn-32", "q-bfn-39", "q-bfn-41", "q-bfn-43", "q-bfn-44", "q-bfn-52", "q-bfn-6", "q-bfn-8", "q-bfn-19", "q-bfn-26", "q-bfn-33", "q-bfn-38", "q-bfn-49", "q-bfn-10", "q-bfn-11", "q-bfn-21", "q-bfn-29", "q-bfn-35", "q-bfn-45", "q-bfn-58", "q-bfn-59", "q-bfn-60", "q-bfn-69", "q-bfn-18", "q-bfn-37", "q-bfn-40", "q-bfn-46", "q-bfn-50", "q-bfn-53", "q-bfn-55", "q-bfn-61", "q-bfn-62", "q-bfn-63", "q-bfn-64", "q-bfn-65", "q-bfn-66", "q-bfn-67", "q-bfn-68", "q-bfn-70", "q-review-22", "q-review-23", "q-review-24", "q-review-25", "q-review-26", "q-review-27", "q-review-28"], "unit": "Unit 1: Programming (unit total: 40 marks)", "v": "1650bcd5"}</script></body></html>

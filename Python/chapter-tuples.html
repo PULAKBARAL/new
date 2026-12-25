@@ -1,0 +1,211 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>try{document.documentElement.dataset.theme=localStorage.getItem('sh-theme')==='dark'?'dark':'light'}catch(e){}</script><meta name="description" content="Tuples for CBSE Class 11 Computer Science (083): notes, 29 questions with answers, board-pattern practice and a self-test."><title>Tuples | Python Study Hub</title><link rel="canonical" href="https://pulakbaral.github.io/home/Python/chapter-tuples.html"><meta property="og:type" content="website"><meta property="og:title" content="Tuples"><meta property="og:description" content="Tuples for CBSE Class 11 Computer Science (083): notes, 29 questions with answers, board-pattern practice and a self-test."><meta property="og:url" content="https://pulakbaral.github.io/home/Python/chapter-tuples.html"><meta property="og:image" content="https://pulakbaral.github.io/home/Python/assets/icon-512.png"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#116657"><link rel="stylesheet" href="assets/chapters.css?v=1650bcd5"><link rel="stylesheet" href="assets/theory.css?v=1650bcd5"><script src="assets/theory.js?v=1650bcd5" defer></script><script src="assets/chapters.js?v=1650bcd5" defer></script><script src="assets/shell.js?v=1650bcd5" defer></script></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><div class="topline"><a class="brand" href="python.html">Pulak’s Study Hub <span>Computer Science</span></a><nav class="mainnav" aria-label="Main"><a href="python.html">Chapters</a><a href="mock-test.html">Mock papers</a><a href="python-lab.html">Run code</a><a href="my-revision.html">My revision</a></nav><details class="menu"><summary>Menu</summary><div class="menu-panel"><p class="menu-top"><a href="python.html">Home</a> <a href="../index.html">All subjects</a> <button type="button" id="theme-toggle">Dark screen</button></p><h2>Practise and revise</h2><div class="menu-links"><a href="mock-test.html">Mock papers</a><a href="my-revision.html">My revision</a><a href="python-lab.html">Python Lab</a><a href="sql-lab.html">SQL Lab</a><a href="quick-reference.html">Quick reference</a><a href="practical.html">Practical and viva</a><a href="syllabus.html">Syllabus checklist</a></div><h2>Class 12 chapters</h2><div class="menu-links"><a href="chapter-functions.html">Functions</a><a href="chapter-exceptions.html">Exception Handling</a><a href="chapter-text-files.html">Text Files</a><a href="chapter-binary-files.html">Binary Files</a><a href="chapter-csv.html">CSV Files</a><a href="chapter-stack.html">Stack</a><a href="chapter-networks.html">Computer Networks</a><a href="chapter-sql.html">Database Concepts and SQL</a><a href="chapter-python-mysql.html">Python–MySQL</a><a href="chapter-board-pattern.html">Board Paper Pattern</a></div><h2>Class 11 chapters</h2><div class="menu-links"><a href="chapter-computer-system.html">Computer System</a><a href="chapter-number-system-encoding-schemes-and-boolean-logic.html">Number System, Encoding Schemes and Boolean Logic</a><a href="chapter-introduction-to-problem-solving.html">Introduction to Problem Solving</a><a href="chapter-getting-started-with-python.html">Getting Started with Python</a><a href="chapter-flow-of-control.html">Flow of Control</a><a href="chapter-strings.html">Strings</a><a href="chapter-lists.html">Lists</a><a href="chapter-tuples.html" aria-current="page">Tuples</a><a href="chapter-dictionaries.html">Dictionaries</a><a href="chapter-introduction-to-python-modules.html">Introduction to Python Modules</a><a href="chapter-societal-impact.html">Societal Impact</a><a href="chapter-board-pattern.html">Board Paper Pattern</a></div></div></details></div></header><main class="wrap" id="main"><p class="crumb"><a href="python.html">Home</a> / <a href="python.html#class11">Class 11</a> / Tuples</p><h1 class="chapter-title">Tuples</h1><p class="meta">Unit 2: Programming (unit total: 45 marks)</p><p class="meta"><span id="chapter-progress">29 questions</span> · <a href="downloads/CBSE_Class11_CS_QuestionBank.pdf">Question book (PDF)</a></p><nav class="tabs three" role="tablist" aria-label="Study steps"><button type="button" role="tab" data-tab="learn" id="tab-learn" aria-controls="learn" aria-selected="true">Learn</button><button type="button" role="tab" data-tab="practise" id="tab-practise" aria-controls="practise" aria-selected="false">Practise</button><button type="button" role="tab" data-tab="test" id="tab-test" aria-controls="test" aria-selected="false">Test</button></nav><section class="panel" role="tabpanel" aria-labelledby="tab-learn" id="learn" data-panel="learn"><p class="easy-way">Do you want an easier start? Read the <a href="#learn-short">short lesson in simple English</a> first.</p><article class="old-theory theory-side"><nav class="theory-nav" aria-label="Lesson sections"><a href="#learn-basic-partii-sec4">Tuples</a><a href="#learn-lists-text">Lists</a><a href="#learn-short">Short lesson</a></nav><div class="theory-body">
+<section class="theory-section theory-basics" id="learn-basic-partii-sec4" tabindex="-1"><div class="question-block">
+                    <h2 class="text-2xl font-semibold border-b-2 border-gray-700 pb-3 mb-6 text-white">4. Lists and Tuples</h2>
+                    <div class="space-y-4">
+                        <p>Python offers powerful data structures for grouping and organizing data. The two most fundamental sequence types are lists and tuples. Both can store an ordered collection of items, but they have one critical difference that defines their use.</p>
+                        
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">Tuples (<code>tuple</code>)</h3>
+                        <p>A <strong>tuple</strong> is an ordered collection of items enclosed in parentheses <code>()</code>. Tuples are <strong>immutable</strong>, meaning once a tuple is created, you cannot change its content.</p>
+                        
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Creating a Tuple:</h4>
+<pre><code>empty_tuple = ()
+point = (10, 20) # Represents an (x, y) coordinate
+student_data = ("Ravi", 11, "A", 95.5)
+# Parentheses are optional for creation
+another_tuple = 1, 2, 3</code></pre>
+                        <p>To create a tuple with a single element, you must include a trailing comma: <code>single_item_tuple = (50,)</code>. Without the comma, Python would think <code>(50)</code> is just the number 50.</p>
+
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Accessing Elements:</h4>
+                        <p>Indexing and slicing work exactly the same for tuples as they do for lists.</p>
+<pre><code>student_data = ("Ravi", 11, "A", 95.5)
+print(student_data[0])   # Output: Ravi
+print(student_data[1:3]) # Output: (11, 'A')</code></pre>
+
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Immutability in Action:</h4>
+                        <p>If you try to change an element in a tuple, Python will raise a TypeError.</p>
+<pre><code>point = (10, 20)
+# point[0] = 15  # This will cause a TypeError!</code></pre>
+
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">List vs. Tuple: A Detailed Comparison</h3>
+                        <p>The choice between a list and a tuple is a key design decision in Python. While they seem similar, their difference in mutability leads to different use cases, performance characteristics, and capabilities.</p>
+                        <div class="overflow-x-auto">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Feature</th>
+                                        <th>List</th>
+                                        <th>Tuple</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Mutability</td><td>Mutable: Can be changed after creation.</td><td>Immutable: Cannot be changed after creation.</td></tr>
+                                    <tr><td>Syntax</td><td><code>[1, 2, 3]</code> (Square brackets)</td><td><code>(1, 2, 3)</code> (Parentheses)</td></tr>
+                                    <tr><td>Performance</td><td>Supports resizing; do not infer a universal speed comparison.</td><td>Performance depends on the operation and Python implementation; immutability is the key distinction.</td></tr>
+                                    <tr><td>Memory Usage</td><td>Consumes more memory to allow for resizing.</td><td>More memory-efficient as it's stored in a single block of memory.</td></tr>
+                                    <tr><td>Methods</td><td>Rich set of methods for modification (append, sort, etc.).</td><td>Fewer methods; only non-modifying ones like count and index.</td></tr>
+                                    <tr><td>Primary Use Case</td><td>For collections of items that need to be modified, like a list of scores or a to-do list. Typically used for <strong>homogeneous</strong> data (items of the same type).</td><td>For fixed collections of data that should not change, like coordinates or database records. Provides <strong>data integrity</strong>. Often used for <strong>heterogeneous</strong> data (items of different types representing a single entity).</td></tr>
+                                    <tr><td>Can be a Dictionary Key?</td><td>No, because they are mutable.</td><td>Only when every element is hashable; a tuple containing a list is not hashable.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">When to Use a List vs. When to Use a Tuple:</h4>
+                        <ul class="list-disc list-inside ml-4 space-y-2">
+                            <li><strong>Use a LIST when:</strong> You have a collection of similar items (e.g., a list of student names). You expect the collection to grow, shrink, or have its items change over time.</li>
+                            <li><strong>Use a TUPLE when:</strong> You want to store a collection of items that represents a single, fixed record (e.g., <code>student = ("Aditya Sharma", 12345, "XI-B")</code>). You want to ensure that the data cannot be accidentally changed. You need a slight performance boost or need to use the collection as a key in a dictionary.</li>
+                        </ul>
+                    </div>
+                </div></section>
+<section class="theory-section theory-basics" id="learn-lists-text" tabindex="-1"><div class="question-block"><div class="space-y-4"><h3 class="text-xl font-semibold text-blue-300 pt-4">Lists (<code>list</code>)</h3>
+                        <p>A <strong>list</strong> is an ordered collection of items enclosed in square brackets <code>[]</code>. Lists are <strong>mutable</strong>, which means you can change their content after they are created—you can add, remove, or change items.</p>
+                        
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Creating a List:</h4>
+<pre><code>empty_list = []
+student_marks = [88, 92, 75, 99, 85]
+mixed_list = ["Ravi", 11, "A", 95.5]</code></pre>
+
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Accessing Elements (Indexing and Slicing):</h4>
+                        <p>You access elements using their index, starting from 0. Slicing works just like with strings to get a sub-list.</p>
+<pre><code>marks = [88, 92, 75, 99, 85]
+print(marks[0])       # Output: 88 (first item)
+print(marks[-1])      # Output: 85 (last item)
+print(marks[1:4])     # Output: [92, 75, 99] (items from index 1 to 3)</code></pre>
+
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Modifying a List:</h4>
+                        <p>Because lists are mutable, you can change them directly.</p>
+<pre><code>marks = [88, 92, 75, 99, 85]
+marks[2] = 80 # Change the value at index 2
+print(marks)  # Output: [88, 92, 80, 99, 85]</code></pre>
+
+                        <h4 class="text-lg font-semibold text-blue-400 pt-2">Common List Methods:</h4>
+                        <div class="overflow-x-auto">
+                           <table class="cards">
+                                <thead>
+                                    <tr><th>Function/Method</th><th>Description</th><th>Example</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td data-label="Function/Method"><code>append()</code></td><td data-label="Description">Adds a single element to the end of the list.</td><td data-label="Example"><code>my_list = [1, 2, 3] <br> my_list.append(4) <br> print(my_list) -> [1, 2, 3, 4]</code></td></tr>
+                                    <tr><td data-label="Function/Method"><code>extend()</code></td><td data-label="Description">Adds all elements from an iterable (like another list) to the end of the list.</td><td data-label="Example"><code>my_list = [1, 2, 3] <br> my_list.extend([4, 5]) <br> print(my_list) -> [1, 2, 3, 4, 5]</code></td></tr>
+                                    <tr><td data-label="Function/Method"><code>insert()</code></td><td data-label="Description">Inserts an element at a specified index.</td><td data-label="Example"><code>my_list = [1, 2, 3] <br> my_list.insert(1, 'a') <br> print(my_list) -> [1, 'a', 2, 3]</code></td></tr>
+                                    <tr><td data-label="Function/Method"><code>remove()</code></td><td data-label="Description">Removes the first item from the list that has the specified value.</td><td data-label="Example"><code>my_list = [1, 2, 3, 2] <br> my_list.remove(2) <br> print(my_list) -> [1, 3, 2]</code></td></tr>
+                                    <tr><td data-label="Function/Method"><code>pop()</code></td><td data-label="Description">Removes and returns the element at the specified index. If no index is specified, it removes and returns the last element.</td><td data-label="Example"><code>my_list = [1, 2, 3] <br> item = my_list.pop(1) <br> print(item) -> 2 <br> print(my_list) -> [1, 3]</code></td></tr>
+                                    <tr><td data-label="Function/Method"><code>clear()</code></td><td data-label="Description">Removes all elements from the list.</td><td data-label="Example"><code>my_list = [1, 2, 3] <br> my_list.clear() <br> print(my_list) -> []</code></td></tr>
+                                    <tr><td data-label="Function/Method"><code>index()</code></td><td data-label="Description">Returns the index of the first element with the specified value.</td><td data-label="Example"><code>my_list = [1, 2, 3, 2] <br> idx = my_list.index(2) <br> print(idx) -> 1</code></td></tr>
+                                    <tr><td data-label="Function/Method"><code>count()</code></td><td data-label="Description">Returns the number of elements with the specified value.</td><td data-label="Example"><code>my_list = [1, 2, 3, 2] <br> num = my_list.count(2) <br> print(num) -> 2</code></td></tr>
+                                    <tr><td data-label="Function/Method"><code>sort()</code></td><td data-label="Description">Sorts the list in place (modifies the original list).</td><td data-label="Example"><code>my_list = [3, 1, 2] <br> my_list.sort() <br> print(my_list) -> [1, 2, 3]</code></td></tr>
+                                    <tr><td data-label="Function/Method"><code>sorted()</code></td><td data-label="Description">Returns a new sorted list from the items in an iterable, leaving the original list unchanged.</td><td data-label="Example"><code>my_list = [3, 1, 2] <br> new_list = sorted(my_list) <br> print(new_list) -> [1, 2, 3] <br> print(my_list) -> [3, 1, 2]</code></td></tr>
+                                    <tr><td data-label="Function/Method"><code>reverse()</code></td><td data-label="Description">Reverses the order of the elements in the list in place.</td><td data-label="Example"><code>my_list = [1, 2, 3] <br> my_list.reverse() <br> print(my_list) -> [3, 2, 1]</code></td></tr>
+                                    <tr><td data-label="Function/Method"><code>copy()</code></td><td data-label="Description">Returns a shallow copy of the list.</td><td data-label="Example"><code>my_list = [1, 2, 3] <br> new_list = my_list.copy() <br> print(new_list) -> [1, 2, 3]</code></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+<pre><code>scores = [90, 80, 95, 80]
+scores.append(85)      # scores is now [90, 80, 95, 80, 85]
+scores.sort()          # scores is now [80, 80, 85, 90, 95]
+scores.remove(80)      # scores is now [80, 85, 90, 95] (only the first 80 is removed)</code></pre>
+
+                        
+                        <h3 class="text-xl font-semibold text-blue-300 pt-4">List Comprehensions <span class="text-xs text-yellow-300 font-bold bg-yellow-900/30 px-2 py-0.5 rounded ml-2">Beyond CBSE syllabus</span></h3>
+                        <p>A <strong>list comprehension</strong> is a concise, readable way to create a new list by applying an expression to each item in an existing iterable, optionally filtering items with a condition.</p>
+                        <p class="mt-1"><strong>Syntax:</strong> <code>[expression for item in iterable if condition]</code></p>
+                        <div class="overflow-x-auto mt-2">
+                        <table class="cards">
+                            <thead><tr><th>Regular loop approach</th><th>List comprehension (equivalent)</th><th>Result</th></tr></thead>
+                            <tbody>
+                                <tr>
+                                    <td data-label="Regular loop approach"><pre style="margin:0;padding:0.4rem;font-size:0.78rem;"><code>sq = []
+for x in range(1,6):
+    sq.append(x**2)</code></pre></td>
+                                    <td data-label="List comprehension (equivalent)"><code>[x**2 for x in range(1,6)]</code></td>
+                                    <td data-label="Result"><code>[1, 4, 9, 16, 25]</code></td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Regular loop approach"><pre style="margin:0;padding:0.4rem;font-size:0.78rem;"><code>ev = []
+for x in range(1,11):
+    if x%2==0:
+        ev.append(x)</code></pre></td>
+                                    <td data-label="List comprehension (equivalent)"><code>[x for x in range(1,11) if x%2==0]</code></td>
+                                    <td data-label="Result"><code>[2, 4, 6, 8, 10]</code></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        </div>
+<pre><code># Examples of list comprehensions
+
+# 1. Squares of numbers 1 to 5
+squares = [x**2 for x in range(1, 6)]
+print(squares)       # [1, 4, 9, 16, 25]
+
+# 2. Even numbers from 1 to 10
+evens = [x for x in range(1, 11) if x % 2 == 0]
+print(evens)         # [2, 4, 6, 8, 10]
+
+# 3. Uppercase version of each word
+words = ["hello", "world", "python"]
+upper = [w.upper() for w in words]
+print(upper)         # ['HELLO', 'WORLD', 'PYTHON']
+
+# 4. Flatten nested list
+matrix = [[1,2],[3,4],[5,6]]
+flat = [num for row in matrix for num in row]
+print(flat)          # [1, 2, 3, 4, 5, 6]</code></pre>
+
+                        </div>
+                </div></section>
+<section class="theory-section short-lesson" id="learn-short" tabindex="-1"><h2>Short lesson: Tuples</h2><p class="meta">In simple English. It also has: tuple(), min(), max() and sum().</p><article class="learn-guide"><p>A seat in a hall has a row and a number, for example B and 7. If the two values change places, the meaning changes. A tuple keeps the values together in a fixed order. So the program can use the seat as one value.</p><nav aria-label="In this lesson" class="learn-index"><strong>In this lesson</strong><ol><li><a href="#learn-create-a-fixed-sequence">Create a fixed sequence</a></li><li><a href="#learn-packing-unpacking-and-assignment">Packing, unpacking and assignment</a></li><li><a href="#learn-read-a-nested-record">Read a nested record</a></li><li><a href="#learn-search-in-order">Search in order</a></li><li><a href="#learn-quick-revision">Quick revision</a></li></ol></nav>
+<h2 id="learn-create-a-fixed-sequence" tabindex="-1">Create a fixed sequence</h2>
+<p>A <strong>tuple</strong> is a sequence: its items stay in order. It is <strong>immutable</strong>, so you cannot change it after you make it. The items can have different types, and a value can come twice. The commas make the tuple. The parentheses show clearly which values belong together. For the empty tuple you must write them.</p>
+<table>
+<thead><tr><th scope="col">Expression</th><th scope="col">Result or meaning</th></tr></thead>
+<tbody>
+<tr><td><code>()</code></td><td>An empty tuple</td></tr>
+<tr><td><code>(7)</code></td><td>Only the integer 7, not a tuple</td></tr>
+<tr><td><code>(7,)</code></td><td>A tuple with one item. The comma after 7 is necessary.</td></tr>
+<tr><td><code>tuple("B7")</code></td><td>Two items: the strings B and 7</td></tr>
+<tr><td><code>("B", 7)</code></td><td>Two items: the row B and the seat number 7 (an integer)</td></tr>
+</tbody>
+</table>
+<p>The index starts at 0, as in a list. Take <code>seat = ("B", 7)</code>. <code>seat[-1]</code> is the last item, 7. A slice of a tuple is always a tuple, even with only one item: <code>seat[:1]</code> is <code>('B',)</code>. <code>+</code> joins two tuples and <code>*</code> repeats a tuple. Both make a new tuple. <code>in</code> tests if a value is an item of the tuple. It does not look inside an inner tuple or list.</p>
+<h2 id="learn-packing-unpacking-and-assignment" tabindex="-1">Packing, unpacking and assignment</h2>
+<p><strong>Packing</strong> means that you put many values into one tuple. <strong>Unpacking</strong> means that you give each item of a tuple its own name. Normally the number of names must be equal to the number of items. If not, Python gives an error called <strong>ValueError</strong>.</p>
+<pre><code class="language-python">seat = "B", 7
+row, number = seat
+next_seat = row, number + 1
+print(seat, next_seat)
+a, b = 2, 9
+a, b = b, a
+print(a, b)</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>('B', 7) ('B', 8)
+9 2</samp></div>
+<p>The first line packs B and 7 into seat. The second line unpacks them: row is B and number is 7. The line <code>a, b = b, a</code> is a <strong>swap</strong>: a gets the value of b, and b gets the value of a. Python first works out the right side, so it has both old values. Then it gives them to a and b. If you write <code>a = b</code> and then <code>b = a</code>, the old value of a is lost.</p>
+<h2 id="learn-read-a-nested-record" tabindex="-1">Read a nested record</h2>
+<p>A <strong>nested tuple</strong> is a tuple inside another tuple. Here a school team stores a name and the scores of three rounds. The first index chooses the field: the name or the scores. The second index chooses the round.</p>
+<pre><code class="language-python">record = ("Mira", (8, 5, 8))
+name, scores = record
+print(record[1][0], len(scores))
+print(min(scores), max(scores), sum(scores) / len(scores))
+print(scores.count(8), scores.index(8))
+print(sorted(scores), scores)</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>8 3
+5 8 7.0
+2 0
+[5, 8, 8] (8, 5, 8)</samp></div>
+<p><code>record[1]</code> is <code>(8, 5, 8)</code>, so <code>record[1][0]</code> is 8. <code>count(8)</code> tells how many times 8 comes: 2. <code>index(8)</code> gives the index of the first 8: 0. If the value is not there, <code>index()</code> gives a ValueError. <code>sorted()</code> gives a list, not a tuple. If you need a tuple again, write <code>tuple(sorted(scores))</code>.</p>
+<p>A tuple can be empty. Then <code>min()</code>, <code>max()</code> and the mean (average) give an error. So check the length first.</p>
+<h2 id="learn-search-in-order" tabindex="-1">Search in order</h2>
+<p>A <strong>linear search</strong> looks at the items one by one from the start. It is useful when you look for more than an equal value. Here we look for the first round with a score below 6. The loop visits the indexes in order. <code>break</code> stops it at the first match. The name position starts with −1. This means “not found”, because no index in this loop is −1. A start value of 0 would look like a match at the first item.</p>
+<pre><code class="language-python">scores = (8, 5, 8)
+position = -1
+for i in range(len(scores)):
+    if scores[i] &lt; 6:
+        position = i
+        break
+print(position)</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>1</samp></div>
+<p>The answer is index 1. This is round 2, because index 0 is round 1. To count all low rounds, use a counter. Add 1 for each match and do not write <code>break</code>.</p>
+<h3>Where immutability ends</h3>
+<p>You cannot replace or delete an item of a tuple. But if an item is a list, you can still change this list. For <code>t = ("B", [7])</code> the line <code>t[1].append(8)</code> works. Now t is <code>('B', [7, 8])</code>. Use a tuple for a fixed record. Use a list for data that grows or changes, such as a list of booked seats.</p>
+<aside class="learn-pitfall"><strong>Common mistake</strong><p><code>seat[1] = 8</code> gives a <strong>TypeError</strong>. But you can make a new tuple and give it the same name: <code>seat = ("B", 8)</code>. Tuples do not have the methods append, remove and sort.</p></aside>
+<h2 id="learn-quick-revision" tabindex="-1">Quick revision</h2>
+<ul class="learn-summary"><li>A tuple with one item needs a comma: <code>(7,)</code>.</li><li>In a nested tuple, first use the outer index, then the inner index.</li><li><code>index()</code> gives a position and <code>count()</code> gives a number of matches. <code>sorted()</code> gives a list.</li><li>Unpack the items in the same order in which they were packed.</li></ul>
+<p class="meta"><a href="https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Computer_Science_SecP2_2026-27.pdf">CBSE Computer Science (083) syllabus, 2026–27</a></p></article></section>
+</div></article><p class="after-lesson"><a class="action primary" href="#practise">Now practise: 29 questions &rarr;</a></p><div class="learn-references"><h2>More on this chapter</h2><p>Older pages, with some more questions:</p><ul><li><a href="Python_Basic_PartII.html">Python Basics — Part II</a></li></ul><details><summary>Short notes for revision</summary><h3>Tuples: quick revision</h3><p>A tuple is an immutable sequence. A comma creates a singleton tuple: (5,). Indexing and slicing work as for other sequences; items cannot be reassigned.</p><h3>Operations</h3><p>Packing collects values into a tuple; unpacking assigns corresponding elements to names. count counts equal values and index finds the first matching position. A tuple may contain a mutable object even though the tuple itself is immutable.</p></details></div></section><section class="panel" role="tabpanel" aria-labelledby="tab-practise" id="practise" data-panel="practise" hidden><div id="linked" class="linked" hidden></div><div id="choose"><h2>Practise</h2><div class="filters"><label>Type of question<select id="type-filter"><option value="">All types (29)</option><option value="mcq">Multiple choice (6)</option><option value="assertion-reason">Assertion and reason (1)</option><option value="very-short,short-answer">Short answer (6)</option><option value="predict-output">Find the output (10)</option><option value="program">Write a program (6)</option></select></label><label>Marks<select id="marks-filter"><option value="">Any marks</option><option value="1">1 mark (8)</option><option value="2">2 marks (2)</option><option value="3">3 marks (12)</option><option value="4">4 marks (5)</option><option value="5">5 marks (2)</option></select></label></div><details class="more-filters"><summary>More ways to choose</summary><div class="filters"><label class="check"><input type="checkbox" id="pending-filter">Only questions I have not tried</label><label class="check"><input type="checkbox" id="review-filter">Only questions I got wrong</label></div><label class="searchbox">Find a word in this chapter<input type="search" id="question-search" placeholder="For example: return"></label></details><p class="count-line"><span id="question-count" role="status"></span> <button type="button" id="reset-filters" class="link" hidden>Clear the filter</button></p></div><div id="questions"></div><button type="button" id="load-more" hidden>Show 20 more</button><details><summary>37 more questions on the older pages</summary><ul class="legacy-list"><li><a href="Python_Revision.html#q-rev-6">What data type is the object below? L = 1, 23, &#x27;hello&#x27;, 1 (a) list (b) dictionary (c) array (d) tuple</a></li><li><a href="Python_Basic_PartII.html#q-b2-46">Lists are ___ (can be changed), while tuples are ___ (cannot be changed).</a></li><li><a href="Python_Basic_PartII.html#q-b2-103">The built-in function ___ converts a list into a tuple.</a></li><li><a href="Python_Basic_PartII.html#q-b2-104">a, b, c = (10, 20, 30) is an example of tuple ___ .</a></li><li><a href="Python_Basic_PartII.html#q-b2-59">Lists and tuples support negative indexing.</a></li><li><a href="Python_Basic_PartII.html#q-b2-60">Tuples can be modified after creation using index assignment.</a></li><li><a href="Python_Basic_PartII.html#q-b2-106">t = 1, 2, 3 creates a tuple even without parentheses.</a></li><li><a href="Python_Basic_PartII.html#q-b2-107">A tuple can contain a list, and the list inside the tuple can be changed.</a></li><li><a href="Python_Revision.html#q-rev-51">How are tuples different from lists when both are sequences?</a></li><li><a href="Python_Revision.html#q-rev-52">How can you say that a tuple is an ordered list of objects?</a></li><li><a href="Python_Basic_PartII.html#q-b2-92">Find the error and fix it: t = (1, 2, 3) t[0] = 10 print(t)</a></li><li><a href="Python_Basic_PartII.html#q-b2-112">What is the output? t = (1, [2, 3], 4) t[1].append(5) print(t)</a></li><li><a href="Python_Basic_PartII.html#q-b2-114">Find the error in this tuple code and correct it: t = (3, 6, 9) t.append(12) print(t)</a></li><li><a href="Python_Basic_PartII.html#q-b2-98">Which statement creates a tuple containing the single element 5? (a) t = (5) (b) t = (5,) (c) t = [5] (d) t = tuple(5)</a></li><li><a href="Python_Basic_PartII.html#q-b2-99">If t = (1, 2, 3, 4, 5) , what is t[1:4] ? (a) (1, 2, 3) (b) (2, 3, 4) (c) (2, 3, 4, 5) (d) [2, 3, 4]</a></li><li><a href="Python_Basic_PartII.html#q-b2-100">For t = (10, 20, 30) , which of these is valid? (a) t[0] = 5 (b) t.append(40) (c) t + (40,) (d) del t[1]</a></li><li><a href="Python_Basic_PartII.html#q-b2-101">What is the output of t = (1, 2, 2, 3, 2); print(t.count(2), t.index(2)) ? (a) 3 1 (b) 3 2 (c) 2 1 (d) 1 3</a></li><li><a href="Python_Basic_PartII.html#q-b2-102">What is the output of print(tuple(&quot;abc&quot;)) ? (a) (&#x27;abc&#x27;,) (b) (&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;) (c) [&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;] (d) Error</a></li><li><a href="Python_Revision.html#q-rev-18">Suppose a tuple T is declared as T = (10, 12, 43, 39) , which of the following is incorrect? (a) print(T[1]) (b) T[2] = -29 (c) print(max(T)) (d) print(len(T))</a></li><li><a href="Python_Basic_PartII.html#q-b2-105">t = 1, 2, 3 — combining several values into one tuple is called tuple ___ .</a></li><li><a href="Python_Revision.html#q-rev-29">Creating a tuple from a set of values is called _______________.</a></li><li><a href="Python_Revision.html#q-rev-30">Creating individual values from a tuple&#x27;s elements is called _______________.</a></li><li><a href="Python_Basic_PartII.html#q-b2-108">sorted() applied to a tuple returns a tuple.</a></li><li><a href="Python_Basic_PartII.html#q-b2-109">Comparing tuples: (1, 2) &lt; (1, 3) evaluates to True .</a></li><li><a href="Python_Revision.html#q-rev-42">max() and min() work on a non-empty tuple of integers.</a></li><li><a href="Python_Revision.html#q-rev-53">The following code is trying to create a tuple with a single item, but it gives an error. Why? What is the solution? &gt;&gt;&gt; t = (6) &gt;&gt;&gt; len(t) TypeError: object of type &#x27;int&#x27; has no l</a></li><li><a href="Python_Revision.html#q-rev-54">What is the length of the tuple shown below? t = ((((&#x27;a&#x27;,1),&#x27;b&#x27;,&#x27;c&#x27;),&#x27;d&#x27;,2),&#x27;e&#x27;,3)</a></li><li><a href="Python_Revision.html#q-rev-55">Can tuples be nested?</a></li><li><a href="Python_Basic_PartII.html#q-b2-88">What is the output? t = (1, 2, 3) print(t[1], t[-1], t[0:2])</a></li><li><a href="Python_Basic_PartII.html#q-b2-110">What is the output? t = (4, 8, 12) print(t * 2)</a></li><li><a href="Python_Basic_PartII.html#q-b2-111">What is the output? t = (5, 1, 9, 3) print(max(t), min(t), sum(t), sorted(t))</a></li><li><a href="Python_Basic_PartII.html#q-b2-113">What is the output? t = (10, 20, 30, 40, 50) print(t[-1], t[::-1], t[1:-1])</a></li><li><a href="Python_Basic_PartII.html#q-b2-17">Create a tuple containing the names of the months of the year. Ask the user to enter a month number and display the corresponding month name.</a></li><li><a href="Python_Basic_PartII.html#q-b2-115">Write a program to input n numbers (assume n &gt; 0), store them in a tuple and display the tuple, the largest and smallest numbers and their average. n = int(input(&quot;How many numbers?</a></li><li><a href="Python_Basic_PartII.html#q-b2-116">Write a program that reads a tuple of integers and creates a new tuple containing only the even numbers. values = [] for value in input(&quot;Enter integers separated by spaces: &quot;).spli</a></li><li><a href="Python_Basic_PartII.html#q-b2-117">Write a program to search for a value in the tuple (12, 45, 7, 23, 45, 90) and display the index of its first occurrence, or a message if it is not found. t = (12, 45, 7, 23, 45, 9</a></li><li><a href="Python_Revision.html#q-rev-86">Write a Python program that creates a tuple storing the first 9 terms of a Fibonacci series.</a></li></ul></details></section><section class="panel" role="tabpanel" aria-labelledby="tab-test" id="test" data-panel="test" hidden><h2>Test yourself</h2><p>Ten questions of different types. Tap an option, or write your answer in your notebook and compare it with the solution. Your score is at the end.</p><button type="button" class="primary" id="start-quiz">Start the test</button><div id="quiz"></div><div id="quiz-score" aria-live="polite"></div></section><nav class="pager" aria-label="Chapter navigation"><a href="chapter-lists.html"><small>← Previous chapter</small>Lists</a><a href="chapter-dictionaries.html"><small>Next chapter →</small>Dictionaries</a></nav><noscript><p>Turn on JavaScript for practice, saved progress and running code. The lesson links and PDFs work without it.</p></noscript><p id="status" class="status" role="status"></p><footer class="footer">Made by a teacher for practice. This is not an official CBSE site. Your progress is saved only on this device. <a href="my-revision.html#backup-title">Copy it to another device</a> · <a href="../index.html">All subjects</a></footer></main><script type="application/json" id="chapter-config">{"key": "tuples", "title": "Tuples", "cls": 11, "classes": [11], "count": 29, "chunks": ["assets/qbank/tuples-study-1.json"], "pdfs": ["CBSE_Class11_CS_QuestionBank.pdf"], "notes": "assets/qbank/tuples-notes.html", "context": "assets/qbank/tuples-context.html", "book_count": 20, "ids": ["q-review-18", "x11-tuples-1", "x11-tuples-2", "x11-tuples-3", "x11-tuples-4", "x11-tuples-5", "x11-tuples-6", "class11-q8.1", "class11-q8.2", "class11-q8.3", "class11-q8.4", "class11-q8.5", "class11-q8.6", "class11-q8.7", "class11-q8.8", "class11-q8.9", "class11-q8.10", "class11-q8.11", "class11-q8.12", "class11-q8.13", "class11-q8.14", "class11-q8.15", "class11-q8.16", "class11-q8.17", "class11-q8.18", "class11-q8.19", "class11-q8.20", "q-review-17", "q-review-21"], "unit": "Unit 2: Programming (unit total: 45 marks)", "v": "1650bcd5"}</script></body></html>

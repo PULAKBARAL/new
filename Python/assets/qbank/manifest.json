@@ -1,0 +1,363 @@
+[
+  {
+    "key": "computer-system",
+    "title": "Computer System",
+    "cls": 11,
+    "classes": [
+      11
+    ],
+    "count": 20,
+    "chunks": [
+      "assets/qbank/computer-system-1.json"
+    ],
+    "pdfs": [
+      "CBSE_Class11_CS_QuestionBank.pdf"
+    ],
+    "notes": "assets/qbank/computer-system-notes.html",
+    "context": "assets/qbank/computer-system-context.html"
+  },
+  {
+    "key": "number-system-encoding-schemes-and-boolean-logic",
+    "title": "Number System, Encoding Schemes and Boolean Logic",
+    "cls": 11,
+    "classes": [
+      11
+    ],
+    "count": 20,
+    "chunks": [
+      "assets/qbank/number-system-encoding-schemes-and-boolean-logic-1.json"
+    ],
+    "pdfs": [
+      "CBSE_Class11_CS_QuestionBank.pdf"
+    ],
+    "notes": "assets/qbank/number-system-encoding-schemes-and-boolean-logic-notes.html",
+    "context": "assets/qbank/number-system-encoding-schemes-and-boolean-logic-context.html"
+  },
+  {
+    "key": "introduction-to-problem-solving",
+    "title": "Introduction to Problem Solving",
+    "cls": 11,
+    "classes": [
+      11
+    ],
+    "count": 20,
+    "chunks": [
+      "assets/qbank/introduction-to-problem-solving-1.json"
+    ],
+    "pdfs": [
+      "CBSE_Class11_CS_QuestionBank.pdf"
+    ],
+    "notes": "assets/qbank/introduction-to-problem-solving-notes.html",
+    "context": "assets/qbank/introduction-to-problem-solving-context.html"
+  },
+  {
+    "key": "getting-started-with-python",
+    "title": "Getting Started with Python",
+    "cls": 11,
+    "classes": [
+      11
+    ],
+    "count": 20,
+    "chunks": [
+      "assets/qbank/getting-started-with-python-1.json"
+    ],
+    "pdfs": [
+      "CBSE_Class11_CS_QuestionBank.pdf"
+    ],
+    "notes": "assets/qbank/getting-started-with-python-notes.html",
+    "context": "assets/qbank/getting-started-with-python-context.html"
+  },
+  {
+    "key": "flow-of-control",
+    "title": "Flow of Control",
+    "cls": 11,
+    "classes": [
+      11
+    ],
+    "count": 20,
+    "chunks": [
+      "assets/qbank/flow-of-control-1.json"
+    ],
+    "pdfs": [
+      "CBSE_Class11_CS_QuestionBank.pdf"
+    ],
+    "notes": "assets/qbank/flow-of-control-notes.html",
+    "context": "assets/qbank/flow-of-control-context.html"
+  },
+  {
+    "key": "strings",
+    "title": "Strings",
+    "cls": 11,
+    "classes": [
+      11
+    ],
+    "count": 20,
+    "chunks": [
+      "assets/qbank/strings-1.json"
+    ],
+    "pdfs": [
+      "CBSE_Class11_CS_QuestionBank.pdf"
+    ],
+    "notes": "assets/qbank/strings-notes.html",
+    "context": "assets/qbank/strings-context.html"
+  },
+  {
+    "key": "lists",
+    "title": "Lists",
+    "cls": 11,
+    "classes": [
+      11
+    ],
+    "count": 20,
+    "chunks": [
+      "assets/qbank/lists-1.json"
+    ],
+    "pdfs": [
+      "CBSE_Class11_CS_QuestionBank.pdf"
+    ],
+    "notes": "assets/qbank/lists-notes.html",
+    "context": "assets/qbank/lists-context.html"
+  },
+  {
+    "key": "tuples",
+    "title": "Tuples",
+    "cls": 11,
+    "classes": [
+      11
+    ],
+    "count": 20,
+    "chunks": [
+      "assets/qbank/tuples-1.json"
+    ],
+    "pdfs": [
+      "CBSE_Class11_CS_QuestionBank.pdf"
+    ],
+    "notes": "assets/qbank/tuples-notes.html",
+    "context": "assets/qbank/tuples-context.html"
+  },
+  {
+    "key": "dictionaries",
+    "title": "Dictionaries",
+    "cls": 11,
+    "classes": [
+      11
+    ],
+    "count": 20,
+    "chunks": [
+      "assets/qbank/dictionaries-1.json"
+    ],
+    "pdfs": [
+      "CBSE_Class11_CS_QuestionBank.pdf"
+    ],
+    "notes": "assets/qbank/dictionaries-notes.html",
+    "context": "assets/qbank/dictionaries-context.html"
+  },
+  {
+    "key": "introduction-to-python-modules",
+    "title": "Introduction to Python Modules",
+    "cls": 11,
+    "classes": [
+      11
+    ],
+    "count": 20,
+    "chunks": [
+      "assets/qbank/introduction-to-python-modules-1.json"
+    ],
+    "pdfs": [
+      "CBSE_Class11_CS_QuestionBank.pdf"
+    ],
+    "notes": "assets/qbank/introduction-to-python-modules-notes.html",
+    "context": "assets/qbank/introduction-to-python-modules-context.html"
+  },
+  {
+    "key": "societal-impact",
+    "title": "Societal Impact",
+    "cls": 11,
+    "classes": [
+      11
+    ],
+    "count": 20,
+    "chunks": [
+      "assets/qbank/societal-impact-1.json"
+    ],
+    "pdfs": [
+      "CBSE_Class11_CS_QuestionBank.pdf"
+    ],
+    "notes": "assets/qbank/societal-impact-notes.html",
+    "context": "assets/qbank/societal-impact-context.html"
+  },
+  {
+    "key": "board-pattern",
+    "title": "Board Paper Pattern",
+    "cls": 12,
+    "classes": [
+      11,
+      12
+    ],
+    "count": 21,
+    "chunks": [
+      "assets/qbank/board-pattern-1.json"
+    ],
+    "pdfs": [
+      "CBSE_Class11_CS_QuestionBank.pdf",
+      "CBSE_Class12_SQP_Pattern_Python.pdf"
+    ],
+    "notes": "assets/qbank/board-pattern-notes.html",
+    "context": "assets/qbank/board-pattern-context.html"
+  },
+  {
+    "key": "functions",
+    "title": "Functions",
+    "cls": 12,
+    "classes": [
+      12
+    ],
+    "count": 113,
+    "chunks": [
+      "assets/qbank/functions-1.json"
+    ],
+    "pdfs": [
+      "CBSE_Class12_Functions_QuestionBank.pdf"
+    ],
+    "notes": "assets/qbank/functions-notes.html",
+    "context": "assets/qbank/functions-context.html"
+  },
+  {
+    "key": "text-files",
+    "title": "Text Files",
+    "cls": 12,
+    "classes": [
+      12
+    ],
+    "count": 84,
+    "chunks": [
+      "assets/qbank/text-files-1.json"
+    ],
+    "pdfs": [
+      "CBSE_Class12_FileHandling_TextFiles.pdf"
+    ],
+    "notes": "assets/qbank/text-files-notes.html",
+    "context": "assets/qbank/text-files-context.html"
+  },
+  {
+    "key": "binary-files",
+    "title": "Binary Files",
+    "cls": 12,
+    "classes": [
+      12
+    ],
+    "count": 103,
+    "chunks": [
+      "assets/qbank/binary-files-1.json"
+    ],
+    "pdfs": [
+      "CBSE_Class12_Binary_CSV_QuestionBank.pdf"
+    ],
+    "notes": "assets/qbank/binary-files-notes.html",
+    "context": "assets/qbank/binary-files-context.html"
+  },
+  {
+    "key": "csv",
+    "title": "CSV Files",
+    "cls": 12,
+    "classes": [
+      12
+    ],
+    "count": 81,
+    "chunks": [
+      "assets/qbank/csv-1.json"
+    ],
+    "pdfs": [
+      "CBSE_Class12_Binary_CSV_QuestionBank.pdf",
+      "CBSE_Class12_CSV_QuestionBank.pdf"
+    ],
+    "notes": "assets/qbank/csv-notes.html",
+    "context": "assets/qbank/csv-context.html"
+  },
+  {
+    "key": "stack",
+    "title": "Stack",
+    "cls": 12,
+    "classes": [
+      12
+    ],
+    "count": 47,
+    "chunks": [
+      "assets/qbank/stack-1.json"
+    ],
+    "pdfs": [
+      "CBSE_Class12_Stack_QuestionBank.pdf"
+    ],
+    "notes": "assets/qbank/stack-notes.html",
+    "context": "assets/qbank/stack-context.html"
+  },
+  {
+    "key": "networks",
+    "title": "Computer Networks",
+    "cls": 12,
+    "classes": [
+      12
+    ],
+    "count": 74,
+    "chunks": [
+      "assets/qbank/networks-1.json"
+    ],
+    "pdfs": [
+      "CBSE_Class12_Computer_Networks.pdf"
+    ],
+    "notes": "assets/qbank/networks-notes.html",
+    "context": "assets/qbank/networks-context.html"
+  },
+  {
+    "key": "sql",
+    "title": "Database Concepts and SQL",
+    "cls": 12,
+    "classes": [
+      12
+    ],
+    "count": 90,
+    "chunks": [
+      "assets/qbank/sql-1.json"
+    ],
+    "pdfs": [
+      "CBSE_Class12_Database_SQL.pdf",
+      "CBSE_Class12_SQL_Exercise_Bank.pdf"
+    ],
+    "notes": "assets/qbank/sql-notes.html",
+    "context": "assets/qbank/sql-context.html"
+  },
+  {
+    "key": "python-mysql",
+    "title": "Python–MySQL",
+    "cls": 12,
+    "classes": [
+      12
+    ],
+    "count": 51,
+    "chunks": [
+      "assets/qbank/python-mysql-1.json"
+    ],
+    "pdfs": [
+      "CBSE_Class12_Python_MySQL_Connectivity.pdf"
+    ],
+    "notes": "assets/qbank/python-mysql-notes.html",
+    "context": "assets/qbank/python-mysql-context.html"
+  },
+  {
+    "key": "exceptions",
+    "title": "Exception Handling",
+    "cls": 12,
+    "classes": [
+      12
+    ],
+    "count": 55,
+    "chunks": [
+      "assets/qbank/exceptions-1.json"
+    ],
+    "pdfs": [
+      "CBSE_Class12_Exception_Handling.pdf"
+    ],
+    "notes": "assets/qbank/exceptions-notes.html",
+    "context": "assets/qbank/exceptions-context.html"
+  }
+]

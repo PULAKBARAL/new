@@ -1,0 +1,136 @@
+<p>Three teachers keep three copies of a club register. If one teacher corrects a mistake, the other two copies stay wrong. With a <strong>database</strong>, all teachers use the same records. The database can check each entry with rules. The teachers can also ask it many different questions about the same data.</p>
+<h2>Read a relational table</h2>
+<p>A database is a collection of related data that is kept in good order. A <strong>database management system (DBMS)</strong> is the software for a database. With it we define, store and read the data. It also controls who can use the data. MySQL is a <strong>relational DBMS</strong>: it keeps the data in tables that are related to each other. We keep the clubs in one table and the pupils in another table. So the same data is not written many times. There are also fewer mistakes when we change something.</p>
+<p>This lesson uses the small table <strong>Pupil</strong>. The names and marks are only examples. <strong>NULL</strong> means that there is no value. Here it means that the score is not recorded.</p>
+<table>
+<thead><tr><th scope="col">Roll</th><th scope="col">Name</th><th scope="col">ClubID</th><th scope="col">Score</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Asha</td><td>10</td><td>80</td></tr>
+<tr><td>2</td><td>Aman</td><td>10</td><td>90</td></tr>
+<tr><td>3</td><td>Ira</td><td>20</td><td>70</td></tr>
+<tr><td>4</td><td>Dev</td><td>20</td><td>NULL</td></tr>
+<tr><td>5</td><td>Nila</td><td>30</td><td>60</td></tr>
+</tbody>
+</table>
+<p>A <strong>relation</strong> is a table. A <strong>tuple</strong> is a row. An <strong>attribute</strong> is a column with a name. The <strong>domain</strong> of an attribute is the set of allowed values, such as whole numbers from 0 to 100. The <strong>degree</strong> is the number of attributes. Pupil has degree 4. The <strong>cardinality</strong> is the number of rows. Pupil has cardinality 5. The row of Dev also counts, even though the score is missing.</p>
+<h3>Identify records and relationships</h3>
+<p>A <strong>candidate key</strong> is an attribute, or a group of attributes, that is different for each tuple. It has no attribute that is not needed. Suppose each pupil has a roll number and an admission number. Both are always there, and no two pupils have the same one. Then both are candidate keys. We choose one of them as the <strong>primary key</strong>. The others are <strong>alternate keys</strong>. A key of more than one attribute is called a <strong>composite key</strong>.</p>
+<p>A <strong>foreign key</strong> is an attribute that refers to a key in another table. Sometimes it refers to a key in the same table. Here Pupil.ClubID refers to Club.ClubID. Many pupils can be in the same club, so a ClubID can come many times in Pupil. Name is not a good key. In these five rows all names are different, but later a second Asha can come.</p>
+<table>
+<thead><tr><th scope="col">ClubID</th><th scope="col">ClubName</th></tr></thead>
+<tbody>
+<tr><td>10</td><td>Art</td></tr>
+<tr><td>20</td><td>Music</td></tr>
+<tr><td>30</td><td>Chess</td></tr>
+</tbody>
+</table>
+<h2>Define the structure in MySQL</h2>
+<p>We work with a database in <strong>Structured Query Language (SQL)</strong>. In SQL we say what data or what change we want. <strong>DDL</strong> (Data Definition Language) makes and changes the structure. Its commands are CREATE, ALTER and DROP. <strong>DML</strong> (Data Manipulation Language) changes the rows. Its commands are INSERT, UPDATE and DELETE. SELECT reads data. Many books count SELECT as a DML command too. Use a new database for this practice. Run the CREATE commands only once.</p>
+<table>
+<thead><tr><th scope="col">Type or constraint</th><th scope="col">What it is for</th></tr></thead>
+<tbody>
+<tr><td><code>INT</code> and <code>FLOAT</code></td><td>INT is for whole numbers. FLOAT is for numbers with a decimal part. FLOAT values are approximate (not always exact).</td></tr>
+<tr><td><code>CHAR(n)</code> and <code>VARCHAR(n)</code></td><td>CHAR is for text with a fixed length, such as a code of two letters. VARCHAR is for text of different lengths, up to n characters.</td></tr>
+<tr><td><code>DATE</code></td><td>A date. We usually write it as <code>'2026-08-15'</code>: year, month, day.</td></tr>
+<tr><td><code>NOT NULL</code></td><td>There must be a value. An empty string is also a value.</td></tr>
+<tr><td><code>UNIQUE</code></td><td>The same value cannot come twice. But MySQL allows many NULLs in a UNIQUE column, if the column can be NULL.</td></tr>
+<tr><td><code>PRIMARY KEY</code></td><td>Each row has a different value, and NULL is not allowed. A table can have only one primary key. This key can have more than one column.</td></tr>
+</tbody>
+</table>
+<p>A <strong>constraint</strong> is a rule for the values in a column. The last three rows of the table are constraints.</p>
+<p><strong>For understanding only:</strong> The program below also has the line <code>FOREIGN KEY … REFERENCES</code>. With this line MySQL checks each ClubID in Pupil that is not NULL. It must exist in <code>Club</code>. The idea of a foreign key is in the syllabus. But for <code>CREATE TABLE</code> learn the three constraints in the table above. You can practise without the FOREIGN KEY line. Then also remove the comma after <code>Score INT</code>.</p>
+<pre><code class="language-sql">SHOW DATABASES;
+CREATE DATABASE SchoolDemo;
+USE SchoolDemo;
+CREATE TABLE Club (
+    ClubID INT PRIMARY KEY,
+    ClubName VARCHAR(25) NOT NULL UNIQUE
+);
+CREATE TABLE Pupil (
+    Roll INT PRIMARY KEY,
+    Name VARCHAR(30) NOT NULL,
+    ClubID INT,
+    Score INT,
+    FOREIGN KEY (ClubID) REFERENCES Club(ClubID)
+);
+SHOW TABLES;
+DESCRIBE Pupil;</code></pre>
+<p><code>SHOW DATABASES</code> lists the databases. <code>USE</code> chooses the database that you want to work with. <code>SHOW TABLES</code> lists its tables. <code>DESCRIBE</code> shows the columns of a table. Check the names and the types there before you write a query. A <strong>query</strong> is a question to the database.</p>
+<p>Now we add the rows. Put in the clubs first, because each pupil row refers to a club.</p>
+<pre><code class="language-sql">INSERT INTO Club VALUES (10,'Art'), (20,'Music'), (30,'Chess');
+INSERT INTO Pupil (Roll, Name, ClubID, Score) VALUES
+    (1,'Asha',10,80), (2,'Aman',10,90),
+    (3,'Ira',20,70), (4,'Dev',20,NULL), (5,'Nila',30,60);</code></pre>
+<h2>Select columns and filter rows</h2>
+<p>After SELECT we write the columns that we want. This choice of columns is called <strong>projection</strong>. We can also write a calculation there. After WHERE we write a <strong>condition</strong>. It chooses the rows. <code>AS</code> gives a column another name in the result. This is called an alias. The column in the table keeps its old name. <code>DISTINCT</code> shows equal rows of the result only once. <code>ORDER BY</code> puts the result in order.</p>
+<p>The teacher wants pupils of Art or Music with a score of 75 or more. The highest score must come first. Both conditions must be true, so we use AND. The column Remaining shows how many marks are needed to reach 100.</p>
+<pre><code class="language-sql">SELECT Name, Score, 100 - Score AS Remaining
+FROM Pupil
+WHERE ClubID IN (10, 20) AND Score &gt;= 75
+ORDER BY Score DESC, Name ASC;</code></pre>
+<table>
+<thead><tr><th scope="col">Name</th><th scope="col">Score</th><th scope="col">Remaining</th></tr></thead>
+<tbody>
+<tr><td>Aman</td><td>90</td><td>10</td></tr>
+<tr><td>Asha</td><td>80</td><td>20</td></tr>
+</tbody>
+</table>
+<p>DESC means from high to low. ASC means from low to high. Nila is not in club 10 or 20. The score of Ira is below 75. The score of Dev is not known, so the comparison is not true for this row. The calculation does not change the rows in the table.</p>
+<table>
+<thead><tr><th scope="col">Condition or clause</th><th scope="col">Result for these rows</th></tr></thead>
+<tbody>
+<tr><td><code>Score BETWEEN 70 AND 80</code></td><td>Ira and Asha. The limits 70 and 80 are included.</td></tr>
+<tr><td><code>Name LIKE 'A%'</code></td><td>Names that begin with A. % stands for zero or more characters.</td></tr>
+<tr><td><code>Name LIKE '_e%'</code></td><td>Names with e as the second character. _ stands for exactly one character.</td></tr>
+<tr><td><code>Score IS NULL</code> or <code>Score IS NOT NULL</code></td><td>IS NULL gives Dev. IS NOT NULL gives the other four pupils.</td></tr>
+<tr><td><code>SELECT DISTINCT ClubID FROM Pupil</code></td><td>Three different club IDs. Without ORDER BY their order is not fixed.</td></tr>
+</tbody>
+</table>
+<p>Use <code>=</code> for equal and <code>&lt;&gt;</code> for not equal. You can calculate with <code>+</code>, <code>-</code>, <code>*</code> and <code>/</code>. Use <code>AND</code>, <code>OR</code> and <code>NOT</code> to combine conditions. If you use OR together with AND, put the OR part in parentheses. Then the meaning is clear. NULL is a value that is missing or not known. <code>Score = NULL</code> never finds these rows. Write <code>Score IS NULL</code>.</p>
+<h2>Aggregate and group</h2>
+<p>An <strong>aggregate function</strong> makes one value from many rows. <code>COUNT(*)</code> counts all rows. <code>COUNT(Score)</code> counts only the rows that have a score. <code>SUM</code> (total), <code>AVG</code> (average), <code>MAX</code> and <code>MIN</code> do not use NULL values. In our table the total of the scores is 300. There are 4 scores, so the average is 300 ÷ 4 = 75. The lowest mark is 60 and the highest is 90.</p>
+<ol class="concept-path"><li>FROM and joins</li><li>WHERE filters rows</li><li>GROUP BY</li><li>HAVING filters groups</li><li>SELECT results</li><li>ORDER BY</li></ol>
+<p>Think about a query in this order. But when you write the query, SELECT comes first. <code>GROUP BY</code> puts rows with the same value into one group. <code>HAVING</code> is a condition for groups. We want only the clubs with two or more members. So we make one group for each ClubID and test the number of its rows.</p>
+<pre><code class="language-sql">SELECT ClubID, COUNT(*) AS Members,
+       COUNT(Score) AS Recorded, AVG(Score) AS MeanScore
+FROM Pupil
+GROUP BY ClubID
+HAVING COUNT(*) &gt;= 2
+ORDER BY ClubID;</code></pre>
+<table>
+<thead><tr><th scope="col">ClubID</th><th scope="col">Members</th><th scope="col">Recorded</th><th scope="col">MeanScore</th></tr></thead>
+<tbody>
+<tr><td>10</td><td>2</td><td>2</td><td>85.0000</td></tr>
+<tr><td>20</td><td>2</td><td>1</td><td>70.0000</td></tr>
+</tbody>
+</table>
+<p>Score is an integer column. For such a column MySQL normally shows <code>AVG(Score)</code> with four decimal places. If you write this output in an answer, write the zeros too.</p>
+<p>Club 30 has only one member, so it is not in the result. Music (club 20) has two members, but only one of them has a score. With <code>WHERE Score IS NOT NULL</code> the row of Dev is removed before the groups are made. Then Music has only one member and is not shown. After SELECT write only the grouped columns or aggregate functions. For any other column it is not clear which row of the group is meant.</p>
+<h2>Combine two tables</h2>
+<p>A <strong>Cartesian product</strong> joins every row of one table with every row of the other table. 5 pupils and 3 clubs give 15 pairs. An <strong>equi-join</strong> keeps only the pairs in which the chosen columns are equal. Here each pupil belongs to exactly one club.</p>
+<pre><code class="language-sql">SELECT Pupil.Name, Club.ClubName
+FROM Pupil, Club
+WHERE Pupil.ClubID = Club.ClubID
+ORDER BY Pupil.Roll;</code></pre>
+<p>The result has five pairs: Asha–Art, Aman–Art, Ira–Music, Dev–Music and Nila–Chess. ClubID is in both tables. So write the name of the table before it: <code>Pupil.ClubID</code>. Then it is clear which column you mean.</p>
+<p>A <strong>natural join</strong> uses all columns that have the same name in both tables. Their values must be equal. <code>SELECT *</code> shows each of these columns only once. Here only ClubID is in both tables. So <code>SELECT Name, ClubName FROM Pupil NATURAL JOIN Club</code> gives the same five pairs. Their order is not fixed. Take care if both tables later get a column City. Then the cities must also be equal, and the result can change.</p>
+<h2>Modify data and structure</h2>
+<p>Before you change rows, run a SELECT with the same WHERE. It shows which rows will change. Here we write a score for Dev. Only one row changes, because Roll is a key. The results above were made before this change.</p>
+<pre><code class="language-sql">SELECT * FROM Pupil WHERE Roll = 4;
+UPDATE Pupil SET Score = 76 WHERE Roll = 4;
+SELECT Score FROM Pupil WHERE Roll = 4;</code></pre>
+<p>The last query now gives 76. <code>DELETE FROM Pupil WHERE Roll = 4</code> would remove this row. Without WHERE, UPDATE or DELETE can change all rows. If you delete all rows, the empty table is still there.</p>
+<table>
+<thead><tr><th scope="col">Change of the structure</th><th scope="col">Example and condition</th></tr></thead>
+<tbody>
+<tr><td>Add an attribute</td><td><code>ALTER TABLE Pupil ADD City VARCHAR(30)</code></td></tr>
+<tr><td>Change its type</td><td><code>ALTER TABLE Pupil MODIFY City VARCHAR(50)</code></td></tr>
+<tr><td>Remove an attribute</td><td><code>ALTER TABLE Pupil DROP COLUMN City</code></td></tr>
+<tr><td>Remove a primary key</td><td><code>ALTER TABLE Pupil DROP PRIMARY KEY</code>. This works only if no other constraint needs the key.</td></tr>
+<tr><td>Define a primary key</td><td><code>ALTER TABLE Pupil ADD PRIMARY KEY (Roll)</code>. The table must not have a primary key. All values must be different and not NULL.</td></tr>
+<tr><td>Remove a structure</td><td><code>DROP TABLE Pupil</code> removes the table and its data. <code>DROP DATABASE SchoolDemo</code> removes the whole database.</td></tr>
+</tbody>
+</table>
+<aside class="learn-pitfall"><strong>Common mistake</strong><p>Do not forget the condition of a join. Without it you get too many rows, and totals become too big. To check your answer, count the rows after the join and after WHERE. Do this before you calculate the groups. COUNT of a column can be smaller than COUNT of all rows, because it does not count NULL.</p></aside>
+<h2>Quick revision</h2>
+<ul class="learn-summary"><li>First read the names of the columns, the keys, the degree and the cardinality.</li><li>Decide what the task wants: to change the structure, to change rows or to read data.</li><li>WHERE is for rows. HAVING is for groups.</li><li>Check four things: NULLs, rows that match more than once, the columns after SELECT and the order.</li></ul>

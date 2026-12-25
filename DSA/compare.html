@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>try{document.documentElement.dataset.theme=localStorage.getItem('dsa-theme')==='dark'?'dark':'light'}catch(e){}</script><noscript><style>details.answer[hidden],[data-panel][hidden]{display:block!important}</style></noscript><title>Compare all algorithms | Pulak’s Study Hub</title><meta name="description" content="Time, space, stable or not, and when to use each algorithm."><link rel="canonical" href="https://pulakbaral.github.io/home/DSA/compare.html"><meta property="og:title" content="Compare all algorithms | Pulak’s Study Hub"><meta property="og:description" content="Time, space, stable or not, and when to use each algorithm."><meta property="og:url" content="https://pulakbaral.github.io/home/DSA/compare.html"><meta name="theme-color" content="#116657"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/app.css?v=2146fad9"><script src="assets/app.js?v=2146fad9" defer></script></head>
+<body><a class="skip" href="#main">Skip to the page text</a><header class="topbar"><div class="topline"><a class="brand" href="dsa.html">Pulak’s Study Hub</a><nav class="mainnav" aria-label="Main"><a href="dsa.html">DSA</a><a href="../DAA/daa.html">DAA</a><a href="mixed-test.html">Mixed test</a><a href="revision.html">My revision</a></nav><details class="menu"><summary>Menu</summary><div class="menu-panel"><button type="button" id="theme">Dark screen</button><h2>Chapters: DSA</h2><a href="Introduction.html">Introduction and Complexity</a><a href="Arrays.html">Arrays</a><a href="Linked%20Lists.html">Linked Lists</a><a href="Stacks%20and%20Queues.html">Stacks and Queues</a><a href="Recursion.html">Recursion</a><a href="Trees.html">Trees</a><a href="Graphs.html">Graphs</a><a href="Sorting%20Algorithms.html">Sorting</a><a href="Searching%20and%20Hashing.html">Searching and Hashing</a><h2>All chapters</h2><a href="compare.html" aria-current=page>Compare all algorithms</a><a href="programs.html">All C programs</a><a href="course.html">Topics in your course</a><h2>Site</h2><a href="../index.html">All subjects</a></div></details></div></header>
+<main class="wrap" id="main" tabindex="-1"><p class="crumb"><a href="dsa.html">DSA home</a> / Compare all algorithms</p><h1>Compare all algorithms</h1><p>All algorithms and structures of this site in one place. n is the number of elements or vertices, m the number of edges. h is the height of a tree, α is the number of elements divided by the number of slots, a DAG is a directed graph without a cycle. &quot;Best&quot;, &quot;average&quot; and &quot;worst&quot; are explained in <a href="Introduction.html#cases">Introduction</a>. You do not need every row: look at <a href="course.html">Topics in your course</a>.</p>
+<h2 id="sorting">Sorting</h2>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Sort</th>
+<th>Good for</th>
+<th>Best</th>
+<th>Average</th>
+<th>Worst</th>
+<th>Extra memory</th>
+<th>Stable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Sorting%20Algorithms.html#simple">Bubble</a></td>
+<td>learning; best case only with an early stop</td>
+<td>Θ(n)</td>
+<td>Θ(n<sup>2</sup>)</td>
+<td>Θ(n<sup>2</sup>)</td>
+<td>O(1)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="Sorting%20Algorithms.html#simple">Selection</a></td>
+<td>few swaps (at most n - 1)</td>
+<td>Θ(n<sup>2</sup>)</td>
+<td>Θ(n<sup>2</sup>)</td>
+<td>Θ(n<sup>2</sup>)</td>
+<td>O(1)</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="Sorting%20Algorithms.html#simple">Insertion</a></td>
+<td>short or almost sorted arrays</td>
+<td>Θ(n)</td>
+<td>Θ(n<sup>2</sup>)</td>
+<td>Θ(n<sup>2</sup>)</td>
+<td>O(1)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="Sorting%20Algorithms.html#shell">Shell</a></td>
+<td>medium arrays, simple program</td>
+<td>Θ(n log n) with n/2, n/4, …</td>
+<td>depends on the gaps</td>
+<td>Θ(n<sup>2</sup>) with n/2, n/4, …</td>
+<td>O(1)</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="Sorting%20Algorithms.html#merge">Merge</a></td>
+<td>linked lists, files, always the same time</td>
+<td>Θ(n log n)</td>
+<td>Θ(n log n)</td>
+<td>Θ(n log n)</td>
+<td>Θ(n)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="Sorting%20Algorithms.html#quick">Quick</a></td>
+<td>arrays in memory, very fast on average</td>
+<td>Θ(n log n)</td>
+<td>Θ(n log n)</td>
+<td>Θ(n<sup>2</sup>)</td>
+<td>O(log n) if the smaller part comes first</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="Sorting%20Algorithms.html#heap">Heap</a></td>
+<td>little memory and a safe worst case</td>
+<td>Θ(n log n) (different numbers)</td>
+<td>Θ(n log n)</td>
+<td>Θ(n log n)</td>
+<td>O(1)</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="Sorting%20Algorithms.html#linear">Counting</a></td>
+<td>whole numbers from 0 to k, k not much larger than n</td>
+<td>Θ(n + k)</td>
+<td>Θ(n + k)</td>
+<td>Θ(n + k)</td>
+<td>Θ(n + k)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="Sorting%20Algorithms.html#linear">Radix</a></td>
+<td>numbers with d digits, base k</td>
+<td>Θ(d(n + k))</td>
+<td>Θ(d(n + k))</td>
+<td>Θ(d(n + k))</td>
+<td>Θ(n + k)</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Stable</strong> means: equal elements keep their order.</p>
+<h2 id="searching">Searching</h2>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Search</th>
+<th>Needs</th>
+<th>Average</th>
+<th>Worst</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Searching%20and%20Hashing.html#linear">Linear</a></td>
+<td>nothing</td>
+<td>Θ(n)</td>
+<td>Θ(n)</td>
+</tr>
+<tr>
+<td><a href="Searching%20and%20Hashing.html#binary">Binary</a></td>
+<td>sorted array</td>
+<td>Θ(log n)</td>
+<td>Θ(log n)</td>
+</tr>
+<tr>
+<td><a href="Searching%20and%20Hashing.html#interpolation">Interpolation</a></td>
+<td>sorted numbers (fast only if they are evenly spread)</td>
+<td>about log log n</td>
+<td>Θ(n)</td>
+</tr>
+<tr>
+<td><a href="Searching%20and%20Hashing.html#chaining">Hash table, chaining</a></td>
+<td>hash function, load factor α</td>
+<td>Θ(1 + α)</td>
+<td>Θ(n)</td>
+</tr>
+<tr>
+<td><a href="Searching%20and%20Hashing.html#open">Hash table, open addressing</a></td>
+<td>α below 1</td>
+<td>at most 1/(1 - α) tries, ideal case</td>
+<td>Θ(n)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="structures">Data structures</h2>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Structure</th>
+<th>Remember</th>
+<th>Find</th>
+<th>Insert</th>
+<th>Delete</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Arrays.html">Array</a></td>
+<td>elements move</td>
+<td>a[i] in Θ(1), a value in O(n)</td>
+<td>O(n)</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td><a href="Linked%20Lists.html">Linked list</a></td>
+<td>no jump to element i</td>
+<td>O(n)</td>
+<td>Θ(1) at a known place</td>
+<td>Θ(1) if the node before is known</td>
+</tr>
+<tr>
+<td><a href="Stacks%20and%20Queues.html#stack">Stack</a></td>
+<td>last in, first out</td>
+<td>top in Θ(1)</td>
+<td>Θ(1)</td>
+<td>Θ(1)</td>
+</tr>
+<tr>
+<td><a href="Stacks%20and%20Queues.html#queue">Queue</a></td>
+<td>first in, first out</td>
+<td>front in Θ(1)</td>
+<td>Θ(1)</td>
+<td>Θ(1)</td>
+</tr>
+<tr>
+<td><a href="Trees.html#bst">Binary search tree</a></td>
+<td>h can be n - 1</td>
+<td>O(h)</td>
+<td>O(h)</td>
+<td>O(h)</td>
+</tr>
+<tr>
+<td><a href="Trees.html#avl">AVL tree</a></td>
+<td>rotations</td>
+<td>O(log n)</td>
+<td>O(log n)</td>
+<td>O(log n)</td>
+</tr>
+<tr>
+<td><a href="Trees.html#btree">B-tree</a></td>
+<td>few blocks from the disk</td>
+<td>O(log n)</td>
+<td>O(log n)</td>
+<td>O(log n)</td>
+</tr>
+<tr>
+<td><a href="Sorting%20Algorithms.html#heap">Heap</a></td>
+<td>priority queue</td>
+<td>largest (or smallest) in Θ(1)</td>
+<td>O(log n)</td>
+<td>O(log n) for the largest</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="graphs">Graphs</h2>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Finds</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Graphs.html#bfs">BFS</a></td>
+<td>fewest edges</td>
+<td>O(n + m) with lists, O(n<sup>2</sup>) with a matrix</td>
+</tr>
+<tr>
+<td><a href="Graphs.html#dfs">DFS</a></td>
+<td>cycles, components</td>
+<td>the same as BFS</td>
+</tr>
+<tr>
+<td><a href="Graphs.html#topological">Topological order</a></td>
+<td>order for a DAG</td>
+<td>Θ(n + m)</td>
+</tr>
+<tr>
+<td><a href="Graphs.html#mst">Kruskal</a></td>
+<td>minimum spanning tree</td>
+<td>Θ(m log m)</td>
+</tr>
+<tr>
+<td><a href="Graphs.html#mst">Prim</a></td>
+<td>minimum spanning tree</td>
+<td>Θ(n<sup>2</sup>) or O(m log n)</td>
+</tr>
+<tr>
+<td><a href="../DAA/graph-algorithms.html#dijkstra">Dijkstra</a></td>
+<td>one start, weights ≥ 0</td>
+<td>Θ(n<sup>2</sup>) or O((n + m) log n)</td>
+</tr>
+<tr>
+<td><a href="../DAA/graph-algorithms.html#bellman-ford">Bellman-Ford</a></td>
+<td>one start, negative weights allowed</td>
+<td>O(n · m)</td>
+</tr>
+<tr>
+<td><a href="../DAA/graph-algorithms.html#floyd">Floyd-Warshall</a></td>
+<td>all pairs</td>
+<td>Θ(n<sup>3</sup>)</td>
+</tr>
+<tr>
+<td><a href="../DAA/network-flow.html#edmonds-karp">Edmonds-Karp</a></td>
+<td>maximum flow</td>
+<td>O(n · m<sup>2</sup>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="design">Ways to design an algorithm</h2>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Way</th>
+<th>Idea</th>
+<th>Examples</th>
+<th>Always the best answer?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../DAA/divide-and-conquer.html">Divide and conquer</a></td>
+<td>cut into smaller problems of the same kind, join the answers</td>
+<td>merge sort, quicksort, Strassen</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="../DAA/greedy.html">Greedy</a></td>
+<td>take what looks best now, never go back</td>
+<td>activity selection, Huffman, Kruskal</td>
+<td>only with a proof</td>
+</tr>
+<tr>
+<td><a href="../DAA/dynamic-programming.html">Dynamic programming</a></td>
+<td>solve every small problem once and store it</td>
+<td>0/1 knapsack, longest common subsequence</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="../DAA/backtracking.html">Backtracking</a></td>
+<td>try, and take back what does not work</td>
+<td>N queens, subset sum, colouring</td>
+<td>yes, but often exponential time</td>
+</tr>
+<tr>
+<td><a href="../DAA/backtracking.html#bb-knapsack">Branch and bound</a></td>
+<td>backtracking with a limit that cuts off bad branches</td>
+<td>knapsack, travelling salesman</td>
+<td>yes, but often exponential time</td>
+</tr>
+<tr>
+<td><a href="../DAA/approximation-and-randomised.html">Approximation</a></td>
+<td>a fast answer that is provably not much worse than the best</td>
+<td>vertex cover, bin packing</td>
+<td>no, but with a guarantee</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="other">Other problems</h2>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Method</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fractional knapsack</td>
+<td>greedy by value per weight</td>
+<td>Θ(n log n)</td>
+</tr>
+<tr>
+<td>0/1 knapsack, capacity W</td>
+<td>dynamic programming</td>
+<td>Θ(n · W)</td>
+</tr>
+<tr>
+<td>longest common subsequence</td>
+<td>dynamic programming</td>
+<td>Θ(m · n)</td>
+</tr>
+<tr>
+<td>matrix chain</td>
+<td>dynamic programming</td>
+<td>Θ(n<sup>3</sup>)</td>
+</tr>
+<tr>
+<td>travelling salesman</td>
+<td>dynamic programming (Held-Karp)</td>
+<td>Θ(n<sup>2</sup> · 2<sup>n</sup>)</td>
+</tr>
+<tr>
+<td>find a pattern (m letters) in a text (n letters)</td>
+<td>naive</td>
+<td>O((n - m + 1) · m)</td>
+</tr>
+<tr>
+<td>the same</td>
+<td>KMP</td>
+<td>Θ(n + m)</td>
+</tr>
+<tr>
+<td>the same</td>
+<td>Rabin-Karp</td>
+<td>expected O(n + m) if there are few matches, O((n - m + 1) · m) in the worst case</td>
+</tr>
+<tr>
+<td>multiply two n × n matrices</td>
+<td>three loops</td>
+<td>Θ(n<sup>3</sup>)</td>
+</tr>
+<tr>
+<td>the same</td>
+<td>Strassen</td>
+<td>Θ(n<sup>log<sub>2</sub> 7</sup>), about n<sup>2.81</sup></td>
+</tr>
+</tbody>
+</table></div>
+</main></body></html>

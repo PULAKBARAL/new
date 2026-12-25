@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python Board Preparation · CBSE 2026–27</title>
+<link rel="stylesheet" href="assets/board-review.css"><link rel="stylesheet" href="assets/clean.css">
+<script src="assets/clean.js" defer></script>
+</head>
+<body><header class="review-header"><a href="python.html">← Python home</a><a href="question_bank.html">Chapter-wise question bank</a><h1>Python: understand, trace, practise</h1><p>CBSE Computer Science (083) · Classes XI and XII · Session 2026–27</p><p>Reference check: 13 November 2026. Original practice, not an official CBSE paper.</p></header>
+<main class="review-main"><nav aria-label="On this page"><a href="#syllabus">Study route</a> · <a href="#essentials">Revision notes</a> · <a href="#practice">49 solved questions</a> · <a href="#sources">Official references</a></nav>
+<section id="syllabus"><h2>What to prepare</h2><p>Class XI examinations are school-conducted. Class XII board preparation includes revision of Class XI Python. This supplement covers the Python component; it is not the entire Computer Science course.</p>
+<table><caption>Python syllabus coverage and study route</caption><thead><tr><th>Stage</th><th>Learning outcomes</th><th>Read and practise</th></tr></thead><tbody>
+<tr><td>XI: foundations</td><td>Problem analysis, algorithms, flowcharts, pseudocode, decomposition; tokens, variables, l-value/r-value, types, operators, conversions, I/O and errors.</td><td><a href="Python_Basic_PartI.html">Basics I</a>; notes below</td></tr>
+<tr><td>XI: control flow</td><td>Selection, indentation, for/range, while, break, continue, nested loops; patterns, series and number problems.</td><td><a href="Python_Basic_PartII.html">Basics II</a>; <a href="Python_loop_questions.html">Loop questions</a></td></tr>
+<tr><td>XI: sequences and mappings</td><td>Strings, lists, tuples, dictionaries; prescribed methods, traversal, searching, aggregation and frequency counting.</td><td><a href="Python_Basic_PartII.html">Collections</a>; <a href="Python_Revision.html">Revision</a></td></tr>
+<tr><td>XI: modules</td><td>import/from; math, random and statistics functions. Revisit these while tracing XII programs.</td><td><a href="python_Function.html">Module reference</a>; module checklist below</td></tr>
+<tr><td>XII: functions</td><td>Function categories, definition/call, parameters/arguments, positional/default parameters, return values, execution flow and local/global scope.</td><td><a href="python_Function.html">Notes</a>; <a href="board_functions.html">Practice</a></td></tr>
+<tr><td>XII: exceptions</td><td>Recognise runtime exceptions; trace and use try–except–finally.</td><td>Notes below; <a href="board_exceptions.html">Practice</a></td></tr>
+<tr><td>XII: files</td><td>Paths; all prescribed text/binary modes; read/write/append; seek/tell; pickle create/search/update; csv reader/writer.</td><td><a href="python_File_handling_text.html">Text</a> · <a href="python_File_handling_binary.html">Binary</a> · <a href="python_File_handling_csv.html">CSV</a> · <a href="board_file_handling.html">Practice</a></td></tr>
+<tr><td>XII: stack</td><td>LIFO, push/pop and implementation with a list; condition-based record selection.</td><td><a href="python_stack_questions.html">Notes and questions</a>; <a href="board_stack.html">Practice</a></td></tr>
+<tr><td>XII: Python–SQL interface</td><td>Connection, cursor, execute, commit, fetchone/fetchall and rowcount; insert/update/delete/search.</td><td><a href="Python_SQL_Interface.html">Interface notes</a>; <a href="board_python_mysql.html">Practice</a></td></tr>
+</tbody></table>
+<p>Prioritise the prescribed topics. Sets, comprehensions, recursion, lambda, deep-copy internals, custom exceptions, assert, raise, try-else, DictReader/DictWriter and extra file-system APIs are optional enrichment, not separately named requirements in the current Python syllabus. Standard loops and the prescribed CSV APIs are sufficient for the core solutions.</p>
+<h3>Examination pattern and practice level</h3><p>The 2026–27 Class XII sample paper has 37 questions, 70 marks and 3 hours: A: 21 × 1; B: 7 × 2; C: 3 × 3; D: 4 × 4; E: 2 × 5, with internal choices in some questions. Unit 1 carries 40 marks; networking and database management supply the rest. Python–SQL connectivity belongs to database management.</p><p>The seven formats below are a learning mix, not a claim that CBSE reserves a fixed quota for each format. One-mark items test precision; two- and three-mark items require tracing, explanation or short functions; longer items integrate records and file processing. Suggested marks are author-created. Accept equivalent correct solutions.</p>
+</section>
+<section id="essentials"><h2>Concepts that prevent common mistakes</h2>
+<h3>Problem-solving, pseudocode and testing</h3><p>Specify inputs, outputs and constraints; decompose the task; write an algorithm; code it; test and debug. A trace table records variable values after each iteration. Syntax errors prevent compilation, runtime errors occur while executing, and logical errors produce an unintended result without necessarily raising an exception.</p>
+<p>Example: find the maximum of a non-empty list. Pseudocode: set best to the first item; visit each remaining item; if it exceeds best, replace best; report best. Test a singleton, all-negative values, repeated maxima and a descending list. Initialising best to zero would fail on all-negative input.</p>
+<svg viewBox="0 0 700 290" role="img" aria-labelledby="flow-title" class="review-flow"><title id="flow-title">Flowchart for deciding whether an integer is even</title><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#334155"/></marker></defs><g fill="#eff6ff" stroke="#334155" stroke-width="2"><ellipse cx="350" cy="24" rx="48" ry="18"/><path d="M290 55 H420 L400 90 H270 Z"/><path d="M350 110 L440 150 L350 190 L260 150 Z"/><path d="M100 200 H250 L230 235 H80 Z"/><path d="M490 200 H640 L620 235 H470 Z"/><ellipse cx="350" cy="265" rx="48" ry="18"/></g><g font-family="sans-serif" font-size="15" text-anchor="middle" fill="#0f172a"><text x="350" y="29">Start</text><text x="345" y="78">Input integer n</text><text x="350" y="155">n % 2 == 0?</text><text x="166" y="223">Display Even</text><text x="555" y="223">Display Odd</text><text x="350" y="270">End</text><text x="225" y="143">Yes</text><text x="475" y="143">No</text></g><g fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"><path d="M350 42 V54"/><path d="M350 90 V109"/><path d="M260 150 H165 V199"/><path d="M440 150 H555 V199"/><path d="M165 235 V265 H301"/><path d="M555 235 V265 H399"/></g></svg>
+<p>Flowchart conventions: oval = start/end; parallelogram = input/output; rectangle = processing; diamond = decision; arrow = execution direction.</p>
+<h3>Names, expressions and types</h3><p>In <code>x = a + 2</code>, x is the assignment target (l-value in school terminology); a + 2 is the evaluated expression (r-value). Names refer to objects. Rebinding a name does not mutate the former object. <code>==</code> compares values; <code>is</code> compares identity. Never predict identity from small-integer or string caching.</p><p>For int/float arithmetic, / is true division and // floors the quotient; a float operand may make a // result a float. <code>int()</code> truncates toward zero. <code>and</code> and <code>or</code> short-circuit and return an operand, not necessarily a Boolean. <code>not</code> returns a Boolean. Use parentheses; exponentiation associates right-to-left and binds more tightly than a unary minus to its left: <code>-2**2 == -4</code>.</p><p>input() returns a string when successful. Use explicit int/float conversion. eval() evaluates Python code and is not needed for ordinary numeric input; do not use it with untrusted input. Python identifiers are case-sensitive; ordinary classroom identifiers use letters, digits and underscores, with no initial digit. Python also supports many Unicode letters.</p>
+<h3>Prescribed sequence and dictionary operations</h3><table><thead><tr><th>Topic</th><th>Checklist</th><th>Important distinction</th></tr></thead><tbody>
+<tr><td>Strings</td><td>len; +, *, in; indexing/slicing; capitalize, title, lower, upper, count, find, index, startswith, endswith, isalnum, isalpha, isdigit, islower, isupper, isspace, lstrip, rstrip, strip, replace, join, partition, split.</td><td>find returns -1 when absent; index raises ValueError. strip(chars) removes any listed characters from the ends, not a whole substring. join requires string elements. count uses non-overlapping matches.</td></tr>
+<tr><td>Lists</td><td>list, len, min, max, sum, sorted; +, *, in, slices; append, extend, insert, count, index, remove, pop, reverse, sort; nested lists.</td><td>append adds one object; extend adds iterable elements. sort/reverse return None; sorted returns a new list. A slice makes a shallow copy; nested objects may still be shared.</td></tr>
+<tr><td>Tuples</td><td>tuple, len, count, index, sorted, min, max, sum; packing/unpacking, nesting, repetition, slicing and traversal.</td><td>The comma makes a singleton tuple. Items cannot be replaced, but a contained list can change. max/min require a non-empty collection of mutually orderable elements.</td></tr>
+<tr><td>Dictionaries</td><td>dict, len, keys, values, items, get, update, del, clear, fromkeys, copy, pop, popitem, setdefault, max, min, sorted.</td><td>Keys must be hashable. Membership, min/max and sorted act on keys. Python 3.7+ preserves insertion order; replacing a value does not move its key. popitem removes the last inserted item.</td></tr>
+</tbody></table>
+<pre><code>print("  PYthon  ".strip().capitalize())  # Python
+print("mississippi".partition("ss"))       # ('mi', 'ss', 'issippi')
+print("  a   b  ".split())                # ['a', 'b']
+print("a,,b".split(","))                  # ['a', '', 'b']
+d = {"b": 2, "a": 1}
+print(sorted(d), min(d), max(d))          # ['a', 'b'] a b
+print(d.setdefault("a", 9), d["a"])      # 1 1
+print(dict.fromkeys(["x", "y"], 0))      # {'x': 0, 'y': 0}</code></pre>
+<p>For slices, stop is excluded. Positive and negative steps have different omitted bounds; <code>s[::-1]</code> reverses, whereas <code>s[:-1:-1]</code> is empty. An out-of-range index raises IndexError; slice bounds are clipped. range also excludes stop and rejects a zero step.</p>
+<h3>Class XI module checklist</h3><table><thead><tr><th>Module</th><th>Prescribed names</th><th>Trace accurately</th></tr></thead><tbody><tr><td>math</td><td>pi, e, sqrt, ceil, floor, pow, fabs, sin, cos, tan</td><td>Trig inputs are radians. pow and fabs return floats for ordinary numeric inputs. ceil/floor return integers for float inputs.</td></tr><tr><td>random</td><td>random, randint, randrange</td><td>random: 0 ≤ x &lt; 1; randint(a,b): both bounds included; randrange: stop excluded. Derive possible results rather than inventing one fixed output.</td></tr><tr><td>statistics</td><td>mean, median, mode</td><td>Use a unique mode in version-independent exam questions. Python 3.8+ mode returns the first encountered tied mode; empty data raises StatisticsError.</td></tr></tbody></table><p><code>import math</code> requires <code>math.sqrt(16)</code>. With <code>from math import sqrt</code>, call <code>sqrt(16)</code>. Avoid naming a file math.py, random.py or statistics.py when using those modules.</p>
+<h3>Functions and exceptions</h3><p>A def statement binds a function name; the body runs when called. A parameter is a name in the definition; an argument is supplied by the call. Required parameters precede defaulted ones in the ordinary headers taught here. A default is used only when that argument is omitted. <code>return a, b</code> returns one tuple. A local assignment shadows a global name; use global to rebind that module-level name. Mutating a shared list does not require rebinding its name.</p>
+<pre><code>try:
+    value = int("oops")
+    print(value)              # skipped after the exception
+except ValueError:
+    print("Invalid integer")
+finally:
+    print("Attempt finished")</code></pre><p>Output: Invalid integer, then Attempt finished on the next line. Only the first matching handler runs. If none matches, finally runs before the exception propagates. A syntax error in the same source file prevents its handlers from running. FileNotFoundError, ZeroDivisionError, ValueError, TypeError, IndexError, KeyError and NameError should be recognised from context.</p>
+<h3>File modes and record assumptions</h3><table><thead><tr><th>Text / binary</th><th>Access</th><th>Exists?</th><th>Initial position</th></tr></thead><tbody><tr><td>r / rb</td><td>Read only</td><td>Required</td><td>Beginning</td></tr><tr><td>r+ / rb+</td><td>Read/write, no truncation</td><td>Required</td><td>Beginning</td></tr><tr><td>w / wb</td><td>Write, truncate</td><td>Create if absent</td><td>Beginning</td></tr><tr><td>w+ / wb+</td><td>Read/write, truncate</td><td>Create if absent</td><td>Beginning</td></tr><tr><td>a / ab</td><td>Write at end</td><td>Create if absent</td><td>End</td></tr><tr><td>a+ / ab+</td><td>Read; all writes append</td><td>Create if absent</td><td>End; seek before reading old data</td></tr></tbody></table>
+<p>Text read(n) counts characters; binary read(n) counts bytes. tell() is a byte offset in binary mode and an opaque position in text mode. Text-mode positions should be saved and restored, not guessed from character counts. write and writelines add no separators automatically. Use with for closure. Relative paths resolve from the working directory, not necessarily the script's directory.</p><p>State the file format: one pickled list containing many records differs from several separately dumped records. A sequential load loop applies to the latter. Never unpickle untrusted files. Read–modify–rewrite avoids variable-length overwrite corruption. State CSV headers and numeric columns; use newline="" for reading and writing, and convert numeric fields. For word counts, state case and punctuation rules.</p>
+<h3>Board programming checklist</h3><p>Use the exact requested function name and parameters. Distinguish return from print. State assumptions (non-empty list, positive n, existing file, header, valid numeric data). Handle no-match and empty-stack cases. Trace boundary values and preserve records not selected for update. For SQL connectivity use parameter binding: <code>cursor.execute("UPDATE Student SET Marks=%s WHERE Roll=%s", (marks, roll))</code>, then commit. Fetch results before reporting a SELECT rowcount; its initial value can be -1 for an unbuffered cursor.</p>
+<p>Practise these XI programs: absolute value, ordering three numbers, divisibility, nested patterns, summation series, factorial including 0!, prime/composite (0 and 1 are neither), Armstrong numbers, palindrome, Fibonacci, GCD/LCM, character counts, extrema/mean, adjacent swaps, linear search and frequency dictionaries. For XII, add text filtering/counting, binary append/search/update, CSV creation/search/aggregation and conditional stack operations.</p></section>
+<section id="practice"><h2>Practice with solutions</h2><p>Attempt first, then reveal the solution. For Assertion–Reason: (a) both true and R explains A; (b) both true but R does not explain A; (c) A true, R false; (d) A false, R true. These questions each have one intended answer.</p><h2>Fundamentals</h2>
+<article class="review-question" id="q-review-1"><p class="review-meta">MCQ · 1 mark(s) · Foundation</p><h3>What does -11 // 4 evaluate to? (a) -2 (b) -3 (c) 2 (d) 3</h3>
+<details><summary>Show solution and marking guidance</summary><p>(b) -3. Floor division rounds down, toward negative infinity.</p>
+</details></article>
+<article class="review-question" id="q-review-2"><p class="review-meta">Fill in the Blanks · 1 mark(s) · Foundation</p><h3>In x = int(&quot;17&quot;), the right-hand expression evaluates to an object of type ____.</h3>
+<details><summary>Show solution and marking guidance</summary><p>int. int(&quot;17.5&quot;) would raise ValueError; int(17.5) gives 17.</p>
+</details></article>
+<article class="review-question" id="q-review-3"><p class="review-meta">True / False · 1 mark(s) · Application</p><h3>For built-in lists, a == b implies a is b.</h3>
+<details><summary>Show solution and marking guidance</summary><p>False. Equality compares contents; identity asks whether the references designate the same object.</p>
+</details></article>
+<article class="review-question" id="q-review-4"><p class="review-meta">Assertion &amp; Reason · 1 mark(s) · Application</p><h3>A: int(-3.9) equals -3. R: Conversion from a finite float to int truncates toward zero.</h3>
+<details><summary>Show solution and marking guidance</summary><p>(a) Both true, and R explains A. This differs from floor division.</p>
+</details></article>
+<article class="review-question" id="q-review-5"><p class="review-meta">Output-Based · 2 mark(s) · Application</p><h3>Predict the exact output, including numeric types.</h3>
+<pre><code class="language-python">print(2 ** 3 ** 2)
+print(9 / 2, 9 // 2)
+print(-9 // 2, -9 % 2)</code></pre>
+<details><summary>Show solution and marking guidance</summary><p>Exponentiation is right-associative; / produces a float for these operands.</p>
+<p>Output (final newline included):</p><pre><code>512
+4.5 4
+-5 1
+</code></pre>
+</details></article>
+<article class="review-question" id="q-review-6"><p class="review-meta">Error Identification · 2 mark(s) · Application</p><h3>n = input(&quot;Number: &quot;); print(n + 2) is intended to add 2 to an integer entered by the user. Identify and correct the error.</h3>
+<details><summary>Show solution and marking guidance</summary><p>TypeError: input returns str. Use n = int(input(&quot;Number: &quot;)), then print(n + 2). Assume valid integer input. Award 1 mark for cause and 1 for correction.</p>
+</details></article>
+<article class="review-question" id="q-review-7"><p class="review-meta">Programming · 3 mark(s) · Application</p><h3>Write a function absolute_value(n) using a conditional, without abs(). It must handle negative, zero and positive integers.</h3>
+<details><summary>Show solution and marking guidance</summary><p>Award 1 mark each for the negative test, returning -n, and returning n otherwise.</p>
+<pre><code class="language-python">def absolute_value(n):
+    if n &lt; 0:
+        return -n
+    return n
+
+print(absolute_value(-8), absolute_value(0), absolute_value(5))</code></pre>
+<p>Output (final newline included):</p><pre><code>8 0 5
+</code></pre>
+</details></article>
+<h2>Strings</h2>
+<article class="review-question" id="q-review-8"><p class="review-meta">MCQ · 1 mark(s) · Application</p><h3>What is &quot;a,,b&quot;.split(&quot;,&quot;)? (a) [&quot;a&quot;, &quot;b&quot;] (b) [&quot;a&quot;, &quot;&quot;, &quot;b&quot;] (c) (&quot;a&quot;, &quot;b&quot;) (d) Error</h3>
+<details><summary>Show solution and marking guidance</summary><p>(b). An explicit separator retains the empty field between adjacent separators; split() without arguments treats runs of whitespace differently.</p>
+</details></article>
+<article class="review-question" id="q-review-9"><p class="review-meta">Fill in the Blanks · 1 mark(s) · Foundation</p><h3>The method that returns a three-item tuple (before, separator, after) at the first match is ____.</h3>
+<details><summary>Show solution and marking guidance</summary><p>partition(). If the separator is absent, the result is (original_string, &quot;&quot;, &quot;&quot;).</p>
+</details></article>
+<article class="review-question" id="q-review-10"><p class="review-meta">True / False · 1 mark(s) · Application</p><h3>&quot;&quot;.isalpha() returns True because it contains no digits.</h3>
+<details><summary>Show solution and marking guidance</summary><p>False. isalpha(), isdigit(), isalnum() and isspace() require at least one character.</p>
+</details></article>
+<article class="review-question" id="q-review-11"><p class="review-meta">Assertion &amp; Reason · 1 mark(s) · Application</p><h3>A: s.upper() changes s in place. R: Python strings are immutable.</h3>
+<details><summary>Show solution and marking guidance</summary><p>(d) A is false; R is true. upper() returns a string; assign the result if needed.</p>
+</details></article>
+<article class="review-question" id="q-review-12"><p class="review-meta">Output-Based · 2 mark(s) · Application</p><h3>Predict the output. In the first line, the second separator is a literal | character.</h3>
+<pre><code class="language-python">s = &quot;red:blue:green&quot;
+print(s.partition(&quot;:&quot;), s.endswith(&quot;green&quot;), sep=&quot;|&quot;)
+print(&quot;aaaa&quot;.count(&quot;aa&quot;), &quot;Python&quot;[-2::-2])</code></pre>
+<details><summary>Show solution and marking guidance</summary><p>partition splits only at the first occurrence; count counts non-overlapping occurrences.</p>
+<p>Output (final newline included):</p><pre><code>(&#x27;red&#x27;, &#x27;:&#x27;, &#x27;blue:green&#x27;)|True
+2 otP
+</code></pre>
+</details></article>
+<article class="review-question" id="q-review-13"><p class="review-meta">Error Identification · 2 mark(s) · Application</p><h3>s = &quot;board&quot;; s[0] = &quot;B&quot; should produce &quot;Board&quot;. Correct the error.</h3>
+<details><summary>Show solution and marking guidance</summary><p>TypeError: string items cannot be reassigned. Use s = &quot;B&quot; + s[1:]. Award 1 mark for explanation and 1 for a valid corrected assignment.</p>
+</details></article>
+<article class="review-question" id="q-review-14"><p class="review-meta">Programming · 3 mark(s) · Application</p><h3>Write word_frequency(text) returning a dictionary of whitespace-separated words counted case-insensitively. Retain punctuation as part of a word.</h3>
+<details><summary>Show solution and marking guidance</summary><p>Award 1 mark for lower/split, 1 for updating counts, 1 for returning the dictionary. The empty input returns {}.</p>
+<pre><code class="language-python">def word_frequency(text):
+    counts = {}
+    for word in text.lower().split():
+        counts[word] = counts.get(word, 0) + 1
+    return counts
+
+print(word_frequency(&quot;Learn Python learn&quot;))</code></pre>
+<p>Output (final newline included):</p><pre><code>{&#x27;learn&#x27;: 2, &#x27;python&#x27;: 1}
+</code></pre>
+</details></article>
+<h2>Collections</h2>
+<article class="review-question" id="q-review-15"><p class="review-meta">MCQ · 1 mark(s) · Application</p><h3>Which object can be a dictionary key? (a) [1, 2] (b) {&quot;x&quot;: 1} (c) (1, [2]) (d) (1, 2)</h3>
+<details><summary>Show solution and marking guidance</summary><p>(d). A tuple is hashable only when all its elements are hashable.</p>
+</details></article>
+<article class="review-question" id="q-review-16"><p class="review-meta">Fill in the Blanks · 1 mark(s) · Foundation</p><h3>After d = {&quot;A&quot;: 4}, d.setdefault(&quot;A&quot;, 9) returns ____, and d[&quot;A&quot;] is ____.</h3>
+<details><summary>Show solution and marking guidance</summary><p>4; 4. setdefault returns the existing value and does not overwrite it.</p>
+</details></article>
+<article class="review-question" id="q-review-17"><p class="review-meta">True / False · 1 mark(s) · Application</p><h3>sorted((3, 1, 2)) returns a tuple.</h3>
+<details><summary>Show solution and marking guidance</summary><p>False. It returns the new list [1, 2, 3].</p>
+</details></article>
+<article class="review-question" id="q-review-18"><p class="review-meta">Assertion &amp; Reason · 1 mark(s) · Application</p><h3>A: In t = (1, [2, 3]), t[1].append(4) succeeds. R: It changes the referenced list, not which objects the tuple contains.</h3>
+<details><summary>Show solution and marking guidance</summary><p>(a) Both true, and R explains A. Tuple immutability does not make nested lists immutable.</p>
+</details></article>
+<article class="review-question" id="q-review-19"><p class="review-meta">Output-Based · 2 mark(s) · Application</p><h3>Trace aliasing and a shallow copy.</h3>
+<pre><code class="language-python">a = [2, 4]
+b = a
+c = a[:]
+b.append(6)
+c.pop(0)
+print(a, b, c)</code></pre>
+<details><summary>Show solution and marking guidance</summary><p>b aliases a. c is a new list. Removing an item from c does not change a.</p>
+<p>Output (final newline included):</p><pre><code>[2, 4, 6] [2, 4, 6] [4]
+</code></pre>
+</details></article>
+<article class="review-question" id="q-review-20"><p class="review-meta">Error Identification · 2 mark(s) · Application</p><h3>L = [3, 1, 2]; L = L.sort(); print(L[0]) fails. Explain and correct it.</h3>
+<details><summary>Show solution and marking guidance</summary><p>sort() sorts in place and returns None. Use L.sort(); print(L[0]), or L = sorted(L); print(L[0]). Both print 1.</p>
+</details></article>
+<article class="review-question" id="q-review-21"><p class="review-meta">Programming · 3 mark(s) · Application</p><h3>Write first_index(values, target) using linear search; return the first index or -1 if absent. Support lists and tuples.</h3>
+<details><summary>Show solution and marking guidance</summary><p>Award 1 mark for traversal, 1 for returning the first matching index, 1 for the absent case after the loop.</p>
+<pre><code class="language-python">def first_index(values, target):
+    for i in range(len(values)):
+        if values[i] == target:
+            return i
+    return -1
+
+print(first_index((4, 7, 4), 4), first_index([], 4))</code></pre>
+<p>Output (final newline included):</p><pre><code>0 -1
+</code></pre>
+</details></article>
+<h2>Modules and functions</h2>
+<article class="review-question" id="q-review-22"><p class="review-meta">MCQ · 1 mark(s) · Application</p><h3>Which value cannot be produced by random.randrange(2, 9, 2)? (a) 2 (b) 6 (c) 8 (d) 9</h3>
+<details><summary>Show solution and marking guidance</summary><p>(d). The possible values are 2, 4, 6 and 8. The stop bound is excluded.</p>
+</details></article>
+<article class="review-question" id="q-review-23"><p class="review-meta">Fill in the Blanks · 1 mark(s) · Foundation</p><h3>A normal function that reaches its end without executing return returns ____.</h3>
+<details><summary>Show solution and marking guidance</summary><p>None. Printing a value is not the same as returning it.</p>
+</details></article>
+<article class="review-question" id="q-review-24"><p class="review-meta">True / False · 1 mark(s) · Application</p><h3>Assigning a new list to a parameter necessarily rebinds the caller&#x27;s variable.</h3>
+<details><summary>Show solution and marking guidance</summary><p>False. Parameter assignment rebinds a local name. In-place operations on the shared list are visible to the caller.</p>
+</details></article>
+<article class="review-question" id="q-review-25"><p class="review-meta">Assertion &amp; Reason · 1 mark(s) · Application</p><h3>A: def scale(x, factor=2): can be called as scale(5). R: Every Python function must have a default parameter.</h3>
+<details><summary>Show solution and marking guidance</summary><p>(c) A is true; R is false. Only factor has a default here. Functions can have no default parameters.</p>
+</details></article>
+<article class="review-question" id="q-review-26"><p class="review-meta">Output-Based · 3 mark(s) · Analysis</p><h3>Predict the three output lines and explain which assignment changes a global name.</h3>
+<pre><code class="language-python">total = 10
+def change(values, step=2):
+    global total
+    total += step
+    values.append(total)
+    values = [99]
+    return len(values)
+
+items = [1]
+print(change(items))
+print(items)
+print(total)</code></pre>
+<details><summary>Show solution and marking guidance</summary><p>The global statement affects total. values.append changes the shared list; values = [99] only rebinds the parameter.</p>
+<p>Output (final newline included):</p><pre><code>1
+[1, 12]
+12
+</code></pre>
+</details></article>
+<article class="review-question" id="q-review-27"><p class="review-meta">Error Identification · 2 mark(s) · Application</p><h3>x = 5<br>def increase():<br>    x = x + 1<br>increase()<br>Correct the function if it is intended to update the global x.</h3>
+<details><summary>Show solution and marking guidance</summary><p>UnboundLocalError: assignment makes x local and the right-hand side reads it before binding. Add global x as the first statement in increase(). The final global x is 6.</p>
+</details></article>
+<article class="review-question" id="q-review-28"><p class="review-meta">Programming · 3 mark(s) · Application</p><h3>Write summary(values) returning the minimum, maximum and mean of a non-empty numeric list as one tuple.</h3>
+<details><summary>Show solution and marking guidance</summary><p>Award 1 mark each for extrema, mean and tuple return. This question assumes non-empty input.</p>
+<pre><code class="language-python">def summary(values):
+    return min(values), max(values), sum(values) / len(values)
+
+print(summary([10, 20, 30]))</code></pre>
+<p>Output (final newline included):</p><pre><code>(10, 30, 20.0)
+</code></pre>
+</details></article>
+<h2>Exceptions</h2>
+<article class="review-question" id="q-review-29"><p class="review-meta">MCQ · 1 mark(s) · Application</p><h3>Which exception does int(&quot;3.5&quot;) raise? (a) TypeError (b) ValueError (c) IndexError (d) None</h3>
+<details><summary>Show solution and marking guidance</summary><p>(b). The string is not an integer literal. int(3.5), with a float argument, succeeds and gives 3.</p>
+</details></article>
+<article class="review-question" id="q-review-30"><p class="review-meta">Fill in the Blanks · 1 mark(s) · Foundation</p><h3>Cleanup code that must run when control leaves a try statement normally or through an exception belongs in ____.</h3>
+<details><summary>Show solution and marking guidance</summary><p>finally. This refers to normal Python control flow, not forced process termination.</p>
+</details></article>
+<article class="review-question" id="q-review-31"><p class="review-meta">True / False · 1 mark(s) · Application</p><h3>After a matching except handler runs, Python resumes at the failed statement inside try.</h3>
+<details><summary>Show solution and marking guidance</summary><p>False. It runs any finally block, then continues after the try statement if the handler completed normally.</p>
+</details></article>
+<article class="review-question" id="q-review-32"><p class="review-meta">Assertion &amp; Reason · 1 mark(s) · Application</p><h3>A: except ValueError does not handle 4 / 0. R: int(&quot;12&quot;) returns the integer 12.</h3>
+<details><summary>Show solution and marking guidance</summary><p>(b) Both are true, but R does not explain A. Division by zero raises ZeroDivisionError, which does not match ValueError.</p>
+</details></article>
+<article class="review-question" id="q-review-33"><p class="review-meta">Output-Based · 2 mark(s) · Application</p><h3>Predict the output.</h3>
+<pre><code class="language-python">try:
+    print(&quot;start&quot;)
+    n = int(&quot;seven&quot;)
+    print(&quot;converted&quot;)
+except ValueError:
+    print(&quot;invalid&quot;)
+finally:
+    print(&quot;done&quot;)</code></pre>
+<details><summary>Show solution and marking guidance</summary><p>ValueError is caught; the following statement in try is skipped. finally then runs.</p>
+<p>Output (final newline included):</p><pre><code>start
+invalid
+done
+</code></pre>
+</details></article>
+<article class="review-question" id="q-review-34"><p class="review-meta">Error Identification · 2 mark(s) · Application</p><h3>try:<br>    print([10, 20][2])<br>except KeyError:<br>    print(&quot;Missing&quot;)<br>Why is the error not handled? Correct it.</h3>
+<details><summary>Show solution and marking guidance</summary><p>IndexError is raised for an out-of-range list index. Replace KeyError with IndexError. The corrected program prints Missing.</p>
+</details></article>
+<article class="review-question" id="q-review-35"><p class="review-meta">Programming · 3 mark(s) · Application</p><h3>Write quotient(a, b) returning a/b, or None when division by zero occurs. The inputs are numbers. Handle only the required exception.</h3>
+<details><summary>Show solution and marking guidance</summary><p>Award 1 mark for try with division, 1 for the specific handler, 1 for return values. None signals failure and is not a numeric quotient.</p>
+<pre><code class="language-python">def quotient(a, b):
+    try:
+        return a / b
+    except ZeroDivisionError:
+        return None
+
+print(quotient(9, 2), quotient(9, 0))</code></pre>
+<p>Output (final newline included):</p><pre><code>4.5 None
+</code></pre>
+</details></article>
+<h2>Files</h2>
+<article class="review-question" id="q-review-36"><p class="review-meta">MCQ · 1 mark(s) · Application</p><h3>Which mode supports reading and overwriting existing bytes without truncation and requires an existing file? (a) wb+ (b) ab+ (c) rb+ (d) rb</h3>
+<details><summary>Show solution and marking guidance</summary><p>(c). wb+ truncates; ab+ forces writes to the end; rb cannot write.</p>
+</details></article>
+<article class="review-question" id="q-review-37"><p class="review-meta">Fill in the Blanks · 1 mark(s) · Foundation</p><h3>At EOF, text read() returns ____, text readlines() returns ____, and pickle.load() on a valid exhausted stream raises ____.</h3>
+<details><summary>Show solution and marking guidance</summary><p>&quot;&quot;; []; EOFError. An empty line in a text file is normally &quot;\n&quot;, not EOF.</p>
+</details></article>
+<article class="review-question" id="q-review-38"><p class="review-meta">True / False · 1 mark(s) · Application</p><h3>Changing a pickled string to a longer string can safely be done by seeking to the old record and dumping the new value over it.</h3>
+<details><summary>Show solution and marking guidance</summary><p>False. The replacement can overlap the next record. Read, modify and rewrite the records.</p>
+</details></article>
+<article class="review-question" id="q-review-39"><p class="review-meta">Assertion &amp; Reason · 1 mark(s) · Application</p><h3>A: int(row[2]) may be needed before adding marks read by csv.reader. R: The default CSV reader returns each field as a string.</h3>
+<details><summary>Show solution and marking guidance</summary><p>(a) Both true, and R explains A. State whether the CSV has a header before writing the loop.</p>
+</details></article>
+<article class="review-question" id="q-review-40"><p class="review-meta">Output-Based · 2 mark(s) · Application</p><h3>Predict output. The code creates its own file; repr displays newline characters explicitly.</h3>
+<pre><code class="language-python">with open(&quot;trace.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+    f.write(&quot;AB\nCDE\n&quot;)
+with open(&quot;trace.txt&quot;, encoding=&quot;utf-8&quot;) as f:
+    print(repr(f.read(2)))
+    position = f.tell()
+    print(repr(f.readline()))
+    f.seek(position)
+    print(repr(f.read()))</code></pre>
+<details><summary>Show solution and marking guidance</summary><p>read(2) consumes AB, then readline consumes the newline. The saved text position can be restored.</p>
+<p>Output (final newline included):</p><pre><code>&#x27;AB&#x27;
+&#x27;\n&#x27;
+&#x27;\nCDE\n&#x27;
+</code></pre>
+</details></article>
+<article class="review-question" id="q-review-41"><p class="review-meta">Error Identification · 2 mark(s) · Application</p><h3>A headerless CSV contains Asha,90 and Ravi,80 on separate lines. The code total = 0; total += row[1] inside the reader loop fails. Correct it.</h3>
+<details><summary>Show solution and marking guidance</summary><p>row[1] is str, so int + str raises TypeError. Use total += int(row[1]); the total is 170. Blank/malformed rows are excluded by the stated input format.</p>
+</details></article>
+<article class="review-question" id="q-review-42"><p class="review-meta">Programming · 5 mark(s) · Analysis</p><h3>An existing trusted file records.dat contains separately pickled lists [roll, name, marks]. Write update(roll, marks) to update matching rolls, preserve all other records, and return the count changed. Do not rely on equal serialized record lengths.</h3>
+<details><summary>Show solution and marking guidance</summary><p>Marking guide: read all records (1), matching and modification (1), preserve others (1), rewrite records correctly (1), count and return (1). Empty/no-match files return 0. The sample fixture contains [1, &quot;Asha&quot;, 80] and [2, &quot;Ravi&quot;, 60].</p>
+<pre><code class="language-python">import pickle
+
+def update(roll, marks):
+    records = []
+    changed = 0
+    with open(&quot;records.dat&quot;, &quot;rb&quot;) as f:
+        try:
+            while True:
+                record = pickle.load(f)
+                if record[0] == roll:
+                    record[2] = marks
+                    changed += 1
+                records.append(record)
+        except EOFError:
+            pass
+    if changed:
+        with open(&quot;records.dat&quot;, &quot;wb&quot;) as f:
+            for record in records:
+                pickle.dump(record, f)
+    return changed
+
+print(update(2, 95))</code></pre>
+<p>Output (final newline included):</p><pre><code>1
+</code></pre>
+</details></article>
+<h2>Stacks</h2>
+<article class="review-question" id="q-review-43"><p class="review-meta">MCQ · 1 mark(s) · Foundation</p><h3>For a list stack whose top is its last element, which removes and returns the top? (a) S.pop(0) (b) S.pop() (c) S.remove() (d) S.append()</h3>
+<details><summary>Show solution and marking guidance</summary><p>(b). pop(0) removes the bottom under this convention.</p>
+</details></article>
+<article class="review-question" id="q-review-44"><p class="review-meta">Fill in the Blanks · 1 mark(s) · Foundation</p><h3>Attempting to pop an empty stack is called ____.</h3>
+<details><summary>Show solution and marking guidance</summary><p>Underflow. The raw Python list pop() raises IndexError; a stack function can check and report it first.</p>
+</details></article>
+<article class="review-question" id="q-review-45"><p class="review-meta">True / False · 1 mark(s) · Application</p><h3>A Python list stack always has a fixed capacity called MAX.</h3>
+<details><summary>Show solution and marking guidance</summary><p>False. A list resizes dynamically, subject to memory limits. A MAX capacity exists only when explicitly imposed by the program.</p>
+</details></article>
+<article class="review-question" id="q-review-46"><p class="review-meta">Assertion &amp; Reason · 1 mark(s) · Application</p><h3>A: After pushing A, B, C on an empty stack, the first pop returns A. R: Stack removal follows LIFO.</h3>
+<details><summary>Show solution and marking guidance</summary><p>(d) A is false; R is true. C was pushed last and is removed first.</p>
+</details></article>
+<article class="review-question" id="q-review-47"><p class="review-meta">Output-Based · 2 mark(s) · Application</p><h3>Predict the output.</h3>
+<pre><code class="language-python">S = []
+for n in [3, 5, 7]:
+    S.append(n)
+x = S.pop()
+S.append(x + 2)
+print(S[-1], len(S))
+print(S.pop(), S)</code></pre>
+<details><summary>Show solution and marking guidance</summary><p>Pop removes 7; after pushing 9, top is 9. The next pop changes S before print displays it.</p>
+<p>Output (final newline included):</p><pre><code>9 3
+9 [3, 5]
+</code></pre>
+</details></article>
+<article class="review-question" id="q-review-48"><p class="review-meta">Error Identification · 2 mark(s) · Application</p><h3>A stack display function calls pop() repeatedly until S is empty. The requirement says display must not change S. Correct the logic.</h3>
+<details><summary>Show solution and marking guidance</summary><p>Traverse indices from len(S)-1 down to 0 and print S[i]. Do not pop. Award 1 mark for identifying destructive removal and 1 for reverse traversal.</p>
+</details></article>
+<article class="review-question" id="q-review-49"><p class="review-meta">Programming · 3 mark(s) · Application</p><h3>Records are [name, marks]. Write push_merit(records, S) to push names with marks strictly above 75, and pop_all(S) to display and remove them, then print Stack Empty.</h3>
+<details><summary>Show solution and marking guidance</summary><p>Award 1 mark for the strict filter, 1 for append, 1 for LIFO removal and empty message. Marks exactly 75 are excluded.</p>
+<pre><code class="language-python">def push_merit(records, S):
+    for name, marks in records:
+        if marks &gt; 75:
+            S.append(name)
+
+def pop_all(S):
+    while S:
+        print(S.pop())
+    print(&quot;Stack Empty&quot;)
+
+S = []
+push_merit([[&quot;Asha&quot;, 75], [&quot;Ravi&quot;, 80], [&quot;Mina&quot;, 91]], S)
+pop_all(S)</code></pre>
+<p>Output (final newline included):</p><pre><code>Mina
+Ravi
+Stack Empty
+</code></pre>
+</details></article></section>
+<section id="sources"><h2>References and maintenance</h2><ul><li><a href="https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Computer_Science_SecP2_2026-27.pdf">CBSE Computer Science 083 syllabus, 2026–27</a></li><li><a href="https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/ComputerScience-SQP.pdf">Official Class XII sample paper</a> and <a href="https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/ComputerScience-MS.pdf">marking scheme</a></li><li><a href="https://docs.python.org/3/library/stdtypes.html">Python built-in types</a>, <a href="https://docs.python.org/3/library/io.html">text and binary I/O</a>, <a href="https://docs.python.org/3/library/pickle.html">pickle</a>, <a href="https://docs.python.org/3/library/csv.html">CSV</a>, <a href="https://docs.python.org/3/library/statistics.html">statistics</a></li></ul><p>Recheck CBSE sources when the academic session changes. Suggested marking guidance here is editorial, not an official CBSE allocation. No resource can guarantee freedom from every error; use the linked official materials for examination requirements.</p></section>
+</main><footer class="review-main"><a href="python.html">Return to Python home</a></footer></body></html>

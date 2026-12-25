@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>try{document.documentElement.dataset.theme=localStorage.getItem('dsa-theme')==='dark'?'dark':'light'}catch(e){}</script><noscript><style>details.answer[hidden],[data-panel][hidden]{display:block!important}</style></noscript><title>Analysis and Recurrences | DAA | Pulak’s Study Hub</title><meta name="description" content="Loop invariants, insertion sort, O, Omega and Theta, recurrences, substitution, recursion tree and the Master theorem, with traces, C programs and exam questions."><link rel="canonical" href="https://pulakbaral.github.io/home/DAA/analysis.html"><meta property="og:title" content="Analysis and Recurrences | DAA | Pulak’s Study Hub"><meta property="og:description" content="Loop invariants, insertion sort, O, Omega and Theta, recurrences, substitution, recursion tree and the Master theorem, with traces, C programs and exam questions."><meta property="og:url" content="https://pulakbaral.github.io/home/DAA/analysis.html"><meta name="theme-color" content="#116657"><link rel="icon" href="../DSA/assets/icon.svg" type="image/svg+xml"><link rel="preload" href="../DSA/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../DSA/assets/app.css?v=2146fad9"><script src="../DSA/assets/trace.js?v=2146fad9" defer></script><script src="../DSA/assets/algo-sort.js?v=2146fad9" defer></script><script src="../DSA/assets/algo-analysis.js?v=2146fad9" defer></script><script src="../DSA/assets/app.js?v=2146fad9" defer></script></head>
+<body data-chapter="analysis" data-name="Analysis and Recurrences" data-path="DAA/analysis.html"><a class="skip" href="#main">Skip to the page text</a><header class="topbar"><div class="topline"><a class="brand" href="daa.html">Pulak’s Study Hub</a><nav class="mainnav" aria-label="Main"><a href="../DSA/dsa.html">DSA</a><a href="daa.html" aria-current="true">DAA</a><a href="mixed-test.html">Mixed test</a><a href="../DSA/revision.html">My revision</a></nav><details class="menu"><summary>Menu</summary><div class="menu-panel"><button type="button" id="theme">Dark screen</button><h2>Chapters: DAA</h2><a href="analysis.html" aria-current=page>Analysis and Recurrences</a><a href="divide-and-conquer.html">Divide and Conquer</a><a href="greedy.html">Greedy Algorithms</a><a href="dynamic-programming.html">Dynamic Programming</a><a href="backtracking.html">Backtracking and Branch and Bound</a><a href="string-matching.html">String Matching</a><a href="graph-algorithms.html">Graph Algorithms</a><a href="network-flow.html">Network Flow</a><a href="np-completeness.html">P, NP and NP-completeness</a><a href="approximation-and-randomised.html">Approximation and Randomised Algorithms</a><h2>All chapters</h2><a href="../DSA/compare.html">Compare all algorithms</a><a href="../DSA/programs.html">All C programs</a><a href="../DSA/course.html">Topics in your course</a><h2>Site</h2><a href="../index.html">All subjects</a></div></details></div></header>
+<main class="wrap" id="main" tabindex="-1"><p class="crumb"><a href="daa.html">DAA home</a> / Chapter 1</p><h1>Analysis and Recurrences</h1><p class="meta">Correctness, growth of functions, recursion tree, Master theorem</p><p class="meta"><span class="chapter-count">30 questions</span> · 3 C programs · <a href="#sheet">One-page summary</a></p><nav class="tabs" role="tablist" aria-label="Parts of this chapter"><button type="button" role="tab" id="tab-learn" data-tab="learn" aria-controls="learn" aria-selected="true">Learn</button><button type="button" role="tab" id="tab-trace" data-tab="trace" aria-controls="trace" aria-selected="false">Trace</button><button type="button" role="tab" id="tab-program" data-tab="program" aria-controls="program" aria-selected="false">C code</button><button type="button" role="tab" id="tab-practise" data-tab="practise" aria-controls="practise" aria-selected="false">Practise</button><button type="button" role="tab" id="tab-test" data-tab="test" aria-controls="test" aria-selected="false">Test</button></nav><section class="panel" id="learn" data-panel="learn" role=tabpanel aria-labelledby=tab-learn><div class="start"><h2 id="start-here">Start here</h2><p>After this chapter you can:</p>
+<ul>
+<li>prove with a loop invariant that a loop is correct</li>
+<li>find the best, worst and average time of insertion sort</li>
+<li>write the recurrence of a recursive program</li>
+<li>solve a recurrence by unrolling, with substitution, with a recursion tree and with the Master theorem</li>
+</ul>
+<p><strong>You need before:</strong> loops, arrays and functions in C, and Big-O from the DSA chapter <a href="../DSA/Introduction.html">Introduction and Complexity</a>. <strong>Time:</strong> about 2 hours for the lesson, 1 hour for the questions.</p>
+<p><strong>Class test tomorrow?</strong> Read <a href="#recursion-tree">Recursion tree</a> and <a href="#master">Master theorem</a>, do the trace, then do the chapter test.</p>
+</div><details class="toc" open><summary>In this lesson</summary><ol><li><a href="#input-size">What do we analyse?</a></li><li><a href="#invariant">Is it correct? The loop invariant</a></li><li><a href="#insertion">The time of insertion sort</a></li><li><a href="#notation">O, Omega, Theta</a></li><li><a href="#recurrence">What is a recurrence?</a></li><li><a href="#unroll">First look: unroll it</a></li><li><a href="#substitution">Method 1: Substitution</a></li><li><a href="#recursion-tree">Method 2: Recursion tree</a></li><li><a href="#master">Method 3: Master theorem</a></li><li><a href="#master-fails">When the Master theorem does not work</a></li><li><a href="#change-variable">Change of variable</a></li><li><a href="#space-time">Time and space</a></li></ol></details><h2 id="input-size">What do we analyse?</h2>
+<p>Two students solve the same problem. Which solution is better? A clock is a bad judge: a new computer is faster than an old one. So we count the <strong>basic steps</strong> of the algorithm as a function of the <strong>input size n</strong>.</p>
+<ul>
+<li>For sorting, n is the number of elements.</li>
+<li>For a graph we use two numbers: V vertices and E edges.</li>
+<li>For a number problem (is N prime?) the size is the number of <strong>bits</strong> of N, about log<sub>2</sub> N.</li>
+</ul>
+<p>We assume that each simple step (add, compare, read a[i], assign) costs a constant time. We call this model the <strong>RAM model</strong> (random access machine).</p>
+<p>The time can also depend on the values. So we say which case we mean:</p>
+<div class="scroll" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Best case</td>
+<td>the smallest number of steps of all inputs of size n</td>
+</tr>
+<tr>
+<td>Worst case</td>
+<td>the largest number of steps of all inputs of size n</td>
+</tr>
+<tr>
+<td>Average case</td>
+<td>the mean over all inputs of size n. We must say how likely each input is.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="invariant">Is it correct? The loop invariant</h2>
+<p>A fast algorithm with a wrong answer is worthless. To prove that a loop is correct we use a <strong>loop invariant</strong>: a sentence that is true before every round of the loop.</p>
+<div class="box"><b>Three things to show</b><ol>
+<li><strong>Start:</strong> the sentence is true before the first round.</li>
+<li><strong>Keep:</strong> if it is true before a round, it is true before the next round.</li>
+<li><strong>End:</strong> when the loop stops, the sentence tells us that the result is right.</li>
+</ol>
+</div>
+<p>It works like a row of falling dominoes. The first one falls (Start). Each one pushes the next (Keep). So all fall.</p>
+<p><strong>Example: insertion sort.</strong> You hold playing cards in your hand. The cards on the left are sorted. You take the next card and put it at its right place among them.</p>
+<pre class="pseudo" tabindex="0">INSERTION-SORT(A, n)
+  for i = 1 to n - 1
+      key = A[i]
+      j = i - 1
+      while j &gt;= 0 and A[j] &gt; key
+          A[j + 1] = A[j]
+          j = j - 1
+      A[j + 1] = key</pre>
+<p><strong>Invariant:</strong> before each round of the for loop, A[0..i-1] holds the numbers that were there at the beginning, and they are sorted.</p>
+<ul>
+<li><strong>Start:</strong> i = 1. A[0..0] is one number. One number is always sorted.</li>
+<li><strong>Keep:</strong> the while loop moves all larger numbers one place to the right and <code>key</code> goes to the free place. So A[0..i] is sorted. In the next round i is one larger, and the sentence is true again.</li>
+<li><strong>End:</strong> for n ≥ 1 the loop stops with i = n. The sentence now says: A[0..n-1] is sorted. This is the whole array.</li>
+</ul>
+<h2 id="insertion">The time of insertion sort</h2>
+<p>We count comparisons of the form A[j] &gt; key.</p>
+<p><strong>Best case: the array is sorted.</strong> Each key is compared once with its left neighbour. That is n - 1 comparisons: Θ(n).</p>
+<p><strong>Worst case: the array is in reverse order.</strong> The key at position i is compared with all i numbers on its left. The total is 1 + 2 + … + (n - 1) = n(n - 1)/2: Θ(n<sup>2</sup>).</p>
+<p><strong>Average case:</strong> all orders are equally likely. A key moves past about half of the numbers on its left. The number of moves is n(n - 1)/4 on average: still Θ(n<sup>2</sup>).</p>
+<figure><div class="tv-arr" role="img" aria-label="2, 3, 4, 6, 7, 8"><span class="tv-cells"><span class="tv-c done"><small>0</small><b>2</b><i></i></span><span class="tv-c done"><small>1</small><b>3</b><i></i></span><span class="tv-c done"><small>2</small><b>4</b><i></i></span><span class="tv-c done"><small>3</small><b>6</b><i></i></span><span class="tv-c done"><small>4</small><b>7</b><i></i></span><span class="tv-c done"><small>5</small><b>8</b><i></i></span></span></div><figcaption>Insertion sort on 6 3 8 2 7 4: 11 comparisons, 8 moves.</figcaption></figure>
+<p>The number of moves is exactly the number of <strong>inversions</strong>: pairs that stand in the wrong order. The extra space is O(1). The sort is <strong>stable</strong>: equal numbers keep their order.</p>
+<h2 id="notation">O, Omega, Theta</h2>
+<p>All three describe the growth for large n. c, c<sub>1</sub>, c<sub>2</sub> and n<sub>0</sub> are positive constants.</p>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Notation</th>
+<th>Definition</th>
+<th>Limit test for f(n)/g(n)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>f is O(g)</td>
+<td>0 ≤ f(n) ≤ c·g(n) for all n ≥ n<sub>0</sub></td>
+<td>the limit is a finite number</td>
+</tr>
+<tr>
+<td>f is Ω(g)</td>
+<td>0 ≤ c·g(n) ≤ f(n) for all n ≥ n<sub>0</sub></td>
+<td>the limit is more than 0, or infinite</td>
+</tr>
+<tr>
+<td>f is Θ(g)</td>
+<td>c<sub>1</sub>·g(n) ≤ f(n) ≤ c<sub>2</sub>·g(n) for all n ≥ n<sub>0</sub></td>
+<td>the limit is a finite number and more than 0</td>
+</tr>
+<tr>
+<td>f is o(g) (little o)</td>
+<td>for <strong>every</strong> c &gt; 0: f(n) &lt; c·g(n) from some n<sub>0</sub> on</td>
+<td>the limit is 0</td>
+</tr>
+<tr>
+<td>f is ω(g) (little omega)</td>
+<td>for <strong>every</strong> c &gt; 0: f(n) &gt; c·g(n) from some n<sub>0</sub> on</td>
+<td>the limit is infinite</td>
+</tr>
+</tbody>
+</table></div>
+<p>The limit test works when the limit exists.</p>
+<div class="box"><b>Prove that n<sup>2</sup>/2 - 3n is Θ(n<sup>2</sup>)</b><p>We need c<sub>1</sub>n<sup>2</sup> ≤ n<sup>2</sup>/2 - 3n ≤ c<sub>2</sub>n<sup>2</sup>. Divide by n<sup>2</sup>: c<sub>1</sub> ≤ 1/2 - 3/n ≤ c<sub>2</sub>. The right side is true with c<sub>2</sub> = 1/2. For the left side take n<sub>0</sub> = 7: 1/2 - 3/7 = 1/14. So c<sub>1</sub> = 1/14, c<sub>2</sub> = 1/2 and n<sub>0</sub> = 7 work.</p>
+</div>
+<p><strong>Facts that you can use:</strong> log<sub>2</sub> n and log<sub>10</sub> n differ only by a constant factor, so we write log n. Every power of log n grows slower than every positive power of n. log(n!) is Θ(n log n).</p>
+<h2 id="recurrence">What is a recurrence?</h2>
+<p>A recursive program calls itself with a smaller input. So its time T(n) contains T of something smaller. An equation like this is a <strong>recurrence</strong>. It always needs a <strong>base case</strong>.</p>
+<p>How to write it: count the calls, look at their size, and add the work outside the calls.</p>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Program</th>
+<th>Recurrence</th>
+<th>Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>factorial: one call with n - 1</td>
+<td>T(n) = T(n - 1) + 1</td>
+<td>Θ(n)</td>
+</tr>
+<tr>
+<td>selection sort, written with recursion</td>
+<td>T(n) = T(n - 1) + n</td>
+<td>Θ(n<sup>2</sup>)</td>
+</tr>
+<tr>
+<td>binary search</td>
+<td>T(n) = T(n/2) + 1</td>
+<td>Θ(log n)</td>
+</tr>
+<tr>
+<td>merge sort</td>
+<td>T(n) = 2T(n/2) + n</td>
+<td>Θ(n log n)</td>
+</tr>
+<tr>
+<td>Tower of Hanoi</td>
+<td>T(n) = 2T(n - 1) + 1</td>
+<td>Θ(2<sup>n</sup>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>We usually write only the main part and leave out constants and the rounding of n/2. For the growth this makes no difference in these cases.</p>
+<p>A <strong>small trap</strong>: <code>return 2 * f(n - 1);</code> makes one call. <code>return f(n - 1) + f(n - 1);</code> makes two calls. The value is the same, but the time is Θ(n) for the first and Θ(2<sup>n</sup>) for the second.</p>
+<h2 id="unroll">First look: unroll it</h2>
+<p><strong>Unroll</strong> means: put the recurrence into itself again and again until you see the pattern.</p>
+<div class="box"><b>T(n) = T(n - 1) + n, T(0) = 0</b><p>T(n) = T(n - 1) + n
+= T(n - 2) + (n - 1) + n
+= T(n - 3) + (n - 2) + (n - 1) + n
+…
+= 1 + 2 + … + n = n(n + 1)/2. So T(n) = Θ(n<sup>2</sup>).</p>
+</div>
+<div class="box"><b>T(n) = 2T(n - 1) + 1, T(0) = 0</b><p>T(n) = 2T(n - 1) + 1
+= 4T(n - 2) + 2 + 1
+= 8T(n - 3) + 4 + 2 + 1
+…
+= 1 + 2 + 4 + … + 2<sup>n-1</sup> = 2<sup>n</sup> - 1. So T(n) = Θ(2<sup>n</sup>).</p>
+</div>
+<p>Unrolling is good for recurrences with <strong>n - 1</strong>. For a full proof, take the result as the guess for method 1.</p>
+<h2 id="substitution">Method 1: Substitution</h2>
+<p>Substitution means: <strong>guess</strong> the answer and <strong>prove</strong> it by induction. (Induction: show it for small n; then show that it is true for n if it is true for all smaller sizes.)</p>
+<div class="box"><b>T(n) = 2T(n/2) + n. Guess: T(n) is O(n log n)</b><p>Let n be a power of 2 (2, 4, 8, …). We show T(n) ≤ c·n·log<sub>2</sub> n for a constant c.</p>
+<ol>
+<li>Assume it is true for n/2: T(n/2) ≤ c·(n/2)·log<sub>2</sub>(n/2).</li>
+<li>Put this into the recurrence: T(n) ≤ 2·c·(n/2)·log<sub>2</sub>(n/2) + n = c·n·log<sub>2</sub> n - c·n + n.</li>
+<li>This is ≤ c·n·log<sub>2</sub> n when c ≥ 1.</li>
+<li>Base case: log<sub>2</sub> 1 = 0, so n = 1 does not work. We start at n = 2: with T(1) = 1, T(2) = 4 and we need 4 ≤ c·2·1. So c ≥ 2. Take c = 2.</li>
+</ol>
+</div>
+<div class="box warn"><b>Two famous mistakes</b><ul>
+<li>&quot;Guess T(n) = O(n). Then T(n) ≤ 2c(n/2) + n = cn + n = O(n).&quot; <strong>Wrong.</strong> You must arrive at exactly ≤ cn. cn + n is not ≤ cn.</li>
+<li>For T(n) = 2T(n/2) + 1 the guess T(n) ≤ cn gives cn + 1. This does not work, but the answer O(n) is right. Take a stronger guess: T(n) ≤ cn - 1. Then 2(cn/2 - 1) + 1 = cn - 1. It works.</li>
+</ul>
+</div>
+<h2 id="recursion-tree">Method 2: Recursion tree</h2>
+<p>Draw the calls as a tree. Write in each node the work that this call does <strong>outside</strong> its own calls. Add the work of each level. Then add all levels.</p>
+<p>For T(n) = 2T(n/2) + n and n = 16:</p>
+<figure><div class="tv-tab" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">Level</th><th scope="col">Nodes</th><th scope="col">Size</th><th scope="col">Work of one node</th><th scope="col">Work of the level</th></tr></thead><tbody><tr><th scope="row" class="">0</th><td class="">1</td><td class="">16</td><td class="">16</td><td class="">16</td></tr><tr><th scope="row" class="">1</th><td class="">2</td><td class="">8</td><td class="">8</td><td class="">16</td></tr><tr><th scope="row" class="">2</th><td class="">4</td><td class="">4</td><td class="">4</td><td class="">16</td></tr><tr><th scope="row" class="">3</th><td class="">8</td><td class="">2</td><td class="">2</td><td class="">16</td></tr><tr><th scope="row" class="">4</th><td class="">16</td><td class="">1</td><td class="">1</td><td class="">16</td></tr><tr><th scope="row" class="">Sum</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="done">80</td></tr></tbody></table></div><figcaption>Every level costs 16. There are log₂ 16 + 1 = 5 levels. The sum is 80.</figcaption></figure>
+<p>For T(n) = aT(n/b) + f(n) you can read three things:</p>
+<ul>
+<li>level i has a<sup>i</sup> nodes of size n/b<sup>i</sup></li>
+<li>the tree has log<sub>b</sub> n + 1 levels</li>
+<li>the last level has a<sup>log<sub>b</sub> n</sup> = n<sup>log<sub>b</sub> a</sup> leaves</li>
+</ul>
+<p>There are three shapes:</p>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Shape</th>
+<th>What wins</th>
+<th>Example</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>each level is larger by a constant factor, for example 2 times</td>
+<td>the leaves</td>
+<td>T(n) = 4T(n/2) + n</td>
+<td>Θ(n<sup>2</sup>)</td>
+</tr>
+<tr>
+<td>all levels are equal</td>
+<td>all levels together</td>
+<td>T(n) = 2T(n/2) + n</td>
+<td>Θ(n log n)</td>
+</tr>
+<tr>
+<td>each level is smaller by a constant factor</td>
+<td>the root</td>
+<td>T(n) = 3T(n/4) + n<sup>2</sup></td>
+<td>Θ(n<sup>2</sup>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>If the levels change only slowly, for example with f(n) = n/log n or n log n for a = b = 2, this short rule is not enough. Then add the levels.</p>
+<p><strong>The parts can be different.</strong> T(n) = T(n/3) + T(2n/3) + n: each full level costs n. The shortest path has log<sub>3</sub> n levels, the longest has log<sub>3/2</sub> n levels. Both are Θ(log n). So T(n) is Θ(n log n).</p>
+<h2 id="master">Method 3: Master theorem</h2>
+<p>The Master theorem gives the answer at once for T(n) = aT(n/b) + f(n), with constants a ≥ 1 and b &gt; 1. (The 4th edition of CLRS allows every a &gt; 0. Most exams use a ≥ 1.) Compare f(n) with <strong>n<sup>log<sub>b</sub> a</sup></strong>, the cost of the leaves.</p>
+<div class="box"><b>The three cases</b><p><strong>Case 1.</strong> f(n) is O(n<sup>log<sub>b</sub> a - ε</sup>) for some ε &gt; 0 (f is smaller by a power of n). Then T(n) = Θ(n<sup>log<sub>b</sub> a</sup>).</p>
+<p><strong>Case 2.</strong> f(n) is Θ(n<sup>log<sub>b</sub> a</sup> · log<sup>k</sup> n) for some k ≥ 0 (they are equal, up to a power of log n). Then T(n) = Θ(n<sup>log<sub>b</sub> a</sup> · log<sup>k+1</sup> n).</p>
+<p><strong>Case 3.</strong> f(n) is Ω(n<sup>log<sub>b</sub> a + ε</sup>) for some ε &gt; 0 (f is larger by a power of n), <strong>and</strong> a·f(n/b) ≤ c·f(n) for some c &lt; 1 and all large n. Then T(n) = Θ(f(n)).</p>
+</div>
+<p>The extra condition in case 3 is called the <strong>regularity condition</strong>. It says: the children together cost less than the parent. For f(n) = n<sup>d</sup> it is always true in case 3, but you must write it in the exam.</p>
+<div class="box"><b>Case 3: T(n) = 3T(n/4) + n log n</b><ol>
+<li>a = 3, b = 4, and n<sup>log<sub>4</sub> 3</sup> is about n<sup>0.79</sup>.</li>
+<li>f(n) = n log n is larger by a power of n: n log n is Ω(n<sup>0.79 + ε</sup>) with ε = 0.2.</li>
+<li>Regularity: 3·f(n/4) = 3·(n/4)·log(n/4) ≤ (3/4)·n log n. So c = 3/4 &lt; 1 works.</li>
+<li>T(n) = Θ(n log n).</li>
+</ol>
+</div>
+<p><strong>Short form.</strong> If f(n) is Θ(n<sup>d</sup>), compare a with b<sup>d</sup>:</p>
+<div class="scroll" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Compare</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a &gt; b<sup>d</sup></td>
+<td>Θ(n<sup>log<sub>b</sub> a</sup>)</td>
+</tr>
+<tr>
+<td>a = b<sup>d</sup></td>
+<td>Θ(n<sup>d</sup> log n)</td>
+</tr>
+<tr>
+<td>a &lt; b<sup>d</sup></td>
+<td>Θ(n<sup>d</sup>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>How to write it in an exam.</strong> Four lines are enough:</p>
+<ol class="steps"><li><p>Step 1. Read the numbers from T(n) = 8T(n/2) + n²: a = 8, b = 2, f(n) = n².</p><p class="tv-kv"><span class=""><b>a</b> = 8</span> <span class=""><b>b</b> = 2</span> <span class=""><b>f(n)</b> = n²</span></p></li><li><p>Step 2. Find the exponent of the leaves: log₂ 8 = 3. So the leaves cost about n³.</p><p class="tv-kv"><span class=""><b>a</b> = 8</span> <span class=""><b>b</b> = 2</span> <span class=""><b>f(n)</b> = n²</span> <span class="cur"><b>exponent log₂ 8</b> = 3</span></p></li><li><p>Step 3. Compare the exponent of f(n), 2, with 3. f(n) is smaller by a power of n.</p><p class="tv-kv"><span class=""><b>a</b> = 8</span> <span class=""><b>b</b> = 2</span> <span class=""><b>f(n)</b> = n²</span> <span class="cmp"><b>exponent log₂ 8</b> = 3</span> <span class="cur"><b>exponent of f</b> = 2</span></p></li><li><p>Step 4. Case 1: the leaves win. T(n) = Θ(n³).</p><p class="tv-kv"><span class=""><b>a</b> = 8</span> <span class=""><b>b</b> = 2</span> <span class=""><b>f(n)</b> = n²</span> <span class=""><b>exponent log₂ 8</b> = 3</span> <span class=""><b>exponent of f</b> = 2</span> <span class="done"><b>case</b> = 1</span> <span class="done"><b>T(n)</b> = Θ(n³)</span></p></li></ol>
+<h2 id="master-fails">When the Master theorem does not work</h2>
+<p>Check these points before you use it:</p>
+<ul>
+<li><strong>a or b is not a constant</strong>, or the size is reduced by subtraction. T(n) = 2T(n - 1) + 1 is not of this form. <a href="#unroll">Unroll it</a>.</li>
+<li><strong>a &lt; 1.</strong> T(n) = 0.5·T(n/2) + n: &quot;half a call&quot; is not a real program. With the usual condition a ≥ 1 the theorem says nothing about it.</li>
+<li><strong>f(n) is negative.</strong> T(n) = 2T(n/2) - n is not a running time.</li>
+<li><strong>The gap is only a log below.</strong> T(n) = 2T(n/2) + n/log n: f is smaller than n, but not by a power of n. It is between case 1 and case 2. The recursion tree gives Θ(n log log n).</li>
+<li><strong>The parts have different sizes.</strong> T(n) = T(n/3) + T(2n/3) + n. Use the recursion tree.</li>
+</ul>
+<div class="box"><b>T(n) = 2T(n/2) + n/log<sub>2</sub> n with a recursion tree</b><ol>
+<li>Level i has 2<sup>i</sup> nodes of size n/2<sup>i</sup>. Each one costs (n/2<sup>i</sup>) / log<sub>2</sub>(n/2<sup>i</sup>).</li>
+<li>log<sub>2</sub>(n/2<sup>i</sup>) = log<sub>2</sub> n - i. So level i costs n/(log<sub>2</sub> n - i).</li>
+<li>For i = 0, 1, …, log<sub>2</sub> n - 1 the bottom part log<sub>2</sub> n - i takes the values log<sub>2</sub> n, …, 2, 1.</li>
+<li>The sum is n·(1 + 1/2 + 1/3 + … + 1/log<sub>2</sub> n). The sum 1 + 1/2 + … + 1/m is Θ(log m). Here m = log<sub>2</sub> n.</li>
+<li>The last level has n leaves with a constant cost each: Θ(n). This is less than n log log n.</li>
+<li>So T(n) = Θ(n log log n).</li>
+</ol>
+</div>
+<h2 id="change-variable">Change of variable</h2>
+<p>T(n) = 2T(√n) + 1 has a root. Put n = 2<sup>m</sup>, so m = log<sub>2</sub> n and √n = 2<sup>m/2</sup>. Write S(m) = T(2<sup>m</sup>). Then</p>
+<p>S(m) = 2S(m/2) + 1, and this is Θ(m) (Master theorem, case 1).</p>
+<p>Go back: T(n) = Θ(m) = Θ(log n).</p>
+<p>With T(n) = 2T(√n) + log n we get S(m) = 2S(m/2) + m = Θ(m log m), so T(n) = Θ(log n · log log n).</p>
+<h2 id="space-time">Time and space</h2>
+<p>The space of a recursive program contains the <strong>call stack</strong>: one frame for each open call. The depth of the recursion decides it, not the number of calls.</p>
+<ul>
+<li>Factorial: depth n, so O(n) space.</li>
+<li>Binary search with recursion: O(log n). With a loop: O(1).</li>
+<li><code>f(n - 1) + f(n - 1)</code>: about 2<sup>n+1</sup> calls in total, but at most n + 1 are open at the same time. So O(n) space.</li>
+</ul>
+<p>We can often buy time with space. Merge sort uses O(n) extra space to be faster than insertion sort. A table of old results saves work in dynamic programming.</p>
+<details class="more"><summary>Going further: amortised analysis</summary><p>Sometimes one operation is expensive, but this happens rarely. <strong>Amortised analysis</strong> divides the total cost of n operations by n. Example: an array that doubles its size when it is full. One append can cost n, but n appends together cost less than 3n steps. So one append costs O(1) amortised. This is not an average over random inputs: it is true for every sequence. (CLRS 4e, chapter 16.) More examples are in part 8 of the full notes of the DSA chapter <a href="../DSA/Introduction.html#s8">Introduction</a>.</p>
+</details>
+<div class="box"><b>Next step</b><p>Go to <a href="#trace">Trace</a> and move through one example. Then try the <a href="#practise">questions</a>.</p></div></section><section class="panel" id="trace" data-panel="trace" role=tabpanel aria-labelledby=tab-trace><h2 id="trace-rec-tree">Trace: recursion tree</h2><p>Type a, b, d and n for T(n) = aT(n/b) + n to the power d. Look at the last column: do the levels grow, stay equal or get smaller?</p><div class="tracer" data-trace="rec-tree" data-input='{&quot;a&quot;: &quot;2&quot;, &quot;b&quot;: &quot;2&quot;, &quot;d&quot;: &quot;1&quot;, &quot;n&quot;: &quot;16&quot;}'><p>T(n) = 2T(n/2) + n, and T(1) = 1. We draw the tree for n = 16.</p><div class="tv-tab" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">Level</th><th scope="col">Nodes</th><th scope="col">Size</th><th scope="col">Work of one node</th><th scope="col">Work of the level</th></tr></thead><tbody><tr><th scope="row" class="">…</th><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td><td class="">&nbsp;</td></tr></tbody></table></div><p class="notice">Switch on JavaScript to move through the steps.</p></div>
+<h2 id="trace-master">Trace: Master theorem in four steps</h2><p>Type your own recurrence. The steps are the lines that you write in the exam.</p><div class="tracer" data-trace="master" data-input='{&quot;a&quot;: &quot;8&quot;, &quot;b&quot;: &quot;2&quot;, &quot;d&quot;: &quot;2&quot;, &quot;p&quot;: &quot;0&quot;}'><p>Step 1. Read the numbers from T(n) = 8T(n/2) + n²: a = 8, b = 2, f(n) = n².</p><p class="tv-kv"><span class=""><b>a</b> = 8</span> <span class=""><b>b</b> = 2</span> <span class=""><b>f(n)</b> = n²</span></p><p class="notice">Switch on JavaScript to move through the steps.</p></div>
+<h2 id="trace-insertion-sort">Trace: insertion sort</h2><p>The green part is sorted. This is the loop invariant.</p><div class="tracer" data-trace="insertion-sort" data-input='{&quot;a&quot;: &quot;6 3 8 2 7 4&quot;}'><p>The part on the left is sorted. At the start it has one number: 6.</p><div class="tv-arr" role="img" aria-label="6, 3, 8, 2, 7, 4"><span class="tv-cells"><span class="tv-c done"><small>0</small><b>6</b><i></i></span><span class="tv-c "><small>1</small><b>3</b><i></i></span><span class="tv-c "><small>2</small><b>8</b><i></i></span><span class="tv-c "><small>3</small><b>2</b><i></i></span><span class="tv-c "><small>4</small><b>7</b><i></i></span><span class="tv-c "><small>5</small><b>4</b><i></i></span></span></div><p class="tv-kv"><span class=""><b>comparisons</b> = 0</span> <span class=""><b>moves</b> = 0</span></p><p class="notice">Switch on JavaScript to move through the steps.</p></div>
+</section><section class="panel" id="program" data-panel="program" role=tabpanel aria-labelledby=tab-program><details class="more howto"><summary>How to run a program</summary><ol>
+<li>Save the program as a <code>.c</code> file, for example <code>insertion_sort.c</code>. Not <code>.cpp</code>: C++ has other rules, and some of the programs do not compile with it.</li>
+<li>Compile it. In a terminal, in the folder of the file: <code>gcc -std=c11 insertion_sort.c -o insertion_sort -lm</code></li>
+<li>Start it: <code>./insertion_sort</code> on Linux and Mac, <code>.\insertion_sort.exe</code> on Windows.</li>
+<li>Most programs do not ask a question. They wait. Type the numbers that stand at "Input" and press Enter.</li>
+</ol><p><b>Dev-C++ or Code::Blocks:</b> if you see the error "'for' loop initial declarations are only allowed in C99 mode", switch on C99 or C11 in the settings of the compiler (the "language standard"). Old versions use the C of 1989.</p><p><b>Large numbers:</b> each number that you type must fit into an <code>int</code>, from -2147483648 to 2147483647. The programs do not find a larger number, and the result is wrong.</p></details><details class="more"><summary>C words in these programs that may be new for you</summary><ul><li><code>static</code> before a function or a variable outside of functions: it is used only in this file. You can leave it out.</li><li><code>long long</code>: a whole number with at least 64 bits (printf: <code>%lld</code>).</li></ul></details><section class="program"><h2 id="c-insertion-sort">Insertion sort with counters</h2><p>Input: n, then n numbers. Look at the number of comparisons for a sorted array and for an array in reverse order.</p><p class="no-print"><a class="action" href="code/insertion_sort.c" download>Download insertion_sort.c</a></p><div class="code-wrap"><button type=button class=copy>Copy</button><pre tabindex="0"><code><span class="cm">/* Insertion sort. It also counts comparisons and moves. */</span>
+<span class="kw">#include &lt;stdio.h&gt;</span>
+<span class="kw">#define MAX 1000</span>
+
+<span class="kw">void</span> insertion_sort(<span class="kw">int</span> a[], <span class="kw">int</span> n, <span class="kw">long</span> <span class="kw">long</span> *comparisons, <span class="kw">long</span> <span class="kw">long</span> *moves)
+{
+    *comparisons = *moves = <span class="nu">0</span>;
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">1</span>; i &lt; n; i++) {
+        <span class="cm">/* here a[0..i-1] is sorted: this is the loop invariant */</span>
+        <span class="kw">int</span> key = a[i];
+        <span class="kw">int</span> j = i - <span class="nu">1</span>;
+        <span class="kw">while</span> (j &gt;= <span class="nu">0</span>) {
+            (*comparisons)++;
+            <span class="kw">if</span> (a[j] &lt;= key)
+                <span class="kw">break</span>;
+            a[j + <span class="nu">1</span>] = a[j];        <span class="cm">/* move one place to the right */</span>
+            (*moves)++;
+            j--;
+        }
+        a[j + <span class="nu">1</span>] = key;
+    }
+}
+
+<span class="kw">int</span> main(<span class="kw">void</span>)
+{
+    <span class="kw">int</span> a[MAX], n;
+    <span class="kw">long</span> <span class="kw">long</span> comparisons, moves;
+
+    <span class="kw">if</span> (scanf(<span class="st">"%d"</span>, &amp;n) != <span class="nu">1</span> || n &lt; <span class="nu">0</span> || n &gt; MAX) {
+        printf(<span class="st">"Wrong input: n must be from 0 to %d\n"</span>, MAX);
+        <span class="kw">return</span> <span class="nu">1</span>;
+    }
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; n; i++)
+        <span class="kw">if</span> (scanf(<span class="st">"%d"</span>, &amp;a[i]) != <span class="nu">1</span>) {
+            printf(<span class="st">"Wrong input: type %d numbers\n"</span>, n);
+            <span class="kw">return</span> <span class="nu">1</span>;
+        }
+
+    insertion_sort(a, n, &amp;comparisons, &amp;moves);
+
+    printf(<span class="st">"Sorted:"</span>);
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; n; i++)
+        printf(<span class="st">" %d"</span>, a[i]);
+    printf(<span class="st">"\nComparisons: %lld, moves: %lld\n"</span>, comparisons, moves);
+    <span class="kw">return</span> <span class="nu">0</span>;
+}</code></pre></div><h3>What it prints</h3><p>Input: <code>6</code><br><code>6 3 8 2 7 4</code></p><pre class="out" tabindex="0">Sorted: 2 3 4 6 7 8
+Comparisons: 11, moves: 8
+</pre><h3>Test it</h3><div class="scroll" tabindex="0" role="group" aria-label="Test inputs"><table><thead><tr><th>Input</th><th>Output</th><th>What this tests</th></tr></thead><tbody><tr><td><code>6</code><br><code>1 2 3 4 5 6</code></td><td><code>Sorted: 1 2 3 4 5 6</code><br><code>Comparisons: 5, moves: 0</code></td><td>best case, sorted: n - 1 comparisons</td></tr><tr><td><code>6</code><br><code>6 5 4 3 2 1</code></td><td><code>Sorted: 1 2 3 4 5 6</code><br><code>Comparisons: 15, moves: 15</code></td><td>worst case, reverse order: n(n - 1)/2 comparisons</td></tr><tr><td><code>5</code><br><code>4 4 4 4 4</code></td><td><code>Sorted: 4 4 4 4 4</code><br><code>Comparisons: 4, moves: 0</code></td><td>equal numbers: nothing moves</td></tr><tr><td><code>1</code><br><code>7</code></td><td><code>Sorted: 7</code><br><code>Comparisons: 0, moves: 0</code></td><td>one number</td></tr><tr><td><code>0</code></td><td><code>Sorted:</code><br><code>Comparisons: 0, moves: 0</code></td><td>empty array</td></tr><tr><td><code>4</code><br><code>3 -2 0 -9</code></td><td><code>Sorted: -9 -2 0 3</code><br><code>Comparisons: 6, moves: 5</code></td><td>negative numbers</td></tr><tr><td><code>3</code><br><code>1 two 3</code></td><td><code>Wrong input: type 3 numbers</code></td><td>wrong input</td></tr></tbody></table></div><h3>Common mistakes</h3><ul><li>Writing <code>while (a[j] &gt; key &amp;&amp; j &gt;= 0)</code>. The order is wrong: when j is -1 the program reads a[-1]. Test <code>j &gt;= 0</code> first.</li><li>Forgetting to save <code>a[i]</code> in <code>key</code>. The first move writes over it.</li><li>Writing <code>a[j] = key;</code> after the loop. The free place is <code>j + 1</code>, not <code>j</code>.</li><li>Using <code>a[j] &gt;= key</code>. The result is still sorted, but equal numbers change their order. The sort is not stable any more.</li></ul></section>
+<section class="program"><h2 id="c-two-recursions">One call or two calls</h2><p>Both functions compute 2<sup>n</sup>. The first needs n + 1 calls. The second needs 2<sup>n+1</sup> - 1 calls, because each call makes two new calls.</p><p class="no-print"><a class="action" href="code/two_recursions.c" download>Download two_recursions.c</a></p><div class="code-wrap"><button type=button class=copy>Copy</button><pre tabindex="0"><code><span class="cm">/* 2 to the power n with two recursive functions.
+   One call each time, or two calls each time: the same answer,
+   but a very different number of calls. */</span>
+<span class="kw">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">static</span> <span class="kw">long</span> <span class="kw">long</span> calls;
+
+<span class="kw">long</span> <span class="kw">long</span> power_one_call(<span class="kw">int</span> n)     <span class="cm">/* T(n) = T(n - 1) + 1 */</span>
+{
+    calls++;
+    <span class="kw">if</span> (n == <span class="nu">0</span>)
+        <span class="kw">return</span> <span class="nu">1</span>;
+    <span class="kw">return</span> <span class="nu">2</span> * power_one_call(n - <span class="nu">1</span>);
+}
+
+<span class="kw">long</span> <span class="kw">long</span> power_two_calls(<span class="kw">int</span> n)    <span class="cm">/* T(n) = 2T(n - 1) + 1 */</span>
+{
+    calls++;
+    <span class="kw">if</span> (n == <span class="nu">0</span>)
+        <span class="kw">return</span> <span class="nu">1</span>;
+    <span class="kw">return</span> power_two_calls(n - <span class="nu">1</span>) + power_two_calls(n - <span class="nu">1</span>);
+}
+
+<span class="kw">int</span> main(<span class="kw">void</span>)
+{
+    <span class="kw">int</span> n;
+
+    <span class="kw">if</span> (scanf(<span class="st">"%d"</span>, &amp;n) != <span class="nu">1</span> || n &lt; <span class="nu">0</span> || n &gt; <span class="nu">25</span>) {
+        printf(<span class="st">"Wrong input: n must be from 0 to 25\n"</span>);
+        <span class="kw">return</span> <span class="nu">1</span>;
+    }
+    calls = <span class="nu">0</span>;
+    <span class="kw">long</span> <span class="kw">long</span> r = power_one_call(n);
+    printf(<span class="st">"one call:  result %lld, calls %lld\n"</span>, r, calls);
+    calls = <span class="nu">0</span>;
+    r = power_two_calls(n);
+    printf(<span class="st">"two calls: result %lld, calls %lld\n"</span>, r, calls);
+    <span class="kw">return</span> <span class="nu">0</span>;
+}</code></pre></div><h3>What it prints</h3><p>Input: <code>5</code></p><pre class="out" tabindex="0">one call:  result 32, calls 6
+two calls: result 32, calls 63
+</pre><h3>Test it</h3><div class="scroll" tabindex="0" role="group" aria-label="Test inputs"><table><thead><tr><th>Input</th><th>Output</th><th>What this tests</th></tr></thead><tbody><tr><td><code>10</code></td><td><code>one call:  result 1024, calls 11</code><br><code>two calls: result 1024, calls 2047</code></td><td>n is two times larger</td></tr><tr><td><code>20</code></td><td><code>one call:  result 1048576, calls 21</code><br><code>two calls: result 1048576, calls 2097151</code></td><td>21 calls against two million calls</td></tr><tr><td><code>0</code></td><td><code>one call:  result 1, calls 1</code><br><code>two calls: result 1, calls 1</code></td><td>only the base case</td></tr><tr><td><code>1</code></td><td><code>one call:  result 2, calls 2</code><br><code>two calls: result 2, calls 3</code></td><td>smallest n with a recursive call</td></tr><tr><td><code>40</code></td><td><code>Wrong input: n must be from 0 to 25</code></td><td>too large: the second function would need a very long time</td></tr></tbody></table></div><h3>Common mistakes</h3><ul><li>Forgetting the base case <code>if (n == 0)</code>. Then the function never stops, and the program ends with a stack overflow.</li><li>Thinking that <code>f(n-1) + f(n-1)</code> and <code>2 * f(n-1)</code> cost the same. The value is the same, but the first one does the whole work two times.</li></ul></section>
+<section class="program"><h2 id="c-recurrence-table">A table for any recurrence</h2><p>Input: a, b and d. The program needs the mathematics library: add <code>-lm</code> at the end of the gcc command.</p><p class="no-print"><a class="action" href="code/recurrence_table.c" download>Download recurrence_table.c</a></p><div class="code-wrap"><button type=button class=copy>Copy</button><pre tabindex="0"><code><span class="cm">/* Computes T(n) = a T(n/b) + n^d with T(1) = 1 for n = b, b^2, ...
+   and tells which case of the Master theorem it is. */</span>
+<span class="kw">#include &lt;stdio.h&gt;</span>
+<span class="kw">#include &lt;math.h&gt;</span>
+
+<span class="kw">double</span> T(<span class="kw">double</span> n, <span class="kw">int</span> a, <span class="kw">int</span> b, <span class="kw">int</span> d)
+{
+    <span class="kw">if</span> (n &lt;= <span class="nu">1</span>)
+        <span class="kw">return</span> <span class="nu">1</span>;
+    <span class="kw">return</span> a * T(n / b, a, b, d) + pow(n, d);
+}
+
+<span class="kw">int</span> main(<span class="kw">void</span>)
+{
+    <span class="kw">int</span> a, b, d;
+
+    <span class="kw">if</span> (scanf(<span class="st">"%d %d %d"</span>, &amp;a, &amp;b, &amp;d) != <span class="nu">3</span>
+        || a &lt; <span class="nu">1</span> || a &gt; <span class="nu">16</span> || b &lt; <span class="nu">2</span> || b &gt; <span class="nu">16</span> || d &lt; <span class="nu">0</span> || d &gt; <span class="nu">4</span>) {
+        printf(<span class="st">"Wrong input: need a (1-16), b (2-16), d (0-4)\n"</span>);
+        <span class="kw">return</span> <span class="nu">1</span>;
+    }
+
+    <span class="kw">long</span> <span class="kw">long</span> bd = <span class="nu">1</span>;                   <span class="cm">/* b to the power d */</span>
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; d; i++)
+        bd *= b;
+
+    <span class="kw">double</span> e = log(a) / log(b);         <span class="cm">/* log base b of a */</span>
+    <span class="kw">if</span> (a &gt; bd)
+        printf(<span class="st">"Case 1: a &gt; b^d, T(n) grows like n^%.3f\n"</span>, e);
+    <span class="kw">else</span> <span class="kw">if</span> (a == bd)
+        printf(<span class="st">"Case 2: a = b^d, T(n) grows like n^%d log n\n"</span>, d);
+    <span class="kw">else</span>
+        printf(<span class="st">"Case 3: a &lt; b^d, T(n) grows like n^%d\n"</span>, d);
+
+    <span class="kw">double</span> n = <span class="nu">1</span>;
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">1</span>; i &lt;= <span class="nu">5</span>; i++) {
+        n *= b;
+        <span class="kw">double</span> t = T(n, a, b, d);
+        <span class="kw">if</span> (t &gt; 9e15)               <span class="cm">/* double is not exact any more */</span>
+            <span class="kw">break</span>;
+        printf(<span class="st">"n = %.0f  T(n) = %.0f\n"</span>, n, t);
+    }
+    <span class="kw">return</span> <span class="nu">0</span>;
+}</code></pre></div><h3>What it prints</h3><p>Input: <code>2 2 1</code></p><pre class="out" tabindex="0">Case 2: a = b^d, T(n) grows like n^1 log n
+n = 2  T(n) = 4
+n = 4  T(n) = 12
+n = 8  T(n) = 32
+n = 16  T(n) = 80
+n = 32  T(n) = 192
+</pre><h3>Test it</h3><div class="scroll" tabindex="0" role="group" aria-label="Test inputs"><table><thead><tr><th>Input</th><th>Output</th><th>What this tests</th></tr></thead><tbody><tr><td><code>8 2 2</code></td><td><code>Case 1: a &gt; b^d, T(n) grows like n^3.000</code><br><code>n = 2  T(n) = 12</code><br><code>n = 4  T(n) = 112</code><br><code>n = 8  T(n) = 960</code><br><code>n = 16  T(n) = 7936</code><br><code>n = 32  T(n) = 64512</code></td><td>case 1: the leaves win</td></tr><tr><td><code>3 4 2</code></td><td><code>Case 3: a &lt; b^d, T(n) grows like n^2</code><br><code>n = 4  T(n) = 19</code><br><code>n = 16  T(n) = 313</code><br><code>n = 64  T(n) = 5035</code><br><code>n = 256  T(n) = 80641</code><br><code>n = 1024  T(n) = 1290499</code></td><td>case 3: the root wins</td></tr><tr><td><code>1 2 0</code></td><td><code>Case 2: a = b^d, T(n) grows like n^0 log n</code><br><code>n = 2  T(n) = 2</code><br><code>n = 4  T(n) = 3</code><br><code>n = 8  T(n) = 4</code><br><code>n = 16  T(n) = 5</code><br><code>n = 32  T(n) = 6</code></td><td>binary search: T(n) = log₂ n + 1</td></tr><tr><td><code>7 2 2</code></td><td><code>Case 1: a &gt; b^d, T(n) grows like n^2.807</code><br><code>n = 2  T(n) = 11</code><br><code>n = 4  T(n) = 93</code><br><code>n = 8  T(n) = 715</code><br><code>n = 16  T(n) = 5261</code><br><code>n = 32  T(n) = 37851</code></td><td>Strassen: the exponent is log₂ 7</td></tr><tr><td><code>2 1 1</code></td><td><code>Wrong input: need a (1-16), b (2-16), d (0-4)</code></td><td>wrong input: b = 1 does not make n smaller</td></tr></tbody></table></div><h3>Common mistakes</h3><ul><li>Forgetting <code>-lm</code>. On Linux gcc then says &quot;undefined reference to log&quot; or &quot;to pow&quot;.</li><li>Comparing two <code>double</code> numbers with <code>==</code> to find case 2. Here we compare the whole numbers a and b<sup>d</sup>. This is exact.</li><li>Reading the case from a table with small n. The theorem speaks about large n.</li></ul></section>
+</section><section class="panel" id="practise" data-panel="practise" role=tabpanel aria-labelledby=tab-practise><details class="more" id="model-answers"><summary>How to write a 5 mark and a 10 mark answer</summary><div class="box"><b>The marks here are a suggestion</b><p>Each university decides its own marks. The points are the ones that a teacher usually looks for.</p>
+</div>
+<p><strong>&quot;Solve this recurrence&quot; (5 marks).</strong> Write these lines:</p>
+<ol>
+<li>a = …, b = …, f(n) = … (1 mark)</li>
+<li>n<sup>log<sub>b</sub> a</sup> = … (1 mark)</li>
+<li>Compare f(n) with it. Name the case and say why, with ε or with k. (2 marks)</li>
+<li>For case 3 check a·f(n/b) ≤ c·f(n). Then write T(n) = Θ(…). (1 mark)</li>
+</ol>
+<p>The most common loss of marks: case 3 without the regularity check, and case 2 when f(n) has an extra log.</p>
+<p><strong>A 10 mark answer</strong> on an algorithm has five parts: pseudocode (2), why it is correct (4), best and worst case with the sum (2), average case (1), space (1). Look at <a href="#analysis-q28">question 28</a>. For the three methods look at <a href="#analysis-q29">question 29</a>.</p>
+</details><h2 class="sr">Questions</h2><div class="filters no-print"><label for="f-kind">Type<select id="f-kind"><option value="">All types</option><option value="mcq">Multiple choice</option><option value="num">Numerical problem</option><option value="trace">Trace by hand</option><option value="output">Find the output</option><option value="error">Find the mistake</option><option value="e2">Exam question, 2 marks</option><option value="e5">Exam question, 5 marks</option><option value="e10">Exam question, 10 marks</option></select></label><label for="f-state">Show<select id="f-state"><option value="">All</option><option value="new">Not done</option><option value="wrong">To revise</option><option value="right">Right</option></select></label><span id="f-count" aria-live="polite"></span></div><p id="f-none" class="notice" hidden>No question fits. Choose "All".</p><article class="question" id="analysis-q1" data-kind="mcq" data-marks="1" data-group="mcq" data-key="b"><h3>Question 1 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>A program tests if a number N is prime. What is the input size?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="analysis-q1" value="a"><span>(a) √N</span></label><label class="opt"><input type="radio" name="analysis-q1" value="b"><span>(b) the number of bits of N, about log<sub>2</sub> N</span></label><label class="opt"><input type="radio" name="analysis-q1" value="c"><span>(c) N</span></label><label class="opt"><input type="radio" name="analysis-q1" value="d"><span>(d) 1, because there is one number</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (b) the number of bits of N, about log<sub>2</sub> N</b></p><div class=""><p>The input is written with about log<sub>2</sub> N bits. A loop up to √N needs about 2<sup>(bits)/2</sup> steps. This is exponential in the input size.</p>
+</div><a class="ref" href="#input-size">Read: What do we analyse?</a></details></article><article class="question" id="analysis-q2" data-kind="mcq" data-marks="1" data-group="mcq" data-key="b"><h3>Question 2 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Which sentence is a loop invariant for the outer loop of insertion sort (before the round with index i)?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="analysis-q2" value="a"><span>(a) A[i..n-1] is sorted</span></label><label class="opt"><input type="radio" name="analysis-q2" value="b"><span>(b) A[0..i-1] is sorted</span></label><label class="opt"><input type="radio" name="analysis-q2" value="c"><span>(c) A[i] is the largest number</span></label><label class="opt"><input type="radio" name="analysis-q2" value="d"><span>(d) A[0..i-1] holds the smallest numbers of the whole array</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (b) A[0..i-1] is sorted</b></p><div class=""><p>The left part is sorted, but it holds only the numbers that were there at the beginning. Smaller numbers can still come from the right. &quot;The smallest numbers of the whole array&quot; is the invariant of <strong>selection sort</strong>.</p>
+</div><a class="ref" href="#invariant">Read: Is it correct? The loop invariant</a></details></article><article class="question" id="analysis-q3" data-kind="fill" data-marks="3" data-group="trace" data-key="3 5 7 1"><h3>Question 3 · Trace by hand · 3 marks <span class="q-state"></span></h3><p>Insertion sort starts with 7 3 5 1. Write the array after the round with i = 2.</p>
+<form novalidate><div class="fill"><label for="analysis-q3-in">Your answer</label><input id="analysis-q3-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 3 5 7 1</b></p><div class=""><p>i = 1: key 3 goes in front of 7: 3 7 5 1. i = 2: key 5 goes between 3 and 7: 3 5 7 1.</p>
+</div><a class="ref" href="#insertion">Read: The time of insertion sort</a></details></article><article class="question" id="analysis-q4" data-kind="fill" data-marks="2" data-group="num" data-key="15"><h3>Question 4 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>How many comparisons A[j] &gt; key does insertion sort make for 6 5 4 3 2 1?</p>
+<form novalidate><div class="fill"><label for="analysis-q4-in">Your answer</label><input id="analysis-q4-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 15</b></p><div class=""><p>Reverse order is the worst case: 1 + 2 + 3 + 4 + 5 = 15 = 6 × 5/2.</p>
+</div><a class="ref" href="#insertion">Read: The time of insertion sort</a></details></article><article class="question" id="analysis-q5" data-kind="fill" data-marks="2" data-group="num" data-key="3"><h3>Question 5 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>How many <strong>moves</strong> (numbers that go one place to the right) does insertion sort make for 3 1 4 2 5?</p>
+<form novalidate><div class="fill"><label for="analysis-q5-in">Your answer</label><input id="analysis-q5-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 3</b></p><div class=""><p>The moves are the inversions, the pairs in the wrong order: (3,1), (3,2), (4,2). That makes 3.</p>
+</div><a class="ref" href="#insertion">Read: The time of insertion sort</a></details></article><article class="question" id="analysis-q6" data-kind="mcq" data-marks="1" data-group="mcq" data-key="a"><h3>Question 6 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>For which input is insertion sort Θ(n)?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="analysis-q6" value="a"><span>(a) the array is already sorted</span></label><label class="opt"><input type="radio" name="analysis-q6" value="b"><span>(b) the array is in reverse order</span></label><label class="opt"><input type="radio" name="analysis-q6" value="c"><span>(c) the numbers are in random order</span></label><label class="opt"><input type="radio" name="analysis-q6" value="d"><span>(d) all inputs</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (a) the array is already sorted</b></p><div class=""><p>If the array is sorted, each key needs one comparison and no move.</p>
+</div><a class="ref" href="#insertion">Read: The time of insertion sort</a></details></article><article class="question" id="analysis-q7" data-kind="mcq" data-marks="1" data-group="mcq" data-key="d"><h3>Question 7 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>f(n) = n<sup>2</sup> + n·log n. Which one is right?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="analysis-q7" value="a"><span>(a) f is ω(n<sup>2</sup>)</span></label><label class="opt"><input type="radio" name="analysis-q7" value="b"><span>(b) f is Θ(n log n)</span></label><label class="opt"><input type="radio" name="analysis-q7" value="c"><span>(c) f is o(n<sup>2</sup>)</span></label><label class="opt"><input type="radio" name="analysis-q7" value="d"><span>(d) f is Θ(n<sup>2</sup>)</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (d) f is Θ(n<sup>2</sup>)</b></p><div class=""><p>f(n)/n<sup>2</sup> = 1 + (log n)/n. The limit is 1. This is a finite number and more than 0, so f is Θ(n<sup>2</sup>).</p>
+</div><a class="ref" href="#notation">Read: O, Omega, Theta</a></details></article><article class="question" id="analysis-q8" data-kind="mcq" data-marks="1" data-group="mcq" data-key="b"><h3>Question 8 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Which function grows fastest?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="analysis-q8" value="a"><span>(a) n<sup>100</sup>/2<sup>n</sup></span></label><label class="opt"><input type="radio" name="analysis-q8" value="b"><span>(b) 2<sup>n/2</sup></span></label><label class="opt"><input type="radio" name="analysis-q8" value="c"><span>(c) n<sup>2</sup> log n</span></label><label class="opt"><input type="radio" name="analysis-q8" value="d"><span>(d) n<sup>3</sup></span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (b) 2<sup>n/2</sup></b></p><div class=""><p>An exponential function grows faster than every power of n. 2<sup>n/2</sup> = (√2)<sup>n</sup> is exponential. n<sup>100</sup>/2<sup>n</sup> goes to 0.</p>
+</div><a class="ref" href="#notation">Read: O, Omega, Theta</a></details></article><article class="question" id="analysis-q9" data-kind="fill" data-marks="2" data-group="e2"><h3>Question 9 · Exam question, 2 marks <span class="q-state"></span></h3><p>Prove with constants that 3n<sup>2</sup> + 5n is O(n<sup>2</sup>).</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p>For n ≥ 5 we have 5n ≤ n·n = n<sup>2</sup>. <em>(1 mark)</em> So 3n<sup>2</sup> + 5n ≤ 3n<sup>2</sup> + n<sup>2</sup> = 4n<sup>2</sup> for all n ≥ 5. The constants are c = 4 and n<sub>0</sub> = 5. <em>(1 mark)</em></p>
+</div><a class="ref" href="#notation">Read: O, Omega, Theta</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="analysis-q10" data-kind="mcq" data-marks="1" data-group="mcq" data-key="a"><h3>Question 10 · Multiple choice · 1 mark <span class="q-state"></span></h3><pre tabindex="0"><code><span class="kw">int</span> f(<span class="kw">int</span> n)
+{
+    <span class="kw">if</span> (n &lt;= <span class="nu">1</span>)
+        <span class="kw">return</span> <span class="nu">1</span>;
+    <span class="kw">return</span> f(n / <span class="nu">2</span>) + f(n / <span class="nu">2</span>) + n;
+}</code></pre>
+<p>Which recurrence gives the running time of this function?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="analysis-q10" value="a"><span>(a) T(n) = 2T(n/2) + 1</span></label><label class="opt"><input type="radio" name="analysis-q10" value="b"><span>(b) T(n) = T(n/2) + 1</span></label><label class="opt"><input type="radio" name="analysis-q10" value="c"><span>(c) T(n) = T(n/2) + n</span></label><label class="opt"><input type="radio" name="analysis-q10" value="d"><span>(d) T(n) = 2T(n/2) + n</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (a) T(n) = 2T(n/2) + 1</b></p><div class=""><p>There are two calls with n/2. Outside the calls there are only a few additions: a constant. The <code>+ n</code> is a number that is added, not a loop with n steps.</p>
+</div><a class="ref" href="#recurrence">Read: What is a recurrence?</a></details></article><article class="question" id="analysis-q11" data-kind="fill" data-marks="2" data-group="num" data-key="32"><h3>Question 11 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>T(1) = 1 and T(n) = 2T(n/2) + n. Compute T(8).</p>
+<form novalidate><div class="fill"><label for="analysis-q11-in">Your answer</label><input id="analysis-q11-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 32</b></p><div class=""><p>T(2) = 2·1 + 2 = 4. T(4) = 2·4 + 4 = 12. T(8) = 2·12 + 8 = 32. The formula n log<sub>2</sub> n + n gives 8·3 + 8 = 32.</p>
+</div><a class="ref" href="#recurrence">Read: What is a recurrence?</a></details></article><article class="question" id="analysis-q12" data-kind="fill" data-marks="2" data-group="num" data-key="63"><h3>Question 12 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>T(0) = 1 and T(n) = 2T(n - 1) + 1. Compute T(5).</p>
+<form novalidate><div class="fill"><label for="analysis-q12-in">Your answer</label><input id="analysis-q12-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 63</b></p><div class=""><p>1, 3, 7, 15, 31, 63. The formula is 2<sup>n+1</sup> - 1 = 2<sup>6</sup> - 1 = 63.</p>
+</div><a class="ref" href="#recurrence">Read: What is a recurrence?</a></details></article><article class="question" id="analysis-q13" data-kind="mcq" data-marks="1" data-group="mcq" data-key="b"><h3>Question 13 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Solve T(n) = 4T(n/2) + n.</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="analysis-q13" value="a"><span>(a) Θ(n<sup>2</sup> log n)</span></label><label class="opt"><input type="radio" name="analysis-q13" value="b"><span>(b) Θ(n<sup>2</sup>)</span></label><label class="opt"><input type="radio" name="analysis-q13" value="c"><span>(c) Θ(n log n)</span></label><label class="opt"><input type="radio" name="analysis-q13" value="d"><span>(d) Θ(n)</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (b) Θ(n<sup>2</sup>)</b></p><div class=""><p>a = 4, b = 2, n<sup>log<sub>2</sub> 4</sup> = n<sup>2</sup>. f(n) = n is smaller by a power of n. Case 1: Θ(n<sup>2</sup>).</p>
+</div><a class="ref" href="#master">Read: Method 3: Master theorem</a></details></article><article class="question" id="analysis-q14" data-kind="mcq" data-marks="1" data-group="mcq" data-key="c"><h3>Question 14 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Solve T(n) = 4T(n/2) + n<sup>2</sup>.</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="analysis-q14" value="a"><span>(a) Θ(n<sup>3</sup>)</span></label><label class="opt"><input type="radio" name="analysis-q14" value="b"><span>(b) Θ(n log n)</span></label><label class="opt"><input type="radio" name="analysis-q14" value="c"><span>(c) Θ(n<sup>2</sup> log n)</span></label><label class="opt"><input type="radio" name="analysis-q14" value="d"><span>(d) Θ(n<sup>2</sup>)</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (c) Θ(n<sup>2</sup> log n)</b></p><div class=""><p>n<sup>log<sub>2</sub> 4</sup> = n<sup>2</sup> and f(n) = n<sup>2</sup>. They are equal. Case 2 with k = 0: Θ(n<sup>2</sup> log n).</p>
+</div><a class="ref" href="#master">Read: Method 3: Master theorem</a></details></article><article class="question" id="analysis-q15" data-kind="mcq" data-marks="1" data-group="mcq" data-key="c"><h3>Question 15 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Solve T(n) = 4T(n/2) + n<sup>3</sup>.</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="analysis-q15" value="a"><span>(a) Θ(n<sup>2</sup>)</span></label><label class="opt"><input type="radio" name="analysis-q15" value="b"><span>(b) Θ(n<sup>2</sup> log n)</span></label><label class="opt"><input type="radio" name="analysis-q15" value="c"><span>(c) Θ(n<sup>3</sup>)</span></label><label class="opt"><input type="radio" name="analysis-q15" value="d"><span>(d) Θ(n<sup>3</sup> log n)</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (c) Θ(n<sup>3</sup>)</b></p><div class=""><p>f(n) = n<sup>3</sup> is larger than n<sup>2</sup> by a power of n. Regularity: 4·(n/2)<sup>3</sup> = n<sup>3</sup>/2 ≤ (1/2)·n<sup>3</sup>. Case 3: Θ(n<sup>3</sup>).</p>
+</div><a class="ref" href="#master">Read: Method 3: Master theorem</a></details></article><article class="question" id="analysis-q16" data-kind="mcq" data-marks="1" data-group="mcq" data-key="d"><h3>Question 16 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Solve T(n) = 2T(n/2) + n log n.</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="analysis-q16" value="a"><span>(a) Θ(n log n)</span></label><label class="opt"><input type="radio" name="analysis-q16" value="b"><span>(b) Θ(n)</span></label><label class="opt"><input type="radio" name="analysis-q16" value="c"><span>(c) Θ(n<sup>2</sup>)</span></label><label class="opt"><input type="radio" name="analysis-q16" value="d"><span>(d) Θ(n log<sup>2</sup> n)</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (d) Θ(n log<sup>2</sup> n)</b></p><div class=""><p>n<sup>log<sub>2</sub> 2</sup> = n and f(n) = n log n = n · log<sup>1</sup> n. This is case 2 with k = 1. One more log: Θ(n log<sup>2</sup> n).</p>
+</div><a class="ref" href="#master">Read: Method 3: Master theorem</a></details></article><article class="question" id="analysis-q17" data-kind="mcq" data-marks="1" data-group="mcq" data-key="b"><h3>Question 17 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>For which recurrence can we <strong>not</strong> use the Master theorem in the form of this chapter?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="analysis-q17" value="a"><span>(a) T(n) = 3T(n/4) + n log n</span></label><label class="opt"><input type="radio" name="analysis-q17" value="b"><span>(b) T(n) = 2T(n/2) + n/log n</span></label><label class="opt"><input type="radio" name="analysis-q17" value="c"><span>(c) T(n) = T(2n/3) + 1</span></label><label class="opt"><input type="radio" name="analysis-q17" value="d"><span>(d) T(n) = 9T(n/3) + n</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (b) T(n) = 2T(n/2) + n/log n</b></p><div class=""><p>f(n) = n/log n is smaller than n, but not by a power of n. It is between case 1 and case 2. In T(n) = T(2n/3) + 1 we have b = 3/2, and that is allowed. For n/log n the answer is Θ(n log log n) with a recursion tree.</p>
+</div><a class="ref" href="#master-fails">Read: When the Master theorem does not work</a></details></article><article class="question" id="analysis-q18" data-kind="fill" data-marks="2" data-group="num" data-key="144"><h3>Question 18 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>In the recursion tree of T(n) = 3T(n/4) + n<sup>2</sup> with n = 64, what is the total work of level 2? (The root is level 0.)</p>
+<form novalidate><div class="fill"><label for="analysis-q18-in">Your answer</label><input id="analysis-q18-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 144</b></p><div class=""><p>Level 2 has 3<sup>2</sup> = 9 nodes of size 64/16 = 4. Each one costs 4<sup>2</sup> = 16. 9 × 16 = 144.</p>
+</div><a class="ref" href="#recursion-tree">Read: Method 2: Recursion tree</a></details></article><article class="question" id="analysis-q19" data-kind="fill" data-marks="2" data-group="num" data-key="81"><h3>Question 19 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>How many leaves does the recursion tree of T(n) = 3T(n/2) + n have for n = 16?</p>
+<form novalidate><div class="fill"><label for="analysis-q19-in">Your answer</label><input id="analysis-q19-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 81</b></p><div class=""><p>The tree has log<sub>2</sub> 16 = 4 levels below the root, so it has 3<sup>4</sup> = 81 leaves.</p>
+</div><a class="ref" href="#recursion-tree">Read: Method 2: Recursion tree</a></details></article><article class="question" id="analysis-q20" data-kind="mcq" data-marks="1" data-group="mcq" data-key="d"><h3>Question 20 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>In a recursion tree the levels cost n<sup>2</sup>, n<sup>2</sup>/2, n<sup>2</sup>/4, n<sup>2</sup>/8, … What is the total?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="analysis-q20" value="a"><span>(a) Θ(n<sup>2</sup> log n)</span></label><label class="opt"><input type="radio" name="analysis-q20" value="b"><span>(b) Θ(2n<sup>2</sup> log n)</span></label><label class="opt"><input type="radio" name="analysis-q20" value="c"><span>(c) Θ(n)</span></label><label class="opt"><input type="radio" name="analysis-q20" value="d"><span>(d) Θ(n<sup>2</sup>)</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (d) Θ(n<sup>2</sup>)</b></p><div class=""><p>1 + 1/2 + 1/4 + … is less than 2. So the total is less than 2n<sup>2</sup>. The root alone costs n<sup>2</sup>. Together: Θ(n<sup>2</sup>).</p>
+</div><a class="ref" href="#recursion-tree">Read: Method 2: Recursion tree</a></details></article><article class="question" id="analysis-q21" data-kind="fill" data-marks="2" data-group="error"><h3>Question 21 · Find the mistake · 2 marks <span class="q-state"></span></h3><p>A student writes: &quot;T(n) = 2T(n/2) + n. Guess T(n) ≤ cn. Then T(n) ≤ 2·c(n/2) + n = cn + n = O(n). So merge sort is O(n).&quot; What is the mistake?</p>
+<details class="answer"><summary>Show the answer</summary><div class=""><p>The induction must give exactly the same form that was guessed: T(n) ≤ cn, with the <strong>same</strong> c. The student gets cn + n. This is larger than cn, so the step fails. We may not hide the extra n in the O. The right answer is Θ(n log n).</p>
+</div><a class="ref" href="#substitution">Read: Method 1: Substitution</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="analysis-q22" data-kind="mcq" data-marks="1" data-group="mcq" data-key="b"><h3>Question 22 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Solve T(n) = T(√n) + 1.</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="analysis-q22" value="a"><span>(a) Θ(log n)</span></label><label class="opt"><input type="radio" name="analysis-q22" value="b"><span>(b) Θ(log log n)</span></label><label class="opt"><input type="radio" name="analysis-q22" value="c"><span>(c) Θ(1)</span></label><label class="opt"><input type="radio" name="analysis-q22" value="d"><span>(d) Θ(√n)</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (b) Θ(log log n)</b></p><div class=""><p>Put n = 2<sup>m</sup>. S(m) = S(m/2) + 1 = Θ(log m). With m = log n this is Θ(log log n). Check: 65536, 256, 16, 4, 2 are four square roots, and log<sub>2</sub> log<sub>2</sub> 65536 = 4.</p>
+</div><a class="ref" href="#change-variable">Read: Change of variable</a></details></article><article class="question" id="analysis-q23" data-kind="mcq" data-marks="1" data-group="mcq" data-key="c"><h3>Question 23 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>What is the extra space of the recursive function <code>f(n) = f(n - 1) + f(n - 1)</code>, with base case f(0)?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="analysis-q23" value="a"><span>(a) Θ(log n)</span></label><label class="opt"><input type="radio" name="analysis-q23" value="b"><span>(b) Θ(1)</span></label><label class="opt"><input type="radio" name="analysis-q23" value="c"><span>(c) Θ(n)</span></label><label class="opt"><input type="radio" name="analysis-q23" value="d"><span>(d) Θ(2<sup>n</sup>)</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (c) Θ(n)</b></p><div class=""><p>The number of calls is about 2<sup>n+1</sup>, but only one path of the tree is open at one time. Its length is n + 1.</p>
+</div><a class="ref" href="#space-time">Read: Time and space</a></details></article><article class="question" id="analysis-q24" data-kind="fill" data-marks="2" data-group="e2"><h3>Question 24 · Exam question, 2 marks <span class="q-state"></span></h3><p>Write the recurrence for binary search and solve it.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p>Binary search looks at the middle element and goes on with one half: T(n) = T(n/2) + 1, T(1) = 1. <em>(1 mark)</em> The size is halved until it is 1. This needs log<sub>2</sub> n halvings. So T(n) = log<sub>2</sub> n + 1 = Θ(log n). <em>(1 mark)</em></p>
+</div><a class="ref" href="#recurrence">Read: What is a recurrence?</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="analysis-q25" data-kind="fill" data-marks="5" data-group="e5"><h3>Question 25 · Exam question, 5 marks <span class="q-state"></span></h3><p>State the Master theorem. Use it for T(n) = 9T(n/3) + n<sup>2</sup>.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p><strong>Statement.</strong> T(n) = aT(n/b) + f(n) with constants a ≥ 1 and b &gt; 1. <em>(1 mark)</em></p>
+<ol>
+<li>If f(n) = O(n<sup>log<sub>b</sub> a - ε</sup>) for some ε &gt; 0, then T(n) = Θ(n<sup>log<sub>b</sub> a</sup>).</li>
+<li>If f(n) = Θ(n<sup>log<sub>b</sub> a</sup> log<sup>k</sup> n) for some k ≥ 0, then T(n) = Θ(n<sup>log<sub>b</sub> a</sup> log<sup>k+1</sup> n).</li>
+<li>If f(n) = Ω(n<sup>log<sub>b</sub> a + ε</sup>) for some ε &gt; 0 and a·f(n/b) ≤ c·f(n) for some c &lt; 1 and all large n, then T(n) = Θ(f(n)).</li>
+</ol>
+<p><em>(2 marks for the three cases)</em></p>
+<p><strong>Example.</strong> a = 9, b = 3, f(n) = n<sup>2</sup>. n<sup>log<sub>3</sub> 9</sup> = n<sup>2</sup>. <em>(1 mark)</em> f(n) is Θ(n<sup>2</sup>), so this is case 2 with k = 0: T(n) = Θ(n<sup>2</sup> log n). <em>(1 mark)</em></p>
+</div><a class="ref" href="#master">Read: Method 3: Master theorem</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="analysis-q26" data-kind="fill" data-marks="5" data-group="e5"><h3>Question 26 · Exam question, 5 marks <span class="q-state"></span></h3><p>Solve T(n) = 3T(n/4) + n<sup>2</sup> with a recursion tree.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><figure class="trees"><div class="trees-row"><div class="tv-svg" tabindex="0" role="group" aria-label="Picture, move it left and right"><svg viewBox="0 0 351 166" role="img" aria-label="Tree: n² (n²/16 (n²/256, n²/256, n²/256), n²/16 (…), n²/16 (…))" style="width:351px;max-width:100%;min-width:300px"><line class="te " x1="118.4" y1="80" x2="40.8" y2="138"/><line class="te " x1="118.4" y1="80" x2="118.39999999999999" y2="138"/><line class="te " x1="118.4" y1="80" x2="196" y2="138"/><line class="te " x1="255.79999999999998" y1="80" x2="255.79999999999998" y2="138"/><line class="te " x1="314.79999999999995" y1="80" x2="314.79999999999995" y2="138"/><line class="te " x1="216.59999999999997" y1="22" x2="118.4" y2="80"/><line class="te " x1="216.59999999999997" y1="22" x2="255.79999999999998" y2="80"/><line class="te " x1="216.59999999999997" y1="22" x2="314.79999999999995" y2="80"/><g class="tn "><rect x="8" y="123" width="65.6" height="30" rx="4"/><text x="40.8" y="143">n²/256</text></g><g class="tn "><rect x="85.6" y="123" width="65.6" height="30" rx="4"/><text x="118.39999999999999" y="143">n²/256</text></g><g class="tn "><rect x="163.2" y="123" width="65.6" height="30" rx="4"/><text x="196" y="143">n²/256</text></g><g class="tn "><rect x="89.9" y="65" width="57" height="30" rx="4"/><text x="118.4" y="85">n²/16</text></g><g class="tn "><rect x="240.79999999999998" y="123" width="30" height="30" rx="4"/><text x="255.79999999999998" y="143">…</text></g><g class="tn "><rect x="227.29999999999998" y="65" width="57" height="30" rx="4"/><text x="255.79999999999998" y="85">n²/16</text></g><g class="tn "><rect x="299.79999999999995" y="123" width="30" height="30" rx="4"/><text x="314.79999999999995" y="143">…</text></g><g class="tn "><rect x="286.29999999999995" y="65" width="57" height="30" rx="4"/><text x="314.79999999999995" y="85">n²/16</text></g><g class="tn "><rect x="200.99999999999997" y="7" width="31.2" height="30" rx="4"/><text x="216.59999999999997" y="27">n²</text></g></svg></div></div><figcaption>The cost of each node. Each node has 3 children, and the size is n, n/4, n/16, … The sums of the levels are n², 3n²/16, 9n²/256, …</figcaption></figure>
+<ol>
+<li>The root costs n<sup>2</sup>. <em>(1 mark)</em></li>
+<li>Level 1 has 3 nodes of size n/4. Cost: 3·(n/4)<sup>2</sup> = (3/16)n<sup>2</sup>. <em>(1 mark)</em></li>
+<li>Level i has 3<sup>i</sup> nodes of size n/4<sup>i</sup>. Cost: (3/16)<sup>i</sup>·n<sup>2</sup>. <em>(1 mark)</em></li>
+<li>The levels get smaller by the factor 3/16. The sum of all levels is less than n<sup>2</sup>·1/(1 - 3/16) = (16/13)·n<sup>2</sup>. The leaves are only n<sup>log<sub>4</sub> 3</sup>, about n<sup>0.79</sup>. <em>(1 mark)</em></li>
+<li>The root alone costs n<sup>2</sup>, so T(n) = Θ(n<sup>2</sup>). <em>(1 mark)</em></li>
+</ol>
+</div><a class="ref" href="#recursion-tree">Read: Method 2: Recursion tree</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="analysis-q27" data-kind="fill" data-marks="5" data-group="e5"><h3>Question 27 · Exam question, 5 marks <span class="q-state"></span></h3><p>Prove by substitution that T(n) = T(n - 1) + n is O(n<sup>2</sup>).</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><ol>
+<li>Guess: T(n) ≤ c·n<sup>2</sup> for a constant c. <em>(1 mark)</em></li>
+<li>Assume that it is true for n - 1: T(n - 1) ≤ c(n - 1)<sup>2</sup>. <em>(1 mark)</em></li>
+<li>T(n) ≤ c(n - 1)<sup>2</sup> + n = cn<sup>2</sup> - 2cn + c + n. <em>(1 mark)</em></li>
+<li>We need -2cn + c + n ≤ 0, that is c(2n - 1) ≥ n. For n ≥ 1 this is true with c = 1, because 2n - 1 ≥ n. <em>(1 mark)</em></li>
+<li>Base case: T(1) = 1 ≤ 1·1<sup>2</sup>. So T(n) ≤ n<sup>2</sup> for all n ≥ 1. <em>(1 mark)</em></li>
+</ol>
+</div><a class="ref" href="#substitution">Read: Method 1: Substitution</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="analysis-q28" data-kind="fill" data-marks="10" data-group="e10"><h3>Question 28 · Exam question, 10 marks <span class="q-state"></span></h3><p>Write the pseudocode of insertion sort. Prove that it is correct with a loop invariant. Analyse the best, worst and average case.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p><strong>Pseudocode</strong> <em>(2 marks)</em></p>
+<pre class="pseudo" tabindex="0">INSERTION-SORT(A, n)
+  for i = 1 to n - 1
+      key = A[i]
+      j = i - 1
+      while j &gt;= 0 and A[j] &gt; key
+          A[j + 1] = A[j]
+          j = j - 1
+      A[j + 1] = key</pre>
+<p><strong>Invariant</strong> <em>(1 mark)</em>: before each round, A[0..i-1] holds its original numbers in sorted order.</p>
+<ul>
+<li>Start: i = 1, one number is sorted. <em>(1 mark)</em></li>
+<li>Keep: larger numbers move one place right, key goes to the free place, so A[0..i] is sorted. <em>(1 mark)</em></li>
+<li>End: i = n, so A[0..n-1] is sorted. <em>(1 mark)</em></li>
+</ul>
+<p><strong>Best case</strong> <em>(1 mark)</em>: sorted input. One comparison for each key: n - 1. Θ(n).</p>
+<p><strong>Worst case</strong> <em>(1 mark)</em>: reverse order. 1 + 2 + … + (n - 1) = n(n - 1)/2. Θ(n<sup>2</sup>).</p>
+<p><strong>Average case</strong> <em>(1 mark)</em>: every order is equally likely. Each pair is in the wrong order with probability 1/2. So there are n(n - 1)/4 moves on average. Θ(n<sup>2</sup>).</p>
+<p><strong>Space</strong> <em>(1 mark)</em>: only key, i, j: O(1).</p>
+</div><a class="ref" href="#insertion">Read: The time of insertion sort</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="analysis-q29" data-kind="fill" data-marks="10" data-group="e10"><h3>Question 29 · Exam question, 10 marks <span class="q-state"></span></h3><p>Compare the three methods to solve a recurrence. Solve T(n) = 2T(n/2) + n with each of them.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p><strong>Overview</strong> <em>(1 mark)</em>: substitution = guess and prove; recursion tree = add the levels; Master theorem = compare f(n) with n<sup>log<sub>b</sub> a</sup>.</p>
+<p><strong>1. Recursion tree</strong> <em>(3 marks)</em>: level i has 2<sup>i</sup> nodes of size n/2<sup>i</sup>. Each level costs 2<sup>i</sup>·(n/2<sup>i</sup>) = n. There are log<sub>2</sub> n + 1 levels. Total: n log<sub>2</sub> n + n = Θ(n log n).</p>
+<p><strong>2. Substitution</strong> <em>(3 marks)</em>, n a power of 2, T(1) = 1: guess T(n) = n log<sub>2</sub> n + n. Base case: T(1) = 0 + 1 = 1. Step: we use the guess for n/2. T(n) = 2·((n/2)·log<sub>2</sub>(n/2) + n/2) + n = n(log<sub>2</sub> n - 1) + n + n = n log<sub>2</sub> n + n. So the guess is right, and T(n) = Θ(n log n).</p>
+<p><strong>3. Master theorem</strong> <em>(2 marks)</em>: a = 2, b = 2, n<sup>log<sub>2</sub> 2</sup> = n = f(n). Case 2 with k = 0: Θ(n log n).</p>
+<p><strong>When to use which</strong> <em>(1 mark)</em>: the Master theorem is the fastest, but it works only for aT(n/b) + f(n) and only if one case fits. The tree works for parts of different size and gives a good guess. Substitution is a full proof, but you need the guess.</p>
+</div><a class="ref" href="#master">Read: Method 3: Master theorem</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="analysis-q30" data-kind="fill" data-marks="2" data-group="output" data-key="3 1"><h3>Question 30 · Find the output · 2 marks <span class="q-state"></span></h3><p>What does this program print?</p>
+<pre tabindex="0"><code><span class="kw">int</span> count = <span class="nu">0</span>;
+<span class="kw">int</span> n = <span class="nu">0</span>;
+<span class="kw">for</span> (n = <span class="nu">64</span>; n &gt; <span class="nu">1</span>; n = n / <span class="nu">4</span>)
+    count++;
+printf(<span class="st">"%d %d"</span>, count, n);</code></pre>
+<form novalidate><div class="fill"><label for="analysis-q30-in">Your answer</label><input id="analysis-q30-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 3 1</b></p><div class=""><p>n is 64, 16, 4 and then 1. The body runs 3 times. This is log<sub>4</sub> 64 = 3. After the loop n is 1.</p>
+</div><a class="ref" href="#recurrence">Read: What is a recurrence?</a></details></article></section><section class="panel" id="test" data-panel="test" role=tabpanel aria-labelledby=tab-test><h2 id="chapter-test">Chapter test</h2><p>10 questions. The site marks them. Your answers stay in this browser if you close the page.<noscript> JavaScript is switched off: the site cannot mark your answers. Open "Show the answer" below each question.</noscript> There is no time limit.</p><p class="test-bar"><span class="test-count">0 of 10 answered</span></p><div class="test-result" hidden></div><form novalidate><article class="question" id="analysis-t1" data-kind="mcq" data-marks="1" data-group="mcq" data-key="a"><h3>Question 1 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Solve T(n) = 3T(n/3) + n.</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="analysis-t1" value="a"><span>(a) Θ(n log n)</span></label><label class="opt"><input type="radio" name="analysis-t1" value="b"><span>(b) Θ(n<sup>2</sup>)</span></label><label class="opt"><input type="radio" name="analysis-t1" value="c"><span>(c) Θ(n)</span></label><label class="opt"><input type="radio" name="analysis-t1" value="d"><span>(d) Θ(n<sup>3</sup>)</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (a) Θ(n log n)</b></p><div class=""><p>n<sup>log<sub>3</sub> 3</sup> = n = f(n). Case 2: Θ(n log n).</p>
+</div><a class="ref" href="#master">Read: Method 3: Master theorem</a></details></article><article class="question" id="analysis-t2" data-kind="mcq" data-marks="1" data-group="mcq" data-key="d"><h3>Question 2 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Solve T(n) = 8T(n/2) + n<sup>2</sup>.</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="analysis-t2" value="a"><span>(a) Θ(n<sup>2</sup>)</span></label><label class="opt"><input type="radio" name="analysis-t2" value="b"><span>(b) Θ(n<sup>2</sup> log n)</span></label><label class="opt"><input type="radio" name="analysis-t2" value="c"><span>(c) Θ(n<sup>4</sup>)</span></label><label class="opt"><input type="radio" name="analysis-t2" value="d"><span>(d) Θ(n<sup>3</sup>)</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (d) Θ(n<sup>3</sup>)</b></p><div class=""><p>n<sup>log<sub>2</sub> 8</sup> = n<sup>3</sup>. f(n) = n<sup>2</sup> is smaller by a power of n. Case 1: Θ(n<sup>3</sup>).</p>
+</div><a class="ref" href="#master">Read: Method 3: Master theorem</a></details></article><article class="question" id="analysis-t3" data-kind="mcq" data-marks="1" data-group="mcq" data-key="a"><h3>Question 3 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Solve T(n) = 2T(n/4) + √n.</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="analysis-t3" value="a"><span>(a) Θ(√n log n)</span></label><label class="opt"><input type="radio" name="analysis-t3" value="b"><span>(b) Θ(n log n)</span></label><label class="opt"><input type="radio" name="analysis-t3" value="c"><span>(c) Θ(n)</span></label><label class="opt"><input type="radio" name="analysis-t3" value="d"><span>(d) Θ(√n)</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (a) Θ(√n log n)</b></p><div class=""><p>log<sub>4</sub> 2 = 1/2, so n<sup>log<sub>4</sub> 2</sup> = √n = f(n). Case 2: Θ(√n log n).</p>
+</div><a class="ref" href="#master">Read: Method 3: Master theorem</a></details></article><article class="question" id="analysis-t4" data-kind="fill" data-marks="2" data-group="num" data-key="19"><h3>Question 4 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>T(1) = 1 and T(n) = 3T(n/2) + n. Compute T(4).</p>
+<div class="fill"><label for="analysis-t4-in">Your answer</label><input id="analysis-t4-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 19</b></p><div class=""><p>T(2) = 3·1 + 2 = 5. T(4) = 3·5 + 4 = 19.</p>
+</div><a class="ref" href="#recurrence">Read: What is a recurrence?</a></details></article><article class="question" id="analysis-t5" data-kind="fill" data-marks="2" data-group="num" data-key="256"><h3>Question 5 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>In the recursion tree of T(n) = 4T(n/2) + n with n = 32, what is the total work of level 3? (The root is level 0.)</p>
+<div class="fill"><label for="analysis-t5-in">Your answer</label><input id="analysis-t5-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 256</b></p><div class=""><p>4<sup>3</sup> = 64 nodes of size 32/8 = 4. 64 × 4 = 256.</p>
+</div><a class="ref" href="#recursion-tree">Read: Method 2: Recursion tree</a></details></article><article class="question" id="analysis-t6" data-kind="mcq" data-marks="1" data-group="mcq" data-key="c"><h3>Question 6 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>The levels of a recursion tree cost n, 2n, 4n, 8n, … What decides the total?</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="analysis-t6" value="a"><span>(a) the second level</span></label><label class="opt"><input type="radio" name="analysis-t6" value="b"><span>(b) every level equally</span></label><label class="opt"><input type="radio" name="analysis-t6" value="c"><span>(c) the leaves</span></label><label class="opt"><input type="radio" name="analysis-t6" value="d"><span>(d) the root</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (c) the leaves</b></p><div class=""><p>Each level is larger than all levels above it together. So the last level, the leaves, decides.</p>
+</div><a class="ref" href="#recursion-tree">Read: Method 2: Recursion tree</a></details></article><article class="question" id="analysis-t7" data-kind="mcq" data-marks="1" data-group="mcq" data-key="d"><h3>Question 7 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Which three parts does a proof with a loop invariant have?</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="analysis-t7" value="a"><span>(a) best case, worst case, average case</span></label><label class="opt"><input type="radio" name="analysis-t7" value="b"><span>(b) guess, induction, base case</span></label><label class="opt"><input type="radio" name="analysis-t7" value="c"><span>(c) input, output, finite</span></label><label class="opt"><input type="radio" name="analysis-t7" value="d"><span>(d) true before the first round, stays true in each round, gives the result at the end</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (d) true before the first round, stays true in each round, gives the result at the end</b></p><div class=""><p>CLRS calls them initialization, maintenance and termination.</p>
+</div><a class="ref" href="#invariant">Read: Is it correct? The loop invariant</a></details></article><article class="question" id="analysis-t8" data-kind="fill" data-marks="2" data-group="num" data-key="5"><h3>Question 8 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>How many comparisons A[j] &gt; key does insertion sort make for 1 2 3 5 4?</p>
+<div class="fill"><label for="analysis-t8-in">Your answer</label><input id="analysis-t8-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 5</b></p><div class=""><p>Keys 2, 3 and 5 need one comparison each. Key 4 is compared with 5 and with 3: two. 3 + 2 = 5.</p>
+</div><a class="ref" href="#insertion">Read: The time of insertion sort</a></details></article><article class="question" id="analysis-t9" data-kind="mcq" data-marks="1" data-group="mcq" data-key="c"><h3>Question 9 · Multiple choice · 1 mark <span class="q-state"></span></h3><pre tabindex="0"><code><span class="kw">int</span> g(<span class="kw">int</span> n)
+{
+    <span class="kw">if</span> (n == <span class="nu">0</span>)
+        <span class="kw">return</span> <span class="nu">0</span>;
+    <span class="kw">return</span> g(n - <span class="nu">1</span>) + g(n - <span class="nu">1</span>);
+}</code></pre>
+<p>What is the running time of this function?</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="analysis-t9" value="a"><span>(a) Θ(n<sup>2</sup>)</span></label><label class="opt"><input type="radio" name="analysis-t9" value="b"><span>(b) Θ(log n)</span></label><label class="opt"><input type="radio" name="analysis-t9" value="c"><span>(c) Θ(2<sup>n</sup>)</span></label><label class="opt"><input type="radio" name="analysis-t9" value="d"><span>(d) Θ(n)</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (c) Θ(2<sup>n</sup>)</b></p><div class=""><p>T(n) = 2T(n - 1) + 1. There are 2<sup>n+1</sup> - 1 calls.</p>
+</div><a class="ref" href="#recurrence">Read: What is a recurrence?</a></details></article><article class="question" id="analysis-t10" data-kind="mcq" data-marks="1" data-group="mcq" data-key="d"><h3>Question 10 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>The limit of f(n)/g(n) is 0. What is true?</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="analysis-t10" value="a"><span>(a) f is Ω(g), but f is not O(g)</span></label><label class="opt"><input type="radio" name="analysis-t10" value="b"><span>(b) f and g grow equally fast</span></label><label class="opt"><input type="radio" name="analysis-t10" value="c"><span>(c) f is Θ(g)</span></label><label class="opt"><input type="radio" name="analysis-t10" value="d"><span>(d) f is O(g), but f is not Ω(g)</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (d) f is O(g), but f is not Ω(g)</b></p><div class=""><p>The limit 0 means that f grows slower: f is o(g). So f is O(g). It is not Ω(g).</p>
+</div><a class="ref" href="#notation">Read: O, Omega, Theta</a></details></article><p class="test-note notice" role="status" style="background:none;padding:0"></p><button type="submit" class="primary big test-end">Finish the test</button><button type="button" class="big test-again" hidden>Do the test again</button></form></section><section class="panel" id="sheet" data-panel="sheet" aria-label=Summary><p class="no-print"><button type="button" class="print primary">Print this page</button> <a class="action" href="#learn">Back to the lesson</a></p><h2 id="summary">Analysis and Recurrences: one-page summary</h2><p><strong>Loop invariant:</strong> true at the start, stays true in each round, gives the result at the end.</p>
+<p><strong>Insertion sort:</strong> best n - 1 comparisons, Θ(n); worst n(n - 1)/2, Θ(n<sup>2</sup>); average Θ(n<sup>2</sup>); space O(1); stable. Moves = inversions.</p>
+<p><strong>Recurrences to know:</strong></p>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Recurrence</th>
+<th>Solution</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T(n/2) + 1</td>
+<td>Θ(log n)</td>
+<td>binary search</td>
+</tr>
+<tr>
+<td>T(n - 1) + 1</td>
+<td>Θ(n)</td>
+<td>factorial</td>
+</tr>
+<tr>
+<td>T(n - 1) + n</td>
+<td>Θ(n<sup>2</sup>)</td>
+<td>quicksort, worst case</td>
+</tr>
+<tr>
+<td>2T(n/2) + 1</td>
+<td>Θ(n)</td>
+<td>visit a tree, maximum by halves</td>
+</tr>
+<tr>
+<td>2T(n/2) + n</td>
+<td>Θ(n log n)</td>
+<td>merge sort</td>
+</tr>
+<tr>
+<td>7T(n/2) + n<sup>2</sup></td>
+<td>Θ(n<sup>log<sub>2</sub> 7</sup>)</td>
+<td>Strassen</td>
+</tr>
+<tr>
+<td>2T(n - 1) + 1</td>
+<td>Θ(2<sup>n</sup>)</td>
+<td>Tower of Hanoi</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Recursion tree:</strong> level i has a<sup>i</sup> nodes of size n/b<sup>i</sup>; there are log<sub>b</sub> n + 1 levels and n<sup>log<sub>b</sub> a</sup> leaves.</p>
+<p><strong>Master theorem:</strong> T(n) = aT(n/b) + f(n), a ≥ 1, b &gt; 1. Compare f(n) with n<sup>log<sub>b</sub> a</sup>.</p>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>f(n)</th>
+<th>T(n)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>smaller by a power of n</td>
+<td>Θ(n<sup>log<sub>b</sub> a</sup>)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Θ(n<sup>log<sub>b</sub> a</sup> log<sup>k</sup> n), k ≥ 0</td>
+<td>Θ(n<sup>log<sub>b</sub> a</sup> log<sup>k+1</sup> n)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>larger by a power of n, and a·f(n/b) ≤ c·f(n), c &lt; 1</td>
+<td>Θ(f(n))</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box warn"><b>Traps</b><ul>
+<li>Case 3 needs the regularity check.</li>
+<li>n/log n is not smaller than n <strong>by a power</strong>: the theorem does not work for 2T(n/2) + n/log n.</li>
+<li>Substitution must end with the same form and the same c. &quot;cn + n = O(n)&quot; is a wrong proof.</li>
+<li><code>f(n-1) + f(n-1)</code> is two calls: Θ(2<sup>n</sup>).</li>
+<li>T(√n): put n = 2<sup>m</sup>.</li>
+</ul>
+</div>
+</section><nav class="pager" aria-label="Other chapters"><span></span><a href="divide-and-conquer.html">Divide and Conquer →</a></nav><p class="footer">Array positions are counted from 0, as in C. The theory follows Cormen, Leiserson, Rivest and Stein, <i>Introduction to Algorithms</i>, 4th edition (CLRS). The text here is original.</p></main></body></html>

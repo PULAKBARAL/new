@@ -1,0 +1,1828 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>try{document.documentElement.dataset.theme=localStorage.getItem('dsa-theme')==='dark'?'dark':'light'}catch(e){}</script><noscript><style>details.answer[hidden],[data-panel][hidden]{display:block!important}</style></noscript><title>Recursion | DSA | Pulak’s Study Hub</title><meta name="description" content="Recursion in C: base case, call stack, factorial, Fibonacci, fast power, gcd, Tower of Hanoi and permutations, step by step, with programs and questions."><link rel="canonical" href="https://pulakbaral.github.io/home/DSA/Recursion.html"><meta property="og:title" content="Recursion | DSA | Pulak’s Study Hub"><meta property="og:description" content="Recursion in C: base case, call stack, factorial, Fibonacci, fast power, gcd, Tower of Hanoi and permutations, step by step, with programs and questions."><meta property="og:url" content="https://pulakbaral.github.io/home/DSA/Recursion.html"><meta name="theme-color" content="#116657"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/app.css?v=2146fad9"><link rel="stylesheet" href="assets/old.css?v=2146fad9"><script src="assets/trace.js?v=2146fad9" defer></script><script src="assets/algo-rec.js?v=2146fad9" defer></script><script src="assets/app.js?v=2146fad9" defer></script></head>
+<body data-chapter="recursion" data-name="Recursion" data-path="DSA/Recursion.html"><a class="skip" href="#main">Skip to the page text</a><header class="topbar"><div class="topline"><a class="brand" href="dsa.html">Pulak’s Study Hub</a><nav class="mainnav" aria-label="Main"><a href="dsa.html" aria-current="true">DSA</a><a href="../DAA/daa.html">DAA</a><a href="mixed-test.html">Mixed test</a><a href="revision.html">My revision</a></nav><details class="menu"><summary>Menu</summary><div class="menu-panel"><button type="button" id="theme">Dark screen</button><h2>Chapters: DSA</h2><a href="Introduction.html">Introduction and Complexity</a><a href="Arrays.html">Arrays</a><a href="Linked%20Lists.html">Linked Lists</a><a href="Stacks%20and%20Queues.html">Stacks and Queues</a><a href="Recursion.html" aria-current=page>Recursion</a><a href="Trees.html">Trees</a><a href="Graphs.html">Graphs</a><a href="Sorting%20Algorithms.html">Sorting</a><a href="Searching%20and%20Hashing.html">Searching and Hashing</a><h2>All chapters</h2><a href="compare.html">Compare all algorithms</a><a href="programs.html">All C programs</a><a href="course.html">Topics in your course</a><h2>Site</h2><a href="../index.html">All subjects</a></div></details></div></header>
+<main class="wrap" id="main" tabindex="-1"><p class="crumb"><a href="dsa.html">DSA home</a> / Chapter 5</p><h1>Recursion</h1><p class="meta">The call stack, base case, tail recursion, Tower of Hanoi</p><p class="meta"><span class="chapter-count">28 questions</span> · 4 C programs · <a href="#sheet">One-page summary</a></p><nav class="tabs" role="tablist" aria-label="Parts of this chapter"><button type="button" role="tab" id="tab-learn" data-tab="learn" aria-controls="learn" aria-selected="true">Learn</button><button type="button" role="tab" id="tab-trace" data-tab="trace" aria-controls="trace" aria-selected="false">Trace</button><button type="button" role="tab" id="tab-program" data-tab="program" aria-controls="program" aria-selected="false">C code</button><button type="button" role="tab" id="tab-practise" data-tab="practise" aria-controls="practise" aria-selected="false">Practise</button><button type="button" role="tab" id="tab-test" data-tab="test" aria-controls="test" aria-selected="false">Test</button></nav><section class="panel" id="learn" data-panel="learn" role=tabpanel aria-labelledby=tab-learn><div class="start"><h2 id="start-here">Start here</h2><p>After this chapter you can:</p>
+<ul>
+<li>write a recursive function with a correct base case</li>
+<li>draw the call stack and the tree of calls and say what a program prints</li>
+<li>find the number of calls and the depth of a recursion</li>
+<li>say when a loop is better</li>
+</ul>
+<p><strong>You need before:</strong> functions in C, <a href="Introduction.html#big-o">Big-O</a>, the idea of a <a href="Stacks%20and%20Queues.html#stack">stack</a>. <strong>Time:</strong> about 90 minutes for the lesson, 1 hour for the questions.</p>
+<div class="box"><b>What do Θ and O mean?</b><p><strong>Θ(1)</strong>: always the same few steps. <strong>Θ(n)</strong>: with two times more elements, about two times more steps. <strong>Θ(n<sup>2</sup>)</strong>: about four times more steps. <strong>O(n)</strong>: at most like Θ(n), perhaps fewer. <a href="Introduction.html#big-o">More about it</a></p>
+</div>
+</div><details class="toc" open><summary>In this lesson</summary><ol><li><a href="#what">What is recursion?</a></li><li><a href="#stack">What does the computer do?</a></li><li><a href="#order">Before or after the call?</a></li><li><a href="#gcd">Euclid: the greatest common divisor</a></li><li><a href="#power">Fast power</a></li><li><a href="#fib">Fibonacci: when recursion is slow</a></li><li><a href="#hanoi">Tower of Hanoi</a></li><li><a href="#permutations">All orders: permutations</a></li><li><a href="#kinds">Kinds of recursion</a></li><li><a href="#loop">Recursion or loop?</a></li></ol></details><h2 id="what">What is recursion?</h2>
+<p>You stand in a long line and want to know your place. You ask the person in front of you: &quot;What is your place?&quot; That person asks the next one, and so on. The first person knows the answer: &quot;I am number 1.&quot; Then the answers come back, and everyone adds 1.</p>
+<p>A function is <strong>recursive</strong> if it calls itself. It always has two parts:</p>
+<ol>
+<li><strong>Base case:</strong> a small problem with a known answer. No new call. (The first person in the line.)</li>
+<li><strong>Recursive case:</strong> make the problem smaller, call the same function, use its answer.</li>
+</ol>
+<div class="code-wrap"><button type=button class=copy>Copy</button><pre tabindex="0"><code><span class="kw">int</span> fact(<span class="kw">int</span> n)
+{
+    <span class="cm">/* base case */</span>
+    <span class="kw">if</span> (n == <span class="nu">0</span>)
+        <span class="kw">return</span> <span class="nu">1</span>;
+    <span class="cm">/* recursive case */</span>
+    <span class="kw">return</span> n * fact(n - <span class="nu">1</span>);
+}</code></pre></div>
+<div class="box"><b>How to write one</b><p>Do not think about all the calls. Ask only two questions. (1) What is the smallest problem? (2) If somebody gives me the answer for the smaller problem, how do I get my answer?</p>
+</div>
+<h2 id="stack">What does the computer do?</h2>
+<p>Each call gets its own place on the <strong>call stack</strong>: its parameters, its local variables and the point where it must go on later. This place is called a <strong>stack frame</strong>. The call that started last ends first.</p>
+<ol class="steps"><li><p>fact(4) is called. 4 is not 0, so it must calculate 4 · fact(3). It waits and calls fact(3).</p><div class="tv-stack" role="img" aria-label="Call stack, top first: fact(4): waits for fact(3)"><span class="tv-l">Call stack</span><span class=" top">fact(4): waits for fact(3) <small>top</small></span></div></li><li><p>fact(3) is called. 3 is not 0, so it must calculate 3 · fact(2). It waits and calls fact(2).</p><div class="tv-stack" role="img" aria-label="Call stack, top first: fact(3): waits for fact(2), fact(4): waits for fact(3)"><span class="tv-l">Call stack</span><span class=" top">fact(3): waits for fact(2) <small>top</small></span><span class="">fact(4): waits for fact(3)</span></div></li><li><p>fact(2) is called. 2 is not 0, so it must calculate 2 · fact(1). It waits and calls fact(1).</p><div class="tv-stack" role="img" aria-label="Call stack, top first: fact(2): waits for fact(1), fact(3): waits for fact(2), fact(4): waits for fact(3)"><span class="tv-l">Call stack</span><span class=" top">fact(2): waits for fact(1) <small>top</small></span><span class="">fact(3): waits for fact(2)</span><span class="">fact(4): waits for fact(3)</span></div></li><li><p>fact(1) is called. 1 is not 0, so it must calculate 1 · fact(0). It waits and calls fact(0).</p><div class="tv-stack" role="img" aria-label="Call stack, top first: fact(1): waits for fact(0), fact(2): waits for fact(1), fact(3): waits for fact(2), fact(4): waits for fact(3)"><span class="tv-l">Call stack</span><span class=" top">fact(1): waits for fact(0) <small>top</small></span><span class="">fact(2): waits for fact(1)</span><span class="">fact(3): waits for fact(2)</span><span class="">fact(4): waits for fact(3)</span></div></li><li><p>fact(0) is the base case. It returns 1 without a new call.</p><div class="tv-stack" role="img" aria-label="Call stack, top first: fact(0) = 1, fact(1): waits for fact(0), fact(2): waits for fact(1), fact(3): waits for fact(2), fact(4): waits for fact(3)"><span class="tv-l">Call stack</span><span class=" top">fact(0) = 1 <small>top</small></span><span class="">fact(1): waits for fact(0)</span><span class="">fact(2): waits for fact(1)</span><span class="">fact(3): waits for fact(2)</span><span class="">fact(4): waits for fact(3)</span></div></li><li><p>fact(0) is finished and gives 1. Now fact(1) can calculate 1 · 1 = 1.</p><div class="tv-stack" role="img" aria-label="Call stack, top first: fact(1) = 1 · 1 = 1, fact(2): waits for fact(1), fact(3): waits for fact(2), fact(4): waits for fact(3)"><span class="tv-l">Call stack</span><span class=" top">fact(1) = 1 · 1 = 1 <small>top</small></span><span class="">fact(2): waits for fact(1)</span><span class="">fact(3): waits for fact(2)</span><span class="">fact(4): waits for fact(3)</span></div></li><li><p>fact(1) is finished and gives 1. Now fact(2) can calculate 2 · 1 = 2.</p><div class="tv-stack" role="img" aria-label="Call stack, top first: fact(2) = 2 · 1 = 2, fact(3): waits for fact(2), fact(4): waits for fact(3)"><span class="tv-l">Call stack</span><span class=" top">fact(2) = 2 · 1 = 2 <small>top</small></span><span class="">fact(3): waits for fact(2)</span><span class="">fact(4): waits for fact(3)</span></div></li><li><p>fact(2) is finished and gives 2. Now fact(3) can calculate 3 · 2 = 6.</p><div class="tv-stack" role="img" aria-label="Call stack, top first: fact(3) = 3 · 2 = 6, fact(4): waits for fact(3)"><span class="tv-l">Call stack</span><span class=" top">fact(3) = 3 · 2 = 6 <small>top</small></span><span class="">fact(4): waits for fact(3)</span></div></li><li><p>fact(3) is finished and gives 6. Now fact(4) can calculate 4 · 6 = 24.</p><div class="tv-stack" role="img" aria-label="Call stack, top first: fact(4) = 4 · 6 = 24"><span class="tv-l">Call stack</span><span class=" top">fact(4) = 4 · 6 = 24 <small>top</small></span></div></li><li><p>All calls are finished. The result is 24. At most 5 calls were on the stack at the same time.</p><div class="tv-stack" role="img" aria-label="Call stack, top first: empty"><span class="tv-l">Call stack</span><span class="none">empty</span></div></li></ol>
+<p>fact(n) needs n + 1 calls and n + 1 frames at the same time. So the time is Θ(n) and the extra memory is Θ(n). A loop needs only Θ(1) memory.</p>
+<div class="box warn"><b>No base case</b><p>Without a base case, or if the problem does not get smaller, the calls never end. The stack becomes full and the program crashes (<strong>stack overflow</strong>). fact(-1) with the function above never reaches 0.</p>
+</div>
+<h2 id="order">Before or after the call?</h2>
+<p>The place of a statement decides <strong>when</strong> it runs.</p>
+<div class="code-wrap"><button type=button class=copy>Copy</button><pre tabindex="0"><code><span class="kw">void</span> down(<span class="kw">int</span> n)
+{
+    <span class="kw">if</span> (n &gt; <span class="nu">0</span>) {
+        printf(<span class="st">"%d "</span>, n);
+        down(n - <span class="nu">1</span>);
+    }
+}
+<span class="kw">void</span> up(<span class="kw">int</span> n)
+{
+    <span class="kw">if</span> (n &gt; <span class="nu">0</span>) {
+        up(n - <span class="nu">1</span>);
+        printf(<span class="st">"%d "</span>, n);
+    }
+}</code></pre></div>
+<p>down(3) prints 3 2 1: print first, then call. up(3) prints 1 2 3: first all the calls, and the prints happen on the way back.</p>
+<h2 id="gcd">Euclid: the greatest common divisor</h2>
+<p>The <strong>gcd</strong> (greatest common divisor) of a and b is the largest number that divides both. A number that divides a and b also divides the rest a mod b. So gcd(a, b) = gcd(b, a mod b), and gcd(a, 0) = a.</p>
+<ol class="steps"><li><p>gcd(84, 30): 84 = 2 · 30 + 24. Call gcd(30, 24).</p><div class="tv-tab tight" tabindex="0" role="group" aria-label="Calls"><table><caption>Calls</caption><thead><tr><th scope="col">a</th><th scope="col">b</th><th scope="col">a mod b</th></tr></thead><tbody><tr><td class="cur">84</td><td class="cur">30</td><td class="cur">24</td></tr></tbody></table></div></li><li><p>gcd(30, 24): 30 = 1 · 24 + 6. Call gcd(24, 6).</p><div class="tv-tab tight" tabindex="0" role="group" aria-label="Calls"><table><caption>Calls</caption><thead><tr><th scope="col">a</th><th scope="col">b</th><th scope="col">a mod b</th></tr></thead><tbody><tr><td class="">84</td><td class="">30</td><td class="">24</td></tr><tr><td class="cur">30</td><td class="cur">24</td><td class="cur">6</td></tr></tbody></table></div></li><li><p>gcd(24, 6): 24 = 4 · 6 + 0. Call gcd(6, 0).</p><div class="tv-tab tight" tabindex="0" role="group" aria-label="Calls"><table><caption>Calls</caption><thead><tr><th scope="col">a</th><th scope="col">b</th><th scope="col">a mod b</th></tr></thead><tbody><tr><td class="">84</td><td class="">30</td><td class="">24</td></tr><tr><td class="">30</td><td class="">24</td><td class="">6</td></tr><tr><td class="cur">24</td><td class="cur">6</td><td class="cur">0</td></tr></tbody></table></div></li><li><p>gcd(6, 0): the base case. The result is 6. It needed 3 divisions.</p><div class="tv-tab tight" tabindex="0" role="group" aria-label="Calls"><table><caption>Calls</caption><thead><tr><th scope="col">a</th><th scope="col">b</th><th scope="col">a mod b</th></tr></thead><tbody><tr><td class="">84</td><td class="">30</td><td class="">24</td></tr><tr><td class="">30</td><td class="">24</td><td class="">6</td></tr><tr><td class="">24</td><td class="">6</td><td class="">0</td></tr><tr><td class="cur">6</td><td class="cur">0</td><td class="cur">-</td></tr></tbody></table></div></li></ol>
+<p>If a ≥ b, then after every two calls the first number is less than half as large. (If a &lt; b, the first call only exchanges the two numbers.) So there are O(log min(a, b)) calls.</p>
+<h2 id="power">Fast power</h2>
+<p>x<sup>13</sup> with a loop needs 12 multiplications. But x<sup>12</sup> = x<sup>6</sup> · x<sup>6</sup>: we calculate x<sup>6</sup> only once and square it.</p>
+<ul>
+<li>n even: x<sup>n</sup> = (x<sup>n/2</sup>)<sup>2</sup></li>
+<li>n odd: x<sup>n</sup> = (x<sup>(n-1)/2</sup>)<sup>2</sup> · x</li>
+<li>x<sup>0</sup> = 1</li>
+</ul>
+<ol class="steps"><li><p>13 is odd: 3^13 = 3^6 · 3^6 · 3. Calculate the half only once.</p><div class="tv-stack" role="img" aria-label="Call stack, top first: power(3, 13)"><span class="tv-l">Call stack</span><span class=" top">power(3, 13) <small>top</small></span></div></li><li><p>6 is even: 3^6 = 3^3 · 3^3. Calculate the half only once.</p><div class="tv-stack" role="img" aria-label="Call stack, top first: power(3, 6), power(3, 13)"><span class="tv-l">Call stack</span><span class=" top">power(3, 6) <small>top</small></span><span class="">power(3, 13)</span></div></li><li><p>3 is odd: 3^3 = 3^1 · 3^1 · 3. Calculate the half only once.</p><div class="tv-stack" role="img" aria-label="Call stack, top first: power(3, 3), power(3, 6), power(3, 13)"><span class="tv-l">Call stack</span><span class=" top">power(3, 3) <small>top</small></span><span class="">power(3, 6)</span><span class="">power(3, 13)</span></div></li><li><p>1 is odd: 3^1 = 3^0 · 3^0 · 3. Calculate the half only once.</p><div class="tv-stack" role="img" aria-label="Call stack, top first: power(3, 1), power(3, 3), power(3, 6), power(3, 13)"><span class="tv-l">Call stack</span><span class=" top">power(3, 1) <small>top</small></span><span class="">power(3, 3)</span><span class="">power(3, 6)</span><span class="">power(3, 13)</span></div></li><li><p>power(3, 0) is the base case: 1.</p><div class="tv-stack" role="img" aria-label="Call stack, top first: power(3, 0) = 1, power(3, 1), power(3, 3), power(3, 6), power(3, 13)"><span class="tv-l">Call stack</span><span class=" top">power(3, 0) = 1 <small>top</small></span><span class="">power(3, 1)</span><span class="">power(3, 3)</span><span class="">power(3, 6)</span><span class="">power(3, 13)</span></div></li><li><p>Back in power(3, 1): 1 · 1 · 3 = 3.</p><div class="tv-stack" role="img" aria-label="Call stack, top first: power(3, 1) = 3, power(3, 3), power(3, 6), power(3, 13)"><span class="tv-l">Call stack</span><span class=" top">power(3, 1) = 3 <small>top</small></span><span class="">power(3, 3)</span><span class="">power(3, 6)</span><span class="">power(3, 13)</span></div></li><li><p>Back in power(3, 3): 3 · 3 · 3 = 27.</p><div class="tv-stack" role="img" aria-label="Call stack, top first: power(3, 3) = 27, power(3, 6), power(3, 13)"><span class="tv-l">Call stack</span><span class=" top">power(3, 3) = 27 <small>top</small></span><span class="">power(3, 6)</span><span class="">power(3, 13)</span></div></li><li><p>Back in power(3, 6): 27 · 27 = 729.</p><div class="tv-stack" role="img" aria-label="Call stack, top first: power(3, 6) = 729, power(3, 13)"><span class="tv-l">Call stack</span><span class=" top">power(3, 6) = 729 <small>top</small></span><span class="">power(3, 13)</span></div></li><li><p>Back in power(3, 13): 729 · 729 · 3 = 1594323.</p><div class="tv-stack" role="img" aria-label="Call stack, top first: power(3, 13) = 1594323"><span class="tv-l">Call stack</span><span class=" top">power(3, 13) = 1594323 <small>top</small></span></div></li><li><p>The result is 1594323. Fast power: 7 multiplications. A simple loop: 12.</p><div class="tv-stack" role="img" aria-label="Call stack, top first: empty"><span class="tv-l">Call stack</span><span class="none">empty</span></div></li></ol>
+<p>n is halved each time: Θ(log n) multiplications. The function must call itself <strong>only once</strong> and save the result. Two calls would give Θ(n) again.</p>
+<h2 id="fib">Fibonacci: when recursion is slow</h2>
+<p>f(0) = 0, f(1) = 1, f(n) = f(n - 1) + f(n - 2): 0, 1, 1, 2, 3, 5, 8, 13, …</p>
+<ol class="steps"><li><p>Call number 1: f(4) needs f(3) and f(2).</p><div class="tv-svg"><svg viewBox="0 0 306 224" role="img" aria-label="Calls: f(4) (f(3) (f(2) (f(1), f(0)), f(1)), f(2) (f(1), f(0)))" style="max-width:352px;min-width:257px"><line class="te " x1="62.4" y1="138" x2="32.2" y2="196"/><line class="te " x1="62.4" y1="138" x2="92.6" y2="196"/><line class="te " x1="107.7" y1="80" x2="62.4" y2="138"/><line class="te " x1="107.7" y1="80" x2="153" y2="138"/><line class="te " x1="243.6" y1="80" x2="213.39999999999998" y2="138"/><line class="te " x1="243.6" y1="80" x2="273.8" y2="138"/><line class="te " x1="175.65" y1="22" x2="107.7" y2="80"/><line class="te " x1="175.65" y1="22" x2="243.6" y2="80"/><g class="tn off"><rect x="8.000000000000004" y="181" width="48.4" height="30" rx="15"/><text x="32.2" y="201">f(1)</text></g><g class="tn off"><rect x="68.39999999999999" y="181" width="48.4" height="30" rx="15"/><text x="92.6" y="201">f(0)</text></g><g class="tn off"><rect x="38.2" y="123" width="48.4" height="30" rx="15"/><text x="62.4" y="143">f(2)</text></g><g class="tn off"><rect x="128.8" y="123" width="48.4" height="30" rx="15"/><text x="153" y="143">f(1)</text></g><g class="tn off"><rect x="83.5" y="65" width="48.4" height="30" rx="15"/><text x="107.7" y="85">f(3)</text></g><g class="tn off"><rect x="189.2" y="123" width="48.4" height="30" rx="15"/><text x="213.39999999999998" y="143">f(1)</text></g><g class="tn off"><rect x="249.60000000000002" y="123" width="48.4" height="30" rx="15"/><text x="273.8" y="143">f(0)</text></g><g class="tn off"><rect x="219.4" y="65" width="48.4" height="30" rx="15"/><text x="243.6" y="85">f(2)</text></g><g class="tn cur"><rect x="151.45000000000002" y="7" width="48.4" height="30" rx="15"/><text x="175.65" y="27">f(4)</text></g></svg></div></li><li><p>Call number 2: f(3) needs f(2) and f(1).</p><div class="tv-svg"><svg viewBox="0 0 306 224" role="img" aria-label="Calls: f(4) (f(3) (f(2) (f(1), f(0)), f(1)), f(2) (f(1), f(0)))" style="max-width:352px;min-width:257px"><line class="te " x1="62.4" y1="138" x2="32.2" y2="196"/><line class="te " x1="62.4" y1="138" x2="92.6" y2="196"/><line class="te " x1="107.7" y1="80" x2="62.4" y2="138"/><line class="te " x1="107.7" y1="80" x2="153" y2="138"/><line class="te " x1="243.6" y1="80" x2="213.39999999999998" y2="138"/><line class="te " x1="243.6" y1="80" x2="273.8" y2="138"/><line class="te " x1="175.65" y1="22" x2="107.7" y2="80"/><line class="te " x1="175.65" y1="22" x2="243.6" y2="80"/><g class="tn off"><rect x="8.000000000000004" y="181" width="48.4" height="30" rx="15"/><text x="32.2" y="201">f(1)</text></g><g class="tn off"><rect x="68.39999999999999" y="181" width="48.4" height="30" rx="15"/><text x="92.6" y="201">f(0)</text></g><g class="tn off"><rect x="38.2" y="123" width="48.4" height="30" rx="15"/><text x="62.4" y="143">f(2)</text></g><g class="tn off"><rect x="128.8" y="123" width="48.4" height="30" rx="15"/><text x="153" y="143">f(1)</text></g><g class="tn cur"><rect x="83.5" y="65" width="48.4" height="30" rx="15"/><text x="107.7" y="85">f(3)</text></g><g class="tn off"><rect x="189.2" y="123" width="48.4" height="30" rx="15"/><text x="213.39999999999998" y="143">f(1)</text></g><g class="tn off"><rect x="249.60000000000002" y="123" width="48.4" height="30" rx="15"/><text x="273.8" y="143">f(0)</text></g><g class="tn off"><rect x="219.4" y="65" width="48.4" height="30" rx="15"/><text x="243.6" y="85">f(2)</text></g><g class="tn cur"><rect x="151.45000000000002" y="7" width="48.4" height="30" rx="15"/><text x="175.65" y="27">f(4)</text></g></svg></div></li><li><p>Call number 3: f(2) needs f(1) and f(0).</p><div class="tv-svg"><svg viewBox="0 0 306 224" role="img" aria-label="Calls: f(4) (f(3) (f(2) (f(1), f(0)), f(1)), f(2) (f(1), f(0)))" style="max-width:352px;min-width:257px"><line class="te " x1="62.4" y1="138" x2="32.2" y2="196"/><line class="te " x1="62.4" y1="138" x2="92.6" y2="196"/><line class="te " x1="107.7" y1="80" x2="62.4" y2="138"/><line class="te " x1="107.7" y1="80" x2="153" y2="138"/><line class="te " x1="243.6" y1="80" x2="213.39999999999998" y2="138"/><line class="te " x1="243.6" y1="80" x2="273.8" y2="138"/><line class="te " x1="175.65" y1="22" x2="107.7" y2="80"/><line class="te " x1="175.65" y1="22" x2="243.6" y2="80"/><g class="tn off"><rect x="8.000000000000004" y="181" width="48.4" height="30" rx="15"/><text x="32.2" y="201">f(1)</text></g><g class="tn off"><rect x="68.39999999999999" y="181" width="48.4" height="30" rx="15"/><text x="92.6" y="201">f(0)</text></g><g class="tn cur"><rect x="38.2" y="123" width="48.4" height="30" rx="15"/><text x="62.4" y="143">f(2)</text></g><g class="tn off"><rect x="128.8" y="123" width="48.4" height="30" rx="15"/><text x="153" y="143">f(1)</text></g><g class="tn cur"><rect x="83.5" y="65" width="48.4" height="30" rx="15"/><text x="107.7" y="85">f(3)</text></g><g class="tn off"><rect x="189.2" y="123" width="48.4" height="30" rx="15"/><text x="213.39999999999998" y="143">f(1)</text></g><g class="tn off"><rect x="249.60000000000002" y="123" width="48.4" height="30" rx="15"/><text x="273.8" y="143">f(0)</text></g><g class="tn off"><rect x="219.4" y="65" width="48.4" height="30" rx="15"/><text x="243.6" y="85">f(2)</text></g><g class="tn cur"><rect x="151.45000000000002" y="7" width="48.4" height="30" rx="15"/><text x="175.65" y="27">f(4)</text></g></svg></div></li></ol>
+<p>The next calls are f(1), f(0) and f(1). They are base cases. Then f(4) needs f(2) once more:</p>
+<p class="given"><b>Example.</b> n: 4</p><p class="left-out">Some steps are left out here. You see all steps under <a href="#trace">Trace</a>.</p><ol class="steps"><li><p>Call number 7: f(2) needs f(1) and f(0). It was already calculated before!</p><div class="tv-svg"><svg viewBox="0 0 306 238" role="img" aria-label="Calls: f(4) (f(3) (f(2) (f(1), f(0)), f(1)), f(2) (f(1), f(0)))" style="max-width:352px;min-width:257px"><line class="te " x1="62.4" y1="138" x2="32.2" y2="196"/><line class="te " x1="62.4" y1="138" x2="92.6" y2="196"/><line class="te " x1="107.7" y1="80" x2="62.4" y2="138"/><line class="te " x1="107.7" y1="80" x2="153" y2="138"/><line class="te " x1="243.6" y1="80" x2="213.39999999999998" y2="138"/><line class="te " x1="243.6" y1="80" x2="273.8" y2="138"/><line class="te " x1="175.65" y1="22" x2="107.7" y2="80"/><line class="te " x1="175.65" y1="22" x2="243.6" y2="80"/><g class="tn done"><rect x="8.000000000000004" y="181" width="48.4" height="30" rx="15"/><text x="32.2" y="201">f(1)</text><text class="note" x="32.2" y="224">1</text></g><g class="tn done"><rect x="68.39999999999999" y="181" width="48.4" height="30" rx="15"/><text x="92.6" y="201">f(0)</text><text class="note" x="92.6" y="224">0</text></g><g class="tn done"><rect x="38.2" y="123" width="48.4" height="30" rx="15"/><text x="62.4" y="143">f(2)</text><text class="note" x="62.4" y="166">1</text></g><g class="tn done"><rect x="128.8" y="123" width="48.4" height="30" rx="15"/><text x="153" y="143">f(1)</text><text class="note" x="153" y="166">1</text></g><g class="tn done"><rect x="83.5" y="65" width="48.4" height="30" rx="15"/><text x="107.7" y="85">f(3)</text><text class="note" x="107.7" y="108">2</text></g><g class="tn off"><rect x="189.2" y="123" width="48.4" height="30" rx="15"/><text x="213.39999999999998" y="143">f(1)</text></g><g class="tn off"><rect x="249.60000000000002" y="123" width="48.4" height="30" rx="15"/><text x="273.8" y="143">f(0)</text></g><g class="tn cur"><rect x="219.4" y="65" width="48.4" height="30" rx="15"/><text x="243.6" y="85">f(2)</text></g><g class="tn cur"><rect x="151.45000000000002" y="7" width="48.4" height="30" rx="15"/><text x="175.65" y="27">f(4)</text></g></svg></div></li><li><p>f(1) is a base case: 1.</p><div class="tv-svg"><svg viewBox="0 0 306 238" role="img" aria-label="Calls: f(4) (f(3) (f(2) (f(1), f(0)), f(1)), f(2) (f(1), f(0)))" style="max-width:352px;min-width:257px"><line class="te " x1="62.4" y1="138" x2="32.2" y2="196"/><line class="te " x1="62.4" y1="138" x2="92.6" y2="196"/><line class="te " x1="107.7" y1="80" x2="62.4" y2="138"/><line class="te " x1="107.7" y1="80" x2="153" y2="138"/><line class="te " x1="243.6" y1="80" x2="213.39999999999998" y2="138"/><line class="te " x1="243.6" y1="80" x2="273.8" y2="138"/><line class="te " x1="175.65" y1="22" x2="107.7" y2="80"/><line class="te " x1="175.65" y1="22" x2="243.6" y2="80"/><g class="tn done"><rect x="8.000000000000004" y="181" width="48.4" height="30" rx="15"/><text x="32.2" y="201">f(1)</text><text class="note" x="32.2" y="224">1</text></g><g class="tn done"><rect x="68.39999999999999" y="181" width="48.4" height="30" rx="15"/><text x="92.6" y="201">f(0)</text><text class="note" x="92.6" y="224">0</text></g><g class="tn done"><rect x="38.2" y="123" width="48.4" height="30" rx="15"/><text x="62.4" y="143">f(2)</text><text class="note" x="62.4" y="166">1</text></g><g class="tn done"><rect x="128.8" y="123" width="48.4" height="30" rx="15"/><text x="153" y="143">f(1)</text><text class="note" x="153" y="166">1</text></g><g class="tn done"><rect x="83.5" y="65" width="48.4" height="30" rx="15"/><text x="107.7" y="85">f(3)</text><text class="note" x="107.7" y="108">2</text></g><g class="tn done"><rect x="189.2" y="123" width="48.4" height="30" rx="15"/><text x="213.39999999999998" y="143">f(1)</text><text class="note" x="213.39999999999998" y="166">1</text></g><g class="tn off"><rect x="249.60000000000002" y="123" width="48.4" height="30" rx="15"/><text x="273.8" y="143">f(0)</text></g><g class="tn cur"><rect x="219.4" y="65" width="48.4" height="30" rx="15"/><text x="243.6" y="85">f(2)</text></g><g class="tn cur"><rect x="151.45000000000002" y="7" width="48.4" height="30" rx="15"/><text x="175.65" y="27">f(4)</text></g></svg></div></li><li><p>f(4) = 3. This needed 9 calls. Many values were calculated more than once.</p><div class="tv-svg"><svg viewBox="0 0 306 238" role="img" aria-label="Calls: f(4) (f(3) (f(2) (f(1), f(0)), f(1)), f(2) (f(1), f(0)))" style="max-width:352px;min-width:257px"><line class="te " x1="62.4" y1="138" x2="32.2" y2="196"/><line class="te " x1="62.4" y1="138" x2="92.6" y2="196"/><line class="te " x1="107.7" y1="80" x2="62.4" y2="138"/><line class="te " x1="107.7" y1="80" x2="153" y2="138"/><line class="te " x1="243.6" y1="80" x2="213.39999999999998" y2="138"/><line class="te " x1="243.6" y1="80" x2="273.8" y2="138"/><line class="te " x1="175.65" y1="22" x2="107.7" y2="80"/><line class="te " x1="175.65" y1="22" x2="243.6" y2="80"/><g class="tn done"><rect x="8.000000000000004" y="181" width="48.4" height="30" rx="15"/><text x="32.2" y="201">f(1)</text><text class="note" x="32.2" y="224">1</text></g><g class="tn done"><rect x="68.39999999999999" y="181" width="48.4" height="30" rx="15"/><text x="92.6" y="201">f(0)</text><text class="note" x="92.6" y="224">0</text></g><g class="tn done"><rect x="38.2" y="123" width="48.4" height="30" rx="15"/><text x="62.4" y="143">f(2)</text><text class="note" x="62.4" y="166">1</text></g><g class="tn done"><rect x="128.8" y="123" width="48.4" height="30" rx="15"/><text x="153" y="143">f(1)</text><text class="note" x="153" y="166">1</text></g><g class="tn done"><rect x="83.5" y="65" width="48.4" height="30" rx="15"/><text x="107.7" y="85">f(3)</text><text class="note" x="107.7" y="108">2</text></g><g class="tn done"><rect x="189.2" y="123" width="48.4" height="30" rx="15"/><text x="213.39999999999998" y="143">f(1)</text><text class="note" x="213.39999999999998" y="166">1</text></g><g class="tn done"><rect x="249.60000000000002" y="123" width="48.4" height="30" rx="15"/><text x="273.8" y="143">f(0)</text><text class="note" x="273.8" y="166">0</text></g><g class="tn done"><rect x="219.4" y="65" width="48.4" height="30" rx="15"/><text x="243.6" y="85">f(2)</text><text class="note" x="243.6" y="108">1</text></g><g class="tn done"><rect x="151.45000000000002" y="7" width="48.4" height="30" rx="15"/><text x="175.65" y="27">f(4)</text><text class="note" x="175.65" y="50">3</text></g></svg></div></li></ol>
+<p>f(2) is calculated two times, and it gets much worse for large n. The number of calls is 2 · f(n + 1) - 1. For n = 30 that is 2692537 calls. It grows like 1.618<sup>n</sup>.</p>
+<p>The <strong>depth</strong> is only n, because one branch is finished before the next one starts. So the memory is Θ(n), not Θ(2<sup>n</sup>).</p>
+<div class="box"><b>Repair it</b><p>Save each value the first time you calculate it (<strong>memoization</strong>), or use a loop from 0 to n. Both need Θ(n) time. This is the first step to <a href="../DAA/dynamic-programming.html">dynamic programming</a>.</p>
+</div>
+<h2 id="hanoi">Tower of Hanoi</h2>
+<p>Three rods, n discs on rod A, the largest at the bottom. Move all discs to rod C. Move one disc at a time, never put a larger disc on a smaller one.</p>
+<p>Think with the two questions. Smallest problem: 0 discs, nothing to do. If somebody can move n - 1 discs:</p>
+<ol>
+<li>move n - 1 discs from A to B</li>
+<li>move the largest disc from A to C</li>
+<li>move n - 1 discs from B to C</li>
+</ol>
+<ol class="steps"><li><p>All 3 discs are on rod A. The number is the size. They must go to rod C. Never put a larger disc on a smaller one.</p><div class="tv-stack" role="img" aria-label="Rod A, top first: 1, 2, 3"><span class="tv-l">Rod A</span><span class=" top">1 <small>top</small></span><span class="">2</span><span class="">3</span></div><div class="tv-stack" role="img" aria-label="Rod B, top first: empty"><span class="tv-l">Rod B</span><span class="none">empty</span></div><div class="tv-stack" role="img" aria-label="Rod C, top first: empty"><span class="tv-l">Rod C</span><span class="none">empty</span></div></li><li><p>Move 1: disc 1 from A to C.</p><div class="tv-stack" role="img" aria-label="Rod A, top first: 2, 3"><span class="tv-l">Rod A</span><span class=" top">2 <small>top</small></span><span class="">3</span></div><div class="tv-stack" role="img" aria-label="Rod B, top first: empty"><span class="tv-l">Rod B</span><span class="none">empty</span></div><div class="tv-stack" role="img" aria-label="Rod C, top first: 1"><span class="tv-l">Rod C</span><span class="cur top">1 <small>top</small></span></div></li><li><p>Move 2: disc 2 from A to B.</p><div class="tv-stack" role="img" aria-label="Rod A, top first: 3"><span class="tv-l">Rod A</span><span class=" top">3 <small>top</small></span></div><div class="tv-stack" role="img" aria-label="Rod B, top first: 2"><span class="tv-l">Rod B</span><span class="cur top">2 <small>top</small></span></div><div class="tv-stack" role="img" aria-label="Rod C, top first: 1"><span class="tv-l">Rod C</span><span class=" top">1 <small>top</small></span></div></li><li><p>Move 3: disc 1 from C to B.</p><div class="tv-stack" role="img" aria-label="Rod A, top first: 3"><span class="tv-l">Rod A</span><span class=" top">3 <small>top</small></span></div><div class="tv-stack" role="img" aria-label="Rod B, top first: 1, 2"><span class="tv-l">Rod B</span><span class="cur top">1 <small>top</small></span><span class="">2</span></div><div class="tv-stack" role="img" aria-label="Rod C, top first: empty"><span class="tv-l">Rod C</span><span class="none">empty</span></div></li><li><p>Move 4: disc 3 from A to C. This is the largest disc, it moves only once.</p><div class="tv-stack" role="img" aria-label="Rod A, top first: empty"><span class="tv-l">Rod A</span><span class="none">empty</span></div><div class="tv-stack" role="img" aria-label="Rod B, top first: 1, 2"><span class="tv-l">Rod B</span><span class=" top">1 <small>top</small></span><span class="">2</span></div><div class="tv-stack" role="img" aria-label="Rod C, top first: 3"><span class="tv-l">Rod C</span><span class="cur top">3 <small>top</small></span></div></li><li><p>Move 5: disc 1 from B to A.</p><div class="tv-stack" role="img" aria-label="Rod A, top first: 1"><span class="tv-l">Rod A</span><span class="cur top">1 <small>top</small></span></div><div class="tv-stack" role="img" aria-label="Rod B, top first: 2"><span class="tv-l">Rod B</span><span class=" top">2 <small>top</small></span></div><div class="tv-stack" role="img" aria-label="Rod C, top first: 3"><span class="tv-l">Rod C</span><span class=" top">3 <small>top</small></span></div></li><li><p>Move 6: disc 2 from B to C.</p><div class="tv-stack" role="img" aria-label="Rod A, top first: 1"><span class="tv-l">Rod A</span><span class=" top">1 <small>top</small></span></div><div class="tv-stack" role="img" aria-label="Rod B, top first: empty"><span class="tv-l">Rod B</span><span class="none">empty</span></div><div class="tv-stack" role="img" aria-label="Rod C, top first: 2, 3"><span class="tv-l">Rod C</span><span class="cur top">2 <small>top</small></span><span class="">3</span></div></li><li><p>Move 7: disc 1 from A to C.</p><div class="tv-stack" role="img" aria-label="Rod A, top first: empty"><span class="tv-l">Rod A</span><span class="none">empty</span></div><div class="tv-stack" role="img" aria-label="Rod B, top first: empty"><span class="tv-l">Rod B</span><span class="none">empty</span></div><div class="tv-stack" role="img" aria-label="Rod C, top first: 1, 2, 3"><span class="tv-l">Rod C</span><span class="cur top">1 <small>top</small></span><span class="">2</span><span class="">3</span></div></li><li><p>Done with 7 moves: 2^3 - 1 = 7.</p><div class="tv-stack" role="img" aria-label="Rod A, top first: empty"><span class="tv-l">Rod A</span><span class="none">empty</span></div><div class="tv-stack" role="img" aria-label="Rod B, top first: empty"><span class="tv-l">Rod B</span><span class="none">empty</span></div><div class="tv-stack" role="img" aria-label="Rod C, top first: 1, 2, 3"><span class="tv-l">Rod C</span><span class=" top">1 <small>top</small></span><span class="">2</span><span class="">3</span></div></li></ol>
+<p>T(n) = 2T(n - 1) + 1, T(0) = 0. So 1, 3, 7, 15, …: <strong>T(n) = 2<sup>n</sup> - 1</strong>. No other method needs fewer moves.</p>
+<div class="box"><b>Why 2^n - 1, and why not fewer</b><p><strong>The sum.</strong> T(n) + 1 = 2T(n - 1) + 2 = 2 · (T(n - 1) + 1). So T(n) + 1 becomes two times as large with each disc, and T(0) + 1 = 1. This gives T(n) + 1 = 2<sup>n</sup>.</p>
+<p><strong>Not fewer.</strong> The largest disc must move at least once. At this moment all n - 1 other discs must be together on the third rod. Bringing them there needs at least T(n - 1) moves, and afterwards bringing them on top of the largest disc needs T(n - 1) moves again.</p>
+</div>
+<h2 id="permutations">All orders: permutations</h2>
+<p>Put each letter at place 0 once, then find all orders of the rest. After each try, go back to the old order. k is the place that we fill now.</p>
+<figure><div class="tv-arr" role="img" aria-label="A, B, C"><span class="tv-cells"><span class="tv-c done"><small>0</small><b>A</b><i></i></span><span class="tv-c cur"><small>1</small><b>B</b><i></i></span><span class="tv-c "><small>2</small><b>C</b><i>k</i></span></span></div><p class="tv-text">Printed: nothing</p><figcaption>Place 0 and place 1 are fixed. Only one letter is left.</figcaption></figure>
+<p>n letters have n! = 1 · 2 · … · n orders. This &quot;try, go on, take back&quot; is the idea of <a href="../DAA/backtracking.html">backtracking</a>.</p>
+<h2 id="kinds">Kinds of recursion</h2>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>linear</td>
+<td>one call to itself</td>
+<td>factorial</td>
+</tr>
+<tr>
+<td>binary</td>
+<td>two calls</td>
+<td>Fibonacci, merge sort, Hanoi</td>
+</tr>
+<tr>
+<td>tail</td>
+<td>the call is the very last action</td>
+<td>gcd</td>
+</tr>
+<tr>
+<td>indirect (mutual)</td>
+<td>f calls g, g calls f</td>
+<td>even and odd</td>
+</tr>
+<tr>
+<td>nested</td>
+<td>the parameter of the call is itself a call</td>
+<td>f(f(n + 11)): first the inner call, then the outer call with its result</td>
+</tr>
+</tbody>
+</table></div>
+<p>In <strong>tail recursion</strong> nothing is left to do after the call. So it can be changed into a loop very easily, and many compilers do this themselves. fact is not tail recursive: after the call it still has to multiply.</p>
+<h2 id="loop">Recursion or loop?</h2>
+<div class="scroll" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Recursion</th>
+<th>Loop</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>short and close to the definition</td>
+<td>often longer</td>
+</tr>
+<tr>
+<td>needs a stack frame for each open call</td>
+<td>Θ(1) extra memory</td>
+</tr>
+<tr>
+<td>each call costs some time</td>
+<td>faster by a constant factor</td>
+</tr>
+<tr>
+<td>very good for trees, Hanoi, divide and conquer</td>
+<td>very good for simple repetition</td>
+</tr>
+</tbody>
+</table></div>
+<p>Everything that recursion can do, a loop with your own stack can do too.</p>
+<div class="box"><b>Next step</b><p>Go to <a href="#trace">Trace</a> and move through one example. Then try the <a href="#practise">questions</a>.</p></div><h2 id="full-notes">Full notes</h2><p>The complete theory of this chapter, with more examples, older questions and more tools. Open the part that you need.</p><details class="more old-sec" id="s1"><summary>1. Principles of Recursion</summary><p class="where"><b>Recursion, full notes.</b> <span class="no-print">These are the long notes. New here? <a href="#learn">Read the easy lesson first</a>. <a href="#full-notes">All parts</a>. <a href="#practise">Questions</a>.</span></p><div class="old o-recursion">
+                <div class="space-y-4 text-gray-300">
+                    <p>Recursion is a programming technique where a function <strong>calls itself</strong> to solve a smaller instance of the same problem. Every recursive solution must satisfy two conditions:</p>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-blue-900/20 border border-blue-700 p-4 rounded-lg">
+                            <h3 class="text-blue-300 font-bold mb-2">1. Base Case</h3>
+                            <p class="text-sm">A condition under which the function returns directly without recursing. Without a base case → infinite recursion → stack overflow.</p>
+                        </div>
+                        <div class="bg-green-900/20 border border-green-700 p-4 rounded-lg">
+                            <h3 class="text-green-300 font-bold mb-2">2. Recursive Case</h3>
+                            <p class="text-sm">The function calls itself with a <em>smaller</em> or <em>simpler</em> input, progressing toward the base case.</p>
+                        </div>
+                    </div>
+                    <h3 class="text-blue-300 font-semibold mt-4">Three Laws of Recursion</h3>
+                    <ol class="list-decimal pl-6 space-y-1 text-sm">
+                        <li>Must have a base case that does not recurse.</li>
+                        <li>Must change its state to move toward the base case.</li>
+                        <li>Must call itself recursively.</li>
+                    </ol>
+                    <h3 class="text-blue-300 font-semibold mt-4">Simple Examples</h3>
+                    <pre tabindex="0"><code>// Factorial: f(n) = n * f(n-1),  f(0) = 1
+int factorial(int n) {
+    if (n == 0) return 1;          // base case (n must be 0 or larger)
+    return n * factorial(n - 1);  // recursive case
+}
+
+// Sum of first n natural numbers
+int sumN(int n) {
+    if (n == 0) return 0;
+    return n + sumN(n - 1);
+}
+
+// Power: a^b
+int power(int a, int b) {
+    if (b == 0) return 1;
+    if (b % 2 == 0) { int h = power(a, b/2); return h * h; } // fast power
+    return a * power(a, b - 1);
+}</code></pre>
+                </div>
+            </div></details><details class="more old-sec" id="s2"><summary>2. The Call Stack &amp; Stack Frames</summary><p class="where"><b>Recursion, full notes.</b> <span class="no-print">These are the long notes. New here? <a href="#learn">Read the easy lesson first</a>. <a href="#full-notes">All parts</a>. <a href="#practise">Questions</a>.</span></p><div class="old o-recursion">
+                <div class="space-y-4 text-gray-300">
+                    <p>Each recursive call creates a new <strong>stack frame</strong> (activation record) on the call stack. It stores:</p>
+                    <ul class="list-disc pl-6 text-sm space-y-1">
+                        <li>Local variables of the function</li>
+                        <li>Parameters passed to the function</li>
+                        <li>Return address (where to resume after returning)</li>
+                        <li>Previous frame pointer</li>
+                    </ul>
+                    <h3 class="text-blue-300 font-semibold mt-4">Trace: factorial(3)</h3>
+                    <div class="bg-gray-800 p-4 rounded-lg font-mono text-sm">
+                        <p class="text-yellow-300">Call stack grows downward:</p>
+                        <pre class="!bg-transparent !border-0 !p-0 text-xs mt-2" tabindex="0"><code>factorial(3)         → waiting for factorial(2)
+  factorial(2)       → waiting for factorial(1)
+    factorial(1)     → waiting for factorial(0)
+      factorial(0)   → returns 1  [BASE CASE]
+    factorial(1)     → returns 1*1 = 1
+  factorial(2)       → returns 2*1 = 2
+factorial(3)         → returns 3*2 = 6</code></pre>
+                        <p class="mt-2 text-gray-400">Space complexity: O(n) — n frames on stack simultaneously.</p>
+                    </div>
+
+                    <h3 class="text-blue-300 font-semibold mt-5">Visual: Stack Frame Memory Layout</h3>
+                    <p class="text-sm text-gray-400 mb-3">Each box is one activation record (frame) on the call stack. The stack grows as calls are made, shrinks as they return.</p>
+                    <div class="flex flex-wrap gap-8 justify-center">
+                        <div>
+                            <p class="text-xs text-gray-400 mb-2 text-center font-semibold">WINDING — frames pushed</p>
+                            <div class="flex flex-col gap-1 items-center">
+                                <div style="width:200px;border:1px solid #b794f4;background:rgba(128,90,213,0.15);border-radius:6px;padding:8px;text-align:center;font-size:0.78rem">
+                                    <span style="color:var(--o-purple);font-weight:700">factorial(3)</span><br>
+                                    <span style="color:var(--o-blue)">n=3 | ret addr: main | waiting…</span>
+                                </div>
+                                <div style="color:var(--muted);font-size:1.2rem;line-height:1">↓</div>
+                                <div style="width:180px;border:1px solid #63b3ed;background:rgba(49,130,206,0.15);border-radius:6px;padding:8px;text-align:center;font-size:0.78rem">
+                                    <span style="color:var(--o-blue);font-weight:700">factorial(2)</span><br>
+                                    <span style="color:var(--o-blue)">n=2 | ret addr: f(3) | waiting…</span>
+                                </div>
+                                <div style="color:var(--muted);font-size:1.2rem;line-height:1">↓</div>
+                                <div style="width:160px;border:1px solid #68d391;background:rgba(72,187,120,0.15);border-radius:6px;padding:8px;text-align:center;font-size:0.78rem">
+                                    <span style="color:var(--o-green);font-weight:700">factorial(1)</span><br>
+                                    <span style="color:var(--o-blue)">n=1 | ret addr: f(2) | waiting…</span>
+                                </div>
+                                <div style="color:var(--muted);font-size:1.2rem;line-height:1">↓</div>
+                                <div style="width:140px;border:2px solid #fcd34d;background:rgba(245,158,11,0.15);border-radius:6px;padding:8px;text-align:center;font-size:0.78rem">
+                                    <span style="color:var(--o-yellow);font-weight:700">factorial(0)</span><br>
+                                    <span style="color:var(--o-yellow)">returns 1 ← BASE</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-400 mb-2 text-center font-semibold">UNWINDING — frames popped</p>
+                            <div class="flex flex-col gap-1 items-center">
+                                <div style="width:200px;border:1px solid #b794f4;background:rgba(128,90,213,0.15);border-radius:6px;padding:8px;text-align:center;font-size:0.78rem">
+                                    <span style="color:var(--o-purple);font-weight:700">factorial(3)</span><br>
+                                    <span style="color:var(--o-green)">3 × 2 = 6 → returns 6</span>
+                                </div>
+                                <div style="color:var(--muted);font-size:1.2rem;line-height:1">↑</div>
+                                <div style="width:180px;border:1px solid #63b3ed;background:rgba(49,130,206,0.15);border-radius:6px;padding:8px;text-align:center;font-size:0.78rem">
+                                    <span style="color:var(--o-blue);font-weight:700">factorial(2)</span><br>
+                                    <span style="color:var(--o-green)">2 × 1 = 2 → returns 2</span>
+                                </div>
+                                <div style="color:var(--muted);font-size:1.2rem;line-height:1">↑</div>
+                                <div style="width:160px;border:1px solid #68d391;background:rgba(72,187,120,0.15);border-radius:6px;padding:8px;text-align:center;font-size:0.78rem">
+                                    <span style="color:var(--o-green);font-weight:700">factorial(1)</span><br>
+                                    <span style="color:var(--o-green)">1 × 1 = 1 → returns 1</span>
+                                </div>
+                                <div style="color:var(--muted);font-size:1.2rem;line-height:1">↑</div>
+                                <div style="width:140px;border:1px solid var(--line);background:rgba(74,85,104,0.1);border-radius:6px;padding:8px;text-align:center;font-size:0.78rem;opacity:0.4">
+                                    <span style="color:var(--o-blue);font-weight:700">factorial(0)</span><br>
+                                    <span style="color:var(--o-blue)">already popped</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-400 mt-3 text-center">At peak depth: 4 frames alive simultaneously → O(n) space for factorial(n)</p>
+
+                    <div class="highlight mt-3">
+                        <p><strong>Stack Overflow:</strong> Occurs when recursion is too deep (too many active frames). Default stack size is typically 1–8 MB. For n=10^5 with O(n) depth, this is a real risk — prefer iteration or tail recursion.</p>
+                    </div>
+                    <h3 class="text-blue-300 font-semibold mt-4">Space Complexity of Recursion</h3>
+                    <div class="scroll" tabindex="0" role="group" aria-label="Table"><table>
+                        <tr><th>Recursion Pattern</th><th>Space (Stack Depth)</th><th>Example</th></tr>
+                        <tr><td>Linear recursion</td><td>O(n)</td><td>factorial(n), sum(n)</td></tr>
+                        <tr><td>Binary recursion</td><td>O(log n) depth, O(2ⁿ) nodes</td><td>fib(n), merge sort</td></tr>
+                        <tr><td>Tail recursion (optimized)</td><td>O(1) — no frame kept</td><td>Tail-recursive factorial</td></tr>
+                    </table></div>
+                </div>
+            </div></details><details class="more old-sec" id="s3"><summary>3. Recursion vs Iteration</summary><p class="where"><b>Recursion, full notes.</b> <span class="no-print">These are the long notes. New here? <a href="#learn">Read the easy lesson first</a>. <a href="#full-notes">All parts</a>. <a href="#practise">Questions</a>.</span></p><div class="old o-recursion">
+                <div class="space-y-4 text-gray-300">
+                    <div class="scroll" tabindex="0" role="group" aria-label="Table"><table>
+                        <tr><th>Feature</th><th>Recursion</th><th>Iteration</th></tr>
+                        <tr><td>Termination</td><td>Base case</td><td>Loop condition</td></tr>
+                        <tr><td>Space</td><td>O(depth) stack frames</td><td>O(1) typically</td></tr>
+                        <tr><td>Speed</td><td>Slower (function call overhead)</td><td>Faster (no overhead)</td></tr>
+                        <tr><td>Code clarity</td><td>Often cleaner, mirrors math</td><td>Can be verbose</td></tr>
+                        <tr><td>Infinite loop risk</td><td>Stack overflow</td><td>Infinite loop</td></tr>
+                        <tr><td>Best for</td><td>Trees, graphs, divide-and-conquer</td><td>Simple counting, accumulation</td></tr>
+                    </table></div>
+                    <h3 class="text-blue-300 font-semibold mt-4">Converting Recursion to Iteration</h3>
+                    <pre tabindex="0"><code>// Recursive Fibonacci — O(2^n) time, O(n) space
+int fibRec(int n) {
+    if (n &lt;= 1) return n;
+    return fibRec(n-1) + fibRec(n-2);
+}
+
+// Iterative Fibonacci — O(n) time, O(1) space
+int fibIter(int n) {
+    if (n &lt;= 1) return n;
+    int a = 0, b = 1;
+    for (int i = 2; i &lt;= n; i++) {
+        int c = a + b;
+        a = b; b = c;
+    }
+    return b;
+}
+
+// Memoized Fibonacci (DP) — O(n) time, O(n) space
+int memo[1000] = {0};   // int can hold fib(n) only up to n = 46
+int fibMemo(int n) {
+    if (n &lt;= 1) return n;
+    if (memo[n]) return memo[n];
+    return memo[n] = fibMemo(n-1) + fibMemo(n-2);
+}</code></pre>
+
+                    <h3 class="text-blue-300 font-semibold mt-5">When Recursion is Genuinely Better</h3>
+                    <p class="text-sm text-gray-400 mb-3">The comparison table leans negative on recursion for sequential problems — but for these patterns, recursion is the <em>natural</em> and often <em>cleaner</em> solution:</p>
+                    <div class="scroll" tabindex="0" role="group" aria-label="Table"><table>
+                        <tr><th>Problem Pattern</th><th>Why Recursion Wins</th><th>Example</th></tr>
+                        <tr>
+                            <td><strong>Tree traversals</strong></td>
+                            <td>Structure is inherently recursive. Iterative version requires an explicit stack and is harder to read.</td>
+                            <td>inorder(root) = inorder(left) + root + inorder(right)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Divide and conquer</strong></td>
+                            <td>Problem naturally splits into independent subproblems of the same type.</td>
+                            <td>Merge sort, Quick sort, Binary search</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Backtracking / search</strong></td>
+                            <td>Implicit stack tracks the current path; backtracking is just returning from a call.</td>
+                            <td>N-Queens, maze solving, subsets</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Grammar / parsing</strong></td>
+                            <td>Grammars are defined recursively; recursive descent parsers mirror them directly.</td>
+                            <td>JSON parser, expression evaluator</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mathematical induction proofs</strong></td>
+                            <td>Code mirrors the proof structure — easier to verify correctness.</td>
+                            <td>GCD, Tower of Hanoi, combinatorics</td>
+                        </tr>
+                    </table></div>
+                    <div class="highlight mt-3">
+                        <strong>Rule of thumb:</strong> Use recursion when the problem has a recursive structure (tree, divide-and-conquer, backtracking). Use iteration when the problem is sequential (counting, accumulation) and stack depth is a concern.
+                    </div>
+                </div>
+            </div></details><details class="more old-sec" id="s4"><summary>4. Tail Recursion</summary><p class="where"><b>Recursion, full notes.</b> <span class="no-print">These are the long notes. New here? <a href="#learn">Read the easy lesson first</a>. <a href="#full-notes">All parts</a>. <a href="#practise">Questions</a>.</span></p><div class="old o-recursion">
+                <div class="space-y-4 text-gray-300">
+                    <div class="highlight">
+                        <p><strong>Tail recursion:</strong> A recursive call is a <em>tail call</em> if it is the <strong>last operation</strong> performed in the function — nothing is done with the return value except pass it up.</p>
+                        <p class="text-sm mt-1">Compilers supporting Tail Call Optimization (TCO) convert tail recursion to iteration, using O(1) stack space.</p>
+                    </div>
+                    <pre tabindex="0"><code>// NON-tail recursive factorial (must multiply AFTER the call returns)
+int fact(int n) {
+    if (n == 0) return 1;
+    return n * fact(n-1);  // ← multiplication is pending after call!
+}
+
+// TAIL-recursive factorial (accumulator passes result forward)
+// factTail(5, 1) = factTail(4, 5) = factTail(3, 20) = ... = factTail(0, 120) = 120
+int factTail(int n, int acc) {
+    if (n == 0) return acc;
+    return factTail(n-1, n * acc);  // ← call IS the last operation
+}
+int factorial(int n) { return factTail(n, 1); }
+
+// NON-tail recursive sum
+int sum(int n) {
+    if (n == 0) return 0;
+    return n + sum(n-1); // + is pending after the call
+}
+
+// TAIL-recursive sum
+int sumTail(int n, int acc) {
+    if (n == 0) return acc;
+    return sumTail(n-1, acc + n); // last operation is the call
+}
+
+// TAIL-recursive Fibonacci using two accumulators
+int fibTail(int n, int a, int b) { // a=fib(i-1), b=fib(i)
+    if (n == 0) return a;
+    if (n == 1) return b;          // so fib(n+1) is never computed (overflow for n = 46)
+    return fibTail(n-1, b, a+b);
+}
+int fib(int n) { return fibTail(n, 0, 1); }</code></pre>
+                    <h3 class="text-blue-300 font-semibold mt-4">Key Points for GATE</h3>
+                    <ul class="list-disc pl-6 text-sm space-y-1">
+                        <li>C compilers (GCC with -O2) support TCO for tail-recursive functions</li>
+                        <li>A function is tail recursive if <strong>no computation follows the recursive call</strong></li>
+                        <li>Tail recursion uses O(1) stack space after optimization (same as iteration)</li>
+                        <li>Not all recursions can be converted to tail recursion easily (e.g., tree traversals)</li>
+                        <li>Functional languages (Haskell, Erlang) rely heavily on tail recursion</li>
+                    </ul>
+                </div>
+            </div></details><details class="more old-sec" id="s5"><summary>5. Tower of Hanoi</summary><p class="where"><b>Recursion, full notes.</b> <span class="no-print">These are the long notes. New here? <a href="#learn">Read the easy lesson first</a>. <a href="#full-notes">All parts</a>. <a href="#practise">Questions</a>.</span></p><div class="old o-recursion">
+                <div class="space-y-4 text-gray-300">
+                    <p>Move n disks from rod A to rod C using B as auxiliary, following the rules:</p>
+                    <ul class="list-disc pl-6 text-sm space-y-1">
+                        <li>Only one disk can be moved at a time</li>
+                        <li>A disk can only be placed on a larger disk or empty rod</li>
+                    </ul>
+                    <div class="highlight mt-3">
+                        <p><strong>Recurrence:</strong> T(n) = 2T(n-1) + 1</p>
+                        <p class="text-sm mt-1">Solution: T(n) = 2ⁿ - 1 moves</p>
+                        <p class="text-sm">T(1)=1, T(2)=3, T(3)=7, T(10)=1023, T(64)≈1.8×10¹⁹</p>
+                    </div>
+                    <pre tabindex="0"><code>#include &lt;stdio.h&gt;
+
+// hanoi(n, from, to, via) — move n disks from 'from' to 'to' using 'via'
+void hanoi(int n, char from, char to, char via) {
+    if (n &lt;= 0) return;   // no disks, no moves
+    if (n == 1) {
+        printf("Move disk 1 from %c to %c\n", from, to);
+        return;
+    }
+    hanoi(n-1, from, via, to);   // move top n-1 from source to auxiliary
+    printf("Move disk %d from %c to %c\n", n, from, to); // move largest
+    hanoi(n-1, via, to, from);   // move n-1 from auxiliary to destination
+}
+
+int main() {
+    int n = 3;
+    printf("Tower of Hanoi with %d disks:\n", n);
+    hanoi(n, 'A', 'C', 'B');
+    printf("Total moves: %d\n", (1 &lt;&lt; n) - 1); // 2^n - 1
+    return 0;
+}
+
+/* Output for n=3:
+Tower of Hanoi with 3 disks:
+Move disk 1 from A to C
+Move disk 2 from A to B
+Move disk 1 from C to B
+Move disk 3 from A to C
+Move disk 1 from B to A
+Move disk 2 from B to C
+Move disk 1 from A to C
+Total moves: 7 */</code></pre>
+                    <h3 class="text-blue-300 font-semibold mt-4">Why T(n) = 2T(n-1) + 1?</h3>
+                    <div class="bg-gray-800 p-4 rounded-lg text-sm">
+                        <p>To move n disks from A to C:</p>
+                        <ol class="list-decimal pl-5 space-y-1 mt-2">
+                            <li>Move n-1 disks from A to B (T(n-1) moves)</li>
+                            <li>Move the largest disk from A to C (1 move)</li>
+                            <li>Move n-1 disks from B to C (T(n-1) moves)</li>
+                        </ol>
+                        <p class="mt-2">Total = 2T(n-1) + 1 = 2(2T(n-2)+1) + 1 = 4T(n-2) + 3 = ... = 2ⁿ - 1</p>
+                    </div>
+                </div>
+            </div></details><details class="more old-sec" id="s6"><summary>6. Classic Recursive Problems</summary><p class="where"><b>Recursion, full notes.</b> <span class="no-print">These are the long notes. New here? <a href="#learn">Read the easy lesson first</a>. <a href="#full-notes">All parts</a>. <a href="#practise">Questions</a>.</span></p><div class="old o-recursion">
+                <div class="space-y-4 text-gray-300">
+                    <h3 class="text-blue-300 font-semibold">Binary Search — O(log n) time, O(log n) space</h3>
+                    <pre tabindex="0"><code>int binarySearch(int A[], int lo, int hi, int key) {
+    if (lo &gt; hi) return -1;
+    int mid = lo + (hi - lo) / 2; // avoids overflow
+    if (A[mid] == key) return mid;
+    if (A[mid] &lt; key) return binarySearch(A, mid+1, hi, key);
+    return binarySearch(A, lo, mid-1, key);
+}</code></pre>
+
+                    <h3 class="text-blue-300 font-semibold mt-4">GCD — Euclidean Algorithm O(log min(a,b))</h3>
+                    <pre tabindex="0"><code>int gcd(int a, int b) {
+    if (b == 0) return a;
+    return gcd(b, a % b);
+}
+// Proof: gcd(a,b) = gcd(b, a mod b)
+// Number of steps ≤ 5 * number of digits in min(a,b), if a ≥ b (else one step more)</code></pre>
+
+                    <h3 class="text-blue-300 font-semibold mt-4">Generate All Subsets (Power Set)</h3>
+                    <pre tabindex="0"><code>// Generates all 2^n subsets of array A[0..n-1]
+void subsets(int A[], int n, int chosen[], int idx, int chosenIdx) {
+    if (idx == n) {
+        for (int i = 0; i &lt; chosenIdx; i++) printf("%d ", chosen[i]);
+        printf("\n");
+        return;
+    }
+    chosen[chosenIdx] = A[idx];
+    subsets(A, n, chosen, idx+1, chosenIdx+1); // include A[idx]
+    subsets(A, n, chosen, idx+1, chosenIdx);   // exclude A[idx]
+}
+// Time: O(n * 2^n) with the printing (2^(n+1) - 1 calls), Space: O(n) stack depth</code></pre>
+
+                    <h3 class="text-blue-300 font-semibold mt-4">Permutations of an Array</h3>
+                    <pre tabindex="0"><code>void swap(int* a, int* b) { int t=*a; *a=*b; *b=t; }
+
+void permutations(int A[], int l, int r) {
+    if (l == r) {
+        for (int i = 0; i &lt;= r; i++) printf("%d ", A[i]);
+        printf("\n");
+        return;
+    }
+    for (int i = l; i &lt;= r; i++) {
+        swap(&amp;A[l], &amp;A[i]);
+        permutations(A, l+1, r);
+        swap(&amp;A[l], &amp;A[i]); // backtrack
+    }
+}
+// Time: O(n * n!) — n! permutations, n numbers printed for each. Space: O(n)</code></pre>
+                </div>
+            </div></details><details class="more old-sec" id="s7"><summary>7. GATE Questions</summary><p class="where"><b>Recursion, full notes.</b> <span class="no-print">These are the long notes. New here? <a href="#learn">Read the easy lesson first</a>. <a href="#full-notes">All parts</a>. <a href="#practise">Questions</a>.</span></p><p class="where"><b>Questions with O(…):</b> if more than one option is true, choose the smallest (tightest) bound.</p><div class="old o-recursion">
+                <div class="space-y-5 text-gray-300">
+
+                    <div class="q-block">
+                        <div class="flex gap-3 items-start">
+                            <div class="q-num">Q1</div>
+                            <div class="w-full">
+                                <p class="font-medium text-gray-200">What is the minimum number of moves required to transfer n disks in Tower of Hanoi? <span class="gate-tag">GATE style</span></p>
+                                <div class="grid grid-cols-2 gap-2 mt-3 text-sm">
+                                    <div class="opt">(A) 2n</div><div class="opt">(B) 2ⁿ − 1</div>
+                                    <div class="opt">(C) n²</div><div class="opt">(D) n! </div>
+                                </div>
+                                <details class="mt-3"><summary>View Solution</summary>
+                                    <div class="mt-3 p-3 bg-gray-900 border border-gray-700 rounded text-sm">
+                                        <p><strong class="text-green-400">Answer: (B) 2ⁿ − 1</strong></p>
+                                        <p class="mt-2">T(n) = 2T(n-1) + 1, T(1) = 1. Solving: T(n) = 2ⁿ - 1.<br>
+                                        This is provably optimal — no algorithm can do it in fewer moves.</p>
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="q-block">
+                        <div class="flex gap-3 items-start">
+                            <div class="q-num">Q2</div>
+                            <div class="w-full">
+                                <p class="font-medium text-gray-200">Which of the following is TRUE about tail recursion? <span class="gate-tag">GATE style</span></p>
+                                <div class="grid grid-cols-1 gap-2 mt-3 text-sm">
+                                    <div class="opt">(A) It uses more stack space than non-tail recursion</div>
+                                    <div class="opt">(B) It can be optimized by a compiler to use O(1) stack space</div>
+                                    <div class="opt">(C) It requires the recursive call to be the first statement</div>
+                                    <div class="opt">(D) It is only possible in functional languages</div>
+                                </div>
+                                <details class="mt-3"><summary>View Solution</summary>
+                                    <div class="mt-3 p-3 bg-gray-900 border border-gray-700 rounded text-sm">
+                                        <p><strong class="text-green-400">Answer: (B)</strong></p>
+                                        <p class="mt-2">Tail Call Optimization (TCO): when the recursive call is the LAST operation, the compiler can reuse the current stack frame, achieving O(1) space. GCC does this with -O2. TCO is not exclusive to functional languages — C compilers support it too.</p>
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="q-block">
+                        <div class="flex gap-3 items-start">
+                            <div class="q-num">Q3</div>
+                            <div class="w-full">
+                                <p class="font-medium text-gray-200">What does the following recursive function compute? <span class="gate-tag">GATE Concept</span></p>
+                                <pre class="my-3" tabindex="0"><code>int mystery(int a, int b) {
+    if (b == 0) return 0;
+    if (b % 2 == 0) return mystery(a+a, b/2);
+    return mystery(a+a, b/2) + a;
+}</code></pre>
+                                <div class="grid grid-cols-2 gap-2 mt-2 text-sm">
+                                    <div class="opt">(A) a + b</div><div class="opt">(B) a × b</div>
+                                    <div class="opt">(C) aᵇ</div><div class="opt">(D) a / b</div>
+                                </div>
+                                <details class="mt-3"><summary>View Solution</summary>
+                                    <div class="mt-3 p-3 bg-gray-900 border border-gray-700 rounded text-sm">
+                                        <p><strong class="text-green-400">Answer: (B) a × b (Russian Peasant Multiplication)</strong></p>
+                                        <p class="mt-2">This is binary multiplication using bit-shifting:<br>
+                                        If b is even: a×b = (2a)×(b/2)<br>
+                                        If b is odd: a×b = (2a)×(b/2) + a<br>
+                                        Base case: a×0 = 0.<br>
+                                        mystery(3,5): b=5 (odd) → mystery(6,2)+3 → b=2 (even) → mystery(12,1)+3 → b=1 (odd) → mystery(24,0)+12+3 = 0+12+3 = 15 = 3×5 ✓</p>
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="q-block">
+                        <div class="flex gap-3 items-start">
+                            <div class="q-num">Q4</div>
+                            <div class="w-full">
+                                <p class="font-medium text-gray-200">The space complexity of recursive binary search on an array of n elements is: <span class="gate-tag">GATE style</span></p>
+                                <div class="grid grid-cols-2 gap-2 mt-3 text-sm">
+                                    <div class="opt">(A) O(1)</div><div class="opt">(B) O(log n)</div>
+                                    <div class="opt">(C) O(n)</div><div class="opt">(D) O(n log n)</div>
+                                </div>
+                                <details class="mt-3"><summary>View Solution</summary>
+                                    <div class="mt-3 p-3 bg-gray-900 border border-gray-700 rounded text-sm">
+                                        <p><strong class="text-green-400">Answer: (B) O(log n)</strong></p>
+                                        <p class="mt-2">Each recursive call halves the search range. Maximum recursion depth = ⌊log₂n⌋ + 1 calls that compare, and one more call (lo &gt; hi) when the key is not there. Each call creates one stack frame → O(log n) space. Iterative binary search uses O(1) space.</p>
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="q-block">
+                        <div class="flex gap-3 items-start">
+                            <div class="q-num">Q5</div>
+                            <div class="w-full">
+                                <p class="font-medium text-gray-200">A recursive function has recurrence T(n) = T(n-1) + n with T(0) = 0. What is T(n)? <span class="gate-tag">Concept</span></p>
+                                <div class="grid grid-cols-2 gap-2 mt-3 text-sm">
+                                    <div class="opt">(A) O(log n)</div><div class="opt">(B) O(n)</div>
+                                    <div class="opt">(C) O(n²)</div><div class="opt">(D) O(n log n)</div>
+                                </div>
+                                <details class="mt-3"><summary>View Solution</summary>
+                                    <div class="mt-3 p-3 bg-gray-900 border border-gray-700 rounded text-sm">
+                                        <p><strong class="text-green-400">Answer: (C) O(n²)</strong></p>
+                                        <p class="mt-2">Expand: T(n) = T(n-1)+n = T(n-2)+(n-1)+n = ... = 1+2+...+n = n(n+1)/2 = Θ(n²)</p>
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q6 — Return value puzzle 1: bit counting -->
+                    <div class="q-block">
+                        <div class="flex gap-3 items-start">
+                            <div class="q-num">Q6</div>
+                            <div class="w-full">
+                                <p class="font-medium text-gray-200">What does <code>f(7)</code> return? <span class="gate-tag">Return Puzzle</span></p>
+                                <pre class="my-3" tabindex="0"><code>int f(int n) {
+    if (n &lt;= 1) return n;
+    if (n % 2 == 0) return f(n / 2);
+    return 1 + f(n - 1);
+}</code></pre>
+                                <div class="grid grid-cols-2 gap-2 mt-2 text-sm">
+                                    <div class="opt">(A) 1</div><div class="opt">(B) 2</div>
+                                    <div class="opt">(C) 3</div><div class="opt">(D) 7</div>
+                                </div>
+                                <details class="mt-3"><summary>View Solution</summary>
+                                    <div class="mt-3 p-3 bg-gray-900 border border-gray-700 rounded text-sm">
+                                        <p><strong class="text-green-400">Answer: (C) 3</strong></p>
+                                        <p class="mt-2">Trace: f(7) → 1+f(6) → 1+f(3) → 1+1+f(2) → 1+1+f(1) = 1+1+1 = 3<br>
+                                        General pattern: this function counts the number of <strong>1-bits</strong> in the binary representation of n.<br>
+                                        7 = 111₂ → three 1-bits → f(7) = 3. If n is even, shift right (discard a 0-bit). If n is odd, count this 1-bit and peel it off.</p>
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q7 — Return value puzzle 2: sum of digits -->
+                    <div class="q-block">
+                        <div class="flex gap-3 items-start">
+                            <div class="q-num">Q7</div>
+                            <div class="w-full">
+                                <p class="font-medium text-gray-200">What does <code>f(1729)</code> return? <span class="gate-tag">Return Puzzle</span></p>
+                                <pre class="my-3" tabindex="0"><code>int f(int n) {
+    if (n == 0) return 0;
+    return (n % 10) + f(n / 10);
+}</code></pre>
+                                <div class="grid grid-cols-2 gap-2 mt-2 text-sm">
+                                    <div class="opt">(A) 17</div><div class="opt">(B) 18</div>
+                                    <div class="opt">(C) 19</div><div class="opt">(D) 29</div>
+                                </div>
+                                <details class="mt-3"><summary>View Solution</summary>
+                                    <div class="mt-3 p-3 bg-gray-900 border border-gray-700 rounded text-sm">
+                                        <p><strong class="text-green-400">Answer: (C) 19</strong></p>
+                                        <p class="mt-2">Each call peels off the last decimal digit via <code>n % 10</code>, then recurses on <code>n / 10</code> (remaining digits).<br>
+                                        f(1729) = 9 + f(172) = 9 + 2 + f(17) = 11 + 7 + f(1) = 18 + 1 + f(0) = 19 + 0 = 19.<br>
+                                        This computes the <strong>digit sum</strong>: 1+7+2+9 = 19. (1729 is the Hardy–Ramanujan taxicab number.)</p>
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q8 — Return value puzzle 3: fast exponentiation -->
+                    <div class="q-block">
+                        <div class="flex gap-3 items-start">
+                            <div class="q-num">Q8</div>
+                            <div class="w-full">
+                                <p class="font-medium text-gray-200">What does <code>f(3, 4)</code> return? <span class="gate-tag">Return Puzzle</span></p>
+                                <pre class="my-3" tabindex="0"><code>int f(int m, int n) {
+    if (n == 0) return 1;
+    if (n % 2 == 0) return f(m * m, n / 2);
+    return m * f(m, n - 1);
+}</code></pre>
+                                <div class="grid grid-cols-2 gap-2 mt-2 text-sm">
+                                    <div class="opt">(A) 27</div><div class="opt">(B) 64</div>
+                                    <div class="opt">(C) 81</div><div class="opt">(D) 243</div>
+                                </div>
+                                <details class="mt-3"><summary>View Solution</summary>
+                                    <div class="mt-3 p-3 bg-gray-900 border border-gray-700 rounded text-sm">
+                                        <p><strong class="text-green-400">Answer: (C) 81</strong></p>
+                                        <p class="mt-2">This is <strong>fast (binary) exponentiation</strong> — computes mⁿ in O(log n) recursive calls.<br>
+                                        f(3,4): n=4 even → f(9, 2)<br>
+                                        f(9,2): n=2 even → f(81, 1)<br>
+                                        f(81,1): n=1 odd → 81 × f(81, 0) = 81 × 1 = 81<br>
+                                        Result: f(3,4) = 81 = 3⁴ ✓   Only 3 recursive calls instead of 4.</p>
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q9 — Stack depth -->
+                    <div class="q-block">
+                        <div class="flex gap-3 items-start">
+                            <div class="q-num">Q9</div>
+                            <div class="w-full">
+                                <p class="font-medium text-gray-200">What is the <em>maximum number of stack frames simultaneously active</em> when <code>f(5)</code> is called? <span class="gate-tag">Stack Depth</span></p>
+                                <pre class="my-3" tabindex="0"><code>int f(int n) {
+    if (n &lt;= 0) return 0;
+    return f(n - 1) + f(n - 1);  // two identical recursive calls
+}</code></pre>
+                                <div class="grid grid-cols-2 gap-2 mt-2 text-sm">
+                                    <div class="opt">(A) 5</div><div class="opt">(B) 6</div>
+                                    <div class="opt">(C) 10</div><div class="opt">(D) 32</div>
+                                </div>
+                                <details class="mt-3"><summary>View Solution</summary>
+                                    <div class="mt-3 p-3 bg-gray-900 border border-gray-700 rounded text-sm">
+                                        <p><strong class="text-green-400">Answer: (B) 6</strong></p>
+                                        <p class="mt-2">The deepest point is reached before the first return: f(5)→f(4)→f(3)→f(2)→f(1)→f(0) = 6 frames simultaneously.<br>
+                                        Common trap: there are 2⁶ − 1 = 63 calls in all (32 of them are f(0), option D), but the second branch of each call only starts <em>after</em> the first branch fully returns. The call stack depth is always O(n), never O(2ⁿ), regardless of how many total calls there are.<br>
+                                        General rule: stack depth = maximum recursion depth = n+1 here.</p>
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q10 — Mutual recursion -->
+                    <div class="q-block">
+                        <div class="flex gap-3 items-start">
+                            <div class="q-num">Q10</div>
+                            <div class="w-full">
+                                <p class="font-medium text-gray-200">What is the value of <code>isEven(10) + isOdd(7)</code>? <span class="gate-tag">Mutual Recursion</span></p>
+                                <pre class="my-3" tabindex="0"><code>int isOdd(int n);   // must be declared before isEven uses it
+int isEven(int n) { return n == 0 ? 1 : isOdd(n - 1); }
+int isOdd(int n)  { return n == 0 ? 0 : isEven(n - 1); }</code></pre>
+                                <div class="grid grid-cols-2 gap-2 mt-2 text-sm">
+                                    <div class="opt">(A) 0</div><div class="opt">(B) 1</div>
+                                    <div class="opt">(C) 2</div><div class="opt">(D) Undefined behaviour</div>
+                                </div>
+                                <details class="mt-3"><summary>View Solution</summary>
+                                    <div class="mt-3 p-3 bg-gray-900 border border-gray-700 rounded text-sm">
+                                        <p><strong class="text-green-400">Answer: (C) 2</strong></p>
+                                        <p class="mt-2"><strong>isEven(10):</strong> 10 is even, each call decrements by 1 and alternates: isEven(10)→isOdd(9)→isEven(8)→…→isEven(0) = 1.<br>
+                                        <strong>isOdd(7):</strong> 7 is odd: isOdd(7)→isEven(6)→isOdd(5)→…→isOdd(1)→isEven(0) = 1.<br>
+                                        Sum = 1 + 1 = 2.<br>
+                                        Key insight: the functions effectively test parity by counting down to 0, alternating ownership. Returns 1 for "true", 0 for "false".</p>
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q11 — Backtracking concept -->
+                    <div class="q-block">
+                        <div class="flex gap-3 items-start">
+                            <div class="q-num">Q11</div>
+                            <div class="w-full">
+                                <p class="font-medium text-gray-200">In a backtracking solution to N-Queens, queens are placed row by row. When the algorithm reaches row <em>r</em> and finds <em>no valid column</em> for the queen, it: <span class="gate-tag">Backtracking</span></p>
+                                <div class="grid grid-cols-1 gap-2 mt-3 text-sm">
+                                    <div class="opt">(A) Declares no solution exists for this board size and terminates</div>
+                                    <div class="opt">(B) Skips row r and tries to place a queen in row r+1</div>
+                                    <div class="opt">(C) Returns to row r−1, removes the queen there, and tries the next column in row r−1</div>
+                                    <div class="opt">(D) Restarts from row 0 with the next possible column in row 0</div>
+                                </div>
+                                <details class="mt-3"><summary>View Solution</summary>
+                                    <div class="mt-3 p-3 bg-gray-900 border border-gray-700 rounded text-sm">
+                                        <p><strong class="text-green-400">Answer: (C)</strong></p>
+                                        <p class="mt-2">This is the defining operation of backtracking: <strong>undo the most recent choice</strong> and try the next alternative at that level.<br>
+                                        (A) is wrong — failure at row r only means the current partial placement has no extension; other placements in row r−1 may still lead to solutions.<br>
+                                        (B) is wrong — there is no queen in row r yet, skipping creates a gap that violates the problem.<br>
+                                        (D) is wrong — that would be brute force restart, not backtracking. Backtracking only undoes the last decision, not all decisions.</p>
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q12 — Recurrence to code matching -->
+                    <div class="q-block">
+                        <div class="flex gap-3 items-start">
+                            <div class="q-num">Q12</div>
+                            <div class="w-full">
+                                <p class="font-medium text-gray-200">The recurrence is: <code>f(1) = 1</code>, <code>f(n) = n · f(n−1)</code> for n &gt; 1. Which implementation contains a <em>bug</em>? <span class="gate-tag">Recurrence → Code</span></p>
+                                <div class="grid grid-cols-1 gap-2 mt-3 text-sm">
+                                    <div class="opt">(A) <code>int f(int n) { return n == 1 ? 1 : n * f(n-1); }</code></div>
+                                    <div class="opt">(B) <code>int f(int n) { if (n &lt;= 0) return 0; return n * f(n-1); }</code></div>
+                                    <div class="opt">(C) <code>int f(int n) { return n &lt;= 1 ? 1 : n * f(n-1); }</code></div>
+                                    <div class="opt">(D) <code>int f(int n) { int r=1; if(n&gt;1) r=n*f(n-1); return r; }</code></div>
+                                </div>
+                                <details class="mt-3"><summary>View Solution</summary>
+                                    <div class="mt-3 p-3 bg-gray-900 border border-gray-700 rounded text-sm">
+                                        <p><strong class="text-green-400">Answer: (B)</strong></p>
+                                        <p class="mt-2">Option (B) has a wrong base case: <code>if(n &lt;= 0) return 0</code> means f(1) = 1×f(0) = 1×0 = <strong>0</strong>, not 1.<br>
+                                        Every subsequent call multiplies by 0 → f(n) = 0 for all n ≥ 1. The base case must return 1 (or stop at n==1), not 0.<br>
+                                        (A) correct: stops at n=1.   (C) correct: n≤1 covers n=0 and n=1.   (D) correct: r stays 1 when n=1.</p>
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div></details><details class="more old-sec" id="s8"><summary>8. Indirect (Mutual) Recursion</summary><p class="where"><b>Recursion, full notes.</b> <span class="no-print">These are the long notes. New here? <a href="#learn">Read the easy lesson first</a>. <a href="#full-notes">All parts</a>. <a href="#practise">Questions</a>.</span></p><div class="old o-recursion">
+                <div class="space-y-4 text-gray-300">
+                    <div class="highlight">
+                        <strong>Indirect recursion</strong> (also called <em>mutual recursion</em>) occurs when function A calls function B, and B calls A back — forming a cycle. Neither function is directly self-recursive, but together they are recursive.
+                    </div>
+
+                    <h3 class="text-blue-300 font-semibold mt-4">Classic Example: isEven / isOdd</h3>
+                    <pre tabindex="0"><code>#include &lt;stdbool.h&gt;   // bool, true, false
+
+// isEven and isOdd call each other — mutual recursion
+bool isEven(int n);  // forward declaration needed in C
+bool isOdd(int n);
+
+bool isEven(int n) {
+    if (n == 0) return true;   // base case
+    return isOdd(n - 1);       // delegates to isOdd
+}
+
+bool isOdd(int n) {
+    if (n == 0) return false;  // base case
+    return isEven(n - 1);      // delegates to isEven
+}
+
+// Trace: isEven(4)
+// isEven(4) → isOdd(3) → isEven(2) → isOdd(1) → isEven(0) → true ✓
+// Trace: isOdd(3)
+// isOdd(3) → isEven(2) → isOdd(1) → isEven(0) → true ✓</code></pre>
+
+                    <h3 class="text-blue-300 font-semibold mt-4">Another Example: Alternating Print</h3>
+                    <pre tabindex="0"><code>// Print numbers 1..n, prefix E or O based on parity
+void printOdd(int n, int limit);
+void printEven(int n, int limit);
+
+void printOdd(int n, int limit) {
+    if (n &gt; limit) return;
+    printf("O:%d ", n);
+    printEven(n + 1, limit);   // next number is even
+}
+
+void printEven(int n, int limit) {
+    if (n &gt; limit) return;
+    printf("E:%d ", n);
+    printOdd(n + 1, limit);    // next number is odd
+}
+// printOdd(1, 6) → O:1 E:2 O:3 E:4 O:5 E:6</code></pre>
+
+                    <h3 class="text-blue-300 font-semibold mt-4">Key Properties</h3>
+                    <ul class="list-disc pl-6 text-sm space-y-1">
+                        <li>Each function must have a <strong>base case</strong> — otherwise infinite mutual calls occur</li>
+                        <li>Forward declarations are required in C (function must be declared before it's called)</li>
+                        <li>Stack depth alternates between the two functions: A→B→A→B→…</li>
+                        <li>Space complexity is still O(n) — n frames total, alternating between two types</li>
+                        <li>Mutual recursion can involve more than two functions: A→B→C→A</li>
+                    </ul>
+
+                    <div class="q-block mt-5">
+                        <div class="flex gap-3 items-start">
+                            <div class="q-num">Q</div>
+                            <div class="w-full">
+                                <p class="font-medium text-gray-200">What is the output of <code>isEven(3)</code> using the mutual recursion above? <span class="gate-tag">GATE Style</span></p>
+                                <div class="grid grid-cols-2 gap-2 mt-3 text-sm">
+                                    <div class="opt">(A) true</div><div class="opt">(B) false</div>
+                                    <div class="opt">(C) Stack overflow</div><div class="opt">(D) 3</div>
+                                </div>
+                                <details class="mt-3"><summary>View Solution</summary>
+                                    <div class="mt-3 p-3 bg-gray-900 border border-gray-700 rounded text-sm">
+                                        <p><strong class="text-green-400">Answer: (B) false</strong></p>
+                                        <p class="mt-2">Trace: isEven(3) → isOdd(2) → isEven(1) → isOdd(0) → false<br>
+                                        isOdd(0) hits the base case and returns false. 3 is indeed odd, so isEven(3) = false is correct.</p>
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div></details><details class="more old-sec" id="s9"><summary>9. Memoization — O(2ⁿ) → O(n)</summary><p class="where"><b>Recursion, full notes.</b> <span class="no-print">These are the long notes. New here? <a href="#learn">Read the easy lesson first</a>. <a href="#full-notes">All parts</a>. <a href="#practise">Questions</a>.</span></p><div class="old o-recursion">
+                <div class="space-y-4 text-gray-300">
+                    <div class="highlight">
+                        <strong>Memoization</strong> = cache results of subproblems to avoid recomputing them. It converts an exponential recursive algorithm into a polynomial one by trading time for space.
+                    </div>
+
+                    <h3 class="text-blue-300 font-semibold mt-4">The Problem: Fibonacci Without Memo</h3>
+                    <p class="text-sm">Naive recursive Fibonacci recomputes the same subproblems exponentially many times:</p>
+                    <pre tabindex="0"><code>int fib(int n) {          // O(2^n) time — catastrophically slow
+    if (n &lt;= 1) return n;
+    return fib(n-1) + fib(n-2);
+}
+// fib(5) makes 15 calls, fib(10) makes 177, fib(30) makes 2,692,537</code></pre>
+
+                    <h3 class="text-blue-300 font-semibold mt-3">Redundant calls for fib(5)</h3>
+                    <div class="bg-gray-800 rounded-lg p-4 font-mono text-xs overflow-x-auto">
+<pre style="color:var(--ink);background:transparent;border:none;padding:0" tabindex="0">
+                    fib(5)
+                   /      \
+              fib(4)       fib(3)  ← computed AGAIN below
+             /     \       /    \
+          fib(3) fib(2)  fib(2) fib(1)
+          /   \    / \    / \
+       fib(2) f(1) f(1)f(0) f(1)f(0)
+       /   \
+    fib(1) fib(0)
+
+Red nodes (called multiple times): fib(3)×2, fib(2)×3, fib(1)×5, fib(0)×3
+</pre>
+                    </div>
+
+                    <h3 class="text-blue-300 font-semibold mt-4">Solution 1: Top-Down Memoization (recursive + cache)</h3>
+                    <pre tabindex="0"><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int memo[1001];   // int can hold fib(n) only up to n = 46
+
+int fib(int n) {
+    if (n &lt;= 1) return n;
+    if (memo[n] != -1) return memo[n];    // cache hit — return instantly
+    memo[n] = fib(n-1) + fib(n-2);        // compute only if not cached
+    return memo[n];
+}
+
+int main() {
+    memset(memo, -1, sizeof(memo));       // initialize cache to -1 (sentinel)
+    printf("%d\n", fib(40));              // fast: each of fib(2) … fib(40) is computed only once
+}</code></pre>
+
+                    <h3 class="text-blue-300 font-semibold mt-4">Solution 2: Bottom-Up DP (iterative, no recursion)</h3>
+                    <pre tabindex="0"><code>int fib(int n) {
+    if (n &lt;= 1) return n;
+    int dp[n+1];
+    dp[0] = 0; dp[1] = 1;
+    for (int i = 2; i &lt;= n; i++)
+        dp[i] = dp[i-1] + dp[i-2];    // fill table from smallest subproblem up
+    return dp[n];
+}
+// Space can be further reduced to O(1) using two variables</code></pre>
+
+                    <h3 class="text-blue-300 font-semibold mt-4">Top-Down vs Bottom-Up</h3>
+                    <div class="scroll" tabindex="0" role="group" aria-label="Table"><table>
+                        <tr><th>Property</th><th>Top-Down (Memoization)</th><th>Bottom-Up (Tabulation)</th></tr>
+                        <tr><td>Approach</td><td>Recursive + cache</td><td>Iterative + table</td></tr>
+                        <tr><td>Solves</td><td>Only needed subproblems</td><td>All subproblems up to n</td></tr>
+                        <tr><td>Stack overhead</td><td>Yes — O(n) stack frames</td><td>None</td></tr>
+                        <tr><td>Code style</td><td>Closer to recursive thinking</td><td>Explicit ordering required</td></tr>
+                        <tr><td>When to use</td><td>Not all subproblems needed, or natural recursion</td><td>All subproblems needed, or avoid stack</td></tr>
+                    </table></div>
+
+                    <div class="highlight mt-3">
+                        <strong>Bridge to Dynamic Programming:</strong> Memoization IS top-down DP. Any problem solvable with memoization has the two DP properties: <em>overlapping subproblems</em> (same subproblem computed multiple times) and <em>optimal substructure</em> (optimal solution built from optimal solutions of subproblems). This is the start of dynamic programming — Fibonacci is just the gateway.
+                    </div>
+
+                    <h3 class="text-blue-300 font-semibold mt-4">Subproblems Eliminated — Fibonacci Call Counts</h3>
+                    <div class="scroll" tabindex="0" role="group" aria-label="Table"><table>
+                        <tr><th>n</th><th>Calls without memo</th><th>Calls with memo</th><th>Speedup</th></tr>
+                        <tr><td>5</td><td>15</td><td>9</td><td>~2×</td></tr>
+                        <tr><td>10</td><td>177</td><td>19</td><td>~9×</td></tr>
+                        <tr><td>20</td><td>21,891</td><td>39</td><td>~561×</td></tr>
+                        <tr><td>30</td><td>2,692,537</td><td>59</td><td>~45,636×</td></tr>
+                        <tr><td>40</td><td>331,160,281</td><td>79</td><td>~4.2M×</td></tr>
+                    </table></div>
+                </div>
+            </div></details><details class="more old-sec" id="s10"><summary>10. Backtracking</summary><p class="where"><b>Recursion, full notes.</b> <span class="no-print">These are the long notes. New here? <a href="#learn">Read the easy lesson first</a>. <a href="#full-notes">All parts</a>. <a href="#practise">Questions</a>.</span></p><div class="old o-recursion">
+                <div class="space-y-4 text-gray-300">
+                    <div class="highlight">
+                        <strong>Backtracking</strong> = recursively explore all choices, <em>undo</em> a choice (backtrack) when it leads to a dead end, and try the next option. It is systematic trial-and-error on a decision tree, pruning branches that cannot lead to a valid solution.
+                    </div>
+
+                    <h3 class="text-blue-300 font-semibold mt-4">General Backtracking Template</h3>
+                    <pre tabindex="0"><code>void backtrack(State *state, int step) {   // pointer: all calls work on the same state
+    if (isSolution(state)) {
+        recordSolution(state);    // found a valid solution
+        return;
+    }
+    for (each choice c at this step) {
+        if (isValid(state, c)) {
+            applyChoice(state, c);      // CHOOSE
+            backtrack(state, step+1);   // EXPLORE
+            undoChoice(state, c);       // UN-CHOOSE (backtrack)
+        }
+    }
+}</code></pre>
+
+                    <h3 class="text-blue-300 font-semibold mt-4">Example 1: N-Queens</h3>
+                    <p class="text-sm mb-2">Place N queens on an N×N board so no two queens attack each other (no same row, column, or diagonal).</p>
+                    <pre tabindex="0"><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;   // abs
+#include &lt;stdbool.h&gt;
+#define N 8
+
+int board[N];   // board[row] = column where queen is placed in that row
+
+bool isSafe(int row, int col) {
+    for (int r = 0; r &lt; row; r++) {
+        if (board[r] == col) return false;               // same column
+        if (abs(board[r] - col) == abs(r - row)) return false;  // same diagonal
+    }
+    return true;
+}
+
+int solutions = 0;
+
+void solveNQueens(int row) {
+    if (row == N) { solutions++; return; }   // all queens placed — valid solution
+    for (int col = 0; col &lt; N; col++) {
+        if (isSafe(row, col)) {
+            board[row] = col;           // CHOOSE: place queen at (row, col)
+            solveNQueens(row + 1);      // EXPLORE
+            // UN-CHOOSE: board[row] overwritten next iteration — implicit backtrack
+        }
+    }
+}
+
+int main() {
+    solveNQueens(0);
+    printf("Solutions for %d-Queens: %d\n", N, solutions);  // 92 for N=8
+    return 0;
+}
+// Time: O(N!) worst case. With pruning, much faster.
+// For N=8: 8! = 40320 max paths, but pruning reduces actual checks to ~15,720</code></pre>
+
+                    <h3 class="text-blue-300 font-semibold mt-4">Example 2: Rat in a Maze</h3>
+                    <p class="text-sm mb-2">Find a path from (0,0) to (N-1, N-1) in a grid where 1=open, 0=blocked. Move right or down only.</p>
+                    <pre tabindex="0"><code>#include &lt;stdbool.h&gt;
+#define N 4
+int maze[N][N] = {
+    {1,0,0,0},
+    {1,1,0,1},
+    {0,1,0,0},
+    {0,1,1,1}
+};
+int sol[N][N] = {0};
+
+bool solveMaze(int r, int c) {
+    if (r == N-1 &amp;&amp; c == N-1 &amp;&amp; maze[r][c] == 1) { sol[r][c] = 1; return true; }  // reached end
+    if (r &lt; N &amp;&amp; c &lt; N &amp;&amp; maze[r][c] == 1) {
+        sol[r][c] = 1;                           // CHOOSE this cell
+        if (solveMaze(r+1, c)) return true;      // try moving down
+        if (solveMaze(r, c+1)) return true;      // try moving right
+        sol[r][c] = 0;                           // UN-CHOOSE (backtrack)
+    }
+    return false;
+}
+// Extended version with all 4 directions uses a visited[][] array to avoid revisiting</code></pre>
+
+                    <h3 class="text-blue-300 font-semibold mt-4">When to Use Backtracking</h3>
+                    <div class="scroll" tabindex="0" role="group" aria-label="Table"><table>
+                        <tr><th>Characteristic</th><th>Details</th></tr>
+                        <tr><td>Decision tree</td><td>At each step there are multiple choices</td></tr>
+                        <tr><td>Constraint satisfaction</td><td>Some choices violate constraints → prune immediately</td></tr>
+                        <tr><td>Find all/any solutions</td><td>Need to enumerate valid configurations</td></tr>
+                        <tr><td>State is reversible</td><td>You can undo a choice cleanly</td></tr>
+                        <tr><td>Examples</td><td>Sudoku, N-Queens, Word Search, Subset Sum, Graph Coloring</td></tr>
+                    </table></div>
+                </div>
+            </div></details><details class="more old-sec" id="s11"><summary>11. Interactive Lab</summary><p class="where"><b>Recursion, full notes.</b> <span class="no-print">These are the long notes. New here? <a href="#learn">Read the easy lesson first</a>. <a href="#full-notes">All parts</a>. <a href="#practise">Questions</a>.</span></p><div class="old o-recursion">
+                <!-- Sub-tab bar -->
+                <div class="flex flex-wrap gap-2 mb-6 isle">
+                    <button class="lab-tab active-lab px-4 py-2 rounded-lg text-sm font-semibold transition-colors" onclick="switchLab('lab-cs',this)" style="background:#1f5fa8;color:#fff;">Call Stack Visualizer</button>
+                    <button class="lab-tab px-4 py-2 rounded-lg text-sm font-semibold transition-colors" onclick="switchLab('lab-hanoi',this)" style="background:#2d3748;color:#a0aec0;">Tower of Hanoi</button>
+                    <button class="lab-tab px-4 py-2 rounded-lg text-sm font-semibold transition-colors" onclick="switchLab('lab-fib',this)" style="background:#2d3748;color:#a0aec0;">Fibonacci Tree</button>
+                </div>
+
+                <!-- Tool 1: Call Stack Visualizer -->
+                <div id="lab-cs" class="lab-panel isle">
+                    <p class="text-sm text-gray-400 mb-4">Step through recursive calls one at a time and watch stack frames push/pop in real-time.</p>
+                    <div class="flex flex-wrap gap-3 mb-4 items-end">
+                        <div>
+                            <label class="text-xs text-gray-400 block mb-1">Function</label>
+                            <select id="cs-fn" class="bg-gray-800 border border-gray-600 text-white px-3 py-2 rounded text-sm" aria-label="Function">
+                                <option value="factorial">factorial(n)</option>
+                                <option value="fibonacci">fibonacci(n) — max n=6</option>
+                                <option value="gcd">gcd(n, ⌊0.618n⌋)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-xs text-gray-400 block mb-1">n</label>
+                            <input id="cs-n" type="number" min="1" max="10" value="4" class="bg-gray-800 border border-gray-600 text-white px-3 py-2 rounded text-sm w-20" aria-label="n">
+                        </div>
+                        <button onclick="CSViz.run(document.getElementById('cs-fn').value, +document.getElementById('cs-n').value)" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded text-sm font-semibold">Run</button>
+                    </div>
+                    <div class="bg-gray-900 border border-gray-700 rounded-lg p-4 min-h-[120px] mb-3" id="cs-frames">
+                        <p style="color:#a9b8c6;text-align:center;font-size:0.85rem;padding:1rem;">Select a function and click Run.</p>
+                    </div>
+                    <div class="flex items-center gap-3 flex-wrap">
+                        <button id="cs-prev" onclick="CSViz.prev()" disabled class="px-3 py-1.5 bg-gray-700 hover:bg-gray-600 text-white rounded text-sm disabled:opacity-40">← Prev</button>
+                        <button id="cs-next" onclick="CSViz.next()" disabled class="px-3 py-1.5 bg-gray-700 hover:bg-gray-600 text-white rounded text-sm disabled:opacity-40">Next →</button>
+                        <span id="cs-progress" class="text-xs text-gray-500">—</span>
+                    </div>
+                    <div id="cs-info" class="mt-3 text-sm bg-gray-800 rounded px-4 py-2 min-h-[2rem] border border-gray-700"> </div>
+                    <div class="mt-3 bg-teal-900/20 border-l-4 border-teal-500 rounded-r-lg p-3 text-sm text-gray-300">
+                        <strong class="text-teal-300 text-xs uppercase tracking-widest block mb-1">Key Insight</strong>
+                        Every call frame pushed onto the stack represents O(1) space. The total stack depth equals the recursion depth: O(n) for factorial/fibonacci, O(log n) for binary search/merge sort. Deep recursion on large inputs causes stack overflow — this is why iterative solutions are sometimes required. The space complexity of a recursive algorithm is always at least O(recursion depth).
+                    </div>
+                </div>
+
+                <!-- Tool 2: Tower of Hanoi -->
+                <div id="lab-hanoi" class="lab-panel isle" style="display:none;">
+                    <p class="text-sm text-gray-400 mb-4">Watch the Tower of Hanoi solution unfold disk by disk. Step manually or let it play automatically.</p>
+                    <div class="flex flex-wrap gap-3 mb-4 items-end">
+                        <div>
+                            <label class="text-xs text-gray-400 block mb-1">Disks</label>
+                            <select id="hanoi-n" class="bg-gray-800 border border-gray-600 text-white px-3 py-2 rounded text-sm" aria-label="Disks">
+                                <option value="2">2 disks (3 moves)</option>
+                                <option value="3" selected>3 disks (7 moves)</option>
+                                <option value="4">4 disks (15 moves)</option>
+                                <option value="5">5 disks (31 moves)</option>
+                            </select>
+                        </div>
+                        <button onclick="HanoiViz.init(+document.getElementById('hanoi-n').value)" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded text-sm font-semibold">Reset</button>
+                        <button onclick="HanoiViz.prev()" class="px-3 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded text-sm">← Prev</button>
+                        <button onclick="HanoiViz.next()" class="px-3 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded text-sm">Next →</button>
+                        <button id="hanoi-auto" onclick="HanoiViz.auto()" class="px-3 py-2 bg-green-700 hover:bg-green-600 text-white rounded text-sm font-semibold">Auto</button>
+                    </div>
+                    <div id="hanoi-display" class="mb-3"></div>
+                    <div class="flex justify-between text-sm">
+                        <span id="hanoi-info" class="text-gray-400">Select disk count and click Reset.</span>
+                        <span id="hanoi-step" class="text-gray-500 text-xs"></span>
+                    </div>
+                    <div class="mt-3 bg-teal-900/20 border-l-4 border-teal-500 rounded-r-lg p-3 text-sm text-gray-300">
+                        <strong class="text-teal-300 text-xs uppercase tracking-widest block mb-1">Key Insight</strong>
+                        3 disks need exactly 2³−1=7 moves; 4 need 15; n need 2ⁿ−1. Adding one disk doubles the total moves plus one — T(n) = 2T(n-1)+1 solves to 2ⁿ−1. This is provably optimal: no algorithm can solve Towers of Hanoi in fewer moves. The recursion tree has n levels and the total work grows exponentially — no iterative shortcut exists.
+                    </div>
+                </div>
+
+                <!-- Tool 3: Fibonacci Tree -->
+                <div id="lab-fib" class="lab-panel isle" style="display:none;">
+                    <p class="text-sm text-gray-400 mb-4">Visualize the recursion tree for fib(n). <span style="color:#fc8181;">Red nodes</span> are called multiple times — the source of O(2ⁿ) inefficiency.</p>
+                    <div class="flex flex-wrap gap-3 mb-4 items-end">
+                        <div>
+                            <label class="text-xs text-gray-400 block mb-1">n (max 7)</label>
+                            <input id="fib-n" type="number" min="1" max="7" value="5" class="bg-gray-800 border border-gray-600 text-white px-3 py-2 rounded text-sm w-20" aria-label="n (max 7)">
+                        </div>
+                        <button onclick="FibTree.run(+document.getElementById('fib-n').value)" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded text-sm font-semibold">Draw Tree</button>
+                    </div>
+                    <div style="overflow-x:auto"><canvas id="fib-canvas" width="700" height="340" style="background:#0f1623;border-radius:8px;border:1px solid #2d3748;min-width:600px;max-width:100%;"></canvas></div>
+                    <div id="fib-info" class="mt-3 text-sm text-gray-400 bg-gray-900 rounded px-3 py-2 border border-gray-700"> </div>
+                </div>
+            </div></details></section><section class="panel" id="trace" data-panel="trace" role=tabpanel aria-labelledby=tab-trace><h2 id="trace-factorial">Trace: the call stack of factorial</h2><p>How many frames are there at most?</p><div class="tracer" data-trace="factorial" data-input='{&quot;n&quot;: &quot;4&quot;}'><p>fact(4) is called. 4 is not 0, so it must calculate 4 · fact(3). It waits and calls fact(3).</p><div class="tv-stack" role="img" aria-label="Call stack, top first: fact(4): waits for fact(3)"><span class="tv-l">Call stack</span><span class=" top">fact(4): waits for fact(3) <small>top</small></span></div><p class="notice">Switch on JavaScript to move through the steps.</p></div>
+<h2 id="trace-gcd">Trace: Euclid</h2><p>Try a smaller than b. What happens in the first call?</p><div class="tracer" data-trace="gcd" data-input='{&quot;a&quot;: &quot;84&quot;, &quot;b&quot;: &quot;30&quot;}'><p>gcd(84, 30): 84 = 2 · 30 + 24. Call gcd(30, 24).</p><div class="tv-tab tight" tabindex="0" role="group" aria-label="Calls"><table><caption>Calls</caption><thead><tr><th scope="col">a</th><th scope="col">b</th><th scope="col">a mod b</th></tr></thead><tbody><tr><td class="cur">84</td><td class="cur">30</td><td class="cur">24</td></tr></tbody></table></div><p class="notice">Switch on JavaScript to move through the steps.</p></div>
+<h2 id="trace-fast-power">Trace: fast power</h2><p>Compare the number of multiplications with n - 1.</p><div class="tracer" data-trace="fast-power" data-input='{&quot;x&quot;: &quot;3&quot;, &quot;n&quot;: &quot;13&quot;}'><p>13 is odd: 3^13 = 3^6 · 3^6 · 3. Calculate the half only once.</p><div class="tv-stack" role="img" aria-label="Call stack, top first: power(3, 13)"><span class="tv-l">Call stack</span><span class=" top">power(3, 13) <small>top</small></span></div><p class="notice">Switch on JavaScript to move through the steps.</p></div>
+<h2 id="trace-fib-tree">Trace: Fibonacci calls</h2><p>Look for calls that come more than once.</p><div class="tracer" data-trace="fib-tree" data-input='{&quot;n&quot;: &quot;4&quot;}'><p>Call number 1: f(4) needs f(3) and f(2).</p><div class="tv-svg"><svg viewBox="0 0 306 224" role="img" aria-label="Calls: f(4) (f(3) (f(2) (f(1), f(0)), f(1)), f(2) (f(1), f(0)))" style="max-width:352px;min-width:257px"><line class="te " x1="62.4" y1="138" x2="32.2" y2="196"/><line class="te " x1="62.4" y1="138" x2="92.6" y2="196"/><line class="te " x1="107.7" y1="80" x2="62.4" y2="138"/><line class="te " x1="107.7" y1="80" x2="153" y2="138"/><line class="te " x1="243.6" y1="80" x2="213.39999999999998" y2="138"/><line class="te " x1="243.6" y1="80" x2="273.8" y2="138"/><line class="te " x1="175.65" y1="22" x2="107.7" y2="80"/><line class="te " x1="175.65" y1="22" x2="243.6" y2="80"/><g class="tn off"><rect x="8.000000000000004" y="181" width="48.4" height="30" rx="15"/><text x="32.2" y="201">f(1)</text></g><g class="tn off"><rect x="68.39999999999999" y="181" width="48.4" height="30" rx="15"/><text x="92.6" y="201">f(0)</text></g><g class="tn off"><rect x="38.2" y="123" width="48.4" height="30" rx="15"/><text x="62.4" y="143">f(2)</text></g><g class="tn off"><rect x="128.8" y="123" width="48.4" height="30" rx="15"/><text x="153" y="143">f(1)</text></g><g class="tn off"><rect x="83.5" y="65" width="48.4" height="30" rx="15"/><text x="107.7" y="85">f(3)</text></g><g class="tn off"><rect x="189.2" y="123" width="48.4" height="30" rx="15"/><text x="213.39999999999998" y="143">f(1)</text></g><g class="tn off"><rect x="249.60000000000002" y="123" width="48.4" height="30" rx="15"/><text x="273.8" y="143">f(0)</text></g><g class="tn off"><rect x="219.4" y="65" width="48.4" height="30" rx="15"/><text x="243.6" y="85">f(2)</text></g><g class="tn cur"><rect x="151.45000000000002" y="7" width="48.4" height="30" rx="15"/><text x="175.65" y="27">f(4)</text></g></svg></div><p class="notice">Switch on JavaScript to move through the steps.</p></div>
+<h2 id="trace-hanoi">Trace: Tower of Hanoi</h2><p>Say the next move before you press Next.</p><div class="tracer" data-trace="hanoi" data-input='{&quot;n&quot;: &quot;3&quot;}'><p>All 3 discs are on rod A. The number is the size. They must go to rod C. Never put a larger disc on a smaller one.</p><div class="tv-stack" role="img" aria-label="Rod A, top first: 1, 2, 3"><span class="tv-l">Rod A</span><span class=" top">1 <small>top</small></span><span class="">2</span><span class="">3</span></div><div class="tv-stack" role="img" aria-label="Rod B, top first: empty"><span class="tv-l">Rod B</span><span class="none">empty</span></div><div class="tv-stack" role="img" aria-label="Rod C, top first: empty"><span class="tv-l">Rod C</span><span class="none">empty</span></div><p class="notice">Switch on JavaScript to move through the steps.</p></div>
+<h2 id="trace-permute">Trace: all orders</h2><p>Watch the swap and the swap back.</p><div class="tracer" data-trace="permute" data-input='{&quot;s&quot;: &quot;ABC&quot;}'><p>The green part is fixed. At place k we try every letter that is still free.</p><div class="tv-arr" role="img" aria-label="A, B, C"><span class="tv-cells"><span class="tv-c "><small>0</small><b>A</b><i>k</i></span><span class="tv-c "><small>1</small><b>B</b><i></i></span><span class="tv-c "><small>2</small><b>C</b><i></i></span></span></div><p class="tv-text">Printed: nothing</p><p class="notice">Switch on JavaScript to move through the steps.</p></div>
+</section><section class="panel" id="program" data-panel="program" role=tabpanel aria-labelledby=tab-program><details class="more howto"><summary>How to run a program</summary><ol>
+<li>Save the program as a <code>.c</code> file, for example <code>digits.c</code>. Not <code>.cpp</code>: C++ has other rules, and some of the programs do not compile with it.</li>
+<li>Compile it. In a terminal, in the folder of the file: <code>gcc -std=c11 digits.c -o digits -lm</code></li>
+<li>Start it: <code>./digits</code> on Linux and Mac, <code>.\digits.exe</code> on Windows.</li>
+<li>Most programs do not ask a question. They wait. Type the numbers that stand at "Input" and press Enter.</li>
+</ol><p><b>Dev-C++ or Code::Blocks:</b> if you see the error "'for' loop initial declarations are only allowed in C99 mode", switch on C99 or C11 in the settings of the compiler (the "language standard"). Old versions use the C of 1989.</p><p><b>Large numbers:</b> each number that you type must fit into an <code>int</code>, from -2147483648 to 2147483647. The programs do not find a larger number, and the result is wrong.</p></details><details class="more"><summary>C words in these programs that may be new for you</summary><ul><li><code>static</code> before a function or a variable outside of functions: it is used only in this file. You can leave it out.</li><li><code>c ? a : b</code>: if c is true, take a, else take b.</li><li><code>long long</code>: a whole number with at least 64 bits (printf: <code>%lld</code>).</li><li><code>%19s</code> in scanf: read a word with at most 19 letters, so that the array is large enough.</li></ul></details><section class="program"><h2 id="c-digits">Three small recursions: sum of digits, turned around, binary</h2><p>Input: one number that is not negative. Compare <code>turned</code> and <code>binary</code>: the place of the <code>printf</code> decides the order.</p><p class="no-print"><a class="action" href="code/digits.c" download>Download digits.c</a></p><div class="code-wrap"><button type=button class=copy>Copy</button><pre tabindex="0"><code><span class="cm">/* Three small recursions on a number: sum of digits, digits turned
+   around, binary form. */</span>
+<span class="kw">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">static</span> <span class="kw">int</span> digit_sum(<span class="kw">int</span> n)
+{
+    <span class="kw">return</span> n &lt; <span class="nu">10</span> ? n : n % <span class="nu">10</span> + digit_sum(n / <span class="nu">10</span>);
+}
+
+<span class="kw">static</span> <span class="kw">void</span> turned(<span class="kw">int</span> n)               <span class="cm">/* print first, then call */</span>
+{
+    printf(<span class="st">"%d"</span>, n % <span class="nu">10</span>);
+    <span class="kw">if</span> (n &gt;= <span class="nu">10</span>)
+        turned(n / <span class="nu">10</span>);
+}
+
+<span class="kw">static</span> <span class="kw">void</span> binary(<span class="kw">int</span> n)               <span class="cm">/* call first, then print */</span>
+{
+    <span class="kw">if</span> (n &gt;= <span class="nu">2</span>)
+        binary(n / <span class="nu">2</span>);
+    printf(<span class="st">"%d"</span>, n % <span class="nu">2</span>);
+}
+
+<span class="kw">int</span> main(<span class="kw">void</span>)
+{
+    <span class="kw">int</span> n;
+
+    <span class="kw">if</span> (scanf(<span class="st">"%d"</span>, &amp;n) != <span class="nu">1</span> || n &lt; <span class="nu">0</span>) {
+        printf(<span class="st">"Wrong input: type a number that is not negative\n"</span>);
+        <span class="kw">return</span> <span class="nu">1</span>;
+    }
+    printf(<span class="st">"Sum of digits: %d\n"</span>, digit_sum(n));
+    printf(<span class="st">"Turned around: "</span>);
+    turned(n);
+    printf(<span class="st">"\nBinary: "</span>);
+    binary(n);
+    printf(<span class="st">"\n"</span>);
+    <span class="kw">return</span> <span class="nu">0</span>;
+}</code></pre></div><h3>What it prints</h3><p>Input: <code>2026</code></p><pre class="out" tabindex="0">Sum of digits: 10
+Turned around: 6202
+Binary: 11111101010
+</pre><h3>Test it</h3><div class="scroll" tabindex="0" role="group" aria-label="Test inputs"><table><thead><tr><th>Input</th><th>Output</th><th>What this tests</th></tr></thead><tbody><tr><td><code>0</code></td><td><code>Sum of digits: 0</code><br><code>Turned around: 0</code><br><code>Binary: 0</code></td><td>the smallest input</td></tr><tr><td><code>7</code></td><td><code>Sum of digits: 7</code><br><code>Turned around: 7</code><br><code>Binary: 111</code></td><td>one digit: only the base case for the sum and for the turned number. binary makes 3 calls</td></tr><tr><td><code>1200</code></td><td><code>Sum of digits: 3</code><br><code>Turned around: 0021</code><br><code>Binary: 10010110000</code></td><td>zeros at the end stand in front when turned around</td></tr><tr><td><code>-5</code></td><td><code>Wrong input: type a number that is not negative</code></td><td>wrong input</td></tr></tbody></table></div><h3>Common mistakes</h3><ul><li>Printing before the call when the order must be turned: <code>binary</code> must call first and print then.</li><li>Forgetting that n = 0 also needs one digit.</li><li>Using <code>n % 10</code> in the call and not <code>n / 10</code>. Then only the last digit is used again: 253 gives 3 + 3 = 6 and not 10.</li></ul></section>
+<section class="program"><h2 id="c-gcd-power">Euclid's gcd and fast power</h2><p>Input: a, b for the gcd, then x and n for x to the power n.</p><p class="no-print"><a class="action" href="code/gcd_power.c" download>Download gcd_power.c</a></p><div class="code-wrap"><button type=button class=copy>Copy</button><pre tabindex="0"><code><span class="cm">/* Two short recursions: Euclid's gcd and the fast power. */</span>
+<span class="kw">#include &lt;limits.h&gt;</span>
+<span class="kw">#include &lt;stdio.h&gt;</span>
+<span class="kw">#include &lt;stdlib.h&gt;</span>
+
+<span class="kw">static</span> <span class="kw">int</span> gcd(<span class="kw">int</span> a, <span class="kw">int</span> b)
+{
+    <span class="kw">return</span> b == <span class="nu">0</span> ? a : gcd(b, a % b);
+}
+
+<span class="cm">/* the largest number whose square fits into long long */</span>
+<span class="kw">#define ROOT 3037000499LL</span>
+
+<span class="cm">/* x to the power n; ok becomes 0 if the result does not fit */</span>
+<span class="kw">static</span> <span class="kw">long</span> <span class="kw">long</span> power(<span class="kw">int</span> x, <span class="kw">int</span> n, <span class="kw">int</span> *ok)
+{
+    <span class="kw">if</span> (n == <span class="nu">0</span>)
+        <span class="kw">return</span> <span class="nu">1</span>;
+    <span class="kw">long</span> <span class="kw">long</span> half = power(x, n / <span class="nu">2</span>, ok);       <span class="cm">/* only one call! */</span>
+    <span class="kw">if</span> (half &gt; ROOT || half &lt; -ROOT) {
+        *ok = <span class="nu">0</span>;
+        <span class="kw">return</span> <span class="nu">1</span>;
+    }
+    <span class="kw">long</span> <span class="kw">long</span> r = half * half;
+    <span class="kw">if</span> (n % <span class="nu">2</span> == <span class="nu">1</span>) {
+        <span class="kw">if</span> (x != <span class="nu">0</span> &amp;&amp; r &gt; LLONG_MAX / abs(x)) {
+            *ok = <span class="nu">0</span>;
+            <span class="kw">return</span> <span class="nu">1</span>;
+        }
+        r *= x;
+    }
+    <span class="kw">return</span> r;
+}
+
+<span class="kw">int</span> main(<span class="kw">void</span>)
+{
+    <span class="kw">int</span> a, b, x, n, ok = <span class="nu">1</span>;
+
+    <span class="kw">if</span> (scanf(<span class="st">"%d %d %d %d"</span>, &amp;a, &amp;b, &amp;x, &amp;n) != <span class="nu">4</span> || a &lt; <span class="nu">0</span> || b &lt; <span class="nu">0</span>
+        || a + 0LL + b == <span class="nu">0</span> || x &lt; -<span class="nu">1000</span> || x &gt; <span class="nu">1000</span> || n &lt; <span class="nu">0</span>
+        || n &gt; <span class="nu">1000</span>) {
+        printf(<span class="st">"Wrong input: type a b x n\n"</span>);
+        <span class="kw">return</span> <span class="nu">1</span>;
+    }
+    printf(<span class="st">"gcd(%d, %d) = %d\n"</span>, a, b, gcd(a, b));
+    <span class="kw">long</span> <span class="kw">long</span> p = power(x, n, &amp;ok);
+    <span class="kw">if</span> (ok)
+        printf(<span class="st">"%d^%d = %lld\n"</span>, x, n, p);
+    <span class="kw">else</span>
+        printf(<span class="st">"%d^%d is too large\n"</span>, x, n);
+    <span class="kw">return</span> <span class="nu">0</span>;
+}</code></pre></div><h3>What it prints</h3><p>Input: <code>84 30 3 13</code></p><pre class="out" tabindex="0">gcd(84, 30) = 6
+3^13 = 1594323
+</pre><h3>Test it</h3><div class="scroll" tabindex="0" role="group" aria-label="Test inputs"><table><thead><tr><th>Input</th><th>Output</th><th>What this tests</th></tr></thead><tbody><tr><td><code>17 5 2 10</code></td><td><code>gcd(17, 5) = 1</code><br><code>2^10 = 1024</code></td><td>no common divisor: 1</td></tr><tr><td><code>0 9 -2 5</code></td><td><code>gcd(0, 9) = 9</code><br><code>-2^5 = -32</code></td><td>gcd(0, 9) = 9; a negative base</td></tr><tr><td><code>12 0 7 0</code></td><td><code>gcd(12, 0) = 12</code><br><code>7^0 = 1</code></td><td>x^0 = 1</td></tr><tr><td><code>8 12 2 62</code></td><td><code>gcd(8, 12) = 4</code><br><code>2^62 = 4611686018427387904</code></td><td>the largest power of 2 that fits into long long</td></tr><tr><td><code>6 4 10 30</code></td><td><code>gcd(6, 4) = 2</code><br><code>10^30 is too large</code></td><td>too large for the computer</td></tr><tr><td><code>5 5 2</code></td><td><code>Wrong input: type a b x n</code></td><td>a number is missing</td></tr></tbody></table></div><h3>Common mistakes</h3><ul><li>Writing <code>return power(x, n / 2) * power(x, n / 2);</code>. The same half is calculated twice and the time is Θ(n) again, not Θ(log n).</li><li>Forgetting the odd case: for odd n, n / 2 cuts off, so one factor x is missing.</li><li>Not thinking about overflow: 10^19 does not fit into <code>long long</code>.</li></ul></section>
+<section class="program"><h2 id="c-hanoi">Tower of Hanoi</h2><p>Input: the number of discs. The moves are shown for n up to 6, for larger n only their number.</p><p class="no-print"><a class="action" href="code/hanoi.c" download>Download hanoi.c</a></p><div class="code-wrap"><button type=button class=copy>Copy</button><pre tabindex="0"><code><span class="cm">/* Tower of Hanoi: 2^n - 1 moves. */</span>
+<span class="kw">#include &lt;stdio.h&gt;</span>
+<span class="kw">#define SHOW 6                          /* show the moves up to n = 6 */</span>
+
+<span class="kw">static</span> <span class="kw">long</span> <span class="kw">long</span> hanoi(<span class="kw">int</span> n, <span class="kw">char</span> from, <span class="kw">char</span> to, <span class="kw">char</span> help, <span class="kw">int</span> show)
+{
+    <span class="kw">if</span> (n == <span class="nu">0</span>)                         <span class="cm">/* base case: nothing to move */</span>
+        <span class="kw">return</span> <span class="nu">0</span>;
+    <span class="kw">long</span> <span class="kw">long</span> moves = hanoi(n - <span class="nu">1</span>, from, help, to, show);
+    <span class="kw">if</span> (show)
+        printf(<span class="st">"disc %d: %c -&gt; %c\n"</span>, n, from, to);
+    moves++;
+    <span class="kw">return</span> moves + hanoi(n - <span class="nu">1</span>, help, to, from, show);
+}
+
+<span class="kw">int</span> main(<span class="kw">void</span>)
+{
+    <span class="kw">int</span> n;
+
+    <span class="kw">if</span> (scanf(<span class="st">"%d"</span>, &amp;n) != <span class="nu">1</span> || n &lt; <span class="nu">0</span> || n &gt; <span class="nu">25</span>) {
+        printf(<span class="st">"Wrong input: n must be from 0 to 25\n"</span>);
+        <span class="kw">return</span> <span class="nu">1</span>;
+    }
+    printf(<span class="st">"Moves: %lld\n"</span>, hanoi(n, <span class="st">'A'</span>, <span class="st">'C'</span>, <span class="st">'B'</span>, n &lt;= SHOW));
+    <span class="kw">return</span> <span class="nu">0</span>;
+}</code></pre></div><h3>What it prints</h3><p>Input: <code>3</code></p><pre class="out" tabindex="0">disc 1: A -&gt; C
+disc 2: A -&gt; B
+disc 1: C -&gt; B
+disc 3: A -&gt; C
+disc 1: B -&gt; A
+disc 2: B -&gt; C
+disc 1: A -&gt; C
+Moves: 7
+</pre><h3>Test it</h3><div class="scroll" tabindex="0" role="group" aria-label="Test inputs"><table><thead><tr><th>Input</th><th>Output</th><th>What this tests</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>disc 1: A -&gt; C</code><br><code>Moves: 1</code></td><td>one move</td></tr><tr><td><code>0</code></td><td><code>Moves: 0</code></td><td>no disc: no move</td></tr><tr><td><code>10</code></td><td><code>Moves: 1023</code></td><td>1023 moves, only the number is shown</td></tr><tr><td><code>-2</code></td><td><code>Wrong input: n must be from 0 to 25</code></td><td>wrong input</td></tr></tbody></table></div><h3>Common mistakes</h3><ul><li>Exchanging the rods in the two recursive calls. First from → help, then help → to.</li><li>Using the base case n == 1 and calling the function with 0: the calls never end.</li><li>Trying large n with all moves shown. n = 25 has 33554431 moves.</li></ul></section>
+<section class="program"><h2 id="c-permutations">All orders of the letters</h2><p>Input: a word with 1 to 7 different letters. 7 letters give 5040 lines.</p><p class="no-print"><a class="action" href="code/permutations.c" download>Download permutations.c</a></p><div class="code-wrap"><button type=button class=copy>Copy</button><pre tabindex="0"><code><span class="cm">/* All orders of n different letters (n! lines). */</span>
+<span class="kw">#include &lt;stdio.h&gt;</span>
+<span class="kw">#include &lt;string.h&gt;</span>
+<span class="kw">#define MAX 7</span>
+
+<span class="kw">static</span> <span class="kw">int</span> count;
+
+<span class="kw">static</span> <span class="kw">void</span> swap(<span class="kw">char</span> *a, <span class="kw">char</span> *b)
+{
+    <span class="kw">char</span> t = *a;
+    *a = *b;
+    *b = t;
+}
+
+<span class="cm">/* the places 0 .. k-1 are fixed, fill the places k .. n-1 */</span>
+<span class="kw">static</span> <span class="kw">void</span> permute(<span class="kw">char</span> s[], <span class="kw">int</span> k, <span class="kw">int</span> n)
+{
+    <span class="kw">if</span> (k == n) {
+        printf(<span class="st">"%s\n"</span>, s);
+        count++;
+        <span class="kw">return</span>;
+    }
+    <span class="kw">for</span> (<span class="kw">int</span> i = k; i &lt; n; i++) {
+        swap(&amp;s[k], &amp;s[i]);
+        permute(s, k + <span class="nu">1</span>, n);
+        swap(&amp;s[k], &amp;s[i]);             <span class="cm">/* go back to the old order */</span>
+    }
+}
+
+<span class="kw">int</span> main(<span class="kw">void</span>)
+{
+    <span class="kw">char</span> s[MAX + <span class="nu">2</span>];
+
+    <span class="kw">if</span> (scanf(<span class="st">"%8s"</span>, s) != <span class="nu">1</span> || strlen(s) &gt; MAX) {
+        printf(<span class="st">"Wrong input: type 1 to %d letters\n"</span>, MAX);
+        <span class="kw">return</span> <span class="nu">1</span>;
+    }
+    permute(s, <span class="nu">0</span>, (<span class="kw">int</span>)strlen(s));
+    printf(<span class="st">"Number: %d\n"</span>, count);
+    <span class="kw">return</span> <span class="nu">0</span>;
+}</code></pre></div><h3>What it prints</h3><p>Input: <code>ABC</code></p><pre class="out" tabindex="0">ABC
+ACB
+BAC
+BCA
+CBA
+CAB
+Number: 6
+</pre><h3>Test it</h3><div class="scroll" tabindex="0" role="group" aria-label="Test inputs"><table><thead><tr><th>Input</th><th>Output</th><th>What this tests</th></tr></thead><tbody><tr><td><code>X</code></td><td><code>X</code><br><code>Number: 1</code></td><td>one letter</td></tr><tr><td><code>PQ</code></td><td><code>PQ</code><br><code>QP</code><br><code>Number: 2</code></td><td>two orders</td></tr><tr><td><code>AAB</code></td><td><code>AAB</code><br><code>ABA</code><br><code>AAB</code><br><code>ABA</code><br><code>BAA</code><br><code>BAA</code><br><code>Number: 6</code></td><td>equal letters: some lines come two times</td></tr><tr><td><code>ABCDEFGH</code></td><td><code>Wrong input: type 1 to 7 letters</code></td><td>too long</td></tr></tbody></table></div><h3>Common mistakes</h3><ul><li>Forgetting the second swap. Then some orders are missing and others come two times. For ABC the orders BAC and BCA are missing.</li><li>Starting the loop at i = k + 1. Then the program prints no order, only &quot;Number: 0&quot;: at the last place the loop has no round, so k never becomes n.</li><li>Using n = 20: 20! lines would need thousands of years.</li></ul></section>
+</section><section class="panel" id="practise" data-panel="practise" role=tabpanel aria-labelledby=tab-practise><details class="more" id="model-answers"><summary>How to write a 5 mark and a 10 mark answer</summary><div class="box"><b>The marks here are a suggestion</b><p>Each university decides its own marks. The points are the ones that a teacher usually looks for.</p>
+</div>
+<p><strong>&quot;Tower of Hanoi&quot; (5 marks).</strong> Function (3), then T(n) = 2T(n - 1) + 1 and the way to 2<sup>n</sup> - 1 (2). Do not only write the result. Look at <a href="#recursion-q25">question 25</a>.</p>
+<p><strong>&quot;What does this program print?&quot;</strong> Draw the calls under each other and write next to each call what it prints before and after the inner call. Look at <a href="#recursion-q2">question 2</a>.</p>
+<p><strong>&quot;Compare recursion and iteration&quot; (5 marks).</strong> (<strong>Iteration</strong> means: with a loop.) Definition of both (1), a table with three or four points (3), one example (1). Look at <a href="#loop">recursion or loop</a>.</p>
+<p><strong>&quot;Fibonacci&quot; (10 marks).</strong> Look at <a href="#recursion-q26">question 26</a>.</p>
+</details><h2 class="sr">Questions</h2><div class="filters no-print"><label for="f-kind">Type<select id="f-kind"><option value="">All types</option><option value="mcq">Multiple choice</option><option value="num">Numerical problem</option><option value="trace">Trace by hand</option><option value="output">Find the output</option><option value="error">Find the mistake</option><option value="code">Write a program</option><option value="e2">Exam question, 2 marks</option><option value="e5">Exam question, 5 marks</option><option value="e10">Exam question, 10 marks</option></select></label><label for="f-state">Show<select id="f-state"><option value="">All</option><option value="new">Not done</option><option value="wrong">To revise</option><option value="right">Right</option></select></label><span id="f-count" aria-live="polite"></span></div><p id="f-none" class="notice" hidden>No question fits. Choose "All".</p><article class="question" id="recursion-q1" data-kind="mcq" data-marks="1" data-group="mcq" data-key="b"><h3>Question 1 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>What happens if a recursive function has no base case?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="recursion-q1" value="a"><span>(a) It returns 0.</span></label><label class="opt"><input type="radio" name="recursion-q1" value="b"><span>(b) The calls do not end until the stack is full.</span></label><label class="opt"><input type="radio" name="recursion-q1" value="c"><span>(c) The compiler reports an error.</span></label><label class="opt"><input type="radio" name="recursion-q1" value="d"><span>(d) It runs once and stops.</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (b) The calls do not end until the stack is full.</b></p><div class=""><p>Each call makes a new call. The memory for the stack ends and the program crashes.</p>
+</div><a class="ref" href="#what">Read: What is recursion?</a></details></article><article class="question" id="recursion-q2" data-kind="fill" data-marks="2" data-group="output" data-key="3 2 1 1 2 3"><h3>Question 2 · Find the output · 2 marks <span class="q-state"></span></h3><p>What does this program print?</p>
+<pre tabindex="0"><code><span class="kw">void</span> f(<span class="kw">int</span> n)
+{
+    <span class="kw">if</span> (n == <span class="nu">0</span>)
+        <span class="kw">return</span>;
+    printf(<span class="st">"%d "</span>, n);
+    f(n - <span class="nu">1</span>);
+    printf(<span class="st">"%d "</span>, n);
+}
+<span class="cm">//main</span>
+f(<span class="nu">3</span>);</code></pre>
+<form novalidate><div class="fill"><label for="recursion-q2-in">Your answer</label><input id="recursion-q2-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 3 2 1 1 2 3</b></p><div class=""><p>The first printf runs on the way down: 3 2 1. The second one runs on the way back: 1 2 3.</p>
+</div><a class="ref" href="#order">Read: Before or after the call?</a></details></article><article class="question" id="recursion-q3" data-kind="fill" data-marks="2" data-group="output" data-key="1101"><h3>Question 3 · Find the output · 2 marks <span class="q-state"></span></h3><p>What does this program print?</p>
+<pre tabindex="0"><code><span class="kw">void</span> f(<span class="kw">int</span> n)
+{
+    <span class="kw">if</span> (n &gt; <span class="nu">0</span>) {
+        f(n / <span class="nu">2</span>);
+        printf(<span class="st">"%d"</span>, n % <span class="nu">2</span>);
+    }
+}
+<span class="cm">//main</span>
+f(<span class="nu">13</span>);</code></pre>
+<form novalidate><div class="fill"><label for="recursion-q3-in">Your answer</label><input id="recursion-q3-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 1101</b></p><div class=""><p>f(13) → f(6) → f(3) → f(1) → f(0). On the way back: 1, 1, 0, 1. This is 13 in binary.</p>
+</div><a class="ref" href="#order">Read: Before or after the call?</a></details></article><article class="question" id="recursion-q4" data-kind="fill" data-marks="2" data-group="num" data-key="7"><h3>Question 4 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>How many calls does fact(6) make, together with the first one, if the base case is n == 0?</p>
+<form novalidate><div class="fill"><label for="recursion-q4-in">Your answer</label><input id="recursion-q4-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 7</b></p><div class=""><p>fact(6), fact(5), …, fact(0): 7 calls.</p>
+</div><a class="ref" href="#stack">Read: What does the computer do?</a></details></article><article class="question" id="recursion-q5" data-kind="fill" data-marks="2" data-group="num" data-key="59"><h3>Question 5 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>f(1) = 2 and f(n) = f(n - 1) + 3 for n &gt; 1. What is f(20)?</p>
+<form novalidate><div class="fill"><label for="recursion-q5-in">Your answer</label><input id="recursion-q5-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 59</b></p><div class=""><p>19 times 3 is added: 2 + 57 = 59.</p>
+</div><a class="ref" href="#what">Read: What is recursion?</a></details></article><article class="question" id="recursion-q6" data-kind="fill" data-marks="2" data-group="num" data-key="48"><h3>Question 6 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>What does this function return for f(5)?</p>
+<pre tabindex="0"><code><span class="kw">int</span> f(<span class="kw">int</span> n)
+{
+    <span class="kw">if</span> (n &lt;= <span class="nu">1</span>)
+        <span class="kw">return</span> <span class="nu">1</span>;
+    <span class="kw">return</span> f(n - <span class="nu">1</span>) + n * f(n - <span class="nu">2</span>);
+}</code></pre>
+<form novalidate><div class="fill"><label for="recursion-q6-in">Your answer</label><input id="recursion-q6-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 48</b></p><div class=""><p>f(0) = f(1) = 1. f(2) = 1 + 2 · 1 = 3. f(3) = 3 + 3 · 1 = 6. f(4) = 6 + 4 · 3 = 18. f(5) = 18 + 5 · 6 = 48.</p>
+</div><a class="ref" href="#what">Read: What is recursion?</a></details></article><article class="question" id="recursion-q7" data-kind="fill" data-marks="2" data-group="num" data-key="15"><h3>Question 7 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>How many calls does f(5) make in the simple Fibonacci recursion, together with the first one?</p>
+<form novalidate><div class="fill"><label for="recursion-q7-in">Your answer</label><input id="recursion-q7-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 15</b></p><div class=""><p>c(0) = c(1) = 1, c(n) = c(n - 1) + c(n - 2) + 1: 1, 1, 3, 5, 9, 15.</p>
+</div><a class="ref" href="#fib">Read: Fibonacci: when recursion is slow</a></details></article><article class="question" id="recursion-q8" data-kind="fill" data-marks="2" data-group="num" data-key="5"><h3>Question 8 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>How many times is f(1) called when the simple recursion calculates f(5)?</p>
+<form novalidate><div class="fill"><label for="recursion-q8-in">Your answer</label><input id="recursion-q8-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 5</b></p><div class=""><p>f(1) is called f(5) = 5 times and f(0) is called f(4) = 3 times.</p>
+</div><a class="ref" href="#fib">Read: Fibonacci: when recursion is slow</a></details></article><article class="question" id="recursion-q9" data-kind="mcq" data-marks="1" data-group="mcq" data-key="c"><h3>Question 9 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>What is the extra memory of the simple recursive Fibonacci function?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="recursion-q9" value="a"><span>(a) Θ(n<sup>2</sup>)</span></label><label class="opt"><input type="radio" name="recursion-q9" value="b"><span>(b) Θ(1)</span></label><label class="opt"><input type="radio" name="recursion-q9" value="c"><span>(c) Θ(n)</span></label><label class="opt"><input type="radio" name="recursion-q9" value="d"><span>(d) Θ(2<sup>n</sup>)</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (c) Θ(n)</b></p><div class=""><p>At one time only one branch of the tree is on the stack. The longest one is f(n), f(n - 1), …, f(1).</p>
+</div><a class="ref" href="#fib">Read: Fibonacci: when recursion is slow</a></details></article><article class="question" id="recursion-q10" data-kind="fill" data-marks="2" data-group="num" data-key="127"><h3>Question 10 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>How many moves does the Tower of Hanoi need for 7 discs?</p>
+<form novalidate><div class="fill"><label for="recursion-q10-in">Your answer</label><input id="recursion-q10-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 127</b></p><div class=""><p>2<sup>7</sup> - 1 = 127.</p>
+</div><a class="ref" href="#hanoi">Read: Tower of Hanoi</a></details></article><article class="question" id="recursion-q11" data-kind="fill" data-marks="2" data-group="num" data-key="32"><h3>Question 11 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>In the Tower of Hanoi with 6 discs, how many times does the <strong>smallest</strong> disc move?</p>
+<form novalidate><div class="fill"><label for="recursion-q11-in">Your answer</label><input id="recursion-q11-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 32</b></p><div class=""><p>The largest moves once, the next one 2 times, then 4, 8, 16, and the smallest 2<sup>5</sup> = 32 times. Together 63.</p>
+</div><a class="ref" href="#hanoi">Read: Tower of Hanoi</a></details></article><article class="question" id="recursion-q12" data-kind="fill" data-marks="3" data-group="trace" data-key="1, 2, 1, 3"><h3>Question 12 · Trace by hand · 3 marks <span class="q-state"></span></h3><p>Three discs go from A to C. Write the first four moves as disc numbers, with commas.</p>
+<form novalidate><div class="fill"><label for="recursion-q12-in">Your answer</label><input id="recursion-q12-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 1, 2, 1, 3</b></p><div class=""><p>1: A → C, 2: A → B, 1: C → B, 3: A → C.</p>
+</div><a class="ref" href="#hanoi">Read: Tower of Hanoi</a></details></article><article class="question" id="recursion-q13" data-kind="fill" data-marks="2" data-group="num" data-key="3"><h3>Question 13 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>How many divisions (mod) does Euclid's method need for gcd(48, 18)?</p>
+<form novalidate><div class="fill"><label for="recursion-q13-in">Your answer</label><input id="recursion-q13-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 3</b></p><div class=""><p>48 mod 18 = 12, 18 mod 12 = 6, 12 mod 6 = 0. The gcd is 6. That makes 3.</p>
+</div><a class="ref" href="#gcd">Read: Euclid: the greatest common divisor</a></details></article><article class="question" id="recursion-q14" data-kind="mcq" data-marks="1" data-group="mcq" data-key="d"><h3>Question 14 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>What does gcd(12, 40) do in its first call?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="recursion-q14" value="a"><span>(a) It returns 12.</span></label><label class="opt"><input type="radio" name="recursion-q14" value="b"><span>(b) It calls gcd(12, 28).</span></label><label class="opt"><input type="radio" name="recursion-q14" value="c"><span>(c) It reports an error, because 12 &lt; 40.</span></label><label class="opt"><input type="radio" name="recursion-q14" value="d"><span>(d) It calls gcd(40, 12), because 12 mod 40 = 12.</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (d) It calls gcd(40, 12), because 12 mod 40 = 12.</b></p><div class=""><p>12 mod 40 = 12. The two numbers change places by themselves.</p>
+</div><a class="ref" href="#gcd">Read: Euclid: the greatest common divisor</a></details></article><article class="question" id="recursion-q15" data-kind="fill" data-marks="2" data-group="num" data-key="6"><h3>Question 15 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>power(x, n) calls power(x, n / 2) until n = 0. How many calls are made for n = 20, together with the first one?</p>
+<form novalidate><div class="fill"><label for="recursion-q15-in">Your answer</label><input id="recursion-q15-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 6</b></p><div class=""><p>20, 10, 5, 2, 1, 0: 6 calls.</p>
+</div><a class="ref" href="#power">Read: Fast power</a></details></article><article class="question" id="recursion-q16" data-kind="mcq" data-marks="1" data-group="mcq" data-key="d"><h3>Question 16 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>A student writes <code>return power(x, n/2) * power(x, n/2);</code> for even n and one more factor x for odd n. What is the time?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="recursion-q16" value="a"><span>(a) Θ(2<sup>n</sup>)</span></label><label class="opt"><input type="radio" name="recursion-q16" value="b"><span>(b) Θ(log n)</span></label><label class="opt"><input type="radio" name="recursion-q16" value="c"><span>(c) Θ(n log n)</span></label><label class="opt"><input type="radio" name="recursion-q16" value="d"><span>(d) Θ(n)</span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (d) Θ(n)</b></p><div class=""><p>T(n) = 2T(n/2) + Θ(1) = Θ(n). The same half is calculated twice. Save it in a variable.</p>
+</div><a class="ref" href="#power">Read: Fast power</a></details></article><article class="question" id="recursion-q17" data-kind="mcq" data-marks="1" data-group="mcq" data-key="c"><h3>Question 17 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Which function is tail recursive?</p>
+<form novalidate><fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="recursion-q17" value="a"><span>(a) <code>return n * f(n - 1);</code></span></label><label class="opt"><input type="radio" name="recursion-q17" value="b"><span>(b) <code>return 1 + f(n / 10);</code></span></label><label class="opt"><input type="radio" name="recursion-q17" value="c"><span>(c) <code>return f(b, a % b);</code></span></label><label class="opt"><input type="radio" name="recursion-q17" value="d"><span>(d) <code>return f(n - 1) + f(n - 2);</code></span></label></fieldset><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: (c) <code>return f(b, a % b);</code></b></p><div class=""><p>Only here nothing is left to do after the call.</p>
+</div><a class="ref" href="#kinds">Read: Kinds of recursion</a></details></article><article class="question" id="recursion-q18" data-kind="fill" data-marks="2" data-group="output" data-key="e3 o2 e1 o0 0"><h3>Question 18 · Find the output · 2 marks <span class="q-state"></span></h3><p>What does this program print?</p>
+<pre tabindex="0"><code><span class="kw">int</span> odd(<span class="kw">int</span> n);
+<span class="kw">int</span> even(<span class="kw">int</span> n) { printf(<span class="st">"e%d "</span>, n); <span class="kw">return</span> n == <span class="nu">0</span> ? <span class="nu">1</span> : odd(n - <span class="nu">1</span>); }
+<span class="kw">int</span> odd(<span class="kw">int</span> n)  { printf(<span class="st">"o%d "</span>, n); <span class="kw">return</span> n == <span class="nu">0</span> ? <span class="nu">0</span> : even(n - <span class="nu">1</span>); }
+<span class="cm">//main</span>
+printf(<span class="st">"%d"</span>, even(<span class="nu">3</span>));</code></pre>
+<form novalidate><div class="fill"><label for="recursion-q18-in">Your answer</label><input id="recursion-q18-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: e3 o2 e1 o0 0</b></p><div class=""><p>even(3) → odd(2) → even(1) → odd(0) = 0: 3 is not even. The result is printed last.</p>
+</div><a class="ref" href="#kinds">Read: Kinds of recursion</a></details></article><article class="question" id="recursion-q19" data-kind="fill" data-marks="2" data-group="output" data-key="9"><h3>Question 19 · Find the output · 2 marks <span class="q-state"></span></h3><p>What does this program print?</p>
+<pre tabindex="0"><code><span class="kw">int</span> f(<span class="kw">int</span> n)
+{
+    <span class="kw">static</span> <span class="kw">int</span> calls = <span class="nu">0</span>;
+    calls++;
+    <span class="kw">if</span> (n &gt; <span class="nu">1</span>) {
+        f(n - <span class="nu">1</span>);
+        f(n - <span class="nu">2</span>);
+    }
+    <span class="kw">return</span> calls;
+}
+<span class="cm">//main</span>
+printf(<span class="st">"%d"</span>, f(<span class="nu">4</span>));</code></pre>
+<form novalidate><div class="fill"><label for="recursion-q19-in">Your answer</label><input id="recursion-q19-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 9</b></p><div class=""><p><code>static</code> means: there is only one variable for all calls. f(4) makes 9 calls: c(4) = c(3) + c(2) + 1 = 5 + 3 + 1.</p>
+</div><a class="ref" href="#stack">Read: What does the computer do?</a></details></article><article class="question" id="recursion-q20" data-kind="fill" data-marks="2" data-group="num" data-key="720"><h3>Question 20 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>How many orders do the letters of the word CLOUDS have?</p>
+<form novalidate><div class="fill"><label for="recursion-q20-in">Your answer</label><input id="recursion-q20-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><button type="submit">Check my answer</button><p class="q-say" aria-live="polite"></p></form><details class="answer"><summary>Show the answer</summary><p><b>Answer: 720</b></p><div class=""><p>6 different letters: 6! = 720.</p>
+</div><a class="ref" href="#permutations">Read: All orders: permutations</a></details></article><article class="question" id="recursion-q21" data-kind="fill" data-marks="2" data-group="error"><h3>Question 21 · Find the mistake · 2 marks <span class="q-state"></span></h3><p>This function should count the digits of n (n ≥ 0). For n = 0 the result is wrong. Find the mistake.</p>
+<pre tabindex="0"><code><span class="kw">int</span> digits(<span class="kw">int</span> n)
+{
+    <span class="kw">if</span> (n == <span class="nu">0</span>)
+        <span class="kw">return</span> <span class="nu">0</span>;
+    <span class="kw">return</span> <span class="nu">1</span> + digits(n / <span class="nu">10</span>);
+}</code></pre>
+<details class="answer"><summary>Show the answer</summary><div class=""><p>digits(0) returns 0, but the number 0 has one digit. Right: <code>if (n &lt; 10) return 1;</code></p>
+</div><a class="ref" href="#what">Read: What is recursion?</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="recursion-q22" data-kind="fill" data-marks="2" data-group="e2"><h3>Question 22 · Exam question, 2 marks <span class="q-state"></span></h3><p>What is recursion? What is a base case?</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p>Recursion means that a function calls itself to solve a smaller problem of the same kind. <em>(1 mark)</em> The base case is a problem so small that the answer is known without a new call. It ends the recursion. <em>(1 mark)</em></p>
+</div><a class="ref" href="#what">Read: What is recursion?</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="recursion-q23" data-kind="fill" data-marks="2" data-group="e2"><h3>Question 23 · Exam question, 2 marks <span class="q-state"></span></h3><p>Name two good and two bad sides of recursion.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p>Good: the program is short and close to the definition; it fits trees and divide and conquer very well. <em>(1 mark)</em> Bad: each open call needs memory on the stack; calls cost time, and some recursions calculate the same value many times. <em>(1 mark)</em></p>
+</div><a class="ref" href="#loop">Read: Recursion or loop?</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="recursion-q24" data-kind="fill" data-marks="5" data-group="e5"><h3>Question 24 · Exam question, 5 marks <span class="q-state"></span></h3><p>Show the call stack for fact(3). How many frames are there at most? What are the time and the extra memory of fact(n)?</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p><strong>Calls</strong> <em>(3 marks)</em>:</p>
+<ol>
+<li>fact(3) waits for fact(2)</li>
+<li>fact(3), fact(2) wait for fact(1)</li>
+<li>fact(3), fact(2), fact(1) wait for fact(0)</li>
+<li>fact(0) returns 1 (base case)</li>
+<li>fact(1) returns 1 · 1 = 1, fact(2) returns 2 · 1 = 2, fact(3) returns 3 · 2 = 6</li>
+</ol>
+<ol class="steps"><li><p>fact(0) is the base case. It returns 1 without a new call.</p><div class="tv-stack" role="img" aria-label="Call stack, top first: fact(0) = 1, fact(1): waits for fact(0), fact(2): waits for fact(1), fact(3): waits for fact(2)"><span class="tv-l">Call stack</span><span class=" top">fact(0) = 1 <small>top</small></span><span class="">fact(1): waits for fact(0)</span><span class="">fact(2): waits for fact(1)</span><span class="">fact(3): waits for fact(2)</span></div></li><li><p>fact(0) is finished and gives 1. Now fact(1) can calculate 1 · 1 = 1.</p><div class="tv-stack" role="img" aria-label="Call stack, top first: fact(1) = 1 · 1 = 1, fact(2): waits for fact(1), fact(3): waits for fact(2)"><span class="tv-l">Call stack</span><span class=" top">fact(1) = 1 · 1 = 1 <small>top</small></span><span class="">fact(2): waits for fact(1)</span><span class="">fact(3): waits for fact(2)</span></div></li><li><p>fact(1) is finished and gives 1. Now fact(2) can calculate 2 · 1 = 2.</p><div class="tv-stack" role="img" aria-label="Call stack, top first: fact(2) = 2 · 1 = 2, fact(3): waits for fact(2)"><span class="tv-l">Call stack</span><span class=" top">fact(2) = 2 · 1 = 2 <small>top</small></span><span class="">fact(3): waits for fact(2)</span></div></li><li><p>fact(2) is finished and gives 2. Now fact(3) can calculate 3 · 2 = 6.</p><div class="tv-stack" role="img" aria-label="Call stack, top first: fact(3) = 3 · 2 = 6"><span class="tv-l">Call stack</span><span class=" top">fact(3) = 3 · 2 = 6 <small>top</small></span></div></li></ol>
+<p>There are at most 4 frames: fact(3), fact(2), fact(1), fact(0). <em>(1 mark)</em></p>
+<p>Time Θ(n): n + 1 calls with constant work. Extra memory Θ(n) for the frames. <em>(1 mark)</em></p>
+</div><a class="ref" href="#stack">Read: What does the computer do?</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="recursion-q25" data-kind="fill" data-marks="5" data-group="e5"><h3>Question 25 · Exam question, 5 marks <span class="q-state"></span></h3><p>Write a C function for the Tower of Hanoi. Derive the number of moves.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><pre tabindex="0"><code><span class="kw">#include &lt;stdio.h&gt;</span>
+<span class="kw">void</span> hanoi(<span class="kw">int</span> n, <span class="kw">char</span> from, <span class="kw">char</span> to, <span class="kw">char</span> help)
+{
+    <span class="kw">if</span> (n == <span class="nu">0</span>)
+        <span class="kw">return</span>;
+    hanoi(n - <span class="nu">1</span>, from, help, to);
+    printf(<span class="st">"disc %d: %c -&gt; %c\n"</span>, n, from, to);
+    hanoi(n - <span class="nu">1</span>, help, to, from);
+}</code></pre>
+<p><em>(3 marks)</em> <strong>Moves</strong> <em>(2 marks)</em>: T(0) = 0, T(n) = 2T(n - 1) + 1. Unrolling: T(n) = 2<sup>k</sup>T(n - k) + 2<sup>k-1</sup> + … + 2 + 1. With k = n: T(n) = 2<sup>n-1</sup> + … + 1 = 2<sup>n</sup> - 1. The time is Θ(2<sup>n</sup>).</p>
+</div><a class="ref" href="#hanoi">Read: Tower of Hanoi</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="recursion-q26" data-kind="fill" data-marks="10" data-group="e10"><h3>Question 26 · Exam question, 10 marks <span class="q-state"></span></h3><p>Write the recursive function for the Fibonacci numbers. Draw the tree of calls for f(4). Why is it slow? How can it be made faster? Compare time and memory.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p><strong>Function</strong> <em>(2 marks)</em>: if n &lt; 2 return n, else return f(n - 1) + f(n - 2).</p>
+<p><strong>Tree for f(4)</strong> <em>(3 marks)</em>:</p>
+<figure><div class="tv-svg"><svg viewBox="0 0 306 238" role="img" aria-label="Calls: f(4) (f(3) (f(2) (f(1), f(0)), f(1)), f(2) (f(1), f(0)))" style="max-width:352px;min-width:257px"><line class="te " x1="62.4" y1="138" x2="32.2" y2="196"/><line class="te " x1="62.4" y1="138" x2="92.6" y2="196"/><line class="te " x1="107.7" y1="80" x2="62.4" y2="138"/><line class="te " x1="107.7" y1="80" x2="153" y2="138"/><line class="te " x1="243.6" y1="80" x2="213.39999999999998" y2="138"/><line class="te " x1="243.6" y1="80" x2="273.8" y2="138"/><line class="te " x1="175.65" y1="22" x2="107.7" y2="80"/><line class="te " x1="175.65" y1="22" x2="243.6" y2="80"/><g class="tn done"><rect x="8.000000000000004" y="181" width="48.4" height="30" rx="15"/><text x="32.2" y="201">f(1)</text><text class="note" x="32.2" y="224">1</text></g><g class="tn done"><rect x="68.39999999999999" y="181" width="48.4" height="30" rx="15"/><text x="92.6" y="201">f(0)</text><text class="note" x="92.6" y="224">0</text></g><g class="tn done"><rect x="38.2" y="123" width="48.4" height="30" rx="15"/><text x="62.4" y="143">f(2)</text><text class="note" x="62.4" y="166">1</text></g><g class="tn done"><rect x="128.8" y="123" width="48.4" height="30" rx="15"/><text x="153" y="143">f(1)</text><text class="note" x="153" y="166">1</text></g><g class="tn done"><rect x="83.5" y="65" width="48.4" height="30" rx="15"/><text x="107.7" y="85">f(3)</text><text class="note" x="107.7" y="108">2</text></g><g class="tn done"><rect x="189.2" y="123" width="48.4" height="30" rx="15"/><text x="213.39999999999998" y="143">f(1)</text><text class="note" x="213.39999999999998" y="166">1</text></g><g class="tn done"><rect x="249.60000000000002" y="123" width="48.4" height="30" rx="15"/><text x="273.8" y="143">f(0)</text><text class="note" x="273.8" y="166">0</text></g><g class="tn done"><rect x="219.4" y="65" width="48.4" height="30" rx="15"/><text x="243.6" y="85">f(2)</text><text class="note" x="243.6" y="108">1</text></g><g class="tn done"><rect x="151.45000000000002" y="7" width="48.4" height="30" rx="15"/><text x="175.65" y="27">f(4)</text><text class="note" x="175.65" y="50">3</text></g></svg></div><figcaption>f(4) = 3. This needed 9 calls. Many values were calculated more than once.</figcaption></figure>
+<p>9 calls. f(2) is calculated two times, f(1) three times, f(0) two times.</p>
+<p><strong>Why slow</strong> <em>(2 marks)</em>: the same values are calculated again and again. The number of calls is c(n) = c(n - 1) + c(n - 2) + 1, this grows like 1.618<sup>n</sup>. The depth is only n, so the memory is Θ(n).</p>
+<p><strong>Faster</strong> <em>(3 marks)</em>:</p>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Time</th>
+<th>Extra memory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>simple recursion</td>
+<td>Θ(1.618<sup>n</sup>)</td>
+<td>Θ(n)</td>
+</tr>
+<tr>
+<td>memoization: save each value in an array</td>
+<td>Θ(n)</td>
+<td>Θ(n)</td>
+</tr>
+<tr>
+<td>loop that keeps only the last two values</td>
+<td>Θ(n)</td>
+<td>Θ(1)</td>
+</tr>
+</tbody>
+</table></div>
+</div><a class="ref" href="#fib">Read: Fibonacci: when recursion is slow</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="recursion-q27" data-kind="fill" data-marks="5" data-group="code"><h3>Question 27 · Write a program · 5 marks <span class="q-state"></span></h3><p>Write a recursive C function <code>int largest(const int a[], int n)</code> that returns the largest of n ≥ 1 numbers. Do not use a loop.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p>Base case: one number. Else: the larger one of the last number and the largest of the first n - 1.</p>
+<pre tabindex="0"><code><span class="kw">int</span> largest(<span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">int</span> n)
+{
+    <span class="kw">if</span> (n == <span class="nu">1</span>)
+        <span class="kw">return</span> a[<span class="nu">0</span>];
+    <span class="kw">int</span> rest = largest(a, n - <span class="nu">1</span>);
+    <span class="kw">return</span> a[n - <span class="nu">1</span>] &gt; rest ? a[n - <span class="nu">1</span>] : rest;
+}</code></pre>
+<p>Save the result of the call in <code>rest</code>. Calling the function twice would need Θ(2<sup>n</sup>) time in a bad case.</p>
+</div><a class="ref" href="#what">Read: What is recursion?</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article><article class="question" id="recursion-q28" data-kind="fill" data-marks="5" data-group="code"><h3>Question 28 · Write a program · 5 marks <span class="q-state"></span></h3><p>Write a recursive C function <code>int is_palindrome(const char s[], int lo, int hi)</code> that returns 1 if s[lo..hi] is the same from both sides, else 0. An empty part is a palindrome.</p>
+<details class="answer"><summary>Show a model answer</summary><div class="model"><p>Compare the two ends, then look at the part between them.</p>
+<pre tabindex="0"><code><span class="kw">int</span> is_palindrome(<span class="kw">const</span> <span class="kw">char</span> s[], <span class="kw">int</span> lo, <span class="kw">int</span> hi)
+{
+    <span class="kw">if</span> (lo &gt;= hi)
+        <span class="kw">return</span> <span class="nu">1</span>;
+    <span class="kw">if</span> (s[lo] != s[hi])
+        <span class="kw">return</span> <span class="nu">0</span>;
+    <span class="kw">return</span> is_palindrome(s, lo + <span class="nu">1</span>, hi - <span class="nu">1</span>);
+}</code></pre>
+</div><a class="ref" href="#order">Read: Before or after the call?</a><div class="self no-print"><span>Compare with your answer:</span><button type="button" data-self="1">Mine was right</button><button type="button" data-self="0">I must revise this</button><span class="q-self" aria-live="polite"></span></div></details></article></section><section class="panel" id="test" data-panel="test" role=tabpanel aria-labelledby=tab-test><h2 id="chapter-test">Chapter test</h2><p>10 questions. The site marks them. Your answers stay in this browser if you close the page.<noscript> JavaScript is switched off: the site cannot mark your answers. Open "Show the answer" below each question.</noscript> There is no time limit.</p><p class="test-bar"><span class="test-count">0 of 10 answered</span></p><div class="test-result" hidden></div><form novalidate><article class="question" id="recursion-t1" data-kind="fill" data-marks="2" data-group="num" data-key="31"><h3>Question 1 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>f(0) = 1 and f(n) = 2 · f(n - 1) + 1. What is f(4)?</p>
+<div class="fill"><label for="recursion-t1-in">Your answer</label><input id="recursion-t1-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 31</b></p><div class=""><p>1, 3, 7, 15, 31.</p>
+</div><a class="ref" href="#what">Read: What is recursion?</a></details></article><article class="question" id="recursion-t2" data-kind="fill" data-marks="2" data-group="output" data-key="1234"><h3>Question 2 · Find the output · 2 marks <span class="q-state"></span></h3><p>What does this program print?</p>
+<pre tabindex="0"><code><span class="kw">void</span> g(<span class="kw">int</span> n)
+{
+    <span class="kw">if</span> (n &gt; <span class="nu">0</span>) {
+        g(n - <span class="nu">1</span>);
+        printf(<span class="st">"%d"</span>, n);
+    }
+}
+<span class="cm">//main</span>
+g(<span class="nu">4</span>);</code></pre>
+<div class="fill"><label for="recursion-t2-in">Your answer</label><input id="recursion-t2-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 1234</b></p><div class=""><p>The call comes first, the print on the way back.</p>
+</div><a class="ref" href="#order">Read: Before or after the call?</a></details></article><article class="question" id="recursion-t3" data-kind="fill" data-marks="2" data-group="num" data-key="10"><h3>Question 3 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>How many stack frames of fact are there at most at the same time for fact(9) with the base case n == 0?</p>
+<div class="fill"><label for="recursion-t3-in">Your answer</label><input id="recursion-t3-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 10</b></p><div class=""><p>fact(9) to fact(0): 10 frames.</p>
+</div><a class="ref" href="#stack">Read: What does the computer do?</a></details></article><article class="question" id="recursion-t4" data-kind="fill" data-marks="2" data-group="num" data-key="31"><h3>Question 4 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>How many moves does the Tower of Hanoi need for 5 discs?</p>
+<div class="fill"><label for="recursion-t4-in">Your answer</label><input id="recursion-t4-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 31</b></p><div class=""><p>2<sup>5</sup> - 1 = 31.</p>
+</div><a class="ref" href="#hanoi">Read: Tower of Hanoi</a></details></article><article class="question" id="recursion-t5" data-kind="fill" data-marks="2" data-group="num" data-key="7"><h3>Question 5 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>What is gcd(91, 35)?</p>
+<div class="fill"><label for="recursion-t5-in">Your answer</label><input id="recursion-t5-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 7</b></p><div class=""><p>91 mod 35 = 21, 35 mod 21 = 14, 21 mod 14 = 7, 14 mod 7 = 0. The gcd is 7.</p>
+</div><a class="ref" href="#gcd">Read: Euclid: the greatest common divisor</a></details></article><article class="question" id="recursion-t6" data-kind="mcq" data-marks="1" data-group="mcq" data-key="c"><h3>Question 6 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>Why is the simple recursion for Fibonacci numbers slow?</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="recursion-t6" value="a"><span>(a) It has no base case.</span></label><label class="opt"><input type="radio" name="recursion-t6" value="b"><span>(b) It needs a sorted array.</span></label><label class="opt"><input type="radio" name="recursion-t6" value="c"><span>(c) It calculates the same values again and again.</span></label><label class="opt"><input type="radio" name="recursion-t6" value="d"><span>(d) The numbers are too large.</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (c) It calculates the same values again and again.</b></p><div class=""><p>For example f(n - 2) is calculated in the call f(n) and again in the call f(n - 1).</p>
+</div><a class="ref" href="#fib">Read: Fibonacci: when recursion is slow</a></details></article><article class="question" id="recursion-t7" data-kind="mcq" data-marks="1" data-group="mcq" data-key="b"><h3>Question 7 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>How many multiplications does the fast power need for x<sup>n</sup>?</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="recursion-t7" value="a"><span>(a) Θ(n)</span></label><label class="opt"><input type="radio" name="recursion-t7" value="b"><span>(b) Θ(log n)</span></label><label class="opt"><input type="radio" name="recursion-t7" value="c"><span>(c) Θ(n log n)</span></label><label class="opt"><input type="radio" name="recursion-t7" value="d"><span>(d) Θ(1)</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (b) Θ(log n)</b></p><div class=""><p>n is halved in each call, and each call has at most two multiplications.</p>
+</div><a class="ref" href="#power">Read: Fast power</a></details></article><article class="question" id="recursion-t8" data-kind="mcq" data-marks="1" data-group="mcq" data-key="d"><h3>Question 8 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>f calls g and g calls f. What is this called?</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="recursion-t8" value="a"><span>(a) tail recursion</span></label><label class="opt"><input type="radio" name="recursion-t8" value="b"><span>(b) nested recursion</span></label><label class="opt"><input type="radio" name="recursion-t8" value="c"><span>(c) binary recursion</span></label><label class="opt"><input type="radio" name="recursion-t8" value="d"><span>(d) indirect recursion</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (d) indirect recursion</b></p><div class=""><p>It is also called mutual recursion.</p>
+</div><a class="ref" href="#kinds">Read: Kinds of recursion</a></details></article><article class="question" id="recursion-t9" data-kind="fill" data-marks="2" data-group="num" data-key="120"><h3>Question 9 · Numerical problem · 2 marks <span class="q-state"></span></h3><p>How many orders do 5 different letters have?</p>
+<div class="fill"><label for="recursion-t9-in">Your answer</label><input id="recursion-t9-in" data-answer autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: 120</b></p><div class=""><p>5! = 120.</p>
+</div><a class="ref" href="#permutations">Read: All orders: permutations</a></details></article><article class="question" id="recursion-t10" data-kind="mcq" data-marks="1" data-group="mcq" data-key="c"><h3>Question 10 · Multiple choice · 1 mark <span class="q-state"></span></h3><p>What does a recursive function need that a loop does not need?</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="sr">Options</legend><label class="opt"><input type="radio" name="recursion-t10" value="a"><span>(a) a sorted input</span></label><label class="opt"><input type="radio" name="recursion-t10" value="b"><span>(b) a second array</span></label><label class="opt"><input type="radio" name="recursion-t10" value="c"><span>(c) memory on the call stack</span></label><label class="opt"><input type="radio" name="recursion-t10" value="d"><span>(d) global variables</span></label></fieldset><p class="q-say" aria-live="polite"></p><details class="answer" hidden><summary>Show the answer</summary><p><b>Answer: (c) memory on the call stack</b></p><div class=""><p>Each open call has its own frame.</p>
+</div><a class="ref" href="#loop">Read: Recursion or loop?</a></details></article><p class="test-note notice" role="status" style="background:none;padding:0"></p><button type="submit" class="primary big test-end">Finish the test</button><button type="button" class="big test-again" hidden>Do the test again</button></form></section><section class="panel" id="sheet" data-panel="sheet" aria-label=Summary><p class="no-print"><button type="button" class="print primary">Print this page</button> <a class="action" href="#learn">Back to the lesson</a></p><h2 id="summary">Recursion: one-page summary</h2><p><strong>Every recursion needs:</strong> a base case, a smaller problem in each call, and the way from the small answer to the answer.</p>
+<p><strong>Call stack:</strong> one frame for each open call. Extra memory = depth of the recursion.</p>
+<p><strong>Print before the call:</strong> on the way down. <strong>Print after the call:</strong> on the way back.</p>
+<div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Recursion</th>
+<th>Calls or moves</th>
+<th>Depth</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>factorial</td>
+<td>n · f(n - 1)</td>
+<td>n + 1</td>
+<td>Θ(n)</td>
+</tr>
+<tr>
+<td>gcd</td>
+<td>gcd(b, a mod b)</td>
+<td>O(log min(a, b))</td>
+<td>the same</td>
+</tr>
+<tr>
+<td>fast power</td>
+<td>half · half (· x)</td>
+<td>Θ(log n)</td>
+<td>Θ(log n)</td>
+</tr>
+<tr>
+<td>Fibonacci</td>
+<td>f(n - 1) + f(n - 2)</td>
+<td>about 1.618<sup>n</sup></td>
+<td>Θ(n)</td>
+</tr>
+<tr>
+<td>Hanoi</td>
+<td>T(n) = 2T(n - 1) + 1</td>
+<td>2<sup>n</sup> - 1</td>
+<td>Θ(n)</td>
+</tr>
+<tr>
+<td>permutations</td>
+<td>each letter once at place k</td>
+<td>n! results</td>
+<td>Θ(n)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Hanoi:</strong> n - 1 discs from → help, the largest from → to, n - 1 discs help → to. Disc k from the top moves 2<sup>n-k</sup> times.</p>
+<p><strong>Kinds:</strong> linear, binary, tail (the call is the last action), indirect (f → g → f), nested.</p>
+<div class="box warn"><b>Traps</b><ul>
+<li>fast power: call the half only <strong>once</strong> and save it.</li>
+<li>fact(-1) never ends if the base case is only n == 0.</li>
+<li>Fibonacci: exponential <strong>time</strong>, but only Θ(n) memory.</li>
+</ul>
+</div>
+</section><nav class="pager" aria-label="Other chapters"><a href="Stacks%20and%20Queues.html">← Stacks and Queues</a><a href="Trees.html">Trees →</a></nav><p class="footer">Array positions are counted from 0, as in C. The theory follows Cormen, Leiserson, Rivest and Stein, <i>Introduction to Algorithms</i>, 4th edition (CLRS). The text here is original.</p><script>
+function showTab(id){ if (id) location.hash = id; return;
+    document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-link').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    el.classList.add('active');
+}
+
+function switchLab(id, el) {
+    document.querySelectorAll('.lab-panel').forEach(p => p.style.display = 'none');
+    document.querySelectorAll('.lab-tab').forEach(t => { t.style.background='#2d3748'; t.style.color='#a0aec0'; });
+    document.getElementById(id).style.display = 'block';
+    el.style.background = '#3182ce'; el.style.color = '#fff';
+}
+
+// ─── Call Stack Visualizer ────────────────────────────────────────────────────
+const CSViz = (() => {
+    let steps = [], idx = -1;
+    const pal = [
+        {b:'#63b3ed', bg:'rgba(49,130,206,0.18)', t:'#63b3ed'},
+        {b:'#68d391', bg:'rgba(72,187,120,0.18)', t:'#68d391'},
+        {b:'#b794f4', bg:'rgba(128,90,213,0.18)', t:'#b794f4'},
+        {b:'#fcd34d', bg:'rgba(245,158,11,0.18)', t:'#fcd34d'},
+        {b:'#fc8181', bg:'rgba(245,101,101,0.18)', t:'#fc8181'},
+        {b:'#f6ad55', bg:'rgba(237,137,54,0.18)',  t:'#f6ad55'},
+    ];
+
+    function gen(fn, n) {
+        steps = [];
+        if (fn === 'factorial') {
+            (function f(k) {
+                steps.push({type:'call', lbl:`factorial(${k})`, param:`n = ${k}`});
+                if (k === 0) { steps.push({type:'ret', lbl:`factorial(0)`, ret:'1', note:'base case'}); return 1; }
+                const r = f(k-1);
+                steps.push({type:'ret', lbl:`factorial(${k})`, ret:`${k} × ${r} = ${k*r}`, note:''}); return k*r;
+            })(Math.min(n, 10));
+        } else if (fn === 'fibonacci') {
+            (function fib(k) {
+                steps.push({type:'call', lbl:`fib(${k})`, param:`n = ${k}`});
+                if (k <= 1) { steps.push({type:'ret', lbl:`fib(${k})`, ret:`${k}`, note:'base case'}); return k; }
+                const a = fib(k-1), b = fib(k-2);
+                steps.push({type:'ret', lbl:`fib(${k})`, ret:`${a} + ${b} = ${a+b}`, note:''}); return a+b;
+            })(Math.min(n, 6));
+        } else {
+            const bv = Math.floor(Math.min(n,50) * 0.618) || 1;
+            (function gcd(a, b) {
+                steps.push({type:'call', lbl:`gcd(${a}, ${b})`, param:`a=${a}, b=${b}`});
+                if (b === 0) { steps.push({type:'ret', lbl:`gcd(${a}, 0)`, ret:`${a}`, note:'base case'}); return a; }
+                const r = gcd(b, a % b);
+                steps.push({type:'ret', lbl:`gcd(${a}, ${b})`, ret:`${r}`, note:''}); return r;
+            })(Math.min(n, 50), bv);
+        }
+    }
+
+    function stackAt(i) {
+        const st = [];
+        for (let j = 0; j <= i; j++) {
+            if (steps[j].type === 'call') st.push(steps[j]);
+            else if (st.length) st.pop();
+        }
+        return st;
+    }
+
+    function render() {
+        const st = stackAt(idx);
+        const c = document.getElementById('cs-frames');
+        if (!st.length) {
+            c.innerHTML = '<p style="color:#a9b8c6;text-align:center;font-size:0.85rem;padding:1.5rem;">Stack empty — all frames returned.</p>';
+        } else {
+            c.innerHTML = [...st].reverse().map((f, i) => {
+                const p = pal[(st.length - 1 - i) % pal.length];
+                const top = i === 0;
+                return `<div style="border:1px solid ${p.b};background:${p.bg};border-radius:6px;padding:8px 14px;margin-bottom:4px;font-size:0.82rem;${top?'box-shadow:0 0 0 2px '+p.b+';':'opacity:0.7'}">
+                    <span style="color:${p.t};font-weight:700;">${f.lbl}</span>
+                    <span style="color:#a0aec0;margin-left:10px;">${f.param}</span>
+                    ${top?'<span style="color:#fcd34d;margin-left:8px;font-size:0.73rem;">◄ TOP (executing)</span>':''}
+                </div>`;
+            }).join('');
+        }
+        const s = steps[idx];
+        const info = document.getElementById('cs-info');
+        if (s) {
+            const col = s.type === 'call' ? '#63b3ed' : '#68d391';
+            info.innerHTML = `<span style="color:${col};font-weight:700;">${s.type==='call'?'▶ CALL':'◀ RETURN'}</span> <span style="color:#e2e8f0;">${s.lbl}</span>`
+                + (s.ret ? ` → returns <span style="color:#fcd34d;">${s.ret}</span>` : '')
+                + (s.note ? ` <span style="color:#a9b8c6;">(${s.note})</span>` : '');
+        }
+        document.getElementById('cs-progress').textContent = `Step ${idx+1} / ${steps.length}`;
+        document.getElementById('cs-prev').disabled = idx <= 0;
+        document.getElementById('cs-next').disabled = idx >= steps.length - 1;
+    }
+
+    return {
+        run(fn, n) { n = Math.min(Math.max(0, Math.floor(n) || 0), { factorial: 10, fibonacci: 6 }[fn] || 1000); document.getElementById('cs-n').value = n; gen(fn, n); if (steps.length) { idx = 0; render(); } },
+        next() { if (idx < steps.length - 1) { idx++; render(); } },
+        prev() { if (idx > 0) { idx--; render(); } }
+    };
+})();
+
+// ─── Tower of Hanoi Visualizer ────────────────────────────────────────────────
+const HanoiViz = (() => {
+    let moves = [], pegs = {}, n = 0, idx = 0, timer = null;
+    const diskColors = ['#fc8181','#f6ad55','#fcd34d','#68d391','#63b3ed','#b794f4'];
+
+    function genMoves(k, fr, to, via, arr) {
+        if (k <= 0) return;
+        genMoves(k-1, fr, via, to, arr);
+        arr.push({disk:k, from:fr, to});
+        genMoves(k-1, via, to, fr, arr);
+    }
+
+    function render() {
+        const el = document.getElementById('hanoi-display');
+        const pegH = 110, baseH = 16, diskH = 14, gap = 2;
+
+        const html = ['A','B','C'].map(p => {
+            const disks = pegs[p] || [];
+            const diskHtml = disks.map((d, i) => {
+                const pct = n > 1 ? (d-1)/(n-1) : 0;
+                const w = Math.round(26 + pct * 52);   // percent of the rod width
+                const col = diskColors[(d-1) % diskColors.length];
+                const bot = baseH + i * (diskH + gap);
+                return `<div title="Disk ${d}" style="position:absolute;bottom:${bot}px;left:50%;transform:translateX(-50%);width:${w}%;height:${diskH}px;background:${col};border-radius:3px;z-index:2;font-size:11.7px;color:#000;display:flex;align-items:center;justify-content:center;font-weight:700;">${d}</div>`;
+            }).join('');
+            return `<div style="display:flex;flex-direction:column;align-items:center;width:33%;max-width:110px;">
+                <div style="position:relative;height:${pegH}px;width:100%;">
+                    <div style="position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:4px;height:${pegH - baseH}px;background:#4a5568;border-radius:2px 2px 0 0;z-index:1;"></div>
+                    <div style="position:absolute;bottom:0;left:10px;right:10px;height:${baseH}px;background:#2d3748;border-radius:4px;z-index:1;"></div>
+                    ${diskHtml}
+                </div>
+                <div style="color:#e2e8f0;font-weight:700;font-size:0.9rem;margin-top:6px;">${p}</div>
+            </div>`;
+        }).join('');
+
+        el.innerHTML = `<div style="display:flex;justify-content:space-around;background:#0f1623;border-radius:10px;padding:16px 10px;border:1px solid #2d3748;">${html}</div>`;
+
+        const info = document.getElementById('hanoi-info');
+        const step = document.getElementById('hanoi-step');
+        if (idx === 0) info.textContent = `${moves.length} total moves (2^${n}−1). Press Next to start.`;
+        else if (idx === moves.length) { const m = moves[idx-1]; info.textContent = `Move ${idx}/${moves.length}: Disk ${m.disk}  ${m.from} → ${m.to}. Done! All ${n} disks moved from A to C.`; }
+        else { const m = moves[idx-1]; info.textContent = `Move ${idx}/${moves.length}: Disk ${m.disk}  ${m.from} → ${m.to}`; }
+        step.textContent = idx > 0 ? `Step ${idx}/${moves.length}` : '';
+    }
+
+    return {
+        init(diskCount) {
+            n = Math.min(diskCount || 3, 6); moves = [];
+            genMoves(n, 'A', 'C', 'B', moves);
+            pegs = {A:[], B:[], C:[]};
+            for (let i = n; i >= 1; i--) pegs.A.push(i);
+            idx = 0;
+            if (timer) { clearInterval(timer); timer = null; document.getElementById('hanoi-auto').textContent = 'Auto'; }
+            render();
+        },
+        next() {
+            if (idx >= moves.length) return;
+            const m = moves[idx++];
+            pegs[m.to].push(pegs[m.from].pop());
+            render();
+        },
+        prev() {
+            if (idx <= 0) return;
+            const m = moves[--idx];
+            pegs[m.from].push(pegs[m.to].pop());
+            render();
+        },
+        auto() {
+            if (timer) { clearInterval(timer); timer = null; document.getElementById('hanoi-auto').textContent = 'Auto'; return; }
+            document.getElementById('hanoi-auto').textContent = 'Pause';
+            timer = setInterval(() => {
+                if (idx >= moves.length) { clearInterval(timer); timer = null; document.getElementById('hanoi-auto').textContent = 'Auto'; return; }
+                this.next();
+            }, 600);
+        }
+    };
+})();
+
+// ─── Fibonacci Recursion Tree ─────────────────────────────────────────────────
+const FibTree = (() => {
+    function countAll(n) {
+        const cnt = {};
+        (function f(k) { cnt[k] = (cnt[k]||0)+1; if (k>1) { f(k-1); f(k-2); } })(n);
+        return cnt;
+    }
+
+    // every leaf gets its own column, every parent stands in the middle of its two children
+    function place(k, y, pos) {
+        if (k <= 1) return {k, y, x: pos.step * (pos.leaf++ + 0.5), kids: []};
+        const kids = [place(k-1, y+52, pos), place(k-2, y+52, pos)];
+        return {k, y, x: (kids[0].x + kids[1].x) / 2, kids};
+    }
+
+    function drawTree(ctx, t, cnt) {
+        t.kids.forEach(c => {
+            ctx.strokeStyle = '#2d3748'; ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.moveTo(t.x, t.y); ctx.lineTo(c.x, c.y); ctx.stroke();
+            drawTree(ctx, c, cnt);
+        });
+        const dup = (cnt[t.k]||1) > 1;
+        ctx.fillStyle = dup ? '#c53030' : '#2b6cb0';
+        ctx.beginPath(); ctx.arc(t.x, t.y, 15, 0, Math.PI*2); ctx.fill();
+        ctx.strokeStyle = dup ? '#fc8181' : '#63b3ed'; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 10px sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(`f(${t.k})`, t.x, t.y);
+    }
+
+    return {
+        run(n) {
+            n = Math.max(1, Math.min(Math.floor(n) || 1, 7)); document.getElementById('fib-n').value = n;
+            const cnt = countAll(n);
+            const canvas = document.getElementById('fib-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.height = 26 + 52 * (n - 1) + 60;   // room for all levels and the legend; also clears the canvas
+            drawTree(ctx, place(n, 26, {leaf: 0, step: canvas.width / ((cnt[0]||0) + cnt[1])}), cnt);
+
+            // legend
+            [[20,'#3182ce','unique call'],[130,'#e53e3e','repeated call']].forEach(([x,c,lbl]) => {
+                ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, canvas.height-18, 7, 0, Math.PI*2); ctx.fill();
+                ctx.fillStyle='#a0aec0'; ctx.font='11px sans-serif'; ctx.textAlign='left'; ctx.textBaseline='middle';
+                ctx.fillText(lbl, x+12, canvas.height-18);
+            });
+
+            let total = 0; Object.values(cnt).forEach(v => total += v);
+            const rows = Object.entries(cnt).sort((a,b)=>+a[0]-+b[0])
+                .map(([k,v]) => `fib(${k}) <span style="color:${v>1?'#fc8181':'#63b3ed'}">×${v}</span>`).join(' &nbsp;|&nbsp; ');
+            document.getElementById('fib-info').innerHTML =
+                `Total calls: <strong style="color:#fcd34d;">${total}</strong> &nbsp;—&nbsp; ${rows}`;
+        }
+    };
+})();
+
+// init Hanoi on load so pegs are visible when user opens the tab
+document.addEventListener('DOMContentLoaded', () => HanoiViz.init(3));
+
+/* on a phone the words in a wide drawing get larger, so that they can be read */
+window.DSAOld=function(d){window.dispatchEvent(new Event('resize'));(d?[d]:[...document.querySelectorAll('details.old-sec[open]')]).forEach(q=>q.querySelectorAll('svg').forEach(s=>{const v=s.viewBox&&s.viewBox.baseVal,w=s.getBoundingClientRect().width;s.style.removeProperty('--fs');s.classList.remove('big');if(!v||!v.width||!w)return;const k=w/v.width,z=[...s.querySelectorAll('text')].map(t=>parseFloat(getComputedStyle(t).fontSize)*k);if(z.length&&Math.min(...z)<8.4){s.style.setProperty('--fs',(8.8/k).toFixed(1)+'px');s.classList.add('big');}}));};
+document.querySelectorAll('details.old-sec').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)window.DSAOld(d);}));document.addEventListener('toggle',e=>{const q=e.target.closest&&e.target.closest('.old-sec');if(q&&e.target!==q&&e.target.open)window.DSAOld(q);},true);</script></main></body></html>

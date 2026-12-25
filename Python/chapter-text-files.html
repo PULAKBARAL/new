@@ -1,0 +1,917 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>try{document.documentElement.dataset.theme=localStorage.getItem('sh-theme')==='dark'?'dark':'light'}catch(e){}</script><meta name="description" content="Text Files for CBSE Class 12 Computer Science (083): notes, 126 questions with answers, board-pattern practice and a self-test."><title>Text Files | Python Study Hub</title><link rel="canonical" href="https://pulakbaral.github.io/home/Python/chapter-text-files.html"><meta property="og:type" content="website"><meta property="og:title" content="Text Files"><meta property="og:description" content="Text Files for CBSE Class 12 Computer Science (083): notes, 126 questions with answers, board-pattern practice and a self-test."><meta property="og:url" content="https://pulakbaral.github.io/home/Python/chapter-text-files.html"><meta property="og:image" content="https://pulakbaral.github.io/home/Python/assets/icon-512.png"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#116657"><link rel="stylesheet" href="assets/chapters.css?v=1650bcd5"><link rel="stylesheet" href="assets/theory.css?v=1650bcd5"><script src="assets/theory.js?v=1650bcd5" defer></script><script src="assets/chapters.js?v=1650bcd5" defer></script><script src="assets/shell.js?v=1650bcd5" defer></script></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><div class="topline"><a class="brand" href="python.html">Pulak’s Study Hub <span>Computer Science</span></a><nav class="mainnav" aria-label="Main"><a href="python.html">Chapters</a><a href="mock-test.html">Mock papers</a><a href="python-lab.html">Run code</a><a href="my-revision.html">My revision</a></nav><details class="menu"><summary>Menu</summary><div class="menu-panel"><p class="menu-top"><a href="python.html">Home</a> <a href="../index.html">All subjects</a> <button type="button" id="theme-toggle">Dark screen</button></p><h2>Practise and revise</h2><div class="menu-links"><a href="mock-test.html">Mock papers</a><a href="my-revision.html">My revision</a><a href="python-lab.html">Python Lab</a><a href="sql-lab.html">SQL Lab</a><a href="quick-reference.html">Quick reference</a><a href="practical.html">Practical and viva</a><a href="syllabus.html">Syllabus checklist</a></div><h2>Class 12 chapters</h2><div class="menu-links"><a href="chapter-functions.html">Functions</a><a href="chapter-exceptions.html">Exception Handling</a><a href="chapter-text-files.html" aria-current="page">Text Files</a><a href="chapter-binary-files.html">Binary Files</a><a href="chapter-csv.html">CSV Files</a><a href="chapter-stack.html">Stack</a><a href="chapter-networks.html">Computer Networks</a><a href="chapter-sql.html">Database Concepts and SQL</a><a href="chapter-python-mysql.html">Python–MySQL</a><a href="chapter-board-pattern.html">Board Paper Pattern</a></div><h2>Class 11 chapters</h2><div class="menu-links"><a href="chapter-computer-system.html">Computer System</a><a href="chapter-number-system-encoding-schemes-and-boolean-logic.html">Number System, Encoding Schemes and Boolean Logic</a><a href="chapter-introduction-to-problem-solving.html">Introduction to Problem Solving</a><a href="chapter-getting-started-with-python.html">Getting Started with Python</a><a href="chapter-flow-of-control.html">Flow of Control</a><a href="chapter-strings.html">Strings</a><a href="chapter-lists.html">Lists</a><a href="chapter-tuples.html">Tuples</a><a href="chapter-dictionaries.html">Dictionaries</a><a href="chapter-introduction-to-python-modules.html">Introduction to Python Modules</a><a href="chapter-societal-impact.html">Societal Impact</a><a href="chapter-board-pattern.html">Board Paper Pattern</a></div></div></details></div></header><main class="wrap" id="main"><p class="crumb"><a href="python.html">Home</a> / <a href="python.html#class12">Class 12</a> / Text Files</p><h1 class="chapter-title">Text Files</h1><p class="meta">Unit 1: Programming (unit total: 40 marks)</p><p class="meta"><span id="chapter-progress">126 questions</span> · <a href="downloads/CBSE_Class12_FileHandling_TextFiles.pdf">Question book (PDF)</a></p><nav class="tabs" role="tablist" aria-label="Study steps"><button type="button" role="tab" data-tab="learn" id="tab-learn" aria-controls="learn" aria-selected="true">Learn</button><button type="button" role="tab" data-tab="practise" id="tab-practise" aria-controls="practise" aria-selected="false">Practise</button><button type="button" role="tab" data-tab="board" id="tab-board" aria-controls="board" aria-selected="false">Exam style</button><button type="button" role="tab" data-tab="test" id="tab-test" aria-controls="test" aria-selected="false">Test</button></nav><section class="panel" role="tabpanel" aria-labelledby="tab-learn" id="learn" data-panel="learn"><article class="old-theory theory-tabs"><nav class="theory-nav" aria-label="Lesson sections"><a href="#learn-file-handling-text-intro-files">1: Intro to Files</a><a href="#learn-file-handling-text-opening-closing">2: Opening &amp; Closing</a><a href="#learn-file-handling-text-reading-files">3: Reading Text Files</a><a href="#learn-file-handling-text-writing-files">4: Writing Text Files</a><a href="#learn-file-handling-text-file-attributes">5: File Attributes</a><a href="#learn-file-handling-text-file-pointer">6: File Pointer</a><a href="#learn-file-handling-text-exception-handling">7: Exception Handling</a><a href="#learn-file-handling-text-practical-examples">8: Practical Examples</a><a href="#learn-file-handling-text-summary-practices">9: Summary &amp; Best Practices</a><a href="#learn-file-handling-text-os-path-tab">10: os.path &amp; flush</a></nav><div class="theory-body">
+<section class="theory-section theory-files" id="learn-file-handling-text-intro-files" tabindex="-1"><div class="pt-4">
+            <h2 class="text-3xl text-slate-50 font-semibold mt-6 mb-4 content-title">1 Introduction to Files and File Handling</h2>
+            <p class="mb-4 text-gray-300 leading-relaxed">In the realm of computer science, data persistence—the ability to store data and retrieve it later—is a fundamental requirement. Files serve as the primary mechanism for achieving this persistence. A file can be conceptualized as a named collection of related information, typically stored on a secondary storage device such as a hard disk, SSD, or thumb drive. This information is stored as a sequence of bytes. File handling, therefore, encompasses the set of operations that a program can perform on these files, including their creation, opening, reading, writing, appending, and closing. The CBSE Class 12 Computer Science syllabus specifically emphasizes understanding and manipulating different types of files, primarily focusing on text files, binary files, and CSV (Comma Separated Values) files.</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">1.1 What is a File?</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">A file is essentially a container in a computer system for storing data. Each file is uniquely identified by its name and its path, which specifies its location within the file system hierarchy. Files allow programs to store output, read input from persistent storage, and share data between different program executions or even different applications.</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">1.2 Types of Files</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">While various file formats exist, Python, in the context of the CBSE syllabus, categorizes them broadly for handling purposes:</p>
+            <h4 class="text-xl text-slate-200 font-medium mt-4 mb-2">Text Files:</h4>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li>Text files store information as a sequence of characters, typically human-readable.</li>
+                <li>Data in text files is usually organized into lines, where each line is terminated by a special end-of-line (EOL) character, such as a newline character (<code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">\n</code>).</li>
+                <li>Python's built-in functions like <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">open()</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">write()</code>, and <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">read()</code> are commonly used to create and manipulate text files.</li>
+                <li>Examples include <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">.txt</code> files, Python script files (<code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">.py</code>), and HTML files.</li>
+                <li>The content is typically encoded using character sets like ASCII or UTF-8.</li>
+                <li>It highlights the importance of specifying encoding, such as UTF-8, for broader character support.</li>
+            </ul>
+            <h4 class="text-xl text-slate-200 font-medium mt-4 mb-2">Binary Files:</h4>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li>Binary files store data in a binary format, as a sequence of bytes, which may represent any type of data, including text, images, audio, executable code, or serialized Python objects.</li>
+                <li>Unlike text files, binary files are not directly human-readable using a simple text editor, as their byte sequences do not necessarily correspond to printable characters.</li>
+                <li>Python provides specific modes like <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'rb'</code> (read binary) and <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'wb'</code> (write binary) for handling binary files.</li>
+                <li>The CBSE syllabus includes operations like using the <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">pickle</code> module's <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">dump()</code> and <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">load()</code> methods for reading and writing data structures to binary files.</li>
+            </ul>
+            <h4 class="text-xl text-slate-200 font-medium mt-4 mb-2">CSV (Comma Separated Values) Files:</h4>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li>CSV files are a special type of text file used to store tabular data (numbers and text in plain text form).</li>
+                <li>Each line in a CSV file represents a row of data, and the values within that row are separated by a delimiter, typically a comma.</li>
+                <li>Python's <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">csv</code> module provides functions like <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">reader()</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">writer()</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">writerow()</code>, and <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">writerows()</code> to work with CSV files efficiently.</li>
+            </ul>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">1.3 File Paths: Absolute and Relative</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">To access a file, its location must be specified. This is done using a file path.</p>
+            <h4 class="text-xl text-slate-200 font-medium mt-4 mb-2">Absolute Path:</h4>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li>An absolute path provides the complete location of a file or directory starting from the root of the file system.</li>
+                <li>On Windows, it typically starts with a drive letter (e.g., <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">C:\Users\Admin\document.txt</code>).</li>
+                <li>On Unix-like systems (Linux, macOS), it starts with a forward slash (<code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">/</code>) (e.g., <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">/home/user/document.txt</code>).</li>
+                <li>Absolute paths are unambiguous but less portable if the project directory structure is moved.</li>
+                <li>The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">os.path.abspath()</code> function can be used to obtain the absolute path of a file.</li>
+            </ul>
+            <h4 class="text-xl text-slate-200 font-medium mt-4 mb-2">Relative Path:</h4>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li>A relative path specifies a file's location relative to the current working directory (CWD) of the program.</li>
+                <li>If a file <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">data.txt</code> is in the CWD, it can be referred to simply as <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">"data.txt"</code>.</li>
+                <li>If it's in a subdirectory <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">output</code> within the CWD, it might be <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">"output/data.txt"</code> (or <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">"output\\data.txt"</code> on Windows).</li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">".."</code> can be used to refer to the parent directory.</li>
+                <li>Relative paths make projects more portable, as they do not depend on the fixed location of the root directory.</li>
+                <li>The current working directory can be found using <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">os.getcwd()</code>. When opening a file, if only the filename is provided, Python assumes it is in the CWD.</li>
+            </ul>
+        </div></section>
+<section class="theory-section theory-files" id="learn-file-handling-text-opening-closing" tabindex="-1"><div class="pt-4">
+            <h2 class="text-3xl text-slate-50 font-semibold mt-6 mb-4 content-title">2 Opening and Closing Text Files</h2>
+            <p class="mb-4 text-gray-300 leading-relaxed">The foundational step in file handling is opening a file. This establishes a connection between the program and the file on the storage device, returning a file object (also known as a file handle) that is used to perform subsequent operations. Equally important is closing the file once operations are complete to free up system resources and ensure data is properly written to disk.</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">2.1 The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">open()</code> Function</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">Python's built-in <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">open()</code> function is the primary tool for opening files. Syntax: <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">file_object = open(filename, mode, encoding=None)</code></p>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">filename</code>: A string representing the name of the file, which can be an absolute or relative path.</li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">mode</code>: An optional string that specifies the purpose for which the file is opened (e.g., reading, writing, appending). If omitted, it defaults to <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'r'</code> (read mode).</li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">encoding</code>: An optional argument recommended for text files, specifying the encoding to be used (e.g., <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'utf-8'</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'ascii'</code>). Using a specific encoding like <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'utf-8'</code> is good practice for handling a wide range of characters.</li>
+            </ul>
+            <p class="mb-2 text-gray-300">Example (Listing 1: Opening Files):</p>
+            <pre class="no-run code-block"><code># Opening a file for reading (default mode)
+# file_obj = open("myfile.txt")
+
+# Opening a file for writing, specifying encoding
+# file_obj = open("output.txt", "w", encoding="utf-8")
+
+# Opening a file using a raw string for Windows paths to handle backslashes
+# file_obj = open(r"C:\Users\student\notes.txt", "a")
+# The r prefix before a string, as in r"C:\ss.txt",
+# creates a raw string, where backslashes are treated as
+# literal characters, not escape sequences.
+# This is particularly useful for Windows paths.
+# Alternatively, backslashes can be escaped (e.g., "C:\\ss.txt").</code></pre>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">2.2 File Access Modes for Text Files</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">mode</code> argument in the <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">open()</code> function dictates how the file can be interacted with. For text files, the primary modes are:</p>
+            <p class="mb-2 text-gray-300">Table 1: Text File Access Modes</p>
+            <div class="overflow-x-auto">
+                <table class="w-full border-collapse mb-6 rounded-lg overflow-hidden shadow-md">
+                    <thead class="bg-gray-700">
+                        <tr>
+                            <th class="border border-gray-600 p-3 text-left text-slate-100">Mode</th>
+                            <th class="border border-gray-600 p-3 text-left text-slate-100">Description</th>
+                            <th class="border border-gray-600 p-3 text-left text-slate-100">File Pointer Position</th>
+                            <th class="border border-gray-600 p-3 text-left text-slate-100">If File Exists?</th>
+                            <th class="border border-gray-600 p-3 text-left text-slate-100">If File Does Not Exist?</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-gray-800 text-gray-300">
+                        <tr>
+                            <td class="border border-gray-600 p-3"><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'r'</code></td>
+                            <td class="border border-gray-600 p-3">Read Only. Default mode. Allows reading from the file.</td>
+                            <td class="border border-gray-600 p-3">Beginning</td>
+                            <td class="border border-gray-600 p-3">Read</td>
+                            <td class="border border-gray-600 p-3">FileNotFoundError</td>
+                        </tr>
+                        <tr>
+                            <td class="border border-gray-600 p-3"><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'w'</code></td>
+                            <td class="border border-gray-600 p-3">Write Only. Opens for writing.</td>
+                            <td class="border border-gray-600 p-3">Beginning</td>
+                            <td class="border border-gray-600 p-3">Overwrites (truncates)</td>
+                            <td class="border border-gray-600 p-3">Creates new file</td>
+                        </tr>
+                        <tr>
+                            <td class="border border-gray-600 p-3"><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'a'</code></td>
+                            <td class="border border-gray-600 p-3">Append Only. Opens for writing. New data is added to the end.</td>
+                            <td class="border border-gray-600 p-3">End of file</td>
+                            <td class="border border-gray-600 p-3">Appends</td>
+                            <td class="border border-gray-600 p-3">Creates new file</td>
+                        </tr>
+                        <tr>
+                            <td class="border border-gray-600 p-3"><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'r+'</code></td>
+                            <td class="border border-gray-600 p-3">Read and Write. Opens for both reading and writing.</td>
+                            <td class="border border-gray-600 p-3">Beginning</td>
+                            <td class="border border-gray-600 p-3">Read/Write</td>
+                            <td class="border border-gray-600 p-3">FileNotFoundError</td>
+                        </tr>
+                        <tr>
+                            <td class="border border-gray-600 p-3"><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'w+'</code></td>
+                            <td class="border border-gray-600 p-3">Write and Read. Opens for both writing and reading.</td>
+                            <td class="border border-gray-600 p-3">Beginning</td>
+                            <td class="border border-gray-600 p-3">Overwrites (truncates)</td>
+                            <td class="border border-gray-600 p-3">Creates new file</td>
+                        </tr>
+                        <tr>
+                            <td class="border border-gray-600 p-3"><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'a+'</code></td>
+                            <td class="border border-gray-600 p-3">Append and Read. Opens for both appending (writing at end) and reading.</td>
+                            <td class="border border-gray-600 p-3">End of file for write</td>
+                            <td class="border border-gray-600 p-3">Appends/Reads</td>
+                            <td class="border border-gray-600 p-3">Creates new file</td>
+                        </tr>
+                        <tr>
+                            <td class="border border-gray-600 p-3"><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'x'</code></td>
+                            <td class="border border-gray-600 p-3">Exclusive Creation. Creates a new file for writing.</td>
+                            <td class="border border-gray-600 p-3">Beginning</td>
+                            <td class="border border-gray-600 p-3">FileExistsError</td>
+                            <td class="border border-gray-600 p-3">Creates new file</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <h4 class="text-xl text-slate-200 font-medium mt-4 mb-3">File Modes Quick Cheat-Sheet <span style="background:#7f1d1d;color:#fca5a5;font-size:0.65rem;padding:2px 6px;border-radius:9999px;font-weight:700;margin-left:6px;">Board</span></h4>
+            <div style="overflow-x:auto;">
+            <div class="overflow-x-auto"><table class="w-full border-collapse mb-4 text-sm" style="min-width:600px;border:1px solid #374151;">
+                <thead>
+                    <tr style="background:#1e293b;">
+                        <th style="border:1px solid #4b5563;padding:0.6rem;text-align:left;color:#f1f5f9;">Mode</th>
+                        <th style="border:1px solid #4b5563;padding:0.6rem;text-align:center;color:#86efac;">Read?</th>
+                        <th style="border:1px solid #4b5563;padding:0.6rem;text-align:center;color:#fde68a;">Write?</th>
+                        <th style="border:1px solid #4b5563;padding:0.6rem;text-align:center;color:#f87171;">Truncates?</th>
+                        <th style="border:1px solid #4b5563;padding:0.6rem;text-align:center;color:#c4b5fd;">Creates if absent?</th>
+                        <th style="border:1px solid #4b5563;padding:0.6rem;text-align:left;color:#93c5fd;">Pointer starts at</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background:#1a2535;">
+                        <td style="border:1px solid #374151;padding:0.55rem;"><code style="background:#374151;color:#86efac;padding:2px 5px;border-radius:3px;">'r'</code></td>
+                        <td style="border:1px solid #374151;padding:0.55rem;text-align:center;color:#86efac;font-weight:700;">✅</td>
+                        <td style="border:1px solid #374151;padding:0.55rem;text-align:center;color:#f87171;">❌</td>
+                        <td style="border:1px solid #374151;padding:0.55rem;text-align:center;color:#f87171;">❌</td>
+                        <td style="border:1px solid #374151;padding:0.55rem;text-align:center;color:#f87171;">❌ (FileNotFoundError)</td>
+                        <td style="border:1px solid #374151;padding:0.55rem;color:#93c5fd;">Beginning</td>
+                    </tr>
+                    <tr style="background:#111827;">
+                        <td style="border:1px solid #374151;padding:0.55rem;"><code style="background:#374151;color:#fde68a;padding:2px 5px;border-radius:3px;">'w'</code></td>
+                        <td style="border:1px solid #374151;padding:0.55rem;text-align:center;color:#f87171;">❌</td>
+                        <td style="border:1px solid #374151;padding:0.55rem;text-align:center;color:#86efac;font-weight:700;">✅</td>
+                        <td style="border:1px solid #374151;padding:0.55rem;text-align:center;color:#f87171;font-weight:700;">✅ (erases!)</td>
+                        <td style="border:1px solid #374151;padding:0.55rem;text-align:center;color:#86efac;">✅</td>
+                        <td style="border:1px solid #374151;padding:0.55rem;color:#93c5fd;">Beginning (empty)</td>
+                    </tr>
+                    <tr style="background:#1a2535;">
+                        <td style="border:1px solid #374151;padding:0.55rem;"><code style="background:#374151;color:#f97316;padding:2px 5px;border-radius:3px;">'a'</code></td>
+                        <td style="border:1px solid #374151;padding:0.55rem;text-align:center;color:#f87171;">❌</td>
+                        <td style="border:1px solid #374151;padding:0.55rem;text-align:center;color:#86efac;font-weight:700;">✅</td>
+                        <td style="border:1px solid #374151;padding:0.55rem;text-align:center;color:#86efac;">❌ (safe)</td>
+                        <td style="border:1px solid #374151;padding:0.55rem;text-align:center;color:#86efac;">✅</td>
+                        <td style="border:1px solid #374151;padding:0.55rem;color:#93c5fd;">End of file</td>
+                    </tr>
+                    <tr style="background:#111827;">
+                        <td style="border:1px solid #374151;padding:0.55rem;"><code style="background:#374151;color:#c4b5fd;padding:2px 5px;border-radius:3px;">'r+'</code></td>
+                        <td style="border:1px solid #374151;padding:0.55rem;text-align:center;color:#86efac;font-weight:700;">✅</td>
+                        <td style="border:1px solid #374151;padding:0.55rem;text-align:center;color:#86efac;font-weight:700;">✅</td>
+                        <td style="border:1px solid #374151;padding:0.55rem;text-align:center;color:#86efac;">❌ (safe)</td>
+                        <td style="border:1px solid #374151;padding:0.55rem;text-align:center;color:#f87171;">❌ (FileNotFoundError)</td>
+                        <td style="border:1px solid #374151;padding:0.55rem;color:#93c5fd;">Beginning</td>
+                    </tr>
+                    <tr style="background:#1a2535;">
+                        <td style="border:1px solid #374151;padding:0.55rem;"><code style="background:#374151;color:#c4b5fd;padding:2px 5px;border-radius:3px;">'w+'</code></td>
+                        <td style="border:1px solid #374151;padding:0.55rem;text-align:center;color:#86efac;font-weight:700;">✅</td>
+                        <td style="border:1px solid #374151;padding:0.55rem;text-align:center;color:#86efac;font-weight:700;">✅</td>
+                        <td style="border:1px solid #374151;padding:0.55rem;text-align:center;color:#f87171;font-weight:700;">✅ (erases!)</td>
+                        <td style="border:1px solid #374151;padding:0.55rem;text-align:center;color:#86efac;">✅</td>
+                        <td style="border:1px solid #374151;padding:0.55rem;color:#93c5fd;">Beginning (empty)</td>
+                    </tr>
+                    <tr style="background:#111827;">
+                        <td style="border:1px solid #374151;padding:0.55rem;"><code style="background:#374151;color:#c4b5fd;padding:2px 5px;border-radius:3px;">'a+'</code></td>
+                        <td style="border:1px solid #374151;padding:0.55rem;text-align:center;color:#86efac;font-weight:700;">✅</td>
+                        <td style="border:1px solid #374151;padding:0.55rem;text-align:center;color:#86efac;font-weight:700;">✅</td>
+                        <td style="border:1px solid #374151;padding:0.55rem;text-align:center;color:#86efac;">❌ (safe)</td>
+                        <td style="border:1px solid #374151;padding:0.55rem;text-align:center;color:#86efac;">✅</td>
+                        <td style="border:1px solid #374151;padding:0.55rem;color:#93c5fd;">End (writes append)</td>
+                    </tr>
+                    <tr style="background:#1a2535;">
+                        <td style="border:1px solid #374151;padding:0.55rem;"><code style="background:#374151;color:#f59e0b;padding:2px 5px;border-radius:3px;">'x'</code></td>
+                        <td style="border:1px solid #374151;padding:0.55rem;text-align:center;color:#f87171;">❌</td>
+                        <td style="border:1px solid #374151;padding:0.55rem;text-align:center;color:#86efac;font-weight:700;">✅</td>
+                        <td style="border:1px solid #374151;padding:0.55rem;text-align:center;color:#86efac;">❌</td>
+                        <td style="border:1px solid #374151;padding:0.55rem;text-align:center;color:#86efac;">✅ (raises FileExistsError if the file already exists)</td>
+                        <td style="border:1px solid #374151;padding:0.55rem;color:#93c5fd;">Beginning (new file)</td>
+                    </tr>
+                </tbody>
+            </table></div>
+            </div>
+
+            <p class="mb-4 text-gray-300 leading-relaxed">It is crucial to select the correct mode. For instance, attempting to write to a file opened in <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'r'</code> mode will result in an error. Similarly, opening an existing file in <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'w'</code> mode will erase its previous contents, which might be unintentional. The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'x'</code> mode is useful for ensuring a new file is created without accidentally overwriting an existing one. The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'+'</code> modes (<code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'r+'</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'w+'</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'a+'</code>) provide flexibility by allowing both read and write operations on the same file object, but their specific behaviors regarding truncation and pointer positioning must be understood to avoid errors. For example, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'r+'</code> will not truncate the file, allowing modification of existing content or appending if the pointer is moved, whereas <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'w+'</code> will truncate it.</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">2.3 The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">close()</code> Method</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">After all operations on a file are completed, it is imperative to close it using the <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">file_object.close()</code> method. Purpose:</p>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li><strong>Flushing Buffers:</strong> When writing to a file, data is often stored in an internal buffer in memory. Closing the file ensures that this buffered data is flushed (written) to the actual file on the disk. Failure to close might lead to incomplete data or data loss if the program terminates unexpectedly.</li>
+                <li><strong>Releasing System Resources:</strong> Open files consume system resources (like file descriptors). Closing files releases these resources, preventing potential resource leaks that could degrade system performance or cause the program to crash if too many files are left open.</li>
+                <li><strong>Allowing Other Access:</strong> Closing a file can release locks, allowing other programs or processes to access it.</li>
+            </ul>
+            <p class="mb-2 text-gray-300">Syntax: <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">file_object.close()</code></p>
+            <p class="mb-2 text-gray-300">Example (Listing 2: Closing a File):</p>
+            <pre class="code-block"><code>f = open("myfile.txt", "w")
+f.write("Hello, Python!")
+f.close() # Essential to save changes and free resources</code></pre>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">2.4 The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">with</code> Statement (Context Manager)</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">Manually calling <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">close()</code> can be error-prone, especially if exceptions occur before the <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">close()</code> method is reached. Python provides a more robust and cleaner way to handle files using the <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">with</code> statement, which acts as a context manager.</p>
+            <p class="mb-2 text-gray-300">Syntax (Listing 3: Using the with Statement):</p>
+            <pre class="no-run code-block"><code>with open(filename, mode) as file_object:
+    # Perform file operations here
+    # e.g., content = file_object.read()
+    # file_object.write("Some data")
+
+# File is automatically closed here, even if errors occurred within the 'with' block</code></pre>
+            <p class="mb-2 text-gray-300">Advantages:</p>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li><strong>Automatic Cleanup:</strong> The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">with</code> statement guarantees that the file's <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">close()</code> method is automatically called when the block is exited, regardless of how the block is exited (normally or due to an exception). This eliminates the need for an explicit <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">file_object.close()</code> call.</li>
+                <li><strong>Error Safety:</strong> It ensures file closure even if exceptions are raised within the <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">with</code> block, preventing resource leaks that might occur if <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">close()</code> is skipped due to an error.</li>
+                <li><strong>Readability:</strong> The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">with</code> statement clearly demarcates the scope of file usage, making the code cleaner and easier to understand.</li>
+            </ul>
+            <p class="mb-4 text-gray-300 leading-relaxed">The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">with</code> statement is the universally recommended best practice for file operations in Python. Manual <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">close()</code> calls are susceptible to being overlooked, particularly in complex code with multiple execution paths or error handling. The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">with</code> statement utilizes Python's context management protocol (internally using <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">__enter__</code> and <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">__exit__</code> methods of the file object) to manage resource setup and teardown automatically. This significantly reduces the likelihood of unclosed files and makes the code more robust and Pythonic. Students should be strongly encouraged to adopt the <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">with</code> statement as the standard approach for all file operations.</p>
+        </div></section>
+<section class="theory-section theory-files" id="learn-file-handling-text-reading-files" tabindex="-1"><div class="pt-4">
+            <h2 class="text-3xl text-slate-50 font-semibold mt-6 mb-4 content-title">3 Reading from Text Files</h2>
+            <p class="mb-4 text-gray-300 leading-relaxed">Once a file is opened in a mode that permits reading (e.g., <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'r'</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'r+'</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'a+'</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'w+'</code>), Python offers several methods to extract its content. Choosing the appropriate method depends on factors like file size and how the data needs to be processed.</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">3.1 <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">read(size=-1)</code> Method</h3>
+            <p class="mb-2 text-gray-300">Purpose: The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">read()</code> method is used to read data from the file, returning it as a string.</p>
+            <p class="mb-2 text-gray-300">Syntax: <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">file_object.read(size)</code></p>
+            <p class="mb-2 text-gray-300">Behavior:</p>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li>If the <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">size</code> argument is omitted or is a negative number, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">read()</code> attempts to read the entire content of the file from the current file pointer position to the end of the file and returns it as a single string. This can be memory-intensive for very large files.</li>
+                <li>If <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">size</code> is a non-negative integer, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">read()</code> reads and returns at most <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">size</code> characters (or bytes in binary mode) as a string. The stream advances past the characters read; in text mode tell() is not generally a character count.</li>
+                <li>If the end of the file (EOF) has been reached, subsequent calls to <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">read()</code> (with or without size) return an empty string (<code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">''</code>).</li>
+            </ul>
+            <p class="mb-2 text-gray-300">Example (Listing 4: Using read()):</p>
+            <pre class="no-run code-block"><code>try:
+    with open("document.txt", "r", encoding="utf-8") as f:
+        # Read the entire file
+        full_content = f.read()
+        print("Full content:\n", full_content)
+
+    with open("document.txt", "r", encoding="utf-8") as f:
+        # Read the first 15 characters
+        partial_content = f.read(15)
+        print("\nFirst 15 characters:\n", partial_content)
+except FileNotFoundError:
+    print("Error: document.txt not found.")</code></pre>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">3.2 <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">readline(size=-1)</code> Method</h3>
+            <p class="mb-2 text-gray-300">Purpose: The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">readline()</code> method reads a single line from the file, starting from the current file pointer position up to and including the next newline character (<code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">\n</code>).</p>
+            <p class="mb-2 text-gray-300">Syntax: <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">file_object.readline(size)</code></p>
+            <p class="mb-2 text-gray-300">Behavior:</p>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li>The returned string will contain the newline character if it's not the last line of the file and the line actually ends with one.</li>
+                <li>If the <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">size</code> argument is specified and non-negative, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">readline()</code> reads at most <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">size</code> characters from the current line. It will not read beyond the current line, even if <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">size</code> is larger than the remaining characters in that line.</li>
+                <li>If the end of the file is reached and no more lines can be read, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">readline()</code> returns an empty string (<code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">''</code>). This property is often used to control loops that process files line by line.</li>
+            </ul>
+            <p class="mb-2 text-gray-300">Example (Listing 5: Using readline()): Reading a file line by line until EOF.</p>
+            <pre class="no-run code-block"><code>try:
+    with open("poem.txt", "r", encoding="utf-8") as f:
+        print("Reading poem.txt line by line:")
+        line = f.readline()
+        while line: # An empty string (EOF) evaluates to False
+            print(line, end='') # Use end='' to prevent double newlines
+            line = f.readline()
+except FileNotFoundError:
+    print("Error: poem.txt not found.")</code></pre>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">3.3 <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">readlines()</code> Method</h3>
+            <p class="mb-2 text-gray-300">Purpose: The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">readlines()</code> method reads all remaining lines from the current file pointer position to the end of the file and returns them as a list of strings.</p>
+            <p class="mb-2 text-gray-300">Syntax: <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">file_object.readlines()</code></p>
+            <p class="mb-2 text-gray-300">Behavior:</p>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li>Each string in the returned list corresponds to a line in the file and includes the trailing newline character (<code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">\n</code>), if present.</li>
+                <li>This method can consume a significant amount of memory if the file is very large, as it loads all lines into memory at once.</li>
+            </ul>
+            <p class="mb-2 text-gray-300">Example (Listing 6: Using readlines()):</p>
+            <pre class="no-run code-block"><code>try:
+    with open("chapters.txt", "r", encoding="utf-8") as f:
+        lines_list = f.readlines()
+        print("\nContents of chapters.txt as a list of lines:")
+        for item in lines_list:
+            print(item, end='')
+except FileNotFoundError:
+    print("Error: chapters.txt not found.")</code></pre>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">3.4 Iterating Over a File Object</h3>
+            <p class="mb-2 text-gray-300">Purpose: Python allows direct iteration over a file object. This is generally the most memory-efficient and Pythonic way to process a file line by line.</p>
+            <p class="mb-2 text-gray-300">Behavior: The file object, when used in a <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">for</code> loop, acts as an iterator, yielding one line at a time (including the newline character). This avoids loading the entire file into memory.</p>
+            <p class="mb-2 text-gray-300">Example (Listing 7: Iterating Over File Object):</p>
+            <pre class="code-block"><code>try:
+    with open("story.txt", "r", encoding="utf-8") as f:
+        print("\nIterating through story.txt:")
+        for current_line in f:
+            print(current_line, end='')
+except FileNotFoundError:
+    print("Error: story.txt not found.")</code></pre>
+            <p class="mb-4 text-gray-300 leading-relaxed">When choosing a read method, consider the file's size and the specific requirements of the task. <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">read()</code> is suitable for smaller files or when the entire content needs to be treated as a single block of text. <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">readlines()</code> is convenient if all lines are needed as a list, but caution is advised for large files due to memory consumption. <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">readline()</code> in a <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">while</code> loop offers more control and is more memory-efficient than <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">readlines()</code> for large files if line-by-line processing is needed without storing all lines simultaneously. Direct iteration (<code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">for line in file_object:</code>) is often the preferred method for line-by-line processing due to its simplicity, readability, and memory efficiency, making it well-suited for typical tasks encountered in CBSE practicals.</p>
+        </div></section>
+<section class="theory-section theory-files" id="learn-file-handling-text-writing-files" tabindex="-1"><div class="pt-4">
+            <h2 class="text-3xl text-slate-50 font-semibold mt-6 mb-4 content-title">4 Writing to Text Files</h2>
+            <p class="mb-4 text-gray-300 leading-relaxed">To store data persistently, files must be opened in a mode that permits writing (e.g., <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'w'</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'a'</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'r+'</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'w+'</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'a+'</code>). Python provides methods to write string data into these opened files.</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">4.1 <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">write(string)</code> Method</h3>
+            <p class="mb-2 text-gray-300">Purpose: The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">write()</code> method writes the content of the given string to the file at the current file pointer position.</p>
+            <p class="mb-2 text-gray-300">Syntax: <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">file_object.write(string_to_write)</code></p>
+            <p class="mb-2 text-gray-300">Behavior:</p>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li>It returns the number of characters that were successfully written to the file.</li>
+                <li>Crucially, the <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">write()</code> method does not automatically add a newline character (<code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">\n</code>) at the end of the string. If you want subsequent writes to appear on new lines, you must explicitly include <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">\n</code> in the string being written (e.g., <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">file.write("This is a line.\n")</code>).</li>
+            </ul>
+            <p class="mb-2 text-gray-300">Example (Listing 8: Using write()):</p>
+            <pre class="code-block"><code>try:
+    # 'w' mode overwrites or creates new
+    with open("output_notes.txt", "w", encoding="utf-8") as f:
+        f.write("Introduction to Python.\n")
+        f.write("Chapter 1: Basics.\n")
+        f.write("Chapter 2: File Handling.") # No newline here
+        f.write(" (Continued)") # Appends to the same line
+    print("Data written to output_notes.txt")
+
+    # 'a' mode appends
+    with open("output_notes.txt", "a", encoding="utf-8") as f:
+        f.write("\nChapter 3: Advanced Topics.\n") # Add newline before
+    print("More data appended to output_notes.txt")
+except IOError as e:
+    print(f"An error occurred during writing: {e}")</code></pre>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">4.2 <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">writelines(list_of_strings)</code> Method</h3>
+            <p class="mb-2 text-gray-300">Purpose: The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">writelines()</code> method is used to write a list (or any iterable that yields strings) of strings to the file.</p>
+            <p class="mb-2 text-gray-300">Syntax: <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">file_object.writelines(sequence_of_strings)</code></p>
+            <p class="mb-2 text-gray-300">Behavior:</p>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li>It iterates through the sequence and writes each string to the file, one after another, at the current file pointer position.</li>
+                <li>Similar to <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">write()</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">writelines()</code> does not automatically add newline characters or any other separators between the strings in the sequence. If newlines are required between the written lines, each string within the input sequence must already terminate with a <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">\n</code> character.</li>
+            </ul>
+            <p class="mb-2 text-gray-300">Example (Listing 9: Using writelines()):</p>
+            <pre class="code-block"><code>lines_to_add = ["Report Title\n", "Section 1: Analysis\n", "Conclusion\n"]
+try:
+    with open("report.txt", "w", encoding="utf-8") as f:
+        f.writelines(lines_to_add)
+    print("Report content written to report.txt using writelines()")
+except IOError as e:
+    print(f"An error occurred: {e}")</code></pre>
+            <p class="mb-4 text-gray-300 leading-relaxed">It is a common misconception that <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">writelines()</code> automatically adds newlines. However, standard Python behavior dictates that newline characters must be managed by the programmer. If <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">writelines()</code> were to automatically add newlines, it would offer less control over the output format. Therefore, students must be explicitly taught to include <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">\n</code> within the strings of the list if they intend for each string to occupy a separate line in the file.</p>
+        </div></section>
+<section class="theory-section theory-files" id="learn-file-handling-text-file-attributes" tabindex="-1"><div class="pt-4">
+            <h2 class="text-3xl text-slate-50 font-semibold mt-6 mb-4 content-title">5 File Object Attributes</h2>
+            <p class="mb-4 text-gray-300 leading-relaxed">When a file is opened using the <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">open()</code> function, it returns a file object. This object possesses several attributes that provide metadata or status information about the file it represents. These attributes can be accessed using the dot notation (e.g., <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">file_object.attribute_name</code>).</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">5.1 <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">file_object.name</code></h3>
+            <p class="mb-2 text-gray-300">Description: This attribute holds a string representing the name of the file with which the file object is associated. This is the same filename (which could be a path) that was passed to the <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">open()</code> function.</p>
+            <p class="mb-2 text-gray-300">Example (Listing 10: f.name Attribute):</p>
+            <pre class="no-run code-block"><code>try:
+    with open("sample_data.txt", "r") as f:
+        print(f"File name: {f.name}")
+except FileNotFoundError:
+    print("Error: sample_data.txt not found.")</code></pre>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">5.2 <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">file_object.mode</code></h3>
+            <p class="mb-2 text-gray-300">Description: This attribute returns a string indicating the mode in which the file was opened. This will be one of the mode strings like <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'r'</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'w'</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'a'</code>, etc., that was specified in the <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">open()</code> function call.</p>
+            <p class="mb-2 text-gray-300">Example (Listing 11: f.mode Attribute):</p>
+            <pre class="no-run code-block"><code>try:
+    with open("config.ini", "r+") as config_file:
+        print(f"File opened in mode: {config_file.mode}")
+except FileNotFoundError:
+    print("Error: config.ini not found.")</code></pre>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">5.3 <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">file_object.closed</code></h3>
+            <p class="mb-2 text-gray-300">Description: This attribute is a boolean value that indicates the current state of the file object's connection to the actual file. It returns <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">True</code> if the file has been closed (either explicitly via <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">file_object.close()</code> or implicitly by exiting a <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">with</code> block) and <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">False</code> if the file is still open.</p>
+            <p class="mb-2 text-gray-300">Example (Listing 12: f.closed Attribute):</p>
+            <pre class="code-block"><code>try:
+    f = open("temp.log", "w")
+    print(f"Is file closed after opening? {f.closed}") # Expected: False
+    f.write("Log entry.")
+    f.close()
+    print(f"Is file closed after f.close()? {f.closed}") # Expected: True
+
+    with open("another_temp.log", "w") as af:
+        print(f"Is file closed inside 'with' block? {af.closed}") # Expected: False
+        af.write("Another log entry.")
+    print(f"Is file closed after exiting 'with' block? {af.closed}") # Expected: True
+except IOError as e:
+    print(f"An error occurred: {e}")</code></pre>
+            <p class="mb-4 text-gray-300 leading-relaxed">These attributes allow a program to introspect the state and properties of a file object. <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">f.name</code> can be valuable for logging purposes. <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">f.mode</code> could be checked if a function needs to ensure a file object is suitable for an operation. <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">f.closed</code> is useful for debugging or verifying file closure. While the <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">with</code> statement largely automates closing, understanding these attributes provides a complete comprehension of Python's file objects. The attribute <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">file.softspace</code>, mentioned in older documentation, is a legacy Python 2 feature and not relevant for modern Python 3.</p>
+        </div></section>
+<section class="theory-section theory-files" id="learn-file-handling-text-file-pointer" tabindex="-1"><div class="pt-4">
+            <h2 class="text-3xl text-slate-50 font-semibold mt-6 mb-4 content-title">6 Manipulating the File Pointer: <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">seek()</code> and <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">tell()</code></h2>
+            <p class="mb-4 text-gray-300 leading-relaxed">Text files in Python are treated as a sequence of characters. The file pointer (or current file position) is an internal marker that indicates where the next read or write operation will begin. Python provides two methods, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">tell()</code> and <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">seek()</code>, to query and manipulate this file pointer.</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">6.1 <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">tell()</code> Method</h3>
+            <p class="mb-2 text-gray-300">Purpose: The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">tell()</code> method returns an integer representing the current position of the file pointer.</p>
+            <p class="mb-2 text-gray-300">Syntax: <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">current_position = file_object.tell()</code></p>
+            <p class="mb-2 text-gray-300">Behavior in Text Files:</p>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li>For files opened in text mode, the value returned by <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">tell()</code> is an "opaque" number. It doesn't necessarily correspond directly to the number of bytes from the beginning, especially with variable-width encodings like UTF-8.</li>
+                <li>The primary reliable use of the value returned by <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">tell()</code> in text mode is to save a position to return to it later using <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">seek()</code>.</li>
+            </ul>
+            <p class="mb-2 text-gray-300">Example (Listing 13: Using tell()):</p>
+            <pre class="code-block"><code>try:
+    with open("article.txt", "w+", encoding="utf-8") as f: # Ensure file exists
+        f.write("First line for tell.\nSecond line.\n")
+        f.seek(0) # Go to beginning to read
+        initial_pos = f.tell()
+        print(f"Initial file pointer position: {initial_pos}") # Usually 0
+        first_line = f.readline()
+        print(f"Read first line: {first_line.strip()}")
+        pos_after_readline = f.tell()
+        print(f"Position after reading one line: {pos_after_readline}")
+        remaining_content = f.read(20) # Read next 20 characters
+        print(f"Read next 20 chars: {remaining_content.strip()}")
+        pos_after_read_20 = f.tell()
+        print(f"Position after reading 20 more characters: {pos_after_read_20}")
+except FileNotFoundError:
+    print("Error: article.txt not found.")
+except Exception as e:
+    print(f"An error occurred: {e}")</code></pre>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">6.2 <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">seek(offset, whence=0)</code> Method</h3>
+            <p class="mb-2 text-gray-300">Purpose: The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">seek()</code> method is used to change the position of the file pointer to a specific location within the file.</p>
+            <p class="mb-2 text-gray-300">Syntax: <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">file_object.seek(offset, whence)</code></p>
+            <p class="mb-2 text-gray-300">Parameters:</p>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">offset</code>: An integer representing the number of bytes (or a position from <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">tell()</code> in text mode) to move.</li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">whence</code> (optional, defaults to 0): An integer specifying the reference point.
+                    <ul class="list-disc ml-6 my-1 space-y-1">
+                        <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">0</code> (or <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">os.SEEK_SET</code>): Reference is the beginning of the file. Offset is from the start. Most common for text files.</li>
+                        <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">1</code> (or <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">os.SEEK_CUR</code>): Reference is the current pointer position. Offset can be positive/negative.</li>
+                        <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">2</code> (or <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">os.SEEK_END</code>): Reference is the end of the file. Offset usually negative/zero. <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">seek(0, 2)</code> moves to the end.</li>
+                    </ul>
+                </li>
+            </ul>
+            <p class="mb-2 text-gray-300">Behavior in Text Files (Important Considerations):</p>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li>In text mode, the only <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">offset</code> values guaranteed to work reliably with <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">whence=0</code> are <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">0</code> (to go to the beginning) or values previously returned by <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">f.tell()</code>.</li>
+                <li>Using <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">whence=1</code> or <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">whence=2</code> (except <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">seek(0, 2)</code>) with arbitrary non-zero offsets raises io.UnsupportedOperation for ordinary text files. Zero-offset seeks relative to the current position or end are supported.</li>
+                <li>For flexible byte-level seeking, binary mode (<code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'rb'</code>) is more predictable.</li>
+            </ul>
+            <p class="mb-2 text-gray-300">Example (Listing 14: Using seek() in Text File):</p>
+            <pre class="code-block"><code>try:
+    with open("data_log.txt", "w+", encoding="utf-8") as f: # w+ to write then read
+        f.write("Line one: Data A\n")
+        position_after_line1 = f.tell()
+        f.write("Line two: Data B\n")
+        f.write("Line three: Data C\n")
+        print(f"Current position after writing: {f.tell()}")
+
+        # Go back to the position after line one to re-read line two
+        f.seek(position_after_line1)
+        print(f"Position after seek to {position_after_line1}: {f.tell()}")
+        line_two_content = f.readline()
+        print(f"Content of line two (reread): '{line_two_content.strip()}'")
+
+        # Go to the beginning of the file to read everything
+        f.seek(0)
+        print(f"Position after seek(0): {f.tell()}")
+        all_content = f.read()
+        print("\nFull content after seeking to beginning:\n" + all_content)
+except IOError as e:
+    print(f"An error occurred: {e}")</code></pre>
+            <p class="mb-4 text-gray-300 leading-relaxed">The interplay between <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">seek()</code> and <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">tell()</code> allows non-sequential access. However, for text files, this is more constrained. <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">seek()</code> is primarily for returning to marked positions or navigating to the absolute beginning/end.</p>
+
+            
+            <h3 class="text-2xl text-slate-100 font-medium mt-8 mb-4">6.3 Visual: File Pointer Movement</h3>
+            <p class="mb-3 text-gray-300">Assume file contains: <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">Hello\nWorld\n</code> (12 bytes, with Linux/macOS line endings)</p>
+            <p class="mb-3 text-sm text-gray-400"><strong>Note for Windows:</strong> in text mode, Windows stores each <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">\n</code> as two bytes (<code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">\r\n</code>). The same file is then 14 bytes, and <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">tell()</code> gives 7 after the first <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">readline()</code> and 14 at the end.</p>
+            <div style="background:#0c1220;border:1px solid #1e3a5f;border-radius:0.6rem;padding:1.25rem 1.5rem;font-family:'Courier New',monospace;font-size:0.82rem;overflow-x:auto;">
+                <div style="display:flex;align-items:center;gap:0;margin-bottom:0.5rem;">
+                    <div style="width:2rem;text-align:center;font-size:0.7rem;color:#6b7280;">idx</div>
+                    <div style="display:flex;">
+                        <div style="width:2rem;text-align:center;border:1px solid #374151;padding:0.3rem 0;color:#93c5fd;background:#1e3a5f;">H</div>
+                        <div style="width:2rem;text-align:center;border:1px solid #374151;border-left:none;padding:0.3rem 0;color:#93c5fd;background:#1e3a5f;">e</div>
+                        <div style="width:2rem;text-align:center;border:1px solid #374151;border-left:none;padding:0.3rem 0;color:#93c5fd;background:#1e3a5f;">l</div>
+                        <div style="width:2rem;text-align:center;border:1px solid #374151;border-left:none;padding:0.3rem 0;color:#93c5fd;background:#1e3a5f;">l</div>
+                        <div style="width:2rem;text-align:center;border:1px solid #374151;border-left:none;padding:0.3rem 0;color:#93c5fd;background:#1e3a5f;">o</div>
+                        <div style="width:2rem;text-align:center;border:1px solid #374151;border-left:none;padding:0.3rem 0;color:#fde68a;background:#3b1a00;">\n</div>
+                        <div style="width:2rem;text-align:center;border:1px solid #374151;border-left:none;padding:0.3rem 0;color:#93c5fd;background:#1e3a5f;">W</div>
+                        <div style="width:2rem;text-align:center;border:1px solid #374151;border-left:none;padding:0.3rem 0;color:#93c5fd;background:#1e3a5f;">o</div>
+                        <div style="width:2rem;text-align:center;border:1px solid #374151;border-left:none;padding:0.3rem 0;color:#93c5fd;background:#1e3a5f;">r</div>
+                        <div style="width:2rem;text-align:center;border:1px solid #374151;border-left:none;padding:0.3rem 0;color:#93c5fd;background:#1e3a5f;">l</div>
+                        <div style="width:2rem;text-align:center;border:1px solid #374151;border-left:none;padding:0.3rem 0;color:#93c5fd;background:#1e3a5f;">d</div>
+                        <div style="width:2rem;text-align:center;border:1px solid #374151;border-left:none;padding:0.3rem 0;color:#fde68a;background:#3b1a00;">\n</div>
+                        <div style="width:2.5rem;text-align:center;border:1px dashed #4b5563;border-left:none;padding:0.3rem 0;color:#6b7280;">EOF</div>
+                    </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:0;margin-bottom:1rem;">
+                    <div style="width:2rem;"></div>
+                    <div style="display:flex;">
+                        <div style="width:2rem;text-align:center;font-size:0.65rem;color:#6b7280;">0</div>
+                        <div style="width:2rem;text-align:center;font-size:0.65rem;color:#6b7280;">1</div>
+                        <div style="width:2rem;text-align:center;font-size:0.65rem;color:#6b7280;">2</div>
+                        <div style="width:2rem;text-align:center;font-size:0.65rem;color:#6b7280;">3</div>
+                        <div style="width:2rem;text-align:center;font-size:0.65rem;color:#6b7280;">4</div>
+                        <div style="width:2rem;text-align:center;font-size:0.65rem;color:#6b7280;">5</div>
+                        <div style="width:2rem;text-align:center;font-size:0.65rem;color:#6b7280;">6</div>
+                        <div style="width:2rem;text-align:center;font-size:0.65rem;color:#6b7280;">7</div>
+                        <div style="width:2rem;text-align:center;font-size:0.65rem;color:#6b7280;">8</div>
+                        <div style="width:2rem;text-align:center;font-size:0.65rem;color:#6b7280;">9</div>
+                        <div style="width:2rem;text-align:center;font-size:0.65rem;color:#6b7280;">10</div>
+                        <div style="width:2rem;text-align:center;font-size:0.65rem;color:#6b7280;">11</div>
+                        <div style="width:2.5rem;text-align:center;font-size:0.65rem;color:#6b7280;">12</div>
+                    </div>
+                </div>
+                <div style="color:#86efac;font-size:0.78rem;line-height:2;">
+                    <span style="color:#f97316;">▶</span> After <span style="color:#c4b5fd;">open('r')</span>: pointer at <span style="color:#f97316;font-weight:700;">0</span> (beginning)<br>
+                    <span style="color:#f97316;">▶</span> After <span style="color:#c4b5fd;">readline()</span> → reads "Hello\n": pointer moves to <span style="color:#f97316;font-weight:700;">6</span><br>
+                    <span style="color:#f97316;">▶</span> After <span style="color:#c4b5fd;">read()</span> or full iteration: pointer at <span style="color:#f97316;font-weight:700;">12</span> (EOF)<br>
+                    <span style="color:#f97316;">▶</span> <span style="color:#c4b5fd;">seek(0)</span>: pointer jumps back to <span style="color:#f97316;font-weight:700;">0</span><br>
+                    <span style="color:#f97316;">▶</span> <span style="color:#c4b5fd;">seek(0, 2)</span>: pointer jumps to <span style="color:#f97316;font-weight:700;">12</span> (end of file)<br>
+                    <span style="color:#f97316;">▶</span> <span style="color:#c4b5fd;">tell()</span>: returns current pointer position as integer
+                </div>
+            </div>
+
+            
+            <h3 class="text-2xl text-slate-100 font-medium mt-8 mb-3">6.4 <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">truncate()</code> Method <span style="background:#7f1d1d;color:#fca5a5;font-size:0.65rem;padding:2px 6px;border-radius:9999px;font-weight:700;margin-left:6px;">CBSE Class 12</span></h3>
+            <p class="mb-3 text-gray-300">The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">truncate(size)</code> method resizes the file to at most <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">size</code> bytes. If size is not given, it truncates at the current file pointer position. The file must be open in write or append mode.</p>
+            <div class="overflow-x-auto"><table class="w-full border-collapse text-gray-300 mb-4" style="border:1px solid #4b5563;">
+                <thead><tr style="background:#374151;"><th class="border border-gray-600 p-3">Syntax</th><th class="border border-gray-600 p-3">Effect</th></tr></thead>
+                <tbody>
+                    <tr><td class="border border-gray-600 p-3"><code class="bg-gray-700 text-purple-300 px-1 py-0.5 rounded">f.truncate()</code></td><td class="border border-gray-600 p-3">Truncate at current pointer position — removes everything after the pointer</td></tr>
+                    <tr><td class="border border-gray-600 p-3"><code class="bg-gray-700 text-purple-300 px-1 py-0.5 rounded">f.truncate(n)</code></td><td class="border border-gray-600 p-3">Resize file to exactly <code>n</code> bytes — removes content beyond byte <code>n</code></td></tr>
+                </tbody>
+            </table></div>
+            <pre class="code-block"><code># truncate() example
+with open("sample.txt", "w") as f:
+    f.write("Hello World Python!")   # 19 characters
+
+# Open in r+ to read AND write without truncating
+with open("sample.txt", "r+") as f:
+    f.seek(5)          # Move pointer to position 5 (after "Hello")
+    f.truncate()       # Remove everything from position 5 onwards
+    f.seek(0)
+    print(f.read())    # Output: Hello
+
+# truncate with size argument
+with open("sample.txt", "w") as f:
+    f.write("Hello World Python!")
+
+with open("sample.txt", "r+") as f:
+    f.truncate(5)      # Keep only first 5 bytes
+    f.seek(0)
+    print(f.read())    # Output: Hello</code></pre>
+        </div></section>
+<section class="theory-section theory-files" id="learn-file-handling-text-exception-handling" tabindex="-1"><div class="pt-4">
+            <h2 class="text-3xl text-slate-50 font-semibold mt-6 mb-4 content-title">7 Exception Handling in File Operations</h2>
+            <p class="mb-4 text-gray-300 leading-relaxed">File operations can fail. Robust programs must manage these errors using <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">try-except-finally</code> blocks.</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">7.1 The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">try-except</code> Block</h3>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li><strong><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">try</code> Clause:</strong> Code that might raise an exception.</li>
+                <li><strong><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">except ExceptionType as e:</code> Clause:</strong> Code executed if a matching exception occurs. Multiple <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">except</code> blocks can handle different types. <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">as e</code> captures the exception object. A generic <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">except Exception:</code> or <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">except:</code> catches any exception but catching specific ones is better.</li>
+            </ul>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">7.2 Common File-Related Exceptions</h3>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li><strong><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">FileNotFoundError</code>:</strong> Raised when a file to be opened (e.g., in <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'r'</code> mode) doesn't exist.</li>
+                <li><strong><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">PermissionError</code>:</strong> Raised if the program lacks OS permissions to access/modify the file.</li>
+                <li><strong><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">IOError</code> / <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">OSError</code>:</strong> <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">IOError</code> is a general I/O error. Many I/O errors, including <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">FileNotFoundError</code> and <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">PermissionError</code>, are subclasses of <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">OSError</code>. Catching <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">OSError</code> handles broader issues like "disk full".</li>
+                <li><strong><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">FileExistsError</code>:</strong> Raised when using exclusive creation mode (<code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'x'</code>) if the file already exists.</li>
+                <li><strong><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">IsADirectoryError</code> / <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">NotADirectoryError</code>:</strong> Raised for operations on the wrong type (e.g., opening a directory as a file).</li>
+                <li><strong><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">ValueError</code>:</strong> Can be raised for an invalid mode string or operations on a closed file.</li>
+            </ul>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">7.3 The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">else</code> Block (Optional)</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">Executed only if the <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">try</code> block completes successfully without exceptions. Must follow all <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">except</code> clauses.</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">7.4 The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">finally</code> Block (Optional)</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">Always executed, regardless of exceptions. Used for cleanup actions like ensuring a file is closed.</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">7.5 Syntax and Flow Example</h3>
+            <p class="mb-2 text-gray-300">(Listing 15: Exception Handling Example)</p>
+            <pre class="no-run code-block"><code>file_path = "my_document.txt"
+try:
+    print(f"Attempting to open {file_path}...")
+    # The 'with' statement is preferred.
+    with open(file_path, "r", encoding="utf-8") as f:
+        print(f"File '{f.name}' opened in '{f.mode}' mode.")
+        data = f.read()
+        # data_as_int = int(data) # This could raise ValueError
+        print("File content read.")
+except FileNotFoundError:
+    print(f"Error: The file '{file_path}' was not found.")
+except PermissionError:
+    print(f"Error: Permission denied to access '{file_path}'.")
+except IOError: # More general I/O error
+    print(f"Error: An I/O error occurred accessing '{file_path}'.")
+except ValueError as ve:
+    print(f"Error: Could not convert file data. {ve}")
+except Exception as e: # Catch any other unexpected exceptions.
+    print(f"An unexpected error occurred: {e}")
+else:
+    # Executes if try block completes without exceptions
+    print("File operations completed successfully.")
+finally:
+    # Always executes
+    # If 'f' was opened outside 'with', close it here.
+    print(f"Exiting try-except-finally for '{file_path}'.")</code></pre>
+            <p class="mb-4 text-gray-300 leading-relaxed">While both <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">finally</code> and <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">with</code> ensure files are closed, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">with</code> is more concise for this. <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">try-except-finally</code> is a general error handling tool. Students should prefer <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">with</code> for opening/closing, but use <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">try-except</code> around or inside it for specific operational errors.</p>
+        </div></section>
+<section class="theory-section theory-files" id="learn-file-handling-text-practical-examples" tabindex="-1"><div class="pt-4">
+            <h2 class="text-3xl text-slate-50 font-semibold mt-6 mb-4 content-title">8 Practical Examples</h2>
+            <p class="mb-4 text-gray-300 leading-relaxed">The following examples align with common tasks and CBSE syllabus requirements.</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">8.1 Reading a Text File and Displaying Its Contents Line by Line</h3>
+            <p class="mb-2 text-gray-300">(Listing 16: Read and Display Line by Line)</p>
+            <pre class="code-block"><code>file_to_read = "story.txt" # Assume story.txt exists
+try:
+    with open(file_to_read, "r", encoding="utf-8") as file:
+        print(f"Contents of '{file_to_read}':")
+        for line_number, line_content in enumerate(file, 1):
+            print(f"{line_number}: {line_content}", end="")
+except FileNotFoundError:
+    print(f"Error: The file '{file_to_read}' was not found.")
+except PermissionError:
+    print(f"Error: Permission denied to read '{file_to_read}'.")
+except Exception as e:
+    print(f"An unexpected error occurred: {e}")</code></pre>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">8.2 Counting Lines, Words, and Characters in a File</h3>
+            <p class="mb-2 text-gray-300">(Listing 17: File Analysis)</p>
+            <pre class="no-run code-block"><code>target_file = "analysis_data.txt" # Assume this file exists
+line_count = 0
+word_count = 0
+char_count = 0
+try:
+    with open(target_file, "r", encoding="utf-8") as f:
+        for line in f:
+            line_count += 1
+            char_count += len(line) # Includes newlines
+            words_in_line = line.split() # Splits by whitespace
+            word_count += len(words_in_line)
+    print(f"\nAnalysis of '{target_file}':")
+    print(f"Number of lines: {line_count}")
+    print(f"Number of words: {word_count}")
+    print(f"Number of characters (incl newlines): {char_count}")
+except FileNotFoundError:
+    print(f"Error: The file '{target_file}' was not found.")
+except Exception as e:
+    print(f"An error occurred: {e}")</code></pre>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">8.3 Writing User Input to a File</h3>
+            <p class="mb-2 text-gray-300">(Listing 18: Appending User Input)</p>
+            <pre class="no-run code-block"><code>output_filename = "user_journal.txt"
+try:
+    num_entries = int(input("How many journal entries to add? "))
+    with open(output_filename, "a", encoding="utf-8") as journal_file: # Append mode
+        for i in range(num_entries):
+            entry = input(f"Enter journal entry {i+1}: ")
+            journal_file.write(entry + "\n") # Add newline
+    print(f"\n{num_entries} entries saved to {output_filename}")
+except ValueError:
+    print("Invalid input for number of entries.")
+except IOError:
+    print(f"Error: Could not write to '{output_filename}'.")
+except Exception as e:
+    print(f"An unexpected error occurred: {e}")</code></pre>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">8.4 CBSE Specific Practical Problem Examples</h3>
+            <h4 class="text-xl text-slate-200 font-medium mt-4 mb-2">1. Read a text file line by line and display each word separated by a #.</h4>
+            <p class="mb-2 text-gray-300">(Listing 19: Words Separated by #)</p>
+            <pre class="no-run code-block"><code>input_file_words = "source_text.txt" # Assume exists
+try:
+    with open(input_file_words, "r", encoding="utf-8") as file:
+        print(f"\nWords from '{input_file_words}' separated by '#':")
+        for line in file:
+            words = line.split()
+            if words: # Check if list is not empty
+                print("#".join(words))
+except FileNotFoundError:
+    print(f"Error: File '{input_file_words}' not found.")
+except Exception as e:
+    print(f"An error occurred: {e}")</code></pre>
+
+            <h4 class="text-xl text-slate-200 font-medium mt-4 mb-2">2. Read a text file and display the number of vowels, consonants, uppercase, and lowercase characters.</h4>
+            <p class="mb-2 text-gray-300">(Listing 20: Character Analysis)</p>
+            <pre class="no-run code-block"><code>char_analysis_file = "document_to_analyze.txt" # Assume exists
+vowels = "aeiouAEIOU"
+v_count, c_count, u_count, l_count = 0, 0, 0, 0
+try:
+    with open(char_analysis_file, "r", encoding="utf-8") as file:
+        content = file.read()
+        for char in content:
+            if char.isalpha():
+                if char in vowels:
+                    v_count += 1
+                else:
+                    c_count += 1
+                if char.isupper():
+                    u_count += 1
+                elif char.islower():
+                    l_count += 1
+    print(f"\nAnalysis of '{char_analysis_file}':")
+    print(f"Vowels: {v_count}")
+    print(f"Consonants: {c_count}")
+    print(f"Uppercase: {u_count}")
+    print(f"Lowercase: {l_count}")
+except FileNotFoundError:
+    print(f"Error: File '{char_analysis_file}' not found.")
+except Exception as e:
+    print(f"An error occurred: {e}")</code></pre>
+
+            <h4 class="text-xl text-slate-200 font-medium mt-4 mb-2">3. Remove all lines that contain the character 'a' (case-insensitive) in a file and write the remaining lines to another file.</h4>
+            <p class="mb-2 text-gray-300">(Listing 21: Filter Lines)</p>
+            <pre class="no-run code-block"><code>original_data_file = "original_lines.txt" # Assume exists
+modified_data_file = "modified_lines.txt"
+char_to_check = 'a'
+try:
+    with open(original_data_file, "r", encoding="utf-8") as infile, \
+         open(modified_data_file, "w", encoding="utf-8") as outfile:
+        lines_written = 0
+        for line in infile:
+            if char_to_check.lower() not in line.lower():
+                outfile.write(line)
+                lines_written += 1
+    print(f"\nProcessed. Lines not containing '{char_to_check}' written to '{modified_data_file}'.")
+    print(f"Lines written: {lines_written}")
+except FileNotFoundError:
+    print(f"Error: Input file '{original_data_file}' not found.")
+except IOError as e:
+    print(f"An I/O error occurred: {e}")
+except Exception as e:
+    print(f"An unexpected error: {e}")</code></pre>
+            <p class="mt-4 text-gray-300 leading-relaxed">These practical examples illustrate combining file operations with string methods, loops, and conditionals. Consistent use of <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">with open(...)</code> and <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">try-except</code> ensures robust solutions.</p>
+        </div></section>
+<section class="theory-section theory-files" id="learn-file-handling-text-summary-practices" tabindex="-1"><div class="pt-4">
+            <h2 class="text-3xl text-slate-50 font-semibold mt-6 mb-4 content-title">9 Summary and Best Practices</h2>
+            <p class="mb-4 text-gray-300 leading-relaxed">Mastering file handling is crucial for Python programming, enabling interaction with persistent data.</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">9.1 Recap of Key Concepts</h3>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li><strong>Files as Persistent Storage:</strong> Named data collections on secondary storage.</li>
+                <li><strong><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">open()</code>, File Modes, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">close()</code>:</strong> <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">open()</code> initiates interaction (modes: <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'r'</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'w'</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">'a'</code>, etc.). <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">close()</code> finalizes.</li>
+                <li><strong>Importance of <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">with</code> Statement:</strong> Ensures automatic, reliable file closure. Preferred method.</li>
+                <li><strong>Reading Methods:</strong> <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">read()</code> (entire/sized), <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">readline()</code> (single line), <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">readlines()</code> (all lines to list), Iteration (memory-efficient line by line).</li>
+                <li><strong>Writing Methods:</strong> <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">write()</code> (single string, no auto-newline), <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">writelines()</code> (list of strings, no auto-newline).</li>
+                <li><strong>File Pointer (<code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">seek()</code> and <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">tell()</code>):</strong> <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">tell()</code> (current position), <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">seek()</code> (moves pointer; limited in text mode).</li>
+                <li><strong>Error Handling (<code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">try-except-finally</code>):</strong> Gracefully manages runtime errors (<code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">FileNotFoundError</code>, etc.).</li>
+            </ul>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">9.2 Reinforcement of Best Practices</h3>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li>Always use <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">with</code> statement for opening files.</li>
+                <li>Handle potential exceptions robustly (<code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">FileNotFoundError</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">PermissionError</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">IOError</code>).</li>
+                <li>Specify file encoding (e.g., <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">encoding='utf-8'</code>) for text files.</li>
+                <li>Choose the correct file mode based on the intended operation.</li>
+                <li>Be mindful of memory usage for large files; prefer iteration.</li>
+                <li>If not using <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">with</code> (discouraged), ensure files are explicitly closed in a <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">finally</code> block.</li>
+                <li>Understand absolute vs. relative paths; prefer relative for portability.</li>
+            </ul>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">9.3 Final Encouragement</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">File handling is a fundamental skill. The ability to read/write files unlocks vast possibilities. Solid understanding of these concepts and best practices is beneficial for academic pursuits, practical exams, and future programming. Consistent practice solidifies understanding.</p>
+        </div></section>
+<section class="theory-section theory-files" id="learn-file-handling-text-os-path-tab" tabindex="-1"><div class="pt-4">
+            <h2 class="text-3xl text-slate-50 font-semibold mt-6 mb-4 content-title">10 <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">os.path</code> Module &amp; <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">flush()</code> <span style="background:#7f1d1d;color:#fca5a5;font-size:0.65rem;padding:2px 6px;border-radius:9999px;font-weight:700;margin-left:8px;">CBSE Class 12</span></h2>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">10.1 <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">os.path</code> — File System Utilities</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">os.path</code> module provides functions to interact with the file system. Import with <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">import os</code>.</p>
+            <div class="overflow-x-auto"><table class="cards w-full border-collapse text-gray-300 mb-4" style="border:1px solid #4b5563;">
+                <thead><tr style="background:#374151;">
+                    <th class="border border-gray-600 p-3">Function</th>
+                    <th class="border border-gray-600 p-3">Description</th>
+                    <th class="border border-gray-600 p-3">Example / Output</th>
+                </tr></thead>
+                <tbody>
+                    <tr><td data-label="Function" class="border border-gray-600 p-3"><code class="bg-gray-700 text-purple-300 px-1 py-0.5 rounded">os.getcwd()</code></td><td data-label="Description" class="border border-gray-600 p-3">Returns the current working directory</td><td data-label="Example / Output" class="border border-gray-600 p-3"><code>'C:\Users\student\projects'</code></td></tr>
+                    <tr><td data-label="Function" class="border border-gray-600 p-3"><code class="bg-gray-700 text-purple-300 px-1 py-0.5 rounded">os.path.exists(path)</code></td><td data-label="Description" class="border border-gray-600 p-3">Returns <code>True</code> if the path exists</td><td data-label="Example / Output" class="border border-gray-600 p-3"><code>os.path.exists("data.txt") → True/False</code></td></tr>
+                    <tr><td data-label="Function" class="border border-gray-600 p-3"><code class="bg-gray-700 text-purple-300 px-1 py-0.5 rounded">os.path.getsize(path)</code></td><td data-label="Description" class="border border-gray-600 p-3">Returns file size in bytes</td><td data-label="Example / Output" class="border border-gray-600 p-3"><code>os.path.getsize("data.txt") → 1024</code></td></tr>
+                    <tr><td data-label="Function" class="border border-gray-600 p-3"><code class="bg-gray-700 text-purple-300 px-1 py-0.5 rounded">os.path.abspath(path)</code></td><td data-label="Description" class="border border-gray-600 p-3">Returns absolute path</td><td data-label="Example / Output" class="border border-gray-600 p-3"><code>os.path.abspath("data.txt") → full path</code></td></tr>
+                    <tr><td data-label="Function" class="border border-gray-600 p-3"><code class="bg-gray-700 text-purple-300 px-1 py-0.5 rounded">os.path.isfile(path)</code></td><td data-label="Description" class="border border-gray-600 p-3">Returns <code>True</code> if it's a regular file</td><td data-label="Example / Output" class="border border-gray-600 p-3"><code>os.path.isfile("data.txt") → True</code></td></tr>
+                    <tr><td data-label="Function" class="border border-gray-600 p-3"><code class="bg-gray-700 text-purple-300 px-1 py-0.5 rounded">os.path.isdir(path)</code></td><td data-label="Description" class="border border-gray-600 p-3">Returns <code>True</code> if it's a directory</td><td data-label="Example / Output" class="border border-gray-600 p-3"><code>os.path.isdir("mydir") → True/False</code></td></tr>
+                    <tr><td data-label="Function" class="border border-gray-600 p-3"><code class="bg-gray-700 text-purple-300 px-1 py-0.5 rounded">os.path.basename(path)</code></td><td data-label="Description" class="border border-gray-600 p-3">Returns filename from path</td><td data-label="Example / Output" class="border border-gray-600 p-3"><code>os.path.basename("C:/dir/data.txt") → "data.txt"</code></td></tr>
+                    <tr><td data-label="Function" class="border border-gray-600 p-3"><code class="bg-gray-700 text-purple-300 px-1 py-0.5 rounded">os.path.dirname(path)</code></td><td data-label="Description" class="border border-gray-600 p-3">Returns directory portion of path</td><td data-label="Example / Output" class="border border-gray-600 p-3"><code>os.path.dirname("C:/dir/data.txt") → "C:/dir"</code></td></tr>
+                    <tr><td data-label="Function" class="border border-gray-600 p-3"><code class="bg-gray-700 text-purple-300 px-1 py-0.5 rounded">os.rename(old, new)</code></td><td data-label="Description" class="border border-gray-600 p-3">Renames a file or directory</td><td data-label="Example / Output" class="border border-gray-600 p-3"><code>os.rename("old.txt", "new.txt")</code></td></tr>
+                    <tr><td data-label="Function" class="border border-gray-600 p-3"><code class="bg-gray-700 text-purple-300 px-1 py-0.5 rounded">os.remove(path)</code></td><td data-label="Description" class="border border-gray-600 p-3">Deletes a file</td><td data-label="Example / Output" class="border border-gray-600 p-3"><code>os.remove("data.txt")</code></td></tr>
+                </tbody>
+            </table></div>
+            <pre class="no-run code-block"><code>import os
+
+# Check before opening (safe pattern)
+filename = "students.txt"
+if os.path.exists(filename):
+    size = os.path.getsize(filename)
+    print(f"File '{filename}' exists. Size: {size} bytes")
+    with open(filename, 'r') as f:
+        content = f.read()
+        print(content)
+else:
+    print(f"File '{filename}' does not exist. Creating it...")
+    with open(filename, 'w') as f:
+        f.write("Name,Age\nRiya,17\nArjun,16\n")
+    print("File created.")
+
+# Get current working directory
+print("CWD:", os.getcwd())</code></pre>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-8 mb-3">10.2 <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">flush()</code> Method</h3>
+            <p class="mb-3 text-gray-300 leading-relaxed">When you write data to a file, Python keeps it in an internal memory buffer and writes to disk periodically (for efficiency). <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">flush()</code> forces Python to write the buffered data to disk <strong>without closing the file</strong>.</p>
+            <div class="overflow-x-auto"><table class="w-full border-collapse text-gray-300 mb-4" style="border:1px solid #4b5563;">
+                <thead><tr style="background:#374151;"><th class="border border-gray-600 p-3">Method</th><th class="border border-gray-600 p-3">Effect</th><th class="border border-gray-600 p-3">When to use</th></tr></thead>
+                <tbody>
+                    <tr><td class="border border-gray-600 p-3"><code class="bg-gray-700 text-purple-300 px-1 py-0.5 rounded">f.flush()</code></td><td class="border border-gray-600 p-3">Writes buffer to disk; file stays open</td><td class="border border-gray-600 p-3">When you need data on disk immediately (e.g., log files, real-time output)</td></tr>
+                    <tr><td class="border border-gray-600 p-3"><code class="bg-gray-700 text-purple-300 px-1 py-0.5 rounded">f.close()</code></td><td class="border border-gray-600 p-3">Flushes buffer AND closes the file</td><td class="border border-gray-600 p-3">When done with file operations</td></tr>
+                </tbody>
+            </table></div>
+            <pre class="code-block"><code>import time
+
+# flush() keeps file open while ensuring data is saved
+with open("log.txt", "w") as f:
+    for i in range(5):
+        f.write(f"Log entry {i+1}\n")
+        f.flush()          # data is on disk even if program crashes here
+        time.sleep(0.1)    # simulate some processing</code></pre>
+            <div style="background:rgba(30,58,95,0.3);border:1px solid #1e40af;border-radius:0.5rem;padding:0.9rem 1.2rem;margin-top:0.75rem;">
+                <p class="text-gray-300 text-sm"><strong style="color:#93c5fd;">CBSE Exam Point:</strong> <code>close()</code> automatically calls <code>flush()</code> before closing. So in normal usage you don't need explicit <code>flush()</code> — it's mainly useful when a file must stay open but data must be visible on disk immediately (e.g., a running log).</p>
+            </div>
+        </div></section>
+</div></article><p class="after-lesson"><a class="action primary" href="#practise">Now practise: 126 questions &rarr;</a></p><div class="learn-references"><h2>More on this chapter</h2><p>Older pages, with some more questions:</p><ul><li><a href="python_File_handling_text.html">File Handling — Text (notes)</a></li><li><a href="python_File_handling_questions.html">File Handling — Long Questions</a></li></ul><details><summary>Short notes for revision</summary><h3>Appendix — Quick Revision Reference</h3>
+
+<h3>A.1  File modes at a glance</h3>
+<div class="book-note">
+<div class="table-scroll"><table><tbody><tr><td><strong>Mode</strong></td><td><strong>Meaning</strong></td><td><strong>Read</strong></td><td><strong>Write</strong></td><td><strong>Erases?</strong></td><td><strong>Pointer / if absent</strong></td></tr><tr><td><code>&#x27;r&#x27;</code></td><td>Read only</td><td>Yes</td><td>No</td><td>No</td><td>Start; error if absent</td></tr><tr><td><code>&#x27;r+&#x27;</code></td><td>Read and write</td><td>Yes</td><td>Yes</td><td>No</td><td>Start; error if absent</td></tr><tr><td><code>&#x27;w&#x27;</code></td><td>Write only</td><td>No</td><td>Yes</td><td>Yes</td><td>Start; created</td></tr><tr><td><code>&#x27;w+&#x27;</code></td><td>Write and read</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Start; created</td></tr><tr><td><code>&#x27;a&#x27;</code></td><td>Append only</td><td>No</td><td>Yes</td><td>No</td><td>End; created</td></tr><tr><td><code>&#x27;a+&#x27;</code></td><td>Append and read</td><td>Yes</td><td>Yes</td><td>No</td><td>End; created</td></tr></tbody></table></div>
+</div>
+Add <code>&#x27;b&#x27;</code> for binary (<code>&#x27;rb&#x27;</code>, <code>&#x27;wb&#x27;</code>); the default is text mode,
+which may also be written <code>&#x27;t&#x27;</code>.
+
+<h3>A.2  Methods at a glance</h3>
+<div class="book-note">
+<div class="table-scroll"><table><tbody><tr><td><strong>Method</strong></td><td><strong>Returns</strong></td><td><strong>Action</strong></td></tr><tr><td><code>read()</code></td><td>str</td><td>Whole remaining file as one string</td></tr><tr><td><code>read(n)</code></td><td>str</td><td>At most <code>n</code> characters</td></tr><tr><td><code>readline()</code></td><td>str</td><td>One line with its <code>\n</code>;
+<code>&#x27;&#x27;</code> at end of file</td></tr><tr><td><code>readline(n)</code></td><td>str</td><td>One line, or <code>n</code> characters, whichever first</td></tr><tr><td><code>readlines()</code></td><td>list</td><td>All remaining lines as a list of strings</td></tr><tr><td><code>write(s)</code></td><td>int</td><td>Writes one string; returns characters written</td></tr><tr><td><code>writelines(L)</code></td><td>None</td><td>Writes a sequence of strings; adds no newlines</td></tr><tr><td><code>seek(off, w)</code></td><td>int</td><td>Moves the pointer; <code>w</code> = 0 start, 1 current,
+2 end</td></tr><tr><td><code>tell()</code></td><td>int</td><td>Current position in bytes from the start</td></tr><tr><td><code>flush()</code></td><td>None</td><td>Forces the buffer out to disk</td></tr><tr><td><code>close()</code></td><td>None</td><td>Flushes and closes the file</td></tr></tbody></table></div>
+</div>
+
+<h3>A.3  The four solution skeletons</h3>
+Almost every 3-mark question is one of these four shapes.
+<pre class="no-run"><code class="language-python"># 1. COUNT something, line by line
+f = open(&quot;FILE.TXT&quot;, &quot;r&quot;)
+count = 0
+for line in f:
+    if &lt;condition on line&gt;:
+        count = count + 1
+f.close()
+print(count)
+
+# 2. COUNT something, character by character
+f = open(&quot;FILE.TXT&quot;, &quot;r&quot;)
+data = f.read()
+f.close()
+count = 0
+for ch in data:
+    if &lt;condition on ch&gt;:
+        count = count + 1
+
+# 3. COPY selected lines to another file
+f = open(&quot;IN.TXT&quot;, &quot;r&quot;)
+g = open(&quot;OUT.TXT&quot;, &quot;w&quot;)
+for line in f:
+    if &lt;condition&gt;:
+        g.write(line)
+f.close()
+g.close()
+
+# 4. UPDATE a file (read, close, modify, reopen, write)
+f = open(&quot;FILE.TXT&quot;, &quot;r&quot;)
+lines = f.readlines()
+f.close()
+&lt;modify the list &#x27;lines&#x27;&gt;
+f = open(&quot;FILE.TXT&quot;, &quot;w&quot;)
+f.writelines(lines)
+f.close()</code></pre>
+
+<h3>A.4  Twelve mistakes that cost marks</h3>
+<ol><li>Forgetting <code>f.close()</code> — or forgetting to close the
+        <em>second</em> file in a copy program.</li><li>Calling <code>f.read()</code> and then looping over <code>f</code>; the pointer is
+        already at the end, so the loop body never runs.</li><li>Opening in <code>&#x27;w&#x27;</code> mode when the data must be preserved — it is
+        erased at <code>open()</code>, before any <code>write()</code>.</li><li>Expecting <code>write()</code> or <code>writelines()</code> to add a
+        <code>\n</code>. Neither does.</li><li>Passing a list to <code>write()</code> instead of <code>writelines()</code>.</li><li>Forgetting <code>strip()</code> before testing the last character of a line
+        — it is <code>\n</code>, not the visible character.</li><li>Forgetting <code>end=&quot;&quot;</code> in <code>print(line)</code>, which double-spaces the
+        output.</li><li>Forgetting <code>int()</code> when a number read from a file is to be
+        compared or added; everything read is a string.</li><li>Using <code>data.count(&quot;the&quot;)</code> when the question asks for the
+        <em>word</em> “the”; substring counting also matches “there”.</li><li>Using <code>line[0]</code> without checking for a blank line, giving an
+        <code>IndexError</code>.</li><li>Attempting <code>f.seek(-5, 2)</code> in text mode — only <code>seek(0,1)</code>
+        and <code>seek(0,2)</code> are permitted with a non-zero reference point.</li><li>Trying to edit a text file in place instead of using the
+        read–close–modify–rewrite pattern.</li></ol>
+</details></div></section><section class="panel" role="tabpanel" aria-labelledby="tab-practise" id="practise" data-panel="practise" hidden><div id="linked" class="linked" hidden></div><div id="choose"><h2>Practise</h2><div class="filters"><label>Type of question<select id="type-filter"><option value="">All types (126)</option><option value="mcq">Multiple choice (24)</option><option value="assertion-reason">Assertion and reason (9)</option><option value="very-short,short-answer">Short answer (27)</option><option value="distinguish">Difference between (8)</option><option value="predict-output">Find the output (16)</option><option value="error-correction">Find the errors (10)</option><option value="program">Write a program (24)</option><option value="case-study">Long answer (8)</option></select></label><label>Marks<select id="marks-filter"><option value="">Any marks</option><option value="1">1 mark (52)</option><option value="2">2 marks (35)</option><option value="3">3 marks (30)</option><option value="4">4 marks (4)</option><option value="5">5 marks (5)</option></select></label></div><details class="more-filters"><summary>More ways to choose</summary><div class="filters"><label class="check"><input type="checkbox" id="pending-filter">Only questions I have not tried</label><label class="check"><input type="checkbox" id="review-filter">Only questions I got wrong</label></div><label class="searchbox">Find a word in this chapter<input type="search" id="question-search" placeholder="For example: return"></label></details><p class="count-line"><span id="question-count" role="status"></span> <button type="button" id="reset-filters" class="link" hidden>Clear the filter</button></p></div><div id="questions"></div><button type="button" id="load-more" hidden>Show 20 more</button><details><summary>115 more questions on the older pages</summary><ul class="legacy-list"><li><a href="python_File_handling_MCQ.html#q-fhm-1">Q1. Information stored on a storage device with a specific name is called a ___. Array Dictionary File Tuple</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-2">Q2. Which of the following file modes raises a FileNotFoundError if the file does not exist? w a r x</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-3">Q3. Board To open a file c:\notes.txt for appending data, which is the correct statement? open(&quot;c:\\notes.txt&quot;, &quot;a&quot;) open(&quot;c:\\notes.txt&quot;, &quot;rw&quot;) open(r&quot;c:\notes.txt&quot;, &quot;a&quot;) Both (a)</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-6">Q6. Which file mode permits reading and overwriting existing content without truncation, and requires the file to exist? w+ r+ a+ rw</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-8">Q8. Board What is the default file open mode in Python? Write ( w ) Append ( a ) Read ( r ) Read and Write ( r+ )</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-9">Q9. Important What is the advantage of using the with statement to open files? It opens the file faster. It automatically closes the file when the block exits, even if an exception</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-14">Q14. Which attribute of the file object returns the name of the file? f.filename f.title f.name f.path</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-28">Q28. Board Which file mode creates a new file but raises an error if the file already exists? w a r x</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-29">Q29. What is the difference between a text file and a binary file? Text files are stored in RAM; binary files are stored on disk Text files store data as ASCII/Unicode characters w</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-33">Q33. Board Which of the following is NOT a valid file opening mode in Python? rw r+ rb+ a+</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-36">1. The default file open mode in Python is ___ .</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-38">3. Python data files can be of two types: ___ files and ___ files.</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-39">4. The other name for a file object is ___ .</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-40">5. To close an open file, the ___ method is used.</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-42">7. To write a list of strings to a text file, the ___ method is used.</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-45">10. The file mode ___ opens a file for reading and writing without truncating it.</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-53">18. When a file is opened using the with statement, the file is automatically closed when the block exits because of the file object&#x27;s ___ method.</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-58">3. When you open an existing file in &#x27;w&#x27; mode, its previous content is overwritten.</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-59">4. Absolute file paths start from the topmost level of the directory structure.</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-60">5. Relative paths are relative to the current working directory.</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-68">13. The with statement automatically closes the file even if an exception occurs inside its block.</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-73">Q3. Assertion (A): A pickled integer always occupies fewer bytes than its decimal text representation. Reason (R): Pickle includes protocol information as well as the encoded value</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-79">Q9. Assertion (A): A successful open in &#x27;x&#x27; mode creates a new file without overwriting an existing one. Reason (R): If the file already exists, &#x27;x&#x27; mode raises a FileExistsError .</a></li><li><a href="Python_Revision.html#q-rev-98">Differentiate between text files and binary files.</a></li><li><a href="python_File_handling_questions.html#fhq-1">What is the difference between a text file and a binary file?</a></li><li><a href="python_File_handling_questions.html#fhq-26">Consider the following statement. In which file mode is the file opened? Justify your answer. with open(&#x27;poem.txt&#x27;) as f:</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-4">Q4. Board What does readline() return when the end of file is reached? None -1 An empty string &#x27;&#x27; Raises EOFError</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-5">Q5. Board The readlines() method returns ___. A single string with all content A list of strings (one per line) A list of characters A list of integers</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-12">Q12. Which of the following reads up to 10 characters from a text file object f , continuing across newlines? f.read() f.readline(10) f.read(10) f.readlines(10)</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-37">2. A ___ governs the type of operations (read/write/append) possible on the opened file.</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-41">6. To read all file contents as a list of lines, the ___ method is used.</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-56">1. When you open a file for reading ( &#x27;r&#x27; ) and the file does not exist, an error occurs.</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-61">6. readline() and readlines() are essentially the same.</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-70">15. readline() returns None when the end of the file is reached.</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-72">Q2. Assertion (A): readline() returns an empty string when the end of the file is reached. Reason (R): readlines() returns an empty list when the file is empty.</a></li><li><a href="python_File_handling_questions.html#fhq-2">What is the difference between read() and readlines() function?</a></li><li><a href="python_File_handling_questions.html#fhq-4">What is the difference between readline() and readlines() function?</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-83">Q3. Board # Assume data.txt contains: # Apple # Banana # Cherry fh = open(&quot;data.txt&quot;, &quot;r&quot;) lst = fh.readlines() print(lst[0], end=&#x27;&#x27;) print(lst[-1], end=&#x27;&#x27;) fh.close()</a></li><li><a href="python_File_handling_questions.html#fhq-10">Assume the first line of poem.txt is exactly &quot; WHY?\n&quot;. What value is returned by the following expression (not printed in script mode)? open(&quot;poem.txt&quot;).readline().split()</a></li><li><a href="python_File_handling_questions.html#fhq-11">Assume the first line of poem.txt is exactly &quot; WHY?\n&quot;. What value is returned by the following expression (not printed in script mode)? open(&quot;poem.txt&quot;).readline()</a></li><li><a href="python_File_handling_questions.html#fhq-12">What is the output of following code? fh = open(&quot;poem.txt&quot;,&quot;r&quot;) size = len(fh.read()) print(fh.read(5))</a></li><li><a href="python_File_handling_questions.html#fhq-15">The file &quot;New.txt&quot; contains the following: Better than Heaven or Arcadia I love thee, O my India! And thy love I shall give To every brother nation that lives. Considering the give</a></li><li><a href="python_File_handling_questions.html#fhq-17">Considering the two files p1.txt and p2.txt created in previous question, what output will be produced by following code fragments? (a) obj1=open(&quot;p1.txt&quot;,&quot;r&quot;) s1=obj1.readline() s</a></li><li><a href="python_File_handling_questions.html#fhq-18">Consider the file p2.txt created above. Now predict the output of the following code that works with p2.txt. Explain the reason behind this output. fp1 = open(&quot;p2.txt&quot;,&quot;r&quot;) print(f</a></li><li><a href="python_File_handling_questions.html#fhq-23">A given text file &quot;data.txt&quot; contains the following six lines (lines 2 and 5 are empty): Line 1 Line 3 Line 4 Line 6 What would be the output of the following code? fh = open(&quot;data</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-15">Q15. Board If a file test.txt already exists with content &quot;Hello&quot;, what will be the content after the following code? f = open(&quot;test.txt&quot;, &quot;w&quot;) f.write(&quot;World&quot;) f.close() Hello Wor</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-17">Q17. Important Which of the following is the difference between write() and writelines() ? write() writes a string; writelines() writes a list of strings write() adds a newline aut</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-31">Q31. Board What will be the output? f = open(&quot;test.txt&quot;, &quot;w&quot;) f.write(&quot;Python&quot;) f.close() f = open(&quot;test.txt&quot;, &quot;a&quot;) f.write(&quot; is fun&quot;) f.close() f = open(&quot;test.txt&quot;, &quot;r&quot;) print(f.r</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-32">Q32. The write() method of a file object writes a string and returns ___. None The number of characters written True on success The string itself</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-57">2. When you open a file for writing ( &#x27;w&#x27; ) and the file does not exist, an error occurs.</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-62">7. Python automatically flushes the file buffers when close() is called.</a></li><li><a href="python_File_handling_questions.html#fhq-3">Differentiate between the following: (i) f = open(&#x27;diary.txt&#x27;, &#x27;r&#x27;) (ii) f = open(&#x27;diary.txt&#x27;, &#x27;w&#x27;)</a></li><li><a href="python_File_handling_questions.html#fhq-5">What is the difference between write() and writelines() functions?</a></li><li><a href="python_File_handling_questions.html#fhq-36">Differentiate between the following: (i) f = open (&#x27;diary.txt&#x27;, &#x27;r&#x27;) (ii) f = open (&#x27;diary.txt&#x27;, &#x27;w&#x27;)</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-82">Q2. Board fh = open(&quot;poem.txt&quot;, &quot;w&quot;) fh.write(&quot;Line one\n&quot;) fh.write(&quot;Line two\n&quot;) fh.write(&quot;Line three\n&quot;) fh.close() fh = open(&quot;poem.txt&quot;, &quot;r&quot;) size = len(fh.read()) print(fh.rea</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-86">Q6. # Assume New.txt does NOT exist before this code runs. obj = open(&quot;New.txt&quot;, &quot;w&quot;) obj.write(&quot;India&quot;) obj.write(&quot;is&quot;) obj.write(&quot;great&quot;) obj.close() obj1 = open(&quot;New.txt&quot;, &quot;r&quot;) </a></li><li><a href="python_File_handling_questions.html#fhq-8">Run this as a script. What is printed, and what value does the final expression return? out = open(&quot;output.txt&quot;, &quot;w&quot;) out.write(&quot;Hello, world!\n&quot;) out.write(&quot;How are you?&quot;) out.clo</a></li><li><a href="python_File_handling_questions.html#fhq-14">What is the output produced by following code? obj = open(&quot;New.txt&quot;,&quot;w&quot;) obj.write(&quot;A poem by Paramhansa Yogananda&quot;) obj.write(&quot;Better than Heaven or Arcadia&quot;) obj.write(&quot;I love th</a></li><li><a href="python_File_handling_questions.html#fhq-16">Two files (p1.txt and p2.txt) were created by the following two codes (carefully go through the two codes given below). (a) obj = open(&quot;p1.txt&quot;,&quot;w&quot;) obj.write(&quot;Better than Heaven o</a></li><li><a href="python_File_handling_questions.html#fhq-20">fh = open(&quot;main.txt&quot;, &quot;w&quot;) fh.write(&quot;Bye&quot;) fh.close() If the file contains &quot;GOOD&quot; before execution, what will be the contents of the file after execution of this code?</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-10">Q10. Board For a binary file, which method gives the current byte position? position() pointer() seek() tell()</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-11">Q11. Board What does seek(0) do? Closes the file Moves the file pointer to the beginning of the file Moves the file pointer to the end of the file Returns the file size</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-13">Q13. Board Which file attribute tells whether the file is closed or not? f.status f.closed f.isopen f.state</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-16">Q16. When a file is opened in &#x27;a&#x27; (append) mode, where is the file pointer positioned? At the beginning of the file At the middle of the file At the end of the file At a random pos</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-49">14. The ___ method returns the current position of the file pointer as an integer.</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-50">15. The ___ method moves the file pointer to a specified byte position in the file.</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-65">10. The seek() method is available only for binary files.</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-71">Q1. Assertion (A): When a file is opened in &#x27;w&#x27; mode, the file pointer is placed at the beginning of the file. Reason (R): Opening a file in &#x27;w&#x27; mode truncates the existing content</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-80">Q10. Assertion (A): fh.read(5) after fh.read() has already been called returns an empty string. Reason (R): fh.read() without arguments reads the entire file, moving the file point</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-81">Q1. Board f = open(&quot;test.txt&quot;, &quot;w&quot;) f.write(&quot;Hello World&quot;) f.close() f = open(&quot;test.txt&quot;, &quot;r&quot;) print(f.read(5)) print(f.tell()) f.close()</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-89">Q9. Board f = open(&quot;data.txt&quot;,&quot;w&quot;) f.write(&quot;CBSE\n&quot;) f.write(&quot;Board\n&quot;) f.write(&quot;Exam\n&quot;) f.close() f = open(&quot;data.txt&quot;,&quot;r&quot;) print(f.readline(), end=&#x27;&#x27;) f.seek(0) print(f.readline(</a></li><li><a href="python_File_handling_questions.html#fhq-40">Assume /tmp/workfile exists and is writable on the target system. Identify the error in the following code. 1. f = open(&quot;/tmp/workfile&quot;,&quot;r+&quot;) 2. f.write(&#x27;0123456789abcdef&#x27;) 3. f.wr</a></li><li><a href="python_File_handling_MCQ.html#q-fhm-88">Q8. Board # story.txt contains: # My first book was Me and My Family. # It gave Me a chance to be known. f = open(&quot;story.txt&quot;, &quot;r&quot;) count = 0 for line in f: words = line.split() fo</a></li><li><a href="Python_Revision.html#q-rev-101">Write a function to count lines in STORY.TXT starting with &#x27;A&#x27; or &#x27;a&#x27;.</a></li><li><a href="python_File_handling_text.html#q-fht-1">1. Read a text file line by line and display each word separated by a #.</a></li><li><a href="python_File_handling_text.html#q-fht-2">2. Read a text file and display the number of vowels, consonants, uppercase, and lowercase characters.</a></li><li><a href="python_File_handling_text.html#q-fht-3">3. Remove all lines that contain the character &#x27;a&#x27; (case-insensitive) in a file and write the remaining lines to another file.</a></li><li><a href="python_File_handling_questions.html#fhq-6">Write a single loop to display all the contents of a text file poem.txt after removing leading and trailing whitespaces.</a></li><li><a href="python_File_handling_questions.html#fhq-7">Write a function stats() that accepts a filename and reports the file&#x27;s longest line.</a></li><li><a href="python_File_handling_questions.html#fhq-9">Write a function remove_lowercase() that accepts two filenames, and copies all lines that do not start with a lowercase letter from the first file into the second.</a></li><li><a href="python_File_handling_questions.html#fhq-13">Write a program to display all the records in a file along with line/record number.</a></li><li><a href="python_File_handling_questions.html#fhq-19">A text file contains alphanumeric text (say an.txt). Write a program that reads this text file and prints only the numbers or digits from the file.</a></li><li><a href="python_File_handling_questions.html#fhq-21">Write a function in Python to count the number of lines in a text file &#x27;STORY.TXT&#x27; which is starting with an alphabet &#x27;A&#x27;. Count both uppercase A and lowercase a.</a></li><li><a href="python_File_handling_questions.html#fhq-22">Write a function in Python that counts the number of &quot;Me&quot; or &quot;My&quot; words present in a text file &quot;STORY.TXT&quot;. Count whitespace-separated words case-insensitively. If the &quot;STORY.TXT&quot; </a></li><li><a href="python_File_handling_questions.html#fhq-24">Write code to print the last line of data.txt; print &quot;Empty file&quot; if it has no lines.</a></li><li><a href="python_File_handling_questions.html#fhq-25">Write a program that copies a text file &quot;source.txt&quot; onto &quot;target.txt&quot; barring the lines starting with a &quot;@&quot; sign.</a></li><li><a href="python_File_handling_questions.html#fhq-35">A file Answer.txt contains the following text: Letter &#x27;a&#x27; is a vowel. Python is fun. I like this book. We study at school. To be or not to be. Write a program to remove all the lin</a></li><li><a href="python_File_handling_questions.html#fhq-42">Write a program to read a text file Answer.txt and display the count of lowercase and uppercase letters in the file. Answer.txt contains: Letter &#x27;a&#x27; is a vowel. Python is fun. I li</a></li><li><a href="python_File_handling_questions.html#fhq-44">Write a method in python to read the content from a text file story.txt line by line and display the same on screen.</a></li><li><a href="python_File_handling_questions.html#fhq-45">Write a method in python to read lines from a text file INDIA.TXT, to find and display the occurrence of the word &quot;India&quot;. INDIA.TXT India is the fastest growing economy. India is </a></li><li><a href="python_File_handling_questions.html#fhq-46">Write a method in python to read lines from a text file MYNOTES.TXT, and display those lines, which are starting with an alphabet &#x27;K&#x27;.</a></li><li><a href="python_File_handling_questions.html#fhq-49">Write a function Show_words() in python to read the content of a text file &#x27;NOTES.TXT&#x27; and display the entire content in capital letters. Example, if the file contains: This is a t</a></li><li><a href="python_File_handling_questions.html#fhq-51">Take a sample text file and find the most commonly occurring word. Also, list the frequencies of words in the text file.</a></li><li><a href="python_File_handling_questions.html#fhq-54">What is the difference between an absolute path and a relative path? Give one example of each.</a></li><li><a href="python_File_handling_questions.html#fhq-55">Differentiate between a text file, a binary file and a CSV file. (3 marks)</a></li><li><a href="python_File_handling_questions.html#fhq-56">Explain the text file opening modes r, r+, w, w+, a and a+. What happens in each mode if the file does not exist?</a></li><li><a href="python_File_handling_questions.html#fhq-57">What is the difference between &#x27;w&#x27; and &#x27;a&#x27; mode? Predict the output of the following code. f = open(&quot;log.txt&quot;, &quot;w&quot;) f.write(&quot;Hello\n&quot;) f.close() f = open(&quot;log.txt&quot;, &quot;a&quot;) f.write(&quot;W</a></li><li><a href="python_File_handling_questions.html#fhq-58">Why should a file be closed after use? What is the advantage of opening a file using the with statement?</a></li><li><a href="python_File_handling_questions.html#fhq-59">The file story.txt contains the following three lines: Hello World Python is fun Keep coding Predict the output of the following code. f = open(&quot;story.txt&quot;, &quot;r&quot;) a = f.read(5) b = </a></li><li><a href="python_File_handling_questions.html#fhq-60">The file poem.txt contains: Twinkle twinkle little star How I wonder what you are What will be the output of the following code? f = open(&quot;poem.txt&quot;) data = f.read() f.close() prin</a></li><li><a href="python_File_handling_questions.html#fhq-61">Predict the output of the following code. f = open(&quot;fruits.txt&quot;, &quot;w&quot;) f.writelines([&quot;Apple\n&quot;, &quot;Mango\n&quot;]) f.close() f = open(&quot;fruits.txt&quot;, &quot;a&quot;) f.write(&quot;Banana&quot;) f.close() f = ope</a></li><li><a href="python_File_handling_questions.html#fhq-62">Write a function AddLines() that accepts lines of text from the user and appends them to the file diary.txt. Input should stop when the user types END. Finally display the complete</a></li><li><a href="python_File_handling_questions.html#fhq-63">Explain the seek() and tell() methods with syntax and example.</a></li><li><a href="python_File_handling_questions.html#fhq-64">The file msg.txt contains the single line PYTHON PROGRAMMING (18 characters, no newline). Predict the output. f = open(&quot;msg.txt&quot;, &quot;r&quot;) print(f.tell()) s = f.read(6) print(s) print(</a></li><li><a href="python_File_handling_questions.html#fhq-65">Predict the output of the following code. f = open(&quot;data.bin&quot;, &quot;wb&quot;) f.write(b&quot;ABCDEFGHIJ&quot;) f.close() f = open(&quot;data.bin&quot;, &quot;rb&quot;) f.seek(3) print(f.read(2)) print(f.tell()) f.seek(-</a></li><li><a href="python_File_handling_questions.html#fhq-66">Write a function COUNT_VC() that reads the text file STORY.TXT and displays the number of vowels and consonants in it. If STORY.TXT contains: Python is easy. I love it!</a></li><li><a href="python_File_handling_questions.html#fhq-67">Write a function AMCount() in Python which reads the text file STORY.TXT and counts the characters &#x27;A&#x27; or &#x27;a&#x27; and &#x27;M&#x27; or &#x27;m&#x27; separately. If STORY.TXT contains: Updated information </a></li><li><a href="python_File_handling_questions.html#fhq-68">Write a function DISPLAYWORDS() that reads the text file POEM.TXT and displays all the words having fewer than 4 characters. If POEM.TXT contains: The quick brown fox jumps over th</a></li><li><a href="python_File_handling_questions.html#fhq-69">Write a function in Python that reads lines from a text file &quot;poem.txt&quot; and displays each word of every line followed by the # symbol. Example: If the file contains Like a joy on t</a></li><li><a href="python_File_handling_questions.html#fhq-70">Write a function COUNT_T() that counts and displays the number of words in the file NOTES.TXT that start with &#x27;T&#x27; or &#x27;t&#x27;. If NOTES.TXT contains: This is a test. Try to think twice.</a></li><li><a href="python_File_handling_questions.html#fhq-71">Write a function COUNT_WORDS() that displays the total number of words in the file ARTICLE.TXT and how many times the word &quot;the&quot; (in any case) appears in it. If ARTICLE.TXT contain</a></li><li><a href="python_File_handling_questions.html#fhq-72">Write a function COUNTLINES() that reads the file STORY.TXT and displays the number of lines that do NOT start with &#x27;T&#x27; or &#x27;t&#x27;. If STORY.TXT contains: The rose is red. A girl is pl</a></li><li><a href="python_File_handling_questions.html#fhq-73">Write a function REVERSE_LINES() that displays the lines of the file NOTES.TXT in reverse order (last line first). If NOTES.TXT contains: First line Second line Third line</a></li><li><a href="python_File_handling_questions.html#fhq-74">Write a function COPY_UPPER() that copies the contents of SOURCE.TXT into TARGET.TXT after converting every character to uppercase, and then displays the number of lines copied. If</a></li><li><a href="python_File_handling_questions.html#fhq-75">Identify the error in the following code and correct it. The file notes.txt already exists. 1. f = open(&quot;notes.txt&quot;) 2. f.write(&quot;Exam on Monday\n&quot;) 3. f.close()</a></li></ul></details></section><section class="panel" role="tabpanel" aria-labelledby="tab-board" id="board" data-panel="board" hidden><h2>Questions in the style of the sample paper</h2><p>These are new questions of the same kind as in the CBSE sample paper 2026–27. <a href="https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/ComputerScience-SQP.pdf">Open the official sample paper (PDF)</a></p><div id="board-questions"></div></section><section class="panel" role="tabpanel" aria-labelledby="tab-test" id="test" data-panel="test" hidden><h2>Test yourself</h2><p>Ten questions of different types. Tap an option, or write your answer in your notebook and compare it with the solution. Your score is at the end.</p><button type="button" class="primary" id="start-quiz">Start the test</button><div id="quiz"></div><div id="quiz-score" aria-live="polite"></div></section><nav class="pager" aria-label="Chapter navigation"><a href="chapter-exceptions.html"><small>← Previous chapter</small>Exception Handling</a><a href="chapter-binary-files.html"><small>Next chapter →</small>Binary Files</a></nav><noscript><p>Turn on JavaScript for practice, saved progress and running code. The lesson links and PDFs work without it.</p></noscript><p id="status" class="status" role="status"></p><footer class="footer">Made by a teacher for practice. This is not an official CBSE site. Your progress is saved only on this device. <a href="my-revision.html#backup-title">Copy it to another device</a> · <a href="../index.html">All subjects</a></footer></main><script type="application/json" id="chapter-config">{"key": "text-files", "title": "Text Files", "cls": 12, "classes": [12], "count": 126, "chunks": ["assets/qbank/text-files-study-1.json"], "pdfs": ["CBSE_Class12_FileHandling_TextFiles.pdf"], "notes": "assets/qbank/text-files-notes.html", "context": "assets/qbank/text-files-context.html", "book_count": 84, "ids": ["text-files-q1", "text-files-q2", "text-files-q3", "text-files-q4", "text-files-q5", "text-files-q6", "text-files-q7", "text-files-q8", "text-files-q9", "text-files-q10", "text-files-q11", "text-files-q12", "text-files-q13", "text-files-q14", "text-files-q15", "text-files-q16", "text-files-q17", "text-files-q18", "text-files-q19", "text-files-q20", "text-files-q21", "text-files-q22", "text-files-q23", "text-files-q24", "text-files-q25", "text-files-q26", "text-files-q27", "text-files-q28", "text-files-q29", "text-files-q30", "text-files-q31", "text-files-q32", "text-files-q33", "text-files-q34", "text-files-q35", "text-files-q36", "text-files-q37", "text-files-q38", "text-files-q39", "text-files-q40", "text-files-q41", "text-files-q42", "text-files-q43", "text-files-q44", "text-files-q45", "text-files-q46", "text-files-q47", "text-files-q48", "text-files-q49", "text-files-q50", "text-files-q51", "text-files-q52", "text-files-q53", "text-files-q54", "text-files-q55", "text-files-q56", "text-files-q57", "text-files-q58", "text-files-q59", "text-files-q60", "text-files-q61", "text-files-q62", "text-files-q63", "text-files-q64", "text-files-q65", "text-files-q66", "text-files-q67", "text-files-q68", "text-files-q69", "text-files-q70", "text-files-q71", "text-files-q72", "text-files-q73", "text-files-q74", "text-files-q75", "text-files-q76", "text-files-q77", "text-files-q78", "text-files-q79", "text-files-q80", "text-files-q81", "text-files-q82", "text-files-q83", "text-files-q84", "q-bfh-1", "q-bfh-2", "q-bfh-12", "q-bfh-13", "q-bfh-23", "q-bfh-24", "q-bfh-28", "q-bfh-33", "q-bfh-35", "q-bfh-41", "q-bfh-54", "q-bfh-56", "q-bfh-3", "q-bfh-4", "q-bfh-16", "q-bfh-18", "q-bfh-27", "q-bfh-37", "q-bfh-40", "q-bfh-46", "q-bfh-47", "q-bfh-51", "q-bfh-52", "q-bfh-53", "q-bfh-42", "q-bfh-48", "q-bfh-57", "q-bfh-63", "q-bfh-5", "q-bfh-14", "q-bfh-15", "q-bfh-21", "q-bfh-25", "q-bfh-55", "q-bfh-64", "q-bfh-65", "q-bfh-66", "q-bfh-67", "q-bfh-73", "q-review-36", "q-review-37", "q-review-38"], "unit": "Unit 1: Programming (unit total: 40 marks)", "v": "1650bcd5"}</script></body></html>

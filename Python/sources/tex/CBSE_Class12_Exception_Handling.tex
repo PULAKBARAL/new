@@ -1,0 +1,1044 @@
+\documentclass[11pt,a4paper]{book}
+\usepackage[margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}\usepackage[scaled=0.92]{helvet}\usepackage{courier}
+\usepackage{xcolor,tcolorbox,listings,enumitem,titlesec,booktabs,array,longtable,needspace,amssymb,tikz}
+\usetikzlibrary{positioning}
+\tcbuselibrary{breakable,skins}
+\definecolor{cbseblue}{HTML}{1F3864}\definecolor{cbsegrey}{HTML}{6B6B6B}
+\definecolor{ansgreen}{HTML}{E8F3EA}\definecolor{ansedge}{HTML}{2E7D32}
+\definecolor{outbg}{HTML}{F4F4F4}\definecolor{scopebg}{HTML}{EAF0FA}
+\titleformat{\chapter}[display]{\bfseries\Huge\color{cbseblue}}{}{0pt}{}
+\titleformat{\section}{\Large\bfseries\color{cbseblue}}{}{0pt}{}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\lstdefinestyle{py}{language=Python,basicstyle=\ttfamily\small,keywordstyle=\color{cbseblue}\bfseries,
+  commentstyle=\color{cbsegrey}\itshape,stringstyle=\color{ansedge},showstringspaces=false,
+  columns=fullflexible,keepspaces=true,upquote=true,breaklines=true,frame=single,rulecolor=\color{cbsegrey!40},
+  backgroundcolor=\color{white},xleftmargin=4pt,xrightmargin=4pt,literate={`}{\textasciigrave}1}
+\lstdefinestyle{sql}{language=SQL,basicstyle=\ttfamily\small,keywordstyle=\color{cbseblue}\bfseries,
+  morekeywords={DESCRIBE,DESC,SHOW,USE,DATABASES,TABLES,NATURAL,JOIN,ALTER,MODIFY,ADD,COLUMN,DROP,LIKE,BETWEEN,IN,IS,NULL,DISTINCT,HAVING,GROUP,ORDER,BY,COUNT,MAX,MIN,AVG,SUM,PRIMARY,KEY,FOREIGN,REFERENCES,UNIQUE,DEFAULT,CHECK,VARCHAR,CHAR,INT,FLOAT,DATE,DECIMAL},
+  showstringspaces=false,columns=fullflexible,keepspaces=true,upquote=true,breaklines=true,frame=single,
+  rulecolor=\color{cbsegrey!40},xleftmargin=4pt,xrightmargin=4pt}
+\lstnewenvironment{code}{\lstset{style=py}}{}
+\lstnewenvironment{sqlcode}{\lstset{style=sql}}{}
+\newtcolorbox{qbox}[1]{breakable,enhanced,colback=white,colframe=cbseblue,boxrule=0.6pt,arc=1pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,title={#1},fonttitle=\bfseries\small,coltitle=white,colbacktitle=cbseblue}
+\newtcolorbox{abox}{breakable,enhanced,colback=ansgreen,colframe=ansedge,boxrule=0.5pt,arc=1pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,title={Answer},fonttitle=\bfseries\small,coltitle=white,colbacktitle=ansedge}
+\newtcolorbox{scopebox}[1]{breakable,colback=scopebg,colframe=cbseblue!60,boxrule=0.5pt,arc=1pt,
+  title={#1},fonttitle=\bfseries\small,coltitle=white,colbacktitle=cbseblue!80}
+\newtcolorbox{outbox}{breakable,colback=outbg,colframe=cbsegrey!50,boxrule=0.4pt,arc=0pt,left=4pt,right=4pt,top=2pt,bottom=2pt}
+\newcommand{\py}[1]{\texttt{#1}}
+\usepackage{xurl}\usepackage[hidelinks]{hyperref}
+\newtcolorbox{corrected}{breakable,enhanced,colback=white,colframe=black!35,boxrule=0.4pt,arc=0pt,left=6pt,right=4pt,top=3pt,bottom=3pt,fontupper=\small}
+\usepackage{multicol}
+\lstdefinestyle{plainout}{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,upquote=true,breaklines=true,frame=single,rulecolor=\color{cbsegrey!40},backgroundcolor=\color{outbg},xleftmargin=4pt,xrightmargin=4pt}
+\lstnewenvironment{pyout}{\lstset{style=plainout}}{}
+\lstnewenvironment{filebox}{\lstset{style=plainout}}{}
+\begin{document}
+
+\begin{titlepage}\centering\vspace*{3cm}
+{\Huge\bfseries\color{cbseblue} Exception Handling in Python\par}\vspace{0.6cm}
+{\Large try, except, else, finally and raise\par}\vspace{0.4cm}
+{\large CBSE Class XII Computer Science (083) \textbullet{} Session 2026--27\par}
+\vfill{\large Board-pattern question bank with fully worked answers\par}\vspace{1cm}
+\end{titlepage}
+\chapter*{How to use this book}
+\addcontentsline{toc}{chapter}{How to use this book}
+\begin{scopebox}{Syllabus scope --- Unit I: Exception handling}
+Exception handling: introduction, handling exceptions using \py{try}--\py{except}--\py{finally} blocks.
+The NCERT chapter on exception handling also covers syntax errors versus exceptions, common built-in exceptions,
+raising exceptions with \py{raise}, and the \py{else} clause. The CBSE 2026--27 syllabus names only \py{try}, \py{except} and \py{finally}, so the questions on \py{raise} and \py{else} are marked as NCERT textbook topics. Do them after the rest.
+\end{scopebox}
+
+\textbf{Sections.} A --- multiple choice; B --- assertion and reason; C --- very short answer; D --- distinguish
+between; E --- predict the output; F --- find and correct the errors; G --- write programs.
+
+\textbf{Every output is real.} Each program was run with Python 3.13.18. When an exception is not handled,
+Python prints a traceback whose \emph{last line} names the exception, for example \py{ZeroDivisionError: division by
+zero}; this book shows only that last line, since that is what the board answer needs. Exception messages can differ
+slightly between Python versions; the exception \emph{name} does not.
+
+\section*{The pattern to remember}
+\begin{code}
+try:
+    # statements that may raise an exception
+except ZeroDivisionError:
+    # runs only if that exception occurred in try
+except (ValueError, TypeError) as e:
+    # one clause can handle several exceptions; e holds the exception object
+else:
+    # runs only if try finished without any exception
+finally:
+    # always runs, exception or not: used for clean-up such as closing a file
+\end{code}
+
+\clearpage
+
+\tableofcontents\clearpage
+\section*{Section A --- Multiple Choice Questions}\markboth{Exception Handling in Python}{Section A --- Multiple Choice Questions}
+\addcontentsline{toc}{section}{Section A --- Multiple Choice Questions}
+\textit{1 mark each. Choose the correct option.}
+
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q1 \hfill [1 mark]}
+Which block is executed whether or not an exception occurs?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item \mbox{\texttt{try}}\item \mbox{\texttt{except}}\item \mbox{\texttt{else}}\item \mbox{\texttt{finally}}\end{enumerate}
+\end{qbox}
+\begin{abox}
+(d) \mbox{\texttt{finally}}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q2 \hfill [1 mark]}
+Which exception is raised by \mbox{\texttt{print(10 / 0)}}?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item ValueError\item ZeroDivisionError\item ArithmeticError only\item TypeError\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) ZeroDivisionError
+
+Verified by running it: Python raises \mbox{\texttt{ZeroDivisionError}}.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q3 \hfill [1 mark]}
+Which exception is raised by \mbox{\texttt{int(\textquotesingle{}12a\textquotesingle{})}}?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item TypeError\item NameError\item ValueError\item SyntaxError\end{enumerate}
+\end{qbox}
+\begin{abox}
+(c) ValueError
+
+Verified by running it: Python raises \mbox{\texttt{ValueError}}.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q4 \hfill [1 mark]}
+Which exception is raised by \mbox{\texttt{\textquotesingle{}5\textquotesingle{} + 2}}?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item ValueError\item TypeError\item NameError\item No exception; the result is 7\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) TypeError
+
+Verified by running it: Python raises \mbox{\texttt{TypeError}}.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q5 \hfill [1 mark]}
+For \mbox{\texttt{L = [1, 2]}}, which exception is raised by \mbox{\texttt{L[5]}}?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item KeyError\item IndexError\item ValueError\item OverflowError\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) IndexError
+
+Verified by running it: Python raises \mbox{\texttt{IndexError}}.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q6 \hfill [1 mark]}
+A program uses a variable \mbox{\texttt{total}} that has never been assigned. Which exception occurs?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item NameError\item ValueError\item KeyError\item TypeError\end{enumerate}
+\end{qbox}
+\begin{abox}
+(a) NameError
+
+Verified by running it: Python raises \mbox{\texttt{NameError}}.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q7 \hfill [1 mark]}
+Which exception occurs when a file that does not exist is opened in read mode?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item EOFError\item FileNotFoundError\item ValueError\item NameError\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) FileNotFoundError
+
+Verified by running it: Python raises \mbox{\texttt{FileNotFoundError}}. It is a kind of \mbox{\texttt{OSError}} (older books call it \mbox{\texttt{IOError}}, which is now another name for \mbox{\texttt{OSError}}).
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q8 \hfill [1 mark]}
+For \mbox{\texttt{d = \{\textquotesingle{}a\textquotesingle{}: 1\}}}, which exception is raised by \mbox{\texttt{d[\textquotesingle{}b\textquotesingle{}]}}?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item IndexError\item KeyError\item NameError\item ValueError\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) KeyError
+
+Verified by running it: Python raises \mbox{\texttt{KeyError}}.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q9 \hfill [1 mark]}
+\textit{(NCERT textbook topic, not named in the CBSE syllabus)}\par Which keyword is used to raise an exception deliberately?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item \mbox{\texttt{throw}}\item \mbox{\texttt{raise}}\item \mbox{\texttt{except}}\item \mbox{\texttt{error}}\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) \mbox{\texttt{raise}}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q10 \hfill [1 mark]}
+How many \mbox{\texttt{except}} clauses can follow one \mbox{\texttt{try}} block?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Only one\item Exactly two\item One or more\item None; except comes before try\end{enumerate}
+\end{qbox}
+\begin{abox}
+(c) One or more
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q11 \hfill [1 mark]}
+Which exception does \mbox{\texttt{pickle.load()}} raise when it reaches the end of a binary file?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item EOFError\item IndexError\item StopIteration\item FileNotFoundError\end{enumerate}
+\end{qbox}
+\begin{abox}
+(a) EOFError
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q12 \hfill [1 mark]}
+\textit{(NCERT textbook topic, not named in the CBSE syllabus)}\par The \mbox{\texttt{else}} clause of a \mbox{\texttt{try}} statement runs
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item always\item only when an exception occurs\item only when no exception occurs in try\item before the try block\end{enumerate}
+\end{qbox}
+\begin{abox}
+(c) only when no exception occurs in try
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q13 \hfill [1 mark]}
+An error found by Python before the program starts running is a
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item syntax error\item runtime exception\item logical error\item ValueError\end{enumerate}
+\end{qbox}
+\begin{abox}
+(a) syntax error
+\end{abox}
+\vspace{4pt}
+
+\section*{Section B --- Assertion and Reason}\markboth{Exception Handling in Python}{Section B --- Assertion and Reason}
+\addcontentsline{toc}{section}{Section B --- Assertion and Reason}
+\textit{1 mark each. Choose the correct option.}
+
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q14 \hfill [1 mark]}
+\textbf{Assertion (A):} \mbox{\texttt{print(10 / 0)}} is syntactically correct but stops the program when it runs.\\
+\textbf{Reason (R):} Exceptions are errors that are detected while the program is running.
+
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Both A and R are true and R is the correct explanation of A.\item Both A and R are true but R is not the correct explanation of A.\item A is true but R is false.\item A is false but R is true.\end{enumerate}
+\end{qbox}
+\begin{abox}
+(a) Both A and R are true and R is the correct explanation of A.
+
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q15 \hfill [1 mark]}
+\textbf{Assertion (A):} A syntax error in a program can be handled by a \mbox{\texttt{try}}--\mbox{\texttt{except}} block in the same program.\\
+\textbf{Reason (R):} Syntax errors are detected when Python reads (parses) the program, before any statement runs.
+
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Both A and R are true and R is the correct explanation of A.\item Both A and R are true but R is not the correct explanation of A.\item A is true but R is false.\item A is false but R is true.\end{enumerate}
+\end{qbox}
+\begin{abox}
+(d) A is false but R is true.
+
+Since the program never starts, no \mbox{\texttt{try}} block in it gets the chance to run.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q16 \hfill [1 mark]}
+\textbf{Assertion (A):} When an exception occurs in a \mbox{\texttt{try}} block, the remaining statements of that block are skipped.\\
+\textbf{Reason (R):} When an exception occurs, control passes at once to the matching \mbox{\texttt{except}} clause.
+
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Both A and R are true and R is the correct explanation of A.\item Both A and R are true but R is not the correct explanation of A.\item A is true but R is false.\item A is false but R is true.\end{enumerate}
+\end{qbox}
+\begin{abox}
+(a) Both A and R are true and R is the correct explanation of A.
+
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q17 \hfill [1 mark]}
+\textbf{Assertion (A):} A bare \mbox{\texttt{except:}} clause, with no exception name, handles every exception.\\
+\textbf{Reason (R):} A bare \mbox{\texttt{except:}} must be the last except clause of a try statement.
+
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Both A and R are true and R is the correct explanation of A.\item Both A and R are true but R is not the correct explanation of A.\item A is true but R is false.\item A is false but R is true.\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) Both A and R are true but R is not the correct explanation of A.
+
+Both are true (Python reports a syntax error if a bare except is not last), but the position rule does not explain why it catches everything.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q18 \hfill [1 mark]}
+\textbf{Assertion (A):} \mbox{\texttt{int(input())}} can raise \mbox{\texttt{ValueError}}.\\
+\textbf{Reason (R):} \mbox{\texttt{ValueError}} is raised when a function receives an argument of the right type but an unsuitable value.
+
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Both A and R are true and R is the correct explanation of A.\item Both A and R are true but R is not the correct explanation of A.\item A is true but R is false.\item A is false but R is true.\end{enumerate}
+\end{qbox}
+\begin{abox}
+(a) Both A and R are true and R is the correct explanation of A.
+
+The argument is a string, the right type, but a string such as \mbox{\texttt{\textquotesingle{}abc\textquotesingle{}}} cannot be converted.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q19 \hfill [1 mark]}
+\textit{(NCERT textbook topic, not named in the CBSE syllabus)}\par \textbf{Assertion (A):} The \mbox{\texttt{else}} block of a \mbox{\texttt{try}} statement runs when an exception is raised.\\
+\textbf{Reason (R):} The \mbox{\texttt{else}} block contains code that should run only if the try block completes without an exception.
+
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Both A and R are true and R is the correct explanation of A.\item Both A and R are true but R is not the correct explanation of A.\item A is true but R is false.\item A is false but R is true.\end{enumerate}
+\end{qbox}
+\begin{abox}
+(d) A is false but R is true.
+
+
+\end{abox}
+\vspace{4pt}
+
+\section*{Section C --- Very Short Answer Questions}\markboth{Exception Handling in Python}{Section C --- Very Short Answer Questions}
+\addcontentsline{toc}{section}{Section C --- Very Short Answer Questions}
+\textit{1 or 2 marks each.}
+
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q20 \hfill [2 marks]}
+What is an \textbf{exception}? Give two examples.
+\end{qbox}
+\begin{abox}
+An exception is an error that occurs while a program is running and interrupts its normal flow, such as dividing by zero (\mbox{\texttt{ZeroDivisionError}}) or converting \mbox{\texttt{\textquotesingle{}abc\textquotesingle{}}} to an integer (\mbox{\texttt{ValueError}}).
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q21 \hfill [2 marks]}
+What is \textbf{exception handling}? Why is it needed?
+\end{qbox}
+\begin{abox}
+Exception handling is writing code that catches an exception and responds to it, using \mbox{\texttt{try}} and \mbox{\texttt{except}}, instead of letting the program stop. It is needed so that a program can show a helpful message, recover or ask again, and still close files and release resources when something goes wrong.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q22 \hfill [2 marks]}
+Name four built-in exceptions and state when each is raised.
+\end{qbox}
+\begin{abox}
+\begin{itemize}[nosep]\item \mbox{\texttt{ZeroDivisionError}}: dividing by zero.\item \mbox{\texttt{ValueError}}: right type but wrong value, e.g. \mbox{\texttt{int(\textquotesingle{}xyz\textquotesingle{})}}.\item \mbox{\texttt{IndexError}}: a list index out of range.\item \mbox{\texttt{NameError}}: using a name that has not been defined.\end{itemize}Others: \mbox{\texttt{TypeError}}, \mbox{\texttt{KeyError}}, \mbox{\texttt{EOFError}}, \mbox{\texttt{FileNotFoundError}}, \mbox{\texttt{ImportError}}.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q23 \hfill [1 mark]}
+What is the purpose of the \mbox{\texttt{finally}} block?
+\end{qbox}
+\begin{abox}
+It contains statements that must run whether or not an exception occurred, such as closing a file or a database connection.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q24 \hfill [1 mark]}
+What happens if an exception is raised but no \mbox{\texttt{except}} clause handles it?
+\end{qbox}
+\begin{abox}
+Python stops the program and prints a traceback ending with the exception name and message. Any \mbox{\texttt{finally}} block runs before the program stops.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q25 \hfill [1 mark]}
+What does \mbox{\texttt{as e}} do in \mbox{\texttt{except ValueError as e:}}?
+\end{qbox}
+\begin{abox}
+It stores the exception object in the variable \mbox{\texttt{e}}, so the program can print its message, e.g. \mbox{\texttt{print(\textquotesingle{}Error:\textquotesingle{}, e)}}.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q26 \hfill [2 marks]}
+When is \mbox{\texttt{EOFError}} raised? Where is it commonly handled in Class XII programs?
+\end{qbox}
+\begin{abox}
+It is raised when \mbox{\texttt{input()}} finds no more input, or when \mbox{\texttt{pickle.load()}} finds no more object in a binary file. (At the end of a text file, \mbox{\texttt{read()}} and \mbox{\texttt{readline()}} give an empty string and no exception.) It is handled when reading a binary file record by record with \mbox{\texttt{pickle.load()}} in a loop: the loop stops when \mbox{\texttt{EOFError}} is caught.
+\end{abox}
+\vspace{4pt}
+
+\section*{Section D --- Distinguish Between}\markboth{Exception Handling in Python}{Section D --- Distinguish Between}
+\addcontentsline{toc}{section}{Section D --- Distinguish Between}
+\textit{2 marks each.}
+
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q27 \hfill [2 marks]}
+Differentiate between a syntax error and an exception.
+\end{qbox}
+\begin{abox}
+\begin{tabular}{|p{0.45\linewidth}|p{0.45\linewidth}|}\hline \textbf{Syntax error} & \textbf{Exception} \\ \hline A mistake in the rules of the language, e.g. a missing colon. & An error that occurs while a correctly written program is running, e.g. dividing by zero. \\ \hline Detected before the program runs; cannot be handled with try--except in that program. & Detected at run time; can be handled with try--except. \\ \hline \end{tabular}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q28 \hfill [2 marks]}
+Differentiate between the \mbox{\texttt{except}} and \mbox{\texttt{finally}} clauses.
+\end{qbox}
+\begin{abox}
+\begin{tabular}{|p{0.45\linewidth}|p{0.45\linewidth}|}\hline \textbf{\mbox{\texttt{except}}} & \textbf{\mbox{\texttt{finally}}} \\ \hline Runs only when a matching exception occurs in try. & Always runs, whether or not an exception occurred. \\ \hline There can be several, one per exception type. & At most one in a try statement. \\ \hline \end{tabular}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q29 \hfill [2 marks]}
+\textit{(NCERT textbook topic, not named in the CBSE syllabus)}\par Differentiate between the \mbox{\texttt{else}} and \mbox{\texttt{finally}} clauses.
+\end{qbox}
+\begin{abox}
+\begin{tabular}{|p{0.45\linewidth}|p{0.45\linewidth}|}\hline \textbf{\mbox{\texttt{else}}} & \textbf{\mbox{\texttt{finally}}} \\ \hline Runs only when the try block raised no exception. & Runs in every case. \\ \hline Used for code that should follow a successful try. & Used for clean-up such as closing files. \\ \hline \end{tabular}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q30 \hfill [2 marks]}
+Differentiate between \mbox{\texttt{ValueError}} and \mbox{\texttt{TypeError}} with an example of each.
+\end{qbox}
+\begin{abox}
+\begin{tabular}{|p{0.45\linewidth}|p{0.45\linewidth}|}\hline \textbf{\mbox{\texttt{ValueError}}} & \textbf{\mbox{\texttt{TypeError}}} \\ \hline The argument has the right type but an unsuitable value. & An operation is applied to a value of the wrong type. \\ \hline Example: \mbox{\texttt{int(\textquotesingle{}12a\textquotesingle{})}} & Example: \mbox{\texttt{\textquotesingle{}5\textquotesingle{} + 2}} \\ \hline \end{tabular}
+\end{abox}
+\vspace{4pt}
+
+\section*{Section E --- Predict the Output}\markboth{Exception Handling in Python}{Section E --- Predict the Output}
+\addcontentsline{toc}{section}{Section E --- Predict the Output}
+\textit{2 or 3 marks each.}
+
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q31 \hfill [2 marks]}
+Write the output of the following code:
+\begin{code}
+try:
+    x = 10 / 0
+    print('A')
+except ZeroDivisionError:
+    print('B')
+finally:
+    print('C')
+\end{code}
+
+\end{qbox}
+\begin{abox}
+\begin{outbox}\mbox{}\texttt{B}\\\mbox{}\texttt{C}\end{outbox}
+\mbox{\texttt{print(\textquotesingle{}A\textquotesingle{})}} is skipped because the exception occurs in the line before it.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q32 \hfill [2 marks]}
+\textit{(NCERT textbook topic, not named in the CBSE syllabus)}\par Write the output of the following code:
+\begin{code}
+try:
+    n = int('25')
+except ValueError:
+    print('Invalid')
+else:
+    print(n * 2)
+finally:
+    print('Done')
+\end{code}
+
+\end{qbox}
+\begin{abox}
+\begin{outbox}\mbox{}\texttt{50}\\\mbox{}\texttt{Done}\end{outbox}
+No exception occurs, so \mbox{\texttt{else}} runs, then \mbox{\texttt{finally}}.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q33 \hfill [3 marks]}
+Write the output of the following code:
+\begin{code}
+for v in ['10', 'x', '0', '5']:
+    try:
+        print(100 // int(v))
+    except ValueError:
+        print('not a number')
+    except ZeroDivisionError:
+        print('zero')
+\end{code}
+
+\end{qbox}
+\begin{abox}
+\begin{outbox}\mbox{}\texttt{10}\\\mbox{}\texttt{not\ a\ number}\\\mbox{}\texttt{zero}\\\mbox{}\texttt{20}\end{outbox}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q34 \hfill [3 marks]}
+Write the output of the following code:
+\begin{code}
+def f(a, b):
+    try:
+        return a // b
+    except ZeroDivisionError:
+        return -1
+    finally:
+        print('f called')
+
+print(f(7, 2))
+print(f(7, 0))
+\end{code}
+
+\end{qbox}
+\begin{abox}
+\begin{outbox}\mbox{}\texttt{f\ called}\\\mbox{}\texttt{3}\\\mbox{}\texttt{f\ called}\\\mbox{}\texttt{-1}\end{outbox}
+\mbox{\texttt{finally}} runs before the function actually returns, so \mbox{\texttt{\textquotesingle{}f called\textquotesingle{}}} is printed before each returned value.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q35 \hfill [2 marks]}
+Write the output of the following code:
+\begin{code}
+d = {'a': 1, 'b': 2}
+try:
+    print(d['a'])
+    print(d['z'])
+except IndexError:
+    print('I')
+finally:
+    print('F')
+\end{code}
+
+\end{qbox}
+\begin{abox}
+\begin{outbox}\mbox{}\texttt{1}\\\mbox{}\texttt{F}\\\mbox{}\texttt{KeyError:\ \textquotesingle{}z\textquotesingle{}}\end{outbox}
+\mbox{\texttt{IndexError}} does not match a \mbox{\texttt{KeyError}}, so the exception is not handled: \mbox{\texttt{finally}} runs and then the program stops. The last line is the end of the traceback.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q36 \hfill [2 marks]}
+\textit{(NCERT textbook topic, not named in the CBSE syllabus)}\par Write the output of the following code:
+\begin{code}
+def check(age):
+    if age < 0:
+        raise ValueError('Age cannot be negative')
+    return age
+
+for a in [16, -5]:
+    try:
+        print('Age', check(a))
+    except ValueError as e:
+        print('Error:', e)
+\end{code}
+
+\end{qbox}
+\begin{abox}
+\begin{outbox}\mbox{}\texttt{Age\ 16}\\\mbox{}\texttt{Error:\ Age\ cannot\ be\ negative}\end{outbox}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q37 \hfill [2 marks]}
+Write the output of the following code:
+\begin{code}
+L = [5, 10, 15]
+try:
+    i = 3
+    print(L[i])
+except (IndexError, KeyError) as e:
+    print(type(e).__name__)
+    print(L[i - 1])
+\end{code}
+
+\end{qbox}
+\begin{abox}
+\begin{outbox}\mbox{}\texttt{IndexError}\\\mbox{}\texttt{15}\end{outbox}
+\mbox{\texttt{type(e).\_\_name\_\_}} gives the name of the exception class.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q38 \hfill [2 marks]}
+Write the output of the following code:
+\begin{code}
+total = 0
+for item in [4, '6', 3.5, None]:
+    try:
+        total = total + item
+    except TypeError:
+        print('skip', item)
+print(total)
+\end{code}
+
+\end{qbox}
+\begin{abox}
+\begin{outbox}\mbox{}\texttt{skip\ 6}\\\mbox{}\texttt{skip\ None}\\\mbox{}\texttt{7.5}\end{outbox}
+Adding the string \mbox{\texttt{\textquotesingle{}6\textquotesingle{}}} or \mbox{\texttt{None}} to a number raises \mbox{\texttt{TypeError}}.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q39 \hfill [2 marks]}
+Write the output of the following code:
+\begin{code}
+def g():
+    try:
+        print('in try')
+        return 'returned'
+    finally:
+        print('in finally')
+
+print(g())
+\end{code}
+
+\end{qbox}
+\begin{abox}
+\begin{outbox}\mbox{}\texttt{in\ try}\\\mbox{}\texttt{in\ finally}\\\mbox{}\texttt{returned}\end{outbox}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q40 \hfill [2 marks]}
+Write the output of the following code:
+\begin{code}
+try:
+    print('Start')
+    print(score)
+    print('After')
+except NameError:
+    print('Name problem')
+except:
+    print('Other problem')
+print('End')
+\end{code}
+
+\end{qbox}
+\begin{abox}
+\begin{outbox}\mbox{}\texttt{Start}\\\mbox{}\texttt{Name\ problem}\\\mbox{}\texttt{End}\end{outbox}
+Only the first matching except clause runs.
+\end{abox}
+\vspace{4pt}
+
+\section*{Section F --- Find and Correct the Errors}\markboth{Exception Handling in Python}{Section F --- Find and Correct the Errors}
+\addcontentsline{toc}{section}{Section F --- Find and Correct the Errors}
+\textit{2 marks each. Rewrite the code after removing the error(s). Underline each correction done in the code.}
+
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q41 \hfill [2 marks]}
+Rewrite the following code after removing the error(s). Underline each correction done in the code.
+\begin{code}
+try
+    a = int(input('Enter a number: '))
+    print(100 / a)
+exception ZeroDivisionError:
+    print('Cannot divide by zero')
+\end{code}
+
+\end{qbox}
+\begin{abox}
+\begin{outbox}\mbox{}\texttt{try\underline{:}}\\\mbox{}\texttt{\ \ \ \ a\ =\ int(input(\textquotesingle{}Enter\ a\ number:\ \textquotesingle{}))}\\\mbox{}\texttt{\ \ \ \ print(100\ /\ a)}\\\mbox{}\texttt{\underline{except}\ ZeroDivisionError:}\\\mbox{}\texttt{\ \ \ \ print(\textquotesingle{}Cannot\ divide\ by\ zero\textquotesingle{})}\end{outbox}
+The header \mbox{\texttt{try}} needs a colon, and the clause is \mbox{\texttt{except}}, not \mbox{\texttt{exception}}.
+
+The corrected code was run with input 0 and prints:
+\begin{outbox}\mbox{}\texttt{Enter\ a\ number:\ 0}\\\mbox{}\texttt{Cannot\ divide\ by\ zero}\end{outbox}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q42 \hfill [2 marks]}
+Rewrite the following code after removing the error(s). Underline each correction done in the code.
+\begin{code}
+L = [10, 20, 30]
+try:
+    print(L[5])
+except IndexError
+    print('Invalid index')
+finaly:
+    print('Finished')
+\end{code}
+
+\end{qbox}
+\begin{abox}
+\begin{outbox}\mbox{}\texttt{L\ =\ [10,\ 20,\ 30]}\\\mbox{}\texttt{try:}\\\mbox{}\texttt{\ \ \ \ print(L[5])}\\\mbox{}\texttt{except\ IndexError\underline{:}}\\\mbox{}\texttt{\ \ \ \ print(\textquotesingle{}Invalid\ index\textquotesingle{})}\\\mbox{}\texttt{\underline{finally}:}\\\mbox{}\texttt{\ \ \ \ print(\textquotesingle{}Finished\textquotesingle{})}\end{outbox}
+The except header needs a colon, and the keyword is spelt \mbox{\texttt{finally}}.
+
+The corrected code was run and prints:
+\begin{outbox}\mbox{}\texttt{Invalid\ index}\\\mbox{}\texttt{Finished}\end{outbox}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q43 \hfill [2 marks]}
+Rewrite the following code after removing the error(s). Underline each correction done in the code.
+\begin{code}
+def divide(a, b):
+    try:
+        return a / b
+    except ZeroDivisionError as e
+        print('Error:' e)
+
+divide(4, 0)
+\end{code}
+
+\end{qbox}
+\begin{abox}
+\begin{outbox}\mbox{}\texttt{def\ divide(a,\ b):}\\\mbox{}\texttt{\ \ \ \ try:}\\\mbox{}\texttt{\ \ \ \ \ \ \ \ return\ a\ /\ b}\\\mbox{}\texttt{\ \ \ \ except\ ZeroDivisionError\ as\ e\underline{:}}\\\mbox{}\texttt{\ \ \ \ \ \ \ \ print(\textquotesingle{}Error:\textquotesingle{}\underline{,}\ e)}\\\mbox{}\\\mbox{}\texttt{divide(4,\ 0)}\end{outbox}
+The except header needs a colon, and the two arguments of \mbox{\texttt{print}} must be separated by a comma.
+
+The corrected code was run and prints:
+\begin{outbox}\mbox{}\texttt{Error:\ division\ by\ zero}\end{outbox}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q44 \hfill [2 marks]}
+\textit{(NCERT textbook topic, not named in the CBSE syllabus)}\par Rewrite the following code after removing the error(s). Underline each correction done in the code.
+\begin{code}
+try:
+    n = int(input('Marks: '))
+    if n > 100:
+        raise ValueError('Marks cannot exceed 100')
+except:
+    print('Something went wrong')
+except ValueError as e:
+    print(e)
+\end{code}
+
+\end{qbox}
+\begin{abox}
+\begin{outbox}\mbox{}\texttt{try:}\\\mbox{}\texttt{\ \ \ \ n\ =\ int(input(\textquotesingle{}Marks:\ \textquotesingle{}))}\\\mbox{}\texttt{\ \ \ \ if\ n\ >\ 100:}\\\mbox{}\texttt{\ \ \ \ \ \ \ \ raise\ ValueError(\textquotesingle{}Marks\ cannot\ exceed\ 100\textquotesingle{})}\\\mbox{}\texttt{\underline{except\ ValueError\ as\ e:}}\\\mbox{}\texttt{\ \ \ \ \underline{print(e)}}\\\mbox{}\texttt{\underline{except:}}\\\mbox{}\texttt{\ \ \ \ \underline{print(\textquotesingle{}Something\ went\ wrong\textquotesingle{})}}\end{outbox}
+A bare \mbox{\texttt{except:}} must be the last except clause, so the two clauses are swapped. Python reports the original order as a syntax error.
+
+The corrected code was run with input 150 and prints:
+\begin{outbox}\mbox{}\texttt{Marks:\ 150}\\\mbox{}\texttt{Marks\ cannot\ exceed\ 100}\end{outbox}
+
+\end{abox}
+\vspace{4pt}
+
+\section*{Section G --- Write Programs}\markboth{Exception Handling in Python}{Section G --- Write Programs}
+\addcontentsline{toc}{section}{Section G --- Write Programs}
+\textit{3 or 4 marks each. Each program was run; the sample runs shown are real.}
+
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q45 \hfill [3 marks]}
+Write a program that reads two integers and prints the result of dividing the first by the second. Handle the cases where the input is not an integer and where the second number is zero.
+\end{qbox}
+\begin{abox}
+\begin{code}
+try:
+    a = int(input('First number: '))
+    b = int(input('Second number: '))
+    print('Quotient =', a / b)
+except ValueError:
+    print('Please enter whole numbers only.')
+except ZeroDivisionError:
+    print('The second number cannot be zero.')
+finally:
+    print('Thank you.')
+\end{code}
+Sample runs (inputs 20, 8; 20, 0; 20, abc):
+\par\textit{Run 1}\par\begin{outbox}\mbox{}\texttt{First\ number:\ 20}\\\mbox{}\texttt{Second\ number:\ 8}\\\mbox{}\texttt{Quotient\ =\ 2.5}\\\mbox{}\texttt{Thank\ you.}\end{outbox}
+\par\textit{Run 2}\par\begin{outbox}\mbox{}\texttt{First\ number:\ 20}\\\mbox{}\texttt{Second\ number:\ 0}\\\mbox{}\texttt{The\ second\ number\ cannot\ be\ zero.}\\\mbox{}\texttt{Thank\ you.}\end{outbox}
+\par\textit{Run 3}\par\begin{outbox}\mbox{}\texttt{First\ number:\ 20}\\\mbox{}\texttt{Second\ number:\ abc}\\\mbox{}\texttt{Please\ enter\ whole\ numbers\ only.}\\\mbox{}\texttt{Thank\ you.}\end{outbox}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q46 \hfill [3 marks]}
+Write a program that keeps asking the user for an integer until a valid integer is entered, and then prints its square.
+\end{qbox}
+\begin{abox}
+\begin{code}
+while True:
+    try:
+        n = int(input('Enter an integer: '))
+        break
+    except ValueError:
+        print('That is not an integer. Try again.')
+print('Square =', n * n)
+\end{code}
+Sample run (inputs ten, 4.5, 12):
+\begin{outbox}\mbox{}\texttt{Enter\ an\ integer:\ ten}\\\mbox{}\texttt{That\ is\ not\ an\ integer.\ Try\ again.}\\\mbox{}\texttt{Enter\ an\ integer:\ 4.5}\\\mbox{}\texttt{That\ is\ not\ an\ integer.\ Try\ again.}\\\mbox{}\texttt{Enter\ an\ integer:\ 12}\\\mbox{}\texttt{Square\ =\ 144}\end{outbox}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q47 \hfill [4 marks]}
+Write a function \texttt{CountLines(fname)} that returns the number of lines in a text file. If the file does not exist, it should print ``File not found'' and return 0. A message ``Done'' must be printed in every case.
+\end{qbox}
+\begin{abox}
+\begin{code}
+def CountLines(fname):
+    count = 0
+    try:
+        f = open(fname, 'r')
+        for line in f:
+            count += 1
+        f.close()
+    except FileNotFoundError:
+        print('File not found')
+    finally:
+        print('Done')
+    return count
+
+print(CountLines('poem.txt'))
+print(CountLines('missing.txt'))
+\end{code}
+Output:
+\begin{outbox}\mbox{}\texttt{Done}\\\mbox{}\texttt{3}\\\mbox{}\texttt{File\ not\ found}\\\mbox{}\texttt{Done}\\\mbox{}\texttt{0}\end{outbox}
+Here \mbox{\texttt{poem.txt}} had three lines and \mbox{\texttt{missing.txt}} did not exist.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q48 \hfill [4 marks]}
+A binary file \textbf{STUDENT.DAT} stores records as lists [roll, name, marks] using \texttt{pickle}. Write a function \texttt{ShowTop()} that displays the records of students with marks above 75. Use exception handling to stop reading at the end of the file.
+\end{qbox}
+\begin{abox}
+\begin{code}
+import pickle
+
+def ShowTop():
+    f = open('STUDENT.DAT', 'rb')
+    try:
+        while True:
+            rec = pickle.load(f)
+            if rec[2] > 75:
+                print(rec)
+    except EOFError:
+        pass
+    finally:
+        f.close()
+
+ShowTop()
+\end{code}
+Output:
+\begin{outbox}\mbox{}\texttt{[1,\ \textquotesingle{}Aarav\textquotesingle{},\ 78]}\\\mbox{}\texttt{[2,\ \textquotesingle{}Diya\textquotesingle{},\ 92]}\\\mbox{}\texttt{[4,\ \textquotesingle{}Meera\textquotesingle{},\ 88]}\end{outbox}
+The file held five records; Kabir (65) and Rohit (45) are not shown.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q49 \hfill [3 marks]}
+Write a function \texttt{Pop(stack)} that removes and returns the top element of a stack implemented as a list. If the stack is empty, it should print ``Underflow'' and return \texttt{None}. Use exception handling, not an \texttt{if} test.
+\end{qbox}
+\begin{abox}
+\begin{code}
+def Pop(stack):
+    try:
+        return stack.pop()
+    except IndexError:
+        print('Underflow')
+        return None
+
+S = [3, 8]
+print(Pop(S))
+print(Pop(S))
+print(Pop(S))
+\end{code}
+Output:
+\begin{outbox}\mbox{}\texttt{8}\\\mbox{}\texttt{3}\\\mbox{}\texttt{Underflow}\\\mbox{}\texttt{None}\end{outbox}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q50 \hfill [3 marks]}
+Write a function \texttt{SetMarks(m)} that raises a \texttt{ValueError} with a suitable message if \texttt{m} is not between 0 and 100, and otherwise returns \texttt{m}. Write code that calls it for the values 85, 120 and \(-4\) and prints either the marks or the error message.
+\end{qbox}
+\begin{abox}
+\begin{code}
+def SetMarks(m):
+    if m < 0 or m > 100:
+        raise ValueError('Marks must be between 0 and 100, got ' + str(m))
+    return m
+
+for value in [85, 120, -4]:
+    try:
+        print('Marks set to', SetMarks(value))
+    except ValueError as e:
+        print('Error:', e)
+\end{code}
+Output:
+\begin{outbox}\mbox{}\texttt{Marks\ set\ to\ 85}\\\mbox{}\texttt{Error:\ Marks\ must\ be\ between\ 0\ and\ 100,\ got\ 120}\\\mbox{}\texttt{Error:\ Marks\ must\ be\ between\ 0\ and\ 100,\ got\ -4}\end{outbox}
+
+\end{abox}
+\vspace{4pt}
+
+\section*{Section H --- Board Paper Pattern (CBSE Sample Paper 2026--27)}\markboth{Exception Handling in Python}{Section H --- Board Paper Pattern (CBSE Sample Paper 2026--27)}
+\addcontentsline{toc}{section}{Section H --- Board Paper Pattern (CBSE Sample Paper 2026--27)}
+\textit{Fresh questions written in the same format, marks and difficulty as the questions of the official CBSE Sample Question Paper 2026--27 that test this chapter. They are not copies of the paper.}
+
+
+\textbf{Where this chapter appears in the sample paper}\par{\small\begin{tabular}{|c|c|p{0.68\linewidth}|}\hline\textbf{SQP Q} & \textbf{Marks} & \textbf{What that question asks for} \\ \hline 14 & 1 & Trace a function that uses exception handling and state what it writes to a file \\ \hline \end{tabular}}\par\smallskip After practising this section, attempt the official paper and check it against CBSE\textquotesingle s marking scheme. Paper: \url{https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/ComputerScience-SQP.pdf} (marking scheme on the same site, cbseacademic.nic.in).\par\medskip
+\needspace{6\baselineskip}
+\begin{qbox}{Q51 \hfill [1 mark]}
+\textit{(Pattern of SQP Q14)}\par What will the file \texttt{log.txt} contain after the following code runs?
+\begin{code}
+def save(a, b):
+    f = open('log.txt', 'w')
+    try:
+        f.write('start ')
+        f.write(str(a // b))
+    except ZeroDivisionError:
+        f.write('error ')
+    finally:
+        f.write('end')
+        f.close()
+
+save(9, 0)
+\end{code}
+
+\end{qbox}
+\begin{abox}
+The file contains:
+\begin{outbox}\mbox{}\texttt{start\ error\ end}\end{outbox}
+Verified by running the code and reading the file back.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q52 \hfill [1 mark]}
+\textit{(Pattern of SQP Q14)}\par What will the file \texttt{log.txt} contain after the following code runs?
+\begin{code}
+def record(items):
+    f = open('log.txt', 'w')
+    for x in items:
+        try:
+            f.write(str(10 // int(x)) + ',')
+        except ValueError:
+            f.write('V,')
+        except ZeroDivisionError:
+            f.write('Z,')
+    f.close()
+
+record(['5', 'two', '0', '3'])
+\end{code}
+
+\end{qbox}
+\begin{abox}
+The file contains:
+\begin{outbox}\mbox{}\texttt{2,V,Z,3,}\end{outbox}
+Verified by running the code and reading the file back.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q53 \hfill [1 mark]}
+\textit{(Pattern of SQP Q14)}\par \noindent What will the file \py{log.txt} contain after the following code is executed?\par
+\begin{code}
+def half(n):
+    f = open("log.txt", "w")
+    try:
+        f.write("Start ")
+        f.write(str(10 // n))
+    except ZeroDivisionError:
+        f.write("Zero")
+    finally:
+        f.write(" End")
+        f.close()
+
+half(0)
+\end{code}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{Start Zero}
+  \item \py{Zero End}
+  \item \py{Start Zero End}
+  \item \py{Start End}
+\end{enumerate}
+\end{qbox}
+\begin{abox}
+\noindent (c) \py{Start Zero End}\par
+\noindent \py{Start } is written before the error occurs. The \py{except} block writes \py{Zero}, and the \py{finally} block always runs and writes \py{ End}.\par
+\end{abox}
+\vspace{4pt}
+
+\needspace{8\baselineskip}
+\begin{qbox}{Q54 \hfill [2 marks]}
+\noindent Predict the output of the following code:\par
+\begin{code}
+def Find(L, i):
+    try:
+        print(L[i], end=" ")
+        print(L[i] / L[i + 1])
+    except IndexError:
+        print("Index")
+    except ZeroDivisionError:
+        print("Zero")
+    finally:
+        print("Over")
+
+Find([6, 3, 0], 0)
+Find([6, 3, 0], 1)
+Find([6, 3, 0], 2)
+\end{code}
+\end{qbox}
+\begin{abox}
+\begin{pyout}
+6 2.0
+Over
+3 Zero
+Over
+0 Index
+Over
+\end{pyout}
+\noindent In the second call the division is 3 / 0. In the third call there is no element after index 2.\par
+\noindent {\small\textbf{Marks:} ½ mark for each of the three result lines and ½ mark for \py{Over} after every call.}\par
+\end{abox}
+\vspace{4pt}
+
+\needspace{8\baselineskip}
+\begin{qbox}{Q55 \hfill [3 marks]}
+\noindent Write a function \py{ShowFile(fname)} that displays the contents of a text file. If the file does not exist, the function displays \py{File not found}. In both cases it finally displays \py{Task complete}.\par
+\end{qbox}
+\begin{abox}
+\begin{code}
+def ShowFile(fname):
+    try:
+        f = open(fname, "r")
+        print(f.read())
+        f.close()
+    except FileNotFoundError:
+        print("File not found")
+    finally:
+        print("Task complete")
+
+ShowFile("missing.txt")
+\end{code}
+\begin{pyout}
+File not found
+Task complete
+\end{pyout}
+\noindent {\small\textbf{Marks:} Opening and displaying in \py{try} 1. \py{except} with the message 1. \py{finally} with the message 1.}\par
+\end{abox}
+\vspace{4pt}
+\vspace{4pt}
+
+\end{document}

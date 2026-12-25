@@ -1,0 +1,1433 @@
+{
+ "text": {
+  "POEM.TXT": "The woods are lovely dark and deep\nBut I have promises to keep\nAnd miles to go before I sleep\nAnd miles to go before I sleep\n",
+  "STORY.TXT": "A quick brown fox\njumps over the lazy dog.\nAn apple a day keeps\nthe doctor away.\nBooks are our best friends.\n",
+  "NEWS.TXT": "India won the match by 25 runs.\nThe next match is on 14 March 2027.\nAll tickets are sold.\nFans from India and Nepal will attend.\n",
+  "STU.TXT": "1,Aarav,78\n2,Diya,92\n3,Kabir,65\n",
+  "DIARY.TXT": "I am happy today\nMe and my friend went out\nI think I will read\nmy day was good\n",
+  "story.txt": "The monsoon reached Kolkata early this year.\nStreets filled with water in minutes.\nthe children made paper boats and sailed them in the lanes.\nThe city slowed down but did not stop.\n",
+  "STUDENT.CSV": "RollNo,Name,Marks\n1,Aarav,78\n2,Diya,92\n3,Kabir,65\n4,Meera,88\n5,Rohit,45\n",
+  "EMP.CSV": "EmpID,Name,Dept,Salary\nE101,Rahul,Sales,45000\nE102,Sneha,IT,72000\nE103,Amit,Sales,51000\nE104,Priya,HR,38000\n",
+  "NOTES.TXT": "Tea\n\nMilk\n",
+  "SALES.CSV": "BillNo,Customer,Amount\n101,Riya,1500.50\n102,Arnav,2450\n103,Meera,980\n104,Kunal,3200.75\n"
+ },
+ "pickle": {
+  "STUDENT.DAT": [
+   [
+    1,
+    "Aarav",
+    78
+   ],
+   [
+    2,
+    "Diya",
+    92
+   ],
+   [
+    3,
+    "Kabir",
+    65
+   ],
+   [
+    4,
+    "Meera",
+    88
+   ],
+   [
+    5,
+    "Rohit",
+    45
+   ]
+  ],
+  "EMP.DAT": [
+   {
+    "EmpID": "E101",
+    "Name": "Rahul",
+    "Dept": "Sales",
+    "Salary": 45000
+   },
+   {
+    "EmpID": "E102",
+    "Name": "Sneha",
+    "Dept": "IT",
+    "Salary": 72000
+   },
+   {
+    "EmpID": "E103",
+    "Name": "Amit",
+    "Dept": "Sales",
+    "Salary": 51000
+   },
+   {
+    "EmpID": "E104",
+    "Name": "Priya",
+    "Dept": "HR",
+    "Salary": 38000
+   }
+  ]
+ },
+ "tables": [
+  {
+   "name": "STUDENT",
+   "columns": [
+    "RollNo INT PRIMARY KEY",
+    "Name VARCHAR(20)",
+    "Class CHAR(3)",
+    "Stream VARCHAR(15)",
+    "Marks INT",
+    "City VARCHAR(20)"
+   ],
+   "rows": [
+    [
+     1,
+     "Aarav",
+     "12A",
+     "Science",
+     92,
+     "Kolkata"
+    ],
+    [
+     2,
+     "Diya",
+     "12B",
+     "Commerce",
+     78,
+     "Howrah"
+    ],
+    [
+     3,
+     "Kabir",
+     "12A",
+     "Science",
+     65,
+     "Kolkata"
+    ],
+    [
+     4,
+     "Meera",
+     "12C",
+     "Humanities",
+     88,
+     "Durgapur"
+    ],
+    [
+     5,
+     "Rohan",
+     "12B",
+     "Commerce",
+     null,
+     "Howrah"
+    ],
+    [
+     6,
+     "Sneha",
+     "12A",
+     "Science",
+     74,
+     "Siliguri"
+    ],
+    [
+     7,
+     "Arjun",
+     "12C",
+     "Humanities",
+     59,
+     "Kolkata"
+    ],
+    [
+     8,
+     "Ananya",
+     "12B",
+     "Commerce",
+     81,
+     "Durgapur"
+    ]
+   ]
+  },
+  {
+   "name": "EMPLOYEE",
+   "columns": [
+    "EmpNo INT PRIMARY KEY",
+    "EName VARCHAR(20)",
+    "Gender CHAR(1)",
+    "DeptNo INT",
+    "Salary INT",
+    "Comm INT"
+   ],
+   "rows": [
+    [
+     101,
+     "Ravi Sharma",
+     "M",
+     10,
+     52000,
+     null
+    ],
+    [
+     102,
+     "Priya Das",
+     "F",
+     20,
+     61000,
+     5000
+    ],
+    [
+     103,
+     "Amit Roy",
+     "M",
+     10,
+     45000,
+     null
+    ],
+    [
+     104,
+     "Neha Gupta",
+     "F",
+     30,
+     70000,
+     8000
+    ],
+    [
+     105,
+     "Sourav Pal",
+     "M",
+     20,
+     38000,
+     2000
+    ],
+    [
+     106,
+     "Ritu Sen",
+     "F",
+     40,
+     47000,
+     null
+    ]
+   ]
+  },
+  {
+   "name": "DEPT",
+   "columns": [
+    "DeptNo INT PRIMARY KEY",
+    "DName VARCHAR(20)",
+    "Location VARCHAR(20)"
+   ],
+   "rows": [
+    [
+     10,
+     "Sales",
+     "Kolkata"
+    ],
+    [
+     20,
+     "Accounts",
+     "Delhi"
+    ],
+    [
+     30,
+     "HR",
+     "Mumbai"
+    ]
+   ]
+  },
+  {
+   "name": "ITEM",
+   "columns": [
+    "ICode CHAR(3) PRIMARY KEY",
+    "IName VARCHAR(20)",
+    "Price INT",
+    "Qty INT",
+    "SCode CHAR(3)"
+   ],
+   "rows": [
+    [
+     "I01",
+     "Pen",
+     15,
+     120,
+     "S01"
+    ],
+    [
+     "I02",
+     "Notebook",
+     60,
+     80,
+     "S02"
+    ],
+    [
+     "I03",
+     "Eraser",
+     5,
+     200,
+     "S01"
+    ],
+    [
+     "I04",
+     "Marker",
+     35,
+     null,
+     "S03"
+    ],
+    [
+     "I05",
+     "Stapler",
+     140,
+     25,
+     "S02"
+    ]
+   ]
+  },
+  {
+   "name": "SUPPLIER",
+   "columns": [
+    "SCode CHAR(3) PRIMARY KEY",
+    "SName VARCHAR(20)",
+    "City VARCHAR(20)"
+   ],
+   "rows": [
+    [
+     "S01",
+     "Classmate",
+     "Kolkata"
+    ],
+    [
+     "S02",
+     "Navneet",
+     "Mumbai"
+    ],
+    [
+     "S03",
+     "Camlin",
+     "Pune"
+    ]
+   ]
+  },
+  {
+   "name": "TEACHER",
+   "columns": [
+    "TID CHAR(2) PRIMARY KEY",
+    "TName VARCHAR(20)",
+    "Subject VARCHAR(20)"
+   ],
+   "rows": [
+    [
+     "T1",
+     "Anita",
+     "Maths"
+    ],
+    [
+     "T2",
+     "Farhan",
+     "Physics"
+    ],
+    [
+     "T3",
+     "Joseph",
+     "English"
+    ]
+   ]
+  },
+  {
+   "name": "BATCH",
+   "columns": [
+    "BID CHAR(2) PRIMARY KEY",
+    "TID CHAR(2)",
+    "StartDate DATE",
+    "Students INT"
+   ],
+   "rows": [
+    [
+     "B1",
+     "T1",
+     "2026-04-06",
+     30
+    ],
+    [
+     "B2",
+     "T2",
+     "2026-06-15",
+     25
+    ],
+    [
+     "B3",
+     "T1",
+     "2026-07-01",
+     null
+    ],
+    [
+     "B4",
+     "T2",
+     "2026-03-20",
+     18
+    ]
+   ]
+  }
+ ],
+ "company": [
+  {
+   "name": "employee",
+   "columns": [
+    "emp_id INT PRIMARY KEY",
+    "first_name VARCHAR(40)",
+    "last_name VARCHAR(40)",
+    "birth_date DATE",
+    "sex VARCHAR(1)",
+    "salary INT",
+    "super_id INT",
+    "branch_id INT"
+   ],
+   "rows": [
+    [
+     100,
+     "David",
+     "Wallace",
+     "1967-11-17",
+     "M",
+     250000,
+     null,
+     1
+    ],
+    [
+     101,
+     "Jan",
+     "Levinson",
+     "1961-05-11",
+     "F",
+     110000,
+     100,
+     1
+    ],
+    [
+     102,
+     "Michael",
+     "Scott",
+     "1964-03-15",
+     "M",
+     75000,
+     100,
+     2
+    ],
+    [
+     103,
+     "Angela",
+     "Martin",
+     "1971-06-25",
+     "F",
+     63000,
+     102,
+     2
+    ],
+    [
+     104,
+     "Kelly",
+     "Kapoor",
+     "1980-02-05",
+     "F",
+     55000,
+     102,
+     2
+    ],
+    [
+     105,
+     "Stanley",
+     "Hudson",
+     "1958-02-19",
+     "M",
+     69000,
+     102,
+     2
+    ],
+    [
+     106,
+     "Josh",
+     "Porter",
+     "1969-09-05",
+     "M",
+     78000,
+     100,
+     3
+    ],
+    [
+     107,
+     "Andy",
+     "Bernard",
+     "1973-07-22",
+     "M",
+     65000,
+     106,
+     3
+    ],
+    [
+     108,
+     "Jim",
+     "Halpert",
+     "1978-10-01",
+     "M",
+     71000,
+     106,
+     3
+    ]
+   ]
+  },
+  {
+   "name": "branch",
+   "columns": [
+    "branch_id INT PRIMARY KEY",
+    "branch_name VARCHAR(40)",
+    "mgr_id INT",
+    "mgr_start_date DATE"
+   ],
+   "rows": [
+    [
+     1,
+     "Corporate",
+     100,
+     "2006-02-09"
+    ],
+    [
+     2,
+     "Scranton",
+     102,
+     "1992-04-06"
+    ],
+    [
+     3,
+     "Stamford",
+     106,
+     "1998-02-13"
+    ]
+   ]
+  },
+  {
+   "name": "client",
+   "columns": [
+    "client_id INT PRIMARY KEY",
+    "client_name VARCHAR(40)",
+    "branch_id INT"
+   ],
+   "rows": [
+    [
+     400,
+     "Dunmore Highschool",
+     2
+    ],
+    [
+     401,
+     "Lackawana Country",
+     2
+    ],
+    [
+     402,
+     "FedEx",
+     3
+    ],
+    [
+     403,
+     "John Daly Law, LLC",
+     3
+    ],
+    [
+     404,
+     "Scranton Whitepages",
+     2
+    ],
+    [
+     405,
+     "Times Newspaper",
+     3
+    ],
+    [
+     406,
+     "FedEx",
+     2
+    ]
+   ]
+  },
+  {
+   "name": "works_with",
+   "columns": [
+    "emp_id INT",
+    "client_id INT",
+    "total_sales INT"
+   ],
+   "rows": [
+    [
+     105,
+     400,
+     55000
+    ],
+    [
+     102,
+     401,
+     267000
+    ],
+    [
+     108,
+     402,
+     22500
+    ],
+    [
+     107,
+     403,
+     5000
+    ],
+    [
+     108,
+     403,
+     12000
+    ],
+    [
+     105,
+     404,
+     33000
+    ],
+    [
+     107,
+     405,
+     26000
+    ],
+    [
+     102,
+     406,
+     15000
+    ],
+    [
+     105,
+     406,
+     130000
+    ]
+   ]
+  },
+  {
+   "name": "branch_supplier",
+   "columns": [
+    "branch_id INT",
+    "supplier_name VARCHAR(40)",
+    "supply_type VARCHAR(40)"
+   ],
+   "rows": [
+    [
+     2,
+     "Hammer Mill",
+     "Paper"
+    ],
+    [
+     2,
+     "Uni-ball",
+     "Writing Utensils"
+    ],
+    [
+     3,
+     "Patriot Paper",
+     "Paper"
+    ],
+    [
+     2,
+     "J.T. Forms & Labels",
+     "Custom Forms"
+    ],
+    [
+     3,
+     "Uni-ball",
+     "Writing Utensils"
+    ],
+    [
+     3,
+     "Hammer Mill",
+     "Paper"
+    ],
+    [
+     3,
+     "Stamford Lables",
+     "Custom Forms"
+    ]
+   ]
+  }
+ ],
+ "staff": [
+  {
+   "name": "STAFF",
+   "columns": [
+    "SID INT PRIMARY KEY",
+    "SName VARCHAR(20)",
+    "DeptNo CHAR(2)",
+    "Gender CHAR(1)",
+    "Salary INT",
+    "City VARCHAR(20)"
+   ],
+   "rows": [
+    [
+     101,
+     "Asha",
+     "D1",
+     "F",
+     45000,
+     "Delhi"
+    ],
+    [
+     102,
+     "Bharat",
+     "D2",
+     "M",
+     38000,
+     "Pune"
+    ],
+    [
+     103,
+     "Chitra",
+     "D1",
+     "F",
+     52000,
+     "Mumbai"
+    ],
+    [
+     104,
+     "Deepak",
+     "D3",
+     "M",
+     61000,
+     "Delhi"
+    ],
+    [
+     105,
+     "Esha",
+     "D2",
+     "F",
+     null,
+     "Pune"
+    ],
+    [
+     106,
+     "Farhan",
+     "D3",
+     "M",
+     47000,
+     "Delhi"
+    ],
+    [
+     107,
+     "Gita",
+     "D1",
+     "F",
+     39000,
+     "Chennai"
+    ]
+   ]
+  },
+  {
+   "name": "DEPT",
+   "columns": [
+    "DeptNo CHAR(2) PRIMARY KEY",
+    "DName VARCHAR(20)",
+    "Floor INT"
+   ],
+   "rows": [
+    [
+     "D1",
+     "Sales",
+     1
+    ],
+    [
+     "D2",
+     "HR",
+     2
+    ],
+    [
+     "D3",
+     "IT",
+     3
+    ],
+    [
+     "D4",
+     "Admin",
+     1
+    ]
+   ]
+  }
+ ],
+ "items": [
+  {
+   "name": "STUDENT",
+   "columns": [
+    "RollNo INT PRIMARY KEY",
+    "Name VARCHAR(20)",
+    "Class INT",
+    "Marks INT"
+   ],
+   "rows": [
+    [
+     1,
+     "Aman",
+     12,
+     78
+    ],
+    [
+     2,
+     "Bina",
+     11,
+     91
+    ],
+    [
+     3,
+     "Chirag",
+     12,
+     64
+    ],
+    [
+     4,
+     "Divya",
+     12,
+     88
+    ],
+    [
+     5,
+     "Esha",
+     11,
+     72
+    ]
+   ]
+  },
+  {
+   "name": "ITEMS",
+   "columns": [
+    "Ino INT PRIMARY KEY",
+    "Iname VARCHAR(20)",
+    "Price INT",
+    "Qty INT"
+   ],
+   "rows": [
+    [
+     101,
+     "Pen",
+     20,
+     150
+    ],
+    [
+     102,
+     "Bag",
+     850,
+     12
+    ],
+    [
+     103,
+     "Shoes",
+     1500,
+     8
+    ],
+    [
+     104,
+     "Notebook",
+     60,
+     300
+    ]
+   ]
+  }
+ ],
+ "board_text": {
+  "poem.txt": "Twinkle twinkle little star\nHow I wonder what you are\nUp above the world so high\nLike a diamond in the sky\n",
+  "story.txt": "The sun rises in the east.\nAll students study hard.\nthe exam is near.\nAn apple a day.\n",
+  "notes.txt": "Python is fun\nData structures\nI like coding\nGood morning\n",
+  "stud.csv": "Asha,90\nRavi,78\n",
+  "result.csv": "Roll,Name,Marks\n1,Anu,78\n2,Bobby,91\n3,Charu,85\n"
+ },
+ "own": {
+  "sql-q74": [
+   {
+    "name": "LIBBOOK",
+    "columns": [
+     "BNo INT PRIMARY KEY",
+     "Title VARCHAR(30)",
+     "Author VARCHAR(30)",
+     "Type VARCHAR(30)",
+     "Copies INT"
+    ],
+    "rows": [
+     [
+      1,
+      "Wings of Fire",
+      "Kalam",
+      "Biography",
+      4
+     ],
+     [
+      2,
+      "Python Basics",
+      "Sumita",
+      "Textbook",
+      10
+     ],
+     [
+      3,
+      "Godan",
+      "Premchand",
+      "Novel",
+      3
+     ],
+     [
+      4,
+      "Data Science",
+      "Sumita",
+      "Textbook",
+      6
+     ],
+     [
+      5,
+      "Gitanjali",
+      "Tagore",
+      "Poetry",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "ISSUE",
+    "columns": [
+     "IssueNo INT PRIMARY KEY",
+     "BNo INT",
+     "Member VARCHAR(30)",
+     "Days INT"
+    ],
+    "rows": [
+     [
+      501,
+      2,
+      "Riya",
+      7
+     ],
+     [
+      502,
+      4,
+      "Arnav",
+      14
+     ],
+     [
+      503,
+      2,
+      "Kunal",
+      7
+     ],
+     [
+      504,
+      5,
+      "Riya",
+      21
+     ]
+    ]
+   }
+  ],
+  "sql-q75": [
+   {
+    "name": "PATIENT",
+    "columns": [
+     "PID INT PRIMARY KEY",
+     "PName VARCHAR(30)",
+     "Age INT",
+     "Ward VARCHAR(30)",
+     "Fees INT",
+     "Doctor VARCHAR(30)"
+    ],
+    "rows": [
+     [
+      11,
+      "Mohan",
+      45,
+      "General",
+      800,
+      "Dr Bose"
+     ],
+     [
+      12,
+      "Lata",
+      62,
+      "ICU",
+      5000,
+      "Dr Rao"
+     ],
+     [
+      13,
+      "Imran",
+      30,
+      "General",
+      800,
+      "Dr Bose"
+     ],
+     [
+      14,
+      "Gita",
+      8,
+      "Child",
+      1200,
+      "Dr Iyer"
+     ],
+     [
+      15,
+      "Paresh",
+      71,
+      "ICU",
+      5500,
+      "Dr Rao"
+     ],
+     [
+      16,
+      "Zoya",
+      27,
+      "General",
+      null,
+      "Dr Bose"
+     ]
+    ]
+   }
+  ],
+  "sql-q76": [
+   {
+    "name": "GAME",
+    "columns": [
+     "GCode VARCHAR(30) PRIMARY KEY",
+     "GName VARCHAR(30)",
+     "Fee INT"
+    ],
+    "rows": [
+     [
+      "G1",
+      "Cricket",
+      2000
+     ],
+     [
+      "G2",
+      "Badminton",
+      1500
+     ],
+     [
+      "G3",
+      "Chess",
+      800
+     ]
+    ]
+   },
+   {
+    "name": "COACH",
+    "columns": [
+     "CNo INT PRIMARY KEY",
+     "CName VARCHAR(30)",
+     "GCode VARCHAR(30)"
+    ],
+    "rows": [
+     [
+      1,
+      "Ajay",
+      "G1"
+     ],
+     [
+      2,
+      "Bina",
+      "G2"
+     ],
+     [
+      3,
+      "Chetan",
+      "G1"
+     ],
+     [
+      4,
+      "Deepa",
+      "G3"
+     ]
+    ]
+   }
+  ],
+  "sql-q77": [
+   {
+    "name": "SALES",
+    "columns": [
+     "BillNo INT PRIMARY KEY",
+     "Product VARCHAR(30)",
+     "Category VARCHAR(30)",
+     "Qty INT",
+     "Rate INT",
+     "Region VARCHAR(30)"
+    ],
+    "rows": [
+     [
+      1,
+      "Laptop",
+      "Electronics",
+      2,
+      55000,
+      "East"
+     ],
+     [
+      2,
+      "Mouse",
+      "Electronics",
+      10,
+      500,
+      "North"
+     ],
+     [
+      3,
+      "Chair",
+      "Furniture",
+      4,
+      3500,
+      "East"
+     ],
+     [
+      4,
+      "Table",
+      "Furniture",
+      1,
+      9000,
+      "South"
+     ],
+     [
+      5,
+      "Monitor",
+      "Electronics",
+      3,
+      12000,
+      "East"
+     ],
+     [
+      6,
+      "Shelf",
+      "Furniture",
+      2,
+      6500,
+      "North"
+     ]
+    ]
+   }
+  ],
+  "sql-q85": [
+   {
+    "name": "CLUB",
+    "columns": [
+     "MemID INT PRIMARY KEY",
+     "MName VARCHAR(30)",
+     "Sport VARCHAR(30)",
+     "Fee INT",
+     "JoinYear INT",
+     "City VARCHAR(30)"
+    ],
+    "rows": [
+     [
+      201,
+      "Ishita",
+      "Tennis",
+      3000,
+      2023,
+      "Kolkata"
+     ],
+     [
+      202,
+      "Nikhil",
+      "Cricket",
+      2500,
+      2024,
+      "Howrah"
+     ],
+     [
+      203,
+      "Tanvi",
+      "Swimming",
+      4000,
+      2022,
+      "Kolkata"
+     ],
+     [
+      204,
+      "Rahul",
+      "Cricket",
+      2500,
+      2025,
+      "Barasat"
+     ],
+     [
+      205,
+      "Saloni",
+      "Tennis",
+      3500,
+      2024,
+      "Howrah"
+     ],
+     [
+      206,
+      "Kunal",
+      "Swimming",
+      4000,
+      2025,
+      "Kolkata"
+     ],
+     [
+      207,
+      "Aditi",
+      "Badminton",
+      1800,
+      2023,
+      "Barasat"
+     ],
+     [
+      208,
+      "Vikram",
+      "Cricket",
+      2800,
+      2022,
+      "Kolkata"
+     ]
+    ]
+   }
+  ],
+  "sql-q86": [
+   {
+    "name": "CUSTOMER",
+    "columns": [
+     "CustID INT PRIMARY KEY",
+     "CName VARCHAR(30)",
+     "City VARCHAR(30)"
+    ],
+    "rows": [
+     [
+      1,
+      "Sharma Stores",
+      "Kolkata"
+     ],
+     [
+      2,
+      "Patel Traders",
+      "Surat"
+     ],
+     [
+      3,
+      "Roy & Sons",
+      "Kolkata"
+     ]
+    ]
+   },
+   {
+    "name": "ORDERS",
+    "columns": [
+     "OrderID INT PRIMARY KEY",
+     "CustID INT",
+     "OrderDate DATE",
+     "Amount INT",
+     "Status VARCHAR(30)"
+    ],
+    "rows": [
+     [
+      1001,
+      1,
+      "2026-07-04",
+      12500,
+      "Delivered"
+     ],
+     [
+      1002,
+      2,
+      "2026-08-19",
+      8400,
+      "Shipped"
+     ],
+     [
+      1003,
+      1,
+      "2026-09-02",
+      15600,
+      "Pending"
+     ],
+     [
+      1004,
+      3,
+      "2026-09-15",
+      4300,
+      "Pending"
+     ],
+     [
+      1005,
+      2,
+      "2026-10-01",
+      9900,
+      "Delivered"
+     ]
+    ]
+   }
+  ],
+  "sql-q89": [
+   {
+    "name": "SHOP",
+    "columns": [
+     "SID INT PRIMARY KEY",
+     "Item VARCHAR(30)",
+     "Category VARCHAR(30)",
+     "Qty INT",
+     "Price INT"
+    ],
+    "rows": [
+     [
+      1,
+      "Lamp",
+      "Home",
+      10,
+      450
+     ],
+     [
+      2,
+      "Ball",
+      "Sports",
+      40,
+      120
+     ],
+     [
+      3,
+      "Clamp",
+      "Tools",
+      25,
+      80
+     ],
+     [
+      4,
+      "Racket",
+      "Sports",
+      12,
+      950
+     ],
+     [
+      5,
+      "Vase",
+      "Home",
+      6,
+      300
+     ]
+    ]
+   }
+  ]
+ },
+ "more": "INSERT INTO STUDENT VALUES (31, 'Pema', '12A', 'Commerce', 60, 'Kolkata'), (32, 'Hema', '12C', 'Science', 80, 'Howrah'), (33, 'Abel', '12B', 'Humanities', 72, 'Durgapur'), (34, 'Eric', '12C', 'Commerce', NULL, 'Pune'), (35, 'Theo', '12A', 'Science', 70, 'Howrah'), (36, 'Uma', '12A', 'Science', NULL, 'Kolkata'), (37, 'Asif', '12B', 'Science', 71, 'Pune'), (38, 'Gita', '12A', 'Vocational', 95, 'Delhi'), (39, 'Jatin', '12D', 'Commerce', 96, 'Pune'), (30, 'Kala', '12A', 'Humanities', 94, NULL), (40, 'Zara', '12C', 'Commerce', 63, 'Delhi'), (41, 'Yash', '12A', 'Commerce', 61, 'Siliguri'), (42, 'Vera', '12A', 'Science', 35, 'Durgapur'), (43, 'Bela', '12A', 'Commerce', NULL, 'Kolkata'), (44, 'Eela', '12C', 'Commerce', 38, 'Kolkata'), (45, 'Omar', '12A', 'Commerce', 54, 'Siliguri'), (46, 'Amar', '12B', 'Commerce', 32, 'Siliguri'), (47, 'Kiran', '12B', 'Science', 33, 'Durgapur'), (48, 'Leela', '12C', 'Humanities', 79, 'Pune'), (49, 'Nitin', '12C', 'Commerce', 43, 'Kolkata'), (50, 'Gopal', '12C', 'Commerce', 42, 'Siliguri'), (51, 'Farah', '12C', 'Humanities', NULL, 'Kolkata'), (52, 'Aditi', '12B', 'Science', 41, 'Siliguri'), (53, 'Reena', '12A', 'Science', 49, 'Siliguri'), (54, 'Sam', '12C', 'Science', 97, 'Delhi'), (55, 'Suresh', '12A', 'Commerce', 89, 'Pune'), (56, 'Tenzin', '12C', 'Commerce', 56, 'Durgapur'), (57, 'Alok', '12B', 'Commerce', 39, 'Howrah'), (58, 'Rima', '12A', 'Science', 52, 'Kolkata'), (59, 'Joel', '12C', 'Humanities', 83, 'Delhi'), (60, 'Preeti', '12A', 'Commerce', NULL, 'Siliguri'), (61, 'Hari', '12A', 'Humanities', 68, 'Pune'), (62, 'Ella', '12C', 'Science', 85, 'Siliguri'), (63, 'Anil', '12B', 'Humanities', 62, 'Kolkata'), (64, 'Dolly', '12A', 'Humanities', 44, 'Pune'), (65, 'Esha', '12B', 'Commerce', 58, 'Howrah'), (66, 'Ivan', '12A', 'Humanities', 40, 'Siliguri'), (67, 'Jaya', '12C', 'Science', 31, 'Durgapur'), (68, 'Kunal', '12C', 'Science', 55, 'Delhi'), (69, 'Lata', '12B', 'Commerce', 30, 'Delhi'), (70, 'Mohan', '12B', 'Science', 64, 'Pune'), (71, 'Neel', '12C', 'Humanities', 91, 'Durgapur');\nINSERT INTO EMPLOYEE VALUES (201, 'Zoya Ali', 'F', 10, 90000, 4000), (202, 'Dev Rao', 'M', 50, 20000, NULL), (203, 'Isha Jain', 'F', 50, 30000, 1000), (204, 'Omar Khan', 'M', 60, 95000, NULL), (205, 'Lina Dey', 'F', 70, 91000, 3000), (210, 'Bina Shah', 'M', 50, 67000, 9000), (211, 'Raj Nair', 'M', 50, 75500, 2000), (212, 'Tom Jose', 'M', 40, 61500, NULL), (213, 'Mina Paul', 'M', 50, 58000, NULL), (214, 'Arun Bose', 'F', 50, 61000, NULL), (215, 'Kavi Menon', 'F', 30, 48500, NULL), (216, 'Rita Lal', 'F', 50, 60000, 7000), (217, 'Sunil Dutt', 'M', 30, 38500, NULL);\nINSERT INTO DEPT VALUES (50, 'IT', 'Pune'), (60, 'Stores', 'Kolkata'), (80, 'Legal', 'Delhi');\nINSERT INTO ITEM VALUES ('I06', 'Clip', 10, 50, 'S01'), ('I07', 'Tape', 9, 5, 'S02'), ('I08', 'Glue', 20, 5, 'S09'), ('I09', 'Ink', 45, 30, 'S04'), ('I10', 'Pencil', 11, 300, 'S05'), ('I11', 'Paper', 250, 40, 'S04'), ('I12', 'Chalk', 8, NULL, 'S03'), ('I13', 'Scale', 12, 60, 'S05');\nINSERT INTO SUPPLIER VALUES ('S04', 'Luxor', 'Mumbai'), ('S05', 'Apsara', 'Kolkata'), ('S06', 'Doms', 'Mumbai');\nINSERT INTO TEACHER VALUES ('T4', 'Gita', 'Biology');\nINSERT INTO BATCH VALUES ('B5', 'T4', '2026-08-01', 12), ('B6', 'T9', '2026-09-01', 15);",
+ "own_files": {
+  "q-bfh-44": {
+   "emp.dat": [
+    [
+     101,
+     "Anil"
+    ],
+    [
+     102,
+     "Bela"
+    ]
+   ]
+  },
+  "q-bfh-60": {
+   "emp.dat": [
+    [
+     1,
+     "Ravi",
+     45000
+    ],
+    [
+     2,
+     "Sara",
+     62000
+    ],
+    [
+     3,
+     "John",
+     38000
+    ]
+   ]
+  },
+  "q-bfh-69": {
+   "STUDENT.DAT": [
+    [
+     1,
+     "Riya",
+     82.5
+    ],
+    [
+     2,
+     "Kunal",
+     65.0
+    ],
+    [
+     3,
+     "Tara",
+     91.0
+    ]
+   ]
+  },
+  "q-bfh-70": {
+   "STUDENT.DAT": [
+    [
+     1,
+     "Riya",
+     82.5
+    ],
+    [
+     2,
+     "Kunal",
+     65.0
+    ],
+    [
+     3,
+     "Tara",
+     91.0
+    ]
+   ]
+  },
+  "binary-csv-q81": {
+   "ITEM.DAT": [
+    [
+     201,
+     "Pen",
+     50
+    ],
+    [
+     202,
+     "Notebook",
+     30
+    ]
+   ]
+  },
+  "q-review-42": {
+   "records.dat": [
+    [
+     1,
+     "Asha",
+     80
+    ],
+    [
+     2,
+     "Ravi",
+     60
+    ]
+   ]
+  },
+  "text-files-q68": {
+   "B.TXT": "one\n\ntwo\n\n\nthree\n"
+  },
+  "text-files-q69": {
+   "R.TXT": "I like tea. Tea is good.\n"
+  },
+  "text-files-q76": {
+   "BOOKS.TXT": "Python Basics#Sumita#450\nWings of Fire#Kalam#520.50\nData Science#Ravi#899\n"
+  },
+  "text-files-q77": {
+   "DATA.TXT": "Kolkata\nDelhi\nMumbai\n"
+  },
+  "binary-csv-q151": {
+   "PIPE.CSV": "X|10\nY|20\n"
+  },
+  "binary-csv-q76": {
+   "ACC.DAT": [
+    [
+     501,
+     "Aarav",
+     2000
+    ],
+    [
+     502,
+     "Diya",
+     800
+    ]
+   ]
+  }
+ }
+}

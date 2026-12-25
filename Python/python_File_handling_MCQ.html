@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Multiple choice questions on text, binary and CSV files in Python, for CBSE Class 12 Computer Science.">
+    <title>CBSE Class 12 CS: File Handling MCQ Bank</title>
+    
+
+    <link rel="stylesheet" href="assets/legacy-base.css"><style>
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        code {
+            background-color: #374151;
+            color: #c4b5fd;
+            padding: 0.15rem 0.4rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.92em;
+        }
+        pre {
+            background-color: #111827;
+            color: #e5e7eb;
+            padding: 0.85rem 1rem;
+            border-radius: 0.4rem;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.88em;
+            border: 1px solid #374151;
+            margin: 0.5rem 0;
+        }
+        .ans-box {
+            display: none;
+            background: #1e3a1e;
+            border-left: 4px solid #4ade80;
+            padding: 0.75rem 1.25rem;
+            margin-top: 0.75rem;
+            border-radius: 0.4rem;
+            color: #d1fae5;
+        }
+        .section-block { background: #1f2937; border-radius: 1rem; padding: 1.5rem 2rem; margin-bottom: 2rem; }
+        .q-item { border-bottom: 1px solid #374151; padding: 1rem 0; }
+        .q-item:last-child { border-bottom: none; }
+        ol.opts { margin: 0.5rem 0 0.25rem 1.2rem; }
+        ol.opts li { margin-bottom: 0.2rem; color: #9ca3af; }
+        .toggle-btn {
+            background: #7c3aed; color: white; border: none;
+            padding: 0.3rem 0.85rem; border-radius: 0.35rem;
+            cursor: pointer; font-size: 0.8rem; font-weight: 600;
+            transition: background 0.2s;
+        }
+        .toggle-btn:hover { background: #6d28d9; }
+        .show-all-btn {
+            background: #059669; color: white; border: none;
+            padding: 0.6rem 1.5rem; border-radius: 0.5rem;
+            cursor: pointer; font-weight: 700; font-size: 0.95rem;
+            transition: background 0.2s;
+        }
+        .show-all-btn:hover { background: #047857; }
+        .section-title { font-size: 1.4rem; font-weight: 700; color: #e2e8f0; border-bottom: 2px solid #7c3aed; padding-bottom: 0.5rem; margin-bottom: 1.2rem; }
+        .tag { display: inline-block; font-size: 0.7rem; padding: 0.1rem 0.5rem; border-radius: 9999px; font-weight: 600; margin-left: 0.5rem; vertical-align: middle; }
+        .tag-board { background: #7f1d1d; color: #fca5a5; }
+        .tag-imp { background: #1e3a5f; color: #93c5fd; }
+    </style>
+    <!-- Study Hub theme: light/dark look, progress tracking, interactive MCQs (assets/study.css, assets/study.js) -->
+    <script>(function(){var t="light";try{t=localStorage.getItem("sh-theme")||"light"}catch(e){}document.documentElement.setAttribute("data-theme",t)})();</script>
+
+
+
+    <link rel="stylesheet" href="assets/study.css">
+    <script src="assets/study.js" defer></script>
+<link rel="stylesheet" href="assets/clean.css">
+<script src="assets/clean.js" defer></script>
+<link rel="stylesheet" href="assets/legacy-tailwind.css"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"></head>
+<body class="bg-gray-900 text-gray-200 p-4">
+
+<div class="container mx-auto max-w-4xl mt-6 mb-10">
+
+    <!-- Header -->
+    <div class="mb-6 flex items-center gap-4">
+        <a href="python.html" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-5 rounded-lg transition-all shadow">
+            &larr; Python Home
+        </a>
+        <a href="python_File_handling_questions.html" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-2 px-5 rounded-lg transition-all shadow">
+            Long Questions &rarr;
+        </a>
+    </div>
+
+    <header class="text-center mb-8">
+        <h1 class="text-3xl sm:text-4xl font-bold text-white">File Handling — Question Bank</h1>
+        <p class="text-gray-400 mt-2">CBSE Class 12 Computer Science &nbsp;|&nbsp; Text · Binary · CSV</p>
+        <p class="text-xs text-gray-500 mt-1">90+ questions &nbsp;·&nbsp; MCQs · Fill-in-Blanks · True/False · Assertion-Reason · Output-based</p>
+    </header>
+
+    <!-- Show All Answers -->
+    <div class="text-center mb-8">
+        <button class="show-all-btn" onclick="toggleAllAnswers()">Show All Answers</button>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SECTION 1: MCQs                             -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="section-block">
+        <div class="section-title">Section A — Multiple Choice Questions (35 Questions)</div>
+
+        <div id="q-fhm-1" class="q-item">
+            <p class="font-medium text-gray-200"><span class="text-purple-400 font-bold">Q1.</span> Information stored on a storage device with a specific name is called a ___.</p>
+            <ol class="opts list-[lower-alpha]"><li>Array</li><li>Dictionary</li><li>File</li><li>Tuple</li></ol>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (c) File</strong><br>A file is a named location on disk to store related information.</div>
+        </div>
+
+        <div id="q-fhm-2" class="q-item">
+            <p class="font-medium text-gray-200"><span class="text-purple-400 font-bold">Q2.</span> Which of the following file modes raises a <code>FileNotFoundError</code> if the file does not exist?</p>
+            <ol class="opts list-[lower-alpha]"><li><code>w</code></li><li><code>a</code></li><li><code>r</code></li><li><code>x</code></li></ol>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (c) <code>r</code></strong><br>Opening a file in read mode (<code>'r'</code>) raises <code>FileNotFoundError</code> if the file does not exist. Modes <code>'w'</code> and <code>'a'</code> create the file if it doesn't exist; <code>'x'</code> creates a new file but raises an error if it already exists.</div>
+        </div>
+
+        <div id="q-fhm-3" class="q-item">
+            <p class="font-medium text-gray-200"><span class="text-purple-400 font-bold">Q3.</span> <span class="tag tag-board">Board</span> To open a file <code>c:\notes.txt</code> for appending data, which is the correct statement?</p>
+            <ol class="opts list-[lower-alpha]"><li><code>open("c:\\notes.txt", "a")</code></li><li><code>open("c:\\notes.txt", "rw")</code></li><li><code>open(r"c:\notes.txt", "a")</code></li><li>Both (a) and (c)</li></ol>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (d) Both (a) and (c)</strong><br><code>"c:\\notes.txt"</code> uses escape sequence to represent backslash, and <code>r"c:\notes.txt"</code> uses a raw string. Both produce the same path.</div>
+        </div>
+
+        <div id="q-fhm-4" class="q-item">
+            <p class="font-medium text-gray-200"><span class="text-purple-400 font-bold">Q4.</span> <span class="tag tag-board">Board</span> What does <code>readline()</code> return when the end of file is reached?</p>
+            <ol class="opts list-[lower-alpha]"><li><code>None</code></li><li><code>-1</code></li><li>An empty string <code>''</code></li><li>Raises <code>EOFError</code></li></ol>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (c) An empty string <code>''</code></strong><br><code>readline()</code> returns an empty string <code>''</code> (not <code>None</code>) when the end of file is reached in text files.</div>
+        </div>
+
+        <div id="q-fhm-5" class="q-item">
+            <p class="font-medium text-gray-200"><span class="text-purple-400 font-bold">Q5.</span> <span class="tag tag-board">Board</span> The <code>readlines()</code> method returns ___.</p>
+            <ol class="opts list-[lower-alpha]"><li>A single string with all content</li><li>A list of strings (one per line)</li><li>A list of characters</li><li>A list of integers</li></ol>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (b) A list of strings (one per line)</strong><br>Each element of the list is a line from the file, including the newline character <code>'\n'</code> at the end of each line (except possibly the last line).</div>
+        </div>
+
+        <div id="q-fhm-6" class="q-item">
+            <p class="font-medium text-gray-200"><span class="text-purple-400 font-bold">Q6.</span> Which file mode permits reading and overwriting existing content without truncation, and requires the file to exist?</p>
+            <ol class="opts list-[lower-alpha]"><li><code>w+</code></li><li><code>r+</code></li><li><code>a+</code></li><li><code>rw</code></li></ol>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (b) <code>r+</code></strong><br><code>r+</code> opens for both reading and writing. The file must exist. Unlike <code>w+</code>, it does not truncate the file. <code>a+</code> also keeps the existing content, but every write in <code>a+</code> goes to the end of the file, so it cannot change existing data. <code>r+</code> is the mode for reading and writing (updating) an existing file.</div>
+        </div>
+
+        <div id="q-fhm-7" class="q-item">
+            <p class="font-medium text-gray-200"><span class="text-purple-400 font-bold">Q7.</span> Which letter in the file mode refers to binary data?</p>
+            <ol class="opts list-[lower-alpha]"><li><code>r</code></li><li><code>w</code></li><li><code>+</code></li><li><code>b</code></li></ol>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (d) <code>b</code></strong><br>The <code>b</code> suffix (e.g., <code>rb</code>, <code>wb</code>, <code>ab</code>) specifies binary mode, in which no newline translation occurs and data is read/written as bytes.</div>
+        </div>
+
+        <div id="q-fhm-8" class="q-item">
+            <p class="font-medium text-gray-200"><span class="text-purple-400 font-bold">Q8.</span> <span class="tag tag-board">Board</span> What is the default file open mode in Python?</p>
+            <ol class="opts list-[lower-alpha]"><li>Write (<code>w</code>)</li><li>Append (<code>a</code>)</li><li>Read (<code>r</code>)</li><li>Read and Write (<code>r+</code>)</li></ol>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (c) Read (<code>r</code>)</strong><br>If no mode is specified, Python opens the file in read-text mode by default: <code>open('file.txt')</code> is equivalent to <code>open('file.txt', 'r')</code>.</div>
+        </div>
+
+        <div id="q-fhm-9" class="q-item">
+            <p class="font-medium text-gray-200"><span class="text-purple-400 font-bold">Q9.</span> <span class="tag tag-imp">Important</span> What is the advantage of using the <code>with</code> statement to open files?</p>
+            <ol class="opts list-[lower-alpha]"><li>It opens the file faster.</li><li>It automatically closes the file when the block exits, even if an exception occurs.</li><li>It allows reading and writing simultaneously.</li><li>It compresses the file automatically.</li></ol>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (b)</strong><br>The <code>with</code> statement is a context manager. It calls <code>__enter__()</code> on entry and <code>__exit__()</code> on exit, which closes the file. This ensures the file is always closed, even if an exception is raised inside the block.</div>
+        </div>
+
+        <div id="q-fhm-10" class="q-item">
+            <p class="font-medium text-gray-200"><span class="text-purple-400 font-bold">Q10.</span> <span class="tag tag-board">Board</span> For a binary file, which method gives the current byte position?</p>
+            <ol class="opts list-[lower-alpha]"><li><code>position()</code></li><li><code>pointer()</code></li><li><code>seek()</code></li><li><code>tell()</code></li></ol>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (d) <code>tell()</code></strong><br><code>tell()</code> gives a byte offset in binary mode. In text mode it gives an opaque position that can be passed back to seek().</div>
+        </div>
+
+        <div id="q-fhm-11" class="q-item">
+            <p class="font-medium text-gray-200"><span class="text-purple-400 font-bold">Q11.</span> <span class="tag tag-board">Board</span> What does <code>seek(0)</code> do?</p>
+            <ol class="opts list-[lower-alpha]"><li>Closes the file</li><li>Moves the file pointer to the beginning of the file</li><li>Moves the file pointer to the end of the file</li><li>Returns the file size</li></ol>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (b) Moves the file pointer to the beginning of the file</strong><br><code>seek(offset, whence)</code> moves the file pointer. <code>seek(0)</code> is short for <code>seek(0, 0)</code> which moves to the beginning (offset 0 from the start).</div>
+        </div>
+
+        <div id="q-fhm-12" class="q-item">
+            <p class="font-medium text-gray-200"><span class="text-purple-400 font-bold">Q12.</span> Which of the following reads up to 10 characters from a text file object <code>f</code>, continuing across newlines?</p>
+            <ol class="opts list-[lower-alpha]"><li><code>f.read()</code></li><li><code>f.readline(10)</code></li><li><code>f.read(10)</code></li><li><code>f.readlines(10)</code></li></ol>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (c) <code>f.read(10)</code></strong><br><code>read(n)</code> reads and returns up to <code>n</code> characters (text mode) or <code>n</code> bytes (binary mode) from the file. <code>readline(10)</code> reads up to 10 characters or until a newline, whichever comes first.</div>
+        </div>
+
+        <div id="q-fhm-13" class="q-item">
+            <p class="font-medium text-gray-200"><span class="text-purple-400 font-bold">Q13.</span> <span class="tag tag-board">Board</span> Which file attribute tells whether the file is closed or not?</p>
+            <ol class="opts list-[lower-alpha]"><li><code>f.status</code></li><li><code>f.closed</code></li><li><code>f.isopen</code></li><li><code>f.state</code></li></ol>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (b) <code>f.closed</code></strong><br><code>f.closed</code> is a boolean attribute that returns <code>True</code> if the file is closed and <code>False</code> if it is still open.</div>
+        </div>
+
+        <div id="q-fhm-14" class="q-item">
+            <p class="font-medium text-gray-200"><span class="text-purple-400 font-bold">Q14.</span> Which attribute of the file object returns the name of the file?</p>
+            <ol class="opts list-[lower-alpha]"><li><code>f.filename</code></li><li><code>f.title</code></li><li><code>f.name</code></li><li><code>f.path</code></li></ol>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (c) <code>f.name</code></strong><br><code>f.name</code> returns the name of the file as a string. <code>f.mode</code> returns the mode in which the file was opened.</div>
+        </div>
+
+        <div id="q-fhm-15" class="q-item">
+            <p class="font-medium text-gray-200"><span class="text-purple-400 font-bold">Q15.</span> <span class="tag tag-board">Board</span> If a file <code>test.txt</code> already exists with content "Hello", what will be the content after the following code?<br><pre>f = open("test.txt", "w")
+f.write("World")
+f.close()</pre></p>
+            <ol class="opts list-[lower-alpha]"><li>Hello World</li><li>WorldHello</li><li>World</li><li>Hello</li></ol>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (c) World</strong><br>Opening an existing file in <code>'w'</code> (write) mode truncates (erases) the existing content before writing. So "Hello" is deleted and only "World" is written.</div>
+        </div>
+
+        <div id="q-fhm-16" class="q-item">
+            <p class="font-medium text-gray-200"><span class="text-purple-400 font-bold">Q16.</span> When a file is opened in <code>'a'</code> (append) mode, where is the file pointer positioned?</p>
+            <ol class="opts list-[lower-alpha]"><li>At the beginning of the file</li><li>At the middle of the file</li><li>At the end of the file</li><li>At a random position</li></ol>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (c) At the end of the file</strong><br>In append mode, the file pointer is placed at the end of the file. All writes add to the end. If the file does not exist, a new empty file is created.</div>
+        </div>
+
+        <div id="q-fhm-17" class="q-item">
+            <p class="font-medium text-gray-200"><span class="text-purple-400 font-bold">Q17.</span> <span class="tag tag-imp">Important</span> Which of the following is the difference between <code>write()</code> and <code>writelines()</code>?</p>
+            <ol class="opts list-[lower-alpha]"><li><code>write()</code> writes a string; <code>writelines()</code> writes a list of strings</li><li><code>write()</code> adds a newline automatically; <code>writelines()</code> does not</li><li><code>writelines()</code> is used only for binary files</li><li>There is no difference</li></ol>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (a)</strong><br><code>write(str)</code> takes a single string. <code>writelines(iterable)</code> takes an iterable of strings. Neither method adds newline characters automatically.</div>
+        </div>
+
+        <div id="q-fhm-18" class="q-item">
+            <p class="font-medium text-gray-200"><span class="text-purple-400 font-bold">Q18.</span> Which module is used for reading and writing binary files using Python object serialization?</p>
+            <ol class="opts list-[lower-alpha]"><li><code>struct</code></li><li><code>pickle</code></li><li><code>marshal</code></li><li><code>io</code></li></ol>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (b) <code>pickle</code></strong><br>The <code>pickle</code> module implements binary protocols for serializing (pickling) and de-serializing (unpickling) Python object structures.</div>
+        </div>
+
+        <div id="q-fhm-19" class="q-item">
+            <p class="font-medium text-gray-200"><span class="text-purple-400 font-bold">Q19.</span> <span class="tag tag-board">Board</span> Which function is used to write a Python object to a binary file?</p>
+            <ol class="opts list-[lower-alpha]"><li><code>pickle.write()</code></li><li><code>pickle.store()</code></li><li><code>pickle.dump()</code></li><li><code>pickle.save()</code></li></ol>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (c) <code>pickle.dump()</code></strong><br>Syntax: <code>pickle.dump(object, file)</code>. It serializes the <code>object</code> and writes it to the open <code>file</code> (which must be opened in binary write mode).</div>
+        </div>
+
+        <div id="q-fhm-20" class="q-item">
+            <p class="font-medium text-gray-200"><span class="text-purple-400 font-bold">Q20.</span> <span class="tag tag-board">Board</span> Which exception is raised by <code>pickle.load()</code> when the end of file is reached?</p>
+            <ol class="opts list-[lower-alpha]"><li><code>FileNotFoundError</code></li><li><code>StopIteration</code></li><li><code>EOFError</code></li><li><code>IOError</code></li></ol>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (c) <code>EOFError</code></strong><br><code>pickle.load()</code> raises <code>EOFError</code> when there are no more objects to read. This is the standard way to detect end of a binary file while reading with pickle in a loop.</div>
+        </div>
+
+        <div id="q-fhm-21" class="q-item">
+            <p class="font-medium text-gray-200"><span class="text-purple-400 font-bold">Q21.</span> <span class="tag tag-board">Board</span> To open a binary file for both reading and writing (without truncating it), which mode is used?</p>
+            <ol class="opts list-[lower-alpha]"><li><code>wb</code></li><li><code>rb</code></li><li><code>rb+</code></li><li><code>ab</code></li></ol>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (c) <code>rb+</code></strong><br><code>rb+</code> opens a binary file for reading and writing. The file must already exist. The pointer starts at the beginning. This mode is used when updating records in a binary file.</div>
+        </div>
+
+        <div id="q-fhm-22" class="q-item">
+            <p class="font-medium text-gray-200"><span class="text-purple-400 font-bold">Q22.</span> The process of converting a Python object hierarchy into a byte stream is called ___.</p>
+            <ol class="opts list-[lower-alpha]"><li>Deserialization</li><li>Encoding</li><li>Serialization (Pickling)</li><li>Encryption</li></ol>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (c) Serialization (Pickling)</strong><br>Serialization (also called pickling) converts a Python object into a byte stream. The reverse process — converting bytes back into an object — is called deserialization or unpickling.</div>
+        </div>
+
+        <div id="q-fhm-23" class="q-item">
+            <p class="font-medium text-gray-200"><span class="text-purple-400 font-bold">Q23.</span> <span class="tag tag-board">Board</span> In a CSV file, what is the character that separates individual values called?</p>
+            <ol class="opts list-[lower-alpha]"><li>Separator</li><li>Delimiter</li><li>Tokenizer</li><li>Splitter</li></ol>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (b) Delimiter</strong><br>A delimiter is the character used to separate values in a CSV file. The default delimiter in Python's <code>csv</code> module is a comma (<code>,</code>), but it can be changed (e.g., tab, semicolon).</div>
+        </div>
+
+        <div id="q-fhm-24" class="q-item">
+            <p class="font-medium text-gray-200"><span class="text-purple-400 font-bold">Q24.</span> <span class="tag tag-imp">Important</span> Why is <code>newline=''</code> used when opening a CSV file for writing?</p>
+            <ol class="opts list-[lower-alpha]"><li>To skip blank lines in the file</li><li>To prevent Python from adding extra blank lines between rows</li><li>To allow reading the file as binary</li><li>To disable newline characters completely</li></ol>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (b)</strong><br>Without <code>newline=''</code>, Python's text mode adds an extra <code>\r</code> (carriage return) on Windows, causing blank rows to appear between each record. Setting <code>newline=''</code> prevents this EOL translation and lets the <code>csv</code> module handle newlines correctly.</div>
+        </div>
+
+        <div id="q-fhm-25" class="q-item">
+            <p class="font-medium text-gray-200"><span class="text-purple-400 font-bold">Q25.</span> <span class="tag tag-board">Board</span> Which method of the <code>csv.writer</code> object writes a single row?</p>
+            <ol class="opts list-[lower-alpha]"><li><code>write()</code></li><li><code>writerow()</code></li><li><code>writerows()</code></li><li><code>writeline()</code></li></ol>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (b) <code>writerow()</code></strong><br><code>writerow(row)</code> writes a single row (given as a list or tuple) to the CSV file. <code>writerows(rows)</code> writes multiple rows (a list of lists) at once.</div>
+        </div>
+
+        <div id="q-fhm-26" class="q-item">
+            <p class="font-medium text-gray-200"><span class="text-purple-400 font-bold">Q26.</span> What does <code>csv.reader</code> return for each row it reads?</p>
+            <ol class="opts list-[lower-alpha]"><li>A tuple of strings</li><li>A dictionary</li><li>A list of strings</li><li>A single string</li></ol>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (c) A list of strings</strong><br>Each row read by <code>csv.reader</code> is returned as a list of strings, where each element corresponds to one field. The delimiter is automatically removed.</div>
+        </div>
+
+        <div id="q-fhm-27" class="q-item">
+            <p class="font-medium text-gray-200"><span class="text-purple-400 font-bold">Q27.</span> Which call opens data.csv for text writing with the recommended newline setting for csv.writer?</p>
+            <ol class="opts list-[lower-alpha]"><li><code>open("data.csv", "w")</code></li><li><code>open("data.csv", "wb", newline='')</code></li><li><code>open("data.csv", "w", newline='')</code></li><li><code>open("data.csv", "r", newline='')</code></li></ol>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (c) <code>open("data.csv", "w", newline='')</code></strong><br>CSV files are text files. The mode should be <code>'w'</code> (not <code>'wb'</code>), and <code>newline=''</code> is essential to prevent blank rows.</div>
+        </div>
+
+        <div id="q-fhm-28" class="q-item">
+            <p class="font-medium text-gray-200"><span class="text-purple-400 font-bold">Q28.</span> <span class="tag tag-board">Board</span> Which file mode creates a new file but raises an error if the file already exists?</p>
+            <ol class="opts list-[lower-alpha]"><li><code>w</code></li><li><code>a</code></li><li><code>r</code></li><li><code>x</code></li></ol>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (d) <code>x</code></strong><br>Mode <code>'x'</code> (exclusive creation) opens a file for writing only. If the file already exists, a <code>FileExistsError</code> is raised. This is useful to prevent accidentally overwriting files.</div>
+        </div>
+
+        <div id="q-fhm-29" class="q-item">
+            <p class="font-medium text-gray-200"><span class="text-purple-400 font-bold">Q29.</span> What is the difference between a text file and a binary file?</p>
+            <ol class="opts list-[lower-alpha]"><li>Text files are stored in RAM; binary files are stored on disk</li><li>Text files store data as ASCII/Unicode characters with EOL translation; binary files store raw bytes with no translation</li><li>Text files cannot be read by Python</li><li>Binary files can only store numbers</li></ol>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (b)</strong><br>In text mode, Python performs End-Of-Line (EOL) translation (e.g., <code>\r\n</code> → <code>\n</code> on Windows). In binary mode, no translation occurs; data is read/written exactly as it is on disk.</div>
+        </div>
+
+        <div id="q-fhm-30" class="q-item">
+            <p class="font-medium text-gray-200"><span class="text-purple-400 font-bold">Q30.</span> <span class="tag tag-imp">Important</span> For an in-place binary update whose old and new serialized byte lengths are known to be identical, the sequence is ___.</p>
+            <ol class="opts list-[lower-alpha]"><li>Read → Modify in memory → Write at EOF</li><li><code>tell()</code> → Read → Modify in memory → <code>seek()</code> → Write</li><li>Write → <code>seek()</code> → Read → Modify</li><li>None of the above</li></ol>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (b)</strong><br>To update a specific record: use <code>tell()</code> to save the position before reading, read the record with <code>pickle.load()</code>, modify it in memory, use <code>seek(saved_position)</code> to go back to the start of that record, then overwrite it with <code>pickle.dump()</code>. This requires identical serialized lengths; general pickle records must be updated by reading, modifying and rewriting the file.</div>
+        </div>
+
+        <div id="q-fhm-31" class="q-item">
+            <p class="font-medium text-gray-200"><span class="text-purple-400 font-bold">Q31.</span> <span class="tag tag-board">Board</span> What will be the output?<br><pre>f = open("test.txt", "w")
+f.write("Python")
+f.close()
+f = open("test.txt", "a")
+f.write(" is fun")
+f.close()
+f = open("test.txt", "r")
+print(f.read())
+f.close()</pre></p>
+            <ol class="opts list-[lower-alpha]"><li><code>Python</code></li><li><code> is fun</code></li><li><code>Python is fun</code></li><li>Error</li></ol>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (c) <code>Python is fun</code></strong><br>First, "Python" is written in <code>'w'</code> mode. Then the file is opened in <code>'a'</code> (append) mode and " is fun" is added at the end. Reading gives "Python is fun".</div>
+        </div>
+
+        <div id="q-fhm-32" class="q-item">
+            <p class="font-medium text-gray-200"><span class="text-purple-400 font-bold">Q32.</span> The <code>write()</code> method of a file object writes a string and returns ___.</p>
+            <ol class="opts list-[lower-alpha]"><li><code>None</code></li><li>The number of characters written</li><li><code>True</code> on success</li><li>The string itself</li></ol>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (b) The number of characters written</strong><br><code>f.write(s)</code> returns the number of characters (in text mode) or bytes (in binary mode) written to the file.</div>
+        </div>
+
+        <div id="q-fhm-33" class="q-item">
+            <p class="font-medium text-gray-200"><span class="text-purple-400 font-bold">Q33.</span> <span class="tag tag-board">Board</span> Which of the following is NOT a valid file opening mode in Python?</p>
+            <ol class="opts list-[lower-alpha]"><li><code>rw</code></li><li><code>r+</code></li><li><code>rb+</code></li><li><code>a+</code></li></ol>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (a) <code>rw</code></strong><br><code>rw</code> is not a valid Python file mode. The correct mode for reading and writing is <code>r+</code>. <code>r+</code>, <code>rb+</code>, and <code>a+</code> are all valid.</div>
+        </div>
+
+        <div id="q-fhm-34" class="q-item">
+            <p class="font-medium text-gray-200"><span class="text-purple-400 font-bold">Q34.</span> If multiple objects are pickled (dumped) into the same binary file, how are they read back?</p>
+            <ol class="opts list-[lower-alpha]"><li>All at once using a single <code>load()</code></li><li>Using a loop that calls <code>load()</code> repeatedly until <code>EOFError</code></li><li>By specifying the object number as an argument to <code>load()</code></li><li>They cannot be read back individually</li></ol>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (b)</strong><br>Each <code>pickle.dump()</code> call writes one object. To read multiple objects, call <code>pickle.load()</code> repeatedly in a loop. The loop terminates when <code>EOFError</code> is raised (no more objects in the file).</div>
+        </div>
+
+        <div id="q-fhm-35" class="q-item">
+            <p class="font-medium text-gray-200"><span class="text-purple-400 font-bold">Q35.</span> <span class="tag tag-board">Board</span> CSV files are a type of ___ file.</p>
+            <ol class="opts list-[lower-alpha]"><li>Binary file</li><li>Audio file</li><li>Text file</li><li>Executable file</li></ol>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (c) Text file</strong><br>CSV (Comma Separated Values) files are plain text files. They store tabular data in which values are separated by a delimiter (usually a comma). They can be opened with any text editor.</div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SECTION 2: Fill in the Blanks               -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="section-block">
+        <div class="section-title">Section B — Fill in the Blanks (20 Questions)</div>
+
+        <div id="q-fhm-36" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">1.</span> The default file open mode in Python is <code>___</code>.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: <code>'r'</code> (read)</strong></div>
+        </div>
+        <div id="q-fhm-37" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">2.</span> A <code>___</code> governs the type of operations (read/write/append) possible on the opened file.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: file mode</strong></div>
+        </div>
+        <div id="q-fhm-38" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">3.</span> Python data files can be of two types: <code>___</code> files and <code>___</code> files.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: text, binary</strong></div>
+        </div>
+        <div id="q-fhm-39" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">4.</span> The other name for a file object is <code>___</code>.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: file handle (or file pointer / stream)</strong></div>
+        </div>
+        <div id="q-fhm-40" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">5.</span> To close an open file, the <code>___</code> method is used.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: <code>close()</code></strong></div>
+        </div>
+        <div id="q-fhm-41" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">6.</span> To read all file contents as a list of lines, the <code>___</code> method is used.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: <code>readlines()</code></strong></div>
+        </div>
+        <div id="q-fhm-42" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">7.</span> To write a list of strings to a text file, the <code>___</code> method is used.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: <code>writelines()</code></strong></div>
+        </div>
+        <div id="q-fhm-43" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">8.</span> Converting a Python object into a byte stream is called <code>___</code> (also known as pickling).</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: serialization</strong></div>
+        </div>
+        <div id="q-fhm-44" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">9.</span> The character that separates values in a CSV file is called the <code>___</code>.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: delimiter</strong></div>
+        </div>
+        <div id="q-fhm-45" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">10.</span> The file mode <code>___</code> opens a file for reading and writing without truncating it.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: <code>r+</code></strong></div>
+        </div>
+        <div id="q-fhm-46" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">11.</span> <code>pickle.___( )</code> is used to write a Python object to a binary file.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: <code>dump</code> → <code>pickle.dump(obj, file)</code></strong></div>
+        </div>
+        <div id="q-fhm-47" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">12.</span> <code>pickle.___( )</code> is used to read a Python object from a binary file.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: <code>load</code> → <code>pickle.load(file)</code></strong></div>
+        </div>
+        <div id="q-fhm-48" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">13.</span> The file mode used to open a binary file for both reading and updating existing records is <code>___</code>.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: <code>rb+</code></strong></div>
+        </div>
+        <div id="q-fhm-49" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">14.</span> The <code>___</code> method returns the current position of the file pointer as an integer.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: <code>tell()</code></strong></div>
+        </div>
+        <div id="q-fhm-50" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">15.</span> The <code>___</code> method moves the file pointer to a specified byte position in the file.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: <code>seek()</code></strong></div>
+        </div>
+        <div id="q-fhm-51" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">16.</span> The <code>csv.writer</code> method that writes a single row (list) to the CSV file is <code>___</code>.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: <code>writerow()</code></strong></div>
+        </div>
+        <div id="q-fhm-52" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">17.</span> The <code>csv.writer</code> method that writes multiple rows (a list of lists) at once is <code>___</code>.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: <code>writerows()</code></strong></div>
+        </div>
+        <div id="q-fhm-53" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">18.</span> When a file is opened using the <code>with</code> statement, the file is automatically closed when the block exits because of the file object's <code>___</code> method.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: <code>__exit__()</code></strong> (the context manager protocol)</div>
+        </div>
+        <div id="q-fhm-54" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">19.</span> The <code>___</code> argument in <code>open()</code> prevents Python from performing End-of-Line translation when writing CSV files.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: <code>newline=''</code></strong></div>
+        </div>
+        <div id="q-fhm-55" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">20.</span> The process of converting a byte stream back into a Python object is called <code>___</code> (also known as unpickling).</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: deserialization</strong></div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SECTION 3: True / False                     -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="section-block">
+        <div class="section-title">Section C — True / False (15 Questions)</div>
+
+        <div id="q-fhm-56" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">1.</span> When you open a file for reading (<code>'r'</code>) and the file does not exist, an error occurs.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>True</strong> — A <code>FileNotFoundError</code> is raised.</div>
+        </div>
+        <div id="q-fhm-57" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">2.</span> When you open a file for writing (<code>'w'</code>) and the file does not exist, an error occurs.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>False</strong> — Python creates a new empty file if it doesn't exist.</div>
+        </div>
+        <div id="q-fhm-58" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">3.</span> When you open an existing file in <code>'w'</code> mode, its previous content is overwritten.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>True</strong> — Mode <code>'w'</code> truncates (empties) the file before writing.</div>
+        </div>
+        <div id="q-fhm-59" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">4.</span> Absolute file paths start from the topmost level of the directory structure.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>True</strong> — Absolute paths start from the root directory (e.g., <code>C:\</code> on Windows or <code>/</code> on Linux).</div>
+        </div>
+        <div id="q-fhm-60" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">5.</span> Relative paths are relative to the current working directory.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>True</strong></div>
+        </div>
+        <div id="q-fhm-61" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">6.</span> <code>readline()</code> and <code>readlines()</code> are essentially the same.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>False</strong> — <code>readline()</code> reads one line (returns a string); <code>readlines()</code> reads all lines at once (returns a list of strings).</div>
+        </div>
+        <div id="q-fhm-62" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">7.</span> Python automatically flushes the file buffers when <code>close()</code> is called.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>True</strong> — <code>close()</code> flushes internal buffers and releases the file resource.</div>
+        </div>
+        <div id="q-fhm-63" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">8.</span> Conversion of an object hierarchy into a byte stream is called serialization.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>True</strong> — Also called pickling in Python.</div>
+        </div>
+        <div id="q-fhm-64" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">9.</span> CSV files are binary files.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>False</strong> — CSV files are plain text files (they can be opened in any text editor).</div>
+        </div>
+        <div id="q-fhm-65" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">10.</span> The <code>seek()</code> method is available only for binary files.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>False</strong> — <code>seek()</code> and <code>tell()</code> are available for both text and binary files, though their behaviour may differ in text mode.</div>
+        </div>
+        <div id="q-fhm-66" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">11.</span> The default delimiter in Python's <code>csv</code> module is a comma.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>True</strong> — The default delimiter is <code>','</code>. It can be changed using the <code>delimiter</code> parameter.</div>
+        </div>
+        <div id="q-fhm-67" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">12.</span> Multiple Python objects can be pickled (dumped) into the same binary file by calling <code>pickle.dump()</code> multiple times.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>True</strong> — Each <code>dump()</code> call appends a serialized object to the file. They are read back one at a time with <code>pickle.load()</code> in a loop.</div>
+        </div>
+        <div id="q-fhm-68" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">13.</span> The <code>with</code> statement automatically closes the file even if an exception occurs inside its block.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>True</strong> — This is the primary advantage of using <code>with open(...)</code>. It guarantees the file is closed regardless of whether an exception is raised.</div>
+        </div>
+        <div id="q-fhm-69" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">14.</span> The file mode <code>'rb+'</code> can both read and write to an existing binary file.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>True</strong> — <code>rb+</code> opens a binary file for reading and writing. The file must already exist and its contents are not truncated.</div>
+        </div>
+        <div id="q-fhm-70" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">15.</span> <code>readline()</code> returns <code>None</code> when the end of the file is reached.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>False</strong> — <code>readline()</code> returns an empty string <code>''</code> (not <code>None</code>) when EOF is reached in text files.</div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SECTION 4: Assertion & Reason               -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="section-block">
+        <div class="section-title">Section D — Assertion &amp; Reason (10 Questions)</div>
+        <p class="text-xs text-gray-400 mb-4 italic">Options for all questions: &nbsp;
+            (a) Both A and R are true, and R is the correct explanation of A &nbsp;|&nbsp;
+            (b) Both A and R are true, but R is NOT the correct explanation of A &nbsp;|&nbsp;
+            (c) A is true but R is false &nbsp;|&nbsp;
+            (d) A is false but R is true
+        </p>
+
+        <div id="q-fhm-71" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">Q1.</span><br>
+            <strong class="text-yellow-300">Assertion (A):</strong> When a file is opened in <code>'w'</code> mode, the file pointer is placed at the beginning of the file.<br>
+            <strong class="text-cyan-300">Reason (R):</strong> Opening a file in <code>'w'</code> mode truncates the existing content of the file.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (a) Both A and R are true, and R is the correct explanation of A</strong><br>Since <code>'w'</code> mode erases all content first, the file becomes empty and the pointer is naturally at position 0 (the beginning).</div>
+        </div>
+
+        <div id="q-fhm-72" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">Q2.</span><br>
+            <strong class="text-yellow-300">Assertion (A):</strong> <code>readline()</code> returns an empty string when the end of the file is reached.<br>
+            <strong class="text-cyan-300">Reason (R):</strong> <code>readlines()</code> returns an empty list when the file is empty.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (b) Both A and R are true, but R is NOT the correct explanation of A</strong><br>Both statements are individually correct, but they describe different methods in different contexts. R does not explain why A is true.</div>
+        </div>
+
+        <div id="q-fhm-73" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">Q3.</span><br>
+            <strong class="text-yellow-300">Assertion (A):</strong> A pickled integer always occupies fewer bytes than its decimal text representation.<br>
+            <strong class="text-cyan-300">Reason (R):</strong> Pickle includes protocol information as well as the encoded value.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (d) A is false but R is true</strong><br>Size depends on the value and serialization protocol; binary mode does not guarantee compression.</div>
+        </div>
+
+        <div id="q-fhm-74" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">Q4.</span><br>
+            <strong class="text-yellow-300">Assertion (A):</strong> <code>pickle.dump()</code> can serialize any Python object including lists, dictionaries, and custom class instances.<br>
+            <strong class="text-cyan-300">Reason (R):</strong> The <code>pickle</code> module implements a binary serialization protocol specific to Python.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (d) A is false but R is true</strong><br>A is false: pickle can serialize most Python objects (lists, dictionaries, tuples, custom class objects), but not <em>every</em> object; for example, a lambda function or an open file object cannot be pickled. R is true: pickle uses a Python-specific binary protocol.</div>
+        </div>
+
+        <div id="q-fhm-75" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">Q5.</span><br>
+            <strong class="text-yellow-300">Assertion (A):</strong> Using <code>newline=''</code> while opening a CSV file for writing prevents extra blank rows.<br>
+            <strong class="text-cyan-300">Reason (R):</strong> Without <code>newline=''</code>, Python adds an extra <code>\r</code> in addition to the <code>\n</code> added by <code>csv.writer</code> on Windows, resulting in <code>\r\r\n</code>.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (a) Both A and R are true, and R is the correct explanation of A</strong><br>The universal newline translation in Python's text mode conflicts with the csv module's own newline handling, producing double newlines (blank rows). <code>newline=''</code> disables this translation.</div>
+        </div>
+
+        <div id="q-fhm-76" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">Q6.</span><br>
+            <strong class="text-yellow-300">Assertion (A):</strong> A file opened with the <code>with</code> statement does not need to be explicitly closed.<br>
+            <strong class="text-cyan-300">Reason (R):</strong> The <code>with</code> statement works only for text files, not binary files.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (c) A is true but R is false</strong><br>A is correct: <code>with</code> automatically closes the file. But R is false: <code>with open(..., 'rb')</code> works perfectly for binary files too.</div>
+        </div>
+
+        <div id="q-fhm-77" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">Q7.</span><br>
+            <strong class="text-yellow-300">Assertion (A):</strong> <code>tell()</code> is used to save the file pointer position before reading a record so that the same position can be restored later with <code>seek()</code> to update the record.<br>
+            <strong class="text-cyan-300">Reason (R):</strong> <code>seek()</code> and <code>tell()</code> together enable random access in binary files.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (a) Both A and R are true, and R is the correct explanation of A</strong><br>This pattern is suitable only if the new serialized record has exactly the same byte length as the old record. For general pickle updates use read–modify–rewrite. The position-saving sequence is: <code>pos = f.tell()</code> → read → modify → <code>f.seek(pos)</code> → write.</div>
+        </div>
+
+        <div id="q-fhm-78" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">Q8.</span><br>
+            <strong class="text-yellow-300">Assertion (A):</strong> Use writerows() to write several CSV records from a list of rows.<br>
+            <strong class="text-cyan-300">Reason (R):</strong> writerows() iterates through the outer iterable and writes each contained row.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (a) Both A and R are true and R is the correct explanation of A</strong></div>
+        </div>
+
+        <div id="q-fhm-79" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">Q9.</span><br>
+            <strong class="text-yellow-300">Assertion (A):</strong> A successful open in <code>'x'</code> mode creates a new file without overwriting an existing one.<br>
+            <strong class="text-cyan-300">Reason (R):</strong> If the file already exists, <code>'x'</code> mode raises a <code>FileExistsError</code>.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (a) Both A and R are true, and R is the correct explanation of A</strong><br>Mode <code>'x'</code> is exclusive creation: it succeeds only when the file does NOT exist, ensuring no accidental overwrite.</div>
+        </div>
+
+        <div id="q-fhm-80" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">Q10.</span><br>
+            <strong class="text-yellow-300">Assertion (A):</strong> <code>fh.read(5)</code> after <code>fh.read()</code> has already been called returns an empty string.<br>
+            <strong class="text-cyan-300">Reason (R):</strong> <code>fh.read()</code> without arguments reads the entire file, moving the file pointer to EOF.</p>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box"><strong>Answer: (a) Both A and R are true, and R is the correct explanation of A</strong><br>After <code>fh.read()</code> consumes the entire file, the pointer is at EOF. Any subsequent read returns <code>''</code> (empty string) because there is nothing left to read.</div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SECTION 5: Output-Based Questions           -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="section-block">
+        <div class="section-title">Section E — Output-Based Questions (10 Questions)</div>
+        <p class="text-xs text-gray-400 mb-4 italic">Predict the output of each code snippet. Click "Show Answer" to verify.</p>
+
+        <div id="q-fhm-81" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">Q1.</span> <span class="tag tag-board">Board</span></p>
+<pre>f = open("test.txt", "w")
+f.write("Hello World")
+f.close()
+f = open("test.txt", "r")
+print(f.read(5))
+print(f.tell())
+f.close()</pre>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box">
+                <strong>Output:</strong>
+<pre>Hello
+5</pre>
+                <strong>Explanation:</strong> <code>read(5)</code> reads 5 characters: <code>"Hello"</code>. After reading, the pointer is at position 5, so <code>tell()</code> returns <code>5</code>.
+            </div>
+        </div>
+
+        <div id="q-fhm-82" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">Q2.</span> <span class="tag tag-board">Board</span></p>
+<pre>fh = open("poem.txt", "w")
+fh.write("Line one\n")
+fh.write("Line two\n")
+fh.write("Line three\n")
+fh.close()
+fh = open("poem.txt", "r")
+size = len(fh.read())
+print(fh.read(5))</pre>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box">
+                <strong>Output:</strong> <em>(no output / empty line)</em><br>
+                <strong>Explanation:</strong> <code>fh.read()</code> reads the entire file, moving the pointer to EOF. The subsequent <code>fh.read(5)</code> finds nothing left and returns <code>''</code>. <code>print('')</code> prints an empty line.
+            </div>
+        </div>
+
+        <div id="q-fhm-83" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">Q3.</span> <span class="tag tag-board">Board</span></p>
+<pre># Assume data.txt contains:
+# Apple
+# Banana
+# Cherry
+fh = open("data.txt", "r")
+lst = fh.readlines()
+print(lst[0], end='')
+print(lst[-1], end='')
+fh.close()</pre>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box">
+                <strong>Output:</strong>
+<pre>Apple
+Cherry
+</pre>
+                <strong>Explanation:</strong> <code>readlines()</code> returns <code>['Apple\n', 'Banana\n', 'Cherry\n']</code>. <code>lst[0]</code> is <code>'Apple\n'</code> and <code>lst[-1]</code> is <code>'Cherry\n'</code>. <code>end=''</code> suppresses extra newlines, so each line's own <code>\n</code> is used.
+            </div>
+        </div>
+
+        <div id="q-fhm-84" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">Q4.</span> <span class="tag tag-board">Board</span></p>
+<pre>import pickle
+data = [10, 20, 30]
+with open("nums.dat", "wb") as f:
+    pickle.dump(data, f)
+with open("nums.dat", "rb") as f:
+    result = pickle.load(f)
+    print(result)
+    print(type(result))</pre>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box">
+                <strong>Output:</strong>
+<pre>[10, 20, 30]
+&lt;class 'list'&gt;</pre>
+                <strong>Explanation:</strong> The list is pickled and then unpickled. The type is preserved as <code>list</code>.
+            </div>
+        </div>
+
+        <div id="q-fhm-85" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">Q5.</span> <span class="tag tag-board">Board</span></p>
+<pre>import pickle
+Names = ['Ram', 'Shyam', 'Mohan', 'Hari', 'Geeta']
+lst = []
+for i in range(-1, -4, -1):
+    lst.append(Names[i])
+with open('test.dat', 'wb') as fout:
+    pickle.dump(lst, fout)
+with open('test.dat', 'rb') as fin:
+    nlist = pickle.load(fin)
+    print(nlist)</pre>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box">
+                <strong>Output:</strong>
+<pre>['Geeta', 'Hari', 'Mohan']</pre>
+                <strong>Explanation:</strong> <code>range(-1, -4, -1)</code> gives <code>-1, -2, -3</code>. <code>Names[-1]='Geeta'</code>, <code>Names[-2]='Hari'</code>, <code>Names[-3]='Mohan'</code>. These are added to <code>lst</code>, then pickled and printed.
+            </div>
+        </div>
+
+        <div id="q-fhm-86" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">Q6.</span></p>
+<pre># Assume New.txt does NOT exist before this code runs.
+obj = open("New.txt", "w")
+obj.write("India")
+obj.write("is")
+obj.write("great")
+obj.close()
+obj1 = open("New.txt", "r")
+s1 = obj1.read(7)
+print(s1)
+obj1.close()</pre>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box">
+                <strong>Output:</strong>
+<pre>Indiais</pre>
+                <strong>Explanation:</strong> All three <code>write()</code> calls have no <code>\n</code>, so the file contains <code>"Indiaisgreat"</code> as one continuous string. <code>read(7)</code> reads the first 7 characters: <code>"Indiais"</code>.
+            </div>
+        </div>
+
+        <div id="q-fhm-87" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">Q7.</span></p>
+<pre>import csv
+data = [['Name','Marks'],['Asha',95],['Bala',88]]
+with open('result.csv','w',newline='') as f:
+    w = csv.writer(f)
+    w.writerows(data)
+with open('result.csv','r') as f:
+    r = csv.reader(f)
+    for row in r:
+        print(row)</pre>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box">
+                <strong>Output:</strong>
+<pre>['Name', 'Marks']
+['Asha', '95']
+['Bala', '88']</pre>
+                <strong>Explanation:</strong> <code>csv.reader</code> returns every field as a string. So <code>95</code> and <code>88</code> are read back as <code>'95'</code> and <code>'88'</code>, not integers.
+            </div>
+        </div>
+
+        <div id="q-fhm-88" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">Q8.</span> <span class="tag tag-board">Board</span></p>
+<pre># story.txt contains:
+# My first book was Me and My Family.
+# It gave Me a chance to be known.
+f = open("story.txt", "r")
+count = 0
+for line in f:
+    words = line.split()
+    for w in words:
+        if w == "Me" or w == "My":
+            count += 1
+print(count)
+f.close()</pre>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box">
+                <strong>Output:</strong>
+<pre>4</pre>
+                <strong>Explanation:</strong> Line 1 has <code>My</code>, <code>Me</code>, <code>My</code> (3 matches). Line 2 has <code>Me</code> (1 match). Total = 4.
+            </div>
+        </div>
+
+        <div id="q-fhm-89" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">Q9.</span> <span class="tag tag-board">Board</span></p>
+<pre>f = open("data.txt","w")
+f.write("CBSE\n")
+f.write("Board\n")
+f.write("Exam\n")
+f.close()
+f = open("data.txt","r")
+print(f.readline(), end='')
+f.seek(0)
+print(f.readline(), end='')
+f.close()</pre>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box">
+                <strong>Output:</strong>
+<pre>CBSE
+CBSE</pre>
+                <strong>Explanation:</strong> First <code>readline()</code> reads <code>"CBSE\n"</code>. Then <code>seek(0)</code> resets the pointer to the beginning. The second <code>readline()</code> reads <code>"CBSE\n"</code> again.
+            </div>
+        </div>
+
+        <div id="q-fhm-90" class="q-item">
+            <p class="text-gray-200"><span class="text-purple-400 font-bold">Q10.</span> <span class="tag tag-board">Board</span></p>
+<pre>import pickle
+rec1 = {'ID':1, 'Name':'Anita', 'Marks':92}
+rec2 = {'ID':2, 'Name':'Rahul', 'Marks':78}
+with open('students.dat','wb') as f:
+    pickle.dump(rec1, f)
+    pickle.dump(rec2, f)
+
+with open('students.dat','rb') as f:
+    try:
+        while True:
+            d = pickle.load(f)
+            if d['Marks'] > 80:
+                print(d['Name'])
+    except EOFError:
+        pass</pre>
+            <button class="toggle-btn mt-2" onclick="toggle(this)">Show Answer</button>
+            <div class="ans-box">
+                <strong>Output:</strong>
+<pre>Anita</pre>
+                <strong>Explanation:</strong> Two records are pickled. On reading, <code>rec1</code> has Marks=92 &gt; 80 → prints <code>Anita</code>. <code>rec2</code> has Marks=78 which is not &gt; 80. <code>EOFError</code> is caught silently.
+            </div>
+        </div>
+    </div>
+
+    <!-- Show All Answers (bottom) -->
+    <div class="text-center mt-6 mb-4">
+        <button class="show-all-btn" onclick="toggleAllAnswers()">Show All Answers</button>
+    </div>
+
+    <footer class="text-center mt-6 text-sm text-gray-500">
+        <p>CBSE Class 12 Computer Science &mdash; File Handling Question Bank &mdash; Pulak's Study Hub</p>
+    </footer>
+</div>
+
+<script>
+    function toggle(btn) {
+        const box = btn.nextElementSibling;
+        const visible = box.style.display === 'block';
+        box.style.display = visible ? 'none' : 'block';
+        btn.textContent = visible ? 'Show Answer' : 'Hide Answer';
+    }
+
+    let allShown = false;
+    function toggleAllAnswers() {
+        allShown = !allShown;
+        document.querySelectorAll('.ans-box').forEach(box => {
+            box.style.display = allShown ? 'block' : 'none';
+        });
+        document.querySelectorAll('.toggle-btn').forEach(btn => {
+            btn.textContent = allShown ? 'Hide Answer' : 'Show Answer';
+        });
+        document.querySelectorAll('.show-all-btn').forEach(btn => {
+            btn.textContent = allShown ? 'Hide All Answers' : 'Show All Answers';
+        });
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,1997 @@
+\documentclass[11pt,a4paper]{book}
+\usepackage[margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}\usepackage[scaled=0.92]{helvet}\usepackage{courier}
+\usepackage{xcolor,tcolorbox,listings,enumitem,titlesec,booktabs,array,longtable,needspace,amssymb,tikz}
+\usetikzlibrary{positioning}
+\tcbuselibrary{breakable,skins}
+\definecolor{cbseblue}{HTML}{1F3864}\definecolor{cbsegrey}{HTML}{6B6B6B}
+\definecolor{ansgreen}{HTML}{E8F3EA}\definecolor{ansedge}{HTML}{2E7D32}
+\definecolor{outbg}{HTML}{F4F4F4}\definecolor{scopebg}{HTML}{EAF0FA}
+\titleformat{\chapter}[display]{\bfseries\Huge\color{cbseblue}}{}{0pt}{}
+\titleformat{\section}{\Large\bfseries\color{cbseblue}}{}{0pt}{}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\lstdefinestyle{py}{language=Python,basicstyle=\ttfamily\small,keywordstyle=\color{cbseblue}\bfseries,
+  commentstyle=\color{cbsegrey}\itshape,stringstyle=\color{ansedge},showstringspaces=false,
+  columns=fullflexible,keepspaces=true,upquote=true,breaklines=true,frame=single,rulecolor=\color{cbsegrey!40},
+  backgroundcolor=\color{white},xleftmargin=4pt,xrightmargin=4pt,literate={`}{\textasciigrave}1}
+\lstdefinestyle{sql}{language=SQL,basicstyle=\ttfamily\small,keywordstyle=\color{cbseblue}\bfseries,
+  morekeywords={DESCRIBE,DESC,SHOW,USE,DATABASES,TABLES,NATURAL,JOIN,ALTER,MODIFY,ADD,COLUMN,DROP,LIKE,BETWEEN,IN,IS,NULL,DISTINCT,HAVING,GROUP,ORDER,BY,COUNT,MAX,MIN,AVG,SUM,PRIMARY,KEY,FOREIGN,REFERENCES,UNIQUE,DEFAULT,CHECK,VARCHAR,CHAR,INT,FLOAT,DATE,DECIMAL},
+  showstringspaces=false,columns=fullflexible,keepspaces=true,upquote=true,breaklines=true,frame=single,
+  rulecolor=\color{cbsegrey!40},xleftmargin=4pt,xrightmargin=4pt}
+\lstnewenvironment{code}{\lstset{style=py}}{}
+\lstnewenvironment{sqlcode}{\lstset{style=sql}}{}
+\newtcolorbox{qbox}[1]{breakable,enhanced,colback=white,colframe=cbseblue,boxrule=0.6pt,arc=1pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,title={#1},fonttitle=\bfseries\small,coltitle=white,colbacktitle=cbseblue}
+\newtcolorbox{abox}{breakable,enhanced,colback=ansgreen,colframe=ansedge,boxrule=0.5pt,arc=1pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,title={Answer},fonttitle=\bfseries\small,coltitle=white,colbacktitle=ansedge}
+\newtcolorbox{scopebox}[1]{breakable,colback=scopebg,colframe=cbseblue!60,boxrule=0.5pt,arc=1pt,
+  title={#1},fonttitle=\bfseries\small,coltitle=white,colbacktitle=cbseblue!80}
+\newtcolorbox{outbox}{breakable,colback=outbg,colframe=cbsegrey!50,boxrule=0.4pt,arc=0pt,left=4pt,right=4pt,top=2pt,bottom=2pt}
+\newcommand{\py}[1]{\texttt{#1}}
+\usepackage{xurl}\usepackage[hidelinks]{hyperref}
+\newtcolorbox{corrected}{breakable,enhanced,colback=white,colframe=black!35,boxrule=0.4pt,arc=0pt,left=6pt,right=4pt,top=3pt,bottom=3pt,fontupper=\small}
+\usepackage{multicol}
+\lstdefinestyle{plainout}{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,upquote=true,breaklines=true,frame=single,rulecolor=\color{cbsegrey!40},backgroundcolor=\color{outbg},xleftmargin=4pt,xrightmargin=4pt}
+\lstnewenvironment{pyout}{\lstset{style=plainout}}{}
+\lstnewenvironment{filebox}{\lstset{style=plainout}}{}
+\begin{document}
+
+\begin{titlepage}\centering\vspace*{3cm}
+{\Huge\bfseries\color{cbseblue} Database Concepts and SQL\par}\vspace{0.6cm}
+{\Large Relational model, SQL commands, aggregates and joins\par}\vspace{0.4cm}
+{\large CBSE Class XII Computer Science (083) \textbullet{} Session 2026--27\par}
+\vfill{\large Board-pattern question bank with fully worked answers\par}\vspace{1cm}
+\end{titlepage}
+\chapter*{How to use this book}
+\addcontentsline{toc}{chapter}{How to use this book}
+\begin{scopebox}{Syllabus scope --- Unit III: Database Management (20 marks)}
+Database concepts: introduction, purpose and need. Relational data model: relation, attribute, tuple,
+domain, degree, cardinality, keys (candidate, primary, alternate, foreign). Structured Query Language:
+data definition and data manipulation, data types (\py{CHAR(n)}, \py{VARCHAR(n)}, \py{INT}, \py{FLOAT},
+\py{DATE}), constraints (\py{NOT NULL}, \py{UNIQUE}, \py{PRIMARY KEY}), \py{CREATE DATABASE}, \py{USE},
+\py{SHOW DATABASES}, \py{DROP DATABASE}, \py{SHOW TABLES}, \py{CREATE TABLE}, \py{DESCRIBE},
+\py{ALTER TABLE} (add/remove an attribute, add/remove primary key), \py{DROP TABLE}, \py{INSERT},
+\py{DELETE}, \py{SELECT}, operators (mathematical, relational, logical), aliasing, \py{DISTINCT},
+\py{WHERE}, \py{IN}, \py{BETWEEN}, \py{ORDER BY}, meaning of \py{NULL}, \py{IS NULL}, \py{IS NOT NULL},
+\py{LIKE}, \py{UPDATE}, aggregate functions (\py{MAX}, \py{MIN}, \py{AVG}, \py{SUM}, \py{COUNT}),
+\py{GROUP BY}, \py{HAVING}; joins: Cartesian product, equi-join and natural join.
+\end{scopebox}
+
+\textbf{Sections.} The book follows the question types of the board paper: A --- multiple choice;
+B --- assertion and reason; C --- very short answer; D --- distinguish between; E --- predict the output of
+SQL queries; F --- find and correct the errors; G --- write SQL commands; H --- case-based questions.
+
+\textbf{Every output is real.} Each table shown as an output was produced by running the query on MySQL-compatible
+MariaDB 10.11 with exactly the sample data printed below. Columns show their headings exactly as MySQL prints them,
+for example \py{COUNT(*)} or \py{AVG(Marks)}; \py{AVG} returns four decimal places in MySQL.
+Where a query has no \py{ORDER BY}, SQL does not fix the order of the rows: the order printed is the one the server
+returned, and an answer listing the same rows in another order is equally correct. In \py{DESCRIBE} output, MySQL~8 prints \py{int} where MariaDB prints \py{int(11)}; both are the same type.
+
+\section*{Sample tables used throughout}
+\textbf{Table: STUDENT}\par
+{\small\begin{tabular}{|l|l|l|l|l|l|}\hline
+\textbf{RollNo} & \textbf{Name} & \textbf{Class} & \textbf{Stream} & \textbf{Marks} & \textbf{City} \\ \hline
+1 & Aarav & 12A & Science & 92 & Kolkata \\
+2 & Diya & 12B & Commerce & 78 & Howrah \\
+3 & Kabir & 12A & Science & 65 & Kolkata \\
+4 & Meera & 12C & Humanities & 88 & Durgapur \\
+5 & Rohan & 12B & Commerce & NULL & Howrah \\
+6 & Sneha & 12A & Science & 74 & Siliguri \\
+7 & Arjun & 12C & Humanities & 59 & Kolkata \\
+8 & Ananya & 12B & Commerce & 81 & Durgapur \\
+\hline\end{tabular}}
+
+\medskip\textbf{Table: EMPLOYEE}\par
+{\small\begin{tabular}{|l|l|l|l|l|l|}\hline
+\textbf{EmpNo} & \textbf{EName} & \textbf{Gender} & \textbf{DeptNo} & \textbf{Salary} & \textbf{Comm} \\ \hline
+101 & Ravi Sharma & M & 10 & 52000 & NULL \\
+102 & Priya Das & F & 20 & 61000 & 5000 \\
+103 & Amit Roy & M & 10 & 45000 & NULL \\
+104 & Neha Gupta & F & 30 & 70000 & 8000 \\
+105 & Sourav Pal & M & 20 & 38000 & 2000 \\
+106 & Ritu Sen & F & 40 & 47000 & NULL \\
+\hline\end{tabular}}
+
+\medskip\textbf{Table: DEPT}\par
+{\small\begin{tabular}{|l|l|l|}\hline
+\textbf{DeptNo} & \textbf{DName} & \textbf{Location} \\ \hline
+10 & Sales & Kolkata \\
+20 & Accounts & Delhi \\
+30 & HR & Mumbai \\
+\hline\end{tabular}}
+
+\medskip\textbf{Table: ITEM} \hspace{3cm} \textbf{Table: SUPPLIER}\par
+{\small\begin{tabular}{|l|l|l|l|l|}\hline
+\textbf{ICode} & \textbf{IName} & \textbf{Price} & \textbf{Qty} & \textbf{SCode} \\ \hline
+I01 & Pen & 15 & 120 & S01 \\
+I02 & Notebook & 60 & 80 & S02 \\
+I03 & Eraser & 5 & 200 & S01 \\
+I04 & Marker & 35 & NULL & S03 \\
+I05 & Stapler & 140 & 25 & S02 \\
+\hline\end{tabular}}
+\hspace{1cm}{\small\begin{tabular}{|l|l|l|}\hline
+\textbf{SCode} & \textbf{SName} & \textbf{City} \\ \hline
+S01 & Classmate & Kolkata \\
+S02 & Navneet & Mumbai \\
+S03 & Camlin & Pune \\
+\hline\end{tabular}}
+
+\clearpage
+
+\tableofcontents\clearpage
+\section*{Section A --- Multiple Choice Questions}\markboth{Database Concepts and SQL}{Section A --- Multiple Choice Questions}
+\addcontentsline{toc}{section}{Section A --- Multiple Choice Questions}
+\textit{1 mark each. Choose the correct option.}
+
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q1 \hfill [1 mark]}
+Which SQL command displays the structure (column names, data types and keys) of a table?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item \mbox{\texttt{SHOW TABLE}}\item \mbox{\texttt{DESCRIBE}}\item \mbox{\texttt{DISPLAY}}\item \mbox{\texttt{STRUCTURE}}\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) \mbox{\texttt{DESCRIBE}}
+
+\mbox{\texttt{DESCRIBE STUDENT;}} (or its short form \mbox{\texttt{DESC STUDENT;}}) shows the structure.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q2 \hfill [1 mark]}
+The number of attributes (columns) in a relation is called its
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item cardinality\item degree\item domain\item tuple\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) degree
+
+Degree counts columns; cardinality counts rows.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q3 \hfill [1 mark]}
+A candidate key that is \textbf{not} chosen as the primary key is called
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item foreign key\item composite key\item alternate key\item super key\end{enumerate}
+\end{qbox}
+\begin{abox}
+(c) alternate key
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q4 \hfill [1 mark]}
+Which of the following is a DDL command?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item \mbox{\texttt{INSERT}}\item \mbox{\texttt{UPDATE}}\item \mbox{\texttt{ALTER}}\item \mbox{\texttt{DELETE}}\end{enumerate}
+\end{qbox}
+\begin{abox}
+(c) \mbox{\texttt{ALTER}}
+
+\mbox{\texttt{ALTER}} changes the structure of a table, so it is Data Definition Language. The other three change data (DML).
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q5 \hfill [1 mark]}
+In the \mbox{\texttt{LIKE}} operator, which wildcard matches \textbf{exactly one} character?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item \mbox{\texttt{\%}}\item \mbox{\texttt{\_}}\item \mbox{\texttt{*}}\item \mbox{\texttt{?}}\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) \mbox{\texttt{\_}}
+
+\mbox{\texttt{\%}} matches zero or more characters.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q6 \hfill [1 mark]}
+Which clause is used to apply a condition on groups formed by \mbox{\texttt{GROUP BY}}?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item \mbox{\texttt{WHERE}}\item \mbox{\texttt{ORDER BY}}\item \mbox{\texttt{HAVING}}\item \mbox{\texttt{DISTINCT}}\end{enumerate}
+\end{qbox}
+\begin{abox}
+(c) \mbox{\texttt{HAVING}}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q7 \hfill [1 mark]}
+Which aggregate expression counts \textbf{all} rows of a table, including rows that contain NULL values?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item \mbox{\texttt{COUNT(Marks)}}\item \mbox{\texttt{COUNT(*)}}\item \mbox{\texttt{SUM(*)}}\item \mbox{\texttt{COUNT(DISTINCT Marks)}}\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) \mbox{\texttt{COUNT(*)}}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q8 \hfill [1 mark]}
+If \mbox{\texttt{ORDER BY}} is used without \mbox{\texttt{ASC}} or \mbox{\texttt{DESC}}, the rows are arranged in
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item descending order\item ascending order\item the order of insertion\item random order\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) ascending order
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q9 \hfill [1 mark]}
+Which condition correctly selects students whose marks are not recorded?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item \mbox{\texttt{Marks = NULL}}\item \mbox{\texttt{Marks == NULL}}\item \mbox{\texttt{Marks IS NULL}}\item \mbox{\texttt{Marks = \textquotesingle{}NULL\textquotesingle{}}}\end{enumerate}
+\end{qbox}
+\begin{abox}
+(c) \mbox{\texttt{Marks IS NULL}}
+
+A comparison with NULL using \mbox{\texttt{=}} is never true; \mbox{\texttt{IS NULL}} must be used.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q10 \hfill [1 mark]}
+Table ITEM has 5 rows and table SUPPLIER has 3 rows. How many rows does \texttt{SELECT * FROM ITEM, SUPPLIER;} return?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item 8\item 5\item 15\item 3\end{enumerate}
+\end{qbox}
+\begin{abox}
+(c) 15
+
+A Cartesian product pairs every row of one table with every row of the other: $5 \times 3 = 15$.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q11 \hfill [1 mark]}
+Which command removes a table together with its structure from the database?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item \mbox{\texttt{DELETE FROM STUDENT;}}\item \mbox{\texttt{DROP TABLE STUDENT;}}\item \mbox{\texttt{REMOVE STUDENT;}}\item \texttt{ALTER TABLE STUDENT DROP;}\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) \mbox{\texttt{DROP TABLE STUDENT;}}
+
+\mbox{\texttt{DELETE}} removes only the rows; the empty table remains.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q12 \hfill [1 mark]}
+The constraint that links a column of one table to the primary key of another table is
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item \mbox{\texttt{UNIQUE}}\item \mbox{\texttt{NOT NULL}}\item \mbox{\texttt{PRIMARY KEY}}\item \mbox{\texttt{FOREIGN KEY}}\end{enumerate}
+\end{qbox}
+\begin{abox}
+(d) \mbox{\texttt{FOREIGN KEY}}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q13 \hfill [1 mark]}
+Which data type stores a \textbf{fixed-length} string, padding shorter values with spaces?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item \mbox{\texttt{VARCHAR(n)}}\item \mbox{\texttt{CHAR(n)}}\item \mbox{\texttt{TEXT}}\item \mbox{\texttt{INT}}\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) \mbox{\texttt{CHAR(n)}}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q14 \hfill [1 mark]}
+What is the output of \texttt{SELECT COUNT(Marks) FROM STUDENT;} for the sample table STUDENT?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item 8\item 7\item 6\item NULL\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) 7
+
+Output: 7. \mbox{\texttt{COUNT(column)}} ignores the NULL value in Rohan's row.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q15 \hfill [1 mark]}
+Which keyword is used in a \mbox{\texttt{SELECT}} statement to remove duplicate rows from the output?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item \mbox{\texttt{UNIQUE}}\item \mbox{\texttt{DISTINCT}}\item \mbox{\texttt{DIFFERENT}}\item \mbox{\texttt{SINGLE}}\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) \mbox{\texttt{DISTINCT}}
+\end{abox}
+\vspace{4pt}
+
+\section*{Section B --- Assertion and Reason}\markboth{Database Concepts and SQL}{Section B --- Assertion and Reason}
+\addcontentsline{toc}{section}{Section B --- Assertion and Reason}
+\textit{1 mark each. Choose the correct option.}
+
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q16 \hfill [1 mark]}
+\textbf{Assertion (A):} A table can have more than one candidate key.\\
+\textbf{Reason (R):} Each candidate key can uniquely identify every tuple of the table.
+
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Both A and R are true and R is the correct explanation of A.\item Both A and R are true but R is not the correct explanation of A.\item A is true but R is false.\item A is false but R is true.\end{enumerate}
+\end{qbox}
+\begin{abox}
+(a) Both A and R are true and R is the correct explanation of A.
+
+In a table with columns RollNo and AadhaarNo, both identify a student uniquely, so both are candidate keys.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q17 \hfill [1 mark]}
+\textbf{Assertion (A):} \mbox{\texttt{COUNT(Marks)}} may return a smaller value than \mbox{\texttt{COUNT(*)}} for the same table.\\
+\textbf{Reason (R):} Aggregate functions applied to a column ignore NULL values in that column.
+
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Both A and R are true and R is the correct explanation of A.\item Both A and R are true but R is not the correct explanation of A.\item A is true but R is false.\item A is false but R is true.\end{enumerate}
+\end{qbox}
+\begin{abox}
+(a) Both A and R are true and R is the correct explanation of A.
+
+For STUDENT, \mbox{\texttt{COUNT(*)}} is 8 but \mbox{\texttt{COUNT(Marks)}} is 7 because one mark is NULL.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q18 \hfill [1 mark]}
+\textbf{Assertion (A):} An aggregate function cannot be used in the \mbox{\texttt{WHERE}} clause.\\
+\textbf{Reason (R):} \mbox{\texttt{WHERE}} is applied to individual rows before the rows are grouped.
+
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Both A and R are true and R is the correct explanation of A.\item Both A and R are true but R is not the correct explanation of A.\item A is true but R is false.\item A is false but R is true.\end{enumerate}
+\end{qbox}
+\begin{abox}
+(a) Both A and R are true and R is the correct explanation of A.
+
+Conditions on aggregates belong in \mbox{\texttt{HAVING}}, which is applied after grouping.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q19 \hfill [1 mark]}
+\textbf{Assertion (A):} \mbox{\texttt{DELETE FROM STUDENT;}} removes the table STUDENT from the database.\\
+\textbf{Reason (R):} \mbox{\texttt{DELETE}} is a DML command.
+
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Both A and R are true and R is the correct explanation of A.\item Both A and R are true but R is not the correct explanation of A.\item A is true but R is false.\item A is false but R is true.\end{enumerate}
+\end{qbox}
+\begin{abox}
+(d) A is false but R is true.
+
+The statement removes all rows but the table structure remains. \mbox{\texttt{DROP TABLE}} removes the table.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q20 \hfill [1 mark]}
+\textbf{Assertion (A):} A foreign key column may contain NULL values.\\
+\textbf{Reason (R):} A foreign key must be the primary key of its own table.
+
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Both A and R are true and R is the correct explanation of A.\item Both A and R are true but R is not the correct explanation of A.\item A is true but R is false.\item A is false but R is true.\end{enumerate}
+\end{qbox}
+\begin{abox}
+(c) A is true but R is false.
+
+A foreign key refers to the primary key of \emph{another} table; it need not be a key of its own table, and an employee not yet assigned to a department can have NULL in DeptNo.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q21 \hfill [1 mark]}
+\textbf{Assertion (A):} A natural join displays the common column only once.\\
+\textbf{Reason (R):} A natural join is an equi-join on all columns having the same name in both tables.
+
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Both A and R are true and R is the correct explanation of A.\item Both A and R are true but R is not the correct explanation of A.\item A is true but R is false.\item A is false but R is true.\end{enumerate}
+\end{qbox}
+\begin{abox}
+(a) Both A and R are true and R is the correct explanation of A.
+
+In \texttt{ITEM NATURAL JOIN SUPPLIER} the column SCode appears once, while an equi-join written with \mbox{\texttt{WHERE}} and \mbox{\texttt{SELECT *}} shows it twice.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q22 \hfill [1 mark]}
+\textbf{Assertion (A):} The primary key column of a table can contain duplicate values.\\
+\textbf{Reason (R):} A primary key uniquely identifies each row of a table.
+
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Both A and R are true and R is the correct explanation of A.\item Both A and R are true but R is not the correct explanation of A.\item A is true but R is false.\item A is false but R is true.\end{enumerate}
+\end{qbox}
+\begin{abox}
+(d) A is false but R is true.
+
+Because a primary key must identify each row uniquely, it can contain neither duplicates nor NULLs.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q23 \hfill [1 mark]}
+\textbf{Assertion (A):} The pattern \mbox{\texttt{\textquotesingle{}A\%\textquotesingle{}}} in \mbox{\texttt{LIKE}} matches all names that begin with A.\\
+\textbf{Reason (R):} \mbox{\texttt{\%}} matches exactly one character.
+
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Both A and R are true and R is the correct explanation of A.\item Both A and R are true but R is not the correct explanation of A.\item A is true but R is false.\item A is false but R is true.\end{enumerate}
+\end{qbox}
+\begin{abox}
+(c) A is true but R is false.
+
+\mbox{\texttt{\%}} matches zero or more characters; \mbox{\texttt{\_}} matches exactly one.
+\end{abox}
+\vspace{4pt}
+
+\section*{Section C --- Very Short Answer Questions}\markboth{Database Concepts and SQL}{Section C --- Very Short Answer Questions}
+\addcontentsline{toc}{section}{Section C --- Very Short Answer Questions}
+\textit{1 or 2 marks each.}
+
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q24 \hfill [2 marks]}
+Define \textbf{degree} and \textbf{cardinality} of a relation. Write the degree and cardinality of the sample table STUDENT.
+\end{qbox}
+\begin{abox}
+Degree is the number of attributes (columns) in a relation; cardinality is the number of tuples (rows).
+
+For STUDENT: degree = 6, cardinality = 8.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q25 \hfill [2 marks]}
+Explain the terms \textbf{relation}, \textbf{tuple}, \textbf{attribute} and \textbf{domain} with reference to the table STUDENT.
+\end{qbox}
+\begin{abox}
+\begin{itemize}[nosep]\item \textbf{Relation}: a table of rows and columns, e.g.\ STUDENT.\item \textbf{Tuple}: one row, e.g.\ (1, Aarav, 12A, Science, 92, Kolkata).\item \textbf{Attribute}: one column, e.g.\ Marks.\item \textbf{Domain}: the set of permissible values of an attribute, e.g.\ Stream can be Science, Commerce or Humanities.\end{itemize}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q26 \hfill [2 marks]}
+A table MEMBER has the columns MemberID, AadhaarNo, Name and Phone. Each member has a different MemberID and a different AadhaarNo, and MemberID has been chosen to identify members. Identify the candidate keys, the primary key and the alternate key.
+\end{qbox}
+\begin{abox}
+Candidate keys: MemberID and AadhaarNo (both identify a member uniquely).
+
+Primary key: MemberID.
+
+Alternate key: AadhaarNo. (Name and Phone are not keys: two members may share a name, and family members may share a phone.)
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q27 \hfill [2 marks]}
+What is a \textbf{foreign key}? Identify the foreign key in the sample tables EMPLOYEE and DEPT.
+\end{qbox}
+\begin{abox}
+A foreign key is a column (or set of columns) of one table whose values refer to the primary key of another table. It links the two tables.
+
+DeptNo in EMPLOYEE is a foreign key referring to DeptNo, the primary key of DEPT.
+
+(The sample table has one employee with DeptNo 40, which is not in DEPT. If the foreign key were defined in MySQL, this row would be refused.)
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q28 \hfill [2 marks]}
+Give two advantages of storing data in a database rather than in separate files.
+\end{qbox}
+\begin{abox}
+\begin{itemize}[nosep]\item \textbf{Less redundancy}: data is stored once and shared, instead of being repeated in many files.\item \textbf{Consistency}: because data is not duplicated, an update in one place cannot leave a conflicting copy elsewhere.\end{itemize}Other valid points: controlled sharing among users, security through access permissions, and easy querying with SQL.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q29 \hfill [1 mark]}
+Write SQL commands to (i) create a database named SCHOOL and (ii) open it for use.
+\end{qbox}
+\begin{abox}
+\begin{sqlcode}
+CREATE DATABASE SCHOOL;
+USE SCHOOL;
+\end{sqlcode}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q30 \hfill [1 mark]}
+Write the SQL command to display the names of all tables in the current database.
+\end{qbox}
+\begin{abox}
+\begin{sqlcode}
+SHOW TABLES;
+\end{sqlcode}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q31 \hfill [2 marks]}
+What is a \textbf{constraint}? Name any three constraints.
+\end{qbox}
+\begin{abox}
+A constraint is a rule applied to a column that restricts the values it may hold, so that only valid data is stored.
+
+Examples: \mbox{\texttt{NOT NULL}}, \mbox{\texttt{UNIQUE}}, \mbox{\texttt{PRIMARY KEY}} (also \mbox{\texttt{DEFAULT}} and \mbox{\texttt{FOREIGN KEY}}).
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q32 \hfill [2 marks]}
+What does NULL represent in a table? Why does the condition \mbox{\texttt{Marks = NULL}} not select any row?
+\end{qbox}
+\begin{abox}
+NULL means the value is unknown or not available. It is not zero and not a blank string.
+
+Any comparison with NULL using \mbox{\texttt{=}} gives an unknown result, which is never treated as true, so no row is selected. The correct condition is \mbox{\texttt{Marks IS NULL}}.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q33 \hfill [1 mark]}
+Expand: (i) SQL (ii) DDL (iii) DML.
+\end{qbox}
+\begin{abox}
+(i) Structured Query Language (ii) Data Definition Language (iii) Data Manipulation Language
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q34 \hfill [1 mark]}
+Which SQL command lists all the databases on the server?
+\end{qbox}
+\begin{abox}
+\begin{sqlcode}
+SHOW DATABASES;
+\end{sqlcode}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q35 \hfill [1 mark]}
+Table A has degree 4 and cardinality 5. Table B has degree 3 and cardinality 6. What are the degree and cardinality of their Cartesian product?
+\end{qbox}
+\begin{abox}
+Degree $= 4 + 3 = 7$; cardinality $= 5 \times 6 = 30$.
+\end{abox}
+\vspace{4pt}
+
+\section*{Section D --- Distinguish Between}\markboth{Database Concepts and SQL}{Section D --- Distinguish Between}
+\addcontentsline{toc}{section}{Section D --- Distinguish Between}
+\textit{2 marks each. Give two points of difference with examples where asked.}
+
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q36 \hfill [2 marks]}
+Differentiate between DDL and DML commands. Give one example of each.
+\end{qbox}
+\begin{abox}
+\begin{tabular}{|p{0.45\linewidth}|p{0.45\linewidth}|}\hline \textbf{DDL} & \textbf{DML} \\ \hline Defines or changes the structure of database objects. & Inserts, changes, deletes or retrieves the data stored in tables. \\ \hline Examples: \mbox{\texttt{CREATE}}, \mbox{\texttt{ALTER}}, \mbox{\texttt{DROP}} & Examples: \mbox{\texttt{INSERT}}, \mbox{\texttt{UPDATE}}, \mbox{\texttt{DELETE}}, \mbox{\texttt{SELECT}} \\ \hline \end{tabular}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q37 \hfill [2 marks]}
+Differentiate between a primary key and a foreign key.
+\end{qbox}
+\begin{abox}
+\begin{tabular}{|p{0.45\linewidth}|p{0.45\linewidth}|}\hline \textbf{Primary key} & \textbf{Foreign key} \\ \hline Uniquely identifies each row of its own table. & Refers to the primary key of another table and links the two tables. \\ \hline Cannot contain NULL or duplicate values. & Can contain duplicates and NULLs. \\ \hline \end{tabular}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q38 \hfill [2 marks]}
+Differentiate between the \mbox{\texttt{WHERE}} and \mbox{\texttt{HAVING}} clauses.
+\end{qbox}
+\begin{abox}
+\begin{tabular}{|p{0.45\linewidth}|p{0.45\linewidth}|}\hline \textbf{\mbox{\texttt{WHERE}}} & \textbf{\mbox{\texttt{HAVING}}} \\ \hline Filters individual rows before grouping. & Filters groups after \mbox{\texttt{GROUP BY}}. \\ \hline Cannot contain aggregate functions. & Usually contains aggregate functions, e.g. \mbox{\texttt{HAVING COUNT(*) > 2}}. \\ \hline \end{tabular}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q39 \hfill [2 marks]}
+Differentiate between the data types \mbox{\texttt{CHAR(n)}} and \mbox{\texttt{VARCHAR(n)}}.
+\end{qbox}
+\begin{abox}
+\begin{tabular}{|p{0.45\linewidth}|p{0.45\linewidth}|}\hline \textbf{\mbox{\texttt{CHAR(n)}}} & \textbf{\mbox{\texttt{VARCHAR(n)}}} \\ \hline Fixed length: always uses $n$ characters of storage, padding with spaces. & Variable length: uses only as much space as the value needs, up to $n$. \\ \hline Suitable for values of equal length, e.g. \mbox{\texttt{Gender CHAR(1)}}. & Suitable for values of varying length, e.g. \mbox{\texttt{Name VARCHAR(20)}}. \\ \hline \end{tabular}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q40 \hfill [2 marks]}
+Differentiate between \mbox{\texttt{DELETE}} and \mbox{\texttt{DROP TABLE}}.
+\end{qbox}
+\begin{abox}
+\begin{tabular}{|p{0.45\linewidth}|p{0.45\linewidth}|}\hline \textbf{\mbox{\texttt{DELETE}}} & \textbf{\mbox{\texttt{DROP TABLE}}} \\ \hline DML command; removes rows, all or those matching a condition. & DDL command; removes the whole table including its structure. \\ \hline The table remains and can receive new rows. & The table no longer exists. \\ \hline \end{tabular}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q41 \hfill [2 marks]}
+Differentiate between \mbox{\texttt{COUNT(*)}} and \mbox{\texttt{COUNT(column)}} with an example from the table ITEM.
+\end{qbox}
+\begin{abox}
+\begin{tabular}{|p{0.45\linewidth}|p{0.45\linewidth}|}\hline \textbf{\mbox{\texttt{COUNT(*)}}} & \textbf{\mbox{\texttt{COUNT(Qty)}}} \\ \hline Counts all rows, including rows with NULLs. & Counts only the rows where Qty is not NULL. \\ \hline For ITEM it returns 5. & For ITEM it returns 4, because the Marker row has NULL quantity. \\ \hline \end{tabular}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q42 \hfill [2 marks]}
+Differentiate between an equi-join and a natural join.
+\end{qbox}
+\begin{abox}
+\begin{tabular}{|p{0.45\linewidth}|p{0.45\linewidth}|}\hline \textbf{Equi-join} & \textbf{Natural join} \\ \hline The joining condition is written explicitly with \mbox{\texttt{=}} in \mbox{\texttt{WHERE}}. & No condition is written; tables are joined on all columns with the same name. \\ \hline The common column appears twice with \mbox{\texttt{SELECT *}}. & The common column appears only once. \\ \hline \end{tabular}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q43 \hfill [2 marks]}
+Differentiate between \mbox{\texttt{ALTER TABLE}} and \mbox{\texttt{UPDATE}}.
+\end{qbox}
+\begin{abox}
+\begin{tabular}{|p{0.45\linewidth}|p{0.45\linewidth}|}\hline \textbf{\mbox{\texttt{ALTER TABLE}}} & \textbf{\mbox{\texttt{UPDATE}}} \\ \hline DDL: changes the structure, e.g. adds or removes a column. & DML: changes values stored in existing rows. \\ \hline Example: \texttt{ALTER TABLE STUDENT ADD Email VARCHAR(30);} & Example: \texttt{UPDATE STUDENT SET Marks = 70 WHERE RollNo = 5;} \\ \hline \end{tabular}
+\end{abox}
+\vspace{4pt}
+
+\section*{Section E --- Predict the Output}\markboth{Database Concepts and SQL}{Section E --- Predict the Output}
+\addcontentsline{toc}{section}{Section E --- Predict the Output}
+\textit{2 marks each. Write the output of the queries based on the sample tables.}
+
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q44 \hfill [2 marks]}
+Write the output of:
+\begin{sqlcode}
+SELECT Name, Marks FROM STUDENT WHERE Marks > 80 ORDER BY Marks DESC;
+\end{sqlcode}
+
+\end{qbox}
+\begin{abox}
+{\small\begin{tabular}{|l|l|}\hline
+\textbf{Name} & \textbf{Marks} \\ \hline
+Aarav & 92 \\
+Meera & 88 \\
+Ananya & 81 \\
+\hline\end{tabular}}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q45 \hfill [2 marks]}
+Write the output of:
+\begin{sqlcode}
+SELECT DISTINCT City FROM STUDENT;
+\end{sqlcode}
+
+\end{qbox}
+\begin{abox}
+{\small\begin{tabular}{|l|}\hline
+\textbf{City} \\ \hline
+Kolkata \\
+Howrah \\
+Durgapur \\
+Siliguri \\
+\hline\end{tabular}}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q46 \hfill [2 marks]}
+Write the output of:
+\begin{sqlcode}
+SELECT Stream, COUNT(*) FROM STUDENT GROUP BY Stream;
+\end{sqlcode}
+
+\end{qbox}
+\begin{abox}
+{\small\begin{tabular}{|l|l|}\hline
+\textbf{Stream} & \textbf{COUNT(*)} \\ \hline
+Commerce & 3 \\
+Humanities & 2 \\
+Science & 3 \\
+\hline\end{tabular}}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q47 \hfill [2 marks]}
+Write the output of:
+\begin{sqlcode}
+SELECT Stream, AVG(Marks) FROM STUDENT GROUP BY Stream HAVING AVG(Marks) > 75;
+\end{sqlcode}
+
+\end{qbox}
+\begin{abox}
+{\small\begin{tabular}{|l|l|}\hline
+\textbf{Stream} & \textbf{AVG(Marks)} \\ \hline
+Commerce & 79.5000 \\
+Science & 77.0000 \\
+\hline\end{tabular}}
+
+
+Working: the averages are Commerce 79.5000, Humanities 73.5000, Science 77.0000. Only the groups above 75 are shown. Rohan's NULL mark is ignored, so Commerce is the average of 78 and 81.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q48 \hfill [2 marks]}
+Write the output of:
+\begin{sqlcode}
+SELECT Name FROM STUDENT WHERE Name LIKE '%a';
+\end{sqlcode}
+
+\end{qbox}
+\begin{abox}
+{\small\begin{tabular}{|l|}\hline
+\textbf{Name} \\ \hline
+Diya \\
+Meera \\
+Sneha \\
+Ananya \\
+\hline\end{tabular}}
+
+
+\mbox{\texttt{\textquotesingle{}\%a\textquotesingle{}}} matches names that end with the letter a.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q49 \hfill [2 marks]}
+Write the output of:
+\begin{sqlcode}
+SELECT Name, Stream FROM STUDENT WHERE Marks IS NULL;
+\end{sqlcode}
+
+\end{qbox}
+\begin{abox}
+{\small\begin{tabular}{|l|l|}\hline
+\textbf{Name} & \textbf{Stream} \\ \hline
+Rohan & Commerce \\
+\hline\end{tabular}}
+
+
+\mbox{\texttt{IS NULL}} is the only correct way to test for a missing value.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q50 \hfill [2 marks]}
+Write the output of:
+\begin{sqlcode}
+SELECT MAX(Salary), MIN(Salary), SUM(Comm) FROM EMPLOYEE;
+\end{sqlcode}
+
+\end{qbox}
+\begin{abox}
+{\small\begin{tabular}{|l|l|l|}\hline
+\textbf{MAX(Salary)} & \textbf{MIN(Salary)} & \textbf{SUM(Comm)} \\ \hline
+70000 & 38000 & 15000 \\
+\hline\end{tabular}}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q51 \hfill [2 marks]}
+Write the output of:
+\begin{sqlcode}
+SELECT E.EName, D.DName FROM EMPLOYEE E, DEPT D WHERE E.DeptNo = D.DeptNo AND D.Location = 'Kolkata';
+\end{sqlcode}
+
+\end{qbox}
+\begin{abox}
+{\small\begin{tabular}{|l|l|}\hline
+\textbf{EName} & \textbf{DName} \\ \hline
+Ravi Sharma & Sales \\
+Amit Roy & Sales \\
+\hline\end{tabular}}
+
+
+Ritu Sen (DeptNo 40) has no matching department, so an equi-join never includes her.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q52 \hfill [2 marks]}
+Write the output of:
+\begin{sqlcode}
+SELECT IName, SName FROM ITEM NATURAL JOIN SUPPLIER WHERE Price < 50;
+\end{sqlcode}
+
+\end{qbox}
+\begin{abox}
+{\small\begin{tabular}{|l|l|}\hline
+\textbf{IName} & \textbf{SName} \\ \hline
+Pen & Classmate \\
+Eraser & Classmate \\
+Marker & Camlin \\
+\hline\end{tabular}}
+
+
+The tables are joined on their common column SCode; only items priced below 50 are kept.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q53 \hfill [2 marks]}
+Write the output of:
+\begin{sqlcode}
+SELECT COUNT(*), COUNT(Qty), SUM(Qty) FROM ITEM;
+\end{sqlcode}
+
+\end{qbox}
+\begin{abox}
+{\small\begin{tabular}{|l|l|l|}\hline
+\textbf{COUNT(*)} & \textbf{COUNT(Qty)} & \textbf{SUM(Qty)} \\ \hline
+5 & 4 & 425 \\
+\hline\end{tabular}}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q54 \hfill [2 marks]}
+Write the output of:
+\begin{sqlcode}
+SELECT DeptNo, SUM(Salary) FROM EMPLOYEE GROUP BY DeptNo ORDER BY SUM(Salary) DESC;
+\end{sqlcode}
+
+\end{qbox}
+\begin{abox}
+{\small\begin{tabular}{|l|l|}\hline
+\textbf{DeptNo} & \textbf{SUM(Salary)} \\ \hline
+20 & 99000 \\
+10 & 97000 \\
+30 & 70000 \\
+40 & 47000 \\
+\hline\end{tabular}}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q55 \hfill [2 marks]}
+Write the output of:
+\begin{sqlcode}
+SELECT Name, City FROM STUDENT WHERE City IN ('Howrah', 'Durgapur') AND Marks BETWEEN 75 AND 85;
+\end{sqlcode}
+
+\end{qbox}
+\begin{abox}
+{\small\begin{tabular}{|l|l|}\hline
+\textbf{Name} & \textbf{City} \\ \hline
+Diya & Howrah \\
+Ananya & Durgapur \\
+\hline\end{tabular}}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q56 \hfill [2 marks]}
+Write the output of:
+\begin{sqlcode}
+SELECT EName, Salary * 12 AS Annual FROM EMPLOYEE WHERE Gender = 'F' ORDER BY EName;
+\end{sqlcode}
+
+\end{qbox}
+\begin{abox}
+{\small\begin{tabular}{|l|l|}\hline
+\textbf{EName} & \textbf{Annual} \\ \hline
+Neha Gupta & 840000 \\
+Priya Das & 732000 \\
+Ritu Sen & 564000 \\
+\hline\end{tabular}}
+
+\end{abox}
+\vspace{4pt}
+
+\section*{Section F --- Find and Correct the Errors}\markboth{Database Concepts and SQL}{Section F --- Find and Correct the Errors}
+\addcontentsline{toc}{section}{Section F --- Find and Correct the Errors}
+\textit{2 marks each. Rewrite the statement after removing the error(s). The corrections are underlined in the answers.}
+
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q57 \hfill [2 marks]}
+Rewrite the following SQL statement after removing the error(s). Underline each correction.
+\begin{sqlcode}
+SELECT * FROM STUDENT WHERE Marks = NULL;
+\end{sqlcode}
+
+\end{qbox}
+\begin{abox}
+\texttt{SELECT * FROM STUDENT WHERE Marks \underline{IS NULL};}
+
+A NULL value must be tested with \mbox{\texttt{IS NULL}}, not \mbox{\texttt{=}}. The corrected statement runs without error on the sample data.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q58 \hfill [2 marks]}
+Rewrite the following SQL statement after removing the error(s). Underline each correction.
+\begin{sqlcode}
+SELECT Stream, COUNT(*) FROM STUDENT WHERE COUNT(*) > 2 GROUP BY Stream;
+\end{sqlcode}
+
+\end{qbox}
+\begin{abox}
+\texttt{SELECT Stream, COUNT(*) FROM STUDENT GROUP BY Stream \underline{HAVING COUNT(*) \textgreater{} 2};}
+
+Aggregate conditions cannot appear in \mbox{\texttt{WHERE}}; they go in \mbox{\texttt{HAVING}} after \mbox{\texttt{GROUP BY}}. The corrected statement runs without error on the sample data.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q59 \hfill [2 marks]}
+Rewrite the following SQL statement after removing the error(s). Underline each correction.
+\begin{sqlcode}
+SELECT Name FROM STUDENT ORDER Marks DESC;
+\end{sqlcode}
+
+\end{qbox}
+\begin{abox}
+\texttt{SELECT Name FROM STUDENT ORDER \underline{BY} Marks DESC;}
+
+The clause is \mbox{\texttt{ORDER BY}}. The corrected statement runs without error on the sample data.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q60 \hfill [2 marks]}
+Rewrite the following SQL statement after removing the error(s). Underline each correction.
+\begin{sqlcode}
+UPDATE STUDENT Marks = 70 WHERE RollNo = 5;
+\end{sqlcode}
+
+\end{qbox}
+\begin{abox}
+\texttt{UPDATE STUDENT \underline{SET} Marks = 70 WHERE RollNo = 5;}
+
+\mbox{\texttt{UPDATE}} needs the keyword \mbox{\texttt{SET}}. The corrected statement runs without error on the sample data.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q61 \hfill [2 marks]}
+Rewrite the following SQL statement after removing the error(s). Underline each correction.
+\begin{sqlcode}
+DELETE * FROM ITEM WHERE Qty < 50;
+\end{sqlcode}
+
+\end{qbox}
+\begin{abox}
+\texttt{DELETE FROM ITEM WHERE Qty \textless{} 50;}
+
+\mbox{\texttt{DELETE}} removes whole rows, so no column list or \mbox{\texttt{*}} is written. The \mbox{\texttt{*}} is deleted. The corrected statement runs without error on the sample data.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q62 \hfill [2 marks]}
+Rewrite the following SQL statement after removing the error(s). Underline each correction.
+\begin{sqlcode}
+SELECT Name FROM STUDENT WHERE City = 'Kolkata' OR 'Howrah';
+\end{sqlcode}
+
+\end{qbox}
+\begin{abox}
+\texttt{SELECT Name FROM STUDENT WHERE City = \textquotesingle{}Kolkata\textquotesingle{} OR \underline{City =} \textquotesingle{}Howrah\textquotesingle{};}
+
+Each side of \mbox{\texttt{OR}} must be a full condition. \texttt{City IN (\textquotesingle{}Kolkata\textquotesingle{}, \textquotesingle{}Howrah\textquotesingle{})} is also correct. The corrected statement runs without error on the sample data.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q63 \hfill [2 marks]}
+Rewrite the following SQL statement after removing the error(s). Underline each correction.
+\begin{sqlcode}
+ALTER TABLE STUDENT ADD Email VARCHAR;
+\end{sqlcode}
+
+\end{qbox}
+\begin{abox}
+\texttt{ALTER TABLE STUDENT ADD Email VARCHAR\underline{(30)};}
+
+\mbox{\texttt{VARCHAR}} must be given a maximum length. The corrected statement runs without error on the sample data.
+\end{abox}
+\vspace{4pt}
+
+\section*{Section G --- Write SQL Commands}\markboth{Database Concepts and SQL}{Section G --- Write SQL Commands}
+\addcontentsline{toc}{section}{Section G --- Write SQL Commands}
+\textit{3 or 4 marks each. Write SQL commands for the following, based on the sample tables. Where a command returns rows, the verified result is shown below it.}
+
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q64 \hfill [4 marks]}
+Based on table STUDENT:\begin{enumerate}[label=(\roman*),nosep,leftmargin=2em]\item Display the names and marks of Science students in descending order of marks.\item Display the number of students from each city.\item Display the average marks of Commerce students.\item Display the highest and lowest marks in each class.\end{enumerate}
+\end{qbox}
+\begin{abox}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]\item Display the names and marks of Science students in descending order of marks.
+\begin{sqlcode}
+SELECT Name, Marks FROM STUDENT WHERE Stream = 'Science' ORDER BY Marks DESC;
+\end{sqlcode}
+{\small\begin{tabular}{|l|l|}\hline
+\textbf{Name} & \textbf{Marks} \\ \hline
+Aarav & 92 \\
+Sneha & 74 \\
+Kabir & 65 \\
+\hline\end{tabular}}
+\item Display the number of students from each city.
+\begin{sqlcode}
+SELECT City, COUNT(*) FROM STUDENT GROUP BY City;
+\end{sqlcode}
+{\small\begin{tabular}{|l|l|}\hline
+\textbf{City} & \textbf{COUNT(*)} \\ \hline
+Durgapur & 2 \\
+Howrah & 2 \\
+Kolkata & 3 \\
+Siliguri & 1 \\
+\hline\end{tabular}}
+\item Display the average marks of Commerce students.
+\begin{sqlcode}
+SELECT AVG(Marks) FROM STUDENT WHERE Stream = 'Commerce';
+\end{sqlcode}
+{\small\begin{tabular}{|l|}\hline
+\textbf{AVG(Marks)} \\ \hline
+79.5000 \\
+\hline\end{tabular}}
+\item Display the highest and lowest marks in each class.
+\begin{sqlcode}
+SELECT Class, MAX(Marks), MIN(Marks) FROM STUDENT GROUP BY Class;
+\end{sqlcode}
+{\small\begin{tabular}{|l|l|l|}\hline
+\textbf{Class} & \textbf{MAX(Marks)} & \textbf{MIN(Marks)} \\ \hline
+12A & 92 & 65 \\
+12B & 81 & 78 \\
+12C & 88 & 59 \\
+\hline\end{tabular}}
+\end{enumerate}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q65 \hfill [4 marks]}
+Based on tables EMPLOYEE and DEPT:\begin{enumerate}[label=(\roman*),nosep,leftmargin=2em]\item Display employee names with their department names.\item Display the number of employees at each location.\item Display the highest salary in each department, with the department name.\item Display the names of employees who get no commission.\end{enumerate}
+\end{qbox}
+\begin{abox}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]\item Display employee names with their department names.
+\begin{sqlcode}
+SELECT EName, DName FROM EMPLOYEE, DEPT WHERE EMPLOYEE.DeptNo = DEPT.DeptNo;
+\end{sqlcode}
+{\small\begin{tabular}{|l|l|}\hline
+\textbf{EName} & \textbf{DName} \\ \hline
+Ravi Sharma & Sales \\
+Priya Das & Accounts \\
+Amit Roy & Sales \\
+Neha Gupta & HR \\
+Sourav Pal & Accounts \\
+\hline\end{tabular}}
+\item Display the number of employees at each location.
+\begin{sqlcode}
+SELECT Location, COUNT(*) FROM EMPLOYEE E, DEPT D WHERE E.DeptNo = D.DeptNo GROUP BY Location;
+\end{sqlcode}
+{\small\begin{tabular}{|l|l|}\hline
+\textbf{Location} & \textbf{COUNT(*)} \\ \hline
+Delhi & 2 \\
+Kolkata & 2 \\
+Mumbai & 1 \\
+\hline\end{tabular}}
+\item Display the highest salary in each department, with the department name.
+\begin{sqlcode}
+SELECT DName, MAX(Salary) FROM EMPLOYEE E, DEPT D WHERE E.DeptNo = D.DeptNo GROUP BY DName;
+\end{sqlcode}
+{\small\begin{tabular}{|l|l|}\hline
+\textbf{DName} & \textbf{MAX(Salary)} \\ \hline
+Accounts & 61000 \\
+HR & 70000 \\
+Sales & 52000 \\
+\hline\end{tabular}}
+\item Display the names of employees who get no commission.
+\begin{sqlcode}
+SELECT EName FROM EMPLOYEE WHERE Comm IS NULL;
+\end{sqlcode}
+{\small\begin{tabular}{|l|}\hline
+\textbf{EName} \\ \hline
+Ravi Sharma \\
+Amit Roy \\
+Ritu Sen \\
+\hline\end{tabular}}
+\end{enumerate}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q66 \hfill [4 marks]}
+Based on tables ITEM and SUPPLIER:\begin{enumerate}[label=(\roman*),nosep,leftmargin=2em]\item Display the names of items supplied by suppliers located in Mumbai.\item Display each supplier name with the total quantity of items it supplies.\item Display item names and prices for items priced between 10 and 100.\item Display the item name, supplier name and the value (Price $\times$ Qty) of each item, naming the last column Stock\_Value.\end{enumerate}
+\end{qbox}
+\begin{abox}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]\item Display the names of items supplied by suppliers located in Mumbai.
+\begin{sqlcode}
+SELECT IName FROM ITEM NATURAL JOIN SUPPLIER WHERE City = 'Mumbai';
+\end{sqlcode}
+{\small\begin{tabular}{|l|}\hline
+\textbf{IName} \\ \hline
+Notebook \\
+Stapler \\
+\hline\end{tabular}}
+\item Display each supplier name with the total quantity of items it supplies.
+\begin{sqlcode}
+SELECT SName, SUM(Qty) FROM ITEM I, SUPPLIER S WHERE I.SCode = S.SCode GROUP BY SName;
+\end{sqlcode}
+{\small\begin{tabular}{|l|l|}\hline
+\textbf{SName} & \textbf{SUM(Qty)} \\ \hline
+Camlin & NULL \\
+Classmate & 320 \\
+Navneet & 105 \\
+\hline\end{tabular}}
+\item Display item names and prices for items priced between 10 and 100.
+\begin{sqlcode}
+SELECT IName, Price FROM ITEM WHERE Price BETWEEN 10 AND 100;
+\end{sqlcode}
+{\small\begin{tabular}{|l|l|}\hline
+\textbf{IName} & \textbf{Price} \\ \hline
+Pen & 15 \\
+Notebook & 60 \\
+Marker & 35 \\
+\hline\end{tabular}}
+\item Display the item name, supplier name and the value (Price $\times$ Qty) of each item, naming the last column Stock\_Value.
+\begin{sqlcode}
+SELECT IName, SName, Price * Qty AS Stock_Value FROM ITEM NATURAL JOIN SUPPLIER;
+\end{sqlcode}
+{\small\begin{tabular}{|l|l|l|}\hline
+\textbf{IName} & \textbf{SName} & \textbf{Stock\_Value} \\ \hline
+Pen & Classmate & 1800 \\
+Notebook & Navneet & 4800 \\
+Eraser & Classmate & 1000 \\
+Marker & Camlin & NULL \\
+Stapler & Navneet & 3500 \\
+\hline\end{tabular}}
+\end{enumerate}
+The Marker row shows NULL as its value because its quantity is NULL; any arithmetic with NULL gives NULL.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q67 \hfill [3 marks]}
+Based on table STUDENT, using \mbox{\texttt{LIKE}}:\begin{enumerate}[label=(\roman*),nosep,leftmargin=2em]\item Display names of students whose names start with A.\item Display names of students whose names have \textit{e} as the second letter.\item Display names of students whose names have exactly five letters.\end{enumerate}
+\end{qbox}
+\begin{abox}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]\item Display names of students whose names start with A.
+\begin{sqlcode}
+SELECT Name FROM STUDENT WHERE Name LIKE 'A%';
+\end{sqlcode}
+{\small\begin{tabular}{|l|}\hline
+\textbf{Name} \\ \hline
+Aarav \\
+Arjun \\
+Ananya \\
+\hline\end{tabular}}
+\item Display names of students whose names have \textit{e} as the second letter.
+\begin{sqlcode}
+SELECT Name FROM STUDENT WHERE Name LIKE '_e%';
+\end{sqlcode}
+{\small\begin{tabular}{|l|}\hline
+\textbf{Name} \\ \hline
+Meera \\
+\hline\end{tabular}}
+\item Display names of students whose names have exactly five letters.
+\begin{sqlcode}
+SELECT Name FROM STUDENT WHERE Name LIKE '_____';
+\end{sqlcode}
+{\small\begin{tabular}{|l|}\hline
+\textbf{Name} \\ \hline
+Aarav \\
+Kabir \\
+Meera \\
+Rohan \\
+Sneha \\
+Arjun \\
+\hline\end{tabular}}
+\end{enumerate}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q68 \hfill [3 marks]}
+Using \mbox{\texttt{GROUP BY}} and \mbox{\texttt{HAVING}}:\begin{enumerate}[label=(\roman*),nosep,leftmargin=2em]\item Display the departments (DeptNo) that have more than one employee, with the count.\item Display the streams in which the highest marks are above 90.\item Display the total salary paid to male and female employees separately.\end{enumerate}
+\end{qbox}
+\begin{abox}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]\item Display the departments (DeptNo) that have more than one employee, with the count.
+\begin{sqlcode}
+SELECT DeptNo, COUNT(*) FROM EMPLOYEE GROUP BY DeptNo HAVING COUNT(*) > 1;
+\end{sqlcode}
+{\small\begin{tabular}{|l|l|}\hline
+\textbf{DeptNo} & \textbf{COUNT(*)} \\ \hline
+10 & 2 \\
+20 & 2 \\
+\hline\end{tabular}}
+\item Display the streams in which the highest marks are above 90.
+\begin{sqlcode}
+SELECT Stream FROM STUDENT GROUP BY Stream HAVING MAX(Marks) > 90;
+\end{sqlcode}
+{\small\begin{tabular}{|l|}\hline
+\textbf{Stream} \\ \hline
+Science \\
+\hline\end{tabular}}
+\item Display the total salary paid to male and female employees separately.
+\begin{sqlcode}
+SELECT Gender, SUM(Salary) FROM EMPLOYEE GROUP BY Gender;
+\end{sqlcode}
+{\small\begin{tabular}{|l|l|}\hline
+\textbf{Gender} & \textbf{SUM(Salary)} \\ \hline
+F & 178000 \\
+M & 135000 \\
+\hline\end{tabular}}
+\end{enumerate}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q69 \hfill [4 marks]}
+Write SQL commands for the following changes to table STUDENT:\begin{enumerate}[label=(\roman*),nosep,leftmargin=2em]\item Add a new student: roll number 9, Ishaan, class 12A, Science, 70 marks, from Kolkata.\item Add a new student, roll number 10, Tara of class 12C, giving only these three values.\item Increase the marks of all students who scored below 60 by 5.\item Delete the records of students from Siliguri.\end{enumerate}
+\end{qbox}
+\begin{abox}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]\item \begin{sqlcode}
+INSERT INTO STUDENT VALUES (9, 'Ishaan', '12A', 'Science', 70, 'Kolkata');
+\end{sqlcode}
+Query OK, 1 row(s) affected.\item \begin{sqlcode}
+INSERT INTO STUDENT (RollNo, Name, Class) VALUES (10, 'Tara', '12C');
+\end{sqlcode}
+Query OK, 1 row(s) affected.\item \begin{sqlcode}
+UPDATE STUDENT SET Marks = Marks + 5 WHERE Marks < 60;
+\end{sqlcode}
+Query OK, 1 row(s) affected.\item \begin{sqlcode}
+DELETE FROM STUDENT WHERE City = 'Siliguri';
+\end{sqlcode}
+Query OK, 1 row(s) affected.\end{enumerate}Table STUDENT after all four commands:\par{\small\begin{tabular}{|l|l|l|l|l|l|}\hline
+\textbf{RollNo} & \textbf{Name} & \textbf{Class} & \textbf{Stream} & \textbf{Marks} & \textbf{City} \\ \hline
+1 & Aarav & 12A & Science & 92 & Kolkata \\
+2 & Diya & 12B & Commerce & 78 & Howrah \\
+3 & Kabir & 12A & Science & 65 & Kolkata \\
+4 & Meera & 12C & Humanities & 88 & Durgapur \\
+5 & Rohan & 12B & Commerce & NULL & Howrah \\
+7 & Arjun & 12C & Humanities & 64 & Kolkata \\
+8 & Ananya & 12B & Commerce & 81 & Durgapur \\
+9 & Ishaan & 12A & Science & 70 & Kolkata \\
+10 & Tara & 12C & NULL & NULL & NULL \\
+\hline\end{tabular}}
+
+Tara's unspecified columns are NULL, and Arjun's marks rose from 59 to 64.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q70 \hfill [4 marks]}
+Write \mbox{\texttt{ALTER TABLE}} commands to:\begin{enumerate}[label=(\roman*),nosep,leftmargin=2em]\item Add a column Email of type \mbox{\texttt{VARCHAR(30)}} to STUDENT.\item Remove the column City from STUDENT.\item Remove the primary key of STUDENT.\item Make RollNo the primary key again.\end{enumerate}
+\end{qbox}
+\begin{abox}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]\item Add a column Email of type \mbox{\texttt{VARCHAR(30)}} to STUDENT.
+\begin{sqlcode}
+ALTER TABLE STUDENT ADD Email VARCHAR(30);
+\end{sqlcode}
+\item Remove the column City from STUDENT.
+\begin{sqlcode}
+ALTER TABLE STUDENT DROP City;
+\end{sqlcode}
+\item Remove the primary key of STUDENT.
+\begin{sqlcode}
+ALTER TABLE STUDENT DROP PRIMARY KEY;
+\end{sqlcode}
+\item Make RollNo the primary key again.
+\begin{sqlcode}
+ALTER TABLE STUDENT ADD PRIMARY KEY (RollNo);
+\end{sqlcode}
+\end{enumerate}Structure after the four commands (\mbox{\texttt{DESCRIBE STUDENT;}}):\par{\small\begin{tabular}{|l|l|l|l|l|l|}\hline
+\textbf{Field} & \textbf{Type} & \textbf{Null} & \textbf{Key} & \textbf{Default} & \textbf{Extra} \\ \hline
+RollNo & int(11) & NO & PRI & NULL &  \\
+Name & varchar(20) & NO &  & NULL &  \\
+Class & char(3) & YES &  & NULL &  \\
+Stream & varchar(12) & YES &  & NULL &  \\
+Marks & int(11) & YES &  & NULL &  \\
+Email & varchar(30) & YES &  & NULL &  \\
+\hline\end{tabular}}
+
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q71 \hfill [4 marks]}
+\noindent Write a command to create a table BOOK with these columns: BookID (integer, primary key), Title (up to 40 characters, must not be empty), Author (up to 30 characters), ISBN (exactly 13 characters, no two books may share it) and Price (decimal number). Then write the command to display its structure.\par
+\end{qbox}
+\begin{abox}
+\begin{sqlcode}
+CREATE TABLE BOOK (
+  BookID   INT PRIMARY KEY,
+  Title    VARCHAR(40) NOT NULL,
+  Author   VARCHAR(30),
+  ISBN     CHAR(13) UNIQUE,
+  Price    FLOAT
+);
+DESCRIBE BOOK;
+\end{sqlcode}
+\noindent Output of \py{DESCRIBE BOOK;}\par
+\begin{center}\small
+\begin{tabular}{llllll}
+\toprule
+\textbf{Field} & \textbf{Type} & \textbf{Null} & \textbf{Key} & \textbf{Default} & \textbf{Extra}\\
+\midrule
+BookID & int(11) & NO & PRI & NULL & \\
+Title & varchar(40) & NO &  & NULL & \\
+Author & varchar(30) & YES &  & NULL & \\
+ISBN & char(13) & YES & UNI & NULL & \\
+Price & float & YES &  & NULL & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent {\small\textbf{Marks:} Columns with data types 2. Constraints 1. \py{DESCRIBE} 1.}\par
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q72 \hfill [3 marks]}
+Write SQL commands on table EMPLOYEE to:\begin{enumerate}[label=(\roman*),nosep,leftmargin=2em]\item Delete the employees whose salary is below 40000.\item Set the commission to 1000 for all employees who have no commission.\item Increase the salary of employees of department 10 by 10\%.\end{enumerate}
+\end{qbox}
+\begin{abox}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]\item \begin{sqlcode}
+DELETE FROM EMPLOYEE WHERE Salary < 40000;
+\end{sqlcode}
+Query OK, 1 row(s) affected.\item \begin{sqlcode}
+UPDATE EMPLOYEE SET Comm = 1000 WHERE Comm IS NULL;
+\end{sqlcode}
+Query OK, 3 row(s) affected.\item \begin{sqlcode}
+UPDATE EMPLOYEE SET Salary = Salary * 1.10 WHERE DeptNo = 10;
+\end{sqlcode}
+Query OK, 2 row(s) affected.\end{enumerate}Table EMPLOYEE afterwards:\par{\small\begin{tabular}{|l|l|l|l|l|l|}\hline
+\textbf{EmpNo} & \textbf{EName} & \textbf{Gender} & \textbf{DeptNo} & \textbf{Salary} & \textbf{Comm} \\ \hline
+101 & Ravi Sharma & M & 10 & 57200 & 1000 \\
+102 & Priya Das & F & 20 & 61000 & 5000 \\
+103 & Amit Roy & M & 10 & 49500 & 1000 \\
+104 & Neha Gupta & F & 30 & 70000 & 8000 \\
+106 & Ritu Sen & F & 40 & 47000 & 1000 \\
+\hline\end{tabular}}
+
+Salary is an \mbox{\texttt{INT}} column, so 52000 $\times$ 1.10 = 57200 is stored exactly.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q73 \hfill [3 marks]}
+Write SQL commands to: (i) display all databases (ii) open the database SCHOOL (iii) display the tables in it (iv) remove the table BOOK permanently (v) remove the database TEST.
+\end{qbox}
+\begin{abox}
+\begin{sqlcode}
+SHOW DATABASES;
+USE SCHOOL;
+SHOW TABLES;
+DROP TABLE BOOK;
+DROP DATABASE TEST;
+\end{sqlcode}
+
+\end{abox}
+\vspace{4pt}
+
+\section*{Section H --- Case-Based Questions}\markboth{Database Concepts and SQL}{Section H --- Case-Based Questions}
+\addcontentsline{toc}{section}{Section H --- Case-Based Questions}
+\textit{4 or 5 marks each.}
+
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q74 \hfill [5 marks]}
+A school library keeps the following tables.\par\textbf{LIBBOOK}\par{\small\begin{tabular}{|l|l|l|l|l|}\hline
+\textbf{BNo} & \textbf{Title} & \textbf{Author} & \textbf{Type} & \textbf{Copies} \\ \hline
+1 & Wings of Fire & Kalam & Biography & 4 \\
+2 & Python Basics & Sumita & Textbook & 10 \\
+3 & Godan & Premchand & Novel & 3 \\
+4 & Data Science & Sumita & Textbook & 6 \\
+5 & Gitanjali & Tagore & Poetry & 5 \\
+\hline\end{tabular}}
+\par\textbf{ISSUE}\par{\small\begin{tabular}{|l|l|l|l|}\hline
+\textbf{IssueNo} & \textbf{BNo} & \textbf{Member} & \textbf{Days} \\ \hline
+501 & 2 & Riya & 7 \\
+502 & 4 & Arnav & 14 \\
+503 & 2 & Kunal & 7 \\
+504 & 5 & Riya & 21 \\
+\hline\end{tabular}}
+
+(a) Identify the primary key of each table and the foreign key in ISSUE.\\ (b) What are the degree and cardinality of LIBBOOK?\\(c) Write SQL commands to:\begin{enumerate}[label=(\roman*),nosep,leftmargin=2em]\item Display the title of each issued book with the member's name.\item Display the number of books of each type.\item Display the authors who have more than one book in LIBBOOK.\end{enumerate}
+\end{qbox}
+\begin{abox}
+(a) Primary keys: BNo in LIBBOOK and IssueNo in ISSUE. BNo in ISSUE is a foreign key referring to LIBBOOK.
+
+(b) Degree 5, cardinality 5.
+
+(c)\begin{enumerate}[label=(\roman*),leftmargin=2em]\item Display the title of each issued book with the member's name.
+\begin{sqlcode}
+SELECT Title, Member FROM LIBBOOK L, ISSUE I WHERE L.BNo = I.BNo;
+\end{sqlcode}
+{\small\begin{tabular}{|l|l|}\hline
+\textbf{Title} & \textbf{Member} \\ \hline
+Python Basics & Riya \\
+Data Science & Arnav \\
+Python Basics & Kunal \\
+Gitanjali & Riya \\
+\hline\end{tabular}}
+\item Display the number of books of each type.
+\begin{sqlcode}
+SELECT Type, COUNT(*) FROM LIBBOOK GROUP BY Type;
+\end{sqlcode}
+{\small\begin{tabular}{|l|l|}\hline
+\textbf{Type} & \textbf{COUNT(*)} \\ \hline
+Biography & 1 \\
+Novel & 1 \\
+Poetry & 1 \\
+Textbook & 2 \\
+\hline\end{tabular}}
+\item Display the authors who have more than one book in LIBBOOK.
+\begin{sqlcode}
+SELECT Author FROM LIBBOOK GROUP BY Author HAVING COUNT(*) > 1;
+\end{sqlcode}
+{\small\begin{tabular}{|l|}\hline
+\textbf{Author} \\ \hline
+Sumita \\
+\hline\end{tabular}}
+\end{enumerate}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q75 \hfill [4 marks]}
+A hospital stores patient details in table PATIENT.\par{\small\begin{tabular}{|l|l|l|l|l|l|}\hline
+\textbf{PID} & \textbf{PName} & \textbf{Age} & \textbf{Ward} & \textbf{Fees} & \textbf{Doctor} \\ \hline
+11 & Mohan & 45 & General & 800 & Dr Bose \\
+12 & Lata & 62 & ICU & 5000 & Dr Rao \\
+13 & Imran & 30 & General & 800 & Dr Bose \\
+14 & Gita & 8 & Child & 1200 & Dr Iyer \\
+15 & Paresh & 71 & ICU & 5500 & Dr Rao \\
+16 & Zoya & 27 & General & NULL & Dr Bose \\
+\hline\end{tabular}}
+
+Write SQL commands to:\begin{enumerate}[label=(\roman*),nosep,leftmargin=2em]\item Display the names of patients older than 60 in ascending order of age.\item Display each ward with the total fees collected from it.\item Display the names of patients whose fees have not been recorded.\item Display the doctors who are treating at least two patients.\end{enumerate}
+\end{qbox}
+\begin{abox}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]\item Display the names of patients older than 60 in ascending order of age.
+\begin{sqlcode}
+SELECT PName, Age FROM PATIENT WHERE Age > 60 ORDER BY Age;
+\end{sqlcode}
+{\small\begin{tabular}{|l|l|}\hline
+\textbf{PName} & \textbf{Age} \\ \hline
+Lata & 62 \\
+Paresh & 71 \\
+\hline\end{tabular}}
+\item Display each ward with the total fees collected from it.
+\begin{sqlcode}
+SELECT Ward, SUM(Fees) FROM PATIENT GROUP BY Ward;
+\end{sqlcode}
+{\small\begin{tabular}{|l|l|}\hline
+\textbf{Ward} & \textbf{SUM(Fees)} \\ \hline
+Child & 1200 \\
+General & 1600 \\
+ICU & 10500 \\
+\hline\end{tabular}}
+\item Display the names of patients whose fees have not been recorded.
+\begin{sqlcode}
+SELECT PName FROM PATIENT WHERE Fees IS NULL;
+\end{sqlcode}
+{\small\begin{tabular}{|l|}\hline
+\textbf{PName} \\ \hline
+Zoya \\
+\hline\end{tabular}}
+\item Display the doctors who are treating at least two patients.
+\begin{sqlcode}
+SELECT Doctor, COUNT(*) FROM PATIENT GROUP BY Doctor HAVING COUNT(*) >= 2;
+\end{sqlcode}
+{\small\begin{tabular}{|l|l|}\hline
+\textbf{Doctor} & \textbf{COUNT(*)} \\ \hline
+Dr Bose & 3 \\
+Dr Rao & 2 \\
+\hline\end{tabular}}
+\end{enumerate}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q76 \hfill [5 marks]}
+A sports club stores the following tables.\par\textbf{GAME}\par{\small\begin{tabular}{|l|l|l|}\hline
+\textbf{GCode} & \textbf{GName} & \textbf{Fee} \\ \hline
+G1 & Cricket & 2000 \\
+G2 & Badminton & 1500 \\
+G3 & Chess & 800 \\
+\hline\end{tabular}}
+\par\textbf{COACH}\par{\small\begin{tabular}{|l|l|l|}\hline
+\textbf{CNo} & \textbf{CName} & \textbf{GCode} \\ \hline
+1 & Ajay & G1 \\
+2 & Bina & G2 \\
+3 & Chetan & G1 \\
+4 & Deepa & G3 \\
+\hline\end{tabular}}
+
+(a) How many rows and columns will \texttt{SELECT * FROM GAME, COACH;} produce?\\(b) Write SQL commands to:\begin{enumerate}[label=(\roman*),nosep,leftmargin=2em]\item Display each coach with the game he or she coaches (equi-join).\item Display the same result using a natural join.\item Display the names of coaches of games whose fee is more than 1000.\end{enumerate}
+\end{qbox}
+\begin{abox}
+(a) Rows: $3 \times 4 = 12$; columns: $3 + 3 = 6$.
+
+(b)\begin{enumerate}[label=(\roman*),leftmargin=2em]\item Display each coach with the game he or she coaches (equi-join).
+\begin{sqlcode}
+SELECT CName, GName FROM COACH C, GAME G WHERE C.GCode = G.GCode;
+\end{sqlcode}
+{\small\begin{tabular}{|l|l|}\hline
+\textbf{CName} & \textbf{GName} \\ \hline
+Ajay & Cricket \\
+Bina & Badminton \\
+Chetan & Cricket \\
+Deepa & Chess \\
+\hline\end{tabular}}
+\item Display the same result using a natural join.
+\begin{sqlcode}
+SELECT CName, GName FROM COACH NATURAL JOIN GAME;
+\end{sqlcode}
+{\small\begin{tabular}{|l|l|}\hline
+\textbf{CName} & \textbf{GName} \\ \hline
+Ajay & Cricket \\
+Bina & Badminton \\
+Chetan & Cricket \\
+Deepa & Chess \\
+\hline\end{tabular}}
+\item Display the names of coaches of games whose fee is more than 1000.
+\begin{sqlcode}
+SELECT CName FROM COACH NATURAL JOIN GAME WHERE Fee > 1000;
+\end{sqlcode}
+{\small\begin{tabular}{|l|}\hline
+\textbf{CName} \\ \hline
+Ajay \\
+Bina \\
+Chetan \\
+\hline\end{tabular}}
+\end{enumerate}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q77 \hfill [4 marks]}
+A shop records its sales in table SALES.\par{\small\begin{tabular}{|l|l|l|l|l|l|}\hline
+\textbf{BillNo} & \textbf{Product} & \textbf{Category} & \textbf{Qty} & \textbf{Rate} & \textbf{Region} \\ \hline
+1 & Laptop & Electronics & 2 & 55000 & East \\
+2 & Mouse & Electronics & 10 & 500 & North \\
+3 & Chair & Furniture & 4 & 3500 & East \\
+4 & Table & Furniture & 1 & 9000 & South \\
+5 & Monitor & Electronics & 3 & 12000 & East \\
+6 & Shelf & Furniture & 2 & 6500 & North \\
+\hline\end{tabular}}
+
+Write SQL commands to:\begin{enumerate}[label=(\roman*),nosep,leftmargin=2em]\item Display the total quantity sold in each category.\item Display the regions where more than one bill was made.\item Display product and amount (Qty $\times$ Rate, named Amount) for the East region, highest amount first.\item Display the average rate of Furniture products.\end{enumerate}
+\end{qbox}
+\begin{abox}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]\item Display the total quantity sold in each category.
+\begin{sqlcode}
+SELECT Category, SUM(Qty) FROM SALES GROUP BY Category;
+\end{sqlcode}
+{\small\begin{tabular}{|l|l|}\hline
+\textbf{Category} & \textbf{SUM(Qty)} \\ \hline
+Electronics & 15 \\
+Furniture & 7 \\
+\hline\end{tabular}}
+\item Display the regions where more than one bill was made.
+\begin{sqlcode}
+SELECT Region FROM SALES GROUP BY Region HAVING COUNT(*) > 1;
+\end{sqlcode}
+{\small\begin{tabular}{|l|}\hline
+\textbf{Region} \\ \hline
+East \\
+North \\
+\hline\end{tabular}}
+\item Display product and amount (Qty $\times$ Rate, named Amount) for the East region, highest amount first.
+\begin{sqlcode}
+SELECT Product, Qty * Rate AS Amount FROM SALES WHERE Region = 'East' ORDER BY Amount DESC;
+\end{sqlcode}
+{\small\begin{tabular}{|l|l|}\hline
+\textbf{Product} & \textbf{Amount} \\ \hline
+Laptop & 110000 \\
+Monitor & 36000 \\
+Chair & 14000 \\
+\hline\end{tabular}}
+\item Display the average rate of Furniture products.
+\begin{sqlcode}
+SELECT AVG(Rate) FROM SALES WHERE Category = 'Furniture';
+\end{sqlcode}
+{\small\begin{tabular}{|l|}\hline
+\textbf{AVG(Rate)} \\ \hline
+6333.3333 \\
+\hline\end{tabular}}
+\end{enumerate}
+\end{abox}
+\vspace{4pt}
+
+\section*{Section I --- Board Paper Pattern (CBSE Sample Paper 2026--27)}\markboth{Database Concepts and SQL}{Section I --- Board Paper Pattern (CBSE Sample Paper 2026--27)}
+\addcontentsline{toc}{section}{Section I --- Board Paper Pattern (CBSE Sample Paper 2026--27)}
+\textit{Fresh questions written in the same format, marks and difficulty as the questions of the official CBSE Sample Question Paper 2026--27 that test this chapter. They are not copies of the paper.}
+
+
+\textbf{Where this chapter appears in the sample paper}\par{\small\begin{tabular}{|c|c|p{0.68\linewidth}|}\hline\textbf{SQP Q} & \textbf{Marks} & \textbf{What that question asks for} \\ \hline 4 & 1 & MCQ on keys \\ \hline 9 & 1 & MCQ on \mbox{\texttt{BETWEEN}} \\ \hline 13 & 1 & MCQ on the term domain \\ \hline 15 & 1 & MCQ on relational terms (degree, cardinality, tuple) \\ \hline 19 & 1 & MCQ on \mbox{\texttt{ALTER TABLE}} \\ \hline 21 & 1 & Assertion--reason on NULL values \\ \hline 27 & 2 & Either write two database commands, or differentiate two SQL commands with an example \\ \hline 32 & 4 & One table: either write four queries (grouping, \mbox{\texttt{DISTINCT}}, pattern matching, sorting) or write the output of four queries \\ \hline 34 & 4 & Two tables: (I) update a row (II) select with a date condition (III) select with \mbox{\texttt{IN}} (IV) either a join or a Cartesian product \\ \hline \end{tabular}}\par\smallskip After practising this section, attempt the official paper and check it against CBSE\textquotesingle s marking scheme. Paper: \url{https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/ComputerScience-SQP.pdf} (marking scheme on the same site, cbseacademic.nic.in).\par\medskip
+\needspace{6\baselineskip}
+\begin{qbox}{Q78 \hfill [1 mark]}
+\textit{(Pattern of SQP Q4)}\par Table TRAIN has the columns TrainNo, TrainName, Source, Destination. No two trains share a TrainNo, and two trains may have the same name or the same route. Which column is most suitable as the primary key?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item TrainName\item Source\item TrainNo\item Destination\end{enumerate}
+\end{qbox}
+\begin{abox}
+(c) TrainNo
+
+Only TrainNo is guaranteed to be unique for every row.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q79 \hfill [1 mark]}
+\textit{(Pattern of SQP Q9)}\par Which statement about \texttt{WHERE Marks BETWEEN 65 AND 81} is correct?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item It excludes rows with Marks equal to 65 or 81.\item It includes rows with Marks equal to 65 and to 81.\item It includes rows with NULL marks.\item It is the same as \texttt{Marks > 65 AND Marks < 81}.\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) It includes rows with Marks equal to 65 and to 81.
+
+Both end values are included. On table STUDENT it selects Diya, Kabir, Sneha, Ananya: Kabir has exactly 65 and Ananya exactly 81.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q80 \hfill [1 mark]}
+\textit{(Pattern of SQP Q13)}\par The set of all values that the column Stream of table STUDENT is allowed to take is called its
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item tuple\item domain\item degree\item key\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) domain
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q81 \hfill [1 mark]}
+\textit{(Pattern of SQP Q15)}\par A table has 6 columns and 10 rows. Two rows are added and one column is removed. What are its degree and cardinality now?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Degree 5, cardinality 12\item Degree 12, cardinality 5\item Degree 6, cardinality 12\item Degree 5, cardinality 10\end{enumerate}
+\end{qbox}
+\begin{abox}
+(a) Degree 5, cardinality 12
+
+Degree counts columns ($6 - 1 = 5$); cardinality counts rows ($10 + 2 = 12$).
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q82 \hfill [1 mark]}
+\textit{(Pattern of SQP Q19)}\par Which command adds a column Phone to the existing table STUDENT?
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item \texttt{UPDATE STUDENT ADD Phone CHAR(10);}\item \texttt{ALTER TABLE STUDENT ADD Phone CHAR(10);}\item \texttt{INSERT INTO STUDENT Phone CHAR(10);}\item \texttt{MODIFY STUDENT ADD Phone CHAR(10);}\end{enumerate}
+\end{qbox}
+\begin{abox}
+(b) \texttt{ALTER TABLE STUDENT ADD Phone CHAR(10);}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q83 \hfill [1 mark]}
+\textit{(Pattern of SQP Q21)}\par \textbf{Assertion (A):} \texttt{SELECT * FROM STUDENT WHERE Marks <> 92;} does not return the row of Rohan, whose marks are NULL.\\
+\textbf{Reason (R):} Any comparison of NULL with a value using a relational operator gives an unknown result, which is not true.
+
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]\item Both A and R are true and R is the correct explanation of A.\item Both A and R are true but R is not the correct explanation of A.\item A is true but R is false.\item A is false but R is true.\end{enumerate}
+\end{qbox}
+\begin{abox}
+(a) Both A and R are true and R is the correct explanation of A.
+
+The query returns 6 of the 8 rows: Aarav (92) is excluded by the condition and Rohan because of NULL.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q84 \hfill [2 marks]}
+\textit{(Pattern of SQP Q27)}\par (A) Write SQL commands to (i) display the structure of table ITEM and (ii) remove the database TEMPDB.\\\textbf{OR}\\(B) Differentiate between \mbox{\texttt{DROP TABLE}} and \mbox{\texttt{ALTER TABLE ... DROP}} with an example of each.
+\end{qbox}
+\begin{abox}
+(A)
+\begin{sqlcode}
+DESCRIBE ITEM;
+DROP DATABASE TEMPDB;
+\end{sqlcode}
+(B) \mbox{\texttt{DROP TABLE}} removes a whole table, its structure and all its rows, e.g. \mbox{\texttt{DROP TABLE ITEM;}}. \mbox{\texttt{ALTER TABLE ... DROP}} removes only one column (or the primary key) from a table that continues to exist, e.g. \texttt{ALTER TABLE ITEM DROP Qty;}.
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q85 \hfill [4 marks]}
+\textit{(Pattern of SQP Q32)}\par Consider the table CLUB:\par{\small\begin{tabular}{|l|l|l|l|l|l|}\hline
+\textbf{MemID} & \textbf{MName} & \textbf{Sport} & \textbf{Fee} & \textbf{JoinYear} & \textbf{City} \\ \hline
+201 & Ishita & Tennis & 3000 & 2023 & Kolkata \\
+202 & Nikhil & Cricket & 2500 & 2024 & Howrah \\
+203 & Tanvi & Swimming & 4000 & 2022 & Kolkata \\
+204 & Rahul & Cricket & 2500 & 2025 & Barasat \\
+205 & Saloni & Tennis & 3500 & 2024 & Howrah \\
+206 & Kunal & Swimming & 4000 & 2025 & Kolkata \\
+207 & Aditi & Badminton & 1800 & 2023 & Barasat \\
+208 & Vikram & Cricket & 2800 & 2022 & Kolkata \\
+\hline\end{tabular}}
+
+(A) Write SQL queries to:\begin{enumerate}[label=(\roman*),nosep,leftmargin=2em]\item Display each sport with the number of members in it.\item Display the different cities from which members come, without repetition.\item Display the names of members whose names end with \textit{i}.\item Display the name and fee of all members in descending order of fee.\end{enumerate}\textbf{OR}\\(B) Write the output of:\begin{enumerate}[label=(\roman*),nosep,leftmargin=2em]\item \texttt{SELECT Sport, SUM(Fee) FROM CLUB GROUP BY Sport HAVING SUM(Fee) > 6000;}\item \texttt{SELECT COUNT(DISTINCT Sport) FROM CLUB;}\item \texttt{SELECT MName, JoinYear FROM CLUB WHERE City = \textquotesingle{}Howrah\textquotesingle{} AND Fee BETWEEN 2500 AND 3500;}\item \texttt{SELECT MIN(Fee), MAX(JoinYear) FROM CLUB WHERE Sport <> \textquotesingle{}Cricket\textquotesingle{};}\end{enumerate}
+\end{qbox}
+\begin{abox}
+(A)\begin{enumerate}[label=(\roman*),leftmargin=2em]\item Display each sport with the number of members in it.
+\begin{sqlcode}
+SELECT Sport, COUNT(*) FROM CLUB GROUP BY Sport;
+\end{sqlcode}
+{\small\begin{tabular}{|l|l|}\hline
+\textbf{Sport} & \textbf{COUNT(*)} \\ \hline
+Badminton & 1 \\
+Cricket & 3 \\
+Swimming & 2 \\
+Tennis & 2 \\
+\hline\end{tabular}}
+\item Display the different cities from which members come, without repetition.
+\begin{sqlcode}
+SELECT DISTINCT City FROM CLUB;
+\end{sqlcode}
+{\small\begin{tabular}{|l|}\hline
+\textbf{City} \\ \hline
+Kolkata \\
+Howrah \\
+Barasat \\
+\hline\end{tabular}}
+\item Display the names of members whose names end with \textit{i}.
+\begin{sqlcode}
+SELECT MName FROM CLUB WHERE MName LIKE '%i';
+\end{sqlcode}
+{\small\begin{tabular}{|l|}\hline
+\textbf{MName} \\ \hline
+Tanvi \\
+Saloni \\
+Aditi \\
+\hline\end{tabular}}
+\item Display the name and fee of all members in descending order of fee.
+\begin{sqlcode}
+SELECT MName, Fee FROM CLUB ORDER BY Fee DESC;
+\end{sqlcode}
+{\small\begin{tabular}{|l|l|}\hline
+\textbf{MName} & \textbf{Fee} \\ \hline
+Tanvi & 4000 \\
+Kunal & 4000 \\
+Saloni & 3500 \\
+Ishita & 3000 \\
+Vikram & 2800 \\
+Nikhil & 2500 \\
+Rahul & 2500 \\
+Aditi & 1800 \\
+\hline\end{tabular}}
+\end{enumerate}
+(B)\begin{enumerate}[label=(\roman*),leftmargin=2em]\item {\small\begin{tabular}{|l|l|}\hline
+\textbf{Sport} & \textbf{SUM(Fee)} \\ \hline
+Cricket & 7800 \\
+Swimming & 8000 \\
+Tennis & 6500 \\
+\hline\end{tabular}}
+\item {\small\begin{tabular}{|l|}\hline
+\textbf{COUNT(DISTINCT Sport)} \\ \hline
+4 \\
+\hline\end{tabular}}
+\item {\small\begin{tabular}{|l|l|}\hline
+\textbf{MName} & \textbf{JoinYear} \\ \hline
+Nikhil & 2024 \\
+Saloni & 2024 \\
+\hline\end{tabular}}
+\item {\small\begin{tabular}{|l|l|}\hline
+\textbf{MIN(Fee)} & \textbf{MAX(JoinYear)} \\ \hline
+1800 & 2025 \\
+\hline\end{tabular}}
+\end{enumerate}
+\end{abox}
+\vspace{4pt}
+
+\needspace{6\baselineskip}
+\begin{qbox}{Q86 \hfill [4 marks]}
+\textit{(Pattern of SQP Q34)}\par A wholesaler keeps two tables.\par\textbf{CUSTOMER}\par{\small\begin{tabular}{|l|l|l|}\hline
+\textbf{CustID} & \textbf{CName} & \textbf{City} \\ \hline
+1 & Sharma Stores & Kolkata \\
+2 & Patel Traders & Surat \\
+3 & Roy \& Sons & Kolkata \\
+\hline\end{tabular}}
+\par\textbf{ORDERS}\par{\small\begin{tabular}{|l|l|l|l|l|}\hline
+\textbf{OrderID} & \textbf{CustID} & \textbf{OrderDate} & \textbf{Amount} & \textbf{Status} \\ \hline
+1001 & 1 & 2026-07-04 & 12500 & Delivered \\
+1002 & 2 & 2026-08-19 & 8400 & Shipped \\
+1003 & 1 & 2026-09-02 & 15600 & Pending \\
+1004 & 3 & 2026-09-15 & 4300 & Pending \\
+1005 & 2 & 2026-10-01 & 9900 & Delivered \\
+\hline\end{tabular}}
+\begin{enumerate}[label=(\Roman*),leftmargin=2.2em]\item Write a query to change the status of order 1004 to Shipped.\item Write a query to display the OrderID and Amount of orders placed after 31 August 2026.\item Write a query to display the OrderID and Status of orders whose status is Pending or Shipped, using \texttt{IN}.\item (a) Write a query to display OrderID, customer name and Amount of every order.\\ \textbf{OR}\\(b) Write a query to display the Cartesian product of the two tables, and state the number of rows it gives.\end{enumerate}
+\end{qbox}
+\begin{abox}
+\begin{enumerate}[label=(\Roman*),leftmargin=2.2em]\item \begin{sqlcode}
+UPDATE ORDERS SET Status = 'Shipped' WHERE OrderID = 1004;
+\end{sqlcode}
+Query OK, 1 row affected. (Parts II--IV below were run after this update.)\item \begin{sqlcode}
+SELECT OrderID, Amount FROM ORDERS WHERE OrderDate > '2026-08-31';
+\end{sqlcode}
+{\small\begin{tabular}{|l|l|}\hline
+\textbf{OrderID} & \textbf{Amount} \\ \hline
+1003 & 15600 \\
+1004 & 4300 \\
+1005 & 9900 \\
+\hline\end{tabular}}
+\item \begin{sqlcode}
+SELECT OrderID, Status FROM ORDERS WHERE Status IN ('Pending', 'Shipped');
+\end{sqlcode}
+{\small\begin{tabular}{|l|l|}\hline
+\textbf{OrderID} & \textbf{Status} \\ \hline
+1002 & Shipped \\
+1003 & Pending \\
+1004 & Shipped \\
+\hline\end{tabular}}
+\item (a) \begin{sqlcode}
+SELECT OrderID, CName, Amount FROM ORDERS O, CUSTOMER C WHERE O.CustID = C.CustID;
+\end{sqlcode}
+{\small\begin{tabular}{|l|l|l|}\hline
+\textbf{OrderID} & \textbf{CName} & \textbf{Amount} \\ \hline
+1001 & Sharma Stores & 12500 \\
+1002 & Patel Traders & 8400 \\
+1003 & Sharma Stores & 15600 \\
+1004 & Roy \& Sons & 4300 \\
+1005 & Patel Traders & 9900 \\
+\hline\end{tabular}}
+(b) \begin{sqlcode}
+SELECT * FROM ORDERS, CUSTOMER;
+\end{sqlcode}
+It gives $5 \times 3 = 15$ rows (and $5 + 3 = 8$ columns).\end{enumerate}Dates are written in SQL in the form \mbox{\texttt{\textquotesingle{}YYYY-MM-DD\textquotesingle{}}}.
+\end{abox}
+\vspace{4pt}
+
+\needspace{8\baselineskip}
+\begin{qbox}{Q87 \hfill [2 marks]}
+\textit{(Pattern of SQP Q27)}\par \noindent (A) Write SQL commands to (i) display the names of all databases and (ii) make \py{ID} the primary key of the existing table \py{MEMBER}.\par
+\begin{center}\textbf{OR}\end{center}
+\noindent (B) Differentiate between a candidate key and an alternate key. Give an example.\par
+\end{qbox}
+\begin{abox}
+\noindent (A) (i) \py{SHOW DATABASES;}\par
+\noindent (ii) \py{ALTER TABLE MEMBER ADD PRIMARY KEY (ID);}\par
+\noindent {\small\textbf{Marks:} 1 mark for each correct command.}\par
+\noindent (B) A candidate key is any attribute, or group of attributes, that can uniquely identify each row. An alternate key is a candidate key that is not chosen as the primary key. In a table PUPIL(AdmNo, AadhaarNo, Name), both AdmNo and AadhaarNo are candidate keys. If AdmNo is the primary key, AadhaarNo is the alternate key.\par
+\noindent {\small\textbf{Marks:} Difference 1. Example 1.}\par
+\end{abox}
+\vspace{4pt}
+
+\needspace{8\baselineskip}
+\begin{qbox}{Q88 \hfill [4 marks]}
+\textit{(Pattern of SQP Q34)}\par \noindent A coaching centre keeps the following tables.\par
+\noindent \textbf{Table: TEACHER}\par
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+\textbf{TID} & \textbf{TName} & \textbf{Subject}\\
+\midrule
+T1 & Anita & Maths\\
+T2 & Farhan & Physics\\
+T3 & Joseph & English\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent \textbf{Table: BATCH}\par
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule
+\textbf{BID} & \textbf{TID} & \textbf{StartDate} & \textbf{Students}\\
+\midrule
+B1 & T1 & 2026-04-06 & 30\\
+B2 & T2 & 2026-06-15 & 25\\
+B3 & T1 & 2026-07-01 & NULL\\
+B4 & T2 & 2026-03-20 & 18\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Write SQL queries for the following:\par
+\noindent (i) To display the details of the batches that started after 1 May 2026.\par
+\noindent (ii) To increase the number of students by 5 in the batches of teacher T2.\par
+\noindent (iii) To display the batch IDs for which the number of students has been recorded.\par
+\noindent (iv) To display the teacher name and batch ID of all batches.\par
+\begin{center}\textbf{OR}\end{center}
+\noindent To display the Cartesian product of the two tables.\par
+\end{qbox}
+\begin{abox}
+\noindent (i)\par
+\begin{sqlcode}
+SELECT * FROM BATCH WHERE StartDate > '2026-05-01';
+\end{sqlcode}
+\noindent (ii)\par
+\begin{sqlcode}
+UPDATE BATCH SET Students = Students + 5 WHERE TID = 'T2';
+\end{sqlcode}
+\noindent (iii)\par
+\begin{sqlcode}
+SELECT BID FROM BATCH WHERE Students IS NOT NULL;
+\end{sqlcode}
+\noindent (iv)\par
+\begin{sqlcode}
+SELECT TName, BID FROM TEACHER, BATCH WHERE TEACHER.TID = BATCH.TID;
+\end{sqlcode}
+\begin{center}\textbf{OR}\end{center}
+\begin{sqlcode}
+SELECT * FROM TEACHER, BATCH;
+\end{sqlcode}
+\noindent The Cartesian product has 3 x 4 = 12 rows and 3 + 4 = 7 columns. Query (i) displays B2 and B3. Query (iii) displays B1, B2 and B4. In query (iv), T3 does not appear because Joseph has no batch.\par
+\noindent {\small\textbf{Marks:} 1 mark for each correct query.}\par
+\end{abox}
+\vspace{4pt}
+
+\needspace{8\baselineskip}
+\begin{qbox}{Q89 \hfill [4 marks]}
+\textit{(Pattern of SQP Q32)}\par \noindent Consider the table SHOP and write the output of the SQL queries.\par
+\begin{center}\small
+\begin{tabular}{lllll}
+\toprule
+\textbf{SID} & \textbf{Item} & \textbf{Category} & \textbf{Qty} & \textbf{Price}\\
+\midrule
+1 & Lamp & Home & 10 & 450\\
+2 & Ball & Sports & 40 & 120\\
+3 & Clamp & Tools & 25 & 80\\
+4 & Racket & Sports & 12 & 950\\
+5 & Vase & Home & 6 & 300\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent (i) \py{SELECT Category, SUM(Qty) FROM SHOP GROUP BY Category HAVING COUNT(*) > 1;}\par
+\noindent (ii) \py{SELECT DISTINCT Category FROM SHOP;}\par
+\noindent (iii) \py{SELECT Item, Price FROM SHOP WHERE Item LIKE \textquotesingle{}\%amp\textquotesingle{};}\par
+\noindent (iv) \py{SELECT Item, Qty * Price AS Value FROM SHOP WHERE Qty < 20 ORDER BY Value DESC;}\par
+\end{qbox}
+\begin{abox}
+\noindent (i)\par
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+\textbf{Category} & \textbf{SUM(Qty)}\\
+\midrule
+Home & 16\\
+Sports & 52\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent (ii)\par
+\begin{center}\small
+\begin{tabular}{l}
+\toprule
+\textbf{Category}\\
+\midrule
+Home\\
+Sports\\
+Tools\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent (iii)\par
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+\textbf{Item} & \textbf{Price}\\
+\midrule
+Lamp & 450\\
+Clamp & 80\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent (iv)\par
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+\textbf{Item} & \textbf{Value}\\
+\midrule
+Racket & 11400\\
+Lamp & 4500\\
+Vase & 1800\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent {\small\textbf{Marks:} 1 mark for each correct output.}\par
+\end{abox}
+\vspace{4pt}
+
+\needspace{8\baselineskip}
+\begin{qbox}{Q90 \hfill [1 mark]}
+\textit{(Pattern of SQP Q15)}\par \noindent A table has degree 6 and cardinality 9. Two rows are deleted and one column is added. What are the new degree and cardinality?\par
+\begin{enumerate}[label=(\alph*)]
+  \item Degree 7, cardinality 7
+  \item Degree 4, cardinality 10
+  \item Degree 7, cardinality 11
+  \item Degree 6, cardinality 7
+\end{enumerate}
+\end{qbox}
+\begin{abox}
+\noindent (a) Degree 7, cardinality 7\par
+\noindent Degree is the number of columns and cardinality is the number of rows.\par
+\end{abox}
+\vspace{4pt}
+\vspace{4pt}
+
+\end{document}

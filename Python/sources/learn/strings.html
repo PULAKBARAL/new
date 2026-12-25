@@ -1,0 +1,73 @@
+<p>A school form gets the name “  riYA sen  ”. It has extra spaces. Capital and small letters are mixed. All of this is part of the string. We can keep the old string and make a new, clean string from it.</p>
+<h2>Positions and slices</h2>
+<p>A <strong>string</strong> is a text. It keeps its characters in order. The characters can be from many languages (Unicode characters). A string is <strong>immutable</strong>: you cannot change it after you make it. We write it in quotes. The quotes show where the text starts and ends. They are usually not part of the text. A space is also a character. <code>\n</code> is one character, a new line. Such a code with a backslash is called an <strong>escape sequence</strong>. Python has no special type for one character. One character is a string of length 1.</p>
+<table>
+<thead><tr><th scope="col">Character</th><th scope="col">P</th><th scope="col">y</th><th scope="col">t</th><th scope="col">h</th><th scope="col">o</th><th scope="col">n</th></tr></thead>
+<tbody>
+<tr><td>Forward index</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+<tr><td>Negative index</td><td>−6</td><td>−5</td><td>−4</td><td>−3</td><td>−2</td><td>−1</td></tr>
+</tbody>
+</table>
+<p>The place of a character is its <strong>index</strong>. From the left, counting starts at 0. From the right, it starts at −1. Take <code>s = "Python"</code>. <code>len(s)</code> tells the number of characters: 6. <code>s[2]</code> is “t” and <code>s[-1]</code> is “n”.</p>
+<p>A <strong>slice</strong> is a part of a string. We write <code>s[start:stop:step]</code>. The slice begins at start and ends before stop. The character at stop is not included. The step tells how far to go each time. With a positive step you go from left to right. Then a missing start means the beginning, and a missing stop means the end.</p>
+<table>
+<thead><tr><th scope="col">Expression</th><th scope="col">Result</th><th scope="col">Positions</th></tr></thead>
+<tbody>
+<tr><td><code>s[1:4]</code></td><td>yth</td><td>1, 2, 3</td></tr>
+<tr><td><code>s[::2]</code></td><td>Pto</td><td>0, 2, 4</td></tr>
+<tr><td><code>s[-3:]</code></td><td>hon</td><td>The last three</td></tr>
+<tr><td><code>s[4:1:-1]</code></td><td>oht</td><td>4, 3, 2</td></tr>
+<tr><td><code>s[::-1]</code></td><td>nohtyP</td><td>All, from last to first</td></tr>
+</tbody>
+</table>
+<p>A single wrong index, for example <code>s[6]</code>, gives an error called <strong>IndexError</strong>. A slice does not give this error. It takes only the characters that are there. So <code>s[6:10]</code> is an empty string. A step of 0 is not allowed.</p>
+<p><code>+</code> joins strings. This is called <strong>concatenation</strong>. <code>*</code> repeats a string. <code>in</code> tests if one string is inside another string, without gaps. <code>"yth" in s</code> is True and <code>"Pto" in s</code> is False. Capital and small letters are different, so <code>"py" in s</code> is also False.</p>
+<h2>Clean and test text</h2>
+<p>A <strong>method</strong> is a function that belongs to a value. We write it after a dot: <code>s.upper()</code>. A string method gives back a result. It never changes the old string. If you need the new string later, give it a name: <code>t = s.upper()</code>. Always write the parentheses, even if they are empty. Without them the method does not run.</p>
+<table>
+<thead><tr><th scope="col">Purpose</th><th scope="col">Methods and what they do</th></tr></thead>
+<tbody>
+<tr><td>Change case</td><td><code>lower()</code> makes all letters small. <code>upper()</code> makes all letters capital. <code>capitalize()</code> makes the first character capital and the rest small. <code>title()</code> makes the first letter of each word capital.</td></tr>
+<tr><td>Trim ends</td><td><code>strip()</code> removes the whitespace (spaces, tabs, new lines) at both ends. <code>lstrip()</code> works only at the left end and <code>rstrip()</code> only at the right end. Spaces inside the text stay.</td></tr>
+<tr><td>Check content</td><td><code>isalpha()</code> is True if there are only letters. <code>isdigit()</code> needs only digits. <code>isalnum()</code> needs only letters or digits. <code>isspace()</code> needs only whitespace. For an empty string all four are False.</td></tr>
+<tr><td>Check case</td><td><code>islower()</code> needs at least one small letter and no capital letter. <code>isupper()</code> needs at least one capital letter and no small letter. For <code>"123"</code> both are False.</td></tr>
+<tr><td>Check boundaries</td><td><code>startswith("A")</code> tests if the string begins with A. <code>endswith(".csv")</code> tests if it ends with .csv.</td></tr>
+</tbody>
+</table>
+<p>To clean a name of two parts, first cut it at the spaces with <code>split()</code>. Then join the parts with one space. The string before <code>.join()</code> is the <strong>separator</strong>. It comes between the parts.</p>
+<pre><code class="language-python">raw = "  riYA   sen  "
+parts = raw.strip().title().split()
+name = " ".join(parts)
+print(name)
+print(name.isalpha(), parts[0].isalpha())</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>Riya Sen
+False True</samp></div>
+<p>Python works on the second line from left to right. <code>strip()</code> removes the spaces at the ends. <code>title()</code> corrects the letters. <code>split()</code> makes the list <code>['Riya', 'Sen']</code>. The full name gives False for <code>isalpha()</code>, because the space is not a letter. The first word gives True. When you check a form, think about what people may really type. A space in a name is allowed.</p>
+<h2>Search, replace and separate</h2>
+<p><code>find()</code> and <code>index()</code> both give the index of the first match. If there is no match, <code>find()</code> gives −1, but <code>index()</code> gives an error called <strong>ValueError</strong>. <code>count()</code> tells how many times a text comes. The matches do not overlap, so no character is counted in two matches. <code>"aaaa".count("aa")</code> is 2. <code>replace(old, new)</code> makes a new string with new in every place of old.</p>
+<p><code>split()</code> with empty parentheses cuts at whitespace. Many spaces together count as one cut. With a separator you can get empty strings: <code>"a,,b".split(",")</code> is <code>['a', '', 'b']</code>. <code>partition()</code> always gives three parts: the text before the first separator, the separator, and the text after it. If the separator is not there, the last two parts are empty.</p>
+<pre><code class="language-python">label = "XI-A-07"
+print(label.partition("-"))
+print(label.split("-"))
+print(label.replace("-", "/"))</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>('XI', '-', 'A-07')
+['XI', 'A', '07']
+XI/A/07</samp></div>
+<p><code>partition()</code> cuts only at the first hyphen. Its result is a <strong>tuple</strong>: values in round brackets. <code>split("-")</code> cuts at every hyphen and gives a list. <code>replace()</code> puts a slash in place of every hyphen.</p>
+<h2>Traverse and count</h2>
+<p>To <strong>traverse</strong> a string means to visit its characters one by one with a loop. If you need only the characters, write <code>for ch in s:</code>. If you also need the index, use <code>range(len(s))</code>.</p>
+<p>The next program counts vowels and consonants. Capital vowels count too, because <code>lower()</code> makes each letter small. Digits, spaces and punctuation (signs such as ! and ,) must not count. So the program first tests <code>isalpha()</code>. Only a letter that is not a vowel is a consonant.</p>
+<pre><code class="language-python">vowels = consonants = 0
+for ch in "Class 11!":
+    if ch.isalpha():
+        if ch.lower() in "aeiou":
+            vowels += 1
+        else:
+            consonants += 1
+print(vowels, consonants)</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>1 4</samp></div>
+<p>The vowel is a. The consonants are C, l, s and s.</p>
+<p>A <strong>palindrome</strong> is a word that is the same when you read it backwards, such as level. To test an English word, first make all letters small. Then compare the word with its reverse: <code>w == w[::-1]</code>. Remove spaces or punctuation only if the question says so.</p>
+<aside class="learn-pitfall"><strong>Common mistake</strong><p><code>find()</code> gives 0 if the match is at the start. This is a good result. But <code>if s.find("P")</code> takes 0 as false and −1 as true. This is wrong. To test if a text is there, use <code>in</code>. You can also compare the result with −1.</p></aside>
+<h2>Quick revision</h2>
+<ul class="learn-summary"><li>Write the index of each character before you make a slice.</li><li>Know what you get: a new string, a list of parts, a tuple of three parts, or True or False.</li><li>When you count, think about spaces, capital letters and punctuation.</li></ul>

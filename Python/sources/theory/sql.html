@@ -1,0 +1,824 @@
+<article class="old-theory theory-side"><nav class="theory-nav" aria-label="Lesson sections"><a href="#learn-sql-sec1">1. Understanding DB Systems</a><a href="#learn-sql-sec2">2. Anatomy of a Database</a><a href="#learn-sql-sec3">3. Introduction to SQL</a><a href="#learn-sql-sec4">4. Data Definition Language</a><a href="#learn-sql-sec5">5. Data Manipulation Language</a><a href="#learn-sql-sec6">6. The SELECT Statement</a><a href="#learn-sql-sec7">7. Summarizing &amp; Grouping</a><a href="#learn-sql-sec8">8. Joining Tables</a><a href="#learn-sql-sec-tcl">9. TCL — Transactions</a><a href="#learn-sql-practice">10. Practice Database</a></nav><div class="theory-body">
+<section class="theory-section theory-sql" id="learn-sql-sec1" tabindex="-1"><div class="content-block">
+                    <h2>Part I: The Foundations of Relational Databases</h2>
+                    <h3 class="!text-xl !text-white">Section 1: Understanding Database Systems</h3>
+                    <p>The ability to store, manage, and retrieve data efficiently and reliably is a cornerstone of modern computing. This section explores the evolution from simple file-based storage to sophisticated Database Management Systems (DBMS), laying the groundwork for understanding the relational model that forms the core of the CBSE Class 12 syllabus.</p>
+                    
+                    <h4>1.1 From File Systems to Databases: The 'Why'</h4>
+                    <p>Before the advent of databases, data was commonly stored in individual files managed directly by the operating system. This approach, known as the file processing system, was plagued by several critical limitations:</p>
+                    <ul class="list-disc list-inside ml-4 space-y-2 mt-4">
+                        <li><strong>Data Redundancy:</strong> The unnecessary duplication of data. For instance, the 'Accounts' department and the 'Registrar's' office might both store a student's name and address in separate files.</li>
+                        <li><strong>Data Inconsistency:</strong> A direct consequence of data redundancy. If a student's address changes, it might be updated in one file but not another, creating conflicting information.</li>
+                        <li><strong>Complex Data Access:</strong> Retrieving data required writing a custom program for every new type of query, which was inflexible and slow.</li>
+                        <li><strong>Lack of Security:</strong> File systems typically offer password protection at the file level but lack granular control for complex applications.</li>
+                        <li><strong>No Concurrent Access Control:</strong> When multiple users access and modify data simultaneously, a file system offers no mechanism to prevent conflicts, leading to data corruption.</li>
+                    </ul>
+
+                    <h4>1.2 Introduction to Database Management Systems (DBMS)</h4>
+                    <p>A Database Management System (DBMS) is the software solution designed to overcome the limitations of file systems. It is a software package that allows users to create, define, maintain, and control access to a database. The DBMS acts as an intermediary between the users and the physical database. By centralizing data storage and management, a DBMS provides numerous advantages:</p>
+                    <ul class="list-disc list-inside ml-4 space-y-2 mt-4">
+                        <li><strong>Minimizing Data Redundancy:</strong> By storing data in a central repository, a DBMS can largely eliminate the need for duplicate data files.</li>
+                        <li><strong>Ensuring Data Consistency and Integrity:</strong> Since data is stored centrally, any update is immediately reflected for all users. A DBMS also enforces data integrity rules.</li>
+                        <li><strong>Improving Data Security and Sharing:</strong> A DBMS provides sophisticated security and authorization mechanisms.</li>
+                        <li><strong>Providing Data Independence:</strong> The DBMS hides the complex physical storage details from the users.</li>
+                    </ul>
+                    <p class="mt-4">Examples of popular DBMS software include MySQL, Oracle, PostgreSQL, Microsoft SQL Server, and MongoDB.</p>
+
+                    <h4>1.3 The Relational Model (RDBMS): A Structured Approach</h4>
+                    <p>An RDBMS is a DBMS based on the relational model, proposed by E. F. Codd in 1970. The fundamental principle is that all data is stored in two-dimensional tables, formally known as <strong>relations</strong>. An RDBMS not only stores data but also manages the relationships between data points stored across different tables.</p>
+                    
+                    <h5>Table 1: DBMS vs. RDBMS - A Comparative Overview</h5>
+                    <div class="overflow-x-auto"><table>
+                        <thead>
+                            <tr><th>Feature</th><th>General DBMS</th><th>Relational DBMS (RDBMS)</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Data Storage</td><td>Data is often stored in a navigational (hierarchical) or file format.</td><td>Data is exclusively stored in a tabular format (tables, i.e., relations).</td></tr>
+                            <tr><td>User Access</td><td>Often supports only a single user.</td><td>Inherently designed to support multiple concurrent users.</td></tr>
+                            <tr><td>Data Relationship</td><td>Relationships are not explicitly defined or maintained.</td><td>Explicitly maintains relationships using primary and foreign keys.</td></tr>
+                            <tr><td>Data Redundancy</td><td>Common and difficult to control.</td><td>Controls and minimizes redundancy through Normalization.</td></tr>
+                            <tr><td>Normalization</td><td>Not supported.</td><td>Supported.</td></tr>
+                            <tr><td>ACID Model</td><td>Does not necessarily adhere to ACID properties.</td><td>Adheres to ACID (Atomicity, Consistency, Isolation, Durability) properties.</td></tr>
+                        </tbody>
+                    </table></div>
+                </div></section>
+<section class="theory-section theory-sql" id="learn-sql-sec2" tabindex="-1"><div class="content-block">
+                    <h2>Section 2: Anatomy of a Relational Database</h2>
+                    <p>To work with a relational database, one must first master its vocabulary. The relational model is built upon a set of formal terms that describe the structure and properties of its components.</p>
+                    
+                    <h3>2.1 Core Terminology: The Building Blocks</h3>
+                    <ul class="list-disc list-inside ml-4 space-y-2">
+                        <li><strong>Relation:</strong> The formal, mathematical term for a <strong>table</strong>.</li>
+                        <li><strong>Tuple:</strong> The formal term for a <strong>row</strong> or a <strong>record</strong> in a relation.</li>
+                        <li><strong>Attribute:</strong> The formal term for a <strong>column</strong> or a <strong>field</strong> in a relation.</li>
+                        <li><strong>Domain:</strong> The set or pool of all permissible, atomic values for a given attribute.</li>
+                    </ul>
+
+                    <h3>2.2 Structural Properties: Measuring a Relation</h3>
+                    <ul class="list-disc list-inside ml-4 space-y-2">
+                        <li><strong>Degree:</strong> The total number of <strong>attributes (columns)</strong> it contains. The SQL command <code>DESCRIBE table_name;</code> shows the structure.</li>
+                        <li><strong>Cardinality:</strong> The total number of <strong>tuples (rows)</strong> it contains. The SQL query <code>SELECT COUNT(*) FROM table_name;</code> calculates cardinality.</li>
+                    </ul>
+
+                    <h3>2.3 The Role of Keys: Ensuring Integrity and Relationships</h3>
+                    <p>Keys are one or more attributes that serve to uniquely identify each tuple and establish links between relations.</p>
+                    <ul class="list-disc list-inside ml-4 space-y-2">
+                        <li><strong>Candidate Key:</strong> Any attribute or combination of attributes that can uniquely identify each tuple in a relation.</li>
+                        <li><strong>Primary Key:</strong> One candidate key selected to be the primary means of identifying tuples. It must be unique and cannot contain NULL values.</li>
+                        <li><strong>Alternate Key:</strong> Any remaining candidate keys after a primary key has been chosen.</li>
+                        <li><strong>Foreign Key:</strong> An attribute in one table whose values are required to match the values of the Primary Key in another table, creating a link and enforcing Referential Integrity.</li>
+                    </ul>
+
+                    <h4>Table 2: Summary of Relational Keys and Their Properties</h4>
+                    <div class="overflow-x-auto"><table>
+                        <thead>
+                            <tr><th>Key Type</th><th>Purpose</th><th>Can be NULL?</th><th>Uniqueness</th><th>How many per table?</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Primary Key</td><td>The main unique identifier for each row.</td><td>No</td><td>Must be unique</td><td>Exactly one</td></tr>
+                            <tr><td>Candidate Key</td><td>Any potential primary key.</td><td>No</td><td>Must be unique</td><td>One or more</td></tr>
+                            <tr><td>Alternate Key</td><td>A candidate key not chosen as primary.</td><td>No</td><td>Must be unique</td><td>Zero or more</td></tr>
+                            <tr><td>Foreign Key</td><td>Links to a primary key in another table.</td><td>Yes</td><td>Does not need to be unique</td><td>Zero or more</td></tr>
+                        </tbody>
+                    </table></div>
+                </div></section>
+<section class="theory-section theory-sql" id="learn-sql-sec3" tabindex="-1"><div class="content-block">
+                    <h2>Part II: Mastering Structured Query Language (SQL)</h2>
+                    <h3 class="!text-xl !text-white">Section 3: Introduction to SQL</h3>
+                    <p>Structured Query Language (SQL) is the universal standard language for communicating with and managing data held in a relational database management system.</p>
+                    <h4>3.1 The Language of Databases</h4>
+                    <p>SQL is composed of several sub-languages:</p>
+                    <ul class="list-disc list-inside ml-4 space-y-2">
+                        <li><strong>DDL (Data Definition Language):</strong> Defines and manages the structure of the database (<code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>).</li>
+                        <li><strong>DML (Data Manipulation Language):</strong> Manages the actual data within tables (<code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>).</li>
+                        <li><strong>DCL (Data Control Language):</strong> Manages user permissions (<code>GRANT</code>, <code>REVOKE</code>).</li>
+                        <li><strong>TCL (Transaction Control Language):</strong> Manages transactions (<code>COMMIT</code>, <code>ROLLBACK</code>).</li>
+                    </ul>
+                    <h4>3.2 Essential SQL Data Types</h4>
+                    <ul class="list-disc list-inside ml-4 space-y-2">
+                        <li><strong>CHAR(n):</strong> Stores a <strong>fixed-length</strong> character string. Padded with spaces if shorter than n.</li>
+                        <li><strong>VARCHAR(n):</strong> Stores a <strong>variable-length</strong> character string with a maximum length of n. More space-efficient.</li>
+                        <li><strong>INT or INTEGER:</strong> Stores whole numbers.</li>
+                        <li><strong>FLOAT or DECIMAL(p, s):</strong> Stores numbers with decimal points.</li>
+                        <li><strong>DATE:</strong> Stores date values, typically in 'YYYY-MM-DD' format.</li>
+                    </ul>
+                </div></section>
+<section class="theory-section theory-sql" id="learn-sql-sec4" tabindex="-1"><div class="content-block">
+                    <h2>Section 4: Data Definition Language (DDL)</h2>
+                    <p>DDL commands are the architect's tools for building and modifying the database structure. These commands are auto-committed.</p>
+                    <h3>4.1 CREATE Command</h3>
+                    <p>Used to build new database objects.</p>
+                    <pre><code>-- Create a new database
+CREATE DATABASE School;
+
+-- Create a new table
+CREATE TABLE Student (
+    RollNo INT PRIMARY KEY,
+    Name VARCHAR(50) NOT NULL,
+    City VARCHAR(30),
+    DOB DATE
+);</code></pre>
+                    <h3>4.2 ALTER Command</h3>
+                    <p>Used to modify the structure of an existing table.</p>
+                    <pre><code>-- Add a new column
+ALTER TABLE Student ADD Grade CHAR(1);
+
+-- Modify a column's data type
+ALTER TABLE Student MODIFY COLUMN City VARCHAR(50);
+
+-- Drop a column
+ALTER TABLE Student DROP COLUMN Grade;</code></pre>
+                    <h3>4.3 DROP Command</h3>
+                    <p>Used to permanently delete database objects. Use with caution.</p>
+                    <pre><code>-- Drop a table
+DROP TABLE Student;
+
+-- Drop a database
+DROP DATABASE School;</code></pre>
+                    <h3>4.4 SQL Constraints</h3>
+                    <p>Rules enforced on data columns to ensure accuracy and integrity.</p>
+                    <ul class="list-disc list-inside ml-4 space-y-2">
+                        <li><strong>NOT NULL:</strong> Ensures a column cannot have a NULL value.</li>
+                        <li><strong>UNIQUE:</strong> Ensures all values in a column are different.</li>
+                        <li><strong>PRIMARY KEY:</strong> A combination of NOT NULL and UNIQUE.</li>
+                        <li><strong>FOREIGN KEY:</strong> Enforces referential integrity by linking to another table's primary key.</li>
+                        <li><strong>CHECK:</strong> Ensures values satisfy a specific condition (e.g., <code>Age INT CHECK (Age >= 18)</code>).</li>
+                        <li><strong>DEFAULT:</strong> Provides a default value for a column when none is specified.</li>
+                    </ul>
+                </div></section>
+<section class="theory-section theory-sql" id="learn-sql-sec5" tabindex="-1"><div class="content-block">
+                    <h2>Section 5: Data Manipulation Language (DML)</h2>
+                    <p>DML commands are used to populate, modify, and remove the data within the tables.</p>
+                    <h3>5.1 INSERT INTO Command</h3>
+                    <p>Adds new rows into a table.</p>
+                    <pre><code>-- Recommended syntax (specifying columns)
+INSERT INTO Student (RollNo, Name, City)
+VALUES (101, 'Arun Sharma', 'Delhi');
+
+-- Relies on column order (requires all values)
+INSERT INTO Student 
+VALUES (102, 'Bhavna Singh', 'Mumbai', '2005-08-15');</code></pre>
+                    <h3>5.2 UPDATE Command</h3>
+                    <p>Modifies existing records. The <code>WHERE</code> clause is critical to target the correct rows.</p>
+                    <pre><code>-- Correct usage with WHERE
+UPDATE Student
+SET City = 'Chennai'
+WHERE RollNo = 101;
+
+-- DANGEROUS: This updates ALL rows
+-- UPDATE Student SET City = 'Chennai';</code></pre>
+                    <h3>5.3 DELETE Command</h3>
+                    <p>Removes records. The <code>WHERE</code> clause is critical.</p>
+                    <pre><code>-- Correct usage with WHERE
+DELETE FROM Student
+WHERE RollNo = 102;
+
+-- DANGEROUS: This deletes ALL records
+-- DELETE FROM Student;</code></pre>
+                </div></section>
+<section class="theory-section theory-sql" id="learn-sql-sec6" tabindex="-1"><div class="content-block">
+                    <h2>Section 6: The Art of the Query: The SELECT Statement</h2>
+                    <p>The <code>SELECT</code> statement is arguably the most frequently used and powerful SQL command. It is used to retrieve or "query" data from one or more database tables.</p>
+                    <h3>6.1 Basic Retrieval</h3>
+                    <pre><code>-- Select specific columns
+SELECT Name, City FROM Student;
+
+-- Select all columns
+SELECT * FROM Student;</code></pre>
+
+                    <h3>6.1a DISTINCT — Remove Duplicate Rows <span style="background:#7f1d1d;color:#fca5a5;font-size:0.65rem;padding:2px 6px;border-radius:9999px;font-weight:700;margin-left:6px;">Board</span></h3>
+                    <p><code>DISTINCT</code> removes duplicate values from the result set. It is placed immediately after <code>SELECT</code>.</p>
+                    <pre><code>-- Without DISTINCT: shows all city values including duplicates
+SELECT City FROM Employee;
+
+-- With DISTINCT: shows each unique city only once
+SELECT DISTINCT City FROM Employee;
+
+-- DISTINCT with multiple columns: treats combination as unique
+SELECT DISTINCT Dept, City FROM Employee;</code></pre>
+                    <div class="overflow-x-auto"><table>
+                        <thead><tr><th>Without DISTINCT</th><th>With DISTINCT</th></tr></thead>
+                        <tbody>
+                            <tr><td>Delhi<br>Mumbai<br>Delhi<br>Chennai<br>Mumbai</td><td>Delhi<br>Mumbai<br>Chennai</td></tr>
+                        </tbody>
+                    </table></div>
+
+                    <h3>6.2 Filtering with WHERE and Special Operators</h3>
+                    <p>The <code>WHERE</code> clause filters rows before any grouping or aggregation. The table below shows all operators — CBSE tests all of them:</p>
+
+                    <h4>6.2a Comparison Operators</h4>
+                    <pre><code>-- Basic comparisons
+SELECT * FROM Employee WHERE Salary > 30000;
+SELECT * FROM Employee WHERE Dept = 'HR';
+SELECT * FROM Employee WHERE Salary != 25000;   -- or &lt;&gt;</code></pre>
+
+                    <h4>6.2b BETWEEN ... AND ... <span style="background:#7f1d1d;color:#fca5a5;font-size:0.65rem;padding:2px 6px;border-radius:9999px;font-weight:700;margin-left:6px;">Board</span></h4>
+                    <p>Selects rows where a column value falls within an <strong>inclusive</strong> range. Equivalent to <code>val &gt;= low AND val &lt;= high</code>.</p>
+                    <pre><code>-- Salary between 30000 and 50000 (inclusive)
+SELECT Name, Salary FROM Employee
+WHERE Salary BETWEEN 30000 AND 50000;
+
+-- NOT BETWEEN
+SELECT Name FROM Employee
+WHERE Salary NOT BETWEEN 30000 AND 50000;
+
+-- Works with dates
+SELECT * FROM Employee
+WHERE DOJ BETWEEN '2020-01-01' AND '2023-12-31';</code></pre>
+
+                    <h4>6.2c IN Operator <span style="background:#7f1d1d;color:#fca5a5;font-size:0.65rem;padding:2px 6px;border-radius:9999px;font-weight:700;margin-left:6px;">Board</span></h4>
+                    <p><code>IN</code> lets you specify a list of possible values for a column. Shorter than writing multiple <code>OR</code> conditions.</p>
+                    <pre><code>-- Using IN (shorter than writing OR)
+SELECT Name, City FROM Employee
+WHERE City IN ('Delhi', 'Mumbai', 'Chennai');
+
+-- Equivalent using OR
+SELECT Name, City FROM Employee
+WHERE City = 'Delhi' OR City = 'Mumbai' OR City = 'Chennai';
+
+-- NOT IN
+SELECT Name FROM Employee
+WHERE Dept NOT IN ('HR', 'Admin');</code></pre>
+
+                    <h4>6.2d LIKE Operator — Pattern Matching <span style="background:#7f1d1d;color:#fca5a5;font-size:0.65rem;padding:2px 6px;border-radius:9999px;font-weight:700;margin-left:6px;">Board</span></h4>
+                    <p><code>LIKE</code> is used for pattern-based string matching. Two wildcards are used:</p>
+                    <div class="overflow-x-auto"><table>
+                        <thead><tr><th>Wildcard</th><th>Meaning</th><th>Example Pattern</th><th>Matches</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>%</code></td><td>Matches zero or more characters</td><td><code>'A%'</code></td><td>Any name starting with A</td></tr>
+                            <tr><td><code>_</code> (underscore)</td><td>Matches exactly one character</td><td><code>'_ita'</code></td><td>Anita, Rita, but not Sunita</td></tr>
+                        </tbody>
+                    </table></div>
+                    <pre><code>-- Names starting with 'A'
+SELECT Name FROM Employee WHERE Name LIKE 'A%';
+
+-- Names ending with 'a'
+SELECT Name FROM Employee WHERE Name LIKE '%a';
+
+-- Names containing 'ar' anywhere
+SELECT Name FROM Employee WHERE Name LIKE '%ar%';
+
+-- Names with exactly 4 characters
+SELECT Name FROM Employee WHERE Name LIKE '____';
+
+-- Names where 2nd character is 'i'
+SELECT Name FROM Employee WHERE Name LIKE '_i%';
+
+-- NOT LIKE
+SELECT Name FROM Employee WHERE Name NOT LIKE 'A%';</code></pre>
+
+                    <h4>6.2e IS NULL / IS NOT NULL <span style="background:#7f1d1d;color:#fca5a5;font-size:0.65rem;padding:2px 6px;border-radius:9999px;font-weight:700;margin-left:6px;">Board</span></h4>
+                    <p><code>NULL</code> means "unknown" or "no value". You <strong>cannot</strong> use <code>= NULL</code> — you must use <code>IS NULL</code> or <code>IS NOT NULL</code>.</p>
+                    <pre><code>-- Find employees with no phone number recorded
+SELECT Name FROM Employee WHERE Phone IS NULL;
+
+-- Find employees who have a phone number
+SELECT Name, Phone FROM Employee WHERE Phone IS NOT NULL;
+
+-- WRONG (will always return empty result)
+-- SELECT * FROM Employee WHERE Phone = NULL;  ← Never write this</code></pre>
+                    <div style="background:rgba(127,29,29,0.25);border-left:4px solid #ef4444;padding:0.75rem 1rem;margin:0.5rem 0;border-radius:0.25rem;">
+                        <strong style="color:#fca5a5;">Common Exam Error:</strong> <code>WHERE column = NULL</code> is <strong>always wrong</strong> in SQL. NULL is not equal to anything, not even itself. Always use <code>IS NULL</code> or <code>IS NOT NULL</code>.
+                    </div>
+                    <h3>6.3 Sorting Results with ORDER BY</h3>
+                    <p>Sorts the result set. <code>ASC</code> (ascending) is default, <code>DESC</code> for descending.</p>
+                    <pre><code>-- Sort by name in descending order
+SELECT Name, Marks FROM Student ORDER BY Marks DESC;
+
+-- Sort by City, then by Grade
+SELECT Name, City, Grade FROM Student ORDER BY City ASC, Grade DESC;</code></pre>
+                    <h3>6.4 Single-Row Functions</h3>
+                    <h4>Table 3: Essential SQL Single-Row Functions</h4>
+                    <div class="overflow-x-auto"><table>
+                        <thead>
+                            <tr><th>Category</th><th>Function</th><th>Description</th><th>Example Usage</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Text</td><td>UPPER(str)</td><td>Converts a string to uppercase.</td><td><code>SELECT UPPER(Name) FROM Student;</code></td></tr>
+                            <tr><td>Text</td><td>LOWER(str)</td><td>Converts a string to lowercase.</td><td><code>SELECT * FROM Student WHERE LOWER(City) = 'delhi';</code></td></tr>
+                            <tr><td>Text</td><td>SUBSTR(str, start, len)</td><td>Extracts a substring.</td><td><code>SELECT SUBSTR(Name, 1, 3) FROM Student;</code></td></tr>
+                            <tr><td>Text</td><td>LENGTH(str)</td><td>Returns the number of characters.</td><td><code>SELECT Name FROM Student WHERE LENGTH(Name) > 15;</code></td></tr>
+                            <tr><td>Text</td><td>INSTR(str, substr)</td><td>Returns the starting position of substr.</td><td><code>SELECT INSTR('DATABASE', 'BASE');</code> (Returns 5)</td></tr>
+                            <tr><td>Numeric</td><td>ROUND(num, places)</td><td>Rounds a number.</td><td><code>SELECT ROUND(85.768, 2);</code> (Returns 85.77)</td></tr>
+                            <tr><td>Numeric</td><td>MOD(n, m)</td><td>Returns the remainder.</td><td><code>SELECT MOD(10, 3);</code> (Returns 1)</td></tr>
+                            <tr><td>Numeric</td><td>POWER(n, m)</td><td>Returns n raised to the power of m.</td><td><code>SELECT POWER(3, 2);</code> (Returns 9)</td></tr>
+                            <tr><td>Date</td><td>NOW() or SYSDATE()</td><td>Returns the current date and time.</td><td><code>SELECT NOW();</code></td></tr>
+                            <tr><td>Date</td><td>MONTH(date)</td><td>Extracts the month number.</td><td><code>SELECT MONTH('2025-08-15');</code> (Returns 8)</td></tr>
+                            <tr><td>Date</td><td>YEAR(date)</td><td>Extracts the year.</td><td><code>SELECT YEAR('2025-08-15');</code> (Returns 2025)</td></tr>
+                            <tr><td>Date</td><td>DAYNAME(date)</td><td>Returns the name of the weekday.</td><td><code>SELECT DAYNAME('2025-12-25');</code> (Returns 'Thursday')</td></tr>
+                        </tbody>
+                    </table></div>
+                </div></section>
+<section class="theory-section theory-sql" id="learn-sql-sec7" tabindex="-1"><div class="content-block">
+                    <h2>Section 7: Summarizing and Grouping Data</h2>
+                    <p>Aggregate functions perform a calculation across a set of rows to return a single, summary value. These are essential for data analysis and reporting.</p>
+                    <h3>7.1 Aggregate Functions</h3>
+                    <ul class="list-disc list-inside ml-4 space-y-2">
+                        <li><strong>COUNT():</strong> Counts rows. <code>COUNT(*)</code> counts all rows, <code>COUNT(column)</code> counts non-NULL values, <code>COUNT(DISTINCT column)</code> counts unique non-NULL values.</li>
+                        <li><strong>SUM():</strong> Calculates the total sum of a numeric column.</li>
+                        <li><strong>AVG():</strong> Calculates the average of a numeric column.</li>
+                        <li><strong>MAX():</strong> Returns the highest value from a column.</li>
+                        <li><strong>MIN():</strong> Returns the lowest value from a column.</li>
+                    </ul>
+                    <h3>7.2 Organizing Data with GROUP BY</h3>
+                    <p>The <code>GROUP BY</code> clause is used in conjunction with aggregate functions to group rows that have the same values in one or more columns into summary rows. It collapses multiple records into one, allowing aggregate functions to operate on each distinct group.</p>
+                    <pre><code>-- Count the number of students in each city
+SELECT City, COUNT(*)
+FROM Student
+GROUP BY City;</code></pre>
+                    <h3>7.3 Filtering Groups with HAVING</h3>
+                    <p>The <code>HAVING</code> clause is used to filter groups created by <code>GROUP BY</code> based on the result of an aggregate function. <code>WHERE</code> filters rows before grouping; <code>HAVING</code> filters groups after grouping.</p>
+                    <pre><code>-- List only those cities with more than 10 students
+SELECT City, COUNT(*)
+FROM Student
+GROUP BY City
+HAVING COUNT(*) > 10;</code></pre>
+                    <h4>Table 4: Differentiating WHERE and HAVING Clauses</h4>
+                    <div class="overflow-x-auto"><table>
+                        <thead>
+                            <tr><th>Basis of Difference</th><th>WHERE Clause</th><th>HAVING Clause</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Purpose</td><td>Filters individual rows before any grouping occurs.</td><td>Filters entire groups of rows after they have been created by GROUP BY.</td></tr>
+                            <tr><td>Placement</td><td>Appears before the <code>GROUP BY</code> clause.</td><td>Must appear after the <code>GROUP BY</code> clause.</td></tr>
+                            <tr><td>Use with Aggregates</td><td>Cannot be used with aggregate functions.</td><td>Is specifically designed to be used with aggregate functions.</td></tr>
+                        </tbody>
+                    </table></div>
+                </div></section>
+<section class="theory-section theory-sql" id="learn-sql-sec8" tabindex="-1"><div class="content-block">
+                    <h2>Section 8: Joining Tables</h2>
+                    <p>A truly relational database stores data across multiple, normalized tables. Joins are the mechanism used to combine rows from two or more of these tables into a single result set based on a related column, allowing for powerful and complex queries.</p>
+                    <h3>8.1 Introduction to Joins</h3>
+                    <p>The purpose of a join is to retrieve data from multiple tables as if it were a single, unified table. The relationship between the tables is typically established through a primary key-foreign key link. The CBSE syllabus focuses on two types of joins: Equi Join and Natural Join.</p>
+                    <h3>8.2 Equi Join</h3>
+                    <p>An Equi Join is any join that uses an equality operator (=) in the join condition. It combines rows that have matching values in the specified columns. The most common way to write an equi join is using the <code>INNER JOIN... ON</code> syntax.</p>
+                    <pre><code>-- To get the name of each student and the course they are enrolled in.
+SELECT Student.Name, Course.CourseName
+FROM Student
+INNER JOIN Course ON Student.RollNo = Course.RollNo;</code></pre>
+                    <h3>8.3 Natural Join</h3>
+                    <p>A Natural Join is a specific type of equi join that automatically joins tables based on all columns that have the same name. It does not require an <code>ON</code> clause, and the joining columns appear only once in the result.</p>
+                    <pre><code>-- If the common column is named RollNo in both tables.
+SELECT Name, CourseName
+FROM Student
+NATURAL JOIN Course;</code></pre>
+                    <p><strong>Note:</strong> While syntactically simpler, <code>NATURAL JOIN</code> can be risky if tables have identically named columns that don't represent the same logical data. <code>INNER JOIN...ON</code> is generally safer and more explicit.</p>
+
+                    <h3>8.4 Cartesian Product (Cross Join)</h3>
+                    <p>A Cartesian product results when two tables are joined with <strong>no join condition</strong>. Every row from the first table is combined with every row from the second table. If Table A has <em>m</em> rows and Table B has <em>n</em> rows, the result has <em>m × n</em> rows.</p>
+                    <pre><code>-- Cartesian product: no WHERE/ON condition
+SELECT Student.Name, Course.CourseName
+FROM Student, Course;
+-- If Student has 5 rows and Course has 3 rows → 15 rows in output</code></pre>
+                    <div style="background:rgba(127,29,29,0.25);border-left:4px solid #ef4444;padding:0.75rem 1rem;margin:0.5rem 0;border-radius:0.25rem;">
+                        <strong style="color:#fca5a5;">CBSE Exam Note:</strong> A Cartesian product is usually the <em>result of a forgotten join condition</em>. It is correct only when you actually need all combinations (rare). Always check that your query has a proper WHERE or ON clause when joining tables.
+                    </div>
+                </div></section>
+<section class="theory-section theory-sql" id="learn-sql-sec-tcl" tabindex="-1"><div class="content-block">
+                    <h2>Section 9: Transaction Control Language (TCL) <span style="background:#7f1d1d;color:#fca5a5;font-size:0.7rem;padding:2px 8px;border-radius:9999px;font-weight:700;margin-left:8px;">CBSE Class 12</span></h2>
+                    <p>TCL commands manage <strong>transactions</strong> in SQL. A transaction is a sequence of SQL operations treated as a single logical unit of work — either all operations succeed, or none of them take effect.</p>
+
+                    <h3>9.1 What is a Transaction?</h3>
+                    <p>A transaction must satisfy four properties (ACID):</p>
+                    <div class="overflow-x-auto"><table>
+                        <thead><tr><th>Property</th><th>Meaning</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Atomicity</strong></td><td>All operations succeed or all fail — no partial execution</td></tr>
+                            <tr><td><strong>Consistency</strong></td><td>DB moves from one valid state to another</td></tr>
+                            <tr><td><strong>Isolation</strong></td><td>Concurrent transactions don't interfere</td></tr>
+                            <tr><td><strong>Durability</strong></td><td>Committed changes are permanent (survive crashes)</td></tr>
+                        </tbody>
+                    </table></div>
+
+                    <h3>9.2 TCL Commands</h3>
+                    <div class="overflow-x-auto"><table>
+                        <thead><tr><th>Command</th><th>Description</th><th>When to use</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>COMMIT</code></td><td>Permanently saves all changes made since the last COMMIT or ROLLBACK</td><td>After successful DML operations you want to keep</td></tr>
+                            <tr><td><code>ROLLBACK</code></td><td>Undoes all changes since the last COMMIT (restores previous state)</td><td>When an error occurs and you want to discard changes</td></tr>
+                            <tr><td><code>SAVEPOINT name</code></td><td>Creates a named checkpoint within a transaction</td><td>To rollback to a specific point (not the full transaction)</td></tr>
+                            <tr><td><code>ROLLBACK TO name</code></td><td>Reverts to a specific SAVEPOINT (partial rollback)</td><td>To undo only part of a transaction</td></tr>
+                        </tbody>
+                    </table></div>
+                    <pre><code>-- Example: Bank transfer transaction
+-- Transfer ₹5000 from Account A to Account B
+
+START TRANSACTION;
+
+UPDATE Account SET Balance = Balance - 5000 WHERE AccNo = 'A';
+SAVEPOINT after_debit;
+
+UPDATE Account SET Balance = Balance + 5000 WHERE AccNo = 'B';
+
+-- If everything is fine:
+COMMIT;   -- Both updates are permanently saved
+
+-- If an error occurs after the debit:
+-- ROLLBACK TO after_debit;  -- Undoes only the credit operation
+-- Or to undo everything:
+-- ROLLBACK;   -- Undoes both operations</code></pre>
+
+                    <h3>9.3 DDL vs DML — Auto-commit vs Manual Commit</h3>
+                    <div class="overflow-x-auto"><table>
+                        <thead><tr><th>Command Type</th><th>Examples</th><th>Commit behaviour</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>DDL</strong></td><td>CREATE, ALTER, DROP</td><td style="color:#86efac;font-weight:600;">Auto-committed — cannot be rolled back</td></tr>
+                            <tr><td><strong>DML</strong></td><td>INSERT, UPDATE, DELETE</td><td style="color:#fde68a;font-weight:600;">Require explicit COMMIT to save; can be rolled back before commit</td></tr>
+                        </tbody>
+                    </table></div>
+
+                    <h3>9.4 Key Points for CBSE Exams</h3>
+                    <ul class="list-disc list-inside ml-4 space-y-2">
+                        <li><code>COMMIT</code> makes changes permanent; they cannot be undone by <code>ROLLBACK</code> afterwards.</li>
+                        <li><code>ROLLBACK</code> can only undo changes that have not yet been committed.</li>
+                        <li><code>SAVEPOINT</code> allows partial rollbacks within a transaction.</li>
+                        <li>DDL commands (CREATE, DROP, ALTER) are automatically committed — <code>ROLLBACK</code> cannot undo them.</li>
+                        <li>If a session ends abnormally (crash), uncommitted DML is automatically rolled back.</li>
+                    </ul>
+                </div></section>
+<section class="theory-section theory-sql" id="learn-sql-practice" tabindex="-1"><div class="content-block">
+                    <h2>Section 9: Practice Database Schema</h2>
+                    <p>This section provides a sample company database schema to be used for practice queries. Understanding the relationships between these tables is key to writing effective joins.</p>
+                    
+                    <div class="flex items-center space-x-4 my-4 p-3 bg-gray-800 rounded-lg">
+                        <h4 class="text-lg">Legend:</h4>
+                        <span class="px-3 py-1 text-sm font-semibold rounded-md pk-key">Primary Key</span>
+                        <span class="px-3 py-1 text-sm font-semibold rounded-md fk-key">Foreign Key</span>
+                        <span class="px-3 py-1 text-sm font-semibold rounded-md attr-key">Attribute</span>
+                    </div>
+
+                    <h4>Employee Table</h4>
+                    <div class="overflow-x-auto">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th class="pk-key">emp_id</th>
+                                <th class="attr-key">first_name</th>
+                                <th class="attr-key">last_name</th>
+                                <th class="attr-key">birth_date</th>
+                                <th class="attr-key">sex</th>
+                                <th class="attr-key">salary</th>
+                                <th class="fk-key">super_id</th>
+                                <th class="fk-key">branch_id</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>100</td><td>David</td><td>Wallace</td><td>1967-11-17</td><td>M</td><td>250,000</td><td>NULL</td><td>1</td></tr>
+                            <tr><td>101</td><td>Jan</td><td>Levinson</td><td>1961-05-11</td><td>F</td><td>110,000</td><td>100</td><td>1</td></tr>
+                            <tr><td>102</td><td>Michael</td><td>Scott</td><td>1964-03-15</td><td>M</td><td>75,000</td><td>100</td><td>2</td></tr>
+                            <tr><td>103</td><td>Angela</td><td>Martin</td><td>1971-06-25</td><td>F</td><td>63,000</td><td>102</td><td>2</td></tr>
+                            <tr><td>104</td><td>Kelly</td><td>Kapoor</td><td>1980-02-05</td><td>F</td><td>55,000</td><td>102</td><td>2</td></tr>
+                            <tr><td>105</td><td>Stanley</td><td>Hudson</td><td>1958-02-19</td><td>M</td><td>69,000</td><td>102</td><td>2</td></tr>
+                            <tr><td>106</td><td>Josh</td><td>Porter</td><td>1969-09-05</td><td>M</td><td>78,000</td><td>100</td><td>3</td></tr>
+                            <tr><td>107</td><td>Andy</td><td>Bernard</td><td>1973-07-22</td><td>M</td><td>65,000</td><td>106</td><td>3</td></tr>
+                            <tr><td>108</td><td>Jim</td><td>Halpert</td><td>1978-10-01</td><td>M</td><td>71,000</td><td>106</td><td>3</td></tr>
+                        </tbody>
+                    </table>
+                    </div>
+
+                    <div>
+                        <h4>Branch Table</h4>
+                        <div class="overflow-x-auto"><table>
+                            <thead>
+                                <tr><th class="pk-key">branch_id</th><th class="attr-key">branch_name</th><th class="fk-key">mgr_id</th><th class="attr-key">mgr_start_date</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1</td><td>Corporate</td><td>100</td><td>2006-02-09</td></tr>
+                                <tr><td>2</td><td>Scranton</td><td>102</td><td>1992-04-06</td></tr>
+                                <tr><td>3</td><td>Stamford</td><td>106</td><td>1998-02-13</td></tr>
+                            </tbody>
+                        </table></div>
+                    </div>
+                    <div>
+                        <h4>Client Table</h4>
+                        <div class="overflow-x-auto"><table>
+                            <thead>
+                                <tr><th class="pk-key">client_id</th><th class="attr-key">client_name</th><th class="fk-key">branch_id</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>400</td><td>Dunmore Highschool</td><td>2</td></tr>
+                                <tr><td>401</td><td>Lackawana Country</td><td>2</td></tr>
+                                <tr><td>402</td><td>FedEx</td><td>3</td></tr>
+                                <tr><td>403</td><td>John Daly Law, LLC</td><td>3</td></tr>
+                                <tr><td>404</td><td>Scranton Whitepages</td><td>2</td></tr>
+                                <tr><td>405</td><td>Times Newspaper</td><td>3</td></tr>
+                                <tr><td>406</td><td>FedEx</td><td>2</td></tr>
+                            </tbody>
+                        </table></div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-8 mt-8">
+                        <div>
+                            <h4>Works_With Table</h4>
+                            <div class="overflow-x-auto"><table>
+                                <thead>
+                                    <tr><th class="pk-key">emp_id</th><th class="pk-key">client_id</th><th class="attr-key">total_sales</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>105</td><td>400</td><td>55,000</td></tr>
+                                    <tr><td>102</td><td>401</td><td>267,000</td></tr>
+                                    <tr><td>108</td><td>402</td><td>22,500</td></tr>
+                                    <tr><td>107</td><td>403</td><td>5,000</td></tr>
+                                    <tr><td>108</td><td>403</td><td>12,000</td></tr>
+                                    <tr><td>105</td><td>404</td><td>33,000</td></tr>
+                                    <tr><td>107</td><td>405</td><td>26,000</td></tr>
+                                    <tr><td>102</td><td>406</td><td>15,000</td></tr>
+                                    <tr><td>105</td><td>406</td><td>130,000</td></tr>
+                                </tbody>
+                            </table></div>
+                        </div>
+                        <div>
+                            <h4>Branch_Supplier Table</h4>
+                            <div class="overflow-x-auto"><table>
+                                <thead>
+                                    <tr><th class="pk-key">branch_id</th><th class="pk-key">supplier_name</th><th class="attr-key">supply_type</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>2</td><td>Hammer Mill</td><td>Paper</td></tr>
+                                    <tr><td>2</td><td>Uni-ball</td><td>Writing Utensils</td></tr>
+                                    <tr><td>3</td><td>Patriot Paper</td><td>Paper</td></tr>
+                                    <tr><td>2</td><td>J.T. Forms & Labels</td><td>Custom Forms</td></tr>
+                                    <tr><td>3</td><td>Uni-ball</td><td>Writing Utensils</td></tr>
+                                    <tr><td>3</td><td>Hammer Mill</td><td>Paper</td></tr>
+                                    <tr><td>3</td><td>Stamford Lables</td><td>Custom Forms</td></tr>
+                                </tbody>
+                            </table></div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 space-y-4">
+                        <h3>Company Database Code</h3>
+                        <h4>Table Creation and Foreign Key Setup</h4>
+<pre><code>CREATE TABLE employee (
+  emp_id INT PRIMARY KEY,
+  first_name VARCHAR(40),
+  last_name VARCHAR(40),
+  birth_date DATE,
+  sex VARCHAR(1),
+  salary INT,
+  super_id INT,
+  branch_id INT
+);
+
+CREATE TABLE branch (
+  branch_id INT PRIMARY KEY,
+  branch_name VARCHAR(40),
+  mgr_id INT,
+  mgr_start_date DATE,
+  FOREIGN KEY(mgr_id) REFERENCES employee(emp_id) ON DELETE SET NULL
+);
+
+ALTER TABLE employee
+ADD FOREIGN KEY(branch_id)
+REFERENCES branch(branch_id)
+ON DELETE SET NULL;
+
+ALTER TABLE employee
+ADD FOREIGN KEY(super_id)
+REFERENCES employee(emp_id)
+ON DELETE SET NULL;
+
+CREATE TABLE client (
+  client_id INT PRIMARY KEY,
+  client_name VARCHAR(40),
+  branch_id INT,
+  FOREIGN KEY(branch_id) REFERENCES branch(branch_id) ON DELETE SET NULL
+);
+
+CREATE TABLE works_with (
+  emp_id INT,
+  client_id INT,
+  total_sales INT,
+  PRIMARY KEY(emp_id, client_id),
+  FOREIGN KEY(emp_id) REFERENCES employee(emp_id) ON DELETE CASCADE,
+  FOREIGN KEY(client_id) REFERENCES client(client_id) ON DELETE CASCADE
+);
+
+CREATE TABLE branch_supplier (
+  branch_id INT,
+  supplier_name VARCHAR(40),
+  supply_type VARCHAR(40),
+  PRIMARY KEY(branch_id, supplier_name),
+  FOREIGN KEY(branch_id) REFERENCES branch(branch_id) ON DELETE CASCADE
+);</code></pre>
+
+                        <h4>Data Insertion</h4>
+<pre><code>
+-- Corporate Branch
+INSERT INTO employee VALUES(100, 'David', 'Wallace', '1967-11-17', 'M', 250000, NULL, NULL);
+INSERT INTO branch VALUES(1, 'Corporate', 100, '2006-02-09');
+UPDATE employee SET branch_id = 1 WHERE emp_id = 100;
+INSERT INTO employee VALUES(101, 'Jan', 'Levinson', '1961-05-11', 'F', 110000, 100, 1);
+
+-- Scranton Branch
+INSERT INTO employee VALUES(102, 'Michael', 'Scott', '1964-03-15', 'M', 75000, 100, NULL);
+INSERT INTO branch VALUES(2, 'Scranton', 102, '1992-04-06');
+UPDATE employee SET branch_id = 2 WHERE emp_id = 102;
+INSERT INTO employee VALUES(103, 'Angela', 'Martin', '1971-06-25', 'F', 63000, 102, 2);
+INSERT INTO employee VALUES(104, 'Kelly', 'Kapoor', '1980-02-05', 'F', 55000, 102, 2);
+INSERT INTO employee VALUES(105, 'Stanley', 'Hudson', '1958-02-19', 'M', 69000, 102, 2);
+
+-- Stamford Branch
+INSERT INTO employee VALUES(106, 'Josh', 'Porter', '1969-09-05', 'M', 78000, 100, NULL);
+INSERT INTO branch VALUES(3, 'Stamford', 106, '1998-02-13');
+UPDATE employee SET branch_id = 3 WHERE emp_id = 106;
+INSERT INTO employee VALUES(107, 'Andy', 'Bernard', '1973-07-22', 'M', 65000, 106, 3);
+INSERT INTO employee VALUES(108, 'Jim', 'Halpert', '1978-10-01', 'M', 71000, 106, 3);
+
+-- BRANCH SUPPLIER
+INSERT INTO branch_supplier VALUES(2, 'Hammer Mill', 'Paper');
+INSERT INTO branch_supplier VALUES(2, 'Uni-ball', 'Writing Utensils');
+INSERT INTO branch_supplier VALUES(3, 'Patriot Paper', 'Paper');
+INSERT INTO branch_supplier VALUES(2, 'J.T. Forms & Labels', 'Custom Forms');
+INSERT INTO branch_supplier VALUES(3, 'Uni-ball', 'Writing Utensils');
+INSERT INTO branch_supplier VALUES(3, 'Hammer Mill', 'Paper');
+INSERT INTO branch_supplier VALUES(3, 'Stamford Lables', 'Custom Forms');
+
+-- CLIENT
+INSERT INTO client VALUES(400, 'Dunmore Highschool', 2);
+INSERT INTO client VALUES(401, 'Lackawana Country', 2);
+INSERT INTO client VALUES(402, 'FedEx', 3);
+INSERT INTO client VALUES(403, 'John Daly Law, LLC', 3);
+INSERT INTO client VALUES(404, 'Scranton Whitepages', 2);
+INSERT INTO client VALUES(405, 'Times Newspaper', 3);
+INSERT INTO client VALUES(406, 'FedEx', 2);
+
+-- WORKS_WITH
+INSERT INTO works_with VALUES(105, 400, 55000);
+INSERT INTO works_with VALUES(102, 401, 267000);
+INSERT INTO works_with VALUES(108, 402, 22500);
+INSERT INTO works_with VALUES(107, 403, 5000);
+INSERT INTO works_with VALUES(108, 403, 12000);
+INSERT INTO works_with VALUES(105, 404, 33000);
+INSERT INTO works_with VALUES(107, 405, 26000);
+INSERT INTO works_with VALUES(102, 406, 15000);
+INSERT INTO works_with VALUES(105, 406, 130000);
+</code></pre>
+                        
+                        <h3>Working with Queries</h3>
+                        <h4>Basic SELECT Queries</h4>
+<pre><code>-- Find all employees ordered by salary
+SELECT * FROM employee ORDER BY salary DESC;
+
+-- Find the first 5 employees
+SELECT * FROM employee LIMIT 5;
+
+-- Find first_name and last_name, aliased as forename and surname
+SELECT first_name AS forename, last_name AS surname FROM employee;
+
+-- Find all distinct genders
+SELECT DISTINCT sex FROM employee;
+</code></pre>
+
+                        <h4>Aggregate Functions</h4>
+<pre><code>-- Find the number of female employees born after 1970
+SELECT COUNT(emp_id) FROM employee WHERE sex = 'F' AND birth_date >= '1971-01-01';
+
+-- Find the average salary of all male employees
+SELECT AVG(salary) FROM employee WHERE sex = 'M';
+
+-- Find out how many males and females there are
+SELECT sex, COUNT(sex) FROM employee GROUP BY sex;
+
+-- Find the total sales for each salesman
+SELECT emp_id, SUM(total_sales) FROM works_with GROUP BY emp_id;
+</code></pre>
+
+                        <h4>Wildcards, UNION, and Joins</h4>
+<pre><code>-- Find any client whose name ends in 'LLC'
+SELECT * FROM client WHERE client_name LIKE '%LLC';
+
+-- Find a list of all employee and branch names
+SELECT first_name FROM employee
+UNION
+SELECT branch_name FROM branch;
+
+-- Find all branches and the names of their managers (INNER JOIN)
+SELECT e.emp_id, e.first_name, b.branch_name 
+FROM employee e
+JOIN branch b ON e.emp_id = b.mgr_id;
+
+-- List ALL employees and the branch they manage (LEFT JOIN)
+-- Employees who are not managers still appear, with NULL as branch_name
+SELECT e.emp_id, e.first_name, b.branch_name 
+FROM employee e
+LEFT JOIN branch b ON e.emp_id = b.mgr_id;
+</code></pre>
+
+                        <h4>Nested Queries</h4>
+<pre><code>-- Find names of all employees who have sold over 30,000 to a single client
+SELECT e.first_name, e.last_name
+FROM employee e
+WHERE e.emp_id IN (
+    SELECT w.emp_id
+    FROM works_with w
+    WHERE w.total_sales > 30000
+);
+</code></pre>
+
+                        <h3>ON DELETE Rules</h3>
+                        <p>We have used ‘on delete’ and ON DELETE CASCADE</p>
+                        <ul class="list-disc list-inside ml-4 space-y-2 mt-4">
+                            <li><strong>ON DELETE SET NULL:</strong> If we delete any employee record from employee table then it sets its record with NULL in branch table.
+                            <br><strong>Exp –</strong> Suppose if we delete emp_id = 102 from employee table, this 102 id is also present in branch table as a mgr_id. This mgr_id will set to NULL. And in employee table super_id which were 102 are now set to NULL.
+<pre><code>CREATE TABLE branch (
+  branch_id INT PRIMARY KEY,
+  branch_name VARCHAR(40),
+  mgr_id INT,
+  mgr_start_date DATE,
+  FOREIGN KEY(mgr_id) REFERENCES employee(emp_id) ON DELETE SET NULL
+);
+delete from employee where emp_id = 102;
+select * from employee;
+select * from branch;</code></pre>
+                            </li>
+                            <li><strong>ON DELETE CASCADE:</strong> When we delete branch_id from branch table it will delete all the rows whose branch_id is 2 in branch_supplier table.
+<pre><code>CREATE TABLE branch_supplier (
+  branch_id INT,
+  supplier_name VARCHAR(40),
+  supply_type VARCHAR(40),
+  PRIMARY KEY(branch_id, supplier_name),
+  FOREIGN KEY(branch_id) REFERENCES branch(branch_id) ON DELETE CASCADE
+);
+delete from branch where branch_id = 2;</code></pre>
+                            <strong>Note –</strong> ON DELETE CASCADE is used here because in branch_supplier table branch_id is foreign key as well as part of primary composite key also. That’s why we have use ON DELETE CASCADE. If we delete branch_id = 2 in branch table then it will delete branch_id in branch_supplier also.
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-8 space-y-6">
+                        <h3>Practice Questions</h3>
+                        
+                        <h4>Easy Questions (1-20)</h4>
+                        <ol class="list-decimal list-inside space-y-4">
+                            <li>Find all information about all employees. <div class="answer"><pre><code>SELECT * FROM Employee;</code></pre></div></li>
+                            <li>Find the first name, last name, and salary of all employees, ordered by salary from highest to lowest. <div class="answer"><pre><code>SELECT first_name, last_name, salary FROM Employee ORDER BY salary DESC;</code></pre></div></li>
+                            <li>Find the total number of employees. <div class="answer"><pre><code>SELECT COUNT(emp_id) FROM Employee;</code></pre></div></li>
+                            <li>Find all unique branch IDs from the Client table. <div class="answer"><pre><code>SELECT DISTINCT branch_id FROM Client;</code></pre></div></li>
+                            <li>Find the name and birth date of the oldest employee. <div class="answer"><pre><code>SELECT first_name, last_name, birth_date FROM Employee ORDER BY birth_date ASC LIMIT 1;</code></pre></div></li>
+                            <li>Find the average salary of all employees. <div class="answer"><pre><code>SELECT AVG(salary) FROM Employee;</code></pre></div></li>
+                            <li>Find the total sales recorded. <div class="answer"><pre><code>SELECT SUM(total_sales) FROM Works_With;</code></pre></div></li>
+                            <li>Find all employees who are female and earn more than $60,000. <div class="answer"><pre><code>SELECT first_name, last_name, salary FROM Employee WHERE sex = 'F' AND salary > 60000;</code></pre></div></li>
+                            <li>How many clients are there? <div class="answer"><pre><code>SELECT COUNT(*) FROM Client;</code></pre></div></li>
+                            <li>Find all suppliers who provide 'Paper'. <div class="answer"><pre><code>SELECT supplier_name FROM Branch_Supplier WHERE supply_type = 'Paper';</code></pre></div></li>
+                            <li>Find all employees with the last name 'Martin' or 'Halpert'. <div class="answer"><pre><code>SELECT * FROM Employee WHERE last_name IN ('Martin', 'Halpert');</code></pre></div></li>
+                            <li>Find the single largest sale amount. <div class="answer"><pre><code>SELECT MAX(total_sales) FROM Works_With;</code></pre></div></li>
+                            <li>How many distinct supervisor IDs (super_id) are there in the Employee table? <div class="answer"><pre><code>SELECT COUNT(DISTINCT super_id) FROM Employee;</code></pre></div></li>
+                            <li>Find all branch names ordered alphabetically. <div class="answer"><pre><code>SELECT branch_name FROM Branch ORDER BY branch_name;</code></pre></div></li>
+                            <li>Find all employees born in the 1960s (1960 to 1969). <div class="answer"><pre><code>SELECT * FROM Employee WHERE birth_date BETWEEN '1960-01-01' AND '1969-12-31';</code></pre></div></li>
+                            <li>Find the number of sales transactions recorded. <div class="answer"><pre><code>SELECT COUNT(*) FROM Works_With;</code></pre></div></li>
+                            <li>Find all employees whose first name starts with 'A'. <div class="answer"><pre><code>SELECT * FROM Employee WHERE first_name LIKE 'A%';</code></pre></div></li>
+                            <li>Find all information from the Branch table for the 'Stamford' branch. <div class="answer"><pre><code>SELECT * FROM Branch WHERE branch_name = 'Stamford';</code></pre></div></li>
+                            <li>What is the salary of 'Josh Porter'? <div class="answer"><pre><code>SELECT salary FROM Employee WHERE first_name = 'Josh' AND last_name = 'Porter';</code></pre></div></li>
+                            <li>Find the number of suppliers for branch ID 2. <div class="answer"><pre><code>SELECT COUNT(supplier_name) FROM Branch_Supplier WHERE branch_id = 2;</code></pre></div></li>
+                        </ol>
+
+                        <h4 class="pt-6">Medium Questions (21-40)</h4>
+                        <ol class="list-decimal list-inside space-y-4" start="21">
+                            <li>Find the names of all employees who work at the 'Scranton' branch. <div class="answer"><pre><code>SELECT first_name, last_name FROM Employee WHERE branch_id = (SELECT branch_id FROM Branch WHERE branch_name = 'Scranton');</code></pre></div></li>
+                            <li>Find the names of all clients served by the 'Stamford' branch. <div class="answer"><pre><code>SELECT client_name FROM Client WHERE branch_id = (SELECT branch_id FROM Branch WHERE branch_name = 'Stamford');</code></pre></div></li>
+                            <li>Find the first and last names of all branch managers. <div class="answer"><pre><code>SELECT first_name, last_name FROM Employee WHERE emp_id IN (SELECT mgr_id FROM Branch);</code></pre></div></li>
+                            <li>Find all employees who have made a sale. <div class="answer"><pre><code>SELECT first_name, last_name FROM Employee WHERE emp_id IN (SELECT emp_id FROM Works_With);</code></pre></div></li>
+                            <li>Find the names of clients who have worked with 'Michael Scott'. <div class="answer"><pre><code>SELECT client_name FROM Client WHERE client_id IN (SELECT client_id FROM Works_With WHERE emp_id = (SELECT emp_id FROM Employee WHERE first_name = 'Michael' AND last_name = 'Scott'));</code></pre></div></li>
+                            <li>Find the total number of sales made by employees from the 'Scranton' branch. <div class="answer"><pre><code>SELECT COUNT(*) FROM Works_With WHERE emp_id IN (SELECT emp_id FROM Employee WHERE branch_id = (SELECT branch_id FROM Branch WHERE branch_name = 'Scranton'));</code></pre></div></li>
+                            <li>Find employees whose salary is above the company's average salary. <div class="answer"><pre><code>SELECT first_name, last_name, salary FROM Employee WHERE salary > (SELECT AVG(salary) FROM Employee);</code></pre></div></li>
+                            <li>Find all sales that are greater than the average of all sales. <div class="answer"><pre><code>SELECT * FROM Works_With WHERE total_sales > (SELECT AVG(total_sales) FROM Works_With);</code></pre></div></li>
+                            <li>Find the names of employees supervised by 'David Wallace'. <div class="answer"><pre><code>SELECT first_name, last_name FROM Employee WHERE super_id = (SELECT emp_id FROM Employee WHERE first_name = 'David' AND last_name = 'Wallace');</code></pre></div></li>
+                            <li>Find the total sales for each employee by emp_id. <div class="answer"><pre><code>SELECT emp_id, SUM(total_sales) FROM Works_With GROUP BY emp_id;</code></pre></div></li>
+                            <li>Find the number of employees in each branch. Show branch_id and the count. <div class="answer"><pre><code>SELECT branch_id, COUNT(emp_id) FROM Employee GROUP BY branch_id;</code></pre></div></li>
+                            <li>Find any employee who has not made a sale. <div class="answer"><pre><code>SELECT first_name, last_name FROM Employee WHERE emp_id NOT IN (SELECT DISTINCT emp_id FROM Works_With);</code></pre></div></li>
+                            <li>Find the branch_id that has more than 2 employees. <div class="answer"><pre><code>SELECT branch_id FROM Employee GROUP BY branch_id HAVING COUNT(emp_id) > 2;</code></pre></div></li>
+                            <li>Find all suppliers that supply to the 'Scranton' branch. <div class="answer"><pre><code>SELECT supplier_name FROM Branch_Supplier WHERE branch_id = (SELECT branch_id FROM Branch WHERE branch_name = 'Scranton');</code></pre></div></li>
+                            <li>Find the total sales for each client by client_id. Order by total sales descending. <div class="answer"><pre><code>SELECT client_id, SUM(total_sales) AS client_total FROM Works_With GROUP BY client_id ORDER BY client_total DESC;</code></pre></div></li>
+                            <li>Find the name of the employee who made the single largest sale. <div class="answer"><pre><code>SELECT first_name, last_name FROM Employee WHERE emp_id = (SELECT emp_id FROM Works_With ORDER BY total_sales DESC LIMIT 1);</code></pre></div></li>
+                            <li>Find all clients who are not located in the same branch as 'Times Newspaper'. <div class="answer"><pre><code>SELECT client_name FROM Client WHERE branch_id != (SELECT branch_id FROM Client WHERE client_name = 'Times Newspaper');</code></pre></div></li>
+                            <li>Find the number of clients for each branch. Show branch_id and the count. <div class="answer"><pre><code>SELECT branch_id, COUNT(client_id) FROM Client GROUP BY branch_id;</code></pre></div></li>
+                            <li>Find all employees who are not managers. <div class="answer"><pre><code>SELECT first_name, last_name FROM Employee WHERE emp_id NOT IN (SELECT mgr_id FROM Branch WHERE mgr_id IS NOT NULL);</code></pre></div></li>
+                            <li>Find the client_id who has spent the most money in total. <div class="answer"><pre><code>SELECT client_id FROM Works_With GROUP BY client_id ORDER BY SUM(total_sales) DESC LIMIT 1;</code></pre></div></li>
+                        </ol>
+
+                        <h4 class="pt-6">Hard Questions (41-60)</h4>
+                        <ol class="list-decimal list-inside space-y-4" start="41">
+                            <li>Find the name of the manager of the branch that has the most clients. <div class="answer"><pre><code>SELECT first_name, last_name FROM Employee WHERE emp_id = (SELECT mgr_id FROM Branch WHERE branch_id = (SELECT branch_id FROM Client GROUP BY branch_id ORDER BY COUNT(client_id) DESC LIMIT 1));</code></pre></div></li>
+                            <li>Find the names of employees whose salary is greater than their direct supervisor's salary. <div class="answer"><pre><code>SELECT E1.first_name, E1.last_name FROM Employee E1 WHERE E1.salary > (SELECT E2.salary FROM Employee E2 WHERE E2.emp_id = E1.super_id);</code></pre></div></li>
+                            <li>List employees who work in a branch that has a supplier named 'Hammer Mill'. <div class="answer"><pre><code>SELECT first_name, last_name FROM Employee WHERE branch_id IN (SELECT branch_id FROM Branch_Supplier WHERE supplier_name = 'Hammer Mill');</code></pre></div></li>
+                            <li>Find the client who has the highest total sales from the branch managed by 'Michael Scott'. <div class="answer"><pre><code>SELECT client_name FROM Client WHERE client_id = (SELECT client_id FROM Works_With WHERE emp_id IN (SELECT emp_id FROM Employee WHERE branch_id = (SELECT branch_id FROM Branch WHERE mgr_id = (SELECT emp_id FROM Employee WHERE first_name = 'Michael' AND last_name = 'Scott'))) GROUP BY client_id ORDER BY SUM(total_sales) DESC LIMIT 1);</code></pre></div></li>
+                            <li>Find the employee who has the highest total sales and also manages a branch. <div class="answer"><pre><code>SELECT first_name, last_name FROM Employee WHERE emp_id = (SELECT emp_id FROM Works_With WHERE emp_id IN (SELECT mgr_id FROM Branch) GROUP BY emp_id ORDER BY SUM(total_sales) DESC LIMIT 1);</code></pre></div></li>
+                            <li>For each employee, show their name and the total sales of their entire branch. <div class="answer"><pre><code>SELECT e.first_name, e.last_name, (SELECT SUM(w.total_sales) FROM Works_With w WHERE w.emp_id IN (SELECT e2.emp_id FROM Employee e2 WHERE e2.branch_id = e.branch_id)) AS branch_total_sales FROM Employee e;</code></pre></div></li>
+                            <li>Find employees whose salary is greater than the average salary of their respective branch. (Correlated Subquery) <div class="answer"><pre><code>SELECT first_name, last_name, salary FROM Employee e1 WHERE salary > (SELECT AVG(salary) FROM Employee e2 WHERE e2.branch_id = e1.branch_id);</code></pre></div></li>
+                            <li>Find the branch name with the highest average salary. <div class="answer"><pre><code>SELECT branch_name FROM Branch WHERE branch_id = (SELECT branch_id FROM Employee GROUP BY branch_id ORDER BY AVG(salary) DESC LIMIT 1);</code></pre></div></li>
+                            <li>List clients who are served by an employee who is supervised by 'Michael Scott'. <div class="answer"><pre><code>SELECT client_name FROM Client WHERE client_id IN (SELECT client_id FROM Works_With WHERE emp_id IN (SELECT emp_id FROM Employee WHERE super_id = (SELECT emp_id FROM Employee WHERE first_name = 'Michael' AND last_name = 'Scott')));</code></pre></div></li>
+                            <li>Find any branch that has no clients. <div class="answer"><pre><code>SELECT branch_name FROM Branch b WHERE NOT EXISTS (SELECT 1 FROM Client c WHERE c.branch_id = b.branch_id);</code></pre></div></li>
+                            <li>Find the name of the employee who made the second-highest total sale (sum of all their sales). <div class="answer"><pre><code>SELECT e.first_name, e.last_name FROM Employee e WHERE e.emp_id = (SELECT emp_id FROM Works_With GROUP BY emp_id ORDER BY SUM(total_sales) DESC LIMIT 1 OFFSET 1);</code></pre></div></li>
+                            <li>List all suppliers who supply to more than one branch. <div class="answer"><pre><code>SELECT supplier_name FROM Branch_Supplier GROUP BY supplier_name HAVING COUNT(DISTINCT branch_id) > 1;</code></pre></div></li>
+                            <li>Show employee names and classify them as 'Manager' or 'Staff'. <div class="answer"><pre><code>SELECT first_name, last_name, CASE WHEN emp_id IN (SELECT mgr_id FROM Branch WHERE mgr_id IS NOT NULL) THEN 'Manager' ELSE 'Staff' END AS role FROM Employee;</code></pre></div></li>
+                            <li>Find the name of the branch whose manager started most recently. <div class="answer"><pre><code>SELECT branch_name FROM Branch WHERE mgr_start_date = (SELECT MAX(mgr_start_date) FROM Branch);</code></pre></div></li>
+                            <li>List employees who work at a branch located in 'Corporate' headquarters. <div class="answer"><pre><code>SELECT first_name, last_name FROM Employee WHERE branch_id = (SELECT branch_id FROM Branch WHERE branch_name = 'Corporate');</code></pre></div></li>
+                            <li>Find the total sales for each sex ('M', 'F'). <div class="answer"><pre><code>SELECT e.sex, (SELECT SUM(w.total_sales) FROM Works_With w WHERE w.emp_id IN (SELECT e2.emp_id FROM Employee e2 WHERE e2.sex = e.sex)) as total_sales FROM Employee e GROUP BY e.sex;</code></pre></div></li>
+                            <li>Find the name of the oldest employee in the 'Scranton' branch. <div class="answer"><pre><code>SELECT first_name, last_name FROM Employee WHERE birth_date = (SELECT MIN(birth_date) FROM Employee WHERE branch_id = (SELECT branch_id FROM Branch WHERE branch_name = 'Scranton')) AND branch_id = (SELECT branch_id FROM Branch WHERE branch_name = 'Scranton');</code></pre></div></li>
+                            <li>Find the client who made the smallest single purchase. <div class="answer"><pre><code>SELECT client_name FROM Client WHERE client_id = (SELECT client_id FROM Works_With ORDER BY total_sales ASC LIMIT 1);</code></pre></div></li>
+                            <li>List every client and the name of their branch's manager. <div class="answer"><pre><code>SELECT c.client_name, (SELECT e.first_name FROM Employee e WHERE e.emp_id = (SELECT b.mgr_id FROM Branch b WHERE b.branch_id = c.branch_id)) AS manager_name FROM Client c;</code></pre></div></li>
+                            <li>Find all employees who work in the same branch as 'Angela Martin'. (Do not include Angela herself). <div class="answer"><pre><code>SELECT first_name, last_name FROM Employee WHERE branch_id = (SELECT branch_id FROM Employee WHERE first_name = 'Angela' AND last_name = 'Martin') AND emp_id != (SELECT emp_id FROM Employee WHERE first_name = 'Angela' AND last_name = 'Martin');</code></pre></div></li>
+                        </ol>
+                    </div>
+                </div></section>
+</div></article>

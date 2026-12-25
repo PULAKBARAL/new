@@ -1,0 +1,347 @@
+<article class="old-theory theory-side"><nav class="theory-nav" aria-label="Lesson sections"><a href="#learn-stack-questions-sec-theory">1. Theory &amp; Concepts</a><a href="#learn-stack-questions-sec-algorithms">2. PUSH / POP Algorithms</a><a href="#learn-stack-questions-sec-implementation">3. Python Implementation</a></nav><div class="theory-body">
+<section class="theory-section theory-stack" id="learn-stack-questions-sec-theory" tabindex="-1"><div class="qblock">
+                <h2 class="text-2xl font-bold border-b-2 border-blue-700 pb-3 mb-6 text-white">1. Stack — Theory &amp; Concepts</h2>
+
+                <div class="space-y-6">
+                    
+                    <div class="concept-card">
+                        <h3 class="text-lg font-semibold text-blue-300 mb-2">What is a Stack?</h3>
+                        <p>A <strong class="text-white">stack</strong> is a linear data structure that follows the <strong class="text-yellow-300">LIFO (Last In, First Out)</strong> principle — the element inserted <em>last</em> is the one that comes out <em>first</em>.</p>
+                        <p class="mt-2">Think of a stack of plates: you can only add or remove the plate on top. You cannot access a plate in the middle without first removing those above it.</p>
+                        <div class="mt-3 p-3 bg-yellow-900/20 border border-yellow-700/40 rounded-lg text-sm text-yellow-200">
+                            <strong>LIFO:</strong> Last In → First Out &nbsp;|&nbsp; The last element pushed is the first element popped.
+                        </div>
+                    </div>
+
+                    
+                    <div>
+                        <h3 class="text-lg font-semibold text-blue-300 mb-3">Visual: Stack State</h3>
+                        <div class="flex flex-wrap gap-8 items-end">
+                            
+                            <div>
+                                <p class="text-xs text-gray-400 mb-1 font-mono text-center">Empty Stack</p>
+                                <div class="stack-vis" style="width:100px; min-height:120px;">
+                                </div>
+                                <p class="text-xs text-center text-gray-500 mt-1">TOP = -1</p>
+                            </div>
+                            
+                            <div>
+                                <p class="text-xs text-gray-400 mb-1 font-mono text-center">After PUSH(10)</p>
+                                <div class="stack-vis" style="width:100px; min-height:120px;">
+                                    <div class="stack-cell top-cell">10 <span class="top-arrow">← TOP</span></div>
+                                </div>
+                                <p class="text-xs text-center text-gray-500 mt-1">TOP = 0</p>
+                            </div>
+                            
+                            <div>
+                                <p class="text-xs text-gray-400 mb-1 font-mono text-center">After PUSH(20)</p>
+                                <div class="stack-vis" style="width:100px; min-height:120px;">
+                                    <div class="stack-cell">10</div>
+                                    <div class="stack-cell top-cell">20 <span class="top-arrow">← TOP</span></div>
+                                </div>
+                                <p class="text-xs text-center text-gray-500 mt-1">TOP = 1</p>
+                            </div>
+                            
+                            <div>
+                                <p class="text-xs text-gray-400 mb-1 font-mono text-center">After PUSH(30)</p>
+                                <div class="stack-vis" style="width:100px; min-height:120px;">
+                                    <div class="stack-cell">10</div>
+                                    <div class="stack-cell">20</div>
+                                    <div class="stack-cell top-cell">30 <span class="top-arrow">← TOP</span></div>
+                                </div>
+                                <p class="text-xs text-center text-gray-500 mt-1">TOP = 2</p>
+                            </div>
+                            
+                            <div>
+                                <p class="text-xs text-gray-400 mb-1 font-mono text-center">After POP() → 30</p>
+                                <div class="stack-vis" style="width:100px; min-height:120px;">
+                                    <div class="stack-cell">10</div>
+                                    <div class="stack-cell top-cell">20 <span class="top-arrow">← TOP</span></div>
+                                </div>
+                                <p class="text-xs text-center text-gray-500 mt-1">TOP = 1</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div>
+                        <h3 class="text-lg font-semibold text-blue-300 mb-3">Stack Operations</h3>
+                        <div class="overflow-x-auto"><table>
+                            <thead>
+                                <tr>
+                                    <th>Operation</th>
+                                    <th>Description</th>
+                                    <th>Python (using list)</th>
+                                    <th>Condition to check</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>PUSH(item)</code></td>
+                                    <td>Insert an element at the TOP of the stack</td>
+                                    <td><code>stack.append(item)</code></td>
+                                    <td>Check for <strong class="text-red-300">Overflow</strong> first</td>
+                                </tr>
+                                <tr>
+                                    <td><code>POP()</code></td>
+                                    <td>Remove and return the TOP element</td>
+                                    <td><code>stack.pop()</code></td>
+                                    <td>Check for <strong class="text-red-300">Underflow</strong> first</td>
+                                </tr>
+                                <tr>
+                                    <td><code>PEEK() / TOP()</code></td>
+                                    <td>Return the TOP element <em>without</em> removing it</td>
+                                    <td><code>stack[-1]</code></td>
+                                    <td>Stack must not be empty</td>
+                                </tr>
+                                <tr>
+                                    <td><code>ISEMPTY()</code></td>
+                                    <td>Returns <code>True</code> if stack has no elements</td>
+                                    <td><code>len(stack) == 0</code></td>
+                                    <td>—</td>
+                                </tr>
+                                <tr>
+                                    <td><code>ISFULL()</code></td>
+                                    <td>Returns <code>True</code> if stack is at maximum capacity</td>
+                                    <td>Python lists are dynamic; rarely needed</td>
+                                    <td>—</td>
+                                </tr>
+                                <tr>
+                                    <td><code>SIZE()</code></td>
+                                    <td>Returns the number of elements in the stack</td>
+                                    <td><code>len(stack)</code></td>
+                                    <td>—</td>
+                                </tr>
+                            </tbody>
+                        </table></div>
+                    </div>
+
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-red-900/20 border border-red-700/40 rounded-lg p-4">
+                            <h4 class="font-bold text-red-300 mb-1">Stack Overflow</h4>
+                            <p class="text-sm text-gray-300">Occurs when you try to <strong>PUSH</strong> an element onto a <strong>full</strong> stack (when TOP = MAX–1). In Python's dynamic list, overflow does not occur unless you set a maximum size limit.</p>
+                        </div>
+                        <div class="bg-orange-900/20 border border-orange-700/40 rounded-lg p-4">
+                            <h4 class="font-bold text-orange-300 mb-1">Stack Underflow</h4>
+                            <p class="text-sm text-gray-300">Occurs when you try to <strong>POP</strong> or <strong>PEEK</strong> from an <strong>empty</strong> stack (when TOP = –1). Always check <code>ISEMPTY()</code> before a POP operation.</p>
+                        </div>
+                    </div>
+
+                    
+                    <div>
+                        <h3 class="text-lg font-semibold text-blue-300 mb-2">Applications of Stack</h3>
+                        <ul class="space-y-1 text-gray-300 text-sm list-disc list-inside ml-2">
+                            <li><strong class="text-white">Expression Evaluation</strong> — converting infix to postfix/prefix and evaluating postfix expressions</li>
+                            <li><strong class="text-white">Function Call Stack</strong> — each function call pushes a frame; return pops it</li>
+                            <li><strong class="text-white">Undo/Redo</strong> — text editors use a stack to keep undo history</li>
+                            <li><strong class="text-white">Browser Back Button</strong> — visited pages are pushed; back button pops</li>
+                            <li><strong class="text-white">Balanced Parentheses Checking</strong> — verify that <code>(</code>, <code>[</code>, <code>{</code> are properly closed</li>
+                            <li><strong class="text-white">Recursion</strong> — the runtime system uses a call stack for recursive calls</li>
+                        </ul>
+                    </div>
+                </div>
+            </div></section>
+<section class="theory-section theory-stack" id="learn-stack-questions-sec-algorithms" tabindex="-1"><div class="qblock">
+                <h2 class="text-2xl font-bold border-b-2 border-blue-700 pb-3 mb-6 text-white">2. PUSH &amp; POP Algorithms (Array-based)</h2>
+                <p class="text-gray-400 mb-6 text-sm">These are the classic array-based algorithms using TOP and MAX. NCERT implements the stack with a Python list (see Section 3), where <code>append()</code> and <code>pop()</code> are used and overflow does not normally occur. These algorithms help you understand overflow and underflow conditions.</p>
+
+                <div class="space-y-6">
+                    
+                    <div>
+                        <h3 class="text-lg font-semibold text-green-300 mb-3">PUSH Algorithm</h3>
+                        <p class="text-sm text-gray-400 mb-2"><code>STACK</code> — the array, <code>TOP</code> — index of top element (–1 when empty), <code>MAX</code> — maximum stack size, <code>ITEM</code> — element to push.</p>
+                        <div class="algo-box">
+                            <div class="text-purple-300 font-bold mb-2">Algorithm PUSH(STACK, TOP, MAX, ITEM):</div>
+                            <div>Step 1: If TOP = MAX–1, then:</div>
+                            <div class="ml-8">Print <span class="text-red-300">"OVERFLOW"</span></div>
+                            <div class="ml-8">Return</div>
+                            <div>Step 2: Set TOP = TOP + 1 <span class="text-gray-500 ml-2">[Increment TOP]</span></div>
+                            <div>Step 3: Set STACK[TOP] = ITEM <span class="text-gray-500 ml-2">[Insert ITEM]</span></div>
+                            <div>Step 4: Return</div>
+                        </div>
+                        
+                        <p class="text-sm font-semibold text-gray-300 mt-4 mb-2">Trace: PUSH 10, 20, 30 onto an empty stack (MAX = 5)</p>
+                        <div class="overflow-x-auto"><table>
+                            <thead><tr><th>Operation</th><th>TOP before</th><th>TOP after</th><th>Stack contents</th></tr></thead>
+                            <tbody>
+                                <tr><td>Initial</td><td>–1</td><td>–1</td><td>[ ]</td></tr>
+                                <tr><td>PUSH(10)</td><td>–1</td><td>0</td><td>[10]</td></tr>
+                                <tr><td>PUSH(20)</td><td>0</td><td>1</td><td>[10, 20]</td></tr>
+                                <tr><td>PUSH(30)</td><td>1</td><td>2</td><td>[10, 20, 30]</td></tr>
+                            </tbody>
+                        </table></div>
+                    </div>
+
+                    
+                    <div>
+                        <h3 class="text-lg font-semibold text-red-300 mb-3">POP Algorithm</h3>
+                        <p class="text-sm text-gray-400 mb-2"><code>STACK</code> — the array, <code>TOP</code> — index of top element, <code>ITEM</code> — variable to hold popped value.</p>
+                        <div class="algo-box">
+                            <div class="text-purple-300 font-bold mb-2">Algorithm POP(STACK, TOP, ITEM):</div>
+                            <div>Step 1: If TOP = –1, then:</div>
+                            <div class="ml-8">Print <span class="text-red-300">"UNDERFLOW"</span></div>
+                            <div class="ml-8">Return</div>
+                            <div>Step 2: Set ITEM = STACK[TOP] <span class="text-gray-500 ml-2">[Retrieve TOP element]</span></div>
+                            <div>Step 3: Set TOP = TOP – 1 <span class="text-gray-500 ml-2">[Decrement TOP]</span></div>
+                            <div>Step 4: Return ITEM</div>
+                        </div>
+                        
+                        <p class="text-sm font-semibold text-gray-300 mt-4 mb-2">Trace: POP twice from stack [10, 20, 30] (TOP = 2)</p>
+                        <div class="overflow-x-auto"><table>
+                            <thead><tr><th>Operation</th><th>ITEM returned</th><th>TOP after</th><th>Stack contents</th></tr></thead>
+                            <tbody>
+                                <tr><td>Initial</td><td>—</td><td>2</td><td>[10, 20, 30]</td></tr>
+                                <tr><td>POP()</td><td>30</td><td>1</td><td>[10, 20]</td></tr>
+                                <tr><td>POP()</td><td>20</td><td>0</td><td>[10]</td></tr>
+                            </tbody>
+                        </table></div>
+                    </div>
+
+                    
+                    <div>
+                        <h3 class="text-lg font-semibold text-yellow-300 mb-3">PEEK (TOP) Algorithm</h3>
+                        <div class="algo-box">
+                            <div class="text-purple-300 font-bold mb-2">Algorithm PEEK(STACK, TOP):</div>
+                            <div>Step 1: If TOP = –1, then:</div>
+                            <div class="ml-8">Print <span class="text-red-300">"STACK IS EMPTY"</span></div>
+                            <div class="ml-8">Return</div>
+                            <div>Step 2: Return STACK[TOP] <span class="text-gray-500 ml-2">[Return without removing]</span></div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="bg-blue-900/20 border border-blue-600/40 rounded-lg p-4">
+                        <h4 class="font-bold text-blue-300 mb-2">Important Distinctions (Board-tested)</h4>
+                        <ul class="text-sm text-gray-300 space-y-1 list-disc list-inside ml-2">
+                            <li><strong class="text-white">POP vs PEEK:</strong> POP removes the top element; PEEK only reads it.</li>
+                            <li><strong class="text-white">TOP initial value:</strong> –1 (in array-based stack; empty Python list has no TOP variable).</li>
+                            <li><strong class="text-white">Overflow condition:</strong> <code>TOP = MAX – 1</code> (not MAX).</li>
+                            <li><strong class="text-white">Underflow condition:</strong> <code>TOP = –1</code>.</li>
+                            <li><strong class="text-white">Python list:</strong> <code>append()</code> = PUSH, <code>pop()</code> = POP, <code>list[-1]</code> = PEEK, <code>len(list)==0</code> = ISEMPTY.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div></section>
+<section class="theory-section theory-stack" id="learn-stack-questions-sec-implementation" tabindex="-1"><div class="qblock">
+                <h2 class="text-2xl font-bold border-b-2 border-blue-700 pb-3 mb-6 text-white">3. Stack Implementation in Python</h2>
+
+                <div class="space-y-6">
+                    
+                    <div>
+                        <h3 class="text-lg font-semibold text-green-300 mb-2">Method 1: Using Python List (Most Common in CBSE)</h3>
+                        <pre><code>stack = []          # Create empty stack  (TOP = -1 conceptually)
+
+# PUSH
+stack.append(10)   # Push 10  →  stack = [10]
+stack.append(20)   # Push 20  →  stack = [10, 20]
+stack.append(30)   # Push 30  →  stack = [10, 20, 30]
+
+# PEEK  (without removing)
+print(stack[-1])   # Output: 30
+
+# POP
+item = stack.pop() # Returns and removes 30 → stack = [10, 20]
+print(item)        # Output: 30
+
+# ISEMPTY
+print(len(stack) == 0)  # Output: False
+
+# SIZE
+print(len(stack))  # Output: 2</code></pre>
+                    </div>
+
+                    
+                    <div>
+                        <h3 class="text-lg font-semibold text-green-300 mb-2">Method 2: Using Functions (Standard CBSE Pattern)</h3>
+                        <pre><code>def push(stack, item):
+    stack.append(item)
+    print(f"Pushed {item}. Stack: {stack}")
+
+def pop(stack):
+    if is_empty(stack):
+        print("Underflow! Stack is empty.")
+        return None
+    item = stack.pop()
+    print(f"Popped {item}. Stack: {stack}")
+    return item
+
+def peek(stack):
+    if is_empty(stack):
+        print("Stack is empty.")
+        return None
+    return stack[-1]
+
+def is_empty(stack):
+    return len(stack) == 0
+
+def display(stack):
+    if is_empty(stack):
+        print("Stack is empty.")
+    else:
+        print("Stack (top to bottom):", stack[::-1])
+
+# ── Main Program ──
+stk = []
+push(stk, 10)
+push(stk, 20)
+push(stk, 30)
+print("Peek:", peek(stk))   # 30
+pop(stk)
+display(stk)                 # [20, 10]</code></pre>
+                    </div>
+
+                    
+                    <div>
+                        <h3 class="text-lg font-semibold text-green-300 mb-2">Method 3: Class-Based Stack (Advanced)</h3>
+                        <pre><code>class Stack:
+    def __init__(self, max_size=None):
+        self.__stack = []
+        self.__max = max_size
+
+    def push(self, item):
+        if self.__max and len(self.__stack) >= self.__max:
+            print("Overflow! Stack is full.")
+            return
+        self.__stack.append(item)
+
+    def pop(self):
+        if self.is_empty():
+            print("Underflow! Stack is empty.")
+            return None
+        return self.__stack.pop()
+
+    def peek(self):
+        if self.is_empty():
+            return None
+        return self.__stack[-1]
+
+    def is_empty(self):
+        return len(self.__stack) == 0
+
+    def size(self):
+        return len(self.__stack)
+
+    def display(self):
+        print("Stack:", self.__stack[::-1])
+
+# Usage
+s = Stack(max_size=3)
+s.push(5)
+s.push(10)
+s.push(15)
+s.push(20)        # Overflow message
+s.display()       # Stack: [15, 10, 5]
+print(s.peek())   # 15
+s.pop()
+s.display()       # Stack: [10, 5]</code></pre>
+                    </div>
+
+                    
+                    <div class="bg-yellow-900/20 border border-yellow-600/40 rounded-lg p-4">
+                        <h4 class="font-bold text-yellow-300 mb-2">CBSE Board Exam Note</h4>
+                        <p class="text-sm text-gray-300">CBSE board questions almost always use <strong class="text-white">Method 2 (user-defined functions)</strong>. The standard function names expected are <code>push()</code>, <code>pop()</code>, <code>peek()</code>, <code>isempty()</code>, and <code>display()</code>. Always handle the underflow condition explicitly.</p>
+                    </div>
+                </div>
+            </div></section>
+</div></article>

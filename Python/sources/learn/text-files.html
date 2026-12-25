@@ -1,0 +1,62 @@
+<p>A program can calculate attendance in memory, but the school needs the result after the program closes. A file stores data under a name so another run can read it later.</p>
+<h2>Choose a file and a path</h2>
+<p>A <strong>text file</strong> stores encoded characters, often organised into lines. A <strong>binary file</strong> is read as bytes and may contain serialised Python objects. A <strong>CSV file</strong> is text with a convention for storing fields and records. Choose text for a notice, CSV for exchange with a spreadsheet and a binary representation for structured Python data used by a trusted program.</p>
+<p>A <strong>relative path</strong> such as <code>data/notice.txt</code> starts from the current working directory. An <strong>absolute path</strong> identifies the location from a root, for example <code>D:\Class12\notice.txt</code> on Windows. A backslash may start an escape sequence in a Python string. Use a raw string such as <code>r"D:\Class12\notice.txt"</code> or double each backslash.</p>
+<h2>Open, use and close</h2>
+<p><code>open()</code> connects the program to a file and returns a file object. Its mode decides what the program can do and what happens to existing contents. Opening can change the file even before the first write.</p>
+<table>
+<thead><tr><th scope="col">Mode</th><th scope="col">Read / write</th><th scope="col">Effect when opened</th></tr></thead>
+<tbody>
+<tr><td><code>r</code></td><td>Read</td><td>Existing file required, start at beginning. This is the default.</td></tr>
+<tr><td><code>r+</code></td><td>Both</td><td>Existing file required, start at beginning, preserve contents.</td></tr>
+<tr><td><code>w</code></td><td>Write</td><td>Create if absent or truncate an existing file to zero length.</td></tr>
+<tr><td><code>w+</code></td><td>Both</td><td>Same truncation as w, with reading allowed.</td></tr>
+<tr><td><code>a</code></td><td>Write</td><td>Create if absent, preserve existing text, write at the end.</td></tr>
+<tr><td><code>a+</code></td><td>Both</td><td>Append writes and allow reading. Seek to the beginning to read earlier lines.</td></tr>
+</tbody>
+</table>
+<p><code>close()</code> flushes buffered output and releases the file. After closing, a new open is needed for further reading. A <code>with</code> statement handles closing automatically when its block ends, including on an exception. Specify a consistent encoding when reading and writing multilingual text.</p>
+<h2>Write and read lines</h2>
+<p><code>write()</code> writes one string and returns the number of characters written. <code>writelines()</code> writes an iterable of strings. Neither adds separators automatically. Here the newline characters make three distinct records in a new demonstration file.</p>
+<pre><code class="language-python">with open("club_demo.txt", "w", encoding="utf-8") as f:
+    f.write("Art club\n")
+    f.writelines(["Music club\n", "Chess club\n"])
+
+with open("club_demo.txt", "r", encoding="utf-8") as f:
+    print(f.readline().strip())
+    print(f.read().splitlines())
+    print(f.read() == "")</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>Art club
+['Music club', 'Chess club']
+True</samp></div>
+<p>The file position advances after each read. The second call starts after the first line. The last read returns an empty string because the position is at the end of the file (EOF).</p>
+<table>
+<thead><tr><th scope="col">Operation</th><th scope="col">Result and use</th></tr></thead>
+<tbody>
+<tr><td><code>read(n)</code></td><td>Up to n characters as one string. Omit n to read the remaining text.</td></tr>
+<tr><td><code>readline()</code></td><td>One line as a string, normally retaining its newline if present.</td></tr>
+<tr><td><code>readlines()</code></td><td>A list of the remaining lines. At EOF it returns an empty list.</td></tr>
+<tr><td><code>for line in f:</code></td><td>Processes one line at a time without building a list of the whole file.</td></tr>
+</tbody>
+</table>
+<p>A blank line is usually <code>"\n"</code>, while EOF from <code>readline()</code> is <code>""</code>. The last line of a real file may have no final newline. <code>print(line, end="")</code> avoids adding a second newline when displaying stored lines.</p>
+<h2>Revisit a position</h2>
+<p><code>tell()</code> returns a position that <code>seek()</code> can restore. In a text stream, treat the value as a bookmark. Encoding and newline translation can make it different from the number of characters read. <code>seek(0)</code> reliably rewinds to the beginning.</p>
+<pre><code class="language-python">with open("places_demo.txt", "w+", encoding="utf-8") as f:
+    f.write("Park\nLake\n")
+    f.seek(0)
+    print(f.readline().strip())
+    mark = f.tell()
+    print(f.read().strip())
+    f.seek(mark)
+    print(f.readline().strip())</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>Park
+Lake
+Lake</samp></div>
+<p>Writing in update mode can replace existing characters at the current position. It does not automatically shift later text to insert a longer line. To change variable-length lines, read the source and write the revised lines to a different file.</p>
+<h2>Work with words and characters</h2>
+<p>Choose the unit the task asks for. For a line count, count passes over the file. For a word count, add <code>len(line.split())</code> for each line. For a vowel count, inspect individual characters after converting case. To remove lines containing a particular letter, copy only lines that pass the test and preserve their original newlines.</p>
+<p>In “The theatre”, a substring search for “the” after lowercasing counts two matches. Splitting into words and testing equality counts only one. Decide how to handle punctuation from the instructions before cleaning the words.</p>
+<aside class="learn-pitfall"><strong>Common mistake</strong><p>Opening the source in w mode before reading it erases its contents. A plus sign adds read or write capability but does not cancel truncation or append behaviour.</p></aside>
+<h2>Quick revision</h2>
+<ul class="learn-summary"><li>Identify the path, format and access mode first.</li><li>Track the current position after each read.</li><li>Distinguish a blank line from EOF.</li><li>Keep the original safe when filtering and close every file.</li></ul>

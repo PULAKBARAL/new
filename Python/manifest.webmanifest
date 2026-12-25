@@ -1,0 +1,43 @@
+{
+ "name": "Pulak’s Study Hub: Computer Science",
+ "short_name": "Study Hub",
+ "description": "CBSE Computer Science notes, questions, mock papers and labs",
+ "start_url": "python.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f7f8f6",
+ "theme_color": "#116657",
+ "lang": "en-IN",
+ "icons": [
+  {
+   "src": "assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Mock papers",
+   "url": "mock-test.html"
+  },
+  {
+   "name": "Python Lab",
+   "url": "python-lab.html"
+  },
+  {
+   "name": "My revision",
+   "url": "my-revision.html"
+  }
+ ]
+}

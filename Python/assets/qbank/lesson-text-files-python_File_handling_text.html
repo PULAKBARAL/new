@@ -1,0 +1,715 @@
+<div>
+            <h2>1 Introduction to Files and File Handling</h2>
+            <p>In the realm of computer science, data persistence—the ability to store data and retrieve it later—is a fundamental requirement. Files serve as the primary mechanism for achieving this persistence. A file can be conceptualized as a named collection of related information, typically stored on a secondary storage device such as a hard disk, SSD, or thumb drive. This information is stored as a sequence of bytes. File handling, therefore, encompasses the set of operations that a program can perform on these files, including their creation, opening, reading, writing, appending, and closing. The CBSE Class 12 Computer Science syllabus specifically emphasizes understanding and manipulating different types of files, primarily focusing on text files, binary files, and CSV (Comma Separated Values) files.</p>
+
+            <h3>1.1 What is a File?</h3>
+            <p>A file is essentially a container in a computer system for storing data. Each file is uniquely identified by its name and its path, which specifies its location within the file system hierarchy. Files allow programs to store output, read input from persistent storage, and share data between different program executions or even different applications.</p>
+
+            <h3>1.2 Types of Files</h3>
+            <p>While various file formats exist, Python, in the context of the CBSE syllabus, categorizes them broadly for handling purposes:</p>
+            <h4>Text Files:</h4>
+            <ul>
+                <li>Text files store information as a sequence of characters, typically human-readable.</li>
+                <li>Data in text files is usually organized into lines, where each line is terminated by a special end-of-line (EOL) character, such as a newline character (<code>\n</code>).</li>
+                <li>Python&#x27;s built-in functions like <code>open()</code>, <code>write()</code>, and <code>read()</code> are commonly used to create and manipulate text files.</li>
+                <li>Examples include <code>.txt</code> files, Python script files (<code>.py</code>), and HTML files.</li>
+                <li>The content is typically encoded using character sets like ASCII or UTF-8.</li>
+                <li>It highlights the importance of specifying encoding, such as UTF-8, for broader character support.</li>
+            </ul>
+            <h4>Binary Files:</h4>
+            <ul>
+                <li>Binary files store data in a binary format, as a sequence of bytes, which may represent any type of data, including text, images, audio, executable code, or serialized Python objects.</li>
+                <li>Unlike text files, binary files are not directly human-readable using a simple text editor, as their byte sequences do not necessarily correspond to printable characters.</li>
+                <li>Python provides specific modes like <code>&#x27;rb&#x27;</code> (read binary) and <code>&#x27;wb&#x27;</code> (write binary) for handling binary files.</li>
+                <li>The CBSE syllabus includes operations like using the <code>pickle</code> module&#x27;s <code>dump()</code> and <code>load()</code> methods for reading and writing data structures to binary files.</li>
+            </ul>
+            <h4>CSV (Comma Separated Values) Files:</h4>
+            <ul>
+                <li>CSV files are a special type of text file used to store tabular data (numbers and text in plain text form).</li>
+                <li>Each line in a CSV file represents a row of data, and the values within that row are separated by a delimiter, typically a comma.</li>
+                <li>Python&#x27;s <code>csv</code> module provides functions like <code>reader()</code>, <code>writer()</code>, <code>writerow()</code>, and <code>writerows()</code> to work with CSV files efficiently.</li>
+            </ul>
+
+            <h3>1.3 File Paths: Absolute and Relative</h3>
+            <p>To access a file, its location must be specified. This is done using a file path.</p>
+            <h4>Absolute Path:</h4>
+            <ul>
+                <li>An absolute path provides the complete location of a file or directory starting from the root of the file system.</li>
+                <li>On Windows, it typically starts with a drive letter (e.g., <code>C:\Users\Admin\document.txt</code>).</li>
+                <li>On Unix-like systems (Linux, macOS), it starts with a forward slash (<code>/</code>) (e.g., <code>/home/user/document.txt</code>).</li>
+                <li>Absolute paths are unambiguous but less portable if the project directory structure is moved.</li>
+                <li>The <code>os.path.abspath()</code> function can be used to obtain the absolute path of a file.</li>
+            </ul>
+            <h4>Relative Path:</h4>
+            <ul>
+                <li>A relative path specifies a file&#x27;s location relative to the current working directory (CWD) of the program.</li>
+                <li>If a file <code>data.txt</code> is in the CWD, it can be referred to simply as <code>&quot;data.txt&quot;</code>.</li>
+                <li>If it&#x27;s in a subdirectory <code>output</code> within the CWD, it might be <code>&quot;output/data.txt&quot;</code> (or <code>&quot;output\\data.txt&quot;</code> on Windows).</li>
+                <li><code>&quot;..&quot;</code> can be used to refer to the parent directory.</li>
+                <li>Relative paths make projects more portable, as they do not depend on the fixed location of the root directory.</li>
+                <li>The current working directory can be found using <code>os.getcwd()</code>. When opening a file, if only the filename is provided, Python assumes it is in the CWD.</li>
+            </ul>
+        </div><div>
+            <h2>2 Opening and Closing Text Files</h2>
+            <p>The foundational step in file handling is opening a file. This establishes a connection between the program and the file on the storage device, returning a file object (also known as a file handle) that is used to perform subsequent operations. Equally important is closing the file once operations are complete to free up system resources and ensure data is properly written to disk.</p>
+
+            <h3>2.1 The <code>open()</code> Function</h3>
+            <p>Python&#x27;s built-in <code>open()</code> function is the primary tool for opening files. Syntax: <code>file_object = open(filename, mode, encoding=None)</code></p>
+            <ul>
+                <li><code>filename</code>: A string representing the name of the file, which can be an absolute or relative path.</li>
+                <li><code>mode</code>: An optional string that specifies the purpose for which the file is opened (e.g., reading, writing, appending). If omitted, it defaults to <code>&#x27;r&#x27;</code> (read mode).</li>
+                <li><code>encoding</code>: An optional argument recommended for text files, specifying the encoding to be used (e.g., <code>&#x27;utf-8&#x27;</code>, <code>&#x27;ascii&#x27;</code>). Using a specific encoding like <code>&#x27;utf-8&#x27;</code> is good practice for handling a wide range of characters.</li>
+            </ul>
+            <p>Example (Listing 1: Opening Files):</p>
+            <pre><code># Opening a file for reading (default mode)
+# file_obj = open(&quot;myfile.txt&quot;)
+
+# Opening a file for writing, specifying encoding
+# file_obj = open(&quot;output.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;)
+
+# Opening a file using a raw string for Windows paths to handle backslashes
+# file_obj = open(r&quot;C:\Users\student\notes.txt&quot;, &quot;a&quot;)
+# The r prefix before a string, as in r&quot;C:\ss.txt&quot;,
+# creates a raw string, where backslashes are treated as
+# literal characters, not escape sequences.
+# This is particularly useful for Windows paths.
+# Alternatively, backslashes can be escaped (e.g., &quot;C:\\ss.txt&quot;).</code></pre>
+
+            <h3>2.2 File Access Modes for Text Files</h3>
+            <p>The <code>mode</code> argument in the <code>open()</code> function dictates how the file can be interacted with. For text files, the primary modes are:</p>
+            <p>Table 1: Text File Access Modes</p>
+            <div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mode</th>
+                            <th>Description</th>
+                            <th>File Pointer Position</th>
+                            <th>If File Exists?</th>
+                            <th>If File Does Not Exist?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>&#x27;r&#x27;</code></td>
+                            <td>Read Only. Default mode. Allows reading from the file.</td>
+                            <td>Beginning</td>
+                            <td>Read</td>
+                            <td>FileNotFoundError</td>
+                        </tr>
+                        <tr>
+                            <td><code>&#x27;w&#x27;</code></td>
+                            <td>Write Only. Opens for writing.</td>
+                            <td>Beginning</td>
+                            <td>Overwrites (truncates)</td>
+                            <td>Creates new file</td>
+                        </tr>
+                        <tr>
+                            <td><code>&#x27;a&#x27;</code></td>
+                            <td>Append Only. Opens for writing. New data is added to the end.</td>
+                            <td>End of file</td>
+                            <td>Appends</td>
+                            <td>Creates new file</td>
+                        </tr>
+                        <tr>
+                            <td><code>&#x27;r+&#x27;</code></td>
+                            <td>Read and Write. Opens for both reading and writing.</td>
+                            <td>Beginning</td>
+                            <td>Read/Write</td>
+                            <td>FileNotFoundError</td>
+                        </tr>
+                        <tr>
+                            <td><code>&#x27;w+&#x27;</code></td>
+                            <td>Write and Read. Opens for both writing and reading.</td>
+                            <td>Beginning</td>
+                            <td>Overwrites (truncates)</td>
+                            <td>Creates new file</td>
+                        </tr>
+                        <tr>
+                            <td><code>&#x27;a+&#x27;</code></td>
+                            <td>Append and Read. Opens for both appending (writing at end) and reading.</td>
+                            <td>End of file for write</td>
+                            <td>Appends/Reads</td>
+                            <td>Creates new file</td>
+                        </tr>
+                        <tr>
+                            <td><code>&#x27;x&#x27;</code></td>
+                            <td>Exclusive Creation. Creates a new file for writing.</td>
+                            <td>Beginning</td>
+                            <td>FileExistsError</td>
+                            <td>Creates new file</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <h4>File Modes Quick Cheat-Sheet <span>Board</span></h4>
+            <div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mode</th>
+                        <th>Read?</th>
+                        <th>Write?</th>
+                        <th>Truncates?</th>
+                        <th>Creates if absent?</th>
+                        <th>Pointer starts at</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>&#x27;r&#x27;</code></td>
+                        <td>✅</td>
+                        <td>❌</td>
+                        <td>❌</td>
+                        <td>❌ (FileNotFoundError)</td>
+                        <td>Beginning</td>
+                    </tr>
+                    <tr>
+                        <td><code>&#x27;w&#x27;</code></td>
+                        <td>❌</td>
+                        <td>✅</td>
+                        <td>✅ (erases!)</td>
+                        <td>✅</td>
+                        <td>Beginning (empty)</td>
+                    </tr>
+                    <tr>
+                        <td><code>&#x27;a&#x27;</code></td>
+                        <td>❌</td>
+                        <td>✅</td>
+                        <td>❌ (safe)</td>
+                        <td>✅</td>
+                        <td>End of file</td>
+                    </tr>
+                    <tr>
+                        <td><code>&#x27;r+&#x27;</code></td>
+                        <td>✅</td>
+                        <td>✅</td>
+                        <td>❌ (safe)</td>
+                        <td>❌ (FileNotFoundError)</td>
+                        <td>Beginning</td>
+                    </tr>
+                    <tr>
+                        <td><code>&#x27;w+&#x27;</code></td>
+                        <td>✅</td>
+                        <td>✅</td>
+                        <td>✅ (erases!)</td>
+                        <td>✅</td>
+                        <td>Beginning (empty)</td>
+                    </tr>
+                    <tr>
+                        <td><code>&#x27;a+&#x27;</code></td>
+                        <td>✅</td>
+                        <td>✅</td>
+                        <td>❌ (safe)</td>
+                        <td>✅</td>
+                        <td>End (writes append)</td>
+                    </tr>
+                    <tr>
+                        <td><code>&#x27;x&#x27;</code></td>
+                        <td>❌</td>
+                        <td>✅</td>
+                        <td>❌</td>
+                        <td>✅ (raises FileExistsError if the file already exists)</td>
+                        <td>Beginning (new file)</td>
+                    </tr>
+                </tbody>
+            </table>
+            </div>
+
+            <p>It is crucial to select the correct mode. For instance, attempting to write to a file opened in <code>&#x27;r&#x27;</code> mode will result in an error. Similarly, opening an existing file in <code>&#x27;w&#x27;</code> mode will erase its previous contents, which might be unintentional. The <code>&#x27;x&#x27;</code> mode is useful for ensuring a new file is created without accidentally overwriting an existing one. The <code>&#x27;+&#x27;</code> modes (<code>&#x27;r+&#x27;</code>, <code>&#x27;w+&#x27;</code>, <code>&#x27;a+&#x27;</code>) provide flexibility by allowing both read and write operations on the same file object, but their specific behaviors regarding truncation and pointer positioning must be understood to avoid errors. For example, <code>&#x27;r+&#x27;</code> will not truncate the file, allowing modification of existing content or appending if the pointer is moved, whereas <code>&#x27;w+&#x27;</code> will truncate it.</p>
+
+            <h3>2.3 The <code>close()</code> Method</h3>
+            <p>After all operations on a file are completed, it is imperative to close it using the <code>file_object.close()</code> method. Purpose:</p>
+            <ul>
+                <li><strong>Flushing Buffers:</strong> When writing to a file, data is often stored in an internal buffer in memory. Closing the file ensures that this buffered data is flushed (written) to the actual file on the disk. Failure to close might lead to incomplete data or data loss if the program terminates unexpectedly.</li>
+                <li><strong>Releasing System Resources:</strong> Open files consume system resources (like file descriptors). Closing files releases these resources, preventing potential resource leaks that could degrade system performance or cause the program to crash if too many files are left open.</li>
+                <li><strong>Allowing Other Access:</strong> Closing a file can release locks, allowing other programs or processes to access it.</li>
+            </ul>
+            <p>Syntax: <code>file_object.close()</code></p>
+            <p>Example (Listing 2: Closing a File):</p>
+            <pre><code>f = open(&quot;myfile.txt&quot;, &quot;w&quot;)
+f.write(&quot;Hello, Python!&quot;)
+f.close() # Essential to save changes and free resources</code></pre>
+
+            <h3>2.4 The <code>with</code> Statement (Context Manager)</h3>
+            <p>Manually calling <code>close()</code> can be error-prone, especially if exceptions occur before the <code>close()</code> method is reached. Python provides a more robust and cleaner way to handle files using the <code>with</code> statement, which acts as a context manager.</p>
+            <p>Syntax (Listing 3: Using the with Statement):</p>
+            <pre><code>with open(filename, mode) as file_object:
+    # Perform file operations here
+    # e.g., content = file_object.read()
+    # file_object.write(&quot;Some data&quot;)
+
+# File is automatically closed here, even if errors occurred within the &#x27;with&#x27; block</code></pre>
+            <p>Advantages:</p>
+            <ul>
+                <li><strong>Automatic Cleanup:</strong> The <code>with</code> statement guarantees that the file&#x27;s <code>close()</code> method is automatically called when the block is exited, regardless of how the block is exited (normally or due to an exception). This eliminates the need for an explicit <code>file_object.close()</code> call.</li>
+                <li><strong>Error Safety:</strong> It ensures file closure even if exceptions are raised within the <code>with</code> block, preventing resource leaks that might occur if <code>close()</code> is skipped due to an error.</li>
+                <li><strong>Readability:</strong> The <code>with</code> statement clearly demarcates the scope of file usage, making the code cleaner and easier to understand.</li>
+            </ul>
+            <p>The <code>with</code> statement is the universally recommended best practice for file operations in Python. Manual <code>close()</code> calls are susceptible to being overlooked, particularly in complex code with multiple execution paths or error handling. The <code>with</code> statement utilizes Python&#x27;s context management protocol (internally using <code>__enter__</code> and <code>__exit__</code> methods of the file object) to manage resource setup and teardown automatically. This significantly reduces the likelihood of unclosed files and makes the code more robust and Pythonic. Students should be strongly encouraged to adopt the <code>with</code> statement as the standard approach for all file operations.</p>
+        </div><div>
+            <h2>3 Reading from Text Files</h2>
+            <p>Once a file is opened in a mode that permits reading (e.g., <code>&#x27;r&#x27;</code>, <code>&#x27;r+&#x27;</code>, <code>&#x27;a+&#x27;</code>, <code>&#x27;w+&#x27;</code>), Python offers several methods to extract its content. Choosing the appropriate method depends on factors like file size and how the data needs to be processed.</p>
+
+            <h3>3.1 <code>read(size=-1)</code> Method</h3>
+            <p>Purpose: The <code>read()</code> method is used to read data from the file, returning it as a string.</p>
+            <p>Syntax: <code>file_object.read(size)</code></p>
+            <p>Behavior:</p>
+            <ul>
+                <li>If the <code>size</code> argument is omitted or is a negative number, <code>read()</code> attempts to read the entire content of the file from the current file pointer position to the end of the file and returns it as a single string. This can be memory-intensive for very large files.</li>
+                <li>If <code>size</code> is a non-negative integer, <code>read()</code> reads and returns at most <code>size</code> characters (or bytes in binary mode) as a string. The stream advances past the characters read; in text mode tell() is not generally a character count.</li>
+                <li>If the end of the file (EOF) has been reached, subsequent calls to <code>read()</code> (with or without size) return an empty string (<code>&#x27;&#x27;</code>).</li>
+            </ul>
+            <p>Example (Listing 4: Using read()):</p>
+            <pre><code>try:
+    with open(&quot;document.txt&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:
+        # Read the entire file
+        full_content = f.read()
+        print(&quot;Full content:\n&quot;, full_content)
+
+    with open(&quot;document.txt&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:
+        # Read the first 15 characters
+        partial_content = f.read(15)
+        print(&quot;\nFirst 15 characters:\n&quot;, partial_content)
+except FileNotFoundError:
+    print(&quot;Error: document.txt not found.&quot;)</code></pre>
+
+            <h3>3.2 <code>readline(size=-1)</code> Method</h3>
+            <p>Purpose: The <code>readline()</code> method reads a single line from the file, starting from the current file pointer position up to and including the next newline character (<code>\n</code>).</p>
+            <p>Syntax: <code>file_object.readline(size)</code></p>
+            <p>Behavior:</p>
+            <ul>
+                <li>The returned string will contain the newline character if it&#x27;s not the last line of the file and the line actually ends with one.</li>
+                <li>If the <code>size</code> argument is specified and non-negative, <code>readline()</code> reads at most <code>size</code> characters from the current line. It will not read beyond the current line, even if <code>size</code> is larger than the remaining characters in that line.</li>
+                <li>If the end of the file is reached and no more lines can be read, <code>readline()</code> returns an empty string (<code>&#x27;&#x27;</code>). This property is often used to control loops that process files line by line.</li>
+            </ul>
+            <p>Example (Listing 5: Using readline()): Reading a file line by line until EOF.</p>
+            <pre><code>try:
+    with open(&quot;poem.txt&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:
+        print(&quot;Reading poem.txt line by line:&quot;)
+        line = f.readline()
+        while line: # An empty string (EOF) evaluates to False
+            print(line, end=&#x27;&#x27;) # Use end=&#x27;&#x27; to prevent double newlines
+            line = f.readline()
+except FileNotFoundError:
+    print(&quot;Error: poem.txt not found.&quot;)</code></pre>
+
+            <h3>3.3 <code>readlines()</code> Method</h3>
+            <p>Purpose: The <code>readlines()</code> method reads all remaining lines from the current file pointer position to the end of the file and returns them as a list of strings.</p>
+            <p>Syntax: <code>file_object.readlines()</code></p>
+            <p>Behavior:</p>
+            <ul>
+                <li>Each string in the returned list corresponds to a line in the file and includes the trailing newline character (<code>\n</code>), if present.</li>
+                <li>This method can consume a significant amount of memory if the file is very large, as it loads all lines into memory at once.</li>
+            </ul>
+            <p>Example (Listing 6: Using readlines()):</p>
+            <pre><code>try:
+    with open(&quot;chapters.txt&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:
+        lines_list = f.readlines()
+        print(&quot;\nContents of chapters.txt as a list of lines:&quot;)
+        for item in lines_list:
+            print(item, end=&#x27;&#x27;)
+except FileNotFoundError:
+    print(&quot;Error: chapters.txt not found.&quot;)</code></pre>
+
+            <h3>3.4 Iterating Over a File Object</h3>
+            <p>Purpose: Python allows direct iteration over a file object. This is generally the most memory-efficient and Pythonic way to process a file line by line.</p>
+            <p>Behavior: The file object, when used in a <code>for</code> loop, acts as an iterator, yielding one line at a time (including the newline character). This avoids loading the entire file into memory.</p>
+            <p>Example (Listing 7: Iterating Over File Object):</p>
+            <pre><code>try:
+    with open(&quot;story.txt&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:
+        print(&quot;\nIterating through story.txt:&quot;)
+        for current_line in f:
+            print(current_line, end=&#x27;&#x27;)
+except FileNotFoundError:
+    print(&quot;Error: story.txt not found.&quot;)</code></pre>
+            <p>When choosing a read method, consider the file&#x27;s size and the specific requirements of the task. <code>read()</code> is suitable for smaller files or when the entire content needs to be treated as a single block of text. <code>readlines()</code> is convenient if all lines are needed as a list, but caution is advised for large files due to memory consumption. <code>readline()</code> in a <code>while</code> loop offers more control and is more memory-efficient than <code>readlines()</code> for large files if line-by-line processing is needed without storing all lines simultaneously. Direct iteration (<code>for line in file_object:</code>) is often the preferred method for line-by-line processing due to its simplicity, readability, and memory efficiency, making it well-suited for typical tasks encountered in CBSE practicals.</p>
+        </div><div>
+            <h2>4 Writing to Text Files</h2>
+            <p>To store data persistently, files must be opened in a mode that permits writing (e.g., <code>&#x27;w&#x27;</code>, <code>&#x27;a&#x27;</code>, <code>&#x27;r+&#x27;</code>, <code>&#x27;w+&#x27;</code>, <code>&#x27;a+&#x27;</code>). Python provides methods to write string data into these opened files.</p>
+
+            <h3>4.1 <code>write(string)</code> Method</h3>
+            <p>Purpose: The <code>write()</code> method writes the content of the given string to the file at the current file pointer position.</p>
+            <p>Syntax: <code>file_object.write(string_to_write)</code></p>
+            <p>Behavior:</p>
+            <ul>
+                <li>It returns the number of characters that were successfully written to the file.</li>
+                <li>Crucially, the <code>write()</code> method does not automatically add a newline character (<code>\n</code>) at the end of the string. If you want subsequent writes to appear on new lines, you must explicitly include <code>\n</code> in the string being written (e.g., <code>file.write(&quot;This is a line.\n&quot;)</code>).</li>
+            </ul>
+            <p>Example (Listing 8: Using write()):</p>
+            <pre><code>try:
+    # &#x27;w&#x27; mode overwrites or creates new
+    with open(&quot;output_notes.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:
+        f.write(&quot;Introduction to Python.\n&quot;)
+        f.write(&quot;Chapter 1: Basics.\n&quot;)
+        f.write(&quot;Chapter 2: File Handling.&quot;) # No newline here
+        f.write(&quot; (Continued)&quot;) # Appends to the same line
+    print(&quot;Data written to output_notes.txt&quot;)
+
+    # &#x27;a&#x27; mode appends
+    with open(&quot;output_notes.txt&quot;, &quot;a&quot;, encoding=&quot;utf-8&quot;) as f:
+        f.write(&quot;\nChapter 3: Advanced Topics.\n&quot;) # Add newline before
+    print(&quot;More data appended to output_notes.txt&quot;)
+except IOError as e:
+    print(f&quot;An error occurred during writing: {e}&quot;)</code></pre>
+
+            <h3>4.2 <code>writelines(list_of_strings)</code> Method</h3>
+            <p>Purpose: The <code>writelines()</code> method is used to write a list (or any iterable that yields strings) of strings to the file.</p>
+            <p>Syntax: <code>file_object.writelines(sequence_of_strings)</code></p>
+            <p>Behavior:</p>
+            <ul>
+                <li>It iterates through the sequence and writes each string to the file, one after another, at the current file pointer position.</li>
+                <li>Similar to <code>write()</code>, <code>writelines()</code> does not automatically add newline characters or any other separators between the strings in the sequence. If newlines are required between the written lines, each string within the input sequence must already terminate with a <code>\n</code> character.</li>
+            </ul>
+            <p>Example (Listing 9: Using writelines()):</p>
+            <pre><code>lines_to_add = [&quot;Report Title\n&quot;, &quot;Section 1: Analysis\n&quot;, &quot;Conclusion\n&quot;]
+try:
+    with open(&quot;report.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:
+        f.writelines(lines_to_add)
+    print(&quot;Report content written to report.txt using writelines()&quot;)
+except IOError as e:
+    print(f&quot;An error occurred: {e}&quot;)</code></pre>
+            <p>It is a common misconception that <code>writelines()</code> automatically adds newlines. However, standard Python behavior dictates that newline characters must be managed by the programmer. If <code>writelines()</code> were to automatically add newlines, it would offer less control over the output format. Therefore, students must be explicitly taught to include <code>\n</code> within the strings of the list if they intend for each string to occupy a separate line in the file.</p>
+        </div><div>
+            <h2>5 File Object Attributes</h2>
+            <p>When a file is opened using the <code>open()</code> function, it returns a file object. This object possesses several attributes that provide metadata or status information about the file it represents. These attributes can be accessed using the dot notation (e.g., <code>file_object.attribute_name</code>).</p>
+
+            <h3>5.1 <code>file_object.name</code></h3>
+            <p>Description: This attribute holds a string representing the name of the file with which the file object is associated. This is the same filename (which could be a path) that was passed to the <code>open()</code> function.</p>
+            <p>Example (Listing 10: f.name Attribute):</p>
+            <pre><code>try:
+    with open(&quot;sample_data.txt&quot;, &quot;r&quot;) as f:
+        print(f&quot;File name: {f.name}&quot;)
+except FileNotFoundError:
+    print(&quot;Error: sample_data.txt not found.&quot;)</code></pre>
+
+            <h3>5.2 <code>file_object.mode</code></h3>
+            <p>Description: This attribute returns a string indicating the mode in which the file was opened. This will be one of the mode strings like <code>&#x27;r&#x27;</code>, <code>&#x27;w&#x27;</code>, <code>&#x27;a&#x27;</code>, etc., that was specified in the <code>open()</code> function call.</p>
+            <p>Example (Listing 11: f.mode Attribute):</p>
+            <pre><code>try:
+    with open(&quot;config.ini&quot;, &quot;r+&quot;) as config_file:
+        print(f&quot;File opened in mode: {config_file.mode}&quot;)
+except FileNotFoundError:
+    print(&quot;Error: config.ini not found.&quot;)</code></pre>
+
+            <h3>5.3 <code>file_object.closed</code></h3>
+            <p>Description: This attribute is a boolean value that indicates the current state of the file object&#x27;s connection to the actual file. It returns <code>True</code> if the file has been closed (either explicitly via <code>file_object.close()</code> or implicitly by exiting a <code>with</code> block) and <code>False</code> if the file is still open.</p>
+            <p>Example (Listing 12: f.closed Attribute):</p>
+            <pre><code>try:
+    f = open(&quot;temp.log&quot;, &quot;w&quot;)
+    print(f&quot;Is file closed after opening? {f.closed}&quot;) # Expected: False
+    f.write(&quot;Log entry.&quot;)
+    f.close()
+    print(f&quot;Is file closed after f.close()? {f.closed}&quot;) # Expected: True
+
+    with open(&quot;another_temp.log&quot;, &quot;w&quot;) as af:
+        print(f&quot;Is file closed inside &#x27;with&#x27; block? {af.closed}&quot;) # Expected: False
+        af.write(&quot;Another log entry.&quot;)
+    print(f&quot;Is file closed after exiting &#x27;with&#x27; block? {af.closed}&quot;) # Expected: True
+except IOError as e:
+    print(f&quot;An error occurred: {e}&quot;)</code></pre>
+            <p>These attributes allow a program to introspect the state and properties of a file object. <code>f.name</code> can be valuable for logging purposes. <code>f.mode</code> could be checked if a function needs to ensure a file object is suitable for an operation. <code>f.closed</code> is useful for debugging or verifying file closure. While the <code>with</code> statement largely automates closing, understanding these attributes provides a complete comprehension of Python&#x27;s file objects. The attribute <code>file.softspace</code>, mentioned in older documentation, is a legacy Python 2 feature and not relevant for modern Python 3.</p>
+        </div><div>
+            <h2>6 Manipulating the File Pointer: <code>seek()</code> and <code>tell()</code></h2>
+            <p>Text files in Python are treated as a sequence of characters. The file pointer (or current file position) is an internal marker that indicates where the next read or write operation will begin. Python provides two methods, <code>tell()</code> and <code>seek()</code>, to query and manipulate this file pointer.</p>
+
+            <h3>6.1 <code>tell()</code> Method</h3>
+            <p>Purpose: The <code>tell()</code> method returns an integer representing the current position of the file pointer.</p>
+            <p>Syntax: <code>current_position = file_object.tell()</code></p>
+            <p>Behavior in Text Files:</p>
+            <ul>
+                <li>For files opened in text mode, the value returned by <code>tell()</code> is an &quot;opaque&quot; number. It doesn&#x27;t necessarily correspond directly to the number of bytes from the beginning, especially with variable-width encodings like UTF-8.</li>
+                <li>The primary reliable use of the value returned by <code>tell()</code> in text mode is to save a position to return to it later using <code>seek()</code>.</li>
+            </ul>
+            <p>Example (Listing 13: Using tell()):</p>
+            <pre><code>try:
+    with open(&quot;article.txt&quot;, &quot;w+&quot;, encoding=&quot;utf-8&quot;) as f: # Ensure file exists
+        f.write(&quot;First line for tell.\nSecond line.\n&quot;)
+        f.seek(0) # Go to beginning to read
+        initial_pos = f.tell()
+        print(f&quot;Initial file pointer position: {initial_pos}&quot;) # Usually 0
+        first_line = f.readline()
+        print(f&quot;Read first line: {first_line.strip()}&quot;)
+        pos_after_readline = f.tell()
+        print(f&quot;Position after reading one line: {pos_after_readline}&quot;)
+        remaining_content = f.read(20) # Read next 20 characters
+        print(f&quot;Read next 20 chars: {remaining_content.strip()}&quot;)
+        pos_after_read_20 = f.tell()
+        print(f&quot;Position after reading 20 more characters: {pos_after_read_20}&quot;)
+except FileNotFoundError:
+    print(&quot;Error: article.txt not found.&quot;)
+except Exception as e:
+    print(f&quot;An error occurred: {e}&quot;)</code></pre>
+
+            <h3>6.2 <code>seek(offset, whence=0)</code> Method</h3>
+            <p>Purpose: The <code>seek()</code> method is used to change the position of the file pointer to a specific location within the file.</p>
+            <p>Syntax: <code>file_object.seek(offset, whence)</code></p>
+            <p>Parameters:</p>
+            <ul>
+                <li><code>offset</code>: An integer representing the number of bytes (or a position from <code>tell()</code> in text mode) to move.</li>
+                <li><code>whence</code> (optional, defaults to 0): An integer specifying the reference point.
+                    <ul>
+                        <li><code>0</code> (or <code>os.SEEK_SET</code>): Reference is the beginning of the file. Offset is from the start. Most common for text files.</li>
+                        <li><code>1</code> (or <code>os.SEEK_CUR</code>): Reference is the current pointer position. Offset can be positive/negative.</li>
+                        <li><code>2</code> (or <code>os.SEEK_END</code>): Reference is the end of the file. Offset usually negative/zero. <code>seek(0, 2)</code> moves to the end.</li>
+                    </ul>
+                </li>
+            </ul>
+            <p>Behavior in Text Files (Important Considerations):</p>
+            <ul>
+                <li>In text mode, the only <code>offset</code> values guaranteed to work reliably with <code>whence=0</code> are <code>0</code> (to go to the beginning) or values previously returned by <code>f.tell()</code>.</li>
+                <li>Using <code>whence=1</code> or <code>whence=2</code> (except <code>seek(0, 2)</code>) with arbitrary non-zero offsets raises io.UnsupportedOperation for ordinary text files. Zero-offset seeks relative to the current position or end are supported.</li>
+                <li>For flexible byte-level seeking, binary mode (<code>&#x27;rb&#x27;</code>) is more predictable.</li>
+            </ul>
+            <p>Example (Listing 14: Using seek() in Text File):</p>
+            <pre><code>try:
+    with open(&quot;data_log.txt&quot;, &quot;w+&quot;, encoding=&quot;utf-8&quot;) as f: # w+ to write then read
+        f.write(&quot;Line one: Data A\n&quot;)
+        position_after_line1 = f.tell()
+        f.write(&quot;Line two: Data B\n&quot;)
+        f.write(&quot;Line three: Data C\n&quot;)
+        print(f&quot;Current position after writing: {f.tell()}&quot;)
+
+        # Go back to the position after line one to re-read line two
+        f.seek(position_after_line1)
+        print(f&quot;Position after seek to {position_after_line1}: {f.tell()}&quot;)
+        line_two_content = f.readline()
+        print(f&quot;Content of line two (reread): &#x27;{line_two_content.strip()}&#x27;&quot;)
+
+        # Go to the beginning of the file to read everything
+        f.seek(0)
+        print(f&quot;Position after seek(0): {f.tell()}&quot;)
+        all_content = f.read()
+        print(&quot;\nFull content after seeking to beginning:\n&quot; + all_content)
+except IOError as e:
+    print(f&quot;An error occurred: {e}&quot;)</code></pre>
+            <p>The interplay between <code>seek()</code> and <code>tell()</code> allows non-sequential access. However, for text files, this is more constrained. <code>seek()</code> is primarily for returning to marked positions or navigating to the absolute beginning/end.</p>
+
+            
+            <h3>6.3 Visual: File Pointer Movement</h3>
+            <p>Assume file contains: <code>Hello\nWorld\n</code> (12 bytes, with Linux/macOS line endings)</p>
+            <p><strong>Note for Windows:</strong> in text mode, Windows stores each <code>\n</code> as two bytes (<code>\r\n</code>). The same file is then 14 bytes, and <code>tell()</code> gives 7 after the first <code>readline()</code> and 14 at the end.</p>
+            <div>
+                <div>
+                    <div>idx</div>
+                    <div>
+                        <div>H</div>
+                        <div>e</div>
+                        <div>l</div>
+                        <div>l</div>
+                        <div>o</div>
+                        <div>\n</div>
+                        <div>W</div>
+                        <div>o</div>
+                        <div>r</div>
+                        <div>l</div>
+                        <div>d</div>
+                        <div>\n</div>
+                        <div>EOF</div>
+                    </div>
+                </div>
+                <div>
+                    <div></div>
+                    <div>
+                        <div>0</div>
+                        <div>1</div>
+                        <div>2</div>
+                        <div>3</div>
+                        <div>4</div>
+                        <div>5</div>
+                        <div>6</div>
+                        <div>7</div>
+                        <div>8</div>
+                        <div>9</div>
+                        <div>10</div>
+                        <div>11</div>
+                        <div>12</div>
+                    </div>
+                </div>
+                <div>
+                    <span>▶</span> After <span>open(&#x27;r&#x27;)</span>: pointer at <span>0</span> (beginning)<br>
+                    <span>▶</span> After <span>readline()</span> → reads &quot;Hello\n&quot;: pointer moves to <span>6</span><br>
+                    <span>▶</span> After <span>read()</span> or full iteration: pointer at <span>12</span> (EOF)<br>
+                    <span>▶</span> <span>seek(0)</span>: pointer jumps back to <span>0</span><br>
+                    <span>▶</span> <span>seek(0, 2)</span>: pointer jumps to <span>12</span> (end of file)<br>
+                    <span>▶</span> <span>tell()</span>: returns current pointer position as integer
+                </div>
+            </div>
+
+            
+            <h3>6.4 <code>truncate()</code> Method <span>CBSE Class 12</span></h3>
+            <p>The <code>truncate(size)</code> method resizes the file to at most <code>size</code> bytes. If size is not given, it truncates at the current file pointer position. The file must be open in write or append mode.</p>
+            <table>
+                <thead><tr><th>Syntax</th><th>Effect</th></tr></thead>
+                <tbody>
+                    <tr><td><code>f.truncate()</code></td><td>Truncate at current pointer position — removes everything after the pointer</td></tr>
+                    <tr><td><code>f.truncate(n)</code></td><td>Resize file to exactly <code>n</code> bytes — removes content beyond byte <code>n</code></td></tr>
+                </tbody>
+            </table>
+            <pre><code># truncate() example
+with open(&quot;sample.txt&quot;, &quot;w&quot;) as f:
+    f.write(&quot;Hello World Python!&quot;)   # 19 characters
+
+# Open in r+ to read AND write without truncating
+with open(&quot;sample.txt&quot;, &quot;r+&quot;) as f:
+    f.seek(5)          # Move pointer to position 5 (after &quot;Hello&quot;)
+    f.truncate()       # Remove everything from position 5 onwards
+    f.seek(0)
+    print(f.read())    # Output: Hello
+
+# truncate with size argument
+with open(&quot;sample.txt&quot;, &quot;w&quot;) as f:
+    f.write(&quot;Hello World Python!&quot;)
+
+with open(&quot;sample.txt&quot;, &quot;r+&quot;) as f:
+    f.truncate(5)      # Keep only first 5 bytes
+    f.seek(0)
+    print(f.read())    # Output: Hello</code></pre>
+        </div><div>
+            <h2>7 Exception Handling in File Operations</h2>
+            <p>File operations can fail. Robust programs must manage these errors using <code>try-except-finally</code> blocks.</p>
+
+            <h3>7.1 The <code>try-except</code> Block</h3>
+            <ul>
+                <li><strong><code>try</code> Clause:</strong> Code that might raise an exception.</li>
+                <li><strong><code>except ExceptionType as e:</code> Clause:</strong> Code executed if a matching exception occurs. Multiple <code>except</code> blocks can handle different types. <code>as e</code> captures the exception object. A generic <code>except Exception:</code> or <code>except:</code> catches any exception but catching specific ones is better.</li>
+            </ul>
+
+            <h3>7.2 Common File-Related Exceptions</h3>
+            <ul>
+                <li><strong><code>FileNotFoundError</code>:</strong> Raised when a file to be opened (e.g., in <code>&#x27;r&#x27;</code> mode) doesn&#x27;t exist.</li>
+                <li><strong><code>PermissionError</code>:</strong> Raised if the program lacks OS permissions to access/modify the file.</li>
+                <li><strong><code>IOError</code> / <code>OSError</code>:</strong> <code>IOError</code> is a general I/O error. Many I/O errors, including <code>FileNotFoundError</code> and <code>PermissionError</code>, are subclasses of <code>OSError</code>. Catching <code>OSError</code> handles broader issues like &quot;disk full&quot;.</li>
+                <li><strong><code>FileExistsError</code>:</strong> Raised when using exclusive creation mode (<code>&#x27;x&#x27;</code>) if the file already exists.</li>
+                <li><strong><code>IsADirectoryError</code> / <code>NotADirectoryError</code>:</strong> Raised for operations on the wrong type (e.g., opening a directory as a file).</li>
+                <li><strong><code>ValueError</code>:</strong> Can be raised for an invalid mode string or operations on a closed file.</li>
+            </ul>
+
+            <h3>7.3 The <code>else</code> Block (Optional)</h3>
+            <p>Executed only if the <code>try</code> block completes successfully without exceptions. Must follow all <code>except</code> clauses.</p>
+
+            <h3>7.4 The <code>finally</code> Block (Optional)</h3>
+            <p>Always executed, regardless of exceptions. Used for cleanup actions like ensuring a file is closed.</p>
+
+            <h3>7.5 Syntax and Flow Example</h3>
+            <p>(Listing 15: Exception Handling Example)</p>
+            <pre><code>file_path = &quot;my_document.txt&quot;
+try:
+    print(f&quot;Attempting to open {file_path}...&quot;)
+    # The &#x27;with&#x27; statement is preferred.
+    with open(file_path, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:
+        print(f&quot;File &#x27;{f.name}&#x27; opened in &#x27;{f.mode}&#x27; mode.&quot;)
+        data = f.read()
+        # data_as_int = int(data) # This could raise ValueError
+        print(&quot;File content read.&quot;)
+except FileNotFoundError:
+    print(f&quot;Error: The file &#x27;{file_path}&#x27; was not found.&quot;)
+except PermissionError:
+    print(f&quot;Error: Permission denied to access &#x27;{file_path}&#x27;.&quot;)
+except IOError: # More general I/O error
+    print(f&quot;Error: An I/O error occurred accessing &#x27;{file_path}&#x27;.&quot;)
+except ValueError as ve:
+    print(f&quot;Error: Could not convert file data. {ve}&quot;)
+except Exception as e: # Catch any other unexpected exceptions.
+    print(f&quot;An unexpected error occurred: {e}&quot;)
+else:
+    # Executes if try block completes without exceptions
+    print(&quot;File operations completed successfully.&quot;)
+finally:
+    # Always executes
+    # If &#x27;f&#x27; was opened outside &#x27;with&#x27;, close it here.
+    print(f&quot;Exiting try-except-finally for &#x27;{file_path}&#x27;.&quot;)</code></pre>
+            <p>While both <code>finally</code> and <code>with</code> ensure files are closed, <code>with</code> is more concise for this. <code>try-except-finally</code> is a general error handling tool. Students should prefer <code>with</code> for opening/closing, but use <code>try-except</code> around or inside it for specific operational errors.</p>
+        </div><div>
+            <h2>9 Summary and Best Practices</h2>
+            <p>Mastering file handling is crucial for Python programming, enabling interaction with persistent data.</p>
+
+            <h3>9.1 Recap of Key Concepts</h3>
+            <ul>
+                <li><strong>Files as Persistent Storage:</strong> Named data collections on secondary storage.</li>
+                <li><strong><code>open()</code>, File Modes, <code>close()</code>:</strong> <code>open()</code> initiates interaction (modes: <code>&#x27;r&#x27;</code>, <code>&#x27;w&#x27;</code>, <code>&#x27;a&#x27;</code>, etc.). <code>close()</code> finalizes.</li>
+                <li><strong>Importance of <code>with</code> Statement:</strong> Ensures automatic, reliable file closure. Preferred method.</li>
+                <li><strong>Reading Methods:</strong> <code>read()</code> (entire/sized), <code>readline()</code> (single line), <code>readlines()</code> (all lines to list), Iteration (memory-efficient line by line).</li>
+                <li><strong>Writing Methods:</strong> <code>write()</code> (single string, no auto-newline), <code>writelines()</code> (list of strings, no auto-newline).</li>
+                <li><strong>File Pointer (<code>seek()</code> and <code>tell()</code>):</strong> <code>tell()</code> (current position), <code>seek()</code> (moves pointer; limited in text mode).</li>
+                <li><strong>Error Handling (<code>try-except-finally</code>):</strong> Gracefully manages runtime errors (<code>FileNotFoundError</code>, etc.).</li>
+            </ul>
+
+            <h3>9.2 Reinforcement of Best Practices</h3>
+            <ul>
+                <li>Always use <code>with</code> statement for opening files.</li>
+                <li>Handle potential exceptions robustly (<code>FileNotFoundError</code>, <code>PermissionError</code>, <code>IOError</code>).</li>
+                <li>Specify file encoding (e.g., <code>encoding=&#x27;utf-8&#x27;</code>) for text files.</li>
+                <li>Choose the correct file mode based on the intended operation.</li>
+                <li>Be mindful of memory usage for large files; prefer iteration.</li>
+                <li>If not using <code>with</code> (discouraged), ensure files are explicitly closed in a <code>finally</code> block.</li>
+                <li>Understand absolute vs. relative paths; prefer relative for portability.</li>
+            </ul>
+
+            <h3>9.3 Final Encouragement</h3>
+            <p>File handling is a fundamental skill. The ability to read/write files unlocks vast possibilities. Solid understanding of these concepts and best practices is beneficial for academic pursuits, practical exams, and future programming. Consistent practice solidifies understanding.</p>
+        </div><div>
+            <h2>10 <code>os.path</code> Module &amp; <code>flush()</code> <span>CBSE Class 12</span></h2>
+
+            <h3>10.1 <code>os.path</code> — File System Utilities</h3>
+            <p>The <code>os.path</code> module provides functions to interact with the file system. Import with <code>import os</code>.</p>
+            <table>
+                <thead><tr>
+                    <th>Function</th>
+                    <th>Description</th>
+                    <th>Example / Output</th>
+                </tr></thead>
+                <tbody>
+                    <tr><td><code>os.getcwd()</code></td><td>Returns the current working directory</td><td><code>&#x27;C:\Users\student\projects&#x27;</code></td></tr>
+                    <tr><td><code>os.path.exists(path)</code></td><td>Returns <code>True</code> if the path exists</td><td><code>os.path.exists(&quot;data.txt&quot;) → True/False</code></td></tr>
+                    <tr><td><code>os.path.getsize(path)</code></td><td>Returns file size in bytes</td><td><code>os.path.getsize(&quot;data.txt&quot;) → 1024</code></td></tr>
+                    <tr><td><code>os.path.abspath(path)</code></td><td>Returns absolute path</td><td><code>os.path.abspath(&quot;data.txt&quot;) → full path</code></td></tr>
+                    <tr><td><code>os.path.isfile(path)</code></td><td>Returns <code>True</code> if it&#x27;s a regular file</td><td><code>os.path.isfile(&quot;data.txt&quot;) → True</code></td></tr>
+                    <tr><td><code>os.path.isdir(path)</code></td><td>Returns <code>True</code> if it&#x27;s a directory</td><td><code>os.path.isdir(&quot;mydir&quot;) → True/False</code></td></tr>
+                    <tr><td><code>os.path.basename(path)</code></td><td>Returns filename from path</td><td><code>os.path.basename(&quot;C:/dir/data.txt&quot;) → &quot;data.txt&quot;</code></td></tr>
+                    <tr><td><code>os.path.dirname(path)</code></td><td>Returns directory portion of path</td><td><code>os.path.dirname(&quot;C:/dir/data.txt&quot;) → &quot;C:/dir&quot;</code></td></tr>
+                    <tr><td><code>os.rename(old, new)</code></td><td>Renames a file or directory</td><td><code>os.rename(&quot;old.txt&quot;, &quot;new.txt&quot;)</code></td></tr>
+                    <tr><td><code>os.remove(path)</code></td><td>Deletes a file</td><td><code>os.remove(&quot;data.txt&quot;)</code></td></tr>
+                </tbody>
+            </table>
+            <pre><code>import os
+
+# Check before opening (safe pattern)
+filename = &quot;students.txt&quot;
+if os.path.exists(filename):
+    size = os.path.getsize(filename)
+    print(f&quot;File &#x27;{filename}&#x27; exists. Size: {size} bytes&quot;)
+    with open(filename, &#x27;r&#x27;) as f:
+        content = f.read()
+        print(content)
+else:
+    print(f&quot;File &#x27;{filename}&#x27; does not exist. Creating it...&quot;)
+    with open(filename, &#x27;w&#x27;) as f:
+        f.write(&quot;Name,Age\nRiya,17\nArjun,16\n&quot;)
+    print(&quot;File created.&quot;)
+
+# Get current working directory
+print(&quot;CWD:&quot;, os.getcwd())</code></pre>
+
+            <h3>10.2 <code>flush()</code> Method</h3>
+            <p>When you write data to a file, Python keeps it in an internal memory buffer and writes to disk periodically (for efficiency). <code>flush()</code> forces Python to write the buffered data to disk <strong>without closing the file</strong>.</p>
+            <table>
+                <thead><tr><th>Method</th><th>Effect</th><th>When to use</th></tr></thead>
+                <tbody>
+                    <tr><td><code>f.flush()</code></td><td>Writes buffer to disk; file stays open</td><td>When you need data on disk immediately (e.g., log files, real-time output)</td></tr>
+                    <tr><td><code>f.close()</code></td><td>Flushes buffer AND closes the file</td><td>When done with file operations</td></tr>
+                </tbody>
+            </table>
+            <pre><code>import time
+
+# flush() keeps file open while ensuring data is saved
+with open(&quot;log.txt&quot;, &quot;w&quot;) as f:
+    for i in range(5):
+        f.write(f&quot;Log entry {i+1}\n&quot;)
+        f.flush()          # data is on disk even if program crashes here
+        time.sleep(0.1)    # simulate some processing</code></pre>
+            <div>
+                <p><strong>CBSE Exam Point:</strong> <code>close()</code> automatically calls <code>flush()</code> before closing. So in normal usage you don&#x27;t need explicit <code>flush()</code> — it&#x27;s mainly useful when a file must stay open but data must be visible on disk immediately (e.g., a running log).</p>
+            </div>
+        </div>

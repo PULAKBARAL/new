@@ -1,0 +1,60 @@
+<p>A stationery shop applies the same discount rule to many bills. Writing that rule once makes it easier to test, reuse and change. A function turns the calculation into a named operation with clearly defined inputs and results.</p>
+<h2>What a call does</h2>
+<p>A <strong>function</strong> is a reusable block of statements that runs when called. Built-in functions such as <code>len()</code> are available immediately. Module functions such as <code>math.sqrt()</code> belong to an imported module. A user-defined function is created by executing a <code>def</code> statement.</p>
+<p>The <strong>header</strong> names the function, lists parameters in parentheses and ends with a colon. The indented <strong>body</strong> describes what happens on a call. Executing the definition creates the function. The body runs later, each time the program calls it.</p>
+<ol class="concept-path"><li>Evaluate arguments</li><li>Bind local parameters</li><li>Run the body</li><li>Return to the caller</li></ol>
+<h2>Parameters, arguments and defaults</h2>
+<p>A <strong>parameter</strong> is a name in the definition. An <strong>argument</strong> is a value supplied in a call. Positional arguments bind from left to right. A default parameter supplies a fallback when an argument is omitted. In a simple positional definition, place required parameters before those with defaults.</p>
+<p>For a purchase, the bill is the quantity times the unit price. A discount is a percentage of that subtotal. Returning both the subtotal and the final bill lets the caller decide how to present them.</p>
+<pre><code class="language-python">def bill(quantity, price, discount=0):
+    subtotal = quantity * price
+    saving = subtotal * discount / 100
+    return subtotal, subtotal - saving
+
+first, payable = bill(3, 40, 10)
+print(first, payable)
+print(bill(2, 50))</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>120 108.0
+(100, 100.0)</samp></div>
+<table>
+<thead><tr><th scope="col">Call</th><th scope="col">Local values</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><td><code>bill(3, 40, 10)</code></td><td>quantity 3, price 40, discount 10</td><td>120 and 108.0</td></tr>
+<tr><td><code>bill(2, 50)</code></td><td>quantity 2, price 50, default discount 0</td><td>100 and 100.0</td></tr>
+</tbody>
+</table>
+<p>The two results are packed into one tuple. The first call unpacks the tuple into two names. The second prints the tuple as a whole. A missing required argument or an extra positional argument raises <code>TypeError</code>.</p>
+<h2>Return, print and execution order</h2>
+<p><code>print()</code> writes a representation to the screen. <code>return</code> ends the current call and supplies a value to the caller. A bare return or reaching the end of the body gives <code>None</code>. A caller can use a returned number in another calculation.</p>
+<pre><code class="language-python">def twice(value):
+    print("Inside", value)
+    return value * 2
+
+def announce(value):
+    print("Result", value)
+
+answer = twice(4) + 1
+print(announce(answer))</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>Inside 4
+Result 9
+None</samp></div>
+<p>The first call displays 4 with its label, then supplies 8 for addition. The next call displays 9 with its label and ends without an explicit return. The outer print therefore displays None.</p>
+<h2>Local and global scope</h2>
+<p><strong>Scope</strong> describes where a name can be used. A parameter or ordinary name assigned inside a function is local to that call. A name defined at the top level of the program is global to that module. A local name can hide a global name with the same spelling. An ordinary assignment to a local name does not rebind the global name.</p>
+<pre><code class="language-python">rate = 5
+def revise(rate, record):
+    rate += 2
+    record.append(rate)
+    return rate
+
+history = [5]
+new_rate = revise(rate, history)
+print(rate, new_rate, history)</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>5 7 [5, 7]</samp></div>
+<p>Both rate names initially refer to 5. Adding 2 rebinds the local name. The list object is shared, so appending through the local name <code>record</code> changes the caller’s list. Reassigning <code>record = []</code> would instead bind the local name to another list.</p>
+<p>A function may read an existing global name if it has no local binding for that name. To reassign a module-level name inside a function, declare it with <code>global</code> before use. Passing inputs and returning results usually makes a school program easier to trace.</p>
+<h2>Design and test a function</h2>
+<p>Specify the accepted inputs, what should be returned and whether a supplied list may change. For an average, decide how to handle an empty collection before division. For a search, specify what indicates absence. Check one ordinary call, one boundary call and two consecutive calls to reveal unintended shared state.</p>
+<aside class="learn-pitfall"><strong>Common mistake</strong><p>A return inside a loop ends the whole function on the first pass that reaches it. When counting all matching items, place the return after the loop. When finding the first match, an early return can be correct.</p></aside>
+<h2>Quick revision</h2>
+<ul class="learn-summary"><li>Separate the definition from each call.</li><li>Match arguments to parameters and fill in defaults.</li><li>Track local names and shared mutable objects separately.</li><li>Record printed lines in order and use the returned value where the call appeared.</li></ul>

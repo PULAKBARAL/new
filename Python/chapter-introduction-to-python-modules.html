@@ -1,0 +1,114 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>try{document.documentElement.dataset.theme=localStorage.getItem('sh-theme')==='dark'?'dark':'light'}catch(e){}</script><meta name="description" content="Introduction to Python Modules for CBSE Class 11 Computer Science (083): notes, 26 questions with answers, board-pattern practice and a self-test."><title>Introduction to Python Modules | Python Study Hub</title><link rel="canonical" href="https://pulakbaral.github.io/home/Python/chapter-introduction-to-python-modules.html"><meta property="og:type" content="website"><meta property="og:title" content="Introduction to Python Modules"><meta property="og:description" content="Introduction to Python Modules for CBSE Class 11 Computer Science (083): notes, 26 questions with answers, board-pattern practice and a self-test."><meta property="og:url" content="https://pulakbaral.github.io/home/Python/chapter-introduction-to-python-modules.html"><meta property="og:image" content="https://pulakbaral.github.io/home/Python/assets/icon-512.png"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#116657"><link rel="stylesheet" href="assets/chapters.css?v=1650bcd5"><link rel="stylesheet" href="assets/theory.css?v=1650bcd5"><script src="assets/theory.js?v=1650bcd5" defer></script><script src="assets/chapters.js?v=1650bcd5" defer></script><script src="assets/shell.js?v=1650bcd5" defer></script></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><div class="topline"><a class="brand" href="python.html">Pulak’s Study Hub <span>Computer Science</span></a><nav class="mainnav" aria-label="Main"><a href="python.html">Chapters</a><a href="mock-test.html">Mock papers</a><a href="python-lab.html">Run code</a><a href="my-revision.html">My revision</a></nav><details class="menu"><summary>Menu</summary><div class="menu-panel"><p class="menu-top"><a href="python.html">Home</a> <a href="../index.html">All subjects</a> <button type="button" id="theme-toggle">Dark screen</button></p><h2>Practise and revise</h2><div class="menu-links"><a href="mock-test.html">Mock papers</a><a href="my-revision.html">My revision</a><a href="python-lab.html">Python Lab</a><a href="sql-lab.html">SQL Lab</a><a href="quick-reference.html">Quick reference</a><a href="practical.html">Practical and viva</a><a href="syllabus.html">Syllabus checklist</a></div><h2>Class 12 chapters</h2><div class="menu-links"><a href="chapter-functions.html">Functions</a><a href="chapter-exceptions.html">Exception Handling</a><a href="chapter-text-files.html">Text Files</a><a href="chapter-binary-files.html">Binary Files</a><a href="chapter-csv.html">CSV Files</a><a href="chapter-stack.html">Stack</a><a href="chapter-networks.html">Computer Networks</a><a href="chapter-sql.html">Database Concepts and SQL</a><a href="chapter-python-mysql.html">Python–MySQL</a><a href="chapter-board-pattern.html">Board Paper Pattern</a></div><h2>Class 11 chapters</h2><div class="menu-links"><a href="chapter-computer-system.html">Computer System</a><a href="chapter-number-system-encoding-schemes-and-boolean-logic.html">Number System, Encoding Schemes and Boolean Logic</a><a href="chapter-introduction-to-problem-solving.html">Introduction to Problem Solving</a><a href="chapter-getting-started-with-python.html">Getting Started with Python</a><a href="chapter-flow-of-control.html">Flow of Control</a><a href="chapter-strings.html">Strings</a><a href="chapter-lists.html">Lists</a><a href="chapter-tuples.html">Tuples</a><a href="chapter-dictionaries.html">Dictionaries</a><a href="chapter-introduction-to-python-modules.html" aria-current="page">Introduction to Python Modules</a><a href="chapter-societal-impact.html">Societal Impact</a><a href="chapter-board-pattern.html">Board Paper Pattern</a></div></div></details></div></header><main class="wrap" id="main"><p class="crumb"><a href="python.html">Home</a> / <a href="python.html#class11">Class 11</a> / Introduction to Python Modules</p><h1 class="chapter-title">Introduction to Python Modules</h1><p class="meta">Unit 2: Programming (unit total: 45 marks)</p><p class="meta"><span id="chapter-progress">26 questions</span> · <a href="downloads/CBSE_Class11_CS_QuestionBank.pdf">Question book (PDF)</a></p><nav class="tabs three" role="tablist" aria-label="Study steps"><button type="button" role="tab" data-tab="learn" id="tab-learn" aria-controls="learn" aria-selected="true">Learn</button><button type="button" role="tab" data-tab="practise" id="tab-practise" aria-controls="practise" aria-selected="false">Practise</button><button type="button" role="tab" data-tab="test" id="tab-test" aria-controls="test" aria-selected="false">Test</button></nav><section class="panel" role="tabpanel" aria-labelledby="tab-learn" id="learn" data-panel="learn"><article class="old-theory theory-tabs theory-single"><div class="theory-body">
+<section class="theory-section theory-files" id="learn-function-modules" tabindex="-1"><div class="pt-4">
+            <h2 class="text-3xl text-slate-50 font-semibold mt-6 mb-4 content-title">8 Functions in Modules (<code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">random</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">statistics</code>)</h2>
+            <p class="mb-4 text-gray-300 leading-relaxed">Python's power is greatly extended by its standard library, which contains numerous modules. A module is a file containing Python code — typically function definitions, variable assignments, and class definitions — that provides tools related to a specific domain. Using modules allows you to leverage pre-written, tested code without having to write it yourself.</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">8.1 Importing Modules</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">To use the functions or variables defined within a module, you must first import it into your program using the <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">import</code> statement. The most common way is:</p>
+            <pre class="no-run code-block"><code>import module_name</code></pre>
+            <p class="mb-4 text-gray-300 leading-relaxed">Once imported, you can access the functions or variables within that module using dot notation: <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">module_name.function_name()</code> or <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">module_name.variable_name</code>.</p>
+            <pre class="code-block"><code>import math
+
+# Accessing the sqrt function from the math module
+result = math.sqrt(25)
+print(result) # Output: 5.0
+
+# Accessing the pi constant from the math module
+print(math.pi) # Output: 3.141592653589793</code></pre>
+            <p class="mb-4 text-gray-300 leading-relaxed">There are other ways to import (e.g., <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">from module_name import function_name</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">import module_name as alias</code>), but the basic <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">import module_name</code> followed by dot notation is fundamental.</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">8.2 The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math</code> Module</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math</code> module provides access to standard mathematical functions and constants. Common <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math</code> functions:</p>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math.sqrt(x)</code>: Returns the square root of x.
+                    <pre class="code-block"><code>import math
+print(math.sqrt(16)) # Output: 4.0</code></pre>
+                </li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math.pow(x, y)</code>: Returns x raised to the power of y. (Similar to the built-in <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">pow()</code> or <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">**</code> operator).
+                    <pre class="code-block"><code>import math
+print(math.pow(2, 5)) # Output: 32.0</code></pre>
+                </li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math.ceil(x)</code>: Returns the smallest integer greater than or equal to x (rounds up).
+                    <pre class="code-block"><code>import math
+print(math.ceil(4.2))  # Output: 5
+print(math.ceil(-4.8)) # Output: -4</code></pre>
+                </li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math.floor(x)</code>: Returns the largest integer less than or equal to x (rounds down).
+                    <pre class="code-block"><code>import math
+print(math.floor(4.8))  # Output: 4
+print(math.floor(-4.2)) # Output: -5</code></pre>
+                </li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math.sin(x)</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math.cos(x)</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math.tan(x)</code>: Return the sine, cosine, tangent of x (where x is in radians).
+                    <pre class="code-block"><code>import math
+angle_radians = math.pi / 2 # 90 degrees in radians
+print(math.sin(angle_radians)) # Output: 1.0
+print(math.cos(angle_radians)) # Output: 6.123233995736766e-17 (close to 0)</code></pre>
+                </li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math.fabs(x)</code>: Returns the absolute value of x as a float.
+                    <pre class="code-block"><code>import math
+print(math.fabs(-10.5)) # Output: 10.5</code></pre>
+                </li>
+            </ul>
+            <p class="mb-4 text-gray-300 leading-relaxed">Common Constants: <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math.pi</code> (π ≈ 3.14159...), <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math.e</code> (e ≈ 2.71828...).</p>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">8.3 The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">random</code> Module</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">random</code> module provides functions for generating pseudo-random numbers and performing random operations. "Pseudo-random" means the numbers appear random but are generated by a deterministic algorithm, often based on an initial "seed" value. Common <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">random</code> functions:</p>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">random.random()</code>: Returns a random floating-point number in the range [0.0, 1.0) (0.0 inclusive, 1.0 exclusive).
+                    <pre class="code-block"><code>import random
+print(random.random()) # Output: (a random float between 0.0 and 1.0, e.g., 0.763...)</code></pre>
+                </li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">random.randint(a, b)</code>: Returns a random integer N such that a ≤ N ≤ b (both endpoints inclusive).
+                    <pre class="code-block"><code>import random
+# Simulate a standard 6-sided die roll
+dice_roll = random.randint(1, 6)
+print(f"Dice roll: {dice_roll}") # Output: Dice roll: (a random integer between 1 and 6)</code></pre>
+                </li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">random.randrange(start, stop[, step])</code>: Returns a randomly selected element from <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">range(start, stop, step)</code>. <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">stop</code> is exclusive. If only one argument is given, it's treated as <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">stop</code> (with <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">start=0</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">step=1</code>).
+                    <pre class="code-block"><code>import random
+# Random even number between 0 and 9 (exclusive of 10)
+print(random.randrange(0, 10, 2)) # Output: (0, 2, 4, 6, or 8)
+
+# Random number between 0 and 4 (exclusive of 5)
+print(random.randrange(5)) # Output: (0, 1, 2, 3, or 4)</code></pre>
+                </li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">random.choice(sequence)</code>: Returns a random element from a non-empty sequence (like a list or tuple).
+                    <pre class="code-block"><code>import random
+colors = ["red", "green", "blue", "yellow"]
+print(random.choice(colors)) # Output: (a randomly chosen color from the list)</code></pre>
+                </li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">random.shuffle(list)</code>: Shuffles the elements of a list in-place (modifies the original list, doesn't return a new one).
+                    <pre class="code-block"><code>import random
+deck = ["Ace", "King", "Queen", "Jack"]
+random.shuffle(deck)
+print(deck) # Output: (the list elements in a random order, e.g., ['Queen', 'Ace', 'Jack', 'King'])</code></pre>
+                </li>
+            </ul>
+
+            <h3 class="text-2xl text-slate-100 font-medium mt-6 mb-3">8.4 The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">statistics</code> Module</h3>
+            <p class="mb-4 text-gray-300 leading-relaxed">The <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">statistics</code> module provides functions for calculating basic statistics of numerical data. Common <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">statistics</code> functions:</p>
+            <ul class="list-disc ml-8 mb-4 space-y-2 text-gray-300">
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">statistics.mean(data)</code>: Returns the arithmetic mean (average) of the data (a sequence or iterable).
+                    <pre class="code-block"><code>import statistics
+scores = [85, 92, 88, 92, 78]
+print(statistics.mean(scores)) # Output: 87  (435 / 5 = 87; an int here because the data are ints and the mean is exact)</code></pre>
+                </li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">statistics.median(data)</code>: Returns the median (middle value) of the data.
+                    <pre class="code-block"><code>import statistics
+# Sorted: [78, 85, 88, 92, 92]
+scores = [85, 92, 88, 92, 78]
+print(statistics.median(scores)) # Output: 88  (odd count: the middle value itself is returned)
+
+# Sorted: [18, 20, 22, 25] -> Median is (20+22)/2
+ages = [22, 18, 25, 20]
+print(statistics.median(ages)) # Output: 21.0  (even count: average of the two middle values)</code></pre>
+                </li>
+                <li><code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">statistics.mode(data)</code>: Returns the mode (most frequent value) of the data. Raises <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">StatisticsError</code> for empty input. In Python 3.8 and later, tied modes return the first encountered value.
+                    <pre class="code-block"><code>import statistics
+scores = [85, 92, 88, 92, 78, 92]
+print(statistics.mode(scores)) # Output: 92</code></pre>
+                </li>
+            </ul>
+            <p class="mb-4 text-gray-300 leading-relaxed">Using functions from modules like <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">math</code>, <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">random</code>, and <code class="bg-gray-700 text-purple-300 px-2 py-1 rounded">statistics</code> is a common practice in Python programming, allowing access to powerful tools with just a simple import statement.</p>
+        </div></section>
+</div></article><p class="after-lesson"><a class="action primary" href="#practise">Now practise: 26 questions &rarr;</a></p><div class="learn-references"><h2>More on this chapter</h2><p>Older pages, with some more questions:</p><ul><li><a href="python_Function.html">Functions (notes)</a></li></ul><details><summary>Short notes for revision</summary><h3>Modules: quick revision</h3><p>import math binds the module name, so use math.sqrt(16). from math import sqrt binds sqrt directly. Avoid using a standard module name as the filename of your own program.</p><h3>Functions to distinguish</h3><p>randint includes both endpoints; randrange excludes its stop. math trigonometric functions use radians. mean, median and mode describe different features of a dataset; do not interchange them.</p></details></div></section><section class="panel" role="tabpanel" aria-labelledby="tab-practise" id="practise" data-panel="practise" hidden><div id="linked" class="linked" hidden></div><div id="choose"><h2>Practise</h2><div class="filters"><label>Type of question<select id="type-filter"><option value="">All types (26)</option><option value="mcq">Multiple choice (6)</option><option value="very-short,short-answer">Short answer (6)</option><option value="predict-output">Find the output (6)</option><option value="program">Write a program (6)</option><option value="case-study">Long answer (2)</option></select></label><label>Marks<select id="marks-filter"><option value="">Any marks</option><option value="1">1 mark (6)</option><option value="2">2 marks (1)</option><option value="3">3 marks (14)</option><option value="4">4 marks (4)</option><option value="5">5 marks (1)</option></select></label></div><details class="more-filters"><summary>More ways to choose</summary><div class="filters"><label class="check"><input type="checkbox" id="pending-filter">Only questions I have not tried</label><label class="check"><input type="checkbox" id="review-filter">Only questions I got wrong</label></div><label class="searchbox">Find a word in this chapter<input type="search" id="question-search" placeholder="For example: return"></label></details><p class="count-line"><span id="question-count" role="status"></span> <button type="button" id="reset-filters" class="link" hidden>Clear the filter</button></p></div><div id="questions"></div><button type="button" id="load-more" hidden>Show 20 more</button></section><section class="panel" role="tabpanel" aria-labelledby="tab-test" id="test" data-panel="test" hidden><h2>Test yourself</h2><p>Ten questions of different types. Tap an option, or write your answer in your notebook and compare it with the solution. Your score is at the end.</p><button type="button" class="primary" id="start-quiz">Start the test</button><div id="quiz"></div><div id="quiz-score" aria-live="polite"></div></section><nav class="pager" aria-label="Chapter navigation"><a href="chapter-dictionaries.html"><small>← Previous chapter</small>Dictionaries</a><a href="chapter-societal-impact.html"><small>Next chapter →</small>Societal Impact</a></nav><noscript><p>Turn on JavaScript for practice, saved progress and running code. The lesson links and PDFs work without it.</p></noscript><p id="status" class="status" role="status"></p><footer class="footer">Made by a teacher for practice. This is not an official CBSE site. Your progress is saved only on this device. <a href="my-revision.html#backup-title">Copy it to another device</a> · <a href="../index.html">All subjects</a></footer></main><script type="application/json" id="chapter-config">{"key": "introduction-to-python-modules", "title": "Introduction to Python Modules", "cls": 11, "classes": [11], "count": 26, "chunks": ["assets/qbank/introduction-to-python-modules-study-1.json"], "pdfs": ["CBSE_Class11_CS_QuestionBank.pdf"], "notes": "assets/qbank/introduction-to-python-modules-notes.html", "context": "assets/qbank/introduction-to-python-modules-context.html", "book_count": 20, "ids": ["x11-introd-1", "x11-introd-2", "x11-introd-3", "x11-introd-4", "x11-introd-5", "x11-introd-6", "class11-q10.1", "class11-q10.2", "class11-q10.3", "class11-q10.4", "class11-q10.5", "class11-q10.6", "class11-q10.7", "class11-q10.8", "class11-q10.9", "class11-q10.10", "class11-q10.11", "class11-q10.12", "class11-q10.13", "class11-q10.14", "class11-q10.15", "class11-q10.16", "class11-q10.17", "class11-q10.18", "class11-q10.19", "class11-q10.20"], "unit": "Unit 2: Programming (unit total: 45 marks)", "v": "1650bcd5"}</script></body></html>

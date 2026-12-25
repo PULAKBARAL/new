@@ -1,0 +1,91 @@
+<p>A club leader wants a Python program that shows the score of a pupil and saves corrections. Python talks with the user and makes the decisions. MySQL stores the records, checks the constraints and runs the SQL statements. Between them we need a <strong>connector</strong>. It carries the requests to MySQL and brings the results back.</p>
+<h2>Connection, cursor and transaction</h2>
+<p>A <strong>connection</strong> is an open session with the database server. The <strong>server</strong> is the program that manages the databases. A <strong>cursor</strong> is an object that we make from the connection. With the cursor we run SQL statements and read the results. A <strong>transaction</strong> is a group of changes. We can save all of them together or cancel all of them together. This works only if the table supports transactions.</p>
+<ol class="concept-path"><li>Python program</li><li>Connector and connection</li><li>Cursor executes SQL</li><li>MySQL processes rows</li><li>Fetch results or commit changes</li></ol>
+<table>
+<thead><tr><th scope="col">Operation</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><td><code>mysql.connector.connect(...)</code></td><td>Opens a session. It needs the host, the user, the password and the database.</td></tr>
+<tr><td><code>con.cursor()</code></td><td>Makes a cursor for this session.</td></tr>
+<tr><td><code>cur.execute(sql, values)</code></td><td>Sends a statement with its values to MySQL.</td></tr>
+<tr><td><code>cur.fetchone()</code></td><td>Gives the next row, normally as a tuple. If no row is left, it gives None.</td></tr>
+<tr><td><code>cur.fetchall()</code></td><td>Gives a list of all rows that are left. If no row is left, the list is empty.</td></tr>
+<tr><td><code>cur.rowcount</code></td><td>Gives the number of rows for the last operation, if it is known. The meaning depends on the operation and the cursor.</td></tr>
+<tr><td><code>con.commit()</code></td><td>Saves the changes of the transaction permanently.</td></tr>
+<tr><td><code>cur.close()</code> and <code>con.close()</code></td><td><code>cur.close()</code> closes the cursor and <code>con.close()</code> ends the session.</td></tr>
+</tbody>
+</table>
+<h2>Start with a known table</h2>
+<p>First make the tables of the SQL lesson: <a href="chapter-sql.html#learn-define-the-structure-in-mysql">SQL table setup</a>. For the exam, learn four steps: connect, execute, fetch and commit. The programs here also ask for a password and use <code>rollback()</code>. These are good habits for real programs.</p>
+<p>The programs use the database <strong>SchoolDemo</strong> with the table <code>Pupil(Roll, Name, ClubID, Score)</code> and its five original rows. You need three things: a running MySQL server, MySQL Connector/Python and an account that can use this database. Use the host and the account of your school lab.</p>
+<p>First open the connection, then make the cursor. The program asks for your user name and password. If the connection fails, no SQL has run yet. So check the server, the account and the name of the database. A mistake in a query is a different problem.</p>
+<pre><code class="language-python">import mysql.connector
+from getpass import getpass
+
+con = mysql.connector.connect(
+    host="localhost",
+    user=input("Lab user: "),
+    password=getpass("Password: "),
+    database="SchoolDemo"
+)
+cur = con.cursor()</code></pre>
+<p><code>getpass()</code> asks for the password, so you do not write it in the program. The connection has the name con and the cursor has the name cur. Run all the next programs in this same session, with these two names.</p>
+<h2>Send a value and read one row</h2>
+<p>In the SQL text, <code>%s</code> takes the place of one value. It is called a <strong>parameter marker</strong>. Give the values to <code>execute()</code> separately, as a tuple. Then the connector writes numbers, strings and special characters in the correct way. Do not put quotes around <code>%s</code>. A tuple with one value needs a comma: <code>(roll,)</code>.</p>
+<pre><code class="language-python">roll = 2
+cur.execute("SELECT Name, Score FROM Pupil WHERE Roll = %s", (roll,))
+row = cur.fetchone()
+if row is None:
+    print("No such roll")
+else:
+    print(row[0], row[1])</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>Aman 90</samp></div>
+<p>Roll is the primary key, so there is at most one matching row. If the roll number does not exist, <code>fetchone()</code> gives None. Roll 4 exists, but it has no score in the table. For this roll the row is <code>("Dev", None)</code>. The None inside the tuple is the SQL value NULL. This is a real record. It is not the same as no record.</p>
+<h3>The same lookup with <code>format()</code></h3>
+<p>Here Python itself puts the value into the SQL text. It replaces <code>{}</code> with <code>2</code>. Then it sends the finished text to MySQL. In this program <code>roll</code> is a fixed integer.</p>
+<pre><code class="language-python">roll = 2
+sql = "SELECT Name, Score FROM Pupil WHERE Roll = {}".format(roll)
+cur.execute(sql)
+print(cur.fetchone())</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>('Aman', 90)</samp></div>
+<p>Both queries find the same pupil. This program prints the whole tuple. The first program prints the two fields separately. <strong>If a value comes from the user, use the <code>%s</code> version.</strong> There the connector puts the quotes in a safe way. With <code>format()</code>, a user can type a text that changes the meaning of the SQL statement.</p>
+<h2>Read several rows</h2>
+<p>The rows that a query gives are called the <strong>result set</strong>. The cursor has a place in the result set. Each fetch takes rows and moves this place forward. A normal cursor is <strong>unbuffered</strong>: it does not load all rows at once. So read all rows of a result before you run a new statement with the same cursor. If you want a fixed order, write <code>ORDER BY</code>.</p>
+<pre><code class="language-python">cur.execute("SELECT Roll, Name FROM Pupil WHERE ClubID = %s ORDER BY Roll", (10,))
+first = cur.fetchone()
+rest = cur.fetchall()
+print(first)
+print(rest)
+print(cur.fetchall())</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>(1, 'Asha')
+[(2, 'Aman')]
+[]</samp></div>
+<p><code>fetchone()</code> takes Asha. Then <code>fetchall()</code> gives a list with the one row that is left, Aman. After this no row is left, so the last list is empty.</p>
+<p>Take care with <code>rowcount</code> after a <code>SELECT</code>. With an unbuffered cursor it is not the correct total until you have fetched all rows. If it is 0 at the start, the result can still have rows. If you need only the number of rows, run <code>SELECT COUNT(*) FROM Pupil WHERE ClubID = 10</code>. Then read <code>cur.fetchone()[0]</code>. Here it is 2.</p>
+<h2>Insert, update and delete safely</h2>
+<p>The next program needs four things. The table supports transactions. Automatic commit is off. Club 10 exists. Roll 99 is not used yet. The program adds a pupil for a short time, corrects the mark and removes the same pupil. The values in each tuple are in the same order as the markers <code>%s</code>. Read <code>rowcount</code> directly after the statement that you want to check.</p>
+<pre><code class="language-python">try:
+    cur.execute(
+        "INSERT INTO Pupil (Roll, Name, ClubID, Score) VALUES (%s, %s, %s, %s)",
+        (99, "Demo", 10, 75)
+    )
+    print("Inserted", cur.rowcount)
+    cur.execute("UPDATE Pupil SET Score = %s WHERE Roll = %s", (81, 99))
+    print("Changed", cur.rowcount)
+    cur.execute("DELETE FROM Pupil WHERE Roll = %s", (99,))
+    print("Deleted", cur.rowcount)
+    con.commit()
+except mysql.connector.Error as error:
+    con.rollback()
+    print("Database error", error)
+finally:
+    cur.close()
+    con.close()</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>Inserted 1
+Changed 1
+Deleted 1</samp></div>
+<p>All three changes belong to one transaction. At the end the table has its five old rows again. For a real correction, run only the statement that you need. Check the number of changed rows and then commit. If you write the same mark that is already there, <code>rowcount</code> can be 0. The record can still exist.</p>
+<p>If an operation fails before the commit, <code>rollback()</code> cancels the changes that are not saved yet. This works for a table that supports transactions. The finally block closes the cursor and the connection. If you run only the reading programs, close them yourself at the end.</p>
+<aside class="learn-pitfall"><strong>Common mistake</strong><p><code>execute()</code> only sends the SQL statement. It does not give you the row to print. After a SELECT you must fetch. After a successful INSERT, UPDATE or DELETE you must call <code>con.commit()</code>. Check that each UPDATE or DELETE changes only the records that you want.</p></aside>
+<h2>Quick revision</h2>
+<ul class="learn-summary"><li>Know the server, the database, the table and the key.</li><li>Make the connection first and then the cursor.</li><li>Give the values as a tuple, in the order of the markers.</li><li>No row, a row with NULL and a result with no rows left are three different things.</li><li>Check your changes. Then close the cursor and the connection.</li></ul>

@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stack (Data Structure) — Board Practice | Pulak's Study Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .solution { display: none; background-color: #2d3748; border-left: 4px solid #63b3ed; padding: 0.75rem 1rem; margin-top: 0.75rem; border-radius: 0.375rem; color: #e2e8f0; }
+        .solution strong { color: #63b3ed; }
+        code { background-color: #4a5568; padding: 2px 4px; border-radius: 4px; font-family: 'JetBrains Mono', 'Courier New', monospace; }
+        pre { background-color: #1f2937; padding: 1rem; border-radius: 0.5rem; overflow-x: auto; line-height: 1.5; margin: 0.6rem 0; }
+        pre > code { background-color: transparent; padding: 0; border-radius: 0; }
+        .toggle-solution-btn { display: inline-block; margin-top: 0.75rem; background-color: #3b82f6; color: white; font-size: 0.75rem; font-weight: bold; padding: 0.25rem 0.75rem; border-radius: 0.375rem; transition: background-color 0.2s; }
+        .toggle-solution-btn:hover { background-color: #2563eb; }
+        .tab-link { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: 0.7rem 1.1rem; margin-bottom: 0.4rem; border-radius: 0.5rem; transition: background-color 0.3s, color 0.3s; cursor: pointer; }
+        .tab-link:hover { background-color: #4a5568; }
+        .tab-link.active { background-color: #3b82f6; color: white; font-weight: 600; }
+        .tab-link .cnt { font-size: .72rem; opacity: .75; font-variant-numeric: tabular-nums; }
+        .content-section { display: none; }
+        .content-section.active { display: block; }
+        .content-section h2 { font-size: 1.5rem; font-weight: 600; color: #fff; border-bottom: 2px solid #374151; padding-bottom: .75rem; margin-bottom: 1.25rem; }
+        .tab-intro { font-size: .88rem; color: #9ca3af; margin-bottom: 1.25rem; }
+        .sidebar-sticky { position: sticky; top: 2rem; }
+        ol.qlist { list-style: decimal; padding-left: 1.6rem; }
+        ol.qlist > li { margin-bottom: 1.9rem; padding-left: .3rem; line-height: 1.65; }
+        ol.qlist > li::marker { font-weight: 700; color: #60a5fa; }
+        ul.opts, ul.opts-plain { list-style: none; margin: .5rem 0 0 .25rem; color: #9ca3af; }
+        ul.opts li, ul.opts-plain li { margin: .2rem 0; }
+        .sol-label { margin-top: .6rem; font-weight: 600; color: #93c5fd; font-size: .85rem; }
+        .sol-note { margin-top: .5rem; font-size: .9rem; }
+        .out-box { background: #0b2239 !important; border-left: 3px solid #60a5fa !important; }
+        .badge { display: inline-block; font-size: .72rem; font-weight: 700; padding: 2px 10px; border-radius: 9999px; background: #5b21b6; color: #ddd6fe; }
+        table.sqlt { border-collapse: collapse; margin: .5rem 0; font-size: .85rem; }
+        table.sqlt th, table.sqlt td { border: 1px solid #4b5563; padding: 4px 10px; text-align: left; }
+        table.sqlt th { background: #374151; color: #fff; }
+        pre code.language-sql { white-space: pre-wrap !important; word-break: break-word; }
+        .tbl-title { font-weight: 600; color: #93c5fd; margin-top: .9rem; }
+    </style>
+    <!-- Study Hub theme: light/dark look, progress tracking, interactive MCQs (assets/study.css, assets/study.js) -->
+    <script>(function(){var t="light";try{t=localStorage.getItem("sh-theme")||"light"}catch(e){}document.documentElement.setAttribute("data-theme",t)})();</script>
+
+
+
+    <link rel="stylesheet" href="assets/study.css">
+    <script src="assets/study.js" defer></script>
+<link rel="stylesheet" href="assets/clean.css">
+<script src="assets/clean.js" defer></script>
+</head>
+<body class="bg-gray-900 text-gray-300">
+    <div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-7xl">
+        <div class="flex flex-wrap gap-3 mb-6">
+            <a href="python.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-700 hover:bg-blue-600 text-white font-semibold shadow transition-colors duration-200">&larr; Python Home</a>
+            <a href="question_bank.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-700 hover:bg-blue-600 text-white font-semibold shadow transition-colors duration-200">Question Bank</a>
+        </div>
+        <header class="text-center mb-10">
+            <span class="badge">Class 12 · Unit 1</span>
+            <h1 class="text-3xl sm:text-4xl font-bold text-white mt-3">Stack (Data Structure) — Board Practice Set</h1>
+            <p class="text-lg text-gray-400 mt-2">Board-level questions on the stack data structure and its implementation using a Python list.</p>
+            <p class="text-sm text-gray-500 mt-2">57 questions with answers · Topics: LIFO · PUSH / POP / PEEK · overflow & underflow · list implementation · applications (reversal, brackets, undo)</p>
+            
+        </header>
+
+        <div class="flex flex-col md:flex-row gap-8">
+            <aside class="w-full md:w-1/4 self-start sidebar-sticky">
+                <div class="bg-gray-800 p-6 rounded-xl shadow-2xl">
+                    <h2 class="text-xl font-bold mb-4 text-white">Question Types</h2>
+                    <nav id="sidebar-nav">
+<a class="tab-link active" data-target="mcq">MCQs <span class="cnt">12</span></a>
+<a class="tab-link" data-target="fill">Fill in the Blanks <span class="cnt">8</span></a>
+<a class="tab-link" data-target="tf">True / False <span class="cnt">8</span></a>
+<a class="tab-link" data-target="ar">Assertion & Reason <span class="cnt">5</span></a>
+<a class="tab-link" data-target="error">Error Identification <span class="cnt">8</span></a>
+<a class="tab-link" data-target="output">Output-Based <span class="cnt">8</span></a>
+<a class="tab-link" data-target="programming">Programming <span class="cnt">8</span></a>
+                    </nav>
+                </div>
+            </aside>
+
+            <main class="w-full md:w-3/4 bg-gray-800 p-6 sm:p-8 rounded-xl shadow-2xl">
+<section id="mcq" class="content-section active">
+<h2>Multiple Choice Questions</h2>
+<p class="tab-intro">Click an option to check your answer.</p><ol class="qlist">
+<li id="q-bstk-1">Which principle does a stack follow?
+<ul class="opts"><li>(a) FIFO</li><li>(b) LIFO</li><li>(c) Random order</li><li>(d) Priority order</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) LIFO</strong> — Last In, First Out.</div></li>
+<li id="q-bstk-2">Inserting an element into a stack is called:
+<ul class="opts"><li>(a) POP</li><li>(b) PEEK</li><li>(c) PUSH</li><li>(d) TRAVERSE</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (c) PUSH</strong></div></li>
+<li id="q-bstk-3">When PUSH uses append() and POP uses pop(), where is the TOP of a non-empty list stack?
+<ul class="opts"><li>(a) Index 0</li><li>(b) The last element (index -1)</li><li>(c) The middle element</li><li>(d) Any index</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) The last element (index -1)</strong></div></li>
+<li id="q-bstk-4">What is the output?<pre><code class="language-python">S = []
+S.append(1); S.append(2); S.append(3)
+S.pop()
+print(S)</code></pre>
+<ul class="opts"><li>(a) <code>[1, 2]</code></li><li>(b) <code>[2, 3]</code></li><li>(c) <code>[1, 3]</code></li><li>(d) <code>[3]</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (a) <code>[1, 2]</code></strong> — append() pushes on top; pop() removes the top (last) element, i.e. 3.</div></li>
+<li id="q-bstk-5">Trying to POP from an empty stack is called:
+<ul class="opts"><li>(a) Overflow</li><li>(b) Underflow</li><li>(c) Underrun</li><li>(d) Deadlock</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) Underflow</strong></div></li>
+<li id="q-bstk-6">Which statement correctly checks whether the stack <code>S</code> (a list) is empty?
+<ul class="opts"><li>(a) <code>if S == None:</code></li><li>(b) <code>if len(S) == 0:</code></li><li>(c) <code>if S[0] == 0:</code></li><li>(d) <code>if S.empty():</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) <code>if len(S) == 0:</code></strong></div></li>
+<li id="q-bstk-7">Which of these is NOT an application of a stack?
+<ul class="opts"><li>(a) Reversing a string</li><li>(b) Undo in a text editor</li><li>(c) Checking balanced parentheses</li><li>(d) Serving customers in the order they arrive</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (d) Serving customers in the order they arrive</strong> — Serving in arrival order is FIFO — a queue.</div></li>
+<li id="q-bstk-8">The sequence PUSH(5), PUSH(8), POP(), PUSH(2), PUSH(9), POP(), POP() is applied to an empty stack. Which element is left on the stack?
+<ul class="opts"><li>(a) 8</li><li>(b) 5</li><li>(c) 2</li><li>(d) 9</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) 5</strong> — Stack after each step: [5], [5, 8], [5], [5, 2], [5, 2, 9], [5, 2], [5].</div></li>
+<li id="q-bstk-9">Which expression gives the top element of non-empty stack <code>S</code> without removing it?
+<ul class="opts"><li>(a) <code>S.pop()</code></li><li>(b) <code>S[0]</code></li><li>(c) <code>S[-1]</code></li><li>(d) <code>S.top()</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (c) <code>S[-1]</code></strong></div></li>
+<li id="q-bstk-10">What is the output?<pre><code class="language-python">stack = []
+for ch in "ABC":
+    stack.append(ch)
+while stack:
+    print(stack.pop(), end=" ")</code></pre>
+<ul class="opts"><li>(a) <code>C B A</code></li><li>(b) <code>A B C</code></li><li>(c) <code>C</code></li><li>(d) <code>A</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (a) <code>C B A</code></strong> — Elements come out in the reverse order of insertion.</div></li>
+<li id="q-bstk-11">In the array-based PUSH algorithm with <code>TOP</code> (index of top) and <code>MAX</code> (size), overflow occurs when:
+<ul class="opts"><li>(a) <code>TOP == -1</code></li><li>(b) <code>TOP == MAX - 1</code></li><li>(c) <code>TOP == 0</code></li><li>(d) <code>TOP &gt; MAX</code></li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (b) <code>TOP == MAX - 1</code></strong></div></li>
+<li id="q-bstk-12">A list <code>S = [10, 20, 30]</code> is used as a stack. What does <code>S.pop(0)</code> remove, and is this a correct stack POP?
+<ul class="opts"><li>(a) 30; correct</li><li>(b) 10; correct</li><li>(c) 10; incorrect — it removes the bottom element</li><li>(d) 30; incorrect</li></ul>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (c) 10; incorrect — it removes the bottom element</strong></div></li>
+</ol>
+</section>
+<section id="fill" class="content-section">
+<h2>Fill in the Blanks</h2>
+<ol class="qlist">
+<li id="q-bstk-13">A stack is a ______ data structure in which insertion and deletion take place at one end only.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>linear</strong></div></li>
+<li id="q-bstk-14">The end of the stack where elements are added and removed is called the ______.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>top</strong></div></li>
+<li id="q-bstk-15">Removing an element from a stack is called ______.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>POP</strong></div></li>
+<li id="q-bstk-16">In Python, the list method ______ is used to PUSH an element onto a stack.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>append()</strong></div></li>
+<li id="q-bstk-17">Reading the top element without removing it is called ______.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>PEEK</strong> (or TOP)</div></li>
+<li id="q-bstk-18">When a stack with an explicitly imposed capacity is full and a PUSH is attempted, the condition is called ______.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>overflow</strong></div></li>
+<li id="q-bstk-19">If 4 elements are pushed and 3 are popped from an empty stack, the stack has ______ element(s) left.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>1</strong></div></li>
+<li id="q-bstk-20">Converting an expression and evaluating postfix expressions are common applications of a ______.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer:</strong> <strong>stack</strong></div></li>
+</ol>
+</section>
+<section id="tf" class="content-section">
+<h2>True / False</h2>
+<ol class="qlist">
+<li id="q-bstk-21">In a stack, the element inserted first is removed first.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>False</strong> — That is FIFO (a queue). A stack is LIFO.</div></li>
+<li id="q-bstk-22">A Python list grows dynamically, so overflow normally does not happen when it is used as a stack.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>True</strong></div></li>
+<li id="q-bstk-23"><code>S.pop()</code> on an empty list raises an <code>IndexError</code>.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>True</strong></div></li>
+<li id="q-bstk-24">PEEK removes the top element of the stack.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>False</strong> — PEEK only reads it; POP removes it.</div></li>
+<li id="q-bstk-25">A stack can be used to reverse the words of a sentence.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>True</strong></div></li>
+<li id="q-bstk-26">The <code>insert(0, x)</code> method is the standard way to PUSH onto a Python list stack.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>False</strong> — The top is the end of the list, so <code>append(x)</code> is used.</div></li>
+<li id="q-bstk-27">The function call mechanism of Python uses a stack to remember where to return after a function finishes.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>True</strong></div></li>
+<li id="q-bstk-28">In the array-based algorithm, an empty stack has <code>TOP = -1</code>.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>True</strong></div></li>
+</ol>
+</section>
+<section id="ar" class="content-section">
+<h2>Assertion & Reason</h2>
+<p class="tab-intro">(a) Both A and R are true and R is the correct explanation of A. (b) Both A and R are true but R is not the correct explanation of A. (c) A is true but R is false. (d) A is false but R is true.</p><ol class="qlist">
+<li id="q-bstk-29"><strong>Assertion (A):</strong> A stack is used to implement the Undo feature of an editor.<br><strong>Reason (R):</strong> The most recent action is the first one to be undone.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (a)</strong> Both A and R are true and R is the correct explanation of A.</div></li>
+<li id="q-bstk-30"><strong>Assertion (A):</strong> Before popping, a program should check whether the stack is empty.<br><strong>Reason (R):</strong> Popping from an empty Python list raises IndexError.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (a)</strong> Both A and R are true and R is the correct explanation of A.</div></li>
+<li id="q-bstk-31"><strong>Assertion (A):</strong> <code>S.pop(0)</code> correctly implements the POP operation.<br><strong>Reason (R):</strong> In a stack, deletion takes place at the top.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (d)</strong> A is false but R is true. <code>pop(0)</code> removes the bottom element; POP must remove the top, i.e. <code>S.pop()</code>.</div></li>
+<li id="q-bstk-32"><strong>Assertion (A):</strong> Pushing the characters of "LEVEL" on a stack and popping them all gives "LEVEL" again.<br><strong>Reason (R):</strong> A stack reverses the order of elements and "LEVEL" is a palindrome.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (a)</strong> Both A and R are true and R is the correct explanation of A.</div></li>
+<li id="q-bstk-33"><strong>Assertion (A):</strong> A stack and a queue are both linear data structures.<br><strong>Reason (R):</strong> Both allow insertion and deletion at the same end.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Answer: (c)</strong> A is true but R is false. R is false: a queue inserts at the rear and deletes from the front.</div></li>
+</ol>
+</section>
+<section id="error" class="content-section">
+<h2>Error Identification</h2>
+<p class="tab-intro">Find the error, say what kind it is and rewrite the correct code.</p><ol class="qlist">
+<li id="q-bstk-34">The POP function crashes when the stack is empty. Correct it so it displays "Underflow" and returns None.
+<pre><code class="language-python">def POP(S):
+    return S.pop()
+
+stack = []
+print(POP(stack))</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> <code>IndexError</code> — <code>pop()</code> on an empty list raises <code>IndexError: pop from empty list</code>. Check for an empty stack first.<p class="sol-label">Corrected code:</p><pre><code class="language-python">def POP(S):
+    if len(S) == 0:
+        print("Underflow")
+        return None
+    return S.pop()
+
+stack = []
+print(POP(stack))</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">Underflow
+None</code></pre></div></li>
+<li id="q-bstk-35">This PUSH function should add an item on top of the stack, but the order of elements is wrong. Find the logical error.
+<pre><code class="language-python">def PUSH(S, item):
+    S.insert(0, item)
+
+S = []
+for x in [1, 2, 3]:
+    PUSH(S, x)
+print("Top:", S[-1])</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Logical error:</strong> <code>insert(0, item)</code> adds the item at the bottom (index 0) while the top is treated as the last element, so 1 is reported as the top instead of 3.<p class="sol-label">Corrected code:</p><pre><code class="language-python">def PUSH(S, item):
+    S.append(item)
+
+S = []
+for x in [1, 2, 3]:
+    PUSH(S, x)
+print("Top:", S[-1])</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">Top: 3</code></pre></div></li>
+<li id="q-bstk-36">Identify the error in the PEEK function.
+<pre><code class="language-python">def PEEK(S):
+    if S == []:
+        return "Empty"
+    else:
+        return S[len(S)]
+
+print(PEEK([4, 7, 9]))</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> <code>IndexError</code> — The last valid index is <code>len(S) - 1</code>; <code>S[len(S)]</code> is out of range.<p class="sol-label">Corrected code:</p><pre><code class="language-python">def PEEK(S):
+    if S == []:
+        return "Empty"
+    else:
+        return S[-1]
+
+print(PEEK([4, 7, 9]))</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">9</code></pre></div></li>
+<li id="q-bstk-37">Find the error.
+<pre><code class="language-python">stack = [10, 20]
+stack.push(30)
+print(stack)</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> <code>AttributeError</code> — A Python list has no <code>push()</code> method; use <code>append()</code>.<p class="sol-label">Corrected code:</p><pre><code class="language-python">stack = [10, 20]
+stack.append(30)
+print(stack)</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">[10, 20, 30]</code></pre></div></li>
+<li id="q-bstk-38">The display function should show the stack from top to bottom without changing it, but afterwards the stack is empty. Find the logical error.
+<pre><code class="language-python">def display(S):
+    while S:
+        print(S.pop(), end=" ")
+    print()
+
+st = [1, 2, 3]
+display(st)
+print("After display:", st)</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Logical error:</strong> <code>pop()</code> removes the elements, and since the list is mutable the caller's stack is emptied. Traverse it instead of popping.<p class="sol-label">Corrected code:</p><pre><code class="language-python">def display(S):
+    for i in range(len(S) - 1, -1, -1):
+        print(S[i], end=" ")
+    print()
+
+st = [1, 2, 3]
+display(st)
+print("After display:", st)</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">3 2 1
+After display: [1, 2, 3]</code></pre></div></li>
+<li id="q-bstk-39">The function should push only even numbers from the list <code>N</code> onto the stack. Find the error.
+<pre><code class="language-python">def push_even(N, S):
+    for x in N:
+        if x % 2 = 0:
+            S.append(x)
+
+S = []
+push_even([3, 8, 5, 6], S)
+print(S)</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> <code>SyntaxError</code> — In a condition, comparison needs <code>==</code>; a single <code>=</code> is assignment.<p class="sol-label">Corrected code:</p><pre><code class="language-python">def push_even(N, S):
+    for x in N:
+        if x % 2 == 0:
+            S.append(x)
+
+S = []
+push_even([3, 8, 5, 6], S)
+print(S)</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">[8, 6]</code></pre></div></li>
+<li id="q-bstk-40">This POP function should return the popped value, but the main program prints <code>None</code>. Correct it.
+<pre><code class="language-python">def POP(S):
+    if S:
+        S.pop()
+
+S = [5, 10]
+print(POP(S))</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Logical error:</strong> The popped value is not returned, so the function returns <code>None</code>.<p class="sol-label">Corrected code:</p><pre><code class="language-python">def POP(S):
+    if S:
+        return S.pop()
+
+S = [5, 10]
+print(POP(S))</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">10</code></pre></div></li>
+<li id="q-bstk-41">The program should reverse a string with a stack. Find the error.
+<pre><code class="language-python">s = "STACK"
+st = []
+for ch in s:
+    st.append(ch)
+rev = ""
+while st:
+    rev = rev + st.pop
+print(rev)</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Error:</strong> <code>TypeError</code> — <code>st.pop</code> without parentheses is the method itself, not a call; a string cannot be added to a method.<p class="sol-label">Corrected code:</p><pre><code class="language-python">s = "STACK"
+st = []
+for ch in s:
+    st.append(ch)
+rev = ""
+while st:
+    rev = rev + st.pop()
+print(rev)</code></pre><p class="sol-label">Output:</p><pre class="out-box"><code class="language-plaintext">KCATS</code></pre></div></li>
+</ol>
+</section>
+<section id="output" class="content-section">
+<h2>Output-Based Questions</h2>
+<p class="tab-intro">Draw the stack after every operation — the top is always the last element of the list.</p><ol class="qlist">
+<li id="q-bstk-42">What is the output?
+<pre><code class="language-python">S = []
+for i in range(1, 6):
+    if i % 2:
+        S.append(i * 10)
+    else:
+        S.append(i)
+S.pop()
+S.append(99)
+print(S)
+print(S[-1], len(S))</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">[10, 2, 30, 4, 99]
+99 5</code></pre></div></li>
+<li id="q-bstk-43">Predict the output.
+<pre><code class="language-python">def PUSH(S, x):
+    S.append(x)
+
+def POP(S):
+    if not S:
+        return "Empty"
+    return S.pop()
+
+st = []
+PUSH(st, "A"); PUSH(st, "B")
+print(POP(st), POP(st), POP(st))</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">B A Empty</code></pre></div></li>
+<li id="q-bstk-44">What is the output?
+<pre><code class="language-python">stack = [3, 6, 9, 12]
+total = 0
+while len(stack) &gt; 1:
+    total += stack.pop()
+print(total, stack)</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">27 [3]</code></pre></div></li>
+<li id="q-bstk-45">Predict the output. (Using a stack to check brackets.)
+<pre><code class="language-python">def balanced(expr):
+    st = []
+    for ch in expr:
+        if ch == "(":
+            st.append(ch)
+        elif ch == ")":
+            if not st:
+                return False
+            st.pop()
+    return len(st) == 0
+
+print(balanced("(a+b)*(c-d)"))
+print(balanced("((a+b)"))
+print(balanced("a+b)("))</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">True
+False
+False</code></pre></div></li>
+<li id="q-bstk-46">What is the output?
+<pre><code class="language-python">words = "I love Python".split()
+st = []
+for w in words:
+    st.append(w)
+out = []
+while st:
+    out.append(st.pop())
+print(" ".join(out))</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">Python love I</code></pre></div></li>
+<li id="q-bstk-47">Predict the output.
+<pre><code class="language-python">S = [5, 15, 25]
+S.append(S[-1] + S[0])
+x = S.pop()
+S.append(x // 3)
+print(S)</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">[5, 15, 25, 10]</code></pre></div></li>
+<li id="q-bstk-48">What is the output? (Converting a number to binary with a stack.)
+<pre><code class="language-python">n = 13
+st = []
+while n &gt; 0:
+    st.append(n % 2)
+    n = n // 2
+b = ""
+while st:
+    b += str(st.pop())
+print(b)</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">1101</code></pre></div></li>
+<li id="q-bstk-49">Predict the output.
+<pre><code class="language-python">city = ["Delhi", "Pune", "Agra", "Goa"]
+stk = []
+for c in city:
+    if len(c) &lt;= 4:
+        stk.append(c)
+print(stk)
+while stk:
+    print(stk.pop(), end="#")</code></pre>
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Output:</strong><pre class="out-box"><code class="language-plaintext">['Pune', 'Agra', 'Goa']
+Goa#Agra#Pune#</code></pre></div></li>
+</ol>
+</section>
+<section id="programming" class="content-section">
+<h2>Programming Questions</h2>
+<p class="tab-intro">Board questions usually ask for a PUSH function with a condition and a POP function that handles an empty stack.</p><ol class="qlist">
+<li id="q-bstk-50">Write functions <code>PUSH(S, N)</code> and <code>POP(S)</code>. <code>PUSH</code> pushes onto the stack every number of list <code>N</code> that is divisible by 5. <code>POP</code> pops and returns the top element, or displays "Stack Empty" and returns None. Pop and display all elements.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">def PUSH(S, N):
+    for x in N:
+        if x % 5 == 0:
+            S.append(x)
+
+def POP(S):
+    if len(S) == 0:
+        print("Stack Empty")
+        return None
+    return S.pop()
+
+S = []
+PUSH(S, [12, 25, 40, 7, 55, 18])
+while True:
+    item = POP(S)
+    if item is None:
+        break
+    print(item, end=" ")</code></pre><p class="sol-label">Sample output:</p><pre class="out-box"><code class="language-plaintext">55 40 25 Stack Empty</code></pre></div></li>
+<li id="q-bstk-51">A dictionary <code>R</code> stores student names and marks. Write <code>PUSH(R, S)</code> to push the names of students who scored more than 75, and <code>POP_ALL(S)</code> to pop and display them until the stack is empty, then print "Empty".
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">def PUSH(R, S):
+    for name in R:
+        if R[name] &gt; 75:
+            S.append(name)
+
+def POP_ALL(S):
+    while S:
+        print(S.pop(), end=" ")
+    print("Empty")
+
+R = {"OM": 76, "JAI": 45, "BOB": 89, "ALI": 65, "ANU": 90, "TOM": 82}
+S = []
+PUSH(R, S)
+POP_ALL(S)</code></pre><p class="sol-label">Sample output:</p><pre class="out-box"><code class="language-plaintext">TOM ANU BOB OM Empty</code></pre></div></li>
+<li id="q-bstk-52">Write a program that uses a stack to reverse a string entered by the user and tells whether it is a palindrome.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">s = input("Enter a string: ")
+st = []
+for ch in s:
+    st.append(ch)
+rev = ""
+while st:
+    rev += st.pop()
+print("Reversed:", rev)
+if rev == s:
+    print("Palindrome")
+else:
+    print("Not a palindrome")</code></pre><p class="sol-label">Sample output, with the typed values:</p><pre class="out-box"><code class="language-plaintext">Enter a string: radar
+Reversed: radar
+Palindrome</code></pre><p class="sol-note">Sample input: radar.</p></div></li>
+<li id="q-bstk-53">Each record in the list <code>Items</code> is <code>[item_name, price]</code>. Write <code>Push_item(Items, stk)</code> to push the names of items costing more than 500 and <code>Pop_item(stk)</code> to pop and return one item ("Underflow" if empty). Display all popped items.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">def Push_item(Items, stk):
+    for name, price in Items:
+        if price &gt; 500:
+            stk.append(name)
+
+def Pop_item(stk):
+    if not stk:
+        return "Underflow"
+    return stk.pop()
+
+Items = [["Bag", 750], ["Pen", 20], ["Shoes", 1200], ["Cap", 300]]
+stk = []
+Push_item(Items, stk)
+for i in range(3):
+    print(Pop_item(stk))</code></pre><p class="sol-label">Sample output:</p><pre class="out-box"><code class="language-plaintext">Shoes
+Bag
+Underflow</code></pre></div></li>
+<li id="q-bstk-54">Write a menu-driven program for a stack of integers with options 1. Push 2. Pop 3. Peek 4. Display 5. Exit.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">stack = []
+while True:
+    print("1.Push 2.Pop 3.Peek 4.Display 5.Exit")
+    ch = int(input("Choice: "))
+    if ch == 1:
+        stack.append(int(input("Element: ")))
+    elif ch == 2:
+        if stack:
+            print("Popped:", stack.pop())
+        else:
+            print("Stack Empty")
+    elif ch == 3:
+        print("Top:", stack[-1] if stack else "Stack Empty")
+    elif ch == 4:
+        for i in range(len(stack) - 1, -1, -1):
+            print(stack[i])
+    elif ch == 5:
+        break
+    else:
+        print("Invalid choice")</code></pre><p class="sol-label">Sample output, with the typed values:</p><pre class="out-box"><code class="language-plaintext">1.Push 2.Pop 3.Peek 4.Display 5.Exit
+Choice: 1
+Element: 10
+1.Push 2.Pop 3.Peek 4.Display 5.Exit
+Choice: 1
+Element: 20
+1.Push 2.Pop 3.Peek 4.Display 5.Exit
+Choice: 3
+Top: 20
+1.Push 2.Pop 3.Peek 4.Display 5.Exit
+Choice: 2
+Popped: 20
+1.Push 2.Pop 3.Peek 4.Display 5.Exit
+Choice: 4
+10
+1.Push 2.Pop 3.Peek 4.Display 5.Exit
+Choice: 5</code></pre><p class="sol-note">Sample run: push 10, push 20, peek, pop, display, exit.</p></div></li>
+<li id="q-bstk-55">Write a function <code>MakePush(Package)</code> that pushes into the stack <code>Package</code> a new package name entered by the user, and <code>MakePop(Package)</code> that removes and displays the top package, or "Empty" if there is none.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">def MakePush(Package):
+    name = input("Package name: ")
+    Package.append(name)
+
+def MakePop(Package):
+    if not Package:
+        print("Empty")
+    else:
+        print("Removed:", Package.pop())
+
+Package = []
+MakePush(Package)
+MakePush(Package)
+MakePop(Package)
+MakePop(Package)
+MakePop(Package)</code></pre><p class="sol-label">Sample output, with the typed values:</p><pre class="out-box"><code class="language-plaintext">Package name: Silver
+Package name: Gold
+Removed: Gold
+Removed: Silver
+Empty</code></pre><p class="sol-note">Sample input: Silver, then Gold.</p></div></li>
+<li id="q-bstk-56">Write a function <code>PushVowels(word)</code> that pushes every vowel of the word onto a stack and returns the stack, and display the vowels in reverse order by popping.
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">def PushVowels(word):
+    st = []
+    for ch in word:
+        if ch.lower() in "aeiou":
+            st.append(ch)
+    return st
+
+st = PushVowels("Education")
+while st:
+    print(st.pop(), end="")
+print()</code></pre><p class="sol-label">Sample output:</p><pre class="out-box"><code class="language-plaintext">oiauE</code></pre></div></li>
+<li id="q-bstk-57">A list <code>NUM</code> contains integers. Write <code>PushPrime(NUM, S)</code> that pushes the prime numbers onto stack S, and display the stack contents from top to bottom (the stack must remain unchanged).
+<button class="toggle-solution-btn">Show Answer</button>
+<div class="solution"><strong>Solution:</strong><pre><code class="language-python">def is_prime(n):
+    if n &lt; 2:
+        return False
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0:
+            return False
+    return True
+
+def PushPrime(NUM, S):
+    for n in NUM:
+        if is_prime(n):
+            S.append(n)
+
+S = []
+PushPrime([4, 7, 15, 13, 1, 2, 9], S)
+for i in range(len(S) - 1, -1, -1):
+    print(S[i], end=" ")
+print()
+print("Stack still has", len(S), "elements")</code></pre><p class="sol-label">Sample output:</p><pre class="out-box"><code class="language-plaintext">2 13 7
+Stack still has 3 elements</code></pre></div></li>
+</ol>
+</section>
+            </main>
+        </div>
+        <footer class="text-center mt-12 text-sm text-gray-500">
+            <p>CBSE Class 12 Computer Science (083) · Board Practice Set · Every program and output on this page was run and checked in Python 3.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var tabs = document.querySelectorAll('.tab-link');
+            var sections = document.querySelectorAll('.content-section');
+            tabs.forEach(function (tab) {
+                tab.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    tabs.forEach(function (t) { t.classList.remove('active'); });
+                    sections.forEach(function (s) { s.classList.remove('active'); });
+                    tab.classList.add('active');
+                    document.getElementById(tab.dataset.target).classList.add('active');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+            document.querySelectorAll('.toggle-solution-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var sol = btn.nextElementSibling;
+                    if (!sol || !sol.classList.contains('solution')) return;
+                    var open = sol.style.display === 'block';
+                    sol.style.display = open ? 'none' : 'block';
+                    btn.textContent = open ? 'Show Answer' : 'Hide Answer';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

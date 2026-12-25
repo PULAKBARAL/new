@@ -1,0 +1,1447 @@
+\documentclass[11pt,a4paper,oneside]{report}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[scaled=0.90]{helvet}
+\usepackage{courier}
+\usepackage{microtype}
+\usepackage[a4paper,top=2.3cm,bottom=2.3cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{listings}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\usetikzlibrary{positioning,calc,arrows}
+\tcbuselibrary{skins,breakable}
+
+\definecolor{cbseblue}{RGB}{20,70,130}
+\definecolor{cbsegrey}{RGB}{95,95,95}
+\definecolor{ansgreen}{RGB}{10,100,60}
+\definecolor{amber}{RGB}{198,124,10}
+\definecolor{codebg}{RGB}{246,246,240}
+\definecolor{outbg}{RGB}{237,242,247}
+\definecolor{kwcol}{RGB}{150,20,110}
+\definecolor{strcol}{RGB}{160,60,20}
+\definecolor{comcol}{RGB}{100,110,100}
+\definecolor{rulecol}{RGB}{200,205,212}
+\definecolor{bad}{RGB}{170,35,35}
+
+\titleformat{\chapter}[display]
+  {\normalfont\Large\bfseries\color{cbseblue}}
+  {\filright\normalsize\MakeUppercase{\chaptertitlename}\ \thechapter}
+  {6pt}{\Huge\filright}
+\titlespacing*{\chapter}{0pt}{-16pt}{20pt}
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{cbseblue}}{\thesection}{0.7em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small\textcolor{cbsegrey}{CBSE Class XII CS (083) $\cdot$ Stack}}
+\fancyhead[R]{\small\textcolor{cbsegrey}{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+
+\lstdefinestyle{py}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{kwcol}\bfseries,
+  stringstyle=\color{strcol},
+  commentstyle=\color{comcol}\itshape,
+  showstringspaces=false,
+  columns=fullflexible, keepspaces=true, breaklines=true,
+  frame=leftline, framerule=1.1pt, rulecolor=\color{rulecol},
+  framexleftmargin=4pt, xleftmargin=10pt,
+  backgroundcolor=\color{codebg}, aboveskip=6pt, belowskip=6pt
+}
+\lstdefinestyle{out}{
+  basicstyle=\ttfamily\small, columns=fullflexible, keepspaces=true,
+  breaklines=true,
+  frame=leftline, framerule=1.1pt, rulecolor=\color{amber!55},
+  framexleftmargin=4pt, xleftmargin=10pt,
+  backgroundcolor=\color{outbg}, aboveskip=6pt, belowskip=6pt
+}
+\lstnewenvironment{code}{\lstset{style=py}}{}
+\lstnewenvironment{pyout}{\lstset{style=out}}{}
+\newcommand{\py}[1]{\texttt{#1}}
+
+\newcounter{qnum}
+\newenvironment{question}[1][]
+  {\needspace{4\baselineskip}\refstepcounter{qnum}%
+   \par\medskip\noindent
+   \textbf{\textcolor{cbseblue}{Q\,\arabic{qnum}}}%
+   \ifx\relax#1\relax\else{\ \small\textcolor{cbsegrey}{[#1]}}\fi
+   \hspace{0.6em}\ignorespaces}
+  {\par}
+\newenvironment{answer}
+  {\par\smallskip\noindent
+   \textbf{\textcolor{ansgreen}{Ans.}}\hspace{0.6em}\ignorespaces}
+  {\par\smallskip
+   \noindent\textcolor{rulecol}{\rule{\linewidth}{0.4pt}}\par\smallskip}
+
+\newtcolorbox{scopebox}[1]{
+  enhanced, breakable, colback=cbseblue!4, colframe=cbseblue!55,
+  boxrule=0.6pt, arc=2pt, left=8pt,right=8pt,top=6pt,bottom=6pt,
+  fonttitle=\bfseries\small\color{cbseblue}, title={#1},
+  coltitle=cbseblue, colbacktitle=cbseblue!12}
+\newtcolorbox{keybox}[1][]{
+  enhanced, breakable, colback=amber!8, colframe=amber!65,
+  boxrule=0.7pt, arc=2pt, left=7pt,right=7pt,top=5pt,bottom=5pt, #1}
+\newtcolorbox{pitfall}[1]{
+  enhanced, breakable, colback=bad!6, colframe=bad!60,
+  boxrule=0.7pt, arc=2pt, left=7pt,right=7pt,top=5pt,bottom=5pt,
+  fonttitle=\bfseries\small, coltitle=white, colbacktitle=bad!70, title={#1}}
+
+\setlist[enumerate]{itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[itemize]{itemsep=1pt,topsep=3pt,parsep=0pt,leftmargin=1.4em}
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{0}
+
+%=====================================================================
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{2.0cm}
+{\Large\bfseries\color{cbsegrey} CENTRAL BOARD OF SECONDARY EDUCATION\par}
+\vspace{3mm}
+{\large\color{cbsegrey} Computer Science (083) $\cdot$ Class XII\par}
+\vspace{13mm}
+{\color{cbseblue}\rule{\linewidth}{1.6pt}}
+\vspace{6mm}
+
+{\Huge\bfseries\color{cbseblue} STACK\par}
+\vspace{4mm}
+{\LARGE\bfseries Data Structure --- Implementation using List\par}
+\vspace{6mm}
+{\color{amber}\rule{\linewidth}{1.6pt}}
+
+\vspace{12mm}
+{\LARGE\bfseries Board-Pattern Question Bank\par}
+\vspace{3mm}
+{\Large with Complete Answers\par}
+\vspace{5mm}
+{\large\itshape Includes previous-year board question patterns\par}
+
+\vspace{14mm}
+\begin{minipage}{0.86\linewidth}
+\centering\small
+Objective $\cdot$ Very short answer $\cdot$ Predict the output $\cdot$
+3-mark board programs $\cdot$ 4- and 5-mark applications\\[3mm]
+Restricted to the prescribed syllabus: \textbf{stack implemented using a
+Python list}, with \py{push} and \py{pop} operations. Queues are covered
+separately.\\[3mm]
+Every program in this book has been executed on CPython~3, and every output
+shown is the actual output produced.
+\end{minipage}
+
+\vfill
+{\small\color{cbsegrey} A Revision Resource for Students and Teachers\par}
+\vspace{2mm}
+{\small\color{cbsegrey}\today\par}
+\end{titlepage}
+
+%---------------------------------------------------------------------
+\section{Syllabus Scope and Exam Weightage}
+\markboth{Syllabus Scope}{}
+
+\begin{scopebox}{Prescribed curriculum --- Unit II: Computational Thinking and Programming--2}
+\textbf{Data Structure:} Stack, operations on stack (push and pop),
+implementation of stack using list.
+\end{scopebox}
+
+\subsection*{What the board actually asks}
+This is a small topic with a very predictable examination pattern. Across
+recent years the stack has appeared in three places:
+
+\begin{center}
+\small
+\begin{tabular}{@{}llp{0.42\linewidth}@{}}
+\toprule
+\textbf{Marks} & \textbf{Form} & \textbf{Typical wording}\\
+\midrule
+1 & MCQ / VSA & Which principle does a stack follow? Which list method
+performs \py{push}?\\
+2 & Short answer & Differentiate between stack and queue. What is
+underflow?\\
+\textbf{3} & \textbf{Program} & \textbf{``Write a function \py{PUSH(Arr)}
+\dots\ to push all \dots\ into a stack. Display the stack if it has at
+least one element, otherwise display \emph{Empty Stack}.''}\\
+4--5 & Application & Reverse a string, check balanced brackets, convert
+decimal to binary, stack of records.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{keybox}
+\small
+\textbf{The single most valuable thing to memorise} is the 3-mark template.
+The board reuses it every year and changes only the \emph{condition} ---
+numbers divisible by 5, odd numbers, names with marks above 75, cities with
+population above a lakh. Learn the skeleton and the condition can be
+anything.
+\end{keybox}
+
+\subsection*{The template that answers most 3-mark questions}
+\begin{code}
+def PUSH(Arr):
+    st = []                      # step 1: create an empty stack
+    for x in Arr:                # step 2: traverse the given collection
+        if <condition on x>:     # step 3: test the stated condition
+            st.append(x)         # step 4: push
+    if len(st) == 0:             # step 5: the compulsory empty check
+        print("Empty Stack")
+    else:
+        print(st)
+\end{code}
+
+\subsection*{The three list operations that are the whole topic}
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Stack operation} & \textbf{Python} & \textbf{Meaning}\\
+\midrule
+\py{push(x)} & \py{st.append(x)} & add \py{x} at the top (end of the list)\\
+\py{pop()}   & \py{st.pop()}     & remove and return the top element\\
+\py{peek()}  & \py{st[-1]}       & look at the top without removing it\\
+\py{isEmpty()} & \py{len(st)==0} & or simply \py{st == []}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{The top of the stack is the \emph{end} of the list}, never the
+beginning. \py{st.append()} and \py{st.pop()} both work at the end, and both
+take \py{O(1)} time.
+
+\newpage
+\chapter{Section A --- Objective and Very Short Answer}
+
+\begin{question}[1]
+\noindent A stack follows the \_\_\_\_\_\_\_\_\_\_ principle.\par
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item FIFO
+  \item LIFO
+  \item First Come First Served
+  \item Random Access
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}\sloppy
+\noindent (b) LIFO\par
+\noindent LIFO means Last In, First Out. The element pushed most recently is the first one to be popped.\par
+\end{answer}
+
+\begin{question}[1]
+Which list method is used to implement the \py{push} operation?
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{insert()} \item \py{append()} \item \py{extend()} \item \py{add()}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+\textbf{(b) \py{append()}}. It adds the element at the end of the list,
+which is the top of the stack. \py{add()} does not exist for lists, and
+\py{extend()} adds several elements individually.
+\end{answer}
+
+\begin{question}[1]
+Which of the following removes and returns the topmost element of a stack
+\py{st}?
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item \py{st.remove()} \item \py{st.pop()}
+  \item \py{st.delete()} \item \py{del st[0]}
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+\textbf{(b) \py{st.pop()}}. Called with no argument it removes the last
+element --- the top --- and returns it. \py{st.remove()} deletes by value
+and returns nothing; \py{del st[0]} would remove from the \emph{bottom},
+which is not a stack operation at all.
+\end{answer}
+
+\begin{question}[1]
+The condition \py{len(st) == 0} in a stack represents:
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item Overflow \item Underflow condition
+  \item Peek operation \item Push operation
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+\textbf{(b)}. An empty stack is the \textbf{underflow} condition --- any
+attempt to \py{pop} or \py{peek} now is an error, so this test must be made
+first.
+\end{answer}
+
+\begin{question}[1]
+What does \py{st[-1]} give for a stack implemented as a list?
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item The bottom element \item The top element
+  \item The size \item An error
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+\textbf{(b) The top element}. This is the \py{peek} operation --- it
+\emph{reads} the top without removing it. It raises an \py{IndexError} if
+the stack is empty, so guard it with an emptiness test.
+\end{answer}
+
+\begin{question}[1]
+Which of these is \textbf{not} a valid stack operation?
+\begin{multicols}{2}
+\begin{enumerate}[label=(\alph*)]
+  \item push \item pop \item peek \item insert in the middle
+\end{enumerate}
+\end{multicols}
+\end{question}
+\begin{answer}
+\textbf{(d)}. A stack is restricted by definition --- every insertion and
+deletion happens at one end only. Inserting in the middle would violate the
+LIFO discipline.
+\end{answer}
+
+\begin{question}[1]
+If the elements 5, 10, 15, 20 are pushed in that order, which element is
+popped first?
+\end{question}
+\begin{answer}
+\textbf{20} --- the last element pushed is the first popped.
+\end{answer}
+
+\begin{question}[1]
+Name the situation when \py{pop()} is attempted on an empty stack, and state
+the exception Python raises.
+\end{question}
+\begin{answer}
+The situation is called \textbf{underflow}. Python raises
+\py{IndexError: pop from empty list}. This is why every well-written
+\py{pop} function begins with an emptiness check.
+\end{answer}
+
+\begin{question}[1]
+In a stack implemented using a list, where is the \emph{top} located?
+\end{question}
+\begin{answer}
+At the \textbf{end (right side) of the list} --- that is, at index $-1$. The
+beginning of the list is the bottom of the stack.
+\end{answer}
+
+\begin{question}[1]
+\noindent Which list methods are used to push an element on a stack and to pop an element from it, when the top is at the end of the list?\par
+\end{question}
+\begin{answer}\sloppy
+\noindent \py{append()} is used for push and \py{pop()} is used for pop. Both work at the end of the list.\par
+\end{answer}
+
+\begin{question}[1]
+Fill in the blank: The operation of inserting an element into a stack is
+called \rule{2cm}{0.4pt} and removing an element is called
+\rule{2cm}{0.4pt}.
+\end{question}
+\begin{answer}
+\textbf{push} and \textbf{pop}.
+\end{answer}
+
+\begin{question}[1]
+Give any two real-life examples of a stack.
+\end{question}
+\begin{answer}
+A pile of plates in a cafeteria (the last plate placed on top is taken
+first); a stack of books; the \emph{undo} feature of a text editor; the
+browser's \emph{back} button; bangles on a wrist. (Any two.)
+\end{answer}
+
+\newpage
+\chapter{Section B --- Short Answer (2 marks)}
+
+\begin{question}[2]
+What is a stack? Why is it called a LIFO structure?
+\end{question}
+\begin{answer}
+A stack is a linear data structure in which insertion and deletion are
+permitted at \textbf{one end only}, called the \emph{top}.
+
+It is called LIFO because the element inserted \textbf{last} is necessarily
+the one removed \textbf{first} --- no other element can be reached until
+those above it have been removed.
+\end{answer}
+
+\begin{question}[2]
+\noindent Differentiate between the push and pop operations of a stack.\par
+\end{question}
+\begin{answer}\sloppy
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.44\linewidth}>{\raggedright\arraybackslash}p{0.49\linewidth}}
+\toprule
+\textbf{Push} & \textbf{Pop}\\
+\midrule
+Adds an element at the top of the stack. & Removes the element at the top of the stack.\\
+Uses \py{st.append(x)} for a list. & Uses \py{st.pop()} for a list.\\
+The size of the stack increases by 1. & The size of the stack decreases by 1.\\
+The element to be added must be given. & The stack must be checked for underflow first.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent {\small\textbf{Marks:} 1 mark for each correct difference. Any two.}\par
+\end{answer}
+
+\begin{question}[2]
+What are overflow and underflow in a stack?
+\end{question}
+\begin{answer}
+\textbf{Overflow} occurs when an element is pushed onto a stack that is
+already full. In a Python list-based stack this does not normally arise,
+because a list grows dynamically --- it would occur only if a maximum size
+were imposed by the programmer.
+
+\textbf{Underflow} occurs when \py{pop} or \py{peek} is attempted on an
+\textbf{empty} stack. This does arise in Python and raises an
+\py{IndexError}, so it must be guarded against.
+\end{answer}
+
+\begin{question}[2]
+Write a function \py{push(st, item)} to insert an element into a stack, and
+\py{pop(st)} to remove one, handling underflow.
+\end{question}
+\begin{answer}
+\begin{code}
+def push(st, item):
+    st.append(item)              # top is the end of the list
+
+def pop(st):
+    if len(st) == 0:             # underflow check FIRST
+        return "Underflow"
+    else:
+        return st.pop()
+\end{code}
+Note that \py{push} needs no overflow check --- a Python list grows as
+required --- but \py{pop} must \emph{always} test for emptiness before
+removing.
+\end{answer}
+
+\begin{question}[2]
+Write functions \py{peek(st)} and \py{isEmpty(st)} for a list-based stack.
+\end{question}
+\begin{answer}
+\begin{code}
+def isEmpty(st):
+    return len(st) == 0          # returns True or False
+
+def peek(st):
+    if isEmpty(st):
+        return "Underflow"
+    else:
+        return st[-1]            # top element, NOT removed
+\end{code}
+\begin{pyout}
+>>> s = []
+>>> peek(s)
+'Underflow'
+>>> s.append(10); s.append(20); s.append(30)
+>>> peek(s), len(s)
+(30, 3)
+\end{pyout}
+The key difference from \py{pop} is that \py{peek} leaves the stack
+unchanged --- the length is still 3 afterwards.
+\end{answer}
+
+\begin{question}[2]
+Why is \py{append()} preferred over \py{insert(0, item)} for the \py{push}
+operation?
+\end{question}
+\begin{answer}
+Two reasons:
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{Correctness of convention.} \py{append()} puts the new
+        element at the end, which is the top. Using \py{insert} at index 0
+        would put it at the beginning, making the \emph{bottom} of the list
+        the top of the stack --- workable, but then \py{pop()} must take an
+        index argument, and the code stops matching the textbook.
+  \item \textbf{Efficiency.} \py{append()} is O(1). \py{insert(0,item)}
+        shifts every existing element one place to the right, making it
+        O(n).
+\end{enumerate}
+\end{answer}
+
+\begin{question}[2]
+Give any two applications of a stack in computer science.
+\end{question}
+\begin{answer}
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{Function call management} --- the system stack stores return
+        addresses and local variables, which is what makes recursion work.
+  \item \textbf{Undo/redo} in editors, and the \emph{back} button in
+        browsers.
+  \item \textbf{Expression handling} --- conversion between infix, prefix
+        and postfix notation, and evaluation of postfix expressions.
+  \item \textbf{Checking balanced parentheses} in an expression or program.
+  \item \textbf{Reversing} a string or a list.
+\end{enumerate}
+(Any two.)
+\end{answer}
+
+\begin{question}[2]
+A stack \py{S} contains \py{[3, 7, 11, 15]}. Write the statements to
+(a) push 19, (b) remove the top element, (c) display the new top.
+\end{question}
+\begin{answer}
+\begin{code}
+S.append(19)        # (a)  S is now [3, 7, 11, 15, 19]
+S.pop()             # (b)  removes 19; S is [3, 7, 11, 15]
+print(S[-1])        # (c)  displays 15
+\end{code}
+\end{answer}
+\newpage
+\chapter{Section C --- Predict the Output}
+
+\begin{question}[2]
+Predict the output:
+\begin{code}
+st = []
+st.append(10)
+st.append(20)
+print(st.pop())
+st.append(30)
+st.append(40)
+print(st.pop())
+print(st)
+print(len(st))
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+20
+40
+[10, 30]
+2
+\end{pyout}
+\textbf{Trace.} After the two pushes the stack is \py{[10, 20]}; \py{pop()}
+removes the top, \py{20}. Two more pushes give \py{[10, 30, 40]}, and the
+next \py{pop()} removes \py{40}. What remains is \py{[10, 30]} --- note that
+\py{30} sits above \py{10}, so \py{30} is now the top.
+\end{answer}
+
+\begin{question}[2]
+Predict the output:
+\begin{code}
+S = []
+for i in range(1, 6):
+    S.append(i * i)
+print(S)
+print(S[-1], S[0])
+S.pop()
+S.pop()
+print(S)
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+[1, 4, 9, 16, 25]
+25 1
+[1, 4, 9]
+\end{pyout}
+\py{S[-1]} is the \textbf{top} (25, pushed last) and \py{S[0]} is the
+\textbf{bottom} (1, pushed first). The two \py{pop()} calls remove 25 and
+then 16.
+\end{answer}
+
+\begin{question}[2]
+Predict the output and name the error:
+\begin{code}
+st = [5]
+print(st.pop())
+print(st.pop())
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+5
+IndexError: pop from empty list
+\end{pyout}
+The first \py{pop()} succeeds and empties the stack. The second attempts to
+pop from an empty stack --- the \textbf{underflow} condition --- and Python
+raises an \py{IndexError}. The correct way is to test \py{if len(st) == 0}
+before popping.
+\end{answer}
+
+\begin{question}[3]
+Predict the output:
+\begin{code}
+def Operate(st, L):
+    for x in L:
+        if x % 2 == 0:
+            st.append(x)
+        else:
+            if len(st) > 0:
+                st.pop()
+    return st
+
+s = []
+print(Operate(s, [2, 3, 4, 6, 7, 9, 8]))
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+[8]
+\end{pyout}
+\textbf{Trace.}
+\begin{center}
+\small
+\begin{tabular}{@{}ccl@{}}
+\toprule
+\py{x} & \textbf{Action} & \textbf{Stack after}\\
+\midrule
+2 & even $\rightarrow$ push & \py{[2]}\\
+3 & odd  $\rightarrow$ pop  & \py{[]}\\
+4 & even $\rightarrow$ push & \py{[4]}\\
+6 & even $\rightarrow$ push & \py{[4, 6]}\\
+7 & odd  $\rightarrow$ pop  & \py{[4]}\\
+9 & odd  $\rightarrow$ pop  & \py{[]}\\
+8 & even $\rightarrow$ push & \py{[8]}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The final answer is \py{[8]}. Two points are being tested here: the stack
+is emptied twice along the way, and the guard \py{if len(st) > 0} is what
+prevents an \py{IndexError} --- without it, an odd number arriving at an
+empty stack would crash the program.
+\end{answer}
+
+\begin{question}[2]
+What will be the contents of the stack after the following operations?
+\begin{code}
+st = []
+for ch in "STACK":
+    st.append(ch)
+st.pop()
+st.pop()
+print(st)
+print("".join(st))
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+['S', 'T', 'A']
+STA
+\end{pyout}
+The five characters are pushed in order, giving
+\py{['S','T','A','C','K']}. The two \py{pop()} calls remove \py{'K'} and
+then \py{'C'}, since they were pushed last.
+\end{answer}
+
+\begin{question}[3]
+Predict the output:
+\begin{code}
+st = []
+D = {'A': 10, 'B': 25, 'C': 8, 'D': 30}
+for k in D:
+    if D[k] > 9:
+        st.append(k)
+print(st)
+while len(st) > 0:
+    print(st.pop(), end="*")
+print()
+\end{code}
+\end{question}
+\begin{answer}
+\begin{pyout}
+['A', 'B', 'D']
+D*B*A*
+\end{pyout}
+Only the keys whose values exceed 9 are pushed --- \py{'C'} has value 8 and
+is skipped. Popping then reverses the insertion order, which is why the
+output reads \py{D*B*A*}.
+
+\textbf{Note.} Since Python 3.7 a dictionary preserves insertion order, so
+the traversal order is \py{A, B, C, D} and the answer is deterministic.
+\end{answer}
+\newpage
+\chapter{Section D --- The 3-Mark Board Programs}
+
+\noindent
+This is the section that matters most. Every question below follows the same
+five-step template printed at the front of this book; only the
+\emph{condition} changes. Work through three or four of them and the pattern
+becomes automatic.
+
+\begin{question}[3]
+Write a function \py{PUSH(Arr)}, where \py{Arr} is a list of numbers, to
+push all numbers divisible by 5 into a stack. Display the stack if it has at
+least one element, otherwise display the message \emph{``Empty Stack''}.
+\end{question}
+\begin{answer}
+\begin{code}
+def PUSH(Arr):
+    st = []
+    for x in Arr:
+        if x % 5 == 0:
+            st.append(x)
+    if len(st) == 0:
+        print("Empty Stack")
+    else:
+        print(st)
+\end{code}
+\begin{pyout}
+>>> PUSH([10, 6, 14, 15, 21, 25, 30])
+[10, 15, 25, 30]
+>>> PUSH([1, 2, 3])
+Empty Stack
+\end{pyout}
+\textbf{Note.} This is the exact wording the board has used more than once.
+The final \py{if len(st) == 0} check is worth a mark on its own --- do not
+omit it even when the question seems to be only about pushing.
+\end{answer}
+
+\begin{question}[3]
+Write a function \py{PushOdd(N)} to push all odd numbers from the list
+\py{N} onto a stack, and a function \py{PopAll(st)} to pop and display every
+element until the stack is empty, then display \emph{``Stack Empty''}.
+\end{question}
+\begin{answer}
+\begin{code}
+def PushOdd(N):
+    st = []
+    for x in N:
+        if x % 2 != 0:
+            st.append(x)
+    return st
+
+def PopAll(st):
+    while len(st) > 0:
+        print(st.pop(), end=" ")
+    print()
+    print("Stack Empty")
+\end{code}
+\begin{pyout}
+>>> s = PushOdd([12, 7, 5, 20, 9, 4, 11])
+>>> print(s)
+[7, 5, 9, 11]
+>>> PopAll(s)
+11 9 5 7 
+Stack Empty
+\end{pyout}
+\textbf{Note.} The popped order is the \emph{reverse} of the pushed order.
+Marks are frequently lost by printing \py{7 5 9 11}; read the direction
+carefully.
+\end{answer}
+
+\begin{question}[3]
+A dictionary \py{D} stores student names as keys and their marks as values.
+Write a function \py{PUSH(D)} to push the names of all students who scored
+more than 75 onto a stack, and display the stack.
+\end{question}
+\begin{answer}
+\begin{code}
+def PUSH(D):
+    st = []
+    for k in D:
+        if D[k] > 75:
+            st.append(k)
+    if len(st) == 0:
+        print("Empty Stack")
+    else:
+        print(st)
+    return st
+\end{code}
+\begin{pyout}
+>>> D = {'Aarav': 78, 'Diya': 92, 'Kabir': 65, 'Meera': 88}
+>>> s = PUSH(D)
+['Aarav', 'Diya', 'Meera']
+\end{pyout}
+\textbf{Note.} \py{for k in D} traverses the \textbf{keys}. The name is the
+key and the marks are the value, so the test is on \py{D[k]} but the thing
+pushed is \py{k}. Mixing these up is the commonest error in dictionary
+versions of this question.
+\end{answer}
+
+\begin{question}[3]
+A list \py{L} contains employee records as tuples of the form
+\py{(name, salary)}. Write a function \py{PushEmp(L)} to push the names of
+all employees earning more than \py{50000} onto a stack, and display the top
+element.
+\end{question}
+\begin{answer}
+\begin{code}
+def PushEmp(L):
+    st = []
+    for rec in L:
+        if rec[1] > 50000:        # rec[1] is the salary
+            st.append(rec[0])     # rec[0] is the name
+    return st
+\end{code}
+\begin{pyout}
+>>> L = [("Rahul",45000), ("Sneha",72000), ("Amit",51000), ("Priya",38000)]
+>>> s = PushEmp(L)
+>>> print(s)
+['Sneha', 'Amit']
+>>> print("Top:", s[-1])
+Top: Amit
+\end{pyout}
+\textbf{Note.} Unpacking is neater and reads better in an examination:
+\py{for name, sal in L:} then \py{if sal > 50000: st.append(name)}.
+\end{answer}
+
+\begin{question}[3]
+Write a function \py{PushVowels(txt)} that pushes every vowel of the string
+\py{txt} onto a stack and returns it. Display the stack and the number of
+vowels.
+\end{question}
+\begin{answer}
+\begin{code}
+def PushVowels(txt):
+    st = []
+    for ch in txt:
+        if ch.lower() in 'aeiou':
+            st.append(ch)
+    return st
+\end{code}
+\begin{pyout}
+>>> s = PushVowels("Computer Science")
+>>> print(s, len(s))
+['o', 'u', 'e', 'i', 'e', 'e'] 6
+\end{pyout}
+\textbf{Note.} Applying \py{lower()} to the \emph{character} makes the test
+case-insensitive in one comparison, while the \emph{original} character is
+what gets pushed --- so an uppercase vowel is stored as uppercase.
+\end{answer}
+
+\begin{question}[3]
+Write a function \py{PushLong(sent)} to push all words of length greater
+than 5 from the sentence \py{sent} onto a stack, then pop and display them.
+\end{question}
+\begin{answer}
+\begin{code}
+def PushLong(sent):
+    st = []
+    for w in sent.split():
+        if len(w) > 5:
+            st.append(w)
+    return st
+\end{code}
+\begin{pyout}
+>>> st = PushLong("Data structures are important for board examination")
+>>> print(st)
+['structures', 'important', 'examination']
+>>> while len(st) > 0:
+...     print(st.pop(), end=" ")
+examination important structures 
+\end{pyout}
+\end{answer}
+
+\begin{question}[3]
+A dictionary \py{D} stores city names and their populations. Write a
+function \py{PushCity(D)} to push the names of all cities with a population
+of more than one million onto a stack.
+\end{question}
+\begin{answer}
+\begin{code}
+def PushCity(D):
+    st = []
+    for city in D:
+        if D[city] > 1000000:
+            st.append(city)
+    return st
+\end{code}
+\begin{pyout}
+>>> D = {'Kolkata':4496694, 'Howrah':1072161,
+...      'Durgapur':566937, 'Asansol':563917}
+>>> s = PushCity(D)
+>>> print(s)
+['Kolkata', 'Howrah']
+>>> print("Popped:", s.pop())
+Popped: Howrah
+>>> print("Remaining:", s)
+Remaining: ['Kolkata']
+\end{pyout}
+\end{answer}
+
+\begin{question}[3]
+Write a function \py{Push7(L)} to push all numbers from the list \py{L} that
+end with the digit 7, and display the stack, or \emph{``Empty Stack''} if
+none qualify.
+\end{question}
+\begin{answer}
+\begin{code}
+def Push7(L):
+    st = []
+    for n in L:
+        if n % 10 == 7:
+            st.append(n)
+    if st == []:
+        print("Empty Stack")
+    else:
+        print(st)
+    return st
+\end{code}
+\begin{pyout}
+>>> s = Push7([17, 23, 47, 50, 7, 64])
+[17, 47, 7]
+>>> s = Push7([1, 2, 3])
+Empty Stack
+\end{pyout}
+\textbf{Note.} ``Ends with 7'' is tested as \py{n \% 10 == 7}. Note also
+that \py{if st == []} and \py{if len(st) == 0} are equally acceptable.
+\end{answer}
+
+\begin{question}[3]
+A list \py{books} contains records as tuples \py{(code, title, price)}.
+Write a function \py{PushBooks(books)} to push the titles of all books
+costing more than 500 onto a stack, then pop and display them, ending with
+\emph{``Stack Empty''}.
+\end{question}
+\begin{answer}
+\begin{code}
+def PushBooks(books):
+    st = []
+    for b in books:
+        if b[2] > 500:            # b[2] is the price
+            st.append(b[1])       # b[1] is the title
+    while len(st) > 0:
+        print(st.pop())
+    print("Stack Empty")
+\end{code}
+\begin{pyout}
+>>> books = [(101,"Python Basics",450),
+...          (102,"Data Structures",720),
+...          (103,"DBMS",650),
+...          (104,"Networking",380)]
+>>> PushBooks(books)
+DBMS
+Data Structures
+Stack Empty
+\end{pyout}
+\end{answer}
+
+\begin{question}[3]
+Write a function \py{Info(st)} that returns the number of elements in a
+stack and their sum, \textbf{without destroying the stack}.
+\end{question}
+\begin{answer}
+\begin{code}
+def Info(st):
+    total = 0
+    for x in st:                 # traverse; do NOT pop
+        total += x
+    return len(st), total
+\end{code}
+\begin{pyout}
+>>> s = [12, 8, 30, 5]
+>>> print(Info(s))
+(4, 55)
+>>> print("stack unchanged:", s)
+stack unchanged: [12, 8, 30, 5]
+\end{pyout}
+\textbf{Note.} A \py{for} loop \emph{reads} the list without modifying it.
+Using \py{while len(st) > 0: st.pop()} would give the same totals but leave
+the stack empty --- which the question forbids. Read whether the question
+says ``display'' (popping is fine) or ``without destroying'' (it is not).
+\end{answer}
+
+\begin{question}[3]
+Write a function \py{PushNeg(L)} that pushes all negative numbers of a list
+onto a stack, and then displays the stack contents \textbf{from top to
+bottom} without emptying it.
+\end{question}
+\begin{answer}
+\begin{code}
+def PushNeg(L):
+    st = []
+    for x in L:
+        if x < 0:
+            st.append(x)
+    if len(st) == 0:
+        print("Empty Stack")
+    else:
+        for i in range(len(st) - 1, -1, -1):   # top to bottom
+            print(st[i], end=" ")
+        print()
+    return st
+\end{code}
+\begin{pyout}
+>>> s = PushNeg([4, -7, 0, 9, -2, -5])
+-5 -2 -7 
+\end{pyout}
+\textbf{Note.} To show a stack top-first without destroying it, loop
+\emph{backwards} over the indices. \py{range(len(st)-1, -1, -1)} visits the
+last index down to 0.
+\end{answer}
+\newpage
+\chapter{Section E --- Application Programs (4--5 marks)}
+
+\begin{question}[4]
+Write a program using a stack to reverse a string entered by the user.
+\end{question}
+\begin{answer}
+\begin{code}
+def Reverse(txt):
+    st = []
+    for ch in txt:               # push every character
+        st.append(ch)
+    rev = ""
+    while len(st) > 0:           # pop them back - order reverses
+        rev += st.pop()
+    return rev
+\end{code}
+\begin{pyout}
+>>> print(Reverse("PYTHON"))
+NOHTYP
+>>> print(Reverse("stack"))
+kcats
+\end{pyout}
+In the main program, read the string from the user and call the function:
+\begin{code}
+txt = input("Enter a string: ")
+print("Reversed:", Reverse(txt))
+\end{code}
+\textbf{Why a stack works here.} The LIFO property \emph{is} reversal: the
+first character pushed is the last popped. This is the standard
+demonstration of why the structure is useful, and a favourite 4-mark
+question.
+\end{answer}
+
+\begin{question}[5]
+Write a program using a stack to check whether the brackets in an expression
+are balanced.
+\end{question}
+\begin{answer}
+\begin{code}
+def checkBalanced(expr):
+    st = []
+    pairs = {')': '(', ']': '[', '}': '{'}
+
+    for ch in expr:
+        if ch in "([{":
+            st.append(ch)                 # opening -> push
+        elif ch in ")]}":
+            if len(st) == 0:              # nothing to match
+                return False
+            if st.pop() != pairs[ch]:     # wrong kind of bracket
+                return False
+    return len(st) == 0                   # leftovers => unbalanced
+\end{code}
+\begin{pyout}
+>>> for e in ["(a+b)*[c-d]", "((a+b)", "{[()]}", "(]"]:
+...     print(e, "->", checkBalanced(e))
+(a+b)*[c-d] -> True
+((a+b) -> False
+{[()]} -> True
+(] -> False
+\end{pyout}
+\textbf{Three conditions must all be checked}, and each carries a mark:
+\begin{enumerate}[label=(\arabic*)]
+  \item a closing bracket arriving when the stack is \textbf{empty} ---
+        as in \py{"a+b)"};
+  \item a closing bracket that does not \textbf{match} the popped opening
+        one --- as in \py{"(]"};
+  \item the stack not being \textbf{empty at the end} --- as in
+        \py{"((a+b)"}, where one \py{(} is never closed.
+\end{enumerate}
+Answers that test only condition (3) are the usual half-marks response.
+\end{answer}
+
+\begin{question}[4]
+Write a program using a stack to convert a decimal number into its binary
+equivalent.
+\end{question}
+\begin{answer}
+\begin{code}
+def toBinary(n):
+    if n == 0:
+        return "0"
+    st = []
+    while n > 0:
+        st.append(n % 2)         # push the remainders
+        n = n // 2
+    b = ""
+    while len(st) > 0:
+        b += str(st.pop())       # pop them in reverse order
+    return b
+\end{code}
+\begin{pyout}
+>>> for n in [10, 25, 7]:
+...     print(n, "->", toBinary(n))
+10 -> 1010
+25 -> 11001
+7 -> 111
+\end{pyout}
+\textbf{Why a stack is the natural tool.} Repeated division produces the
+binary digits in \emph{reverse} order --- least significant first. A stack
+reverses them for free. The special case \py{n == 0} must be handled
+separately, or the loop never runs and an empty string is returned.
+\end{answer}
+
+\begin{question}[5]
+A stack \py{S} stores the numbers entered by a user. Write functions to
+(a) push a number, (b) pop a number with an underflow check, (c) display all
+elements from top to bottom, and (d) display the total and average of the
+elements.
+\end{question}
+\begin{answer}
+\begin{code}
+def push(S, item):
+    S.append(item)
+
+def pop(S):
+    if len(S) == 0:
+        return "Underflow"
+    return S.pop()
+
+def display(S):
+    if len(S) == 0:
+        print("Stack Empty")
+        return
+    print("Top to bottom:", end=" ")
+    for i in range(len(S) - 1, -1, -1):
+        print(S[i], end=" ")
+    print()
+
+def stats(S):
+    if len(S) == 0:
+        print("Stack Empty")
+        return
+    total = sum(S)
+    print("Total   =", total)
+    print("Average =", round(total / len(S), 2))
+\end{code}
+\begin{pyout}
+>>> S = []
+>>> for x in [12, 8, 30, 5]:
+...     push(S, x)
+>>> display(S)
+Top to bottom: 5 30 8 12 
+>>> stats(S)
+Total   = 55
+Average = 13.75
+>>> print(pop(S))
+5
+>>> print(pop([]))
+Underflow
+\end{pyout}
+\end{answer}
+
+\begin{question}[5]
+\textbf{Case study.} A shop maintains its daily sales as a list of tuples
+\py{(bill\_no, customer, amount)}. Write functions to
+(a) push onto a stack the bill numbers of all bills above 2000,
+(b) display how many such bills there are, and
+(c) pop and display them one by one until the stack is empty.
+\end{question}
+\begin{answer}
+\begin{code}
+def PushBills(sales):
+    st = []
+    for bill, cust, amt in sales:      # tuple unpacking
+        if amt > 2000:
+            st.append(bill)
+    return st
+
+def CountBills(st):
+    print("Number of high-value bills:", len(st))
+
+def PopBills(st):
+    if len(st) == 0:
+        print("Stack Empty")
+        return
+    while len(st) > 0:
+        print("Bill No:", st.pop())
+    print("Stack Empty")
+\end{code}
+\begin{pyout}
+>>> sales = [(1,"Ravi",1500), (2,"Sita",3200),
+...          (3,"Amit",2500), (4,"Neha",900)]
+>>> st = PushBills(sales)
+>>> print(st)
+[2, 3]
+>>> CountBills(st)
+Number of high-value bills: 2
+>>> PopBills(st)
+Bill No: 3
+Bill No: 2
+Stack Empty
+\end{pyout}
+\textbf{Note.} \py{CountBills} uses \py{len(st)} and leaves the stack
+intact, so \py{PopBills} can still run afterwards. Had it counted by
+popping, the stack would already be empty.
+\end{answer}
+
+\begin{question}[4]
+Write a function that, given a stack of numbers, removes the top two
+elements and returns their sum, with proper checks.
+\end{question}
+\begin{answer}
+\begin{code}
+def SumTopTwo(st):
+    if len(st) < 2:
+        return "Not enough elements"
+    a = st.pop()
+    b = st.pop()
+    return a + b
+\end{code}
+\begin{pyout}
+>>> s = [10, 20, 30, 40]
+>>> print(SumTopTwo(s))
+70
+>>> print(s)
+[10, 20]
+>>> print(SumTopTwo([5]))
+Not enough elements
+\end{pyout}
+\textbf{Note.} The check must be \py{len(st) < 2}, not \py{len(st) == 0} ---
+a stack holding exactly one element would pass an emptiness test and then
+crash on the second \py{pop()}.
+\end{answer}
+
+\newpage
+
+%=====================================================================
+\chapter{Board Paper Pattern --- CBSE Sample Paper 2026--27}
+\begin{scopebox}{How to use this section}
+These questions are \textbf{new}, written in the same format, marks and difficulty as the questions of the official \textbf{CBSE Sample Question Paper 2026--27} (Computer Science, 083) that test this chapter. None is copied from that paper. Every output shown was produced by running the code. After practising them, attempt the official paper and check it against CBSE's marking scheme:\\
+\url{https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/ComputerScience-SQP.pdf}\\ (marking scheme on the same site, cbseacademic.nic.in).
+\end{scopebox}
+\begin{center}\small\begin{tabular}{@{}clp{0.7\linewidth}@{}}\toprule
+\textbf{SQP Q} & \textbf{Marks} & \textbf{What that question asks for}\\\midrule
+30 & 3 & Stack of tuples: push the items meeting a condition, pop and display until empty, with a message when the stack is empty\\
+\bottomrule\end{tabular}\end{center}
+\begin{question}[3]
+\textit{\small (Pattern of SQP Q30)}\par\noindent
+A list \py{items} holds tuples (name, price). Write the functions:
+\begin{enumerate}[label=(\Roman*)]
+\item \py{PushCostly(items, stack)}: push every tuple whose price is more than 500 onto the stack.
+\item \py{PopCostly(stack)}: pop and display the tuples one by one, and display ``Stack is empty'' when nothing is left.
+\end{enumerate}
+\end{question}
+\begin{answer}\sloppy
+\begin{code}
+def PushCostly(items, stack):
+    for name, price in items:
+        if price > 500:
+            stack.append((name, price))
+
+def PopCostly(stack):
+    while stack:
+        print(stack.pop())
+    print('Stack is empty')
+
+items = [('Bag', 650), ('Pen', 40), ('Lamp', 899), ('Mug', 250), ('Shoes', 1200)]
+S = []
+PushCostly(items, S)
+PopCostly(S)
+\end{code}
+\begin{pyout}
+('Shoes', 1200)
+('Lamp', 899)
+('Bag', 650)
+Stack is empty
+\end{pyout}
+The tuples come out in the reverse of the order in which they were pushed.
+\end{answer}
+
+\begin{question}[3]
+\textit{\small (Pattern of SQP Q30)}\par\noindent
+A list \py{records} holds tuples (roll, name, marks). Write:
+\begin{enumerate}[label=(\Roman*)]
+\item \py{PushToppers(records, stack)}: push (roll, name) of every student with marks 90 or more.
+\item \py{PopToppers(stack)}: pop and display all elements; if the stack is empty to begin with, display ``Underflow''.
+\end{enumerate}
+\end{question}
+\begin{answer}\sloppy
+\begin{code}
+def PushToppers(records, stack):
+    for roll, name, marks in records:
+        if marks >= 90:
+            stack.append((roll, name))
+
+def PopToppers(stack):
+    if not stack:
+        print('Underflow')
+        return
+    while stack:
+        roll, name = stack.pop()
+        print(roll, name)
+
+R = [(1, 'Aarav', 92), (2, 'Diya', 78), (4, 'Meera', 95), (5, 'Rohan', 88)]
+T = []
+PushToppers(R, T)
+PopToppers(T)
+PopToppers(T)
+\end{code}
+\begin{pyout}
+4 Meera
+1 Aarav
+Underflow
+\end{pyout}
+The second call finds the stack empty and prints \py{Underflow}.
+\end{answer}
+
+\needspace{8\baselineskip}
+\begin{question}[3]
+\textit{\small (Pattern of SQP Q30)}\par\noindent
+\noindent A dictionary \py{Stock} contains item names as keys and quantities as values. Write the following user-defined functions in Python:\par
+\noindent (I) \py{PushLow(Stock, S)}: push the names of the items whose quantity is less than 20 on the stack \py{S}.\par
+\noindent (II) \py{PopAll(S)}: pop the names one by one from the stack and display them. When the stack has no more elements, display \py{Stack Empty}.\par
+\noindent For \py{Stock = \{\textquotedbl{}Pen\textquotedbl{}: 45, \textquotedbl{}Glue\textquotedbl{}: 12, \textquotedbl{}Ruler\textquotedbl{}: 20, \textquotedbl{}Chalk\textquotedbl{}: 8\}} the output should be:\par
+\begin{pyout}
+Chalk
+Glue
+Stack Empty
+\end{pyout}
+\end{question}
+\begin{answer}\sloppy
+\begin{code}
+def PushLow(Stock, S):
+    for name in Stock:
+        if Stock[name] < 20:
+            S.append(name)
+
+def PopAll(S):
+    while S != []:
+        print(S.pop())
+    print("Stack Empty")
+
+Stock = {"Pen": 45, "Glue": 12, "Ruler": 20, "Chalk": 8}
+S = []
+PushLow(Stock, S)
+PopAll(S)
+\end{code}
+\begin{pyout}
+Chalk
+Glue
+Stack Empty
+\end{pyout}
+\noindent A quantity of exactly 20 is not less than 20, so Ruler is not pushed.\par
+\noindent {\small\textbf{Marks:} PushLow: loop and condition 1, push ½. PopAll: loop and pop 1, message ½.}\par
+\end{answer}
+
+\needspace{8\baselineskip}
+\begin{question}[2]
+\noindent Predict the output of the following code:\par
+\begin{code}
+S = []
+for x in [12, 7, 5, 18, 9]:
+    if x % 2 == 0:
+        S.append(x)
+    elif len(S) > 0:
+        S[-1] = S[-1] + x
+print(S)
+print(S.pop(), len(S))
+\end{code}
+\end{question}
+\begin{answer}\sloppy
+\begin{pyout}
+[24, 27]
+27 1
+\end{pyout}
+\noindent 12 is pushed. 7 and 5 are added to the top, which becomes 24. 18 is pushed, and 9 is added to it.\par
+\noindent {\small\textbf{Marks:} 1 mark for each correct line of output.}\par
+\end{answer}
+
+
+\newpage
+\chapter{Appendix --- Quick Revision}
+
+\section{A.1 \ The five-step template}
+\begin{code}
+def PUSH(collection):
+    st = []                        # 1. empty stack
+    for item in collection:        # 2. traverse
+        if <condition>:            # 3. test
+            st.append(item)        # 4. push
+    if len(st) == 0:               # 5. the compulsory empty check
+        print("Empty Stack")
+    else:
+        print(st)
+\end{code}
+Only line 3 changes between questions. Memorise the other four.
+
+\section{A.2 \ Conditions the board has used}
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Question says} & \textbf{Condition to write}\\
+\midrule
+divisible by 5            & \py{x \% 5 == 0}\\
+odd / even                & \py{x \% 2 != 0} \ / \ \py{x \% 2 == 0}\\
+ends with the digit 7     & \py{x \% 10 == 7}\\
+a negative number         & \py{x < 0}\\
+marks above 75 (dict)     & \py{D[k] > 75}, push \py{k}\\
+salary above 50000 (tuple)& \py{rec[1] > 50000}, push \py{rec[0]}\\
+word longer than 5        & \py{len(w) > 5}\\
+a vowel                   & \py{ch.lower() in 'aeiou'}\\
+a palindrome number       & \py{str(x) == str(x)[::-1]}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{A.3 \ Operations at a glance}
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Operation} & \textbf{Python} & \textbf{Returns} & \textbf{Time}\\
+\midrule
+push     & \py{st.append(x)}   & \py{None}       & O(1)\\
+pop      & \py{st.pop()}       & the top element & O(1)\\
+peek/top & \py{st[-1]}         & the top element & O(1)\\
+isEmpty  & \py{len(st) == 0}   & \py{True}/\py{False} & O(1)\\
+size     & \py{len(st)}        & an integer      & O(1)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{A.4 \ Ten mistakes that cost marks}
+\begin{enumerate}[label=\arabic*.]
+  \item Omitting the final \py{if len(st) == 0: print("Empty Stack")} ---
+        the question asks for it explicitly and it carries a mark.
+  \item Using \py{insert(0, x)} for push and \py{pop(0)} for pop. It
+        ``works'' but inverts the convention and is O(n).
+  \item Popping without an underflow check, giving
+        \py{IndexError: pop from empty list}.
+  \item Printing the pushed order when the question asks for the popped
+        order (or the reverse).
+  \item In dictionary questions, pushing the value when the name (the key)
+        was wanted.
+  \item In tuple-record questions, using the wrong index --- pushing
+        \py{rec[1]} instead of \py{rec[0]}.
+  \item Destroying the stack by popping when the question said ``without
+        removing'' or ``display the stack''.
+  \item Writing \py{st.pop(-1)} or \py{st.pop(len(st)-1)} --- correct but
+        needlessly complicated; plain \py{st.pop()} is expected.
+  \item Confusing \py{peek} with \py{pop} --- \py{peek} must leave the size
+        unchanged.
+  \item Forgetting to \py{return} the stack from a function when the next
+        part of the question needs it.
+\end{enumerate}
+
+\section{A.5 \ How to attempt the 3-mark question in the exam}
+\begin{enumerate}[label=\arabic*.]
+  \item Read the \textbf{collection type} first --- list of numbers, list of
+        tuples, or dictionary. That decides how you traverse.
+  \item Read what must be \textbf{pushed} --- the whole item, or one field
+        of it.
+  \item Read the \textbf{condition}.
+  \item Read whether the output is the \textbf{stack} or the \textbf{popped
+        sequence}.
+  \item Write the template, fill in the three blanks, and add the empty
+        check.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,17 @@
+[
+  {
+    "book_id": "functions-q41",
+    "existing": "python_Function_questions.html#q-fnq-88",
+    "similarity": 0.93
+  },
+  {
+    "book_id": "networks-q40",
+    "existing": "python_network.html#q-net-264",
+    "similarity": 0.967
+  },
+  {
+    "book_id": "exceptions-q46",
+    "existing": "board_exceptions.html#q-bex-54",
+    "similarity": 0.974
+  }
+]

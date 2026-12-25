@@ -1,0 +1,155 @@
+<section>
+                    <h2>5. Strings and String Methods</h2>
+                    <div>
+                        <p>In Python, a string is an <strong>immutable sequence of characters</strong>. This means it behaves much like a tuple—it&#x27;s ordered, you can access its characters using indexing and slicing, but you cannot change it in place.</p>
+                        <h3>String Traversal and Operations</h3>
+                        <p>You can process a string character-by-character using a <code>for</code> loop (traversal). You can also use <code>+</code> for concatenation and <code>*</code> for repetition.</p>
+<pre><code>my_word = &quot;Python&quot;
+print(my_word[0])   # Output: P
+# my_word[0] = &#x27;J&#x27;  # This will raise a TypeError</code></pre>
+                        <h3>The Foundation: String Indexing</h3>
+                        <p>Before you can slice a string, you need to understand how each character in the string is indexed. Python supports two types of indexing for its sequences.</p>
+                        <h4>1. Forward (Positive) Indexing</h4>
+                        <p>Forward indexing starts from the beginning of the string. The first character has an index of 0, the second has an index of 1, and so on.</p>
+<pre><code>s = &quot;Python&quot;
+# P y t h o n
+# 0 1 2 3 4 5
+print(s[0]) # Output: P
+print(s[3]) # Output: h</code></pre>
+                        <h4>2. Backward (Negative) Indexing</h4>
+                        <p>Backward indexing starts from the end of the string. The last character has an index of -1, the second to last has an index of -2, and so on. This is particularly useful when you want to access characters at the end of a string without knowing its length.</p>
+<pre><code>s = &quot;Python&quot;
+# P  y  t  h  o  n
+# -6 -5 -4 -3 -2 -1
+print(s[-1]) # Output: n
+print(s[-6]) # Output: P</code></pre>
+                        <h3>The Slicing Syntax: [start:stop:step]</h3>
+                        <p>Slicing allows you to extract a substring. The full syntax is <code>[start:stop:step]</code>.</p>
+                        <ul>
+                            <li><strong>start:</strong> The index where the slice begins (inclusive). If omitted, it defaults to the beginning of the string (0).</li>
+                            <li><strong>stop:</strong> The index where the slice ends (exclusive). The slice goes up to, but does not include, this index. If omitted, it defaults to the end of the string.</li>
+                            <li><strong>step:</strong> The amount of &quot;step&quot; between characters. If omitted, it defaults to 1.</li>
+                        </ul>
+                        <h4>Basic Slicing (start and stop)</h4>
+                        <p>This is the most common form of slicing.</p>
+<pre><code>s = &quot;Programming&quot;
+# P r o g r a m m i n g
+# 0 1 2 3 4 5 6 7 8 9 10
+print(s[2:7]) # Output: &quot;ogram&quot;
+
+# Omitting the start index (from the beginning to index 5)
+print(s[:5]) # Output: &quot;Progr&quot;
+
+# Omitting the stop index (from index 3 to the end)
+print(s[3:]) # Output: &quot;gramming&quot;
+
+# Creating a full copy of the string
+print(s[:]) # Output: &quot;Programming&quot;</code></pre>
+                        <h4>Slicing with a Step</h4>
+                        <p>The step value allows you to skip characters.</p>
+<pre><code>s = &quot;Programming&quot;
+# Get every second character from the beginning to the end
+print(s[::2]) # Output: &quot;Pormig&quot;
+
+# Get every second character from index 1 to index 8
+print(s[1:8:2]) # Output: &quot;rgam&quot;</code></pre>
+                        <h3>Advanced Slicing Techniques</h3>
+                        <h4>Reversing a String</h4>
+                        <p>The most elegant way to reverse a string in Python is by using a negative step.</p>
+<pre><code>s = &quot;Python&quot;
+# A step of -1 means start from the end and move backwards
+print(s[::-1]) # Output: &quot;nohtyP&quot;</code></pre>
+                        <h4>Combining Positive and Negative Indices</h4>
+                        <p>You can mix positive and negative indices for powerful slicing combinations.</p>
+<pre><code>s = &quot;Programming&quot;
+# P  r  o  g  r  a  m  m  i  n  g
+# 0  1  2  3  4  5  6  7  8  9  10
+#-11-10 -9 -8 -7 -6 -5 -4 -3 -2 -1
+
+# Get characters from the 3rd element from the end (-3) up to the end
+print(s[-3:]) # Output: &quot;ing&quot;
+
+# Get characters from the start up to the 3rd element from the end
+print(s[:-3]) # Output: &quot;Programm&quot;
+
+# Get characters from index 2 up to the 3rd from the end
+print(s[2:-3]) # Output: &quot;ogramm&quot;</code></pre>
+                        <h3>Summary</h3>
+                        <ul>
+                            <li><strong>Indexing:</strong> Access a single character with <code>string[index]</code>.</li>
+                            <li><strong>Slicing:</strong> Extract a substring with <code>string[start:stop:step]</code>.</li>
+                            <li><strong>Defaults:</strong> step defaults to 1. For a positive step, omitted bounds span beginning to end; for a negative step they span last item to before the first. Step zero raises ValueError.</li>
+                            <li><strong>Reversing:</strong> With omitted start and stop, a step of -1 reverses the string.</li>
+                        </ul>
+                        <p>Mastering string slicing will make your Python code more efficient, readable, and &quot;Pythonic&quot;.</p>
+                        <h3>Essential String Methods</h3>
+                        <p>Python&#x27;s <code>str</code> class has a rich set of methods for manipulating strings. String methods do not modify the original string. Depending on the method, the result may be a string, integer, Boolean, list or tuple.</p>
+                        <div>
+                           <table>
+                                <thead>
+                                    <tr><th>Method</th><th>What it Does</th><th>Quick Example</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>s.lower()</code></td><td>Converts the string to all lowercase.</td><td><code>&quot;PyThOn&quot;.lower() -&gt; &quot;python&quot;</code></td></tr>
+                                    <tr><td><code>s.upper()</code></td><td>Converts the string to all uppercase.</td><td><code>&quot;PyThOn&quot;.upper() -&gt; &quot;PYTHON&quot;</code></td></tr>
+                                    <tr><td><code>s.capitalize()</code></td><td>Capitalizes the first character and lowercases the remaining characters.</td><td><code>&quot;hello world&quot;.capitalize() -&gt; &quot;Hello world&quot;</code></td></tr>
+                                    <tr><td><code>s.title()</code></td><td>Capitalizes the first character of every word.</td><td><code>&quot;hello world&quot;.title() -&gt; &quot;Hello World&quot;</code></td></tr>
+                                    <tr><td><code>s.strip()</code></td><td>Removes leading and trailing whitespace.</td><td><code>&quot;  hello  &quot;.strip() -&gt; &quot;hello&quot;</code></td></tr>
+                                    <tr><td><code>s.replace(old, new)</code></td><td>Replaces all occurrences of old with new.</td><td><code>&quot;I like cats&quot;.replace(&quot;cats&quot;, &quot;dogs&quot;) -&gt; &quot;I like dogs&quot;</code></td></tr>
+                                    <tr><td><code>s.split(sep)</code></td><td>Splits the string into a list of substrings.</td><td><code>&quot;Hello,World&quot;.split(&quot;,&quot;) -&gt; [&#x27;Hello&#x27;, &#x27;World&#x27;]</code></td></tr>
+                                    <tr><td><code>sep.join(list)</code></td><td>Joins list elements into a single string.</td><td><code>&quot;-&quot;.join([&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;]) -&gt; &quot;a-b-c&quot;</code></td></tr>
+                                    <tr><td><code>s.find(sub)</code></td><td>Returns the index of sub, or -1 if not found.</td><td><code>&quot;hello&quot;.find(&quot;ll&quot;) -&gt; 2</code></td></tr>
+                                    <tr><td><code>s.index(sub)</code></td><td>Same as find(), but raises a ValueError if sub is not found.</td><td><code>&quot;hello&quot;.index(&quot;ll&quot;) -&gt; 2</code></td></tr>
+                                    <tr><td><code>s.count(sub)</code></td><td>Returns the number of times sub appears in the string.</td><td><code>&quot;banana&quot;.count(&quot;na&quot;) -&gt; 2</code></td></tr>
+                                    <tr><td><code>s.isalpha()</code></td><td>Returns True if all characters are letters.</td><td><code>&quot;Python&quot;.isalpha() -&gt; True</code></td></tr>
+                                    <tr><td><code>s.isdigit()</code></td><td>Returns True if all characters are digits.</td><td><code>&quot;123&quot;.isdigit() -&gt; True</code></td></tr>
+                                    <tr><td><code>s.isalnum()</code></td><td>Returns True if all characters are letters or digits.</td><td><code>&quot;Python3&quot;.isalnum() -&gt; True</code></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <h4>Understanding <code>find()</code> vs. <code>index()</code></h4>
+                        <p>Use <code>find()</code> when you are not sure if the substring exists to avoid crashing your program. Use <code>index()</code> when your logic assumes the substring must exist; an error will alert you to logical flaws.</p>
+
+                        
+                        <h3>String Formatting <span>CBSE Class 11</span></h3>
+                        <p>Python provides three ways to embed values inside strings. The <code>%</code> and <code>.format()</code> styles appear in CBSE material (especially in Class 12 Python–MySQL programs); f-strings are beyond the syllabus but are the modern standard:</p>
+                        <div>
+                        <table>
+                            <thead><tr><th>Method</th><th>Syntax</th><th>Notes</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>% formatting</strong><br>(old style)</td><td><code>&quot;Hello %s, you are %d years old&quot; % (name, age)</code></td><td>Uses <code>%s</code> (string), <code>%d</code> (int), <code>%f</code> (float). Older style.</td></tr>
+                                <tr><td><strong>.format()</strong></td><td><code>&quot;Hello {}, you are {} years old&quot;.format(name, age)</code></td><td>Positional or keyword placeholders. Python 3+.</td></tr>
+                                <tr><td><strong>f-strings</strong><br>(recommended)</td><td><code>f&quot;Hello {name}, you are {age} years old&quot;</code></td><td>Python 3.6+. Most readable. Expressions allowed inside <code>{}</code>.</td></tr>
+                            </tbody>
+                        </table>
+                        </div>
+<pre><code>name = &quot;Riya&quot;
+marks = 92
+avg = 92.5
+
+# % formatting
+print(&quot;Name: %s, Marks: %d, Average: %.2f&quot; % (name, marks, avg))
+# Output: Name: Riya, Marks: 92, Average: 92.50
+
+# .format()
+print(&quot;Name: {}, Marks: {}, Average: {:.2f}&quot;.format(name, marks, avg))
+# Output: Name: Riya, Marks: 92, Average: 92.50
+
+# f-strings (preferred)
+print(f&quot;Name: {name}, Marks: {marks}, Average: {avg:.2f}&quot;)
+# Output: Name: Riya, Marks: 92, Average: 92.50
+
+# Expressions inside f-strings
+x = 5
+print(f&quot;Square of {x} is {x**2}&quot;)   # Square of 5 is 25
+
+# Alignment and width
+print(f&quot;{&#x27;Product&#x27;:&lt;15} {&#x27;Price&#x27;:&gt;8}&quot;)
+print(f&quot;{&#x27;Apple&#x27;:&lt;15} {45.5:&gt;8.2f}&quot;)
+# Product            Price
+# Apple              45.50</code></pre>
+                        <div>
+                            <strong>Board Tip:</strong> Learn <code>%</code> and <code>.format()</code> well, since they appear in CBSE-style programs (e.g., building SQL queries in Class 12). f-strings are the most modern and concise; you may use them in your own programs.
+                        </div>
+                    </div>
+                </section>

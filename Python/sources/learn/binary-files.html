@@ -1,0 +1,72 @@
+<p>A school record contains an integer roll number, a name and marks. Saving a printed representation as ordinary text would require a rule for converting each field back. A binary file with pickle can preserve the structure and types of a Python record.</p>
+<h2>From objects to bytes</h2>
+<p>A binary file stores a sequence of bytes. <strong>Serialisation</strong> converts an object into a representation that can be saved. <strong>Deserialisation</strong> reconstructs the object when it is loaded. The stored bytes follow a format. They need not be a literal copy of the object’s layout in memory.</p>
+<ol class="concept-path"><li>Python record</li><li>pickle.dump</li><li>File bytes</li><li>pickle.load</li><li>Reconstructed record</li></ol>
+<p>Import <code>pickle</code> before using it. <code>pickle.dump(record, f)</code> writes one object to an open binary stream. <code>pickle.load(f)</code> retrieves the next object and advances the position. Only load pickle data from a trusted source. Loading an untrusted pickle can run code.</p>
+<h2>Match the mode to the task</h2>
+<table>
+<thead><tr><th scope="col">Mode</th><th scope="col">Behaviour</th></tr></thead>
+<tbody>
+<tr><td><code>rb</code></td><td>Read existing bytes from the beginning. Missing file raises FileNotFoundError.</td></tr>
+<tr><td><code>rb+</code></td><td>Read and write an existing file without clearing it.</td></tr>
+<tr><td><code>wb</code></td><td>Create or truncate for writing. Suitable for a new demonstration file.</td></tr>
+<tr><td><code>wb+</code></td><td>Create or truncate and allow reading. Rewind before reading what was written.</td></tr>
+<tr><td><code>ab</code></td><td>Create if needed and append new objects after the existing ones.</td></tr>
+<tr><td><code>ab+</code></td><td>Allow reading and append writes at the end. Rewind to read from the start.</td></tr>
+</tbody>
+</table>
+<p>The letter b selects binary mode. No text encoding argument is used. <code>with</code> closes the file when the block ends. If you open it manually, use <code>close()</code> when finished.</p>
+<h2>Create, append and read a sequence</h2>
+<p>Decide on the format before writing. Here each object is one list in the order roll number, name, mark. Three dump calls store three separate objects. Dumping a single list of all pupils would instead require just one load followed by traversal of that list.</p>
+<pre><code class="language-python">import pickle
+
+with open("scores_demo.dat", "wb") as f:
+    pickle.dump([1, "Ira", 78], f)
+    pickle.dump([2, "Dev", 82], f)
+with open("scores_demo.dat", "ab") as f:
+    pickle.dump([3, "Ali", 75], f)
+
+with open("scores_demo.dat", "rb") as f:
+    while True:
+        try:
+            row = pickle.load(f)
+        except EOFError:
+            break
+        print(row[0], row[1], row[2])</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>1 Ira 78
+2 Dev 82
+3 Ali 75</samp></div>
+<p>On a well-formed stream, the fourth load encounters the end and raises <code>EOFError</code>. Limit the handler to the read so unrelated errors stay visible. A missing file and a damaged file are different problems. Do not treat every exception as the normal end.</p>
+<h2>Search using a key</h2>
+<p>A sequential search reads records in storage order and compares the key field with the target. A unique roll number allows a first-match search to stop early. For a list of all marks over a limit, continue to the end.</p>
+<table>
+<thead><tr><th scope="col">Search for roll 2</th><th scope="col">Comparison</th><th scope="col">Next action</th></tr></thead>
+<tbody>
+<tr><td>Read Ira</td><td>1 equals 2 is false</td><td>Continue</td></tr>
+<tr><td>Read Dev</td><td>2 equals 2 is true</td><td>Report Dev and 82, stop</td></tr>
+<tr><td>Search for roll 9 instead</td><td>No key matches by EOF</td><td>Report absence once, after the loop</td></tr>
+</tbody>
+</table>
+<p>Initialise a found flag before the loop. An unsuccessful comparison with the first record is not enough to declare the target missing.</p>
+<h2>Update without damaging later records</h2>
+<p>Changing a value in memory does not update the saved object. Serialised records can have different lengths. Writing a longer record over an old one can damage the next record. A shorter replacement can leave extra bytes behind.</p>
+<p>For a small file, read each record, modify matching fields and write every record to a separate file. The following continuation uses the file created above and leaves the original available for checking.</p>
+<pre><code class="language-python">import pickle
+
+changed = 0
+with open("scores_demo.dat", "rb") as src, open("revised_demo.dat", "wb") as dst:
+    while True:
+        try:
+            row = pickle.load(src)
+        except EOFError:
+            break
+        if row[0] == 2:
+            row[2] = 90
+            changed += 1
+        pickle.dump(row, dst)
+print("Updated", changed)</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>Updated 1</samp></div>
+<p>The dump is outside the condition, so all three records survive. Reopen the revised file and check the key, new mark and unchanged neighbours. A missing key should give zero updates with the same record count.</p>
+<aside class="learn-pitfall"><strong>Common mistake</strong><p>One load reads one dumped object. Using readlines on a pickle stream cannot identify records because newline bytes have no special record meaning in that format.</p></aside>
+<h2>Quick revision</h2>
+<ul class="learn-summary"><li>Decide whether the file holds one collection or a sequence of objects.</li><li>Create with wb, append with ab and search with rb.</li><li>Handle EOF narrowly.</li><li>Check record count and unchanged neighbours after a rewrite.</li></ul>

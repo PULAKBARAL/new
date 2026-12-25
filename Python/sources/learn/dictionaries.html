@@ -1,0 +1,60 @@
+<p>Two pupils can have the same name. But each pupil in a class has a different roll number. With a dictionary, the program finds a pupil by the roll number. It does not have to search through a list of names first.</p>
+<h2>Keys and values</h2>
+<p>A <strong>dictionary</strong> keeps pairs. Each pair has a <strong>key</strong> and a <strong>value</strong>. You use the key to find the value. Such a connection from keys to values is called a <strong>mapping</strong>. Each key can come only once, but the same value can come many times. A value can be a number, a string or a bigger object such as a list. A dictionary is <strong>mutable</strong>: you can change it. If the key is already there, an assignment replaces its value. If the key is new, it adds a new pair.</p>
+<p><code>{}</code> and <code>dict()</code> make an empty dictionary. A key must be <strong>hashable</strong>. This means that Python can make a fixed number, a <strong>hash</strong>, from it. Python uses the hash to find the key. Strings and integers are hashable. A tuple is hashable if all its items are hashable. Lists and dictionaries cannot be keys. <code>7</code> and <code>"7"</code> are two different keys.</p>
+<table>
+<thead><tr><th scope="col">Expression</th><th scope="col">Meaning for <code>pay = {"Asha": 25000, "Ravi": 28000}</code></th></tr></thead>
+<tbody>
+<tr><td><code>pay["Asha"]</code></td><td>Gives 25000. A key that is not there gives an error called KeyError.</td></tr>
+<tr><td><code>pay.get("Ira", 0)</code></td><td>Gives 0, because Ira is not a key. It does not add Ira. Without the 0 it gives None.</td></tr>
+<tr><td><code>"Ravi" in pay</code></td><td>Tests only the keys: True. To look for a salary, write <code>28000 in pay.values()</code>.</td></tr>
+<tr><td><code>len(pay)</code></td><td>Gives the number of pairs: 2.</td></tr>
+</tbody>
+</table>
+<h2>Add, change and remove entries</h2>
+<p>A school club counts its free seats. A new club needs a first number of seats. An old club must keep its own number. The method <code>setdefault()</code> does this work. If the key is there, it gives the stored value and changes nothing. If the key is not there, it adds the key with the default value that you wrote.</p>
+<pre><code class="language-python">seats = {"Art": 4, "Music": 2}
+seats.setdefault("Art", 10)
+seats["Art"] -= 1
+seats.update({"Drama": 5, "Music": 3})
+print(seats.pop("Drama"))
+print(seats)</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>5
+{'Art': 3, 'Music': 3}</samp></div>
+<p>Art is already a key, so <code>setdefault()</code> does not change its 4. The next line makes it 3. <code>update()</code> adds Drama and changes Music to 3. <code>pop("Drama")</code> removes Drama and gives back its value, 5.</p>
+<table>
+<thead><tr><th scope="col">Operation</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><td><code>d.update(other)</code></td><td>Adds the new keys to d. If a key is in both, d gets the new value.</td></tr>
+<tr><td><code>del d[k]</code></td><td>Removes the key k and its value. If k is not there, it gives a KeyError.</td></tr>
+<tr><td><code>d.pop(k, default)</code></td><td>Removes the key and gives back its value. If k is not there, it gives back the default.</td></tr>
+<tr><td><code>d.popitem()</code></td><td>Removes the pair that was added last and gives it back (in modern Python). An empty dictionary gives a KeyError.</td></tr>
+<tr><td><code>d.clear()</code></td><td>Removes all pairs. The dictionary is still there, but it is empty.</td></tr>
+<tr><td><code>dict.fromkeys(keys, 0)</code></td><td>Makes a new dictionary. All keys get the same first value, here 0.</td></tr>
+<tr><td><code>d.copy()</code></td><td>Makes a new dictionary with the same pairs. This is a <strong>shallow copy</strong>: a list inside it is not copied. Both dictionaries use the same list.</td></tr>
+</tbody>
+</table>
+<h2>Traverse records</h2>
+<p>To <strong>traverse</strong> a dictionary means to visit its pairs one by one. A <code>for</code> loop over a dictionary gives the keys. They come in the order in which you added them. <code>keys()</code> gives all keys, <code>values()</code> gives all values and <code>items()</code> gives all pairs. These three are called <strong>views</strong>. If the dictionary changes, the view shows the change. Do not add or delete keys while a loop is visiting them.</p>
+<p>In the next program the key is the roll number. The value is a tuple with a name and a mark. The loop first unpacks each pair into roll and record. Then it unpacks record into name and mark. The test is <code>mark &gt; 75</code>, so a mark of exactly 75 is not printed.</p>
+<pre><code class="language-python">pupils = {12: ("Dev", 75), 8: ("Ira", 91), 20: ("Uma", 84)}
+for roll, record in pupils.items():
+    name, mark = record
+    if mark &gt; 75:
+        print(roll, name)
+print(sorted(pupils))</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>8 Ira
+20 Uma
+[8, 12, 20]</samp></div>
+<p><code>sorted(d)</code> gives a sorted list of the keys. <code>min(d)</code> and <code>max(d)</code> also use the keys, not the values. For the dictionary pay, <code>max(pay.values())</code> gives the highest salary: 28000. The dictionary must not be empty.</p>
+<h2>Build a frequency table</h2>
+<p>The <strong>frequency</strong> of a letter tells how many times it comes. The loop visits each letter. <code>freq.get(letter, 0)</code> gives the old count. For a new letter the old count is 0. The program adds 1 and stores the new count under the same letter. You do not have to know the letters before.</p>
+<pre><code class="language-python">freq = {}
+for letter in "BANANA":
+    freq[letter] = freq.get(letter, 0) + 1
+print(freq)</code></pre>
+<div class="worked-result"><strong>Output</strong><samp>{'B': 1, 'A': 3, 'N': 2}</samp></div>
+<p>After “BAN” every count is 1. The next letter is A again. Only the count of A changes, and no new key is added. To check the result, add all counts: 1 + 3 + 2 = 6. This must be the number of letters in the word.</p>
+<aside class="learn-pitfall"><strong>Common mistake</strong><p><code>dict.fromkeys(["A", "B"], [])</code> makes only one list, and both keys use it. If you append to the list of A, the list of B changes too. Give each key its own new empty list.</p></aside>
+<h2>Quick revision</h2>
+<ul class="learn-summary"><li>Choose a key that is different for each record, such as the roll number.</li><li>Use <code>d[k]</code> if the key must be there. Use <code>get()</code> if you want a default value for a missing key.</li><li>Use <code>items()</code> for pairs and <code>values()</code> for the total of the values.</li><li>If a key is there, an assignment changes its value. If it is not there, the assignment adds it.</li></ul>
